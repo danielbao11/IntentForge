@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
+import { load, save } from "../server/model.ts";
 import { validateOutput, type Provider } from "../server/ai.ts";
 import { checkRequestedMoney, copiedCents } from "../server/money-request.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
@@ -47,6 +48,7 @@ async function trial(provider: Provider) {
     return (await send("/api/join", { code: invite.code })).data as Session;
   }
   return {
+    store,
     room,
     owner,
     editor: await joinEditor("Example Editor"),
@@ -468,4 +470,304 @@ test("literal money requires a cited, full token and only applies to supported m
     assert.deepEqual(p.ops, []);
     assert.equal(m.counts().attempts, 1);
   }
+});
+
+const ask = {
+  kind: "clarification",
+  question: "How many more free places?",
+  choices: ["Two", "Four"],
+};
+const unsupported = {
+  kind: "unsupported",
+  reason: "This workshop cannot collect payments.",
+};
+function delayedReplies() {
+  const replies: ReturnType<typeof Promise.withResolvers<unknown>>[] = [];
+  const arrivals: ReturnType<typeof Promise.withResolvers<void>>[] = [];
+  const provider: Provider = {
+    model: "fixture:version-lifecycle",
+    async reserve() {},
+    async run() {
+      const index = replies.length;
+      const reply = Promise.withResolvers<unknown>();
+      replies.push(reply);
+      arrivals[index]?.resolve();
+      return { text: JSON.stringify(await reply.promise) };
+    },
+  };
+  return {
+    provider,
+    async started(index: number) {
+      if (replies[index]) return;
+      arrivals[index] = Promise.withResolvers<void>();
+      await arrivals[index].promise;
+    },
+    finish(index: number, output: unknown) {
+      replies[index].resolve(output);
+    },
+  };
+}
+
+test("the first valid concurrent reply closes its sibling branch and preserves the late response as history", async () => {
+  const delayed = delayedReplies();
+  const t = await trial(delayed.provider);
+  const parentId = "maya-access";
+  const first = t.room("interpret", {
+    parentId,
+    request: "Reconsider the allocation.",
+  });
+  await delayed.started(0);
+  const second = t.room("interpret", {
+    parentId,
+    request: "Ask before fixing the allocation.",
+  });
+  await delayed.started(1);
+  assert.equal(
+    (await t.room("preview", { proposalIds: [parentId] })).status,
+    200,
+  );
+  delayed.finish(1, ask);
+  const winner = (await second).data.proposalId;
+  delayed.finish(0, allowed);
+  const late = (await first).data.proposalId;
+  const s = (await t.room("state")).data;
+  const find = (id: string) => s.proposals.find((p: any) => p.id === id);
+  assert.equal(find(parentId).status, "superseded");
+  assert.equal(find(winner).status, "clarification");
+  assert.deepEqual(find(winner).inference.choices, ask.choices);
+  assert.equal(find(late).status, "superseded");
+  assert.equal(find(late).inference.lateResult, "proposal");
+  assert.deepEqual(find(late).anchors, allowed.refs);
+  for (const proposalId of [late, parentId]) {
+    assert.equal(
+      (await t.room("preview", { proposalIds: [proposalId] })).status,
+      409,
+    );
+    assert.equal((await t.room("refresh", { proposalId })).status, 409);
+  }
+  assert.equal(s.head, 1);
+});
+
+test("rejection and structured replacement keep a late unsupported reply out of the active intent", async () => {
+  for (const action of ["reject", "propose"] as const) {
+    const delayed = delayedReplies();
+    const t = await trial(delayed.provider);
+    const parentId = "maya-access";
+    const pending = t.room("interpret", {
+      parentId,
+      request: "Reconsider this request.",
+    });
+    await delayed.started(0);
+    const response =
+      action === "reject"
+        ? await t.room("reject", {
+            proposalId: parentId,
+            reason: "Withdraw the request.",
+          })
+        : await t.room("propose", {
+            parentId,
+            request: "Use the specified allocation.",
+            ops: allowed.ops,
+          });
+    assert.equal(response.status, 200);
+    delayed.finish(0, unsupported);
+    const child = (await pending).data.proposalId;
+    const s = (await t.room("state")).data;
+    const p = s.proposals.find((x: any) => x.id === child);
+    assert.equal(p.status, "superseded");
+    assert.equal(p.interpretation, unsupported.reason);
+    assert.equal(
+      (
+        await t.room("propose", {
+          parentId: child,
+          request: "Try the old branch.",
+          ops: allowed.ops,
+        })
+      ).status,
+      409,
+    );
+  }
+});
+
+test("non-executable replies revalidate record and discussion evidence without retiring their parent", async () => {
+  for (const [output, reason] of [
+    [ask, "records"],
+    [unsupported, "discussion"],
+  ] as const) {
+    const delayed = delayedReplies();
+    const t = await trial(delayed.provider);
+    const parentId = "maya-access";
+    const pending = t.room("interpret", {
+      parentId,
+      request: "Reconsider this edit.",
+    });
+    await delayed.started(0);
+    if (reason === "records")
+      await t.room("register", {
+        head: 1,
+        ticketTier: "paid",
+        quotedPriceCents: 2500,
+        name: "Fictional Guest",
+        answers: {},
+      });
+    else
+      await t.room("comment", {
+        proposalId: parentId,
+        kind: "objection",
+        text: "The group still needs to discuss this.",
+      });
+    delayed.finish(0, output);
+    const child = (await pending).data.proposalId;
+    const s = (await t.room("state")).data;
+    assert.equal(s.proposals.find((p: any) => p.id === child).status, "stale");
+    assert.equal(
+      s.proposals.find((p: any) => p.id === parentId).status,
+      "pending",
+    );
+    assert.equal(
+      (await t.room("preview", { proposalIds: [parentId] })).status,
+      200,
+    );
+    const replacement = await t.room("propose", {
+      parentId: child,
+      request: "We discussed the allocation.",
+      ops: allowed.ops,
+    });
+    assert.equal(replacement.status, 200);
+    assert.equal(
+      (await t.room("preview", { proposalIds: [parentId] })).status,
+      409,
+    );
+  }
+});
+
+test("a failed revision preserves its parent, and a later valid unsupported revision supersedes it", async () => {
+  const m = mock([new Error("Provider unavailable."), unsupported]);
+  const t = await trial(m.provider);
+  const parentId = "maya-access";
+  const failed = (
+    await t.room("interpret", { parentId, request: "Discuss payment support." })
+  ).data.proposalId;
+  assert.equal(
+    (await t.room("preview", { proposalIds: [parentId] })).status,
+    200,
+  );
+  const successor = (
+    await t.room("interpret", {
+      parentId: failed,
+      request: "Enable payment collection.",
+    })
+  ).data.proposalId;
+  const s = (await t.room("state")).data;
+  const find = (id: string) => s.proposals.find((p: any) => p.id === id);
+  assert.equal(find(successor).status, "unsupported");
+  assert.equal(find(failed).status, "superseded");
+  assert.equal(find(parentId).status, "superseded");
+});
+
+test("human carry-forward preserves provenance and changed live sources require explicit revision", async () => {
+  const t = await trial(mock([allowed, allowed]).provider);
+  const request = "Review the allocation for this workshop.";
+  const original = (await t.room("interpret", { request }, t.editor)).data
+    .proposalId;
+  const carried = (await t.room("refresh", { proposalId: original })).data
+    .proposalId;
+  let s = (await t.room("state")).data;
+  const old = s.proposals.find((p: any) => p.id === original);
+  const fresh = s.proposals.find((p: any) => p.id === carried);
+  assert.equal(old.mode, "live");
+  assert.deepEqual(old.anchors, allowed.refs);
+  assert.equal(fresh.mode, "structured");
+  assert.equal(fresh.author.role, "owner");
+  assert.equal(fresh.request, request);
+  assert.equal(fresh.parentId, original);
+  assert.equal(fresh.anchors, undefined);
+  assert.equal(fresh.inference, undefined);
+  assert.match(fresh.interpretation, /carried forward/i);
+  const newer = (await t.room("interpret", { request }, t.editor)).data
+    .proposalId;
+  await t.room("source", {
+    id: "brief",
+    version: 1,
+    title: "Workshop brief",
+    text: "The allocation now needs review.",
+  });
+  const denied = await t.room("refresh", { proposalId: newer });
+  assert.equal(denied.data.error.code, "stale_source");
+  const revised = await t.room("propose", {
+    parentId: newer,
+    request: "Use twelve free places after checking the revised brief.",
+    sourceIds: ["brief"],
+    ops: allowed.ops,
+  });
+  assert.equal(revised.status, 200);
+  s = (await t.room("state")).data;
+  assert.equal(
+    s.proposals.find((p: any) => p.id === revised.data.proposalId)
+      .sourceVersions.brief,
+    2,
+  );
+});
+
+test("applying the earlier accepted intent during inference closes the unused version", async () => {
+  const delayed = delayedReplies();
+  const t = await trial(delayed.provider);
+  const parentId = "maya-access";
+  const selection = { proposalIds: [parentId] };
+  const preview = (await t.room("preview", selection)).data;
+  const binding = {
+    candidateHash: preview.candidateHash,
+    evidenceHash: preview.evidenceHash,
+  };
+  const approval = (await t.room("approve", { ...selection, ...binding })).data;
+  const pending = t.room("interpret", {
+    parentId,
+    request: "Reconsider the allocation.",
+  });
+  await delayed.started(0);
+  assert.equal(
+    (await t.room("apply", { approvalId: approval.approvalId, ...binding }))
+      .status,
+    200,
+  );
+  delayed.finish(0, allowed);
+  const child = (await pending).data.proposalId;
+  const s = (await t.room("state")).data;
+  assert.equal(s.head, 2);
+  assert.equal(
+    s.proposals.find((p: any) => p.id === child).status,
+    "superseded",
+  );
+  assert.equal((await t.room("refresh", { proposalId: child })).status, 409);
+});
+
+test("a persisted pre-fix room with competing active siblings cannot use either old approval", async () => {
+  const t = await trial(mock([]).provider);
+  const roomId = t.owner.roomId;
+  const selection = { proposalIds: ["maya-access"] };
+  const v = (await t.room("preview", selection)).data;
+  const binding = {
+    candidateHash: v.candidateHash,
+    evidenceHash: v.evidenceHash,
+  };
+  const approval = (await t.room("approve", { ...selection, ...binding })).data;
+  t.store.transaction(() => {
+    const s = load(t.store, roomId);
+    const original = s.proposals.find((p) => p.id === "maya-access")!;
+    s.proposals.push({ ...original, id: "legacy-sibling" });
+    save(t.store, s);
+  });
+  for (const proposalId of ["maya-access", "legacy-sibling"]) {
+    assert.equal(
+      (await t.room("preview", { proposalIds: [proposalId] })).status,
+      409,
+    );
+    assert.equal((await t.room("refresh", { proposalId })).status, 409);
+  }
+  assert.equal(
+    (await t.room("apply", { approvalId: approval.approvalId, ...binding }))
+      .status,
+    409,
+  );
+  assert.equal((await t.room("state")).data.head, 1);
 });

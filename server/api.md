@@ -20,7 +20,7 @@ After the first two routes, the base path is `/api/rooms/{roomId}/`. Use the tok
 | --- | --- |
 | propose | request, ops, optional sourceIds, parentId, baseHead. The server assigns authorship. Presets experience, clarify and unsupported provide labeled curated requests. |
 | interpret | request, optional sourceIds and parentId. Freezes the current context and stores an attributed draft. A verified provider binding is required. |
-| refresh | proposalId. Creates a new version against the current head and source versions. |
+| refresh | proposalId. The requester or organizer carries existing operations forward as a new structured version bound to current evidence. Changed live source versions require an explicitly revised request. |
 | comment | proposalId, kind and text. Kinds are comment, question, objection and resolution. |
 | reject | proposalId and reason. A requester or organizer closes the request. |
 | source | id, title, text and expected version. The owner can add a source with version 0 or append a new version to an existing source. |
@@ -59,6 +59,8 @@ The public Worker uses the Workers AI binding after verification of the selected
 Each physical attempt reserves 200 estimated neurons at the one global coordinator before calling the provider. The coordinator enforces 30 attempts and 6,000 estimated neurons per UTC day, with tighter limits of eight attempts per room and four per session. The byte-limited prompt, repair instruction and chat overhead are budgeted at 3,000 input tokens and 512 output tokens. At the checked candidate model rates of 26,668 input and 204,805 output neurons per million tokens this is approximately 185 neurons before the reservation margin. This is a conservative estimate, not measured usage or an account-level guarantee. Timeouts retain their reservation, no paid fallback exists, and the free account is the spending boundary. Each malformed result can trigger at most one separately reserved structure repair. Worker failures, absent attestation and denied reservations fail closed. Provider usage fields are stored only if returned. See [Cloudflare's model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 
 The interpreter captures the actor role, base revision, current relevant source excerpts and versions, the original request, applicable discussion, and the record summary. Its response must be proposal, clarification or unsupported. Only server-validated typed proposals reach review. Revocation or state changes during an inference make the result stale. A rejected draft stays rejected. An interrupted inference may remain visibly pending until the requester withdraws it and explicitly submits a new request. The system never automatically retries an ambiguous physical attempt after a process crash.
+
+A pending revision leaves its parent's active intent available until a current, valid response arrives. A proposal, clarification or unsupported response can supersede that earlier version. The first valid competing revision to finish closes the sibling branches. Late responses remain inspectable under their original authors and cannot reopen the withdrawn version. A newly recorded objection or comment on the relevant request makes an in-flight answer stale. Errors and stale replies leave the active predecessor in place. Earlier room histories with ambiguous competing executable versions require a fresh request.
 
 ### Dollar amounts in live requests
 

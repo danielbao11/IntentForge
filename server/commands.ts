@@ -5,6 +5,7 @@ import {
   type Actor,
   type Proposal,
   type Registration,
+  checkVersionLineage,
   source,
   versions,
   dataSummary,
@@ -134,7 +135,10 @@ function newProposal(
   s.proposals.push(p);
   return p;
 }
-function revise(s: State, actor: Actor, p: Proposal) {
+export function closedVersion(p: Proposal) {
+  return ["applied", "rejected", "superseded"].includes(p.status);
+}
+export function mayRevise(s: State, actor: Actor, p: Proposal) {
   demand(
     actor.role === "owner" || p.author.id === actor.id,
     403,
@@ -142,12 +146,36 @@ function revise(s: State, actor: Actor, p: Proposal) {
     "Only the requester or organizer can replace this version.",
   );
   demand(
-    !["applied", "rejected", "superseded"].includes(p.status),
+    !closedVersion(p),
     409,
     "closed_proposal",
     "This request is already closed.",
   );
-  p.status = "superseded";
+  checkVersionLineage(s, p);
+}
+// Retire unfinished branches when an intent is replaced, withdrawn or applied.
+// The accepted successor and every historical version remain in the room.
+function closeVersion(
+  s: State,
+  p: Proposal,
+  status: "superseded" | "applied" | "rejected",
+  successor?: Proposal,
+) {
+  p.status = status;
+  if (successor) p.supersededBy = successor.id;
+  for (const child of s.proposals) {
+    if (child.parentId === p.id && child !== successor && !closedVersion(child))
+      closeVersion(s, child, "superseded");
+  }
+}
+export function activateRevision(s: State, version: Proposal) {
+  let child = version;
+  while (child.parentId) {
+    const parent = lookup(s, child.parentId);
+    if (closedVersion(parent)) break;
+    closeVersion(s, parent, "superseded", child);
+    child = parent;
+  }
 }
 export function command(
   store: Store,
@@ -288,7 +316,7 @@ export function command(
           : txt(b.request, "Request", 800);
       const parent =
         b.parentId === undefined ? undefined : lookup(s, b.parentId);
-      if (parent) revise(s, actor, parent);
+      if (parent) mayRevise(s, actor, parent);
       const p = newProposal(s, actor, {
         request,
         interpretation: interpretation ?? request,
@@ -299,6 +327,7 @@ export function command(
         ...(parent ? { parentId: parent.id } : {}),
       });
       if (status === "pending") prepare(s, { proposalIds: [p.id] });
+      activateRevision(s, p);
       emit(store, s, "proposal.created", {
         proposalId: p.id,
         actor: actor.id,
@@ -309,25 +338,38 @@ export function command(
     case "refresh": {
       keys(b, ["proposalId"]);
       const old = lookup(s, b.proposalId);
+      mayRevise(s, actor, old);
       demand(
         old.ops.length || old.restoreHead !== undefined,
         422,
         "clarification_needed",
         "Submit a clarified proposal with specific changes.",
       );
+      if (old.mode === "live")
+        demand(
+          fingerprint(old.sourceVersions) ===
+            fingerprint(versions(s, old.sourceIds)),
+          409,
+          "stale_source",
+          "A source changed. Submit a revised request using the current source before reviewing these changes.",
+        );
       const p = newProposal(s, actor, {
         request: old.request,
-        interpretation: old.interpretation,
+        interpretation:
+          "Carried forward for review by " +
+          actor.name +
+          " from an earlier request.",
         sourceIds: old.sourceIds,
         ops: old.ops,
         parentId: old.id,
-        mode: old.mode,
+        mode: "structured",
+        rationale: old.rationale,
         ...(old.restoreHead === undefined
           ? {}
           : { restoreHead: old.restoreHead }),
       });
-      revise(s, actor, old);
       prepare(s, { proposalIds: [p.id] });
+      activateRevision(s, p);
       emit(store, s, "proposal.refreshed", {
         proposalId: p.id,
         parentId: old.id,
@@ -347,8 +389,8 @@ export function command(
       );
       let kind = "rejection";
       if (route === "reject") {
-        revise(s, actor, p);
-        p.status = "rejected";
+        mayRevise(s, actor, p);
+        closeVersion(s, p, "rejected");
       } else {
         kind = String(b.kind);
         demand(
@@ -583,7 +625,7 @@ export function command(
         ...(restored === undefined ? {} : { restoredFrom: restored }),
       };
       for (const pid of a.selection.proposalIds)
-        lookup(s, pid).status = "applied";
+        closeVersion(s, lookup(s, pid), "applied");
       s.revisions.push(revision);
       a.applied = s.head;
       emit(store, s, "revision.applied", { revision });
