@@ -3,6 +3,11 @@ import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 import { settings } from "../eval/language-context.mjs";
 import { frozenEvaluation } from "./frozen-evaluation.ts";
 import {
+  bindingInput,
+  estimatedNeurons,
+  type OutputMode,
+} from "./model-input.ts";
+import {
   createApp,
   createRoom,
   joinRoom,
@@ -75,8 +80,15 @@ export class Gate extends DurableObject<Env> {
         b = await readBody(req);
       purge(this.store);
       if (path === "/create") limitCreation(this.store, String(b.peer));
-      else if (path === "/reserve")
-        reserveAttempt(this.store, String(b.room), String(b.actor), 200);
+      else if (path === "/reserve" || path === "/reserve-frozen")
+        reserveAttempt(
+          this.store,
+          String(b.room),
+          String(b.actor),
+          path === "/reserve-frozen"
+            ? estimatedNeurons.json_object
+            : estimatedNeurons.json_schema,
+        );
       else throw new Problem(404, "not_found", "Unknown admission action.");
       return json({ ok: true });
     } catch (e) {
@@ -87,17 +99,23 @@ export class Gate extends DurableObject<Env> {
 const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 function modelProvider(
   env: Env,
-): (Provider & { settings: typeof settings }) | undefined {
+  mode: OutputMode = "json_schema",
+): Provider | undefined {
   // Deployment intentionally has neither an AI binding nor this attestation by default.
   if (!env.AI || env.VERIFIED_FREE_AI !== "free-account-and-model-verified-v1")
     return undefined;
   const ai = env.AI;
   return {
     model,
-    settings,
+    checkInput(system, context, sourceIds) {
+      bindingInput(system, context, sourceIds, mode);
+    },
     async reserve(room, actor) {
       const answer = await globalGate(env).fetch(
-        internal("reserve", { room, actor }),
+        internal(mode === "json_object" ? "reserve-frozen" : "reserve", {
+          room,
+          actor,
+        }),
       );
       demand(
         answer.ok,
@@ -106,24 +124,11 @@ function modelProvider(
         "The inference reservation could not be made. Use the structured editor.",
       );
     },
-    async run(system, context) {
-      demand(
-        new TextEncoder().encode(system + context).length <= 2700,
-        422,
-        "context_too_large",
-        "The prompt exceeds its byte budget.",
-      );
+    async run(system, context, sourceIds) {
+      const payload = bindingInput(system, context, sourceIds, mode);
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        const call = ai.run(model, {
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: context },
-          ],
-          max_tokens: settings.maxOutputTokens,
-          temperature: settings.temperature,
-          response_format: { type: settings.responseFormat },
-        });
+        const call = ai.run(model, payload);
         const result = await Promise.race([
           call,
           new Promise<never>((_, reject) => {
@@ -155,7 +160,8 @@ function modelProvider(
 
 export class FrozenEvaluation extends WorkerEntrypoint<Env> {
   async fetch(req: Request) {
-    return frozenEvaluation(req, modelProvider(this.env));
+    const provider = modelProvider(this.env, "json_object");
+    return frozenEvaluation(req, provider && { ...provider, settings });
   }
 }
 

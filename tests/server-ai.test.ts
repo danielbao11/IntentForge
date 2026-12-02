@@ -415,7 +415,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/3");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/4");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -770,4 +770,22 @@ test("a persisted pre-fix room with competing active siblings cannot use either 
     409,
   );
   assert.equal((await t.room("state")).data.head, 1);
+});
+
+test("oversize model input fails before reserving quota or counting a provider attempt", async () => {
+  const { provider, counts } = mock([]);
+  provider.checkInput = () => {
+    throw Error("Oversize input");
+  };
+  const t = await trial(provider);
+  const result = await t.room("interpret", { request: "Try 14 free places." });
+  const state = (await t.room("state")).data;
+  const proposal = state.proposals.find(
+    (p: any) => p.id === result.data.proposalId,
+  );
+  assert.deepEqual(counts(), { attempts: 0, reservations: 0 });
+  assert.equal(proposal.inference.code, "context_too_large");
+  assert.deepEqual(proposal.inference.attempts, []);
+  assert.equal(proposal.status, "error");
+  assert.equal(state.head, 1);
 });
