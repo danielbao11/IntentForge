@@ -53,9 +53,26 @@ export function ReviewPane({
   const requiresRationale = !!alternative || paidDecisionDiff;
   const graded = review && !stale;
   const amount = money(Math.abs(bal));
-  const altPreview = (a: Alternative) =>
-    preview({ proposalIds: review!.selection.proposalIds, alternative: a });
+  const altPreview = (a: Alternative, value: number) =>
+    preview({
+      proposalIds: review!.selection.proposalIds,
+      alternative: a,
+      alternativeValue: value,
+    });
   const branch = review?.selection.proposalIds || [];
+  const restoring = branch.some(
+    (id) => room.proposals.find((p) => p.id === id)?.restoreHead !== undefined,
+  );
+  // Each resolution replaces one term. A second resolution of a different term
+  // would silently discard the first one, so return to the original bundle first.
+  const offers = restoring
+    ? []
+    : (check?.alternatives || []).filter(
+        (option) => !alternative || altKeys[option.target] === alternative,
+      );
+  const needsPriceDecision = check?.witness.checks.some(
+    (c) => c.id === room.rules.price.id && !c.ok,
+  );
   return (
     <section className="proof" aria-label="Planning proof">
       <div className="panel-heading">
@@ -173,11 +190,11 @@ export function ReviewPane({
           <section className="proof-section">
             <h3>Review an alternative</h3>
             <div className="alternatives">
-              {check!.alternatives.map((a) => (
+              {offers.map((a) => (
                 <button
                   key={a.target}
                   disabled={busy}
-                  onClick={() => altPreview(altKeys[a.target])}
+                  onClick={() => altPreview(altKeys[a.target], a.value)}
                 >
                   <span>
                     <strong>
@@ -193,7 +210,7 @@ export function ReviewPane({
                 </button>
               ))}
             </div>
-            {paidDecisionDiff && !review.selection.replacePrice && (
+            {needsPriceDecision && !review.selection.replacePrice && (
               <button
                 className="btn secondary"
                 onClick={() =>
@@ -203,7 +220,16 @@ export function ReviewPane({
                 Review ticket decision replacement
               </button>
             )}
-            {!check!.alternatives.length && !paidDecisionDiff && (
+            {alternative && (
+              <button
+                className="link"
+                disabled={busy}
+                onClick={() => preview({ proposalIds: branch })}
+              >
+                Compare the original requests
+              </button>
+            )}
+            {!offers.length && !needsPriceDecision && (
               <p className="fine">
                 Revise the request or propose different terms.
               </p>

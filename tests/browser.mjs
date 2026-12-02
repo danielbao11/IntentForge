@@ -176,6 +176,66 @@ try {
   ok(
     "Decision supersession, field addition and registration preserve historical and new records after reload",
   );
+  // Restore an accepted form that predates the optional dropdown.
+  const restore = await command(fresh, "restore", {
+    head: 2,
+    rationale: "Return to the original registration form.",
+  });
+  const selection = { proposalIds: [restore.result.proposalId] };
+  const review = await command(fresh, "preview", selection);
+  const hashes = {
+    candidateHash: review.result.candidateHash,
+    evidenceHash: review.result.evidenceHash,
+  };
+  const approval = await command(fresh, "approve", { ...selection, ...hashes });
+  const applied = await command(fresh, "apply", {
+    approvalId: approval.result.approvalId,
+    ...hashes,
+  });
+  assert.equal(applied.result.head, 4);
+  await fresh.reload();
+  await fresh.getByRole("button", { name: /^Records 2/ }).click();
+  assert.match(
+    await fresh
+      .locator(".record-list li")
+      .filter({ hasText: "River Ellis" })
+      .innerText(),
+    /Advanced/,
+  );
+  ok(
+    "Historical answers remain visible when the accepted form drops a field through restoration",
+  );
+
+  const recovery = await page();
+  await room(recovery);
+  await recovery.route(
+    "**/register",
+    async (route) => {
+      const committed = await route.fetch();
+      assert.equal(committed.status(), 200);
+      await route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: {
+            code: "internal_error",
+            message: "Test response interrupted after commit.",
+          },
+        }),
+      });
+    },
+    { times: 1 },
+  );
+  await recovery.getByLabel("Attendee name").fill("Sample retry");
+  await click(recovery, "Reserve place");
+  await recovery.getByText("Test response interrupted after commit.").waitFor();
+  await recovery.reload();
+  await register(recovery, "Sample retry");
+  await recovery.getByRole("button", { name: /^Records / }).click();
+  assert.equal(await recovery.locator(".record-list li").count(), 1);
+  ok(
+    "Retrying the same registration after a committed 500 response and reload preserves one original row",
+  );
   const proof = await page();
   await proof.route("**/api/**", (route) => route.abort());
   await proof.goto(base + "/guided.html");

@@ -52,11 +52,23 @@ function SeatSheet({
 function Records({
   records,
   fields,
+  revisions,
 }: {
   records: Registration[];
+  revisions: Room["revisions"];
   fields: Spec["fields"];
 }) {
   const [filter, setFilter] = useState("all");
+  const visibleFields = (r: Registration) => {
+    // Keep labels from the form the attendee submitted, even after configuration restoration.
+    const original =
+      revisions.find((entry) => entry.head === r.creationRevision)?.spec
+        .fields || [];
+    return [
+      ...original,
+      ...fields.filter((f) => !original.some((o) => o.id === f.id)),
+    ];
+  };
   const shown = records.filter((r) => filter === "all" || r.status === filter);
   return (
     <section className="records">
@@ -99,7 +111,7 @@ function Records({
                 {r.ticketTier === "free" ? "Free" : "Paid"} place · {r.status} ·
                 Registered at revision {r.creationRevision}
               </div>
-              {fields.map((f) => (
+              {visibleFields(r).map((f) => (
                 <div key={f.id} className="answer">
                   {f.label}
                   <span>{r.answers?.[f.id] || "Not provided"}</span>
@@ -256,7 +268,11 @@ export function Workshop({
           </div>
         )}
         {tab === "records" ? (
-          <Records records={room.registrations} fields={spec.fields} />
+          <Records
+            records={room.registrations}
+            fields={room.spec.fields}
+            revisions={room.revisions}
+          />
         ) : (
           <>
             <h2>Reserve a place</h2>

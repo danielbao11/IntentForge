@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Room, Session } from "./types";
+import { digest } from "../../packages/semantic-engine/index.ts";
 const KEY = "intentforge.active-room.v1";
+const RETRY_PREFIX = "intentforge.pending.v1.";
+function clearPendingRequests() {
+  for (const k of Object.keys(sessionStorage))
+    if (k.startsWith(RETRY_PREFIX)) sessionStorage.removeItem(k);
+}
+
 function readSession(): Session | null {
   try {
     return JSON.parse(sessionStorage.getItem(KEY) || "null");
@@ -10,9 +17,11 @@ function readSession(): Session | null {
 }
 export class RoomError extends Error {
   readonly code: string;
-  constructor(message: string, code: string) {
+  readonly status: number;
+  constructor(message: string, code: string, status = 0) {
     super(message);
     this.code = code;
+    this.status = status;
   }
 }
 async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
@@ -33,6 +42,7 @@ async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
     throw new RoomError(
       problem?.error?.message || "The room service is unavailable.",
       problem?.error?.code || "disconnected",
+      response.status,
     );
   }
   return body as T;
@@ -44,7 +54,7 @@ export function useRoom() {
   const sessionRef = useRef<Session | null>(null),
     seq = useRef(-1),
     generation = useRef(0);
-  const pendingKeys = useRef(new Map<string, string>());
+
   const read = useCallback(async (current: Session) => {
     const data = await api<Room>(
       "/api/rooms/" + encodeURIComponent(current.roomId) + "/state",
@@ -80,6 +90,8 @@ export function useRoom() {
           url.hash = "";
           history.replaceState(null, "", url);
         }
+        if (reset || !saved || saved.token !== next.token)
+          clearPendingRequests();
         sessionRef.current = next;
         seq.current = -1;
         setSession(next);
@@ -207,28 +219,40 @@ export function useRoom() {
       const current = sessionRef.current;
       if (!current) throw new Error("Open a room first.");
       const path = "/api/rooms/" + current.roomId + "/" + route;
-      const body = JSON.stringify(payload),
-        index = path + " " + body;
-      const key = pendingKeys.current.get(index) || crypto.randomUUID();
-      if (route !== "preview") pendingKeys.current.set(index, key);
+      const body = JSON.stringify(payload);
+      const writes = !["preview", "export"].includes(route);
+      // Keep only an opaque key and scoped digest. An ambiguous response may follow a durable commit.
+      const slot = writes
+        ? RETRY_PREFIX +
+          (await digest({
+            room: current.roomId,
+            session: current.token,
+            route,
+            payload,
+          }))
+        : null;
+      const idempotencyKey =
+        (slot && sessionStorage.getItem(slot)) || crypto.randomUUID();
+      if (slot) sessionStorage.setItem(slot, idempotencyKey);
+      let result: T;
       try {
-        const result = await api<T>(path, {
+        result = await api<T>(path, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: "Bearer " + current.token,
-            "Idempotency-Key": key,
+            "Idempotency-Key": idempotencyKey,
           },
           body,
         });
-        if (!["preview", "export"].includes(route)) await read(current);
-        pendingKeys.current.delete(index);
-        return result;
       } catch (e) {
-        if ((e as RoomError).code !== "disconnected")
-          pendingKeys.current.delete(index);
+        if (slot && e instanceof RoomError && e.status >= 400 && e.status < 500)
+          sessionStorage.removeItem(slot);
         throw e;
       }
+      if (writes) await read(current);
+      if (slot) sessionStorage.removeItem(slot);
+      return result;
     },
     [read],
   );
