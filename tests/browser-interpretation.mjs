@@ -104,6 +104,7 @@ export async function interpretationUI(tab, base) {
     quote,
   );
   assert.equal(await btn("Preview this request").count(), 0);
+  assert.equal(await btn("Refresh at current head").count(), 0);
   await capture("citation-desktop.png");
   await btn("Allocation notes · v1").click();
   assert.equal(await dialog().locator("blockquote").textContent(), quote);

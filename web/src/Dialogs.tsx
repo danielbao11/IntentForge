@@ -322,12 +322,15 @@ export function Thread({
     canEdit &&
     (room.actor.role === "owner" || room.actor.id === p.author.id) &&
     !["applied", "rejected", "superseded"].includes(p.status);
+  const sourceChanged = Object.entries(p.sourceVersions).some(
+    ([id, v]) => room.sources.find((s) => s.id === id)?.version !== v,
+  );
   const needsRefresh =
-    p.baseHead !== room.head ||
-    p.status === "stale" ||
-    Object.entries(p.sourceVersions).some(
-      ([id, v]) => room.sources.find((s) => s.id === id)?.version !== v,
-    );
+    p.baseHead !== room.head || p.status === "stale" || sourceChanged;
+  const needsNewInterpretation = p.mode === "live" && sourceChanged;
+  const canCarryForward =
+    (p.ops.length > 0 || p.restoreHead !== undefined) &&
+    !needsNewInterpretation;
   return (
     <div className="stack">
       <div className="spread">
@@ -485,10 +488,16 @@ export function Thread({
       )}
       {canRevise && (
         <div className="wrap-links">
+          {needsNewInterpretation && (
+            <p className="fine">
+              A linked source has changed. Review its current wording in a new
+              proposal.
+            </p>
+          )}
           <button className="link" onClick={() => revise()}>
             Propose a revision
           </button>
-          {needsRefresh && (
+          {needsRefresh && canCarryForward && (
             <button
               className="link"
               disabled={working}
