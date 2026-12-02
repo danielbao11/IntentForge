@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
-import type { Op, Proposal, Room, Source, Target } from "./types";
-import { label, money, shortTitle, term } from "./types";
+import type { Op, Proposal, Room, Source, Spec, Target } from "./types";
+import { label, money, questionChanges, shortTitle, term } from "./types";
 import { Icon, Notice, Status } from "./ui";
 export type Send = <T>(path: string, data: object) => Promise<T>;
 type Common = { room: Room; send: Send; busy: boolean };
@@ -765,71 +765,103 @@ export function History({
   send,
   done,
   target,
+  previewSpec,
+  thread,
 }: {
   room: Room;
   send: Send;
   done: (id: string) => void;
   target?: string;
+  previewSpec?: Spec;
+  thread: (id: string) => void;
 }) {
   const [restore, setRestore] = useState<number | null>(null),
     [reason, setReason] = useState("");
   const { run, working, error } = useFormAction();
+  const fieldId = target?.startsWith("field.") ? target.slice(6) : undefined;
+  const history = room.revisions.toReversed().flatMap((revision) => {
+    const parent = room.revisions.find((r) => r.head === revision.parentHead);
+    const change = fieldId
+      ? questionChanges(parent?.spec, revision.spec).find(
+          (c) => c.id === fieldId,
+        )
+      : undefined;
+    if (fieldId && !change) return [];
+    if (
+      target &&
+      !fieldId &&
+      parent &&
+      parent.spec[target as Target] === revision.spec[target as Target]
+    )
+      return [];
+    return [{ revision, change }];
+  });
+  const fieldName =
+    previewSpec?.fields.find((f) => f.id === fieldId)?.label ??
+    history[0]?.change?.label;
   return (
     <div className="stack">
       {target && (
         <p className="context-line">
-          Lineage for {label[target as Target] || target}
+          Lineage for {fieldName || label[target as Target] || target}
         </p>
       )}
-      {room.revisions
-        .toReversed()
-        .filter((r, _i) => {
-          if (!target) return true;
-          const p = room.revisions.find((x) => x.head === r.parentHead);
-          return (
-            !p ||
-            r.head === r.parentHead ||
-            p.spec[target as Target] !== r.spec[target as Target]
-          );
-        })
-        .map((r) => (
-          <article key={r.head} className="revision">
-            <div className="spread">
-              <b>Revision {r.head}</b>
-              {r.head === room.head && (
-                <Status tone="good">Accepted head</Status>
-              )}
-            </div>
-            <h3>{r.summary || "Workshop configuration"}</h3>
-            <p>{r.rationale}</p>
+      {fieldId && !history.length && (
+        <p className="fine">This question has no accepted revision yet.</p>
+      )}
+      {history.map(({ revision: r, change }) => (
+        <article key={r.head} className="revision">
+          <div className="spread">
+            <b>Revision {r.head}</b>
+            {r.head === room.head && <Status tone="good">Accepted head</Status>}
+          </div>
+          <h3>{change?.action ?? (r.summary || "Workshop configuration")}</h3>
+          <p>{r.rationale}</p>
+          {change ? (
+            change.current && (
+              <p className="meta">{change.current.options.join(" · ")}</p>
+            )
+          ) : (
             <div className="meta">
               {r.spec.capacity} places · {r.spec.freePlaces} free ·{" "}
               {money(r.spec.priceCents)} tickets · {money(r.spec.expenseCents)}{" "}
               cost
             </div>
-            {r.proposalIds?.map((id) => {
-              const p = room.proposals.find((x) => x.id === id);
-              return (
-                p && (
-                  <p key={id} className="fine">
-                    {p.author.name} requested {shortTitle(p).toLowerCase()}.
-                  </p>
+          )}
+          {r.proposalIds?.map((id) => {
+            const p = room.proposals.find((x) => x.id === id);
+            return (
+              p &&
+              (fieldId ? (
+                (p.restoreHead !== undefined ||
+                  p.ops.some(
+                    (o) => o.op === "addField" && o.field.id === fieldId,
+                  )) && (
+                  <button key={id} className="link" onClick={() => thread(id)}>
+                    {p.author.name} · {shortTitle(p)}{" "}
+                    <Icon name="chev" size={12} />
+                  </button>
                 )
-              );
-            })}
-            {room.actor.role === "owner" && r.head !== room.head && (
-              <button
-                className="link"
-                onClick={() => {
-                  setRestore(r.head);
-                  setReason("");
-                }}
-              >
-                Preview restoration
-              </button>
-            )}
-          </article>
-        ))}
+              ) : (
+                <p key={id} className="fine">
+                  {p.author.name} requested {shortTitle(p).toLowerCase()}.
+                </p>
+              ))
+            );
+          })}
+          {room.actor.role === "owner" && r.head !== room.head && (
+            <button
+              className="link revision-restore"
+              onClick={() => {
+                setRestore(r.head);
+                setReason("");
+              }}
+            >
+              Preview restoration
+            </button>
+          )}
+        </article>
+      ))}
       {restore !== null && (
         <form
           className="stack"

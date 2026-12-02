@@ -54,6 +54,8 @@ The final specification and the everyday organizer’s workflow guided the form.
 
 ## Additional release repairs
 
+The **Experience level** history now follows the named question from preview to its requesting thread and source, then through acceptance and restoration. A historical answer links back to the field even after it leaves the form. In the first 1440 × 900 capture the request link and restoration link appeared to form a single action. Separating them onto two lines clarified their targets. Chromium 151 repeated the workflow with the corrected layout and retained the recorded **Advanced** answer. [Revised field history](screens/experience-field-history.png)
+
 A stored answer used to disappear from the records view when a restored configuration omitted its question. The renderer now reads the labels at each attendee’s creation revision and also shows current optional questions, using “Not provided” for absent answers.
 
 The client originally held retry keys in memory and discarded them after a 500 response. A tab now persists its opaque request key under a scoped payload digest before submitting. A lost response or readback failure retains that binding across reload. The key is cleared after authoritative readback, definitive rejection or room reset. These two edge cases have corresponding workflows in the repository browser suite.

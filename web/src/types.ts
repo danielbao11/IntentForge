@@ -4,6 +4,34 @@ import {
 } from "../../packages/semantic-engine/index.ts";
 import type { Spec, Field } from "../../packages/semantic-engine/types.ts";
 export type { Spec, Field } from "../../packages/semantic-engine/types.ts";
+export function questionChanges(before: Spec | undefined, after: Spec) {
+  const oldFields = before?.fields ?? [];
+  const ids = new Set([...oldFields, ...after.fields].map((field) => field.id));
+  return [...ids].flatMap((id) => {
+    const previous = oldFields.find((f) => f.id === id);
+    const current = after.fields.find((f) => f.id === id);
+    if (
+      previous &&
+      current &&
+      previous.label === current.label &&
+      previous.required === current.required &&
+      JSON.stringify(previous.options) === JSON.stringify(current.options)
+    )
+      return [];
+    return [
+      {
+        id,
+        label: (current ?? previous)!.label,
+        current,
+        action: !previous
+          ? "Added to form"
+          : !current
+            ? "Removed from form"
+            : "Question changed",
+      },
+    ];
+  });
+}
 export type Actor = {
   id: string;
   name: string;

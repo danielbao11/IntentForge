@@ -777,6 +777,7 @@ legend {
   line-height: 1.35;
 }
 .field > small,
+.question-label small,
 .field-sample b small {
   font-weight: 400;
   color: var(--muted);
@@ -1185,6 +1186,10 @@ blockquote {
 }
 .revision .link {
   margin-top: 6px;
+}
+.revision-restore {
+  display: flex;
+  width: fit-content;
 }
 .identifiers dd {
   background: var(--bench);

@@ -156,8 +156,23 @@ try {
     .click();
   await click(fresh, "Preview this request");
   await fresh.getByLabel(/Experience level/).waitFor();
+  await click(fresh, "Experience level Added to form");
+  await dialog.getByText("Lineage for Experience level").waitFor();
+  await dialog
+    .getByText("This question has no accepted revision yet.")
+    .waitFor();
+  await dialog
+    .getByRole("button", { name: /Organizer · .*experience/i })
+    .click();
+  await dialog.getByRole("button", { name: /Workshop brief/ }).click();
+  await dialog.getByText("Workshop brief", { exact: true }).first().waitFor();
+  await fresh.keyboard.press("Escape");
   await click(fresh, "Accept revision");
   await fresh.getByText("Revision 3 accepted.", { exact: false }).waitFor();
+  await click(fresh, "History for Experience level");
+  await dialog.getByRole("heading", { name: "Added to form" }).waitFor();
+  await dialog.getByText("Beginner · Some experience · Advanced").waitFor();
+  await fresh.keyboard.press("Escape");
   await register(fresh, "River Ellis", "Advanced");
   await fresh.reload();
   await fresh.getByRole("button", { name: /^Records 2/ }).click();
@@ -203,6 +218,24 @@ try {
       .innerText(),
     /Advanced/,
   );
+  await fresh
+    .locator(".record-list li")
+    .filter({ hasText: "River Ellis" })
+    .getByRole("button", { name: "Experience level history" })
+    .click();
+  const removal = dialog.locator(".revision").filter({ hasText: "Revision 4" });
+  await removal.getByRole("heading", { name: "Removed from form" }).waitFor();
+  await dialog
+    .locator(".revision")
+    .filter({ hasText: "Revision 3" })
+    .getByRole("heading", { name: "Added to form" })
+    .waitFor();
+  assert.equal(await dialog.locator(".revision").count(), 2);
+  if (process.env.INTENTFORGE_FIELD_LINEAGE_SCREEN)
+    await fresh.screenshot({
+      path: process.env.INTENTFORGE_FIELD_LINEAGE_SCREEN,
+    });
+  await fresh.keyboard.press("Escape");
   ok(
     "Historical answers remain visible when the accepted form drops a field through restoration",
   );
