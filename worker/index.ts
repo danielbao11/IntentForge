@@ -4,8 +4,8 @@ import { settings } from "../eval/language-context.mjs";
 import { frozenEvaluation } from "./frozen-evaluation.ts";
 import {
   bindingInput,
-  estimatedNeurons,
-  type OutputMode,
+  checkBindingInput,
+  attemptReservation,
 } from "./model-input.ts";
 import {
   createApp,
@@ -85,9 +85,7 @@ export class Gate extends DurableObject<Env> {
           this.store,
           String(b.room),
           String(b.actor),
-          path === "/reserve-frozen"
-            ? estimatedNeurons.json_object
-            : estimatedNeurons.json_schema,
+          attemptReservation,
         );
       else throw new Problem(404, "not_found", "Unknown admission action.");
       return json({ ok: true });
@@ -97,25 +95,17 @@ export class Gate extends DurableObject<Env> {
   }
 }
 const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-function modelProvider(
-  env: Env,
-  mode: OutputMode = "json_schema",
-): Provider | undefined {
+function modelProvider(env: Env): Provider | undefined {
   // Deployment intentionally has neither an AI binding nor this attestation by default.
   if (!env.AI || env.VERIFIED_FREE_AI !== "free-account-and-model-verified-v1")
     return undefined;
   const ai = env.AI;
   return {
     model,
-    checkInput(system, context, sourceIds) {
-      bindingInput(system, context, sourceIds, mode);
-    },
+    checkInput: checkBindingInput,
     async reserve(room, actor) {
       const answer = await globalGate(env).fetch(
-        internal(mode === "json_object" ? "reserve-frozen" : "reserve", {
-          room,
-          actor,
-        }),
+        internal("reserve", { room, actor }),
       );
       demand(
         answer.ok,
@@ -124,15 +114,19 @@ function modelProvider(
         "The inference reservation could not be made. Use the structured editor.",
       );
     },
-    async run(system, context, sourceIds) {
-      const payload = bindingInput(system, context, sourceIds, mode);
+    async run(system, context) {
+      const payload = bindingInput(system, context);
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
         const call = ai.run(model, payload);
         const result = await Promise.race([
           call,
           new Promise<never>((_, reject) => {
-            timer = setTimeout(() => reject(new Error("timeout")), 20000);
+            timer = setTimeout(
+              () =>
+                reject(new DOMException("Inference timed out", "TimeoutError")),
+              20000,
+            );
           }),
         ]);
         const raw = result as {
@@ -160,7 +154,7 @@ function modelProvider(
 
 export class FrozenEvaluation extends WorkerEntrypoint<Env> {
   async fetch(req: Request) {
-    const provider = modelProvider(this.env, "json_object");
+    const provider = modelProvider(this.env);
     return frozenEvaluation(req, provider && { ...provider, settings });
   }
 }

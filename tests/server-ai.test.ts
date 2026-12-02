@@ -212,11 +212,12 @@ test("unidentifiable, oversized or invalid source content is rejected before a r
   }
 });
 test("timeout keeps reservation and quota denial is replayable without another physical attempt", async () => {
-  const m = mock([Error("Timeout")]),
+  const m = mock([new DOMException("Deadline elapsed", "TimeoutError")]),
     t = await trial(m.provider);
   await t.room("interpret", { request: "Change the free allocation." });
   let s = (await t.room("state")).data;
   assert.equal(s.proposals.at(-1).inference.code, "provider_error");
+  assert.equal(s.proposals.at(-1).inference.attempts[0].reason, "timeout");
   assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
   const blocked = mock([[allowed]], 1),
     t2 = await trial(blocked.provider),
@@ -415,7 +416,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/4");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/5");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -788,4 +789,25 @@ test("oversize model input fails before reserving quota or counting a provider a
   assert.deepEqual(proposal.inference.attempts, []);
   assert.equal(proposal.status, "error");
   assert.equal(state.head, 1);
+});
+
+test("provider diagnostics store only a known failure class and retain the original reservation", async () => {
+  for (const [status, expected] of [
+    [403, "access_denied"],
+    [429, "rate_limited"],
+    [400, "request_rejected"],
+    [503, "upstream_failure"],
+    [0, "unclassified"],
+  ] as const) {
+    const marker = "private exception payload fixture";
+    const m = mock([Object.assign(new Error(marker), { status })]);
+    const t = await trial(m.provider);
+    await t.room("interpret", { request: "Change workshop capacity." });
+    const p = (await t.room("state")).data.proposals.at(-1);
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/5");
+    assert.equal(p.inference.attempts[0].reason, expected);
+    assert.ok(!JSON.stringify(p).includes(marker));
+    assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
+    assert.equal(p.ops.length, 0);
+  }
 });
