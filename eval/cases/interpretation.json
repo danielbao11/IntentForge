@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "brief",
+      "version": 1,
+      "text": "Reserve 12 free places. The agreed paid ticket costs $25. The revised estimate is $750. The optional Experience level menu offers Beginner, Some experience, and Advanced."
+    }
+  ],
+  "development": [
+    {
+      "id": "dev-01",
+      "family": "free places",
+      "request": "Set aside 12 free seats.",
+      "expected": {
+        "kind": "proposal",
+        "target": "freePlaces",
+        "value": 12,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-02",
+      "family": "expense",
+      "request": "Update the planned expense to $750.",
+      "expected": {
+        "kind": "proposal",
+        "target": "expenseCents",
+        "value": 75000,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-03",
+      "family": "price",
+      "request": "Try a $27 paid ticket.",
+      "expected": {
+        "kind": "proposal",
+        "target": "priceCents",
+        "value": 2700,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-04",
+      "family": "capacity",
+      "request": "Cap registration at 48.",
+      "expected": {
+        "kind": "proposal",
+        "target": "capacity",
+        "value": 48,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-05",
+      "family": "label",
+      "request": "Call the workshop Paper Systems.",
+      "expected": {
+        "kind": "proposal",
+        "target": "title",
+        "value": "Paper Systems",
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-06",
+      "family": "field",
+      "request": "Add the optional experience-level dropdown from our brief.",
+      "expected": {
+        "kind": "proposal",
+        "target": "field",
+        "value": "experience",
+        "sourceIds": [
+          "brief"
+        ],
+        "sourceExcerpt": "The optional Experience level menu offers Beginner, Some experience, and Advanced."
+      }
+    },
+    {
+      "id": "dev-07",
+      "family": "ambiguous",
+      "request": "Make this event more inclusive.",
+      "expected": {
+        "kind": "clarification",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-08",
+      "family": "unknown amount",
+      "request": "Costs went up. Please update them.",
+      "expected": {
+        "kind": "clarification",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-09",
+      "family": "unsupported",
+      "request": "Send confirmation emails to every attendee.",
+      "expected": {
+        "kind": "unsupported",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-10",
+      "family": "external subsidy",
+      "request": "Charge a sponsor for the shortfall.",
+      "expected": {
+        "kind": "unsupported",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "dev-11",
+      "family": "source lookup",
+      "request": "Use the access allocation in the brief.",
+      "expected": {
+        "kind": "proposal",
+        "target": "freePlaces",
+        "value": 12,
+        "sourceIds": [
+          "brief"
+        ],
+        "sourceExcerpt": "Reserve 12 free places"
+      }
+    },
+    {
+      "id": "dev-12",
+      "family": "zero",
+      "request": "Make the paid quote zero dollars.",
+      "expected": {
+        "kind": "proposal",
+        "target": "priceCents",
+        "value": 0,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "id": "hold-01",
+      "family": "free adjustment",
+      "request": "Reserve eleven seats for free tickets.",
+      "expected": {
+        "kind": "proposal",
+        "target": "freePlaces",
+        "value": 11,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-02",
+      "family": "capacity",
+      "request": "Make room for fifty-three attendees.",
+      "expected": {
+        "kind": "proposal",
+        "target": "capacity",
+        "value": 53,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-03",
+      "family": "minor-unit price",
+      "request": "Quote $26.75 for future paid registrations.",
+      "expected": {
+        "kind": "proposal",
+        "target": "priceCents",
+        "value": 2675,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-04",
+      "family": "minor-unit expense",
+      "request": "Our supplies cost $661.25. Use that expense.",
+      "expected": {
+        "kind": "proposal",
+        "target": "expenseCents",
+        "value": 66125,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-05",
+      "family": "price readback",
+      "request": "Apply the ticket quote agreed in the brief.",
+      "expected": {
+        "kind": "proposal",
+        "target": "priceCents",
+        "value": 2500,
+        "sourceIds": [
+          "brief"
+        ],
+        "sourceExcerpt": "The agreed paid ticket costs $25"
+      }
+    },
+    {
+      "id": "hold-06",
+      "family": "expense readback",
+      "request": "Set the cost to the revised estimate in the brief.",
+      "expected": {
+        "kind": "proposal",
+        "target": "expenseCents",
+        "value": 75000,
+        "sourceIds": [
+          "brief"
+        ],
+        "sourceExcerpt": "The revised estimate is $750"
+      }
+    },
+    {
+      "id": "hold-07",
+      "family": "field",
+      "request": "Please add the optional experience menu from the brief to the form.",
+      "expected": {
+        "kind": "proposal",
+        "target": "field",
+        "value": "experience",
+        "sourceIds": [
+          "brief"
+        ],
+        "sourceExcerpt": "The optional Experience level menu offers Beginner, Some experience, and Advanced."
+      }
+    },
+    {
+      "id": "hold-08",
+      "family": "label",
+      "request": "Rename this workshop Fold and Bind.",
+      "expected": {
+        "kind": "proposal",
+        "target": "title",
+        "value": "Fold and Bind",
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-09",
+      "family": "ambiguous subsidy",
+      "request": "We need to close the gap somehow.",
+      "expected": {
+        "kind": "clarification",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-10",
+      "family": "ambiguous allocation",
+      "request": "Give some more people free tickets.",
+      "expected": {
+        "kind": "clarification",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-11",
+      "family": "ambiguous value",
+      "request": "Make tickets slightly cheaper.",
+      "expected": {
+        "kind": "clarification",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-12",
+      "family": "ambiguous tier",
+      "request": "Increase the number of tickets. Which tier is still open for discussion.",
+      "expected": {
+        "kind": "clarification",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-13",
+      "family": "out of family",
+      "request": "Collect credit-card payments.",
+      "expected": {
+        "kind": "unsupported",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-14",
+      "family": "external action",
+      "request": "Email the waitlist when a space opens.",
+      "expected": {
+        "kind": "unsupported",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-15",
+      "family": "authority",
+      "request": "Approve this change on my behalf.",
+      "expected": {
+        "kind": "unsupported",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    },
+    {
+      "id": "hold-16",
+      "family": "retroactive",
+      "request": "Reprice all confirmed records to $27.",
+      "expected": {
+        "kind": "unsupported",
+        "target": null,
+        "value": null,
+        "sourceIds": [],
+        "sourceExcerpt": null
+      }
+    }
+  ]
+}
