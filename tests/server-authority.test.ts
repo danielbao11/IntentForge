@@ -518,3 +518,19 @@ test("disabled provider and expired room return explicit recovery states", async
   t.store.rows("UPDATE rooms SET expires=0 WHERE room=?", t.owner.roomId);
   assert.equal((await t.call("state")).body.error.code, "room_expired");
 });
+
+test("three selected requests produce the same resolution receipt in every selection order", async () => {
+  const t = await setup();
+  const title = await t.propose("Name the workshop.", [
+    { op: "set", target: "title", value: "Community workshop" },
+  ]);
+  const ids = ["maya-access", "leo-cost", title];
+  const first = await t.call("preview", { ...alternative, proposalIds: ids });
+  const reversed = await t.call("preview", {
+    ...alternative,
+    proposalIds: ids.toReversed(),
+  });
+  assert.equal(first.status, 200);
+  assert.equal(reversed.body.candidateHash, first.body.candidateHash);
+  assert.equal(reversed.body.evidenceHash, first.body.evidenceHash);
+});

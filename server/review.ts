@@ -30,7 +30,7 @@ export function prepare(s: State, selection: ReviewSelection) {
     "invalid_selection",
     "Select one to three distinct requests.",
   );
-  const items = proposalIds.map((key) => {
+  const items = [...proposalIds].sort().map((key) => {
     const p = s.proposals.find((x) => x.id === key);
     demand(p, 404, "proposal_missing", "This proposal was not found.");
     demand(
