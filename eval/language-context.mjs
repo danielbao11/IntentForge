@@ -1,0 +1,68 @@
+import { interpret, PROMPT_REVISION } from "../server/ai.ts";
+import {
+  defaultSpec,
+  initialRules,
+} from "../packages/semantic-engine/index.ts";
+import manifest from "./cases/interpretation.json" with { type: "json" };
+export { manifest };
+export const rows = [...manifest.development, ...manifest.holdout];
+export const arms = ["shared-brief", "request-only"];
+export const settings = Object.freeze({
+  temperature: 0,
+  maxOutputTokens: 512,
+  responseFormat: "json_object",
+});
+export function matchingSettings(actual) {
+  return (
+    actual &&
+    Object.entries(settings).every(([key, value]) => actual[key] === value)
+  );
+}
+export function languageContext(row, arm) {
+  if (!arms.includes(arm)) throw Error("Unknown interpretation arm.");
+  const sources = [{ id: "request", version: 1, text: row.request }];
+  if (arm === "shared-brief")
+    sources.push(...structuredClone(manifest.sources));
+  return {
+    requestId: row.id,
+    request: row.request,
+    role: "editor",
+    head: 1,
+    data: {
+      dataVersion: 0,
+      paidConfirmed: 0,
+      freeConfirmed: 0,
+      paidQuotedCents: 0,
+    },
+    spec: defaultSpec(),
+    rules: arm === "shared-brief" ? initialRules() : {},
+    sources,
+    thread: [],
+  };
+}
+export async function runLanguageCase(provider, room, session, id, arm) {
+  const row = rows.find((x) => x.id === id);
+  if (
+    !row ||
+    !provider ||
+    typeof provider.reserve !== "function" ||
+    !provider.model ||
+    !matchingSettings(provider.settings)
+  )
+    throw Error("A verified budgeted provider and manifest case are required.");
+  const outcome = await interpret(
+    provider,
+    room,
+    session,
+    languageContext(row, arm),
+  );
+  return {
+    id,
+    arm,
+    model: provider.model,
+    settings,
+    promptRevision: PROMPT_REVISION,
+    ...outcome,
+  };
+}
+export const pinnedCases = Object.freeze(["hold-06", "hold-10"]);

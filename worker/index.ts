@@ -1,5 +1,7 @@
 /// <reference types="@cloudflare/workers-types" />
-import { DurableObject } from "cloudflare:workers";
+import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
+import { settings } from "../eval/language-context.mjs";
+import { frozenEvaluation } from "./frozen-evaluation.ts";
 import {
   createApp,
   createRoom,
@@ -83,13 +85,16 @@ export class Gate extends DurableObject<Env> {
   }
 }
 const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-function modelProvider(env: Env): Provider | undefined {
+function modelProvider(
+  env: Env,
+): (Provider & { settings: typeof settings }) | undefined {
   // Deployment intentionally has neither an AI binding nor this attestation by default.
   if (!env.AI || env.VERIFIED_FREE_AI !== "free-account-and-model-verified-v1")
     return undefined;
   const ai = env.AI;
   return {
     model,
+    settings,
     async reserve(room, actor) {
       const answer = await globalGate(env).fetch(
         internal("reserve", { room, actor }),
@@ -115,9 +120,9 @@ function modelProvider(env: Env): Provider | undefined {
             { role: "system", content: system },
             { role: "user", content: context },
           ],
-          max_tokens: 512,
-          temperature: 0,
-          response_format: { type: "json_object" },
+          max_tokens: settings.maxOutputTokens,
+          temperature: settings.temperature,
+          response_format: { type: settings.responseFormat },
         });
         const result = await Promise.race([
           call,
@@ -146,6 +151,12 @@ function modelProvider(env: Env): Provider | undefined {
       }
     },
   };
+}
+
+export class FrozenEvaluation extends WorkerEntrypoint<Env> {
+  async fetch(req: Request) {
+    return frozenEvaluation(req, modelProvider(this.env));
+  }
 }
 
 type SocketIdentity = { room: string; actorId: string };
