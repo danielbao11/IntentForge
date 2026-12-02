@@ -60,7 +60,7 @@ export type Proposal = {
   restoreHead?: number;
   sourceVersions: Record<string, number>;
   anchors?: { sourceId: string; quote: string }[];
-  inference?: { choices?: string[] };
+  inference?: { choices?: string[]; attempts?: { readback?: string }[] };
   rationale?: string;
   createdAt: number;
 };

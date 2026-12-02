@@ -347,6 +347,13 @@ export function Thread({
       {p.interpretation && p.interpretation !== p.request && (
         <p>{p.interpretation}</p>
       )}
+      {p.ops.length > 0 &&
+        p.inference?.attempts?.some((attempt) => attempt.readback) && (
+          <p className="fine">
+            The live model selected this reading of the quoted source. The
+            workshop supplied the typed edit.
+          </p>
+        )}
       <Status
         tone={
           p.status === "rejected" ? "bad" : p.ops.length ? "neutral" : "warn"

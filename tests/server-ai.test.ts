@@ -416,7 +416,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/5");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/6");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -804,10 +804,92 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/5");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/6");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
     assert.equal(p.ops.length, 0);
   }
+});
+
+test("live source selection creates an attributed pending proposal and no autonomous application", async () => {
+  const client = mock([]);
+  let seenCalls = 0;
+  client.provider.supportsReadbacks = true;
+  client.provider.run = async (_system, body) => {
+    const wire = JSON.parse(body);
+    assert.equal(wire.readings.length, 1);
+    assert.equal(wire.readings[0].sourceId, "access-note");
+    assert.ok(wire.readings[0].quote.includes("12 free places"));
+    seenCalls++;
+    return { text: JSON.stringify({ choice: wire.readings[0].id }) };
+  };
+  const r = await trial(client.provider);
+  const result = await r.room(
+    "interpret",
+    { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
+    r.editor,
+  );
+  const { data } = await r.room("state");
+  const p = data.proposals.find((x: any) => x.id === result.data.proposalId);
+  assert.equal(seenCalls, 1);
+  assert.equal(client.counts().reservations, 1);
+  assert.equal(p.status, "pending");
+  assert.equal(p.author.role, "editor");
+  assert.equal(p.mode, "live");
+  assert.equal(p.inference.attempts[0].readback, "R1");
+  assert.deepEqual(p.ops, [{ op: "set", target: "freePlaces", value: 12 }]);
+  assert.equal(p.anchors[0].sourceId, "access-note");
+  assert.equal(data.head, 1);
+  r.store.close();
+});
+
+test("an unlisted reading, added authority, or an interpreter abstention cannot create a numeric edit", async () => {
+  for (const [reply, status] of [
+    [{ choice: "R99" }, "error"],
+    [{ choice: "R1", approve: true }, "error"],
+    [{ choice: "clarify" }, "clarification"],
+    [{ choice: "other" }, "clarification"],
+    [{ choice: "unsupported" }, "unsupported"],
+  ] as const) {
+    const client = mock([reply]);
+    client.provider.supportsReadbacks = true;
+    const r = await trial(client.provider);
+    const result = await r.room(
+      "interpret",
+      { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
+      r.editor,
+    );
+    const { data } = await r.room("state");
+    const p = data.proposals.find((x: any) => x.id === result.data.proposalId);
+    assert.equal(p.status, status);
+    assert.equal(data.head, 1);
+    assert.deepEqual(p.ops, []);
+    assert.deepEqual(client.counts(), { attempts: 1, reservations: 1 });
+    r.store.close();
+  }
+});
+
+test("a model selection among alternative quantities still needs a contributor's decision", async () => {
+  const client = mock([{ choice: "R2" }]);
+  client.provider.supportsReadbacks = true;
+  const r = await trial(client.provider);
+  await r.room("source", {
+    id: "access-note",
+    title: "Space planning",
+    version: 1,
+    text: "Reserve 7 or 9 free seats.",
+  });
+  const submitted = await r.room(
+    "interpret",
+    { request: "Reserve 7 or 9 free seats.", sourceIds: ["access-note"] },
+    r.editor,
+  );
+  const { data } = await r.room("state");
+  const p = data.proposals.find((x: any) => x.id === submitted.data.proposalId);
+  assert.equal(p.status, "clarification");
+  assert.equal(p.inference.choices.length, 2);
+  assert.deepEqual(p.ops, []);
+  assert.equal(data.head, 1);
+  r.store.close();
 });

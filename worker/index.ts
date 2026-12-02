@@ -102,6 +102,7 @@ function modelProvider(env: Env): Provider | undefined {
   const ai = env.AI;
   return {
     model,
+    supportsReadbacks: true,
     checkInput: checkBindingInput,
     async reserve(room, actor) {
       const answer = await globalGate(env).fetch(
