@@ -110,7 +110,7 @@ test("strict model contracts require bounded operations, exact quotes and source
   );
 });
 test("one separately reserved repair; malformed output never becomes an accepted edit", async () => {
-  const m = mock(["bad json", allowed]);
+  const m = mock([[allowed], allowed]);
   const t = await trial(m.provider);
   const r = await t.room(
     "interpret",
@@ -128,7 +128,7 @@ test("one separately reserved repair; malformed output never becomes an accepted
   assert.equal(p.author.name, "Example Editor");
   assert.equal(s.head, 1);
   assert.deepEqual(m.counts(), { attempts: 2, reservations: 2 });
-  const bad = mock(["bad", "bad"]),
+  const bad = mock([[allowed], "bad"]),
     t2 = await trial(bad.provider);
   const result = await t2.room("interpret", {
     request: "Reserve 12 free places.",
@@ -141,6 +141,68 @@ test("one separately reserved repair; malformed output never becomes an accepted
   assert.equal(s2.head, 1);
   assert.deepEqual(bad.counts(), { attempts: 2, reservations: 2 });
 });
+test("repair carries the bounded original and diagnostic; changing any semantic field is rejected", async () => {
+  const malformed = JSON.stringify({ ...allowed, ops: allowed.ops[0] });
+  for (const changed of [
+    { ...allowed, ops: [{ op: "set", target: "freePlaces", value: 14 }] },
+    {
+      ...allowed,
+      interpretation: "Change the allocation to anything suitable.",
+    },
+    { ...allowed, refs: [{ sourceId: "brief", quote: "40 places" }] },
+    { kind: "clarification", question: "How many seats?", choices: [] },
+  ]) {
+    const messages: { system: string; body: string }[] = [];
+    let reservations = 0;
+    const provider: Provider = {
+      model: "synthetic:structure-repair",
+      async reserve() {
+        reservations++;
+      },
+      async run(system, body) {
+        messages.push({ system, body });
+        return {
+          text: messages.length === 1 ? malformed : JSON.stringify(changed),
+        };
+      },
+    };
+    const t = await trial(provider);
+    const response = await t.room("interpret", {
+      request: "Reserve twelve free places.",
+    });
+    const state = (await t.room("state")).data,
+      p = state.proposals.find((p: any) => p.id === response.data.proposalId);
+    assert.equal(state.head, 1);
+    assert.equal(p.status, "error");
+    assert.match(p.interpretation, /structure repair changed/);
+    assert.equal(messages.length, 2);
+    assert.equal(reservations, 2);
+    const repair = JSON.parse(messages[1].body);
+    assert.equal(repair.malformedOutput, malformed);
+    assert.match(repair.failureReason, /operation count/);
+    assert.match(messages[1].system, /untrusted data/);
+    assert.ok(Buffer.byteLength(messages[1].system + messages[1].body) <= 2700);
+  }
+});
+test("unidentifiable, oversized or invalid source content is rejected before a repair reservation", async () => {
+  for (const text of [
+    "no identifiable interpretation",
+    JSON.stringify([allowed]) + " ".repeat(1800),
+    JSON.stringify({
+      ...allowed,
+      refs: [{ sourceId: "absent", quote: "8 free places" }],
+    }),
+    JSON.stringify({ ...allowed, approved: true }),
+  ]) {
+    const m = mock([text, allowed]),
+      t = await trial(m.provider);
+    await t.room("interpret", { request: "Reserve twelve free places." });
+    const p = (await t.room("state")).data.proposals.at(-1);
+    assert.equal(p.status, "error");
+    assert.ok(p.inference.attempts[0].reason);
+    assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
+  }
+});
 test("timeout keeps reservation and quota denial is replayable without another physical attempt", async () => {
   const m = mock([Error("Timeout")]),
     t = await trial(m.provider);
@@ -148,7 +210,7 @@ test("timeout keeps reservation and quota denial is replayable without another p
   let s = (await t.room("state")).data;
   assert.equal(s.proposals.at(-1).inference.code, "provider_error");
   assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
-  const blocked = mock(["invalid"], 1),
+  const blocked = mock([[allowed]], 1),
     t2 = await trial(blocked.provider),
     k = crypto.randomUUID(),
     req = { request: "Change the allocation." };

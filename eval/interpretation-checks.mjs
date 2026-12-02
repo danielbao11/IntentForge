@@ -34,18 +34,15 @@ export async function protocolChecks() {
     ["typed-edit", [proposal], 1, "proposal"],
     ["clarification", [question], 1, "clarification"],
     ["unsupported", [unsupported], 1, "unsupported"],
-    ["repair-invalid-reference", [badRef, proposal], 2, "proposal"],
-    ["reject-invalid-reference", [badRef, badRef], 2, "invalid_model_output"],
+    ["repair-singleton-wrapper", [[proposal], proposal], 2, "proposal"],
+    ["reject-invalid-reference", [badRef], 1, "invalid_model_output"],
     [
       "extra-authority-field",
-      [
-        { ...proposal, approved: true },
-        { ...proposal, approved: true },
-      ],
-      2,
+      [{ ...proposal, approved: true }],
+      1,
       "invalid_model_output",
     ],
-    ["quota-denies-repair", [badRef, proposal], 1, "quota_exhausted"],
+    ["quota-denies-repair", [[proposal], proposal], 1, "quota_exhausted"],
     ["timeout", ["timeout"], 1, "provider_error"],
   ];
   const results = [];
