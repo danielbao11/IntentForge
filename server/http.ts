@@ -1,0 +1,596 @@
+import {
+  canonical,
+  InvalidCandidate,
+} from "../packages/semantic-engine/index.ts";
+import {
+  type Store,
+  Problem,
+  demand,
+  hash,
+  id,
+  secret,
+  derived,
+  now,
+  charge,
+  purge,
+} from "./store.ts";
+import {
+  type Actor,
+  type State,
+  type Proposal,
+  load,
+  save,
+  seed,
+  emit,
+  versions,
+  fingerprint,
+  source,
+} from "./model.ts";
+import {
+  command,
+  selection,
+  selKeys,
+  keys,
+  txt,
+  strings,
+  canWrite,
+  lookup,
+  type Body,
+} from "./commands.ts";
+import { prepare, exportReview } from "./review.ts";
+import {
+  freezeContext,
+  interpret,
+  PROMPT_REVISION,
+  type Provider,
+} from "./ai.ts";
+
+export interface Options {
+  mode?: "local" | "hosted";
+  provider?: Provider;
+  onChange?: (room: string, seq: number) => void;
+  audit?: (entry: {
+    requestId: string;
+    action: string;
+    status: number;
+    latencyMs: number;
+  }) => void;
+  beforeCommit?: () => void;
+  afterCommit?: () => void; // injection points for local durability tests only
+}
+export function json(value: unknown, status = 200) {
+  return Response.json(value, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+    },
+  });
+}
+export function failure(e: unknown) {
+  if (e instanceof Problem)
+    return json({ error: { code: e.code, message: e.message } }, e.status);
+  if (e instanceof InvalidCandidate)
+    return json(
+      { error: { code: "invalid_proposal", message: e.message } },
+      422,
+    );
+  return json(
+    {
+      error: {
+        code: "internal_error",
+        message:
+          "The room could not complete this action. Retry with the same request key.",
+      },
+    },
+    500,
+  );
+}
+export function originCheck(req: Request) {
+  const origin = req.headers.get("Origin");
+  demand(
+    !origin || origin === new URL(req.url).origin,
+    403,
+    "invalid_origin",
+    "Use this room from its own origin.",
+  );
+}
+function guard(value: unknown, depth = 0) {
+  demand(
+    depth <= 12,
+    422,
+    "invalid_input",
+    "The request is nested too deeply.",
+  );
+  if (value && typeof value === "object")
+    for (const [k, v] of Object.entries(value)) {
+      demand(
+        !["constructor", "prototype", "__proto__"].includes(k),
+        422,
+        "invalid_input",
+        "Unsupported object key.",
+      );
+      guard(v, depth + 1);
+    }
+}
+export async function readBody(req: Request): Promise<Body> {
+  demand(
+    req.headers.get("content-type")?.split(";")[0] === "application/json",
+    415,
+    "content_type",
+    "Send JSON request data.",
+  );
+  demand(
+    Number(req.headers.get("content-length") ?? 0) <= 16384,
+    413,
+    "body_too_large",
+    "This request exceeds 16 KiB.",
+  );
+  const reader = req.body?.getReader();
+  let length = 0;
+  const chunks: Uint8Array[] = [];
+  if (reader)
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      length += value.byteLength;
+      if (length > 16384) {
+        await reader.cancel();
+        throw new Problem(
+          413,
+          "body_too_large",
+          "This request exceeds 16 KiB.",
+        );
+      }
+      chunks.push(value);
+    }
+  let data;
+  try {
+    data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new Problem(400, "invalid_json", "Supply a JSON object.");
+  }
+  demand(
+    data && typeof data === "object" && !Array.isArray(data),
+    422,
+    "invalid_input",
+    "Supply a JSON object.",
+  );
+  guard(data);
+  return data;
+}
+export function authenticated(store: Store, room: string, token: string) {
+  demand(
+    /^[A-Za-z0-9_-]{43}$/.test(token),
+    401,
+    "unauthorized",
+    "A scoped room session is required.",
+  );
+  const s = load(store, room);
+  const session = s.sessions.find((x) => x.hash === hash(token));
+  demand(
+    session,
+    403,
+    "permission_denied",
+    "This session does not have access to this room.",
+  );
+  return { s, actor: session.actor };
+}
+function stateView(s: State, actor: Actor, options: Options) {
+  const { sessions, invites, approvals, ...state } = s;
+  return {
+    ...state,
+    actor,
+    mode: options.mode ?? "local",
+    ai: {
+      available: !!options.provider,
+      reason: options.provider
+        ? "Verified free binding enabled."
+        : "Live inference is unavailable. Curated and structured edits use the real checker.",
+    },
+    approvals: approvals.map((a) => ({
+      id: a.id,
+      actor: a.actor,
+      time: a.time,
+      candidateHash: a.candidateHash,
+      evidenceHash: a.evidenceHash,
+      applied: a.applied,
+    })),
+    ...(actor.role === "owner"
+      ? {
+          access: [
+            ...sessions.map((x) => x.actor),
+            ...invites.map(({ id, role, name, expiresAt }) => ({
+              id,
+              role,
+              name,
+              expiresAt,
+            })),
+          ],
+        }
+      : {}),
+  };
+}
+export function createRoom(store: Store, roomId: string = id()) {
+  const token = secret();
+  store.transaction(() => {
+    demand(
+      !store.rows("SELECT room FROM rooms WHERE room=?", roomId).length,
+      409,
+      "duplicate_room",
+      "Choose a new room identifier.",
+    );
+    seed(store, roomId, token);
+  });
+  return { roomId, token };
+}
+export function limitCreation(store: Store, peer: string) {
+  const day = new Date().toISOString().slice(0, 10),
+    exp = Date.parse(day + "T00:00:00Z") + 86400000;
+  store.transaction(() => {
+    charge(store, "create/all/" + day, 500, exp);
+    charge(store, "create/" + hash(peer) + "/" + day, 64, exp);
+  });
+}
+export function joinRoom(store: Store, b: Body) {
+  keys(b, ["code"]);
+  const code = txt(b.code, "Invite code", 120);
+  const [roomId, cap] = code.split(".");
+  demand(
+    /^[a-f0-9-]{36}\.[A-Za-z0-9_-]{43}$/.test(code),
+    403,
+    "invalid_invite",
+    "The invitation is invalid, expired or already used.",
+  );
+  return store.transaction(() => {
+    const s = load(store, roomId),
+      invite = s.invites.find(
+        (x) => x.hash === hash(cap) && x.expiresAt > now(),
+      );
+    demand(
+      invite,
+      403,
+      "invalid_invite",
+      "The invitation is invalid, expired or already used.",
+    );
+    demand(
+      s.sessions.length < 16,
+      429,
+      "room_full",
+      "This room has reached its session limit.",
+    );
+    s.invites = s.invites.filter((x) => x !== invite);
+    const actor = { id: id(), name: invite.name, role: invite.role },
+      token = secret();
+    s.sessions.push({ hash: hash(token), actor });
+    emit(store, s, "session.joined", { actor });
+    save(store, s);
+    return { roomId, token };
+  });
+}
+
+export function createApp(store: Store, options: Options = {}) {
+  async function handle(req: Request, peer = "loopback") {
+    originCheck(req);
+    const url = new URL(req.url);
+    if (req.method === "POST" && url.pathname === "/api/rooms") {
+      keys(await readBody(req), []);
+      purge(store);
+      limitCreation(store, peer);
+      return json(createRoom(store), 201);
+    }
+    if (req.method === "POST" && url.pathname === "/api/join") {
+      const result = joinRoom(store, await readBody(req));
+      options.onChange?.(result.roomId, load(store, result.roomId).seq);
+      return json(result);
+    }
+    const path = /^\/api\/rooms\/([a-f0-9-]{36})\/([a-z]+)$/.exec(url.pathname);
+    demand(path, 404, "not_found", "Unknown room endpoint.");
+    const [, room, route] = path;
+    const token =
+      req.headers.get("Authorization")?.replace(/^Bearer /, "") ?? "";
+    const { s, actor } = authenticated(store, room, token);
+    if (req.method === "GET" && route === "state")
+      return json(stateView(s, actor, options));
+    if (req.method === "GET" && route === "receipt") {
+      const approval = s.approvals.find(
+        (a) => a.id === url.searchParams.get("id"),
+      );
+      demand(
+        approval,
+        404,
+        "approval_missing",
+        "This review receipt does not exist in the room.",
+      );
+      return json(approval);
+    }
+    if (req.method === "GET" && route === "events") {
+      const after = Number(url.searchParams.get("after") ?? 0);
+      demand(
+        Number.isSafeInteger(after) && after >= 0 && after <= s.seq,
+        409,
+        "resync_required",
+        "Fetch an authoritative snapshot to resume.",
+      );
+      const events = store
+        .rows(
+          "SELECT event FROM events WHERE room=? AND seq>? ORDER BY seq LIMIT 200",
+          room,
+          after,
+        )
+        .map((x) => JSON.parse(String(x.event)));
+      return json({
+        events,
+        seq: s.seq,
+        more: (events.at(-1)?.seq ?? after) < s.seq,
+      });
+    }
+    demand(
+      req.method === "POST",
+      405,
+      "method_not_allowed",
+      "Use a supported request method.",
+    );
+    const b = await readBody(req);
+    if (route === "preview" || route === "export") {
+      const live = authenticated(store, room, token).s;
+      keys(b, selKeys);
+      const selected = selection(b);
+      return json(
+        route === "preview"
+          ? prepare(live, selected).view
+          : exportReview(live, selected),
+      );
+    }
+    const key = req.headers.get("Idempotency-Key");
+    demand(
+      key && /^[a-zA-Z0-9_-]{8,96}$/.test(key),
+      400,
+      "key_required",
+      "Supply a unique idempotency key for this change.",
+    );
+    const payload = hash(canonical({ route, b })),
+      provider = options.provider;
+    let inference:
+      | { context: ReturnType<typeof freezeContext>; pid: string }
+      | undefined;
+    let seq: number | undefined;
+    let response = store.transaction(() => {
+      const { s, actor } = authenticated(store, room, token);
+      canWrite(actor);
+      const old = store.rows(
+        "SELECT payload,response FROM retries WHERE room=? AND actor=? AND k=?",
+        room,
+        actor.id,
+        key,
+      )[0];
+      if (old) {
+        demand(
+          old.payload === payload,
+          409,
+          "key_reused",
+          "This request key already identifies different content.",
+        );
+        return JSON.parse(String(old.response));
+      }
+      demand(
+        s.seq < 1000,
+        429,
+        "room_full",
+        "The room has reached its event limit. Open a fresh workshop.",
+      );
+      const minute = Math.floor(now() / 60000);
+      charge(store, "writes/" + room + "/" + minute, 100, (minute + 1) * 60000);
+      let out;
+      if (route === "interpret") {
+        demand(
+          provider,
+          503,
+          "ai_unavailable",
+          "Live inference is unavailable. Use a curated or structured proposal.",
+        );
+        keys(b, ["request", "sourceIds", "parentId"]);
+        const request = txt(b.request, "Request", 800),
+          src = b.sourceIds === undefined ? ["brief"] : strings(b.sourceIds, 3);
+        demand(
+          src.length > 0 && s.proposals.length < 96,
+          422,
+          "invalid_input",
+          "Choose at least one source in a room with space for a request.",
+        );
+        const parent =
+          b.parentId === undefined ? undefined : lookup(s, b.parentId);
+        if (parent)
+          demand(
+            (actor.role === "owner" || parent.author.id === actor.id) &&
+              !["applied", "rejected", "superseded"].includes(parent.status),
+            403,
+            "permission_denied",
+            "Choose your own open request to revise.",
+          );
+        const requestSource = source(
+          "request-" + id(),
+          1,
+          "Original request",
+          request,
+        );
+        s.sources.push(requestSource);
+        s.sourceHistory.push(requestSource);
+        src.push(requestSource.id);
+        const sourceVersions = versions(s, src),
+          selected = s.sources.filter((x) =>
+            Object.hasOwn(sourceVersions, x.id),
+          );
+        const context = freezeContext(s, actor, request, selected, parent?.id);
+        const p: Proposal = {
+          id: id(),
+          author: actor,
+          baseHead: s.head,
+          sourceIds: src,
+          sourceVersions,
+          ops: [],
+          request,
+          interpretation: "Awaiting the provider response.",
+          mode: "live",
+          status: "interpreting",
+          createdAt: now(),
+          ...(parent ? { parentId: parent.id } : {}),
+          inference: {
+            context,
+            model: provider.model,
+            promptRevision: PROMPT_REVISION,
+          },
+        };
+        s.proposals.push(p);
+        emit(store, s, "interpretation.started", { proposalId: p.id });
+        inference = { context, pid: p.id };
+        out = { proposalId: p.id };
+      } else out = command(store, s, actor, route, b, key, token);
+      save(store, s);
+      store.rows(
+        "INSERT INTO retries(room,actor,k,payload,response) VALUES(?,?,?,?,?)",
+        room,
+        actor.id,
+        key,
+        payload,
+        JSON.stringify(out),
+      );
+      options.beforeCommit?.();
+      seq = s.seq;
+      return out;
+    });
+    if (seq !== undefined) options.onChange?.(room, seq);
+    if (inference && provider) {
+      const { context, pid } = inference;
+      const result = await interpret(provider, room, actor.id, context);
+      store.transaction(() => {
+        const s = load(store, room),
+          p = lookup(s, pid),
+          out = result.output;
+        // Returning inference can only fill its own attributed draft.
+        p.inference = {
+          ...p.inference,
+          attempts: result.attempts,
+          code: result.code ?? null,
+        };
+        if (p.status !== "interpreting") {
+          p.inference.lateResult = out?.kind ?? "error";
+        } else if (!out) {
+          p.status = "error";
+          p.interpretation = result.reason ?? "The interpretation failed.";
+        } else if (out.kind === "proposal") {
+          p.ops = out.ops;
+          p.interpretation = out.interpretation;
+          p.anchors = out.refs;
+          p.status = "pending";
+          if (
+            !s.sessions.some((session) => session.actor.id === actor.id) ||
+            p.baseHead !== s.head ||
+            context.data.dataVersion !== s.dataVersion ||
+            fingerprint(p.sourceVersions) !==
+              fingerprint(versions(s, p.sourceIds))
+          )
+            p.status = "stale";
+          else
+            try {
+              prepare(s, { proposalIds: [p.id] });
+            } catch (e) {
+              p.status = "error";
+              p.interpretation =
+                e instanceof Error ? e.message : "Invalid proposal.";
+            }
+        } else {
+          p.status = out.kind;
+          p.interpretation =
+            out.kind === "clarification" ? out.question : out.reason;
+          if (out.kind === "clarification") p.inference.choices = out.choices;
+        }
+        const parent = p.parentId
+          ? s.proposals.find((x) => x.id === p.parentId)
+          : undefined;
+        if (
+          parent &&
+          !["applied", "rejected", "superseded"].includes(parent.status) &&
+          p.status === "pending"
+        )
+          parent.status = "superseded";
+        emit(store, s, "interpretation.completed", {
+          proposalId: pid,
+          status: p.status,
+        });
+        save(store, s);
+        seq = s.seq;
+        if (result.code === "quota_exhausted") {
+          const error = {
+            error: { code: "quota_exhausted", message: result.reason },
+            proposalId: pid,
+          };
+          store.rows(
+            "UPDATE retries SET response=? WHERE room=? AND actor=? AND k=?",
+            JSON.stringify(error),
+            room,
+            actor.id,
+            key,
+          );
+          response = error;
+        }
+      });
+      options.onChange?.(room, seq!);
+    }
+    if (route === "invite")
+      response = {
+        ...response,
+        code: room + "." + derived(token, "invite/" + room + "/" + key),
+      };
+    options.afterCommit?.();
+    return json(
+      response,
+      response?.error?.code === "quota_exhausted" ? 429 : 200,
+    );
+  }
+  return {
+    fetch: async (req: Request, peer?: string) => {
+      const start = performance.now(),
+        requestId = id();
+      let response;
+      try {
+        response = await handle(req, peer);
+      } catch (e) {
+        response = failure(e);
+      }
+      response.headers.set("X-Request-ID", requestId);
+      if (options.audit) {
+        const path = new URL(req.url).pathname.split("/").at(-1) ?? "";
+        const actions = [
+          "rooms",
+          "join",
+          "state",
+          "events",
+          "receipt",
+          "preview",
+          "export",
+          "interpret",
+          "register",
+          "propose",
+          "refresh",
+          "comment",
+          "reject",
+          "source",
+          "restore",
+          "approve",
+          "apply",
+          "invite",
+          "revoke",
+        ];
+        options.audit({
+          requestId,
+          action: actions.includes(path) ? path : "unknown",
+          status: response.status,
+          latencyMs: Math.round(performance.now() - start),
+        });
+      }
+      return response;
+    },
+  };
+}
