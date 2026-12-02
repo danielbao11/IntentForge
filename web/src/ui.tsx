@@ -92,6 +92,7 @@ export function Dialog({
     const d = ref.current;
     const prior = document.activeElement as HTMLElement;
     d?.showModal();
+    d?.querySelector<HTMLElement>("[data-dialog-focus]")?.focus();
     return () => {
       d?.close();
       if (prior?.isConnected) prior.focus();

@@ -4,6 +4,7 @@ import { createServer } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
+import { interpretationUI } from "./browser-interpretation.mjs";
 
 const listener = createServer();
 listener.listen(0, "127.0.0.1");
@@ -255,6 +256,10 @@ try {
   );
   ok(
     "Static guided route recomputes custom inputs and exports a portable witness without the API",
+  );
+  await interpretationUI(await page(), base);
+  ok(
+    "Pinned citations, read-only request sources and an editable keyboard clarification reply with zero provider calls",
   );
   assert.deepEqual(errors, []);
   console.log(

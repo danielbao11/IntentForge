@@ -31,6 +31,8 @@ export type Proposal = {
   parentId?: string;
   restoreHead?: number;
   sourceVersions: Record<string, number>;
+  anchors?: { sourceId: string; quote: string }[];
+  inference?: { choices?: string[] };
   rationale?: string;
   createdAt: number;
 };

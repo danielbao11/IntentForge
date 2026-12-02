@@ -14,6 +14,8 @@ The full workshop starts with 40 places, eight free seats, $25 paid tickets and 
 
 To challenge that result without installing anything, unzip the offline proof sheet and open `IntentForge-Proof-Sheet.html`. With the $27 replacement selected, enter four existing $25 bookings. Those bring in $100, and 24 remaining paid seats at $27 bring in $648. The candidate now falls $2 short of the $750 expense. In the full workshop this change to the booking evidence invalidates the earlier approval. [Download the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0/IntentForge-Offline-Demo.zip)
 
+For a short hands-on review with another organizer, use the three tasks covering the funding gap, a changed booking and an optional registration field. [Workshop usability script](docs/design/usability.md)
+
 ## Run the full workshop locally
 
 Use Node 24 and npm. Run these commands from the repository root.

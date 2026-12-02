@@ -26,6 +26,7 @@ type Sheet = {
     | "lineage";
   id?: string;
   version?: number;
+  reply?: string;
 } | null;
 type Surface = "app" | "requests" | "review";
 type Props = {
@@ -580,7 +581,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
         >
           {error && <Notice bad>{error}</Notice>}
           {sheet.kind === "new" && (
-            <Propose room={room} send={post} done={done} parent={chosen} />
+            <Propose
+              room={room}
+              send={post}
+              done={done}
+              parent={chosen}
+              reply={sheet.reply}
+            />
           )}
           {sheet.kind === "thread" && chosen && (
             <>
@@ -599,7 +606,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 p={chosen}
                 preview={(id) => preview({ proposalIds: [id] })}
                 source={(id) => source(id, chosen.sourceVersions[id])}
-                revise={() => open({ kind: "new", id: chosen.id })}
+                revise={(reply) => open({ kind: "new", id: chosen.id, reply })}
                 done={done}
               />
             </>

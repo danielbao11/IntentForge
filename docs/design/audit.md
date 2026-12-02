@@ -63,3 +63,11 @@ A second browser run used the production assets against a loopback Wrangler runt
 The stale-review recovery also exercised a fresh alternative after four earlier bookings. The original $27 terms now yielded a $2 gap. Selecting the displayed $28 price produced a $22 surplus. Other priorities can be reconsidered from the original pair, so one replacement cannot disappear underneath another.
 
 The [supporting reference index](supporting-references.md) records the rest of the supplied library. The static proof sheet also passed a file-based browser check with zero network requests and reproduced the −$2 changed-quote result.
+
+## Live interpretation controls
+
+A local Chrome 151 browser run used injected synthetic provider outputs with the production client and a disposable SQLite room. These images document UI behavior. The provider made zero network calls.
+
+* The [cited passage at 1440 × 900](screens/fixture-citation-desktop.png) links to version 1 of an allocation note while the shared source has reached version 2. The test opened the earlier text and checked that the original request could not be edited.
+* The [clarification at 390 × 844](screens/fixture-clarification-mobile.png) exposes two suggested replies. Pressing Enter on a choice opened an [editable revision](screens/fixture-reply-mobile.png), with the original request, question and linked source. Editing the reply sent zero commands. Only explicit submission reached the intercepted inference route, which received the edited text and the parent proposal ID.
+* The first keyboard check found focus on the dialog close control. Placing focus after the modal opens now puts the caret in the draft. The rerun also verified the source selector’s accessible name and checked for horizontal overflow. Visual inspection exposed a preview action on a stale cited proposal, so the thread now directs that state to refresh or revision.
