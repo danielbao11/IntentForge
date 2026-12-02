@@ -56,6 +56,14 @@ const rows = report.results
   .join("\n");
 
 const variables = {
+  latestMatches: "2 / 2",
+  latestSummary:
+    "Both source readings passed on the first call. Maya: 1.341 s, 332 input/7 output tokens. Leo: 0.536 s, 329/7. Neither request needed repair or contributor correction.",
+  latestWorkflow:
+    "Each live proposal left a $50 surplus. Together they produced a $50 shortfall while revision 1 remained in force. The simulated organizer approved a $27 ticket. Both live proposals took effect together at revision 2, with a $6 surplus.",
+  testedShort: "ecdcb98",
+  testedSource: "ecdcb98aab3a524f891d112ee102e75e1df43df5",
+  testCount: 58,
   reportStyle: await readFile(path.join(root, "eval/report.css"), "utf8"),
   rows,
   attempted: report.arms.reduce((n, a) => n + a.attemptedCases, 0),
@@ -76,7 +84,9 @@ const html = template.replace(/{{(\w+)}}/g, (_, key) => {
   return variables[key];
 });
 
-const output = path.join(root, "docs/evidence/IntentForge-Evaluation-v1.0.pdf");
+const output = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.join(root, "docs/evidence/IntentForge-Evaluation-v1.0.pdf");
 const scratch = await mkdtemp(path.join(os.tmpdir(), "intentforge-report-"));
 try {
   const appendix = path.join(scratch, "hosted.pdf");
@@ -90,14 +100,17 @@ try {
     await page.route(/^https?:/, (route) => route.abort());
     await page.emulateMedia({ media: "print" });
     await page.setContent(html);
-    const gap = await page
+    const gaps = await page
       .locator("footer")
-      .evaluate(
-        (footer) =>
-          footer.getBoundingClientRect().top -
-          footer.previousElementSibling.getBoundingClientRect().bottom,
+      .evaluateAll((footers) =>
+        footers.map(
+          (footer) =>
+            footer.getBoundingClientRect().top -
+            footer.previousElementSibling.getBoundingClientRect().bottom,
+        ),
       );
-    if (gap < 12) throw Error("The last paragraph overlaps the footer margin.");
+    if (gaps.length !== 2 || gaps.some((gap) => gap < 12))
+      throw Error("A results page crosses its footer margin.");
     await page.pdf({
       path: appendix,
       preferCSSPageSize: true,
