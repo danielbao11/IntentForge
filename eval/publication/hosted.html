@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>IntentForge Consistency Cases · Hosted evaluation</title>
+<style>
+{{reportStyle}}
+.trial-table td:nth-child(2), .trial-table th:nth-child(2) { text-align: left; }
+.trial-table thead th { white-space: nowrap; }
+.page:first-child .tablewrap:first-of-type tbody tr:last-child { font-weight: normal; }
+</style>
+<main>
+  <section class="page">
+    <header class="running"><span class="brand">IntentForge</span><span>Hosted interpretation · December 2, 2026</span></header>
+    <h1>The model clarified ticket counts and missed the $750 expense</h1>
+    <p>Two synthetic holdout requests ran with and without a shared brief. Across <strong>{{attempted}} of {{scheduled}} planned trials</strong>, {{valid}} responses passed validation and {{correct}} matched the frozen expectation. Both matches were clarifying questions about an unspecified ticket quantity.</p>
+    <div class="tablewrap"><table class="trial-table">
+      <thead><tr><th scope="col">Request / context</th><th scope="col">Observed result</th><th scope="col">Latency (s)</th><th scope="col">Tokens in</th><th scope="col">Tokens out</th></tr></thead>
+      <tbody>{{rows}}</tbody>
+    </table></div>
+    <p class="note">One physical model call per row and zero repairs. Latency measures the recorded attempt. Token counts come from the provider. Billed cost per trial was unavailable.</p>
+    <h2>The $750 expense readback failed in both arms</h2>
+    <p>The expected proposal set the expense to $750 and cited the corresponding sentence in the brief. With the brief present, the validator rejected the response for an unexpected set of fields. The log does not identify which field was missing or extra. Given only the request, the model asked for the revised amount. Neither arm produced the required proposal or source quotation.</p>
+    <h2>The ticket quantity warranted a question</h2>
+    <p>Both arms asked how many additional free tickets to reserve. The shared-brief response also offered three possible quantities. The scorer expected a clarification and did not grade the quality of those choices.</p>
+    <h2>A separate application check produced a proposal</h2>
+    <p>In the hosted workshop, one live request generated a pending change to 12 free places with a verified source quotation. Its preview showed a $50 surplus. The call took 2.035 s and used 487 input and 62 output tokens. This check ran outside the frozen comparison.</p>
+    <p class="note">Two of 16 holdout requests per arm ran. All 12 development requests per arm remain untried. Four attempts cannot establish a general accuracy rate or a context advantage. Pages 1–4 preserve the earlier offline evaluation.</p>
+    <p class="note">Workers AI · {{model}} · {{prompt}}. Temperature {{temperature}}, JSON object, {{outputLimit}} output-token limit. To rescore offline, run <code>node eval/language.mjs eval/results/hosted-language-2026-12-02.ndjson</code>.</p>
+    <footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">5 / 5</span></footer>
+  </section>
+</main>
+</html>
