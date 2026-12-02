@@ -1,0 +1,19 @@
+name: Verify IntentForge
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check && npm run build
+      - run: npm test && npm run eval && npm run replay
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
