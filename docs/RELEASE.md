@@ -6,7 +6,7 @@ The original GitHub prerelease is tagged `v1.0.0-rc.1`. Its evaluation predates 
 - [x] Clone the private GitHub repository into a new directory. Install the lockfile, lint, typecheck, build, test, replay, run the benchmark and exercise six browser workflows.
 - [x] Verify a transaction and a post-commit retry, separate capability sessions, historical terms after restore, and the stale four-quote case.
 - [x] Verify the Worker bundle by dry-run and execute the SQLite/notification/replay smoke in local workerd.
-- [x] Review screenshots and the corrected states at desktop, tablet and mobile dimensions. Inspect actual walkthrough frames and captions. Inspect all four evaluation report pages.
+- [x] Review screenshots and the corrected states at desktop, tablet and mobile dimensions. Inspect actual walkthrough frames and captions. Inspect the four archived evaluation pages and the added hosted results pages.
 - [x] Check tracked paths, Git history and media for sensitive material. Ship open-font licenses and disclose AI assistance. Keep private interview preparation outside the repository.
 - [x] Obtain the owner's authorization for public GitHub and Cloudflare publication. Audit the public Git history and media and publish the GitHub release.
 - [x] Verify the prospective deployment account is on Workers Free.
@@ -14,6 +14,8 @@ The original GitHub prerelease is tagged `v1.0.0-rc.1`. Its evaluation predates 
 - [x] Verify Workers Free on the selected account and exercise one separately reserved real structured response from the fixed model. Record its source match, pending proposal, latency and provider-reported tokens.
 - [x] Run the two selected holdout cases under both input conditions, preserve all four results including validation failure, and rescore the archived file offline. [December 2 supplement](../eval/LIVE.md)
 - [x] Exercise the public app in desktop and narrow mobile browser views with a separate editor session, including the stale $27 approval. [Hosted verification](HOSTED_VERIFICATION.md)
+- [x] Rebuild the deployed application revision from a clean checkout. Pass all 58 deterministic tests and seven browser workflows, re-score the frozen model results, run the offline benchmark, and dry-bundle the Worker. [Deployed source](https://github.com/danielbao11/IntentForge/tree/ecdcb98aab3a524f891d112ee102e75e1df43df5)
+- [x] In the same hosted room, verify independent editor sessions, two real source-backed interpretations on the same base, the combined shortfall and an explicitly approved $27 price decision. Both proposals applied together in the simulated organizer session. [Operational evidence](HOSTED_VERIFICATION.md)
 - [ ] Complete the private owner walkthrough, run the benchmark, explain a failure, and make a tested change before claiming individual familiarity.
 
 If the dynamic service is unavailable, the static proof sheet still evaluates its inputs. The reviewer package includes a self-contained HTML derivative; it can be regenerated with `node scripts/export-guided.mjs /path/to/proof.html` and opened directly from disk. The public workshop supplies the room service for registration, collaboration and budgeted interpretation. [Current status](../IMPLEMENTATION_STATUS.md)
