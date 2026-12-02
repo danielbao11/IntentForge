@@ -1,4 +1,16 @@
 {
-  "compilerOptions": {"target":"ES2023","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","strict":true,"lib":["ES2023","DOM","DOM.Iterable"],"allowImportingTsExtensions":true,"allowJs":true,"noEmit":true,"skipLibCheck":true,"erasableSyntaxOnly":true},
-  "include":["web","server","worker","packages","vite.config.ts"]
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["web", "server", "worker", "packages", "vite.config.ts"]
 }

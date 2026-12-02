@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
-      - run: npm run check && npm run build
+      - run: npm run lint && npm run check && npm run build
       - run: npm test && npm run eval && npm run replay
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

@@ -1,5 +1,15 @@
-export type NumericTarget = "capacity" | "freePlaces" | "priceCents" | "expenseCents";
-export type Field = { id: string; label: string; kind: "select"; required: false; options: string[] };
+export type NumericTarget =
+  | "capacity"
+  | "freePlaces"
+  | "priceCents"
+  | "expenseCents";
+export type Field = {
+  id: string;
+  label: string;
+  kind: "select";
+  required: false;
+  options: string[];
+};
 export interface Spec {
   schemaVersion: 1;
   title: string;
@@ -9,12 +19,25 @@ export interface Spec {
   expenseCents: number;
   fields: Field[];
 }
-export type Op = { op: "set"; target: NumericTarget; value: number }
+export type Op =
+  | { op: "set"; target: NumericTarget; value: number }
   | { op: "set"; target: "title"; value: string }
   | { op: "addField"; field: Field };
-export interface Proposal { id: string; baseHead: number; sourceIds: string[]; ops: Op[] }
-export interface RuleRef { id: string; version: number; sourceId: string }
-export interface Rules { budget: RuleRef; price: RuleRef & { valueCents: number } }
+export interface Proposal {
+  id: string;
+  baseHead: number;
+  sourceIds: string[];
+  ops: Op[];
+}
+export interface RuleRef {
+  id: string;
+  version: number;
+  sourceId: string;
+}
+export interface Rules {
+  budget: RuleRef;
+  price: RuleRef & { valueCents: number };
+}
 export interface Decision {
   ruleId: "ticket-price";
   fromVersion: number;
@@ -33,7 +56,7 @@ export interface Input {
   rules: Rules;
   data: DataSummary;
   proposals: Proposal[];
-  sourceVersions: Record<string,number>;
+  sourceVersions: Record<string, number>;
   decision?: Decision;
 }
 export interface RecordQuote {
