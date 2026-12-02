@@ -4,7 +4,7 @@ Maya wants more free seats. Leo has a higher venue bill. Each request leaves thi
 
 IntentForge lets an organizer inspect the two requests, see which accepted decision they violate, and choose how to revise a working registration app. Each attendee keeps the price they were quoted.
 
-[**Open the public workshop**](https://intentforge.danielb292749.workers.dev) · [Watch the 93-second walkthrough](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-workshop.mp4) · [Try the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-Offline-Demo.zip) · [Read the evaluation](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-Evaluation.pdf)
+[**Open the public workshop**](https://intentforge.danielb292749.workers.dev) · [Watch the 93-second walkthrough](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0/IntentForge-workshop.mp4) · [Try the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0/IntentForge-Offline-Demo.zip) · [Read the evaluation](docs/evidence/IntentForge-Evaluation-v1.0.pdf)
 
 ![Two independent requests each leave $50. The registration preview reserves twelve free places and the combined budget shows a $50 shortfall.](docs/design/screens/conflict-1440x900.png)
 
@@ -12,7 +12,7 @@ IntentForge lets an organizer inspect the two requests, see which accepted decis
 
 The full workshop starts with 40 places, eight free seats, $25 paid tickets and $650 in planned costs. Select **Compare 2 changes** to review Maya's request for twelve free seats alongside Leo's updated $750 expense. Choose an alternative and enter a rationale. An organizer can explicitly replace the $25 ticket decision with $27, leaving a $6 surplus if the remaining paid seats sell. Accepting the revision updates the registration form and preserves the earlier decision in its history.
 
-To challenge that result without installing anything, unzip the offline proof sheet and open `IntentForge-Proof-Sheet.html`. With the $27 replacement selected, enter four existing $25 bookings. Those bring in $100, and 24 remaining paid seats at $27 bring in $648. The candidate now falls $2 short of the $750 expense. In the full workshop this change to the booking evidence invalidates the earlier approval. [Download the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-Offline-Demo.zip)
+To challenge that result without installing anything, unzip the offline proof sheet and open `IntentForge-Proof-Sheet.html`. With the $27 replacement selected, enter four existing $25 bookings. Those bring in $100, and 24 remaining paid seats at $27 bring in $648. The candidate now falls $2 short of the $750 expense. In the full workshop this change to the booking evidence invalidates the earlier approval. [Download the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0/IntentForge-Offline-Demo.zip)
 
 ## Run the full workshop locally
 
@@ -34,7 +34,9 @@ With just Node 24 and the checkout, you can replay the recorded counterexample.
 npm run replay
 ```
 
-On the 426 synthetic benchmark cases, the structural baseline accepted 103 of 313 unsafe candidates. The full engine accepted 0 of 313. Both completed all 113 valid candidates. The same frozen inputs and independent arithmetic oracle support both arms. The archived evaluation also reports exact approval binding, retries, seat races, replay and eight synthetic interpretation protocol checks. The frozen language comparison had zero live provider attempts. [Evaluation report](eval/REPORT.md) · [Measured results and source fingerprints](eval/results/measured.json)
+On the 426 synthetic benchmark cases, the structural baseline accepted 103 of 313 unsafe candidates. The full engine accepted 0 of 313. Both completed all 113 valid candidates. The same frozen inputs and independent arithmetic oracle support both arms. The original report also covers exact approval binding, retries, seat races, replay and eight synthetic interpretation protocol checks. [Original benchmark](eval/REPORT.md) · [Measured results and source fingerprints](eval/results/measured.json)
+
+On December 2, 2026, two frozen language cases ran with and without a shared brief, covering four of 56 scheduled trials. Three outputs passed validation and two matched the expected outcome. Both arms clarified the ambiguous request. Neither supplied the expected cited expense update. You can rescore all four recorded responses locally without making a model call. [Live trial results and reproduction](eval/LIVE.md)
 
 For the full credential-free verification, first install dependencies and build the client as above, then run the following checks.
 
@@ -63,7 +65,7 @@ Approval binds the exact proposed configuration and replacement decision to thei
 
 ## Release and operating limits
 
-The public GitHub release includes the source, recording, offline proof sheet and evaluation. The public workshop runs on Workers Free. A real Workers AI request produced a source-linked proposal in 2,035 ms. The separate hosted browser check observed the four-quote stale review across organizer and editor sessions. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1) · [Hosted verification](docs/HOSTED_VERIFICATION.md)
+The public GitHub release includes the source, recording, offline proof sheet and evaluation. The public workshop runs on Workers Free. In the launch smoke, a real Workers AI request produced a source-linked proposal in 2,035 ms. The hosted browser check observed the four-quote stale review across organizer and editor sessions. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0) · [Hosted verification](docs/HOSTED_VERIFICATION.md)
 
 Maya and Leo's guided requests are curated. Use **Propose change → Live AI** for a new model interpretation. The room enforces daily inference budgets and continues to accept structured edits when live inference is unavailable. The standalone proof sheet runs the same checks entirely in the browser. Use fictional attendee names. Planning assumes all remaining paid seats sell at the candidate price and excludes waitlisted seats, fees, taxes, refunds and donations. Rooms expire after 24 hours. [Operation and recovery](docs/OPERATIONS.md)
 

@@ -1,6 +1,6 @@
 # Release checklist
 
-The public GitHub prerelease is tagged `v1.0.0-rc.1`. Its three release assets are the offline demo ZIP, 93-second MP4 and evaluation PDF. [Release downloads](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1) Resolve its evidence commit using `git rev-parse 'v1.0.0-rc.1^{commit}'`. The benchmark records its underlying application SHA separately so later documentation and media do not change what it measured.
+The original GitHub prerelease is tagged `v1.0.0-rc.1`. Its evaluation predates the hosted trials. Resolve its evidence commit using `git rev-parse 'v1.0.0-rc.1^{commit}'`. The benchmark records its underlying application SHA separately. The stable release collects the updated report, 93-second MP4 and offline proof sheet. [Stable release](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0) · [Archived prerelease](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1)
 
 - [x] Freeze the case manifests before implementing the engine. Verify their hashes on every run.
 - [x] Clone the private GitHub repository into a new directory. Install the lockfile, lint, typecheck, build, test, replay, run the benchmark and exercise six browser workflows.
@@ -12,6 +12,7 @@ The public GitHub prerelease is tagged `v1.0.0-rc.1`. Its three release assets a
 - [x] Verify the prospective deployment account is on Workers Free.
 - [x] Verify public assets, hosted room creation, durable registration, retry and ordered replay.
 - [x] Verify Workers Free on the selected account and exercise one separately reserved real structured response from the fixed model. Record its source match, pending proposal, latency and provider-reported tokens.
+- [x] Run the two selected holdout cases under both input conditions, preserve all four results including validation failure, and rescore the archived file offline. [December 2 supplement](../eval/LIVE.md)
 - [x] Exercise the public app in desktop and narrow mobile browser views with a separate editor session, including the stale $27 approval. [Hosted verification](HOSTED_VERIFICATION.md)
 - [ ] Complete the private owner walkthrough, run the benchmark, explain a failure, and make a tested change before claiming individual familiarity.
 

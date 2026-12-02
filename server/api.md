@@ -72,4 +72,4 @@ The Worker check needs the repository dependencies and a free loopback port. Sta
     npm run worker:local -- --port 8796
     node tests/server-worker-smoke.mjs
 
-This smoke verifies a stored quote, notification and ordered replay in local workerd. The public deployment has a separate record covering the Free plan, production SQLite storage and WebSocket behavior, and one real structured model response. [Hosted verification](../docs/HOSTED_VERIFICATION.md)
+This smoke verifies a stored quote, notification and ordered replay in local workerd. The public deployment has a separate record covering the Free plan, production SQLite storage, WebSocket behavior and a live application smoke. A private service binding exposed the two selected frozen language cases to the authenticated evaluator. Each physical attempt used the global budget coordinator. Four attempts ran on December 2, 2026. [Hosted verification](../docs/HOSTED_VERIFICATION.md) · [Paired language evaluation](../eval/LIVE.md)
