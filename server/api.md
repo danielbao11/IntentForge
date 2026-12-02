@@ -54,7 +54,7 @@ The local server binds loopback by default. Room snapshots use at most 900,000 s
 
 ## Inference containment
 
-No production provider binding is configured. An operator must separately verify the Workers Free account, model and usage before setting the verified-free attestation and explicitly binding AI. The candidate model ID is fixed in the Worker. No endpoint accepts a provider URL or model identifier. The credential-free suite uses injected synthetic responses only.
+The public Worker uses the Workers AI binding after verification of the selected Workers Free account and model. The checked-in default has no AI binding. Operators enable live inference only after verifying the target account, model terms and available usage. The candidate model ID is fixed in the Worker. No endpoint accepts a provider URL or model identifier. The credential-free suite uses injected synthetic responses only.
 
 Each physical attempt reserves 200 estimated neurons at the one global coordinator before calling the provider. The coordinator enforces 30 attempts and 6,000 estimated neurons per UTC day, with tighter limits of eight attempts per room and four per session. The byte-limited prompt, repair instruction and chat overhead are budgeted at 3,000 input tokens and 512 output tokens. At the checked candidate model rates of 26,668 input and 204,805 output neurons per million tokens this is approximately 185 neurons before the reservation margin. This is a conservative estimate, not measured usage or an account-level guarantee. Timeouts retain their reservation, no paid fallback exists, and the free account is the spending boundary. Each malformed result can trigger at most one separately reserved structure repair. Worker failures, absent attestation and denied reservations fail closed. Provider usage fields are stored only if returned. See [Cloudflare's model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 
@@ -72,4 +72,4 @@ The Worker check needs the repository dependencies and a free loopback port. Sta
     npm run worker:local -- --port 8796
     node tests/server-worker-smoke.mjs
 
-The smoke verifies a stored quote, notification and ordered replay through the actual local workerd boundary. A remote account, remote storage smoke, live model response and public deployment require separate verification.
+This smoke verifies a stored quote, notification and ordered replay in local workerd. The public deployment has a separate record covering the Free plan, production SQLite storage and WebSocket behavior, and one real structured model response. [Hosted verification](../docs/HOSTED_VERIFICATION.md)

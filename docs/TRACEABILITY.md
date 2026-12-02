@@ -19,6 +19,6 @@ Each row names an observable result and the reproducible evidence that checks it
 | Account and attempt budgets | Server budget test and `server/api.md` | Global daily attempts and estimated neurons, room and session limits, separate repair reservation and timeout retention |
 | Guided model-free availability | Browser static workflow; quota-failure and disconnected captures | Static arithmetic and witness export work with API requests blocked. Session modes identify provenance. |
 | Responsive composition, keyboard, state and visual correction | `docs/design/audit.md` and linked captures | Four specified widths, real states, keyboard recovery, 200% reflow and documented contrast measurements |
-| Publication and live interpretation | `IMPLEMENTATION_STATUS.md`, `docs/RELEASE.md` | Account smoke, 56 live arm–case runs, public deployment and owner verification carry explicit pending status. |
+| Publication and live interpretation | `IMPLEMENTATION_STATUS.md`, `docs/RELEASE.md` | Workers Free eligibility, production SQLite read/write, one live structured response and hosted browser checks passed. Owner learning remains a separate gate. The frozen language comparison reported 0 of 56 planned live arm–case runs. [Hosted evidence](HOSTED_VERIFICATION.md) |
 
 A passing check applies to its tested scope. Source text can be cited correctly yet interpreted incorrectly. No synthetic protocol test counts as an observed provider response.

@@ -19,3 +19,9 @@ The assistant ran the checks and authored the implementation. The frozen benchma
 A fresh private GitHub clone at `2348cfc` passed the full deterministic and browser runs using pinned dependencies. The final model adapter sends a bounded malformed candidate as untrusted repair data and rejects a semantic change in the repair. Invalid citations and rejected authority fields stop after one injected attempt. The interpretation regression tests consumed zero live calls.
 
 The first recorded walkthrough established pacing. A second capture ran the final application revision. ffprobe measured 93.000 seconds and one H.264 video stream. Captions occupy a separate band below the captured browser viewport. The private walkthrough and standalone HTML proof sheet were checked from disk with no HTTP requests.
+
+## Hosted release on December 2, 2026
+
+After the local benchmark was archived, the owner authorized publication. The release audit covered all 14 commits through the candidate tag, its media and the GitHub artifact inventory. The public release includes the PDF, MP4 and offline proof sheet.
+
+Cloudflare identified Workers Free as the selected account's current plan. The first deployment verified public room creation, one persisted registration after retry and ordered event replay. The second enabled the fixed Workers AI model. A single physical attempt yielded a valid source-linked proposal in 2,035 ms and preserved the accepted head. The hosted browser check then reproduced the $2 stale shortfall in separate sessions without consuming inference quota. [Hosted verification](HOSTED_VERIFICATION.md)

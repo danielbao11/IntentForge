@@ -1,14 +1,22 @@
 # IntentForge
 
-Maya wants twelve free places. Leo raises the workshop expense to $750. Either request leaves $50 at full capacity. Accepting both would leave a $50 gap. IntentForge shows the arithmetic, keeps the source requests intact, and lets an organizer decide what to change in a working registration app.
+Maya wants more free seats. Leo has a higher venue bill. Each request leaves this workshop with a $50 surplus. Together they leave a $50 gap.
 
-[Watch the 93-second captioned demonstration](docs/demo/IntentForge-workshop.mp4) · [Read the evaluation](docs/evidence/IntentForge-Evaluation.pdf) · [Inspect a replayable witness](eval/counterexamples/flagship.json)
+IntentForge lets an organizer inspect the two requests, see which accepted decision they violate, and choose how to revise a working registration app. Each attendee keeps the price they were quoted.
 
-![The two requests, the working registration preview and its fifty-dollar shortfall](docs/design/screens/conflict-1440x900.png)
+[**Open the public workshop**](https://intentforge.danielb292749.workers.dev) · [Watch the 93-second walkthrough](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-workshop.mp4) · [Try the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-Offline-Demo.zip) · [Read the evaluation](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-Evaluation.pdf)
 
-## Run the workshop
+![Two independent requests each leave $50. The registration preview reserves twelve free places and the combined budget shows a $50 shortfall.](docs/design/screens/conflict-1440x900.png)
 
-Install Node 24 with npm. From the repository root run the following commands.
+## Try the decision
+
+The full workshop starts with 40 places, eight free seats, $25 paid tickets and $650 in planned costs. Select **Compare 2 changes** to review Maya's request for twelve free seats alongside Leo's updated $750 expense. Choose an alternative and enter a rationale. An organizer can explicitly replace the $25 ticket decision with $27, leaving a $6 surplus if the remaining paid seats sell. Accepting the revision updates the registration form and preserves the earlier decision in its history.
+
+To challenge that result without installing anything, unzip the offline proof sheet and open `IntentForge-Proof-Sheet.html`. With the $27 replacement selected, enter four existing $25 bookings. Those bring in $100, and 24 remaining paid seats at $27 bring in $648. The candidate now falls $2 short of the $750 expense. In the full workshop this change to the booking evidence invalidates the earlier approval. [Download the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.0-rc.1/IntentForge-Offline-Demo.zip)
+
+## Run the full workshop locally
+
+Use Node 24 and npm. Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -16,16 +24,21 @@ npm run build
 npm start
 ```
 
-Open [the local workshop](http://127.0.0.1:8787). The server saves rooms to SQLite. Open **Share room** and exchange an editor or viewer invitation in another browser profile to collaborate. A fresh browser starts its own fictional workshop. During development, `npm run dev` starts the local authority and Vite together.
+The server saves room state to SQLite. Open **Share room** to invite an editor or viewer in a separate browser profile. In **Propose change**, try the optional experience-level dropdown, accept the revision, and register a fictional attendee. The new answer appears in Records alongside older registrations whose answers were never collected. During development, `npm run dev` starts the authority and Vite together. [Open the local workshop](http://127.0.0.1:8787)
 
-Select **Compare 2 changes**, inspect the individual and combined checks, then choose an alternative. At $27, keeping both requests leaves a modeled $6 surplus. Enter a rationale, review the updated terms, approve them, and accept the revision. A subsequent paid registration records $27. Open **Propose change** to add the optional experience-level dropdown. A preview never submits a registration.
+## Reproduce the evaluation
 
-To challenge the arithmetic with the room API offline, serve the built `dist/` directory and open [the static proof sheet](http://127.0.0.1:8787/guided.html). Four existing $25 bookings change the $27 candidate to a $2 shortfall. Change the price or expense and export your own replayable JSON.
-
-## Reproduce the evidence
+With just Node 24 and the checkout, you can replay the recorded counterexample.
 
 ```sh
 npm run replay
+```
+
+On the 426 synthetic benchmark cases, the structural baseline accepted 103 of 313 unsafe candidates. The full engine accepted 0 of 313. Both completed all 113 valid candidates. The same frozen inputs and independent arithmetic oracle support both arms. The archived evaluation also reports exact approval binding, retries, seat races, replay and eight synthetic interpretation protocol checks. The frozen language comparison had zero live provider attempts. [Evaluation report](eval/REPORT.md) · [Measured results and source fingerprints](eval/results/measured.json)
+
+For the full credential-free verification, first install dependencies and build the client as above, then run the following checks.
+
+```sh
 npm run lint
 npm run check
 npm test
@@ -34,30 +47,30 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-For a file you can open without a server, run `node scripts/export-guided.mjs workshop-proof.html` after installing dependencies. The standalone replay CLI needs only Node 24. Run `node eval/replay.mjs path/to/witness.json` to check an export. The benchmark uses frozen synthetic inputs, an independent arithmetic oracle, and the same cases in both comparison arms. On the measured 426 cases the structural baseline accepted 103 of 313 unsafe candidates. The full engine accepted 0 of 313. Both completed all 113 valid candidates. The report separates generated cases, authored cases, approval ablation, durable-room schedules, and offline interpretation protocol checks. [Measured results and source fingerprints](eval/results/measured.json)
+Run `node eval/replay.mjs path/to/witness.json` to check an exported witness. [Flagship fixture](eval/counterexamples/flagship.json) · [Requirement-to-test traceability](docs/TRACEABILITY.md)
 
 ## Read the implementation
 
-| Directory | Engineering boundary |
+| Directory | Responsibility |
 | --- | --- |
-| `packages/semantic-engine/` | Bounded types, normalizer, rule expressions, composition, integer-cent accounting, deterministic alternatives and redacted exports |
-| `server/` | Authority, SQLite transaction adapter, scoped sessions, source/version history, key-bound retries and budgeted provider interface |
-| `worker/` | Target Worker routing, SQLite Durable Objects, hibernating sockets and a global admission/budget coordinator |
-| `web/` | React workbench, live registration and records, source threads, decision history and a standalone proof sheet |
-| `eval/` and `tests/` | Frozen cases, independent oracle, isolated baseline, full engine, SQLite schedules and independent browser contexts |
+| `packages/semantic-engine/` | Typed edits, composition, integer-cent arithmetic, rule checks, alternatives and redacted witnesses |
+| `server/` | Authenticated room commands, source history, approval, durable retries, SQLite storage and bounded interpretation |
+| `worker/` | Cloudflare routing, SQLite Durable Objects, hibernating WebSockets and the global inference budget |
+| `web/` | Registration, source threads, preview, decision history and the standalone proof sheet |
+| `eval/` and `tests/` | Frozen cases, oracle, structural ablation, SQLite schedules and independent browser contexts |
 
-The most consequential boundary is approval. Candidate identity includes the configuration and proposed decision replacement. Evidence also includes source and rule versions, checker version and current record state. The server checks both again inside the transaction that advances the revision. [Decision record](docs/adr/002-exact-review.md) · [HTTP contracts](server/api.md)
+Approval binds the exact proposed configuration and replacement decision to their supporting evidence. The evidence includes source and rule versions, the checker version, and the booking state used for the calculation. The room reloads and checks both digests inside the transaction that advances the revision. [Decision record](docs/adr/002-exact-review.md) · [HTTP contracts](server/api.md)
 
-## Operating limits
+## Release and operating limits
 
-This release includes a verified local multiplayer workshop and a separately verified local Worker emulator. Hosted deployment and Workers AI inference await a confirmed Free account. The Maya and Leo requests are curated and labeled. A structured editor remains available without inference. The static proof sheet runs exclusively in the browser. Routine tests use no model quota.
+The public GitHub release includes the source, recording, offline proof sheet and evaluation. The public workshop runs on Workers Free. A real Workers AI request produced a source-linked proposal in 2,035 ms. The separate hosted browser check observed the four-quote stale review across organizer and editor sessions. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1) · [Hosted verification](docs/HOSTED_VERIFICATION.md)
 
-The supported family is a single workshop with bounded fields and actions. Two executable decisions concern cost coverage and the agreed ticket price. Coverage assumes all remaining paid places sell. Waitlisted attendees contribute zero to planning revenue. There are no payments, refunds, email delivery, production identity, or permanent storage guarantees. Use fictional attendee data. [Operations](docs/OPERATIONS.md) · [Release checklist](docs/RELEASE.md)
+Maya and Leo's guided requests are curated. Use **Propose change → Live AI** for a new model interpretation. The room enforces daily inference budgets and continues to accept structured edits when live inference is unavailable. The standalone proof sheet runs the same checks entirely in the browser. Use fictional attendee names. Planning assumes all remaining paid seats sell at the candidate price and excludes waitlisted seats, fees, taxes, refunds and donations. Rooms expire after 24 hours. [Operation and recovery](docs/OPERATIONS.md)
 
-The work draws on prior research on preserving invariants under composition and the design of reviewable collaborative artifacts. This implementation demonstrates one concrete failure and repair within its published model. [Coordination Avoidance in Database Systems](https://arxiv.org/abs/1402.2237) · [Fluid Framework discussion draft](https://github.com/microsoft/FluidFramework/blob/main/docs/content/whitepapers/collaborative-human-ai-artifacts.mdx)
+Prior work on invariants under composition and reviewable collaborative artifacts informed this workshop experiment. [Coordination Avoidance in Database Systems](https://arxiv.org/abs/1402.2237) · [Fluid Framework discussion draft](https://github.com/microsoft/FluidFramework/blob/main/docs/content/whitepapers/collaborative-human-ai-artifacts.mdx)
 
 ## Authorship and license
 
-An AI coding assistant implemented the software, authored the synthetic cases, ran the recorded checks, inspected the interface and prepared the documentation and demonstration. The project owner supplied the product direction and constraints. Independent user validation and the owner's personal walkthrough remain pending. The [engineering log](docs/ENGINEERING_LOG.md) records observed failures and fixes.
+An AI coding assistant implemented the software, authored the synthetic cases, ran the recorded checks, inspected the interface, and prepared the documentation and demonstration. The project owner supplied the product direction and constraints. Independent user validation remains pending. [Engineering log](docs/ENGINEERING_LOG.md) · [Design review](docs/design/audit.md)
 
-MIT license for original project code. The self-hosted IBM Plex fonts retain their licenses in `web/public/licenses/`. Other dependencies retain their respective notices. [Design review](docs/design/audit.md) · [Requirement-to-test traceability](docs/TRACEABILITY.md)
+Original project code is available under the MIT license. Self-hosted IBM Plex fonts and other dependencies retain their respective licenses. [Project license](LICENSE) · [Font licenses](web/public/licenses/)
