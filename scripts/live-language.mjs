@@ -14,7 +14,7 @@ import {
   pinnedCases,
 } from "../eval/language-context.mjs";
 import { reportLanguage } from "../eval/language.mjs";
-import { PROMPT_REVISION } from "../server/ai.ts";
+import { FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 
 const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const plan = pinnedCases.flatMap((id) => arms.map((arm) => ({ id, arm })));
@@ -27,7 +27,7 @@ export async function collectFrozenTrials(service, file) {
   const remote = await check.json();
   if (
     remote.model !== model ||
-    remote.promptRevision !== PROMPT_REVISION ||
+    remote.promptRevision !== FROZEN_PROMPT_REVISION ||
     !matchingSettings(remote.settings) ||
     JSON.stringify(remote.pinnedCases) !== JSON.stringify(pinnedCases) ||
     JSON.stringify(remote.arms) !== JSON.stringify(arms)

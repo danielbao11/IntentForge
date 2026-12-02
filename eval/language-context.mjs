@@ -1,4 +1,4 @@
-import { interpret, PROMPT_REVISION } from "../server/ai.ts";
+import { interpret, FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 import {
   defaultSpec,
   initialRules,
@@ -55,13 +55,14 @@ export async function runLanguageCase(provider, room, session, id, arm) {
     room,
     session,
     languageContext(row, arm),
+    FROZEN_PROMPT_REVISION,
   );
   return {
     id,
     arm,
     model: provider.model,
     settings,
-    promptRevision: PROMPT_REVISION,
+    promptRevision: FROZEN_PROMPT_REVISION,
     ...outcome,
   };
 }

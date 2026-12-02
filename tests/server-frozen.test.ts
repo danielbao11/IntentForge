@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -44,7 +45,11 @@ test("both arms share the same authority and resume without spending again", asy
       if (charges.length >= budget) throw Error("Budget unavailable");
       charges.push([room, actor]);
     },
-    async run(_system: string, raw: string) {
+    async run(system: string, raw: string) {
+      assert.equal(
+        createHash("sha256").update(system).digest("hex"),
+        "e061cd297528793d4ff32abc7b3e0217e481fb1c749d5880bbfbdf176457c7c3",
+      );
       contexts.push(JSON.parse(raw));
       return {
         text: JSON.stringify({

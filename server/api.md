@@ -60,6 +60,12 @@ Each physical attempt reserves 200 estimated neurons at the one global coordinat
 
 The interpreter captures the actor role, base revision, current relevant source excerpts and versions, the original request, applicable discussion, and the record summary. Its response must be proposal, clarification or unsupported. Only server-validated typed proposals reach review. Revocation or state changes during an inference make the result stale. A rejected draft stays rejected. An interrupted inference may remain visibly pending until the requester withdraws it and explicitly submits a new request. The system never automatically retries an ambiguous physical attempt after a process crash.
 
+### Dollar amounts in live requests
+
+Production prompt `workshop-interpreter/3` can return an exact dollar literal for a ticket price or planned expense. The interpreter checks the literal against the cited source and converts its digits to integer cents. An integer returned by the model is already denominated in cents. For example, a request setting the ticket price to $39.45 requires `priceCents: 3945`. Other targets retain their original operation types.
+
+For a directly named setting and amount, the server checks the proposed target and value against the request. It can bind separately named prices and expenses in the same request. An unresolved mapping, including alternative amounts for the same setting, or a mismatch generates a clarification with no executable operations. A contributor can explicitly revise that request. Requests that reference an amount only in a source rely on the interpreter and the existing source and candidate checks. Historical records keep their original prompt revision. The frozen comparison continues to run and score the measured `workshop-interpreter/2` contract.
+
 ## Local verification
 
 Run the Node room suite from the repository root.

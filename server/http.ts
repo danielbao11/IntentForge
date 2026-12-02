@@ -185,6 +185,7 @@ function stateView(s: State, actor: Actor, options: Options) {
     mode: options.mode ?? "local",
     ai: {
       available: !!options.provider,
+      ...(options.provider ? { promptRevision: PROMPT_REVISION } : {}),
       reason: options.provider
         ? "Verified free binding enabled."
         : "Live inference is unavailable. Curated and structured edits use the real checker.",

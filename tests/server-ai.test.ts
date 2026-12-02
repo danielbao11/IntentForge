@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { createApp } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import { validateOutput, type Provider } from "../server/ai.ts";
+import { checkRequestedMoney, copiedCents } from "../server/money-request.ts";
+import type { Op } from "../packages/semantic-engine/types.ts";
 
 const allowed = {
   kind: "proposal",
@@ -40,12 +42,16 @@ async function trial(provider: Provider) {
     session = owner,
     key = crypto.randomUUID(),
   ) => send("/api/rooms/" + owner.roomId + "/" + route, b, session, key);
-  const invite = (
-    await room("invite", { role: "editor", name: "Example Editor" })
-  ).data;
-  const editor = (await send("/api/join", { code: invite.code }))
-    .data as Session;
-  return { room, owner, editor };
+  async function joinEditor(name: string) {
+    const invite = (await room("invite", { role: "editor", name })).data;
+    return (await send("/api/join", { code: invite.code })).data as Session;
+  }
+  return {
+    room,
+    owner,
+    editor: await joinEditor("Example Editor"),
+    joinEditor,
+  };
 }
 function mock(replies: unknown[], reserveLimit = 20) {
   let attempts = 0,
@@ -313,3 +319,153 @@ for (const change of [
     },
   );
 }
+
+test("explicit money binds named settings in exact cents and preserves other supported edits", () => {
+  const price: Op = { op: "set", target: "priceCents", value: 3945 };
+  const expense: Op = { op: "set", target: "expenseCents", value: 150000 };
+  const capacity: Op = { op: "set", target: "capacity", value: 54 };
+  const two =
+    "Set the ticket price to $39.45 and the planned expense to $1,500.";
+  assert.equal(checkRequestedMoney(two, [price, expense]), undefined);
+  assert.ok(checkRequestedMoney(two, [price]));
+  assert.ok(checkRequestedMoney(two, [expense, { ...price, value: 39 }]));
+  assert.equal(
+    checkRequestedMoney(
+      "Update the expense to USD 1500.00 and increase capacity to 54.",
+      [expense, capacity],
+    ),
+    undefined,
+  );
+  assert.equal(
+    checkRequestedMoney("Charge $39.45 per ticket.", [price]),
+    undefined,
+  );
+  assert.equal(
+    checkRequestedMoney("Set ticket price to 39.45 dollars.", [price]),
+    undefined,
+  );
+  assert.ok(checkRequestedMoney("Set ticket price to $39.45.", [expense]));
+  assert.ok(checkRequestedMoney("Set ticket price to $39.45.", [capacity]));
+  assert.ok(
+    checkRequestedMoney("Set ticket price to $39.45.", [price, expense]),
+  );
+  for (const unclear of [
+    "Set the expense to $1,500 or $2,000.",
+    "Reduce the $1,500 expense by $100.",
+    "Do not set the expense to $1,500.",
+    "Refund $1,500.",
+    "Set the expense to $1,50.",
+    "Set the expense to $1.234.",
+  ])
+    assert.ok(checkRequestedMoney(unclear, [expense]), unclear);
+  assert.equal(
+    checkRequestedMoney("Set capacity to 54. Our sponsor donated $100.", [
+      capacity,
+    ]),
+    undefined,
+  );
+  assert.equal(
+    checkRequestedMoney("Apply the dollar amount in the source.", [expense]),
+    undefined,
+  );
+  assert.equal(copiedCents("$39.45", ["The quote is $39.45."]), 3945);
+  assert.equal(copiedCents("$1,500", ["The quote is $1,500."]), 150000);
+  for (const [literal, text] of [
+    ["$1", "$1,500"],
+    ["$39", "$39.45"],
+    ["$39.45", "$39.456"],
+    ["$39.45", "The debit is -$39.45."],
+    ["$1", "$1k"],
+    ["$5.12", "$5.13"],
+  ])
+    assert.equal(copiedCents(literal, [text]), undefined);
+});
+
+test("independent live-path editors can combine a literal-cost proposal, while integer mismatch needs an explicit revision", async () => {
+  const access = {
+    ...allowed,
+    refs: [{ sourceId: "access-note", quote: "Reserve 12 free places" }],
+  };
+  const money = (value: string | number) => ({
+    kind: "proposal",
+    interpretation: "Update the workshop expense.",
+    ops: [{ op: "set", target: "expenseCents", value }],
+    refs: [
+      { sourceId: "cost-note", quote: "The updated workshop expense is $750." },
+    ],
+  });
+  const provider = mock([access, money(750), money("$750")]);
+  const t = await trial(provider.provider);
+  const editorB = await t.joinEditor("Second Editor");
+  const a = (
+    await t.room(
+      "interpret",
+      { request: "Set the free places to 12.", sourceIds: ["access-note"] },
+      t.editor,
+    )
+  ).data.proposalId;
+  const request = {
+    request: "Set the planned workshop expense to $750.",
+    sourceIds: ["cost-note"],
+  };
+  const b = (await t.room("interpret", request, editorB)).data.proposalId;
+  const rejected = (await t.room("state")).data.proposals.find(
+    (p: any) => p.id === b,
+  );
+  assert.equal(rejected.status, "clarification");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/3");
+  assert.equal(rejected.inference.code, "money_clarification");
+  assert.deepEqual(rejected.inference.attempts[0].observedSets, [
+    { target: "expenseCents", value: 750 },
+  ]);
+  assert.deepEqual(rejected.ops, []);
+  assert.notEqual((await t.room("preview", { proposalIds: [b] })).status, 200);
+  assert.deepEqual(provider.counts(), { attempts: 2, reservations: 2 });
+  const c = (await t.room("interpret", { ...request, parentId: b }, editorB))
+    .data.proposalId;
+  const snapshot = (await t.room("state")).data;
+  const first = snapshot.proposals.find((p: any) => p.id === a),
+    corrected = snapshot.proposals.find((p: any) => p.id === c);
+  assert.equal(corrected.status, "pending");
+  assert.equal(corrected.ops[0].value, 75000);
+  assert.notEqual(corrected.author.id, first.author.id);
+  assert.equal(snapshot.head, 1);
+  assert.equal(first.baseHead, corrected.baseHead);
+  assert.equal(
+    snapshot.proposals.find((p: any) => p.id === b).status,
+    "superseded",
+  );
+  const comparison = (await t.room("preview", { proposalIds: [a, c] })).data;
+  assert.deepEqual(
+    comparison.individual.map((v: any) => v.balanceCents),
+    [5000, 5000],
+  );
+  assert.equal(comparison.witness.balanceCents, -5000);
+  assert.deepEqual(provider.counts(), { attempts: 3, reservations: 3 });
+});
+
+test("literal money requires a cited, full token and only applies to supported money targets", async () => {
+  for (const [target, value, quote] of [
+    ["expenseCents", "$75", "$75"],
+    ["expenseCents", "$180", "$750"],
+    ["freePlaces", "$750", "$750"],
+    ["refund", "$750", "$750"],
+  ]) {
+    const m = mock([
+      {
+        ...allowed,
+        ops: [{ op: "set", target, value }],
+        refs: [{ sourceId: "cost-note", quote }],
+      },
+    ]);
+    const t = await trial(m.provider);
+    await t.room("interpret", {
+      request: "Set the expense to $750.",
+      sourceIds: ["cost-note"],
+    });
+    const p = (await t.room("state")).data.proposals.at(-1);
+    assert.equal(p.status, "error");
+    assert.deepEqual(p.ops, []);
+    assert.equal(m.counts().attempts, 1);
+  }
+});

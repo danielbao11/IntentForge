@@ -4,7 +4,7 @@ import {
   runLanguageCase,
   settings,
 } from "../eval/language-context.mjs";
-import { type Provider, PROMPT_REVISION } from "../server/ai.ts";
+import { type Provider, FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 import { json, failure, readBody } from "../server/http.ts";
 import { demand } from "../server/store.ts";
 
@@ -19,7 +19,7 @@ export async function frozenEvaluation(
       return json({
         pinnedCases,
         arms,
-        promptRevision: PROMPT_REVISION,
+        promptRevision: FROZEN_PROMPT_REVISION,
         settings,
         model: provider?.model ?? null,
       });

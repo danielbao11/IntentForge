@@ -3,7 +3,7 @@
 // production global + room + session budget authority for each physical call.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-import { validateOutput, PROMPT_REVISION } from "../server/ai.ts";
+import { validateOutput, FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 import {
   arms,
   rows,
@@ -93,7 +93,7 @@ export function reportLanguage(trials) {
     models = new Set();
   for (const t of trials) {
     if (
-      t.promptRevision !== PROMPT_REVISION ||
+      t.promptRevision !== FROZEN_PROMPT_REVISION ||
       !matchingSettings(t.settings) ||
       !t.model ||
       !Array.isArray(t.attempts) ||
@@ -112,7 +112,7 @@ export function reportLanguage(trials) {
   return {
     synthetic: true,
     model: [...models][0] ?? null,
-    promptRevision: PROMPT_REVISION,
+    promptRevision: FROZEN_PROMPT_REVISION,
     settings,
     arms: arms.flatMap((arm) =>
       ["development", "holdout"].map((split) => {
