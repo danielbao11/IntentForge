@@ -133,7 +133,7 @@ Routine browser and benchmark checks used zero model attempts. A separate operat
 
 ## Release 1.0.2 verification
 
-The selected Cloudflare account displayed Workers Free as the current $0 plan. The Workers AI meter showed 125.07 of 10,000 free neurons for the UTC day before this operational test. The application’s existing per-attempt reservations, budgets and model binding were used. The deployed Worker version is `d7c73482-e71b-4aa5-b1d5-ceffc874a030`. [Tested application source](https://github.com/danielbao11/IntentForge/tree/08da9cc7045d9b1aa4b5571cf698b3bc8473f589) · [Deployment and verification record](evidence/v1.0.2-verification.json)
+The selected Cloudflare account displayed Workers Free as the current $0 plan. The Workers AI meter showed 125.07 of 10,000 free neurons for the UTC day before this operational test. The application’s existing per-attempt reservations, budgets and model binding were used. The deployed Worker version is `d7c73482-e71b-4aa5-b1d5-ceffc874a030`. [Download tested application source (ZIP)](https://github.com/danielbao11/IntentForge/archive/08da9cc7045d9b1aa4b5571cf698b3bc8473f589.zip) · [Deployment and verification record](evidence/v1.0.2-verification.json)
 
 ### An editor makes the choice
 

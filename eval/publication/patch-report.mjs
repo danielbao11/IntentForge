@@ -190,7 +190,7 @@ const sheets = [
  )}
  <p class="note">${escape(release.earlierHostedRun)} <a href="${tag}docs/evidence/v1.0.2-room-drafts-hosted-first.json">First-run receipt</a> · <a href="${tag}docs/evidence/v1.0.2-room-drafts-hosted.json">Rerun receipt</a>.</p>
  <h2>Reproduce without credentials</h2><pre>npm ci &amp;&amp; npm run build\nnpm test &amp;&amp; npm run eval &amp;&amp; npm run replay\nnode eval/language.mjs eval/results/hosted-language-through-2026-12-05.ndjson\nnpx playwright install chromium &amp;&amp; npm run test:browser</pre>
- <p class="note">Application ${escape(benchmark.gitRevision.slice(0, 12))} · Node ${escape(benchmark.node)} · Chromium ${escape(release.chromium)}. An AI assistant implemented and evaluated the system. Independent human usability, load capacity and general model accuracy remain unmeasured. <a href="${git}/tree/${publishedApplicationCommit}">Tested source</a> · <a href="${tag}docs/evidence/v1.0.2-verification.json">Verification record</a> · <a href="${tag}docs/HOSTED_VERIFICATION.md">Hosted observations</a>.</p>`,
+ <p class="note">Application ${escape(benchmark.gitRevision.slice(0, 12))} · Node ${escape(benchmark.node)} · Chromium ${escape(release.chromium)}. An AI assistant implemented and evaluated the system. Independent human usability, load capacity and general model accuracy remain unmeasured. <a href="${git}/archive/${publishedApplicationCommit}.zip">Tested source (ZIP)</a> · <a href="${tag}docs/evidence/v1.0.2-verification.json">Verification record</a> · <a href="${tag}docs/HOSTED_VERIFICATION.md">Hosted observations</a>.</p>`,
   ),
 ];
 const browser = await chromium.launch();
