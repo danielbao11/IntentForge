@@ -8,6 +8,8 @@ Use Node 24. Keep the HTTP listener on loopback for the normal local demonstrati
 
 A stale review needs a fresh preview and approval. An old attendee form needs confirmation of the new revision and quote. Sending the same mutation again after a response interruption requires the same session, key and body. On reconnect the client reads the ordered event cursor and the authoritative room. The latest accepted configuration remains usable when interpretation is unavailable.
 
+If the first room or invitation response is interrupted, reload the original tab. The pending recovery secret stays in session storage and is cleared once the session is established. Opening the spent invitation in a different tab or browser cannot take over the existing grant. If an invitation has expired, use a newly issued invitation or return to the previously saved room. Closing a tab or clearing its storage can discard its pending recovery secret.
+
 The static entry at `/guided.html` runs the checker in the browser. It lets a reviewer enter new numbers, inspect quotes and export a replayable case. Shared proposals, registration and decision authority require the room service.
 
 ## Free-service preflight

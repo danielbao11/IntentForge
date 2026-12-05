@@ -6,26 +6,30 @@ The same command handler serves local Node SQLite and the Cloudflare room object
 
 | Request | Result |
 | --- | --- |
-| POST /api/rooms with an empty object | New isolated fictional workshop, owner session, room ID and token |
-| POST /api/join with a code | Consumes one ten-minute invitation and returns a new scoped session |
+| POST /api/rooms with optional bootstrapKey | New isolated fictional workshop, owner session, room ID and token |
+| POST /api/join with code and optional bootstrapKey | Consumes one ten-minute invitation and returns a new scoped session |
 | GET state | Authoritative head, actor, rules, registrations, requests, source history, discussion, revisions and sequence |
 | GET events?after=N | At most 200 ordered events after N, latest sequence and a continuation flag |
 | GET receipt?id=ID | Frozen approval, exact evidence input and computed witness. Scoped to the room. |
 
 After the first two routes, the base path is `/api/rooms/{roomId}/`. Use the token in `Authorization: Bearer …`. A room identifier grants no access. Editor and viewer tokens have independent actor IDs. An owner can revoke a session or invitation. Invite delivery uses a short-lived capability derived from the owner's session and the idempotency key. Only hashes and the nonsensitive return descriptor are stored.
 
+A browser generates a 32-byte random, unpadded base64url `bootstrapKey` and saves it for the outstanding operation in the current tab before sending. If a response is lost, the same create key recovers the one previously admitted room and owner session during its lifetime. An invitation exchange needs the same code and key to recover its original still-active editor or viewer session. Another visitor cannot reuse a spent invitation. The server persists hashes and the room admission, and the response payload is reconstructed for the original bearer. A revoked grant stays revoked. Earlier clients can omit the optional key for single-use bootstrap. A user who entered an invalid invitation can return to a previously saved workshop.
+
 ## Make and discuss a request
 
 | POST | JSON fields and effect |
 | --- | --- |
-| propose | request, ops, optional sourceIds, parentId, baseHead. The server assigns authorship. Presets experience, clarify and unsupported provide labeled curated requests. |
-| interpret | request, optional sourceIds and parentId. Freezes the current context and stores an attributed draft. A verified provider binding is required. |
+| propose | request, ops, optional sourceIds, parentId, baseHead and sourceVersions. The server assigns authorship. Presets experience, clarify and unsupported provide labeled curated requests. |
+| interpret | request, optional sourceIds, parentId, baseHead and sourceVersions. Freezes the current context and stores an attributed draft. A verified provider binding is required. |
 | refresh | proposalId. The requester or organizer carries existing operations forward as a new structured version bound to current evidence. Changed live source versions require an explicitly revised request. |
 | comment | proposalId, kind and text. Kinds are comment, question, objection and resolution. |
 | reject | proposalId and reason. A requester or organizer closes the request. |
 | source | id, title, text and expected version. The owner can add a source with version 0 or append a new version to an existing source. |
 | invite | name and role. Owner chooses editor or viewer; response includes code and expiry. |
 | revoke | id of another session or invitation. Owner only. |
+
+The browser pins the accepted revision and relevant document versions when the contributor starts a draft. The server rejects a mismatched draft before creating a request or reserving inference. The editor can review the current source text and continue with the draft they already entered. Clients that omit these optional preconditions begin their request against the server's current snapshot.
 
 Clarification, objection and rejection preserve the thread. They never advance the accepted head. Guided seed actors are fictional. Participants in independently exchanged sessions have distinct server-assigned identities.
 
@@ -64,7 +68,8 @@ A pending revision leaves its parent's active intent available until a current, 
 
 ### Dollar amounts in live requests
 
-Production protocol `workshop-interpreter/6` requests one JSON object. For an explicit single numeric setting supported by a selected source sentence, the server prepares possible readings with exact quotations and typed operations. The model selects a reading ID or indicates clarification, unsupported work, or that none fit. The server accepts only an offered ID and independently validates its operation and source. It records the selection on the physical attempt. A substantive follow-up or broader request uses the complete proposal, clarification or unsupported contract. Each path preserves the original request, role, sources and versions. The frozen v2 comparison retains its original prompt and format. [Hosted verification](../docs/HOSTED_VERIFICATION.md) · [Cloudflare JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/)
+Production protocol `workshop-interpreter/7` can offer typed, quoted readings for an explicit change to a single numeric setting. A selected document takes precedence when it supports the requested value. Otherwise, an explicit value can cite the contributor's immutable original request, provided that the contributor did not require a particular document. The latter citation establishes who asked for that value. A choice between two amounts requires clarification even if the model prefers one. An exact reply to an offered clarification can bind the chosen value to the contributor's new reply. A fresh discussion or a more substantive revision uses the full interpretation context. The validator checks quoted numbers as complete values in context. A different quantity or missing required source returns the question to the contributor.
+
 
 A provider failure retains a bounded diagnostic when available. The local deadline records `timeout`. An explicit HTTP status maps to `access_denied`, `rate_limited`, `request_rejected` or `upstream_failure`. Other failures record `unclassified`. Raw provider exception messages and headers are excluded from the room record. The failed submission has no executable operations.
 

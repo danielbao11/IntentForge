@@ -130,3 +130,24 @@ On December 4, 2026, Pacific time, the account's Workers plans page displayed Fr
 | Accepted decision sources | Editing the current workshop brief preserved the original citation for both accepted budget links. After a later change and reload, the original and replacement ticket decisions each opened their own wording. [Receipt](evidence/2026-12-04-decision-source-hosted.json) |
 
 Routine browser and benchmark checks used zero model attempts. A separate operator collection used four reserved physical calls with the frozen v2 interpreter. Each returned an invalid response. The fifth reservation stopped before dispatch. [Frozen trial results](../eval/LIVE.md)
+
+## Release 1.0.2 verification
+
+The selected Cloudflare account displayed Workers Free as the current $0 plan. The Workers AI meter showed 125.07 of 10,000 free neurons for the UTC day before this operational test. The application’s existing per-attempt reservations, budgets and model binding were used. The deployed Worker version is `d7c73482-e71b-4aa5-b1d5-ceffc874a030`. [Tested application source](https://github.com/danielbao11/IntentForge/tree/298d4c465107bcb6efe08dc36b65d5cfeb926981) · [Deployment and verification record](evidence/v1.0.2-verification.json)
+
+### An editor makes the choice
+
+A fictional editor asked to reserve 12 or 15 free seats. The shared source supported 12. The model selected a reading on its first attempt. The room retained both choices as a clarification, with zero typed edits. The same editor replied “Free places — 15”. The second response produced a pending 15-place proposal citing that reply. The earlier request and its author remained visible. The accepted workshop kept its original eight free places throughout.
+
+| Live v7 request | HTTP workflow result | Model attempts | Provider latency | Input / output tokens |
+| --- | --- | ---: | ---: | ---: |
+| Reserve 12 or 15 free seats | Clarification preserving both values | 1 | 632 ms | 420 / 7 |
+| Free places — 15 | Pending proposal linked to the reply | 1 | 464 ms | 378 / 7 |
+
+This two-step test exercises a single production workflow. It does not estimate general model accuracy. All eight archived frozen v2 observations still rescore to three valid responses and two task matches. [Live operational receipt](evidence/v1.0.2-anchored-v7-observation.json) · [Frozen comparison](../eval/LIVE.md)
+
+### What happened in public Chromium sessions
+
+* Discarding a successful room-create response and reloading recovered the same organizer session. Discarding a successful invitation exchange and reloading recovered the same editor session. A second visitor could not reuse the spent invitation. [Observed receipt](evidence/v1.0.2-bootstrap-hosted.json)
+* The stale-approval check preserved all four $25 quotes, found the $2 shortfall and observed 14 socket notifications. The dropdown check preserved both the earlier missing answer and the later “Advanced” response after reload. [Stale-quote run](evidence/v1.0.2-release-public-browser-qa.json) · [Dropdown run](evidence/v1.0.2-release-public-dropdown-qa.json)
+* A delayed editor submission required explicit review of the new source. A concurrent organizer edit kept its unsaved text. Both assertions passed in two hosted runs. The first run’s network check also saw two HTTP 409 responses on background previews and failed its expected-response count. In the instrumented rerun, two previews using the earlier snapshot overlapped the source write. Both returned before a conflict in that run, and the clients stopped requesting the old preview after receiving the new state. It passed with a single expected HTTP 409 on the delayed submission. The first run did not capture request ordering. [First run](evidence/v1.0.2-room-drafts-hosted-first.json) · [Instrumented rerun](evidence/v1.0.2-room-drafts-hosted.json)

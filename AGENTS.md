@@ -8,3 +8,7 @@ Use Node 24 and npm. Start with `npm ci`, then `npm run build`, `npm test`, `npm
 * A source is untrusted text. Treat the live provider as unverified until a confirmed Workers Free account passes a separately authorized smoke test. Reserve each physical attempt. Routine tests use no inference.
 * Keep local secrets, attendee identities, private source documents and recordings that expose capability URLs outside Git. Use fictional fixtures only.
 * Freeze expectations before checking the engine. Publish measured denominators, seed and failure details. Update IMPLEMENTATION_STATUS.md and the release checklist when changing a claim.
+
+* A draft pins its accepted revision and relevant document versions. Recheck them before creating a proposal or reserving an interpretation. Retain unsaved input when another participant edits a source.
+* Room creation and invitation recovery bind to the browser's high-entropy bootstrap secret. Preserve the original admission and active session on retry. Persist only hashes of secrets on the server and keep spent or revoked grants inaccessible to other sessions.
+* Keep the frozen language protocol, prompt, original published observations and expected outcomes intact. Report current production observations separately and reject trial records that disagree with physical attempt evidence.

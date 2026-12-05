@@ -27,3 +27,12 @@ The engine tests cover the two executable workshop decisions and seat accounting
 When an organizer inspects an accepted budget or price decision, the source panel resolves the document version that authorized that decision. The current brief remains available for the next change. A Chromium regression edits the brief, accepts a replacement ticket decision, reloads and opens the historical sources. An authority regression covers legacy decision documents created by an earlier release. [Browser workflow](../tests/browser.mjs) · [Authority regression](../tests/server-authority.test.ts)
 
 The private frozen evaluator supports all 56 manifest slots. Tests cover durable recovery, the historical observations, concurrent claims and refusal before dispatch. Eight live observations are available for credential-free scoring. [Operator tests](../tests/server-frozen.test.ts) · [Observed trials](../eval/LIVE.md)
+
+## Recovery and evidence in release 1.0.2
+
+| Requirement | Reproduction |
+| --- | --- |
+| An ambiguous quantity needs a contributor decision, including when only one option has support in a selected document. A reply preserves its author and context. | [AI and clarification tests](../tests/server-ai.test.ts) |
+| A changed document or accepted revision cannot silently become the basis of an open draft. | [Room authority tests](../tests/server-authority.test.ts) · [Independent browser workflows](../tests/browser.mjs) |
+| A portable witness can be checked with its original source versions, ordered configurable fields and quoted seat prices. | [Semantic engine tests](../packages/semantic-engine/engine.test.mjs) · [Credential-free replay](../eval/replay.mjs) |
+| Published language scores require a corresponding physical attempt and matching model settings. | [Scoring regressions](../tests/server-language-scoring.test.ts) · [Archived observations](../eval/results/hosted-language-through-2026-12-05.ndjson) |
