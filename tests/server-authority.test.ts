@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { createApp, type Options } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import { reserveAttempt } from "../server/store.ts";
+import { acceptedRuleSource, type Room } from "../web/src/types.ts";
 
 type Session = { roomId: string; token: string };
 type Body = Record<string, unknown>;
@@ -139,6 +140,16 @@ test("three actual checks, portable counterexample, authorized decision replacem
   assert.equal(state.rules.price.valueCents, 2700);
   assert.equal(state.revisions[0].rules.price.valueCents, 2500);
   assert.equal(state.revisions[1].rationale, alternative.rationale);
+  const priceSource = state.rules.price.sourceId;
+  assert.equal(state.revisions[1].sourceVersions[priceSource], 1);
+  // A shipped 1.0.0 room has the immutable decision document but lacks its
+  // source pin on the revision that created it. A mutable brief still needs a pin.
+  const legacy = structuredClone(state) as Room;
+  delete legacy.revisions[1].sourceVersions[priceSource];
+  assert.equal(acceptedRuleSource(legacy, "price", 2)?.id, priceSource);
+  assert.equal(acceptedRuleSource(legacy, "price", 1)?.id, "brief");
+  delete legacy.revisions[0].sourceVersions.brief;
+  assert.equal(acceptedRuleSource(legacy, "budget", 2), undefined);
   assert.equal(state.revisions[1].spec.freePlaces, 12);
   assert.equal(state.revisions[1].spec.expenseCents, 75000);
   assert.equal(

@@ -25,3 +25,13 @@ node eval/publication/release-report.mjs /tmp/intentforge-v1.0.pdf
 ```
 
 The report keeps the pagination of the four historical pages. Browser versions, installed system fonts and PDF metadata can affect output bytes. Pass a separate output path, as above, to retain the pinned publication inputs in `docs/evidence`.
+
+## Archived release 1.0.1
+
+The seven-page update adds the recorded eight-trial comparison and the hosted source-history check to the six-page report. Its generator pins the checksums of the published six-page PDF, the original eight observations and the original hosted receipt. With Node 24 and Python 3 containing `pypdf` and `reportlab`, run this command from the repository root.
+
+```sh
+python3 eval/publication/release-101.py /tmp/intentforge-v1.0.1.pdf
+```
+
+The cover uses Arial and Georgia where installed in the macOS supplemental fonts directory. On other systems, it uses ReportLab’s bundled Vera fonts. The cover cites the recorded private revision and links to its public program and data package.

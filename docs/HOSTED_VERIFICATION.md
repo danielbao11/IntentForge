@@ -118,3 +118,15 @@ This is one desktop client and three observations per route. The measurements in
 ## Public continuous integration
 
 GitHub Actions reported **success** for deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` in the **Verify IntentForge** workflow. A separate clean local checkout of that commit passed 58 deterministic tests, seven browser workflows with zero uncaught page exceptions, and a Wrangler dry run. These checks consumed no model quota. The original workflow run, `46902098349`, is retained with the private development history. [Current public verification workflow](https://github.com/danielbao11/IntentForge/actions/workflows/check.yml)
+
+## December 4 patch verification
+
+On December 4, 2026, Pacific time, the account's Workers plans page displayed Free, $0 and Current plan. Application source `e83e758c3a07f7f4c8a1e80977430ac0f3ba683f` was deployed as Worker version `869773b9-a686-496b-8520-e45810f165f9`. The patch used the existing Worker, SQLite namespaces and fixed Free model. The original deployment and model observations above retain their dates.
+
+| Public Chromium workflow | Result |
+| --- | --- |
+| Stale approval and separate sessions | Individual $50 surpluses, combined $50 shortfall. Four original $25 quotes changed the proposed $27 balance from a $6 surplus to a $2 shortfall. The run observed 13 socket notifications and zero page errors. [Receipt](evidence/2026-12-04-patch-public-browser-qa.json) |
+| Optional dropdown | The earlier record kept its original price and missing answer. The later record retained “Advanced” after reload. [Receipt](evidence/2026-12-04-patch-public-dropdown-qa.json) |
+| Accepted decision sources | Editing the current workshop brief preserved the original citation for both accepted budget links. After a later change and reload, the original and replacement ticket decisions each opened their own wording. [Receipt](evidence/2026-12-04-decision-source-hosted.json) |
+
+Routine browser and benchmark checks used zero model attempts. A separate operator collection used four reserved physical calls with the frozen v2 interpreter. Each returned an invalid response. The fifth reservation stopped before dispatch. [Frozen trial results](../eval/LIVE.md)

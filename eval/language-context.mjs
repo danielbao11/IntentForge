@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { interpret, FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 import {
   defaultSpec,
@@ -6,6 +7,11 @@ import {
 import manifest from "./cases/interpretation.json" with { type: "json" };
 export { manifest };
 export const rows = [...manifest.development, ...manifest.holdout];
+export const allCases = Object.freeze(rows.map((row) => row.id));
+export const manifestFingerprint = createHash("sha256")
+  .update(JSON.stringify(manifest))
+  .digest("hex");
+export const frozenModel = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 export const arms = ["shared-brief", "request-only"];
 export const settings = Object.freeze({
   temperature: 0,

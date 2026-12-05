@@ -147,9 +147,22 @@ try {
   await approvePrice(fresh);
   await click(fresh, "Accept revision");
   await fresh.getByText("Revision 2 accepted.", { exact: false }).waitFor();
+  const dialog = fresh.getByRole("dialog");
+  await click(fresh, "Cover costs at capacity");
+  const originalBrief = await dialog.locator("blockquote").innerText();
+  assert.match(originalBrief, /Set paid tickets at \$25/);
+  await click(fresh, "Revise source");
+  const updatedBrief =
+    "Discuss sponsorship at the next workshop planning meeting.";
+  await dialog.getByLabel("Revised source text").fill(updatedBrief);
+  await click(fresh, "Save source version");
+  await button(fresh, "View current source (v2)").waitFor();
+  assert.equal(await dialog.locator("blockquote").innerText(), originalBrief);
+  await click(fresh, "View current source (v2)");
+  assert.equal(await dialog.locator("blockquote").innerText(), updatedBrief);
+  await fresh.keyboard.press("Escape");
   await register(fresh, "Avery Reed");
   await click(fresh, "Propose change");
-  const dialog = fresh.getByRole("dialog");
   await dialog.getByLabel("What should change?").selectOption("experience");
   await dialog
     .getByRole("button", { name: "Propose change", exact: true })
@@ -191,6 +204,35 @@ try {
   );
   ok(
     "Decision supersession, field addition and registration preserve historical and new records after reload",
+  );
+  for (const name of ["Cover costs at capacity", "Read source"]) {
+    await click(fresh, name);
+    assert.equal(await dialog.locator("blockquote").innerText(), originalBrief);
+    assert.ok(await button(fresh, "View current source (v2)").isVisible());
+    await fresh.keyboard.press("Escape");
+  }
+  await click(fresh, "Paid ticket $27");
+  const replacedTicket = await dialog.locator("blockquote").innerText();
+  assert.match(
+    replacedTicket,
+    /Replace the \$25.00 ticket with a \$27.00 ticket/,
+  );
+  await fresh.keyboard.press("Escape");
+  for (const [head, expected] of [
+    [1, originalBrief],
+    [2, replacedTicket],
+  ]) {
+    await click(fresh, "Ticket decision");
+    await dialog
+      .getByRole("article")
+      .filter({ hasText: "Revision " + head })
+      .getByRole("button", { name: "Read ticket decision source" })
+      .click();
+    assert.equal(await dialog.locator("blockquote").innerText(), expected);
+    await fresh.keyboard.press("Escape");
+  }
+  ok(
+    "Accepted rules and superseded ticket decisions retain their original sources across a brief edit and a new revision",
   );
   // Restore an accepted form that predates the optional dropdown.
   const restore = await command(fresh, "restore", {

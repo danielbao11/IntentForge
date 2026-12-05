@@ -21,3 +21,9 @@ The release candidate is published as `v1.0.0-rc.1`. Its evaluation predates the
 - [ ] Complete the private owner walkthrough, run the benchmark, explain a failure, and make a tested change before claiming individual familiarity.
 
 If the dynamic service is unavailable, the static proof sheet still evaluates its inputs. The reviewer package includes a self-contained HTML derivative; it can be regenerated with `node scripts/export-guided.mjs /path/to/proof.html` and opened directly from disk. The public workshop supplies the room service for registration, collaboration and budgeted interpretation. [Current status](../IMPLEMENTATION_STATUS.md)
+
+## Patch 1.0.1
+
+The application source passed a new lockfile installation, formatting, strict type checks, production build, 60 deterministic tests, eight Chromium workflows, counterexample replay, the 426-case structural comparison and an emulated Durable Object storage/socket replay. The designated account showed Workers Free. Public browsers then exercised the two flagship workflows and the new historical-source regression. The operator's four-attempt allowance produced four new measured failures. [Hosted verification](HOSTED_VERIFICATION.md#december-4-patch-verification) · [Frozen results](../eval/LIVE.md)
+
+The new captioned recording was captured from the patch build. The updated report opens with current results before presenting the six archived pages. Regenerating the self-contained proof sheet from the patch produced byte-identical HTML to the licensed offline archive.

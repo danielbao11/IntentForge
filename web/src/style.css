@@ -340,6 +340,10 @@ hr {
   justify-content: space-between;
   gap: 12px;
 }
+.workspace-heading h1 {
+  font-size: 1.71429rem;
+  line-height: 1.25;
+}
 .crumb {
   gap: 8px;
   color: var(--muted);
@@ -1229,7 +1233,6 @@ details .stack {
 }
 @media (min-width: 1100px) and (max-width: 1249px) {
   .workspace {
-    grid-template-columns: 232px minmax(0, 1fr) 272px;
     gap: 12px;
     padding-inline: 16px;
   }
@@ -1256,6 +1259,11 @@ details .stack {
   .ticket-choice {
     gap: 6px;
     padding: 10px 8px;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .workspace {
+    grid-template-columns: 232px minmax(0, 1fr) 272px;
   }
 }
 @media (min-width: 721px) and (max-width: 1099px) {
@@ -1307,9 +1315,6 @@ details .stack {
   }
   .workspace-heading {
     padding: 16px 14px 12px;
-  }
-  .workspace-heading h1 {
-    font-size: 1.78571rem;
   }
   .crumb {
     font-size: 0.85714rem;

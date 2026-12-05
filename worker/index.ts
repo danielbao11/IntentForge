@@ -76,9 +76,17 @@ export class Gate extends DurableObject<Env> {
   }
   async fetch(req: Request) {
     try {
-      const path = new URL(req.url).pathname,
-        b = await readBody(req);
+      const path = new URL(req.url).pathname;
       purge(this.store);
+      if (path.startsWith("/frozen/")) {
+        const provider = modelProvider(this.env, this.store);
+        return frozenEvaluation(
+          req,
+          provider && { ...provider, settings },
+          this.store,
+        );
+      }
+      const b = await readBody(req);
       if (path === "/create") limitCreation(this.store, String(b.peer));
       else if (path === "/reserve" || path === "/reserve-frozen")
         reserveAttempt(
@@ -95,7 +103,7 @@ export class Gate extends DurableObject<Env> {
   }
 }
 const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-function modelProvider(env: Env): Provider | undefined {
+function modelProvider(env: Env, localGate?: Store): Provider | undefined {
   // Deployment intentionally has neither an AI binding nor this attestation by default.
   if (!env.AI || env.VERIFIED_FREE_AI !== "free-account-and-model-verified-v1")
     return undefined;
@@ -105,6 +113,10 @@ function modelProvider(env: Env): Provider | undefined {
     supportsReadbacks: true,
     checkInput: checkBindingInput,
     async reserve(room, actor) {
+      if (localGate) {
+        reserveAttempt(localGate, room, actor, attemptReservation);
+        return;
+      }
       const answer = await globalGate(env).fetch(
         internal("reserve", { room, actor }),
       );
@@ -155,8 +167,10 @@ function modelProvider(env: Env): Provider | undefined {
 
 export class FrozenEvaluation extends WorkerEntrypoint<Env> {
   async fetch(req: Request) {
-    const provider = modelProvider(this.env);
-    return frozenEvaluation(req, provider && { ...provider, settings });
+    const route = new URL(req.url).pathname;
+    return globalGate(this.env).fetch(
+      new Request("https://authority.internal/frozen" + route, req),
+    );
   }
 }
 

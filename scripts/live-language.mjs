@@ -3,12 +3,16 @@ import {
   appendFile,
   mkdir,
   readFile,
+  stat,
   unlink,
   writeFile,
 } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import {
+  allCases,
+  frozenModel as model,
+  manifestFingerprint,
   arms,
   matchingSettings,
   pinnedCases,
@@ -16,13 +20,61 @@ import {
 import { reportLanguage } from "../eval/language.mjs";
 import { FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 
-const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const plan = pinnedCases.flatMap((id) => arms.map((arm) => ({ id, arm })));
+const historicalFile = new URL(
+  "../eval/results/hosted-language-2026-12-02.ndjson",
+  import.meta.url,
+);
+const schedule = (full) =>
+  (full ? allCases : pinnedCases).flatMap((id) =>
+    arms.map((arm) => ({ id, arm })),
+  );
 const base = "https://evaluation.internal";
 const key = (trial) => trial.id + "-" + trial.arm;
 
-export async function collectFrozenTrials(service, file) {
-  const check = await service.fetch(base + "/plan");
+function checkReceipt(record) {
+  const score = reportLanguage([record]).results[0];
+  const attempts = record.attempts;
+  if (
+    !attempts.every(
+      (a) =>
+        a &&
+        Number.isSafeInteger(a.latencyMs) &&
+        a.latencyMs >= 0 &&
+        Number.isSafeInteger(a.time) &&
+        a.time > 0 &&
+        ["valid", "invalid", "provider_error"].includes(a.outcome),
+    ) ||
+    (record.output !== null
+      ? !score.validOutput || attempts.at(-1)?.outcome !== "valid"
+      : ![
+          "invalid_model_output",
+          "provider_error",
+          "quota_exhausted",
+          "context_too_large",
+        ].includes(record.code) || attempts.some((a) => a.outcome === "valid"))
+  )
+    throw Error(
+      "Invalid trial receipt. Inspect the stored observation before continuing.",
+    );
+}
+
+export async function collectFrozenTrials(
+  service,
+  file,
+  { full = false } = {},
+) {
+  // Protect the dated publication, including aliases created as links.
+  const target = await stat(file).catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+  });
+  if (target) {
+    const archive = await stat(historicalFile);
+    if (target.dev === archive.dev && target.ino === archive.ino)
+      throw Error("Use a copy of the archived observations for collection.");
+  }
+  const endpoint = full ? base + "/full" : base;
+  const plan = schedule(full);
+  const check = await service.fetch(endpoint + "/plan");
   if (!check.ok) throw Error("Private evaluation service preflight failed.");
   const remote = await check.json();
   if (
@@ -30,7 +82,11 @@ export async function collectFrozenTrials(service, file) {
     remote.promptRevision !== FROZEN_PROMPT_REVISION ||
     !matchingSettings(remote.settings) ||
     JSON.stringify(remote.pinnedCases) !== JSON.stringify(pinnedCases) ||
-    JSON.stringify(remote.arms) !== JSON.stringify(arms)
+    JSON.stringify(remote.arms) !== JSON.stringify(arms) ||
+    (full &&
+      (JSON.stringify(remote.allCases) !== JSON.stringify(allCases) ||
+        remote.manifestFingerprint !== manifestFingerprint ||
+        remote.durableReceipts !== true))
   )
     throw Error(
       "The deployed model or frozen protocol does not match this checkout.",
@@ -47,7 +103,16 @@ export async function collectFrozenTrials(service, file) {
     .filter(Boolean)
     .map((line) => JSON.parse(line));
   reportLanguage(rows);
-  if (rows.some((row) => row.model !== model || !pinnedCases.includes(row.id)))
+  rows.forEach(checkReceipt);
+  const scheduled = new Set(plan.map(key));
+  if (
+    rows.some(
+      (row) =>
+        row.model !== model ||
+        !scheduled.has(key(row)) ||
+        (row.code === "quota_exhausted" && row.attempts.length === 0),
+    )
+  )
     throw Error("This trial file contains a different model or case schedule.");
   const complete = new Set(rows.map(key));
   const journal = file + ".journal";
@@ -73,7 +138,7 @@ export async function collectFrozenTrials(service, file) {
         );
       throw e;
     }
-    const response = await service.fetch(base + "/trial", {
+    const response = await service.fetch(endpoint + "/trial", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(trial),
@@ -91,7 +156,7 @@ export async function collectFrozenTrials(service, file) {
       record.model !== model
     )
       throw Error("Unexpected trial identity. Dispatch retained in journal.");
-    reportLanguage([record]);
+    checkReceipt(record);
     if (record.code === "quota_exhausted" && record.attempts.length === 0) {
       // The server confirmed it never dispatched a model call. A later explicit
       // operator invocation can resume after capacity is available.
@@ -118,20 +183,23 @@ export async function collectFrozenTrials(service, file) {
 }
 
 async function main() {
-  const [mode, file, ...extra] = process.argv.slice(2);
-  if (mode === "--plan" && !file) {
+  const args = process.argv.slice(2);
+  const full = args.at(-1) === "--full";
+  if (full) args.pop();
+  const [mode, file, ...extra] = args;
+  if (mode === "--plan" && args.length === 1) {
     console.log(
       JSON.stringify(
-        { model, plan, maximumPhysicalAttemptsPerUtcDay: 4 },
+        { model, plan: schedule(full), maximumPhysicalAttemptsPerUtcDay: 4 },
         null,
         2,
       ),
     );
     return;
   }
-  if (mode !== "--run" || !file || extra.length)
+  if (mode !== "--run" || !file || file.startsWith("--") || extra.length)
     throw Error(
-      "Usage: node scripts/live-language.mjs --plan | --run .local/frozen-v1.ndjson",
+      "Usage: node scripts/live-language.mjs --plan [--full] | --run .local/frozen-v1.ndjson [--full]",
     );
   const { getPlatformProxy } = await import("wrangler");
   const proxy = await getPlatformProxy({
@@ -144,7 +212,9 @@ async function main() {
   try {
     console.log(
       JSON.stringify(
-        await collectFrozenTrials(proxy.env.EVALUATION, resolve(file)),
+        await collectFrozenTrials(proxy.env.EVALUATION, resolve(file), {
+          full,
+        }),
       ),
     );
   } finally {

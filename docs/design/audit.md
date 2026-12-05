@@ -28,6 +28,14 @@ The captured screens use the production build, a disposable local SQLite room an
 | [Disconnected](screens/disconnected.png) | Chrome went offline with the room open. The room displayed reconnection controls and recovered on the browser’s online event. |
 | [200% text on mobile](screens/large-text-390.png) | Root text was enlarged from 14 to 28 CSS pixels. All three views fit the 390-pixel viewport width and the source dialog retained its controls. |
 
+## December 4 breakpoint check
+
+The v1.0.0 breakpoint extended the compact rails through 1249 CSS pixels. At 1200 the requests and proof measured 232 and 272 pixels wide. The page title also scaled to 28.8 pixels at 1440. The revised stylesheet uses the standard rails from 1200 upward and sets the page title to 24 pixels with 30-pixel leading at the default text size. [Revised 1200 × 800 comparison](screens/compare-1200x800.png)
+
+Chromium 151.0.7922.34 opened a fresh local SQLite workshop at each width and measured the actual requests, application, and proof columns. The 1199-pixel viewport used 232 / 639 / 272 pixels, the 1200-pixel viewport used 248 / 596 / 300, and the 1249-pixel viewport used 248 / 645 / 300. At 1280 × 800 the columns measured 248 / 628 / 300 (rounded), and at 1440 × 900 they measured 272 / 735 / 321. The working form remained the widest desktop column.
+
+The 768 × 1024 view opened the review in a dialog. The 390 × 844 view kept App, Requests and Review in that order. At all seven widths, the check opened the $50 shortfall, inspected the accepted source with the keyboard, and explicitly approved the $27 candidate showing a $6 surplus. Comparison used emulated taps at both narrow widths. Document width matched each viewport, and the inspected form, ledger and action controls had no horizontal clipping. The run observed zero page errors and used zero model calls.
+
 ## Observed corrections
 
 | Issue | Impact | Correction and recheck |

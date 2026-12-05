@@ -14,3 +14,4 @@ Each package includes `REPRODUCTION.md` and `REPRODUCTION-MANIFEST.json`. The ma
 | First application run with revised interpretation | `0384ac101f99` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-0384ac101f99.zip) |
 | JSON-object mode verification | `61d3387253dd` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-61d3387253dd.zip) |
 | Release 1.0 application and hosted checks | `ecdcb98aab3a` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-ecdcb98aab3a.zip) |
+| Release 1.0.1 application and hosted checks | `e83e758c3a07` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-e83e758c3a07.zip) |
