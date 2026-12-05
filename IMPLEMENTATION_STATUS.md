@@ -6,7 +6,7 @@ The public workshop runs on the verified Workers Free account. On December 2, 20
 
 On December 4, a clean checkout of patch source `e83e758` passed 60 deterministic tests and eight Chromium workflows. The public workshop passed the stale-quote, optional-field and accepted-decision source checks. The full frozen evaluator can now resume all 56 trials across UTC resets. Eight have live observations, including four newly measured validation failures. [December 4 verification](docs/HOSTED_VERIFICATION.md#december-4-patch-verification) · [Frozen scores](eval/LIVE.md)
 
-The original release candidate includes the offline proof sheet, captioned recording and measured evaluation. The evaluation identifies application revision `2348cfc0c407e2a9a0713eeeac865cd6d4e95a7b`. The `v1.0.0-rc.1` evidence package points to `22d1bf13815b23c1d9f19a6c9ac4c958862b9e38`. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1)
+The original release candidate includes the offline proof sheet, captioned recording and measured evaluation. The evaluation identifies application revision `2348cfc0c407e2a9a0713eeeac865cd6d4e95a7b`. The original `v1.0.0-rc.1` evidence package was recorded at `22d1bf13815b23c1d9f19a6c9ac4c958862b9e38`. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1)
 
 | Gate | Outcome and evidence |
 | --- | --- |
