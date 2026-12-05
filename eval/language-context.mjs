@@ -21,6 +21,7 @@ export const settings = Object.freeze({
 export function matchingSettings(actual) {
   return (
     actual &&
+    Object.keys(actual).length === Object.keys(settings).length &&
     Object.entries(settings).every(([key, value]) => actual[key] === value)
   );
 }
