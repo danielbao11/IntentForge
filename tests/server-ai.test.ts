@@ -416,7 +416,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/6");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/7");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -804,7 +804,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/6");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/7");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -892,4 +892,208 @@ test("a model selection among alternative quantities still needs a contributor's
   assert.deepEqual(p.ops, []);
   assert.equal(data.head, 1);
   r.store.close();
+});
+
+test("explicit alternative seat counts require a contributor even if only one has independent evidence", async () => {
+  const client = mock([]);
+  client.provider.supportsReadbacks = true;
+  client.provider.run = async (_system, body) => {
+    const wire = JSON.parse(body);
+    return {
+      text: JSON.stringify(
+        wire.readings
+          ? { choice: "R1" }
+          : {
+              ...allowed,
+              ops: [{ op: "set", target: "freePlaces", value: 6 }],
+              refs: [
+                { sourceId: "access-note", quote: "Reserve 6 free seats." },
+              ],
+            },
+      ),
+    };
+  };
+  const t = await trial(client.provider);
+  await t.room("source", {
+    id: "access-note",
+    title: "Access note",
+    version: 1,
+    text: "Reserve 6 free seats.",
+  });
+  await t.room("interpret", {
+    request: "Reserve 6 or 11 free seats.",
+    sourceIds: ["access-note"],
+  });
+  const state = (await t.room("state")).data,
+    proposal = state.proposals.at(-1);
+  assert.equal(proposal.status, "clarification");
+  assert.deepEqual(proposal.ops, []);
+  assert.deepEqual(proposal.inference.choices, [
+    "Free places — 6",
+    "Free places — 11",
+  ]);
+  assert.equal(state.head, 1);
+  t.store.close();
+});
+
+test("an explicit contributor request can ground its own change without attributing it to the existing brief", async () => {
+  const client = mock([{ choice: "R1" }]);
+  client.provider.supportsReadbacks = true;
+  const t = await trial(client.provider);
+  const request = "Set aside 14 free seats.";
+  await t.room("interpret", { request });
+  const s = (await t.room("state")).data,
+    p = s.proposals.at(-1);
+  assert.equal(p.status, "pending");
+  assert.deepEqual(p.ops, [{ op: "set", target: "freePlaces", value: 14 }]);
+  assert.equal(p.anchors.length, 1);
+  assert.match(p.anchors[0].sourceId, /^request-/);
+  assert.equal(p.anchors[0].quote, request);
+  assert.equal(p.sourceVersions[p.anchors[0].sourceId], 1);
+  assert.equal(p.inference.attempts[0].readback, "R1");
+  assert.equal(s.head, 1);
+  t.store.close();
+});
+
+test("free-form numeric proposals preserve exact count, affected setting and named evidence", async () => {
+  const cap = (value: number): Op => ({ op: "set", target: "capacity", value });
+  const request = "Set the capacity to 51 seats.";
+  const named =
+    request + " Cite the supporting sentence from the room-note source.";
+  const note = "The capacity is 51 seats.";
+  for (const [input, ops, cited, sourceText, expected] of [
+    [request, [cap(15)], "room-note", note, "clarification"],
+    [
+      request,
+      [cap(51), { op: "set", target: "freePlaces", value: 16 }],
+      "room-note",
+      note,
+      "clarification",
+    ],
+    [named, [cap(51)], "brief", note, "clarification"],
+    [
+      named,
+      [cap(51)],
+      "room-note",
+      "The old capacity was 40 seats.",
+      "clarification",
+    ],
+    [named, [cap(51)], "room-note", note, "pending"],
+  ] as const) {
+    const reply = {
+      kind: "proposal",
+      interpretation: "Capacity review",
+      ops,
+      refs: [
+        {
+          sourceId: cited,
+          quote: cited === "brief" ? "8 free places" : sourceText,
+        },
+      ],
+    };
+    const client = mock([reply]);
+    const t = await trial(client.provider);
+    await t.room("source", {
+      id: "room-note",
+      title: "Capacity note",
+      version: 0,
+      text: sourceText,
+    });
+    await t.room("interpret", {
+      request: input,
+      sourceIds: ["brief", "room-note"],
+    });
+    const state = (await t.room("state")).data,
+      p = state.proposals.at(-1);
+    assert.equal(p.status, expected, input + " / " + JSON.stringify(reply));
+    assert.deepEqual(p.ops, expected === "pending" ? ops : []);
+    assert.equal(state.head, 1);
+    t.store.close();
+  }
+});
+
+test("an exact request for a quoted paid ticket price remains usable after model readback", async () => {
+  const t = await trial({
+    ...mock([{ choice: "R1" }]).provider,
+    supportsReadbacks: true,
+  });
+  await t.room("source", {
+    id: "ticket-terms",
+    title: "Ticket quote",
+    version: 0,
+    text: "The paid ticket quote is $31.75 each.",
+  });
+  await t.room("interpret", {
+    request: "Set the paid ticket quote to $31.75.",
+    sourceIds: ["ticket-terms"],
+  });
+  const state = (await t.room("state")).data,
+    p = state.proposals.at(-1);
+  assert.equal(p.status, "pending");
+  assert.deepEqual(p.ops, [{ op: "set", target: "priceCents", value: 3175 }]);
+  assert.equal(state.head, 1);
+  t.store.close();
+});
+
+test("a partial quotation cannot turn a larger capacity into evidence for a smaller one", async () => {
+  const request =
+    "Set the capacity to 51 seats. Cite the supporting sentence from the room-note source.";
+  const client = mock([
+    {
+      kind: "proposal",
+      interpretation: "Change capacity",
+      ops: [{ op: "set", target: "capacity", value: 51 }],
+      refs: [{ sourceId: "room-note", quote: "The capacity is 51" }],
+    },
+  ]);
+  const t = await trial(client.provider);
+  await t.room("source", {
+    id: "room-note",
+    title: "Room note",
+    version: 0,
+    text: "The capacity is 512 seats.",
+  });
+  await t.room("interpret", { request, sourceIds: ["room-note"] });
+  const p = (await t.room("state")).data.proposals.at(-1);
+  assert.equal(p.status, "clarification");
+  assert.deepEqual(p.ops, []);
+  t.store.close();
+});
+
+test("submitting an offered numeric clarification reply keeps the parent, source and exact human selection", async () => {
+  const client = mock([{ choice: "clarify" }, { choice: "R1" }]);
+  client.provider.supportsReadbacks = true;
+  const t = await trial(client.provider);
+  const original = await t.room(
+    "interpret",
+    { request: "Reserve 12 or 15 free seats.", sourceIds: ["access-note"] },
+    t.editor,
+  );
+  const state = (await t.room("state")).data,
+    parent = state.proposals.at(-1);
+  assert.equal(parent.status, "clarification");
+  const request = parent.inference.choices[1];
+  assert.equal(request, "Free places — 15");
+  await t.room(
+    "interpret",
+    { parentId: original.data.proposalId, request, sourceIds: ["access-note"] },
+    t.editor,
+  );
+  const after = (await t.room("state")).data,
+    child = after.proposals.at(-1);
+  assert.equal(child.status, "pending");
+  assert.equal(child.parentId, parent.id);
+  assert.deepEqual(child.ops, [{ op: "set", target: "freePlaces", value: 15 }]);
+  assert.equal(child.author.id, parent.author.id);
+  assert.equal(child.anchors[0].quote, request);
+  assert.match(child.anchors[0].sourceId, /^request-/);
+  assert.equal(child.inference.context.previousRequest, parent.request);
+  assert.equal(child.inference.attempts[0].readback, "R1");
+  assert.equal(
+    after.proposals.find((p: any) => p.id === parent.id).status,
+    "superseded",
+  );
+  assert.equal(after.spec.freePlaces, 8);
+  assert.equal(after.head, 1);
+  t.store.close();
 });
