@@ -1,7 +1,14 @@
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 import type { Op, Proposal, Room, Source, Spec, Target } from "./types";
-import { label, money, questionChanges, shortTitle, term } from "./types";
+import {
+  label,
+  money,
+  questionChanges,
+  shortTitle,
+  sourcesChanged,
+  term,
+} from "./types";
 import { Icon, Notice, Status } from "./ui";
 export type Send = <T>(path: string, data: object) => Promise<T>;
 type Common = { room: Room; send: Send; busy: boolean };
@@ -19,8 +26,15 @@ function useFormAction() {
       setWorking(false);
     }
   };
-  return { error, working, run };
+  return { error, working, run, clearError: () => setError("") };
 }
+function draftContext(room: Room) {
+  return {
+    head: room.head,
+    versions: Object.fromEntries(room.sources.map((s) => [s.id, s.version])),
+  };
+}
+
 export function Propose({
   room,
   send,
@@ -34,6 +48,7 @@ export function Propose({
   parent?: Proposal;
   reply?: string;
 }) {
+  const [reviewed, setReviewed] = useState(() => draftContext(room));
   const sourceLabel = useId();
   const clarification = parent?.status === "clarification";
   const priorEdit =
@@ -70,16 +85,29 @@ export function Propose({
       inherited.length > 1 ? "inherited" : inherited[0] || "brief",
     );
   const sourceIds = source === "inherited" ? inherited : [source];
-  const { error, run, working } = useFormAction();
+  const relevant = room.sources.filter(
+    (s) =>
+      sourceIds.includes(s.id) ||
+      room.rules.price.sourceId === s.id ||
+      room.rules.budget.sourceId === s.id,
+  );
+  const changed = relevant.filter((s) => reviewed.versions[s.id] !== s.version);
+  const headChanged = room.head !== reviewed.head;
+  const needsReview = headChanged || changed.length > 0;
+  const { error, run, working, clearError } = useFormAction();
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (needsReview) return;
     void run(async () => {
       let route = "propose";
       let payload: Record<string, unknown> = {
         sourceIds,
+        baseHead: reviewed.head,
+        sourceVersions: Object.fromEntries(
+          relevant.map((s) => [s.id, reviewed.versions[s.id]]),
+        ),
         ...(parent ? { parentId: parent.id } : {}),
       };
-      if (mode !== "live") payload.baseHead = room.head;
       if (mode === "guided")
         payload = {
           ...payload,
@@ -276,10 +304,47 @@ export function Propose({
             ))}
         </select>
       </label>
+      {needsReview && (
+        <section
+          className="revision-context"
+          aria-label="Changed request context"
+        >
+          <h3>Review changed context</h3>
+          {headChanged && (
+            <p>
+              The workshop advanced from revision {reviewed.head} to {room.head}
+              . {room.spec.title} now has {room.spec.capacity} places,{" "}
+              {room.spec.freePlaces} free, with{" "}
+              {term("priceCents", room.spec.priceCents)} tickets and{" "}
+              {term("expenseCents", room.spec.expenseCents)} planned costs.
+            </p>
+          )}
+          {changed.map((s) => (
+            <div key={s.id}>
+              <strong>
+                {s.title} · v{s.version}
+              </strong>
+              <blockquote>{s.text}</blockquote>
+            </div>
+          ))}
+          <button
+            className="btn secondary"
+            type="button"
+            onClick={() => {
+              clearError();
+              setReviewed(draftContext(room));
+            }}
+          >
+            Use reviewed context
+          </button>
+        </section>
+      )}
       {error && <Notice bad>{error}</Notice>}
       <button
         className="btn primary"
-        disabled={working || (mode === "live" && !room.ai.available)}
+        disabled={
+          working || needsReview || (mode === "live" && !room.ai.available)
+        }
       >
         {working
           ? "Checking request…"
@@ -322,9 +387,7 @@ export function Thread({
     canEdit &&
     (room.actor.role === "owner" || room.actor.id === p.author.id) &&
     !["applied", "rejected", "superseded"].includes(p.status);
-  const sourceChanged = Object.entries(p.sourceVersions).some(
-    ([id, v]) => room.sources.find((s) => s.id === id)?.version !== v,
-  );
+  const sourceChanged = sourcesChanged(p.sourceVersions, room);
   const needsRefresh =
     p.baseHead !== room.head || p.status === "stale" || sourceChanged;
   const needsNewInterpretation = p.mode === "live" && sourceChanged;
@@ -700,10 +763,10 @@ export function Knowledge({
   send: Send;
   showCurrent: () => void;
 }) {
-  const [editing, setEditing] = useState(false),
-    [draft, setDraft] = useState(s.text);
-  const { run, working, error } = useFormAction();
+  const [edit, setEdit] = useState<{ base: Source; text: string } | null>(null);
+  const { run, working, error, clearError } = useFormAction();
   const current = room.sources.find((cur) => cur.id === s.id);
+  const changed = current && edit && current.version !== edit.base.version;
   return (
     <div className="stack">
       <div className="spread">
@@ -727,44 +790,78 @@ export function Knowledge({
       {room.actor.role === "owner" &&
         !s.id.startsWith("request-") &&
         !s.id.startsWith("decision-") &&
-        current?.version === s.version &&
-        (editing ? (
+        current &&
+        (edit ? (
           <form
             className="stack"
             onSubmit={(e) => {
               e.preventDefault();
+              if (changed) return;
               void run(async () => {
                 await send("source", {
-                  id: s.id,
-                  title: s.title,
-                  text: draft,
-                  version: s.version,
+                  id: current.id,
+                  title: edit.base.title,
+                  text: edit.text,
+                  version: edit.base.version,
                 });
-                setEditing(false);
+                setEdit(null);
               });
             }}
           >
+            {changed && (
+              <section className="revision-context">
+                <h3>Someone saved a newer source</h3>
+                <p>
+                  Your draft started at v{edit.base.version}. Review the wording
+                  saved in v{current.version} before combining your changes.
+                </p>
+                {s.version !== current.version && (
+                  <blockquote>{current.text}</blockquote>
+                )}
+                <button
+                  className="btn secondary"
+                  type="button"
+                  onClick={() => {
+                    clearError();
+                    setEdit({ ...edit, base: current });
+                  }}
+                >
+                  Use v{current.version} as edit base
+                </button>
+              </section>
+            )}
+            {!changed && edit.base.version !== s.version && (
+              <div>
+                <strong>Editing from v{edit.base.version}</strong>
+                <blockquote>{edit.base.text}</blockquote>
+              </div>
+            )}
             <label className="field">
               Revised source text
               <textarea
                 required
-                maxLength={1200}
+                maxLength={1600}
                 rows={4}
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                value={edit.text}
+                onChange={(e) => setEdit({ ...edit, text: e.target.value })}
               />
             </label>
             <button
               className="btn secondary"
-              disabled={working || draft === s.text}
+              disabled={working || !!changed || edit.text === edit.base.text}
             >
               Save source version
             </button>
           </form>
         ) : (
-          <button className="btn secondary" onClick={() => setEditing(true)}>
-            Revise source
-          </button>
+          current.version === s.version && (
+            <button
+              className="btn secondary"
+              onClick={() => setEdit({ base: s, text: s.text })}
+            >
+              Revise source
+            </button>
+          )
         ))}
       {error && <Notice bad>{error}</Notice>}
     </div>

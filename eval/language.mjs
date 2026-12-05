@@ -8,6 +8,7 @@ import {
   arms,
   rows,
   manifest,
+  frozenModel,
   settings,
   matchingSettings,
   languageContext,
@@ -33,15 +34,65 @@ function patchMatches(expected, output) {
     op.value === expected.value
   );
 }
+function validateReceipt(trial, sources) {
+  const attempts = trial.attempts;
+  if (
+    trial.model !== frozenModel ||
+    trial.promptRevision !== FROZEN_PROMPT_REVISION ||
+    !matchingSettings(trial.settings) ||
+    !Array.isArray(attempts) ||
+    attempts.length > 2
+  )
+    throw Error("Trial provenance does not match the frozen configuration.");
+
+  for (const [index, attempt] of attempts.entries()) {
+    if (
+      !attempt ||
+      !Number.isSafeInteger(attempt.time) ||
+      attempt.time <= 0 ||
+      !Number.isSafeInteger(attempt.latencyMs) ||
+      attempt.latencyMs < 0 ||
+      !["valid", "invalid", "provider_error"].includes(attempt.outcome) ||
+      (index < attempts.length - 1 && attempt.outcome !== "invalid")
+    )
+      throw Error("Invalid physical attempt in frozen trial.");
+    if (
+      attempt.usage != null &&
+      (typeof attempt.usage !== "object" ||
+        Array.isArray(attempt.usage) ||
+        !Object.values(attempt.usage).every(
+          (n) => Number.isSafeInteger(n) && n >= 0,
+        ))
+    )
+      throw Error("Invalid provider usage in frozen trial.");
+  }
+
+  const last = attempts.at(-1)?.outcome;
+  if (trial.output !== null) {
+    if (last !== "valid" || trial.code !== undefined)
+      throw Error("Observed output requires a successful final attempt.");
+    return validateOutput(trial.output, sources);
+  }
+  // A refused reservation or oversize input can stop before dispatch, or
+  // before the one permitted repair after an initial validation failure.
+  const stoppedBeforeDispatch =
+    ["quota_exhausted", "context_too_large"].includes(trial.code) &&
+    (attempts.length === 0 || (attempts.length === 1 && last === "invalid"));
+  if (
+    !stoppedBeforeDispatch &&
+    !(trial.code === "invalid_model_output" && last === "invalid") &&
+    !(trial.code === "provider_error" && last === "provider_error")
+  )
+    throw Error("Frozen trial outcome disagrees with its physical attempts.");
+  return null;
+}
+
 export function scoreResult(row, trial) {
   const { expected } = row;
-  const context = languageContext(row, trial.arm);
-  let output;
-  try {
-    output = validateOutput(trial.output, context.sources);
-  } catch {
-    output = null;
-  }
+  const output = validateReceipt(
+    trial,
+    languageContext(row, trial.arm).sources,
+  );
   const patches = expected.kind === "proposal";
   const correctKind = output?.kind === expected.kind;
   const correctInterpretation =
@@ -89,29 +140,17 @@ export function scoreResult(row, trial) {
 }
 export function reportLanguage(trials) {
   const seen = new Set(),
-    results = [],
-    models = new Set();
+    results = [];
   for (const t of trials) {
-    if (
-      t.promptRevision !== FROZEN_PROMPT_REVISION ||
-      !matchingSettings(t.settings) ||
-      !t.model ||
-      !Array.isArray(t.attempts) ||
-      t.attempts.length > 2
-    )
-      throw Error("Trial provenance is incomplete.");
     const row = rows.find((r) => r.id === t.id),
       id = t.id + "/" + t.arm;
     if (!row || seen.has(id)) throw Error("Unknown or duplicate trial.");
     seen.add(id);
-    models.add(t.model);
     results.push(scoreResult(row, t));
   }
-  if (models.size > 1)
-    throw Error("Keep model configurations fixed across arms.");
   return {
     synthetic: true,
-    model: [...models][0] ?? null,
+    model: results.length ? frozenModel : null,
     promptRevision: FROZEN_PROMPT_REVISION,
     settings,
     arms: arms.flatMap((arm) =>

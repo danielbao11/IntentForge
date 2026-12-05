@@ -1,0 +1,14 @@
+{
+  "mode": "hosted",
+  "utc": "2026-12-05T02:50:08.040Z",
+  "workflow": "Post-commit response loss during bootstrap",
+  "checks": [
+    "One organizer room and session after losing the successful creation response and reloading.",
+    "One editor session after losing the successful exchange response and reloading the original tab.",
+    "A second visitor could not use the consumed invitation."
+  ],
+  "modelRequests": 0,
+  "pageErrors": 0,
+  "passed": true,
+  "chromium": "151.0.7922.34"
+}

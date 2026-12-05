@@ -377,7 +377,10 @@ export function portable(input: Input) {
   }
   function field(f: Field): Field {
     validateField(f);
-    if (!names.has(f.id)) names.set(f.id, `question-${names.size + 1}`);
+    // Operations are sorted by field ID. Keep the order of up to 12 questions
+    // when the redacted operations are normalized again during replay.
+    if (!names.has(f.id))
+      names.set(f.id, "question-" + String(names.size + 1).padStart(2, "0"));
     return {
       ...f,
       id: names.get(f.id)!,
@@ -416,10 +419,16 @@ export function portable(input: Input) {
       ...input.decision,
       rationale: "Explicit fictional replacement of the prior price decision.",
     };
-  const { base, individual, candidate, witness } = check(safe);
+  const { base, individual, candidate, witness, evidence } = check(safe);
   return {
-    format: "intentforge-counterexample/v1",
+    format: "intentforge-counterexample/v2",
     input: safe,
-    expected: { candidate, base, individual, witness },
+    expected: {
+      candidate,
+      base,
+      individual,
+      witness,
+      sourceVersions: evidence.sourceVersions,
+    },
   };
 }

@@ -120,6 +120,19 @@ export type Room = {
   }[];
   ai: { available: boolean; reason: string };
 };
+export function sourcesChanged(versions: Record<string, number>, room: Room) {
+  return Object.entries(versions).some(
+    ([id, version]) =>
+      room.sources.find((source) => source.id === id)?.version !== version,
+  );
+}
+export function canPreview(proposal: Proposal, room: Room) {
+  return (
+    proposal.status === "pending" &&
+    proposal.baseHead === room.head &&
+    !sourcesChanged(proposal.sourceVersions, room)
+  );
+}
 export function acceptedRuleSource(
   room: Pick<Room, "revisions" | "sourceHistory">,
   key: keyof Rules,

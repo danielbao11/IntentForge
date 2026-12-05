@@ -11,7 +11,8 @@ import {
   createApp,
   createRoom,
   joinRoom,
-  limitCreation,
+  admitRoom,
+  bootstrapSecret,
   json,
   failure,
   originCheck,
@@ -24,11 +25,8 @@ import {
   type SqlValue,
   initialize,
   demand,
-  id,
   reserveAttempt,
-  now,
   purge,
-  ROOM_TTL,
   Problem,
 } from "../server/store.ts";
 import { type Provider } from "../server/ai.ts";
@@ -87,7 +85,14 @@ export class Gate extends DurableObject<Env> {
         );
       }
       const b = await readBody(req);
-      if (path === "/create") limitCreation(this.store, String(b.peer));
+      if (path === "/create")
+        return json(
+          admitRoom(
+            this.store,
+            String(b.peer),
+            bootstrapSecret(b.bootstrapKey),
+          ),
+        );
       else if (path === "/reserve" || path === "/reserve-frozen")
         reserveAttempt(
           this.store,
@@ -205,8 +210,17 @@ export class Room extends DurableObject<Env> {
       if (new URL(req.url).host === "authority.internal" && path === "/init") {
         const b = await readBody(req);
         // Persist the expiry alarm first; an interrupted bootstrap leaves at most an empty room.
-        await this.ctx.storage.setAlarm(now() + ROOM_TTL + 2000);
-        return json(createRoom(this.store, String(b.room)), 201);
+        const expires = Number(b.expires);
+        await this.ctx.storage.setAlarm(expires + 2000);
+        return json(
+          createRoom(
+            this.store,
+            String(b.room),
+            expires,
+            bootstrapSecret(b.bootstrapKey),
+          ),
+          201,
+        );
       }
       if (path === "/api/join") {
         originCheck(req);
@@ -286,19 +300,26 @@ export default {
       if (url.pathname === "/api/rooms" && req.method === "POST") {
         const body = await readBody(req);
         demand(
-          !Object.keys(body).length,
+          Object.keys(body).every((k) => k === "bootstrapKey"),
           422,
           "unknown_field",
-          "Room creation takes an empty object.",
+          "Unknown room creation field.",
         );
+        const key = bootstrapSecret(body.bootstrapKey);
         const grant = await globalGate(env).fetch(
           internal("create", {
             peer: req.headers.get("CF-Connecting-IP") ?? "local",
+            bootstrapKey: key,
           }),
         );
         if (!grant.ok) return grant;
-        const room = id();
-        return getRoom(env, room).fetch(internal("init", { room }));
+        const { roomId, expires } = (await grant.json()) as {
+          roomId: string;
+          expires: number;
+        };
+        return getRoom(env, roomId).fetch(
+          internal("init", { room: roomId, expires, bootstrapKey: key }),
+        );
       }
       if (url.pathname === "/api/join" && req.method === "POST") {
         const body = await readBody(req);

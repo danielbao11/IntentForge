@@ -59,3 +59,13 @@ A reviewer could edit the brief and then see newer wording when inspecting a pre
 At the 1200-pixel desktop breakpoint the side rails were too narrow. The revised layout gives the source list 248 pixels and the review pane 300 pixels at that width. Seven viewport checks exercised source inspection and authorized approval. [Screens and geometry](design/audit.md)
 
 The original live comparison could collect four specific cases-and-conditions combinations. The operator can now collect all 56 in frozen order under the original daily cap. The coordinator stores durable receipts and recovers the four historical observations. A new operator session attempted the first two development requests in both conditions. All four failed validation. [Measured failures](../eval/LIVE.md)
+
+## Release 1.0.2
+
+The v6 interpreter could fall back to an unrestricted numeric proposal when only one of two mentioned values appeared in an independent note. Paired regressions cover ambiguity, the wrong quantity, a missing named citation, a truncated numeric quote and a contributor choosing an offered value. Production now preserves the choice and distinguishes the contributor's own request from independent evidence.
+
+A delayed editor could submit a draft against a more recent source without noticing. The UI now keeps the original draft and shows the current text before resubmission. The room validates the pinned basis before storing the request or reserving inference. The first hosted network assertion flagged concurrent read-only preview conflicts. The trace and repeat are recorded with the original run.
+
+The browser previously lost a bootstrap response after the room or invitation exchange committed. Durable admission and the original tab’s scoped recovery secret now recover the active session after reload. Consumed invitations remain one-time for other visitors, and revocation still applies.
+
+The offline proof sheet previously validated a hidden price after switching modes. A redacted fixture with ten fields could reorder the ninth and tenth questions. A modified source-version input also passed the old replay scope. The regression suite covers all three fixes and still replays the published v1 fixtures. The frozen language scorer now rejects a claimed successful output with zero physical attempts. The measured provider files passed the stricter check with identical aggregate scores. [Technical verification](HOSTED_VERIFICATION.md#release-102-verification)

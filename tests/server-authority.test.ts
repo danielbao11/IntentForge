@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -100,6 +101,150 @@ const ticket = {
   answers: {},
 };
 
+test("bootstrap retries recover one admitted room and its original active session", async () => {
+  const key = () => randomBytes(32).toString("base64url");
+  const t = await setup();
+  const ownerKey = key();
+  const [first, concurrent] = await Promise.all([
+    t.api("/api/rooms", { bootstrapKey: ownerKey }),
+    t.api("/api/rooms", { bootstrapKey: ownerKey }),
+  ]);
+  assert.equal(first.status, 201);
+  assert.deepEqual(concurrent, first);
+  const owner = first.body as Session;
+  const meter = t.store.rows(
+    "SELECT count FROM meters WHERE k LIKE 'create/all/%'",
+  )[0];
+  assert.equal(meter.count, 2); // setup created one legacy room.
+  const {
+    body: { code },
+  } = await t.call("invite", { role: "editor", name: "Example editor" }, owner);
+  const editorKey = key();
+  const [accepted, retry] = await Promise.all([
+    t.api("/api/join", { code, bootstrapKey: editorKey }),
+    t.api("/api/join", { code, bootstrapKey: editorKey }),
+  ]);
+  assert.equal(accepted.status, 200);
+  assert.deepEqual(accepted, retry);
+  const editor = accepted.body as Session;
+  const { body: state } = await t.call("state", undefined, editor);
+  assert.equal(state.actor.role, "editor");
+  const events = await t.call("events?after=0", undefined, owner);
+  assert.equal(
+    events.body.events.filter(
+      (e: { type: string }) => e.type === "session.joined",
+    ).length,
+    1,
+  );
+  assert.equal(
+    (await t.api("/api/join", { code, bootstrapKey: key() })).status,
+    403,
+  );
+  const second = await t.call(
+    "invite",
+    { role: "viewer", name: "Example observer" },
+    owner,
+  );
+  assert.equal(
+    (
+      await t.api("/api/join", {
+        code: second.body.code,
+        bootstrapKey: editorKey,
+      })
+    ).status,
+    409,
+  );
+  const dump = JSON.stringify(
+    ["rooms", "admissions", "events", "retries", "meters"].map((table) =>
+      t.store.rows("SELECT * FROM " + table),
+    ),
+  );
+  for (const secret of [
+    ownerKey,
+    editorKey,
+    owner.token,
+    editor.token,
+    code.split(".")[1],
+    second.body.code.split(".")[1],
+  ])
+    assert.equal(dump.includes(secret), false);
+  assert.ok(!JSON.stringify(state).includes("keyHash"));
+  assert.equal(
+    (await t.call("revoke", { id: state.actor.id }, owner)).status,
+    200,
+  );
+  assert.equal(
+    (await t.api("/api/join", { code, bootstrapKey: editorKey })).status,
+    403,
+  );
+  assert.equal((await t.call("state", undefined, editor)).status, 403);
+  const recovered = await t.api("/api/rooms", { bootstrapKey: ownerKey });
+  assert.deepEqual(recovered, first);
+  assert.equal(
+    (await t.call("state", undefined, recovered.body as Session)).body.access
+      .length,
+    2,
+  );
+  assert.equal(
+    (await t.api("/api/rooms", { bootstrapKey: "short" })).status,
+    422,
+  );
+});
+
+test("both submission paths check draft versions before storing a request or reserving inference", async () => {
+  let reservations = 0;
+  const t = await setup({
+    provider: {
+      model: "synthetic-draft-check",
+      reserve: async () => {
+        reservations++;
+      },
+      run: async () => {
+        throw Error("The stale request reached the provider.");
+      },
+    },
+  });
+  const editor = await t.invite();
+  assert.equal(
+    (
+      await t.call("source", {
+        id: "cost-note",
+        title: "Expense update",
+        text: "The revised expense is $725.",
+        version: 1,
+      })
+    ).status,
+    200,
+  );
+  const pins = { brief: 1, "cost-note": 1 };
+  const before = (await t.call("state")).body;
+  for (const route of ["interpret", "propose"]) {
+    const payload = {
+      request: "Ask attendees about experience.",
+      sourceIds: ["cost-note"],
+      ...(route === "propose" ? { preset: "experience" } : {}),
+    };
+    const staleSource = await t.call(
+      route,
+      { ...payload, baseHead: 1, sourceVersions: pins },
+      editor,
+    );
+    assert.equal(staleSource.status, 409);
+    assert.equal(staleSource.body.error.code, "stale_source");
+    const staleHead = await t.call(
+      route,
+      { ...payload, baseHead: 0, sourceVersions: { ...pins, "cost-note": 2 } },
+      editor,
+    );
+    assert.equal(staleHead.status, 409);
+    assert.equal(staleHead.body.error.code, "stale_proposal");
+  }
+  const after = (await t.call("state")).body;
+  assert.equal(after.seq, before.seq);
+  assert.deepEqual(after.proposals, before.proposals);
+  assert.deepEqual(after.sourceHistory, before.sourceHistory);
+  assert.equal(reservations, 0);
+});
 test("three actual checks, portable counterexample, authorized decision replacement and lineage", async () => {
   const t = await setup();
   const p = await t.call("preview", pair);
@@ -121,7 +266,7 @@ test("three actual checks, portable counterexample, authorized decision replacem
     422,
   );
   const exp = await t.call("export", pair);
-  assert.equal(exp.body.format, "intentforge-counterexample/v1");
+  assert.equal(exp.body.format, "intentforge-counterexample/v2");
   assert.ok(!JSON.stringify(exp.body).includes(t.owner.roomId));
   for (const [alternative, expected] of [
     ["free", 10],

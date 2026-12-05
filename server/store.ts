@@ -39,6 +39,8 @@ export function initialize(store: Store) {
     "CREATE TABLE IF NOT EXISTS events (room TEXT NOT NULL, seq INTEGER NOT NULL, event TEXT NOT NULL, PRIMARY KEY(room,seq))",
     "CREATE TABLE IF NOT EXISTS retries (room TEXT NOT NULL, actor TEXT NOT NULL, k TEXT NOT NULL, payload TEXT NOT NULL, response TEXT NOT NULL, PRIMARY KEY(room,actor,k))",
     "CREATE TABLE IF NOT EXISTS meters (k TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS admissions (key_hash TEXT PRIMARY KEY, room TEXT NOT NULL, expires INTEGER NOT NULL)",
+    "CREATE INDEX IF NOT EXISTS admission_expiry ON admissions(expires)",
     "CREATE INDEX IF NOT EXISTS rooms_expiry ON rooms(expires)",
     "CREATE INDEX IF NOT EXISTS meter_expiry ON meters(expires)",
   ])
@@ -47,6 +49,10 @@ export function initialize(store: Store) {
 
 export function purge(store: Store, time = now()) {
   store.transaction(() => {
+    store.rows(
+      "DELETE FROM admissions WHERE key_hash IN (SELECT key_hash FROM admissions WHERE expires<=? LIMIT 100)",
+      time,
+    );
     for (const row of store.rows(
       "SELECT room FROM rooms WHERE expires<=? LIMIT 32",
       time,

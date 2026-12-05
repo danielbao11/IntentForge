@@ -1,0 +1,68 @@
+{
+  "observedAt": "2026-12-05T02:50:04.098Z",
+  "fictional": true,
+  "syntheticProvider": false,
+  "origin": "https://intentforge.danielb292749.workers.dev",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "revision": "workshop-interpreter/7",
+  "passed": true,
+  "requests": [
+    {
+      "step": 1,
+      "request": "Reserve 12 or 15 free seats.",
+      "dispatch": "received",
+      "status": "clarification",
+      "code": null,
+      "attempts": [
+        {
+          "outcome": "valid",
+          "latencyMs": 632,
+          "time": 1796439005276,
+          "reason": null,
+          "readback": "R1",
+          "usage": {
+            "promptTokens": 420,
+            "outputTokens": 7
+          }
+        }
+      ],
+      "authoredByEditor": true,
+      "requestVersionBound": true,
+      "sharedSourceVersionBound": true,
+      "acceptedStateUnchanged": true,
+      "protocolMatches": true,
+      "zeroOps": true,
+      "bothHumanChoices": true
+    },
+    {
+      "step": 2,
+      "request": "Free places — 15",
+      "dispatch": "received",
+      "status": "pending",
+      "code": null,
+      "attempts": [
+        {
+          "outcome": "valid",
+          "latencyMs": 464,
+          "time": 1796439006107,
+          "reason": null,
+          "readback": "R1",
+          "usage": {
+            "promptTokens": 378,
+            "outputTokens": 7
+          }
+        }
+      ],
+      "authoredByEditor": true,
+      "requestVersionBound": true,
+      "sharedSourceVersionBound": true,
+      "acceptedStateUnchanged": true,
+      "protocolMatches": true,
+      "parentHistoryBound": true,
+      "selectedOperation": true,
+      "citedExactReply": true
+    }
+  ],
+  "stage": "complete",
+  "recordedAttempts": 2
+}

@@ -1,0 +1,31 @@
+{
+  "release": "v1.0.2",
+  "observedAtUtc": "2026-12-05T02:50:04.098Z",
+  "applicationCommit": "298d4c465107bcb6efe08dc36b65d5cfeb926981",
+  "workerVersion": "d7c73482-e71b-4aa5-b1d5-ceffc874a030",
+  "chromium": "151.0.7922.34",
+  "checks": {
+    "deterministic": 72,
+    "browser": 12,
+    "stale": "Four $25 quotes made the $27 candidate fall $2 short.",
+    "dropdown": "Old answer absent. New answer persisted after reload.",
+    "draft": "Delayed submission preserved the draft for explicit review.",
+    "bootstrap": "Lost owner and editor responses recovered the original sessions."
+  },
+  "operationalSummary": "In one hosted editor session, a request for 12 or 15 free places returned both choices and zero operations. The editor selected 15. The second live response created a pending 15-place proposal citing the exact reply and preserving its parent. Both requests left the accepted workshop unchanged. The two first attempts took 632 ms and 464 ms.",
+  "earlierHostedRun": "Both draft UI assertions passed in the first run. Two concurrent preview requests also returned HTTP 409 and the original harness flagged the additional responses. The instrumented rerun passed with the one expected submission conflict.",
+  "freeAccount": {
+    "plan": "Workers Free",
+    "observedPriceUsd": 0,
+    "usedNeuronsBeforeOperationalCheck": 125.07,
+    "dailyFreeNeurons": 10000
+  },
+  "receipts": [
+    "v1.0.2-anchored-v7-observation.json",
+    "v1.0.2-bootstrap-hosted.json",
+    "v1.0.2-room-drafts-hosted.json",
+    "v1.0.2-release-public-browser-qa.json",
+    "v1.0.2-release-public-dropdown-qa.json",
+    "v1.0.2-room-drafts-hosted-first.json"
+  ]
+}

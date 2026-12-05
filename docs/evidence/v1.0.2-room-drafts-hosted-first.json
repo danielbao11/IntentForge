@@ -1,0 +1,29 @@
+{
+  "mode": "hosted",
+  "utc": "2026-12-05T02:49:58.467Z",
+  "passed": false,
+  "checks": [
+    "A delayed editor submission preserves its draft and requires review of the organizer's changed source",
+    "A concurrent organizer edit retains the unsaved source text and requires an explicit new base"
+  ],
+  "pageErrors": 0,
+  "httpErrors": [
+    {
+      "endpoint": "propose",
+      "status": 409
+    },
+    {
+      "endpoint": "preview",
+      "status": 409
+    },
+    {
+      "endpoint": "preview",
+      "status": 409
+    }
+  ],
+  "blockedInferenceRequests": 0,
+  "origin": "https://intentforge.danielb292749.workers.dev",
+  "browser": "151.0.7922.34",
+  "stage": "concurrent proposal and source editing",
+  "failureType": "AssertionError"
+}

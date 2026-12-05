@@ -8,6 +8,8 @@ Use Node 24. Keep the HTTP listener on loopback for the normal local demonstrati
 
 A stale review needs a fresh preview and approval. An old attendee form needs confirmation of the new revision and quote. Sending the same mutation again after a response interruption requires the same session, key and body. On reconnect the client reads the ordered event cursor and the authoritative room. The latest accepted configuration remains usable when interpretation is unavailable.
 
+If the first room or invitation response is interrupted, reload the original tab. The pending recovery secret stays in session storage and is cleared once the session is established. Opening the spent invitation in a different tab or browser cannot take over the existing grant. If an invitation has expired, use a newly issued invitation or return to the previously saved room. Closing a tab or clearing its storage can discard its pending recovery secret.
+
 The static entry at `/guided.html` runs the checker in the browser. It lets a reviewer enter new numbers, inspect quotes and export a replayable case. Shared proposals, registration and decision authority require the room service.
 
 ## Free-service preflight
@@ -38,7 +40,7 @@ Use Node 24, authenticate Wrangler to the intended Free account, then install th
 
    Open **Propose change → Live AI** in a fresh room and request twelve free places against the access request source. Review the stored pending proposal, source quotation, and $50 preview. Check the unchanged accepted head. Capture only the model ID, physical attempt count, observed result, latency, token usage if supplied, and app budget reservation. Keep room and session capabilities private. Each attempt, including a structure repair, consumes its own reservation.
 
-3. To reproduce the optional paired evaluation, follow the separate collector instructions. The fixed evaluator admits at most four physical attempts per UTC day within the shared production allowances. All four attempts ran on December 2, 2026. You can reproduce the scores offline using the archived trial file. [Live trial instructions and results](../eval/LIVE.md)
+3. To reproduce the optional paired evaluation, follow the separate collector instructions. The fixed evaluator admits at most four physical attempts per UTC day within the shared production allowances. Four observed attempts ran on December 2 and four more on December 4, 2026, Pacific time. You can rescore all eight attempts offline from the cumulative trial file. [Live trial instructions and results](../eval/LIVE.md)
 
 4. To operate the room service with AI disabled again, regenerate and redeploy the storage-only configuration. Existing room data uses the same Durable Object bindings. The hosted checker and structured editing remain available independently of inference.
 

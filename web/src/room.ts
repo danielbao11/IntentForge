@@ -2,6 +2,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Room, Session } from "./types";
 import { digest } from "../../packages/semantic-engine/index.ts";
 const KEY = "intentforge.active-room.v1";
+const BOOTSTRAP = "intentforge.bootstrap.v1";
+type Bootstrap = { code: string; key: string; started: number };
+function readBootstrap(): Bootstrap | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(BOOTSTRAP) || "null");
+  } catch {
+    return null;
+  }
+}
+function newBootstrap(code: string): Bootstrap {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const key = btoa(String.fromCharCode(...bytes))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+  return { code, key, started: Date.now() };
+}
 const RETRY_PREFIX = "intentforge.pending.v1.";
 function clearPendingRequests() {
   for (const k of Object.keys(sessionStorage))
@@ -75,27 +92,48 @@ export function useRoom() {
       try {
         const url = new URL(location.href);
         const fragment = new URLSearchParams(url.hash.slice(1));
-        const code = reset ? "" : shareCode || fragment.get("join") || "";
+        const previous = readBootstrap();
+        const suppliedCode = shareCode || fragment.get("join") || "";
+        const code = reset ? "" : suppliedCode || previous?.code || "";
         const saved = readSession();
-        const next =
-          code || reset || !saved
-            ? await api<Session>(code ? "/api/join" : "/api/rooms", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(code ? { code } : {}),
-              })
-            : saved;
-        if (g !== generation.current) return;
-        if (code || reset) {
-          url.hash = "";
-          history.replaceState(null, "", url);
+        let next = saved;
+        if (code || reset || !saved || previous) {
+          const expired = previous && Date.now() - previous.started >= 86400000;
+          if (expired && !reset && previous.code === code)
+            throw new RoomError(
+              "The interrupted room request expired. Open a new workshop or use a new invitation.",
+              "room_expired",
+              410,
+            );
+          const attempt =
+            !expired && previous?.code === code ? previous : newBootstrap(code);
+          // Save before the first byte leaves this tab. Neither the secret nor the
+          // invite is put in a query string, a server receipt or a public snapshot.
+          sessionStorage.setItem(BOOTSTRAP, JSON.stringify(attempt));
+          if (url.hash) {
+            url.hash = "";
+            history.replaceState(null, "", url);
+          }
+          sessionRef.current = null;
+          setSession(null);
+          setRoom(null);
+          next = await api<Session>(code ? "/api/join" : "/api/rooms", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...(code ? { code } : {}),
+              bootstrapKey: attempt.key,
+            }),
+          });
         }
+        if (g !== generation.current || !next) return;
         if (reset || !saved || saved.token !== next.token)
           clearPendingRequests();
+        sessionStorage.setItem(KEY, JSON.stringify(next));
+        sessionStorage.removeItem(BOOTSTRAP);
         sessionRef.current = next;
         seq.current = -1;
         setSession(next);
-        sessionStorage.setItem(KEY, JSON.stringify(next));
         await read(next);
       } catch (e) {
         if (g === generation.current) setIssue(e as RoomError);
@@ -105,6 +143,11 @@ export function useRoom() {
   );
   useEffect(() => {
     void boot();
+    const joinFromFragment = () => {
+      if (new URLSearchParams(location.hash.slice(1)).has("join")) void boot();
+    };
+    window.addEventListener("hashchange", joinFromFragment);
+    return () => window.removeEventListener("hashchange", joinFromFragment);
   }, [boot]);
   const mode = room?.mode;
   useEffect(() => {
@@ -261,6 +304,11 @@ export function useRoom() {
     issue,
     post,
     boot,
+    canResumePrevious: !!issue && !room && !!readSession() && !!readBootstrap(),
+    resumePrevious: () => {
+      sessionStorage.removeItem(BOOTSTRAP);
+      return boot();
+    },
     refresh: () => (sessionRef.current ? read(sessionRef.current) : boot()),
   };
 }

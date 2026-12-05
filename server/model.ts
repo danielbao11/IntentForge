@@ -67,7 +67,11 @@ export type Revision = {
   sourceVersions: Record<string, number>;
   actor: Actor;
 };
-export type Session = { hash: string; actor: Actor };
+export type Session = {
+  hash: string;
+  actor: Actor;
+  bootstrap?: { keyHash: string; inviteHash: string };
+};
 type Invite = {
   id: string;
   hash: string;
@@ -224,7 +228,12 @@ export function emit(
     JSON.stringify(event),
   );
 }
-export function seed(store: Store, roomId: string, token: string) {
+export function seed(
+  store: Store,
+  roomId: string,
+  token: string,
+  expiresAt = now() + ROOM_TTL,
+) {
   const time = now(),
     spec = defaultSpec(),
     rules = initialRules();
@@ -250,7 +259,7 @@ export function seed(store: Store, roomId: string, token: string) {
   ];
   const s: State = {
     roomId,
-    expiresAt: time + ROOM_TTL,
+    expiresAt,
     head: 1,
     dataVersion: 0,
     seq: 0,

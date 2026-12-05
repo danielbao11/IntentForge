@@ -3,6 +3,7 @@ import {
   appendFile,
   mkdir,
   readFile,
+  readdir,
   stat,
   unlink,
   writeFile,
@@ -20,43 +21,13 @@ import {
 import { reportLanguage } from "../eval/language.mjs";
 import { FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 
-const historicalFile = new URL(
-  "../eval/results/hosted-language-2026-12-02.ndjson",
-  import.meta.url,
-);
+const publicationDirectory = new URL("../eval/results/", import.meta.url);
 const schedule = (full) =>
   (full ? allCases : pinnedCases).flatMap((id) =>
     arms.map((arm) => ({ id, arm })),
   );
 const base = "https://evaluation.internal";
 const key = (trial) => trial.id + "-" + trial.arm;
-
-function checkReceipt(record) {
-  const score = reportLanguage([record]).results[0];
-  const attempts = record.attempts;
-  if (
-    !attempts.every(
-      (a) =>
-        a &&
-        Number.isSafeInteger(a.latencyMs) &&
-        a.latencyMs >= 0 &&
-        Number.isSafeInteger(a.time) &&
-        a.time > 0 &&
-        ["valid", "invalid", "provider_error"].includes(a.outcome),
-    ) ||
-    (record.output !== null
-      ? !score.validOutput || attempts.at(-1)?.outcome !== "valid"
-      : ![
-          "invalid_model_output",
-          "provider_error",
-          "quota_exhausted",
-          "context_too_large",
-        ].includes(record.code) || attempts.some((a) => a.outcome === "valid"))
-  )
-    throw Error(
-      "Invalid trial receipt. Inspect the stored observation before continuing.",
-    );
-}
 
 export async function collectFrozenTrials(
   service,
@@ -68,9 +39,12 @@ export async function collectFrozenTrials(
     if (error.code !== "ENOENT") throw error;
   });
   if (target) {
-    const archive = await stat(historicalFile);
-    if (target.dev === archive.dev && target.ino === archive.ino)
-      throw Error("Use a copy of the archived observations for collection.");
+    const names = await readdir(publicationDirectory);
+    for (const name of names.filter((name) => name.endsWith(".ndjson"))) {
+      const archive = await stat(new URL(name, publicationDirectory));
+      if (target.dev === archive.dev && target.ino === archive.ino)
+        throw Error("Use a copy of the archived observations for collection.");
+    }
   }
   const endpoint = full ? base + "/full" : base;
   const plan = schedule(full);
@@ -103,7 +77,6 @@ export async function collectFrozenTrials(
     .filter(Boolean)
     .map((line) => JSON.parse(line));
   reportLanguage(rows);
-  rows.forEach(checkReceipt);
   const scheduled = new Set(plan.map(key));
   if (
     rows.some(
@@ -156,7 +129,7 @@ export async function collectFrozenTrials(
       record.model !== model
     )
       throw Error("Unexpected trial identity. Dispatch retained in journal.");
-    checkReceipt(record);
+    reportLanguage([record]);
     if (record.code === "quota_exhausted" && record.attempts.length === 0) {
       // The server confirmed it never dispatched a model call. A later explicit
       // operator invocation can resume after capacity is available.

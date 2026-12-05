@@ -13,6 +13,8 @@ import { Brand, Dialog, Icon, Notice, Status, download } from "./ui";
 import type { Preview, Room, Rules, Selection, Review, Target } from "./types";
 import {
   acceptedRuleSource,
+  canPreview,
+  sourcesChanged,
   balance,
   label,
   money,
@@ -44,15 +46,10 @@ type Props = {
   boot: (reset?: boolean, code?: string) => Promise<void>;
   refresh: () => Promise<unknown>;
 };
-function staleSources(review: Review, room: Room) {
-  return Object.entries(review.result.evidence.sourceVersions).some(
-    ([id, v]) => room.sources.find((s) => s.id === id)?.version !== v,
-  );
-}
 function Workspace({ room, post, issue, boot, refresh }: Props) {
   const [selected, setSelected] = useState<string[]>(() =>
     room.proposals
-      .filter((p) => p.status === "pending" && p.baseHead === room.head)
+      .filter((p) => canPreview(p, room))
       .slice(0, 2)
       .map((p) => p.id),
   );
@@ -81,16 +78,14 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     (p) => !["rejected", "superseded", "applied"].includes(p.status),
   );
   const filtered = selected.filter((id) =>
-    active.some(
-      (p) => p.id === id && p.baseHead === room.head && p.status === "pending",
-    ),
+    active.some((p) => p.id === id && canPreview(p, room)),
   );
   const activeCount = active.length;
   const stale =
     !!review &&
     (room.head !== review.result.baseHead ||
       room.dataVersion !== review.result.evidence.data.dataVersion ||
-      staleSources(review, room) ||
+      sourcesChanged(review.result.evidence.sourceVersions, room) ||
       review.selection.proposalIds.some(
         (id) => room.proposals.find((p) => p.id === id)?.status !== "pending",
       ));
@@ -104,7 +99,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     return () => mq.removeEventListener("change", update);
   }, []);
   const pendingIds = active
-    .filter((p) => p.baseHead === room.head && p.status === "pending")
+    .filter((p) => canPreview(p, room))
     .slice(0, 8)
     .map((p) => p.id)
     .join("|");
@@ -386,7 +381,8 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             )}
             {active.map((p) => {
               const old = p.baseHead !== room.head;
-              const ready = p.status === "pending" && !old;
+              const changedSource = sourcesChanged(p.sourceVersions, room);
+              const ready = canPreview(p, room);
               const op = p.ops[0];
               const current = op?.op === "set" ? room.spec[op.target] : null;
               return (
@@ -447,7 +443,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                         {balance(alone[p.id].balanceCents)}
                       </span>
                     ) : (
-                      <small>{old ? "Earlier revision" : p.status}</small>
+                      <small>
+                        {old
+                          ? "Earlier revision"
+                          : changedSource
+                            ? "Source changed"
+                            : p.status}
+                      </small>
                     )}
                     <button
                       className="link"
@@ -633,7 +635,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           )}
           {sheet.kind === "source" && src && (
             <Knowledge
-              key={src.id + "@" + src.version}
+              key={src.id}
               s={src}
               room={room}
               send={post}
@@ -810,6 +812,14 @@ function App() {
       {state.issue && (
         <>
           <Notice bad>{state.issue.message}</Notice>
+          {state.canResumePrevious && (
+            <button
+              className="btn secondary"
+              onClick={() => void state.resumePrevious()}
+            >
+              Return to previous workshop
+            </button>
+          )}
           <button className="btn primary" onClick={() => void state.boot()}>
             Try again
           </button>

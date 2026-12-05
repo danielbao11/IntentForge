@@ -27,3 +27,9 @@ If the dynamic service is unavailable, the static proof sheet still evaluates it
 The application source passed a new lockfile installation, formatting, strict type checks, production build, 60 deterministic tests, eight Chromium workflows, counterexample replay, the 426-case structural comparison and an emulated Durable Object storage/socket replay. The designated account showed Workers Free. Public browsers then exercised the two flagship workflows and the new historical-source regression. The operator's four-attempt allowance produced four new measured failures. [Hosted verification](HOSTED_VERIFICATION.md#december-4-patch-verification) · [Frozen results](../eval/LIVE.md)
 
 The new captioned recording was captured from the patch build. The updated report opens with current results before presenting the six archived pages. Regenerating the self-contained proof sheet from the patch produced byte-identical HTML to the licensed offline archive.
+
+## Patch 1.0.2
+
+A clean checkout of the deployed code passed formatting, type checks, build, all 72 deterministic tests, all 12 Chromium workflows, fixture replay, 426 synthetic comparisons per arm and a Worker dry build. Local workerd verified SQLite storage, ordered replay and socket notification. Independent Chromium sessions also verified post-commit response loss on both Node SQLite and workerd.
+
+On the public service the v7 two-step clarification used two first attempts. All required workshop demonstrations passed. The first concurrent-draft run recorded and retained a background preview race. The repeat passed. The offline ZIP can be generated from the lockfile checkout with `python3 scripts/package-offline.py /tmp/IntentForge-Offline-Demo.zip`. The report has a credential-free build command. [Current verification](evidence/v1.0.2-verification.json) · [Report reproduction](../eval/publication/README.md)

@@ -18,7 +18,7 @@ Run `npm test` for deterministic engine and room tests. Run `npm run eval` for t
 | Attempt budgets, repair and fallback | A physical attempt receives its own reservation. A timeout retains it. An input rejected during preflight consumes none. The standalone calculator and witness export remain usable with the dynamic API blocked. | [Atomic caps](../tests/server-authority.test.ts#L481) · [Repair](../tests/server-ai.test.ts) · [Timeout and replay](../tests/server-ai.test.ts) · [Preflight rejection](../tests/server-ai.test.ts) · [Browser workflows](../tests/browser.mjs) |
 | Interface review and human evaluation | Screenshots cover four widths, relevant error states, touch, keyboard and reflow. The facilitator script covers the contested decision and optional field. Independent human observations require a participant. | [Design audit](design/audit.md) · [Facilitator script](design/usability.md) |
 | Two independent live editors in one hosted room | On December 2 the v6 application check produced two passing live proposals in two physical attempts, on the same accepted revision. The checked combined preview showed −$50. An automated organizer applied the two proposals with an explicit $27 price replacement and obtained +$6. | [Redacted application receipt](evidence/paired-workshop-v6-evidence.json) · [Hosted verification, including earlier failures](HOSTED_VERIFICATION.md) |
-| Frozen language comparison | The separate v2 scoring run covers 4/56 arm–case trials, with 3/4 valid outputs, 2/4 matching the expected outcome, 2/2 correct clarifications and 0/2 correct source readbacks. | [Frozen trial records and offline scoring](../eval/LIVE.md) · [Release gates](RELEASE.md) |
+| Frozen language comparison | The separate v2 comparison covers 8/56 arm–case trials, with 3/8 valid outputs, 2/8 matching the expected outcome, 2/2 correct clarifications and 0/6 correct source references for requested proposals. | [Frozen trial records and offline scoring](../eval/LIVE.md) · [Release gates](RELEASE.md) |
 
 The engine tests cover the two executable workshop decisions and seat accounting. The language cases and browser observations have their own scopes and denominators. [Implementation contract](SPECIFICATION.md) · [Current status](../IMPLEMENTATION_STATUS.md)
 
@@ -27,3 +27,12 @@ The engine tests cover the two executable workshop decisions and seat accounting
 When an organizer inspects an accepted budget or price decision, the source panel resolves the document version that authorized that decision. The current brief remains available for the next change. A Chromium regression edits the brief, accepts a replacement ticket decision, reloads and opens the historical sources. An authority regression covers legacy decision documents created by an earlier release. [Browser workflow](../tests/browser.mjs) · [Authority regression](../tests/server-authority.test.ts)
 
 The private frozen evaluator supports all 56 manifest slots. Tests cover durable recovery, the historical observations, concurrent claims and refusal before dispatch. Eight live observations are available for credential-free scoring. [Operator tests](../tests/server-frozen.test.ts) · [Observed trials](../eval/LIVE.md)
+
+## Recovery and evidence in release 1.0.2
+
+| Requirement | Reproduction |
+| --- | --- |
+| An ambiguous quantity needs a contributor decision, including when only one option has support in a selected document. A reply preserves its author and context. | [AI and clarification tests](../tests/server-ai.test.ts) |
+| A changed document or accepted revision cannot silently become the basis of an open draft. | [Room authority tests](../tests/server-authority.test.ts) · [Independent browser workflows](../tests/browser.mjs) |
+| A portable witness can be checked with its original source versions, ordered configurable fields and quoted seat prices. | [Semantic engine tests](../packages/semantic-engine/engine.test.mjs) · [Credential-free replay](../eval/replay.mjs) |
+| Published language scores require a corresponding physical attempt and matching model settings. | [Scoring regressions](../tests/server-language-scoring.test.ts) · [Archived observations](../eval/results/hosted-language-through-2026-12-05.ndjson) |

@@ -2,6 +2,20 @@
 
 These instructions rebuild the edited public reports from recorded observations. The reports cite revision IDs from the private development history. Download the selected program and data for independent checks from the [source package index](../../docs/SOURCE_REVISIONS.md).
 
+## Release 1.0.2
+
+The four-page report rebuilds two workshop counterexamples with the TypeScript checker, reads the measured SQLite comparison, rescores eight archived language observations and renders the current deployment checks. It checks that the benchmark and deployment evidence identify the same application commit. No provider binding or account is needed.
+
+Use Node 24.22.1 with the repository lockfile and the matching Playwright Chromium. From the repository root:
+
+```sh
+npm ci --no-audit --no-fund
+npx playwright install chromium
+node eval/publication/patch-report.mjs
+```
+
+The output is `docs/evidence/IntentForge-Evaluation-v1.0.2.pdf`. To write a separate copy, pass an output path after the script name. The checkout must contain `eval/results/measured-v1.0.2.json`, `eval/results/hosted-language-through-2026-12-05.ndjson` and `docs/evidence/v1.0.2-verification.json`. Re-running the report reproduces the recorded measurements. Chromium version, installed system fonts and creation metadata can change the PDF bytes. To re-execute the independent deterministic benchmark use `npm run eval`. The full operational comparison, prompt revisions and limits appear in [hosted verification](../../docs/HOSTED_VERIFICATION.md) and the [frozen measurement](../LIVE.md).
+
 ## Release candidate
 
 The four-page release-candidate report describes the original offline benchmark. From the repository root, use the fixture-backed report generator and print the resulting HTML.

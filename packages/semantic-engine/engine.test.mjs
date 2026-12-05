@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   canonical,
   check,
@@ -208,4 +212,56 @@ test("canonical form makes key order stable and refuses undefined", () => {
   assert.equal(canonical({ b: [3, 2], a: 0 }), canonical({ a: 0, b: [3, 2] }));
   for (const x of [undefined, NaN, Infinity, { a: undefined }, [, 1]])
     assert.throws(() => canonical(x));
+});
+
+test("redacting a multi-field change preserves the reviewed form order across ten fields", () => {
+  const example = item("optional-select");
+  function field(id, count) {
+    return {
+      id,
+      kind: "select",
+      label: id,
+      required: false,
+      options: Array.from({ length: count }, (_, i) => "Choice " + (i + 1)),
+    };
+  }
+  example.spec.fields = Array.from({ length: 8 }, (_, i) =>
+    field("former" + i, 2),
+  );
+  example.proposals[0].ops = [
+    { op: "addField", field: field("experience", 3) },
+    { op: "addField", field: field("timing", 4) },
+  ];
+  const widths = (spec) => spec.fields.map((f) => f.options.length);
+  const original = widths(check(example).spec);
+  const exported = portable(example);
+  assert.deepEqual(original.slice(-2), [3, 4]);
+  assert.deepEqual(widths(check(exported.input).spec), original);
+  assert.deepEqual(widths(exported.expected.candidate.spec), original);
+});
+
+test("CLI verifies the source-version snapshot in new exports and replays historic v1 witnesses", (t) => {
+  const dir = fs.mkdtempSync(join(tmpdir(), "intentforge-witness-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const run = (file) =>
+    spawnSync(
+      process.execPath,
+      [fileURLToPath(new URL("../../eval/replay.mjs", import.meta.url)), file],
+      { encoding: "utf8" },
+    );
+  for (const name of ["flagship", "different-numbers"]) {
+    const old = fileURLToPath(
+      new URL("../../eval/counterexamples/" + name + ".json", import.meta.url),
+    );
+    assert.equal(run(old).status, 0);
+  }
+  const fixture = portable(item("flagship"));
+  const file = join(dir, "portable.json");
+  fs.writeFileSync(file, JSON.stringify(fixture));
+  assert.equal(run(file).status, 0);
+  fixture.input.sourceVersions[fixture.input.rules.budget.sourceId]++;
+  fs.writeFileSync(file, JSON.stringify(fixture));
+  const changed = run(file);
+  assert.notEqual(changed.status, 0);
+  assert.match(changed.stderr, /source versions/i);
 });

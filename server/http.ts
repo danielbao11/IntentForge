@@ -13,6 +13,7 @@ import {
   now,
   charge,
   purge,
+  ROOM_TTL,
 } from "./store.ts";
 import {
   type Actor,
@@ -34,6 +35,7 @@ import {
   txt,
   strings,
   canWrite,
+  checkDraftContext,
   lookup,
   mayRevise,
   closedVersion,
@@ -216,29 +218,83 @@ function stateView(s: State, actor: Actor, options: Options) {
       : {}),
   };
 }
-export function createRoom(store: Store, roomId: string = id()) {
-  const token = secret();
-  store.transaction(() => {
-    demand(
-      !store.rows("SELECT room FROM rooms WHERE room=?", roomId).length,
-      409,
-      "duplicate_room",
-      "Choose a new room identifier.",
-    );
-    seed(store, roomId, token);
-  });
-  return { roomId, token };
+export function bootstrapSecret(value: unknown): string | undefined {
+  if (value === undefined) return;
+  demand(
+    typeof value === "string" && /^[A-Za-z0-9_-]{43}$/.test(value),
+    422,
+    "invalid_bootstrap",
+    "Use a fresh, randomly generated 32-byte bootstrap key.",
+  );
+  return value;
 }
-export function limitCreation(store: Store, peer: string) {
-  const day = new Date().toISOString().slice(0, 10),
-    exp = Date.parse(day + "T00:00:00Z") + 86400000;
-  store.transaction(() => {
-    charge(store, "create/all/" + day, 500, exp);
-    charge(store, "create/" + hash(peer) + "/" + day, 64, exp);
+export function createRoom(
+  store: Store,
+  roomId: string,
+  expires: number,
+  key?: string,
+) {
+  const token = key ? derived(key, "owner/" + roomId) : secret();
+  return store.transaction(() => {
+    const record = store.rows("SELECT room FROM rooms WHERE room=?", roomId)[0];
+    if (record) {
+      const room = load(store, roomId);
+      demand(
+        key &&
+          room.sessions.some(
+            (s) => s.actor.role === "owner" && s.hash === hash(token),
+          ),
+        409,
+        "duplicate_room",
+        "This room was created with a different request.",
+      );
+    } else {
+      demand(
+        expires > now(),
+        410,
+        "room_expired",
+        "The reserved room expired. Open a new workshop.",
+      );
+      seed(store, roomId, token, expires);
+    }
+    return { roomId, token };
+  });
+}
+export function admitRoom(store: Store, peer: string, key?: string) {
+  const time = now();
+  const day = new Date(time).toISOString().slice(0, 10),
+    end = Date.parse(day + "T00:00:00Z") + 86400000;
+  return store.transaction(() => {
+    const keyHash = key ? hash(key) : undefined;
+    if (keyHash) {
+      const previous = store.rows(
+        "SELECT room,expires FROM admissions WHERE key_hash=? AND expires>?",
+        keyHash,
+        time,
+      )[0];
+      if (previous)
+        return {
+          roomId: String(previous.room),
+          expires: Number(previous.expires),
+        };
+    }
+    charge(store, "create/all/" + day, 500, end);
+    charge(store, "create/" + hash(peer) + "/" + day, 64, end);
+    const roomId = id(),
+      expires = time + ROOM_TTL;
+    if (keyHash)
+      store.rows(
+        "INSERT OR REPLACE INTO admissions(key_hash,room,expires) VALUES(?,?,?)",
+        keyHash,
+        roomId,
+        expires,
+      );
+    return { roomId, expires };
   });
 }
 export function joinRoom(store: Store, b: Body) {
-  keys(b, ["code"]);
+  keys(b, ["code", "bootstrapKey"]);
+  const key = bootstrapSecret(b.bootstrapKey);
   const code = txt(b.code, "Invite code", 120);
   const [roomId, cap] = code.split(".");
   demand(
@@ -248,10 +304,28 @@ export function joinRoom(store: Store, b: Body) {
     "The invitation is invalid, expired or already used.",
   );
   return store.transaction(() => {
-    const s = load(store, roomId),
-      invite = s.invites.find(
-        (x) => x.hash === hash(cap) && x.expiresAt > now(),
+    const s = load(store, roomId);
+    const keyHash = key ? hash(key) : undefined;
+    const inviteHash = hash(cap);
+    const token = key ? derived(key, "join/" + code) : secret();
+    if (keyHash) {
+      const joined = s.sessions.find(
+        (session) => session.bootstrap?.keyHash === keyHash,
       );
+      if (joined) {
+        demand(
+          joined.bootstrap?.inviteHash === inviteHash &&
+            joined.hash === hash(token),
+          409,
+          "idempotency_conflict",
+          "This bootstrap key was used for another invitation.",
+        );
+        return { roomId, token };
+      }
+    }
+    const invite = s.invites.find(
+      (x) => x.hash === inviteHash && x.expiresAt > now(),
+    );
     demand(
       invite,
       403,
@@ -265,9 +339,12 @@ export function joinRoom(store: Store, b: Body) {
       "This room has reached its session limit.",
     );
     s.invites = s.invites.filter((x) => x !== invite);
-    const actor = { id: id(), name: invite.name, role: invite.role },
-      token = secret();
-    s.sessions.push({ hash: hash(token), actor });
+    const actor = { id: id(), name: invite.name, role: invite.role };
+    s.sessions.push({
+      hash: hash(token),
+      actor,
+      ...(keyHash ? { bootstrap: { keyHash, inviteHash } } : {}),
+    });
     emit(store, s, "session.joined", { actor });
     save(store, s);
     return { roomId, token };
@@ -279,10 +356,12 @@ export function createApp(store: Store, options: Options = {}) {
     originCheck(req);
     const url = new URL(req.url);
     if (req.method === "POST" && url.pathname === "/api/rooms") {
-      keys(await readBody(req), []);
+      const body = await readBody(req);
+      keys(body, ["bootstrapKey"]);
+      const key = bootstrapSecret(body.bootstrapKey);
       purge(store);
-      limitCreation(store, peer);
-      return json(createRoom(store), 201);
+      const grant = admitRoom(store, peer, key);
+      return json(createRoom(store, grant.roomId, grant.expires, key), 201);
     }
     if (req.method === "POST" && url.pathname === "/api/join") {
       const result = joinRoom(store, await readBody(req));
@@ -399,7 +478,13 @@ export function createApp(store: Store, options: Options = {}) {
           "ai_unavailable",
           "Live inference is unavailable. Use a curated or structured proposal.",
         );
-        keys(b, ["request", "sourceIds", "parentId"]);
+        keys(b, [
+          "request",
+          "sourceIds",
+          "sourceVersions",
+          "baseHead",
+          "parentId",
+        ]);
         const request = txt(b.request, "Request", 800),
           src = b.sourceIds === undefined ? ["brief"] : strings(b.sourceIds, 3);
         demand(
@@ -408,6 +493,7 @@ export function createApp(store: Store, options: Options = {}) {
           "invalid_input",
           "Choose at least one source in a room with space for a request.",
         );
+        checkDraftContext(s, b, src);
         const parent =
           b.parentId === undefined ? undefined : lookup(s, b.parentId);
         if (parent) mayRevise(s, actor, parent);

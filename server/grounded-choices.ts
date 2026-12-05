@@ -1,7 +1,7 @@
-import type { NumericTarget } from "../packages/semantic-engine/types.ts";
+import type { NumericTarget, Op } from "../packages/semantic-engine/types.ts";
 import { caps } from "../packages/semantic-engine/validation.ts";
 
-type Source = { id: string; text: string };
+type Source = { id: string; text: string; truncated?: boolean };
 export type GroundedChoice = {
   text: string;
   op: { op: "set"; target: NumericTarget; value: number };
@@ -33,7 +33,7 @@ const forWorkshop = String.raw`(?:\s+for\s+(?:this|the|our)\s+(?:workshop|event)
 const forms: Pattern[] = [
   form(
     "freePlaces",
-    String.raw`(?:reserve|allocate|offer|provide|set\s+(?:the\s+)?(?:workshop|event)\s+to)\s+`,
+    String.raw`(?:reserve|allocate|offer|provide|set\s+aside|set\s+(?:the\s+)?(?:workshop|event)\s+to)\s+`,
     count,
     String.raw`\s+free\s+${seats}${forWorkshop}`,
   ),
@@ -88,6 +88,12 @@ const sourceInstruction =
 const qualified =
   /\b(?:not|never|avoid|cancelled|canceled|withdrawn|superseded|ignore|obsolete|formerly|previously|hypothetical|unless|if|maybe|might|perhaps|example)\b|n['’]t\b/i;
 
+function numericValue(token: string) {
+  if (!token.startsWith("$")) return Number(token);
+  const [whole, fraction = ""] = token.slice(1).replaceAll(",", "").split(".");
+  return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+}
+
 function parse(sentence: string) {
   const clause = sentence
     .replace(/[.!]$/, "")
@@ -96,14 +102,7 @@ function parse(sentence: string) {
   for (const { target, pattern } of forms) {
     const values = pattern.exec(clause)?.groups?.values;
     if (!values) continue;
-    const parsed = values.split(/\s+or\s+/i).map((token) => {
-      if (!token.startsWith("$")) return Number(token);
-      const [whole, fraction = ""] = token
-        .slice(1)
-        .replaceAll(",", "")
-        .split(".");
-      return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
-    });
+    const parsed = values.split(/\s+or\s+/i).map(numericValue);
     if (
       parsed.some(
         (n) =>
@@ -117,6 +116,35 @@ function parse(sentence: string) {
   }
 }
 
+function facts(source: Source) {
+  if (
+    typeof source.text !== "string" ||
+    source.text.length > 1600 ||
+    qualified.test(source.text)
+  )
+    return [];
+  const parts = source.text.split(/(?<=[.!?])\s+|[\r\n]+/);
+  // A truncation can cut a number or omit a condition that follows it.
+  if (source.truncated) parts.pop();
+  return parts.flatMap((piece) => {
+    const quote = piece.trim();
+    const fact = quote.length <= 320 && parse(quote);
+    return fact ? [{ ...fact, quote }] : [];
+  });
+}
+
+function quoteHasValue(text: string, target: NumericTarget, value: number) {
+  const unit =
+    target === "priceCents" || target === "expenseCents" ? amount : count;
+  const tokens = new RegExp(
+    String.raw`(?<![\w$.,−-])${unit}(?!\w|[.,]\d)`,
+    "g",
+  );
+  return [...text.matchAll(tokens)].some(
+    ([token]) => numericValue(token) === value,
+  );
+}
+
 const labels: Record<NumericTarget, string> = {
   freePlaces: "Free places",
   capacity: "Total capacity",
@@ -128,26 +156,48 @@ const usd = new Intl.NumberFormat("en-US", {
   currency: "USD",
 });
 
-export function buildGroundedChoices(
-  request: string,
-  sources: readonly Source[],
-): GroundedChoice[] {
-  if (
-    typeof request !== "string" ||
-    request.length > 800 ||
-    !Array.isArray(sources) ||
-    sources.length > 8
-  )
-    return [];
+function numericRequest(request: string) {
+  if (typeof request !== "string" || request.length > 800) return;
   const input = request.trim();
   const citation = sourceInstruction.exec(input);
   const instruction = (
     citation ? input.slice(0, citation.index) : input
   ).trim();
-  if (!directives.test(instruction.replace(/^please\s+/i, ""))) return [];
-  const wanted = parse(instruction);
-  if (!wanted) return [];
+  if (!directives.test(instruction.replace(/^please\s+/i, ""))) return;
+  const parsed = parse(instruction);
+  if (parsed) return { ...parsed, sourceId: citation?.[1] };
+}
 
+function choiceText(target: NumericTarget, value: number) {
+  const amount =
+    target === "expenseCents" || target === "priceCents"
+      ? usd.format(value / 100)
+      : String(value);
+  return labels[target] + " — " + amount;
+}
+
+// The UI submits the exact visible clarification label as an editable reply.
+function requestedValues(request: string, clarifiedRequest?: string) {
+  if (clarifiedRequest) {
+    const prior = numericRequest(clarifiedRequest);
+    if (prior && prior.values.length > 1) {
+      const selected = prior.values.find(
+        (n) => choiceText(prior.target, n) === request,
+      );
+      if (selected !== undefined) return { ...prior, values: [selected] };
+    }
+  }
+  return numericRequest(request);
+}
+
+export function buildGroundedChoices(
+  request: string,
+  sources: readonly Source[],
+  originalRequestId?: string,
+  clarifiedRequest?: string,
+): GroundedChoice[] {
+  const wanted = requestedValues(request, clarifiedRequest);
+  if (!wanted || !Array.isArray(sources) || sources.length > 8) return [];
   const seenIds = new Set<string>();
   const choices = new Map<number, GroundedChoice>();
   for (const source of sources) {
@@ -159,40 +209,114 @@ export function buildGroundedChoices(
     )
       return [];
     seenIds.add(source.id);
-    // The authority creates request-* sources for attribution. This menu needs
-    // a second, versioned source; the initial request cannot corroborate itself.
+    // Prefer a separate source when available. An immutable original request
+    // can establish what the contributor asked for, but cannot stand in for a
+    // source they explicitly required or for independent corroboration.
     if (
       source.id.startsWith("request-") ||
-      (citation && citation[1] !== source.id)
+      (wanted.sourceId && wanted.sourceId !== source.id)
     )
       continue;
-    if (
-      typeof source.text !== "string" ||
-      source.text.length > 1600 ||
-      qualified.test(source.text)
-    )
-      continue;
-    for (const piece of source.text.split(/(?<=[.!?])\s+|[\r\n]+/)) {
-      const quote = piece.trim();
-      if (quote.length > 320) continue;
-      const readback = parse(quote);
-      if (!readback || readback.target !== wanted.target) continue;
+    for (const readback of facts(source)) {
+      if (readback.target !== wanted.target) continue;
       for (const value of readback.values) {
         if (!wanted.values.includes(value) || choices.has(value)) continue;
-        const dollars =
-          wanted.target === "expenseCents" || wanted.target === "priceCents";
         choices.set(value, {
-          text:
-            labels[wanted.target] +
-            " — " +
-            (dollars ? usd.format(value / 100) : String(value)),
+          text: choiceText(wanted.target, value),
           op: { op: "set", target: wanted.target, value },
-          ref: { sourceId: source.id, quote },
+          ref: { sourceId: source.id, quote: readback.quote },
         });
       }
+    }
+  }
+  const original = sources.find((s) => s.id === originalRequestId);
+  if (
+    !wanted.sourceId &&
+    original?.id.startsWith("request-") &&
+    original.text === request &&
+    request.length <= 320
+  ) {
+    for (const value of wanted.values) {
+      if (!choices.has(value))
+        choices.set(value, {
+          text: choiceText(wanted.target, value),
+          op: { op: "set", target: wanted.target, value },
+          ref: { sourceId: original.id, quote: original.text },
+        });
     }
   }
   // Do not silently narrow a request that explicitly offers several values.
   if (choices.size !== wanted.values.length) return [];
   return wanted.values.map((value) => choices.get(value)!);
+}
+
+// A provider without a menu, or a free-form revision, may return any structurally
+// valid edit. For a complete, recognized numeric directive the server can also
+// verify the exact operation and the sentence that supports it.
+export function checkNumericProposal(
+  request: string,
+  sources: readonly Source[],
+  originalRequestId: string | undefined,
+  ops: Op[],
+  refs: { sourceId: string; quote: string }[],
+  clarifiedRequest?: string,
+) {
+  const wanted = requestedValues(request, clarifiedRequest);
+  if (!wanted) return;
+  let question: string | undefined;
+  let choices: string[] = [];
+  if (wanted.values.length > 1) {
+    question = "Which of these values should the workshop use?";
+    choices = wanted.values.map((n) => choiceText(wanted.target, n));
+  } else {
+    const [op] = ops;
+    const [value] = wanted.values;
+    if (
+      ops.length !== 1 ||
+      op.op !== "set" ||
+      op.target !== wanted.target ||
+      op.value !== value
+    ) {
+      question =
+        "The interpretation did not match the requested change. Please confirm " +
+        choiceText(wanted.target, value) +
+        ".";
+    } else if (
+      !refs.some((ref) => {
+        const source = sources.find((s) => s.id === ref.sourceId);
+        if (!source || (wanted.sourceId && wanted.sourceId !== source.id))
+          return false;
+        if (source.id.startsWith("request-"))
+          return (
+            !wanted.sourceId &&
+            source.id === originalRequestId &&
+            source.text === request &&
+            ref.quote === request
+          );
+        return (
+          quoteHasValue(ref.quote, wanted.target, value) &&
+          facts(source).some(
+            (fact) =>
+              fact.target === wanted.target &&
+              fact.values.includes(value) &&
+              fact.quote.includes(ref.quote),
+          )
+        );
+      })
+    ) {
+      question = wanted.sourceId
+        ? "Which sentence in " + wanted.sourceId + " supports this change?"
+        : "Which source sentence supports " +
+          choiceText(wanted.target, value) +
+          "?";
+    }
+  }
+  return {
+    question,
+    choices,
+    code:
+      wanted.target === "priceCents" || wanted.target === "expenseCents"
+        ? "money_clarification"
+        : "numeric_clarification",
+  };
 }

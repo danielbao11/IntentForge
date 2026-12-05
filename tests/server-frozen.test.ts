@@ -65,6 +65,14 @@ test("pinned and full schedules retrieve all original receipts from an empty led
       frozenEvaluation(new Request(url, init), provider, ledger),
   };
   await assert.rejects(collectFrozenTrials(service, archive), /Use a copy/);
+  const combinedArchive = new URL(
+    "../eval/results/hosted-language-through-2026-12-05.ndjson",
+    import.meta.url,
+  );
+  await assert.rejects(
+    collectFrozenTrials(service, combinedArchive, { full: true }),
+    /Use a copy/,
+  );
   assert.deepEqual(await collectFrozenTrials(service, output), {
     completedRows: 4,
     stopped: null,
