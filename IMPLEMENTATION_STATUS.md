@@ -21,7 +21,7 @@ The original release candidate includes the offline proof sheet, captioned recor
 
 The original release check cloned the private GitHub repository into an empty directory, installed from the lockfile using the local npm cache, and ran lint, strict TypeScript, production build, all tests, fixture replay, evaluation, six Chromium 151.0.7922.34 browser workflows and a Wrangler dry-run. This reproduction used local services and consumed zero provider quota.
 
-A clean checkout of deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` passed 58 of 58 deterministic tests, all seven browser workflows and a Wrangler deployment dry run. Chromium reported zero uncaught page exceptions. The deployed source also passed public CI. The refreshed 93-second recording shows the curated workshop through a new $27 registration and decision-history inspection. [Repeat CI on the same application files](https://github.com/danielbao11/IntentForge/actions/runs/47491504031) · [Walkthrough](docs/demo/IntentForge-workshop.mp4)
+A clean checkout of deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` passed 58 of 58 deterministic tests, all seven browser workflows and a Wrangler deployment dry run. Chromium reported zero uncaught page exceptions. The deployed source also passed public CI. The refreshed 93-second recording shows the curated workshop through a new $27 registration and decision-history inspection. [Repeat CI on the same application files](https://github.com/danielbao11/IntentForge/actions/runs/47499391787) · [Walkthrough](docs/demo/IntentForge-workshop.mp4)
 
 ## Current boundaries
 
