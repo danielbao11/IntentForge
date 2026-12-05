@@ -79,4 +79,6 @@ Prior work on invariants under composition and reviewable collaborative artifact
 
 An AI coding assistant implemented the software, authored the synthetic cases, ran the recorded checks, inspected the interface, and prepared the documentation and demonstration. The project owner supplied the product direction and constraints. Independent user validation remains pending. [Engineering log](docs/ENGINEERING_LOG.md) · [Design review](docs/design/audit.md)
 
+The Git author and committer fields use the project owner’s publishing account.
+
 Original project code is available under the MIT license. Self-hosted IBM Plex fonts and other dependencies retain their respective licenses. [Project license](LICENSE) · [Font licenses](web/public/licenses/)

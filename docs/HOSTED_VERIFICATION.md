@@ -117,7 +117,7 @@ This is one desktop client and three observations per route. The measurements in
 
 ## Public continuous integration
 
-GitHub Actions reported **success** for deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` in the **Verify IntentForge** workflow. A separate clean local checkout of that commit passed 58 deterministic tests, seven browser workflows with zero uncaught page exceptions, and a Wrangler dry run. These checks consumed no model quota. The original workflow run was `46902098349`. [Repeat CI on the same application files](https://github.com/danielbao11/IntentForge/actions/runs/47491504031)
+GitHub Actions reported **success** for deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` in the **Verify IntentForge** workflow. A separate clean local checkout of that commit passed 58 deterministic tests, seven browser workflows with zero uncaught page exceptions, and a Wrangler dry run. These checks consumed no model quota. The original workflow run was `46902098349`. [Repeat CI on the same application files](https://github.com/danielbao11/IntentForge/actions/runs/47499391787)
 
 ## December 4 patch verification
 
@@ -133,7 +133,7 @@ Routine browser and benchmark checks used zero model attempts. A separate operat
 
 ## Release 1.0.2 verification
 
-The selected Cloudflare account displayed Workers Free as the current $0 plan. The Workers AI meter showed 125.07 of 10,000 free neurons for the UTC day before this operational test. The application’s existing per-attempt reservations, budgets and model binding were used. The deployed Worker version is `d7c73482-e71b-4aa5-b1d5-ceffc874a030`. [Download tested application source (ZIP)](https://github.com/danielbao11/IntentForge/archive/08da9cc7045d9b1aa4b5571cf698b3bc8473f589.zip) · [Deployment and verification record](evidence/v1.0.2-verification.json)
+The selected Cloudflare account displayed Workers Free as the current $0 plan. The Workers AI meter showed 125.07 of 10,000 free neurons for the UTC day before this operational test. The application’s existing per-attempt reservations, budgets and model binding were used. The deployed Worker version is `d7c73482-e71b-4aa5-b1d5-ceffc874a030`. [Download tested application source (ZIP)](https://github.com/danielbao11/IntentForge/archive/4ad3b6a62c90d28c35b446f4f8dec0b4ca24bb2c.zip) · [Deployment and verification record](evidence/v1.0.2-verification.json)
 
 ### An editor makes the choice
 

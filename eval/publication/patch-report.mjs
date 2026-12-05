@@ -90,7 +90,7 @@ assert.equal(
   release.applicationCommit,
   "298d4c465107bcb6efe08dc36b65d5cfeb926981",
 );
-const publishedApplicationCommit = "08da9cc7045d9b1aa4b5571cf698b3bc8473f589";
+const publishedApplicationCommit = "4ad3b6a62c90d28c35b446f4f8dec0b4ca24bb2c";
 for (const v of [checks.deterministic, checks.browser])
   assert(
     Number.isSafeInteger(v) && v > 0,
