@@ -117,4 +117,4 @@ This is one desktop client and three observations per route. The measurements in
 
 ## Public continuous integration
 
-GitHub Actions reported **success** for deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` in the **Verify IntentForge** workflow. A separate clean local checkout of that commit passed 58 deterministic tests, seven browser workflows with zero uncaught page exceptions, and a Wrangler dry run. These checks consumed no model quota. The original workflow run was `46902098349`. [Repeat CI on the same application files](https://github.com/danielbao11/IntentForge/actions/runs/47476331938)
+GitHub Actions reported **success** for deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` in the **Verify IntentForge** workflow. A separate clean local checkout of that commit passed 58 deterministic tests, seven browser workflows with zero uncaught page exceptions, and a Wrangler dry run. These checks consumed no model quota. The original workflow run was `46902098349`. [Repeat CI on the same application files](https://github.com/danielbao11/IntentForge/actions/runs/47491504031)
