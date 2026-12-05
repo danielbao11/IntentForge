@@ -72,9 +72,11 @@ function Proof() {
   let result: ReturnType<typeof check> | undefined;
   let error = "";
   try {
+    const moneyInput = /^\d+(\.\d{1,2})?$/;
     if (
       ![free, bookings].every((s) => /^\d+$/.test(s)) ||
-      ![expense, price].every((s) => /^\d+(\.\d{1,2})?$/.test(s))
+      !moneyInput.test(expense) ||
+      (tab === "price" && !moneyInput.test(price))
     )
       throw Error(
         "Use whole seats and monetary amounts with up to two decimal places.",
