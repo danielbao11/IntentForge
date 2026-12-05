@@ -1,0 +1,75 @@
+# Room API and operating limits
+
+The same command handler serves local Node SQLite and the Cloudflare room object. The browser sends JSON to its own origin. Every mutation of an existing room uses an authenticated bearer session and an 8–96 character idempotency key. A retry under the same session, key, endpoint and canonical payload returns the stored result. A different payload conflicts. Read-only previews and fictional exports do not need a key.
+
+## Open a workshop
+
+| Request | Result |
+| --- | --- |
+| POST /api/rooms with an empty object | New isolated fictional workshop, owner session, room ID and token |
+| POST /api/join with a code | Consumes one ten-minute invitation and returns a new scoped session |
+| GET state | Authoritative head, actor, rules, registrations, requests, source history, discussion, revisions and sequence |
+| GET events?after=N | At most 200 ordered events after N, latest sequence and a continuation flag |
+| GET receipt?id=ID | Frozen approval, exact evidence input and computed witness. Scoped to the room. |
+
+After the first two routes, the base path is `/api/rooms/{roomId}/`. Use the token in `Authorization: Bearer …`. A room identifier grants no access. Editor and viewer tokens have independent actor IDs. An owner can revoke a session or invitation. Invite delivery uses a short-lived capability derived from the owner's session and the idempotency key. Only hashes and the nonsensitive return descriptor are stored.
+
+## Make and discuss a request
+
+| POST | JSON fields and effect |
+| --- | --- |
+| propose | request, ops, optional sourceIds, parentId, baseHead. The server assigns authorship. Presets experience, clarify and unsupported provide labeled curated requests. |
+| interpret | request, optional sourceIds and parentId. Freezes the current context and stores an attributed draft. A verified provider binding is required. |
+| refresh | proposalId. Creates a new version against the current head and source versions. |
+| comment | proposalId, kind and text. Kinds are comment, question, objection and resolution. |
+| reject | proposalId and reason. A requester or organizer closes the request. |
+| source | id, title, text and expected version. The owner can add a source with version 0 or append a new version to an existing source. |
+| invite | name and role. Owner chooses editor or viewer; response includes code and expiry. |
+| revoke | id of another session or invitation. Owner only. |
+
+Clarification, objection and rejection preserve the thread. They never advance the accepted head. Guided seed actors are fictional. Participants in independently exchanged sessions have distinct server-assigned identities.
+
+## Review and use a revision
+
+| POST | JSON fields and effect |
+| --- | --- |
+| preview | proposalIds, optional alternative, alternativeValue, rationale, replacePrice. Returns individual results, combined witness, normalized candidate, alternatives and digest pair. |
+| export | Same selection as preview. Returns a fictional redacted counterexample compatible with the replay CLI. |
+| approve | Exact preview selection plus candidateHash and evidenceHash. The owner supplies the rationale for alternatives. Returns approvalId and persists the evidence receipt. |
+| apply | approvalId, candidateHash and evidenceHash. Rechecks the full bundle including current records, then atomically writes head, rule revisions, event and retry response. |
+| register | name, ticketTier, answers, head and quotedPriceCents. One place is confirmed or waitlisted in its requested tier with the reviewed quote. |
+| restore | Historical head and rationale. Creates a reviewable proposal under current decisions. Existing registration rows and answers survive. |
+
+Alternative names are price, free and expense. To preserve a reviewed alternative as data changes, send its returned alternativeValue. Approval always pins the value on the server. A custom price edit requires an explicit replacePrice choice and rationale. Financial values use integer cents. A receipt retains the immutable selected edits even when a later revision changes the workshop.
+
+A snapshot contains the current accepted spec and every revision. The ordered room.created and revision.applied events contain accepted revisions. Each registration.created event contains an immutable quoted record. These events reconstruct the accepted configuration and records. Other events identify discussion and lifecycle updates; fetch the authoritative snapshot to recover the full collaboration history after a gap.
+
+Local clients read ordered events over HTTP. The Worker additionally supports a receive-only hibernating WebSocket on the socket endpoint. The requested protocols are intentforge-v1 and a session-prefixed bearer capability, sent through a protocol header. Only intentforge-v1 is echoed. Notifications carry the latest sequence, and reconnect uses the durable event route. Revoked or expired sockets close. The token never enters a query string.
+
+## Errors and recovery
+
+Errors return an object with error.code and error.message. A stale_evidence conflict means the exact reviewed state changed. Reopen the preview. A stale_proposal or stale_source conflict requires an explicit refresh. A terms_changed conflict requires reviewing the attendee's form and quote again. A disconnected client retries its original request key. A 410 room_expired response offers a fresh example. Expect permission_denied for read-only sessions and a 422 validation error for malformed operations and incompatible allocations.
+
+The local server binds loopback by default. Room snapshots use at most 900,000 serialized bytes, 24 hours of retention, 96 proposal versions, 256 comments, 512 registrations, 128 approvals, 16 sessions and 16 Worker sockets. The authority admits at most 100 writes per room per minute and 1,000 total events before a new example is needed. Requests are limited to 16 KiB. Room creation is capped at 64 per peer and 500 globally per UTC day. Local periodic cleanup removes expired rooms in bounded batches. The Worker room uses a storage alarm. The optional local INTENTFORGE_LOG=1 setting emits request ID, route category, status and duration. Logs omit bearer tokens, room IDs, request text, names and answers.
+
+## Inference containment
+
+No production provider binding is configured. An operator must separately verify the Workers Free account, model and usage before setting the verified-free attestation and explicitly binding AI. The candidate model ID is fixed in the Worker. No endpoint accepts a provider URL or model identifier. The credential-free suite uses injected synthetic responses only.
+
+Each physical attempt reserves 200 estimated neurons at the one global coordinator before calling the provider. The coordinator enforces 30 attempts and 6,000 estimated neurons per UTC day, with tighter limits of eight attempts per room and four per session. The byte-limited prompt, repair instruction and chat overhead are budgeted at 3,000 input tokens and 512 output tokens. At the checked candidate model rates of 26,668 input and 204,805 output neurons per million tokens this is approximately 185 neurons before the reservation margin. This is a conservative estimate, not measured usage or an account-level guarantee. Timeouts retain their reservation, no paid fallback exists, and the free account is the spending boundary. Each malformed result can trigger at most one separately reserved structure repair. Worker failures, absent attestation and denied reservations fail closed. Provider usage fields are stored only if returned. See [Cloudflare's model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+The interpreter captures the actor role, base revision, current relevant source excerpts and versions, the original request, applicable discussion, and the record summary. Its response must be proposal, clarification or unsupported. Only server-validated typed proposals reach review. Revocation or state changes during an inference make the result stale. A rejected draft stays rejected. An interrupted inference may remain visibly pending until the requester withdraws it and explicitly submits a new request. The system never automatically retries an ambiguous physical attempt after a process crash.
+
+## Local verification
+
+Run the Node room suite from the repository root.
+
+    node --test tests/server*.test.ts
+
+The Worker check needs the repository dependencies and a free loopback port. Start Wrangler in one terminal, then run the smoke in another. These commands use only local emulation and do not call AI.
+
+    npm run build
+    npm run worker:local -- --port 8796
+    node tests/server-worker-smoke.mjs
+
+The smoke verifies a stored quote, notification and ordered replay through the actual local workerd boundary. A remote account, remote storage smoke, live model response and public deployment require separate verification.

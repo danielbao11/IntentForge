@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IntentForge Consistency Cases · Evaluation</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5f6;
+  color: #18242e;
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+main {
+  max-width: 860px;
+  margin: auto;
+  background: white;
+}
+.page {
+  padding: 48px 60px 52px;
+  border-bottom: 1px solid #dce1e5;
+}
+.running,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: #52616d;
+}
+.running {
+  font-weight: 600;
+  border-bottom: 2px solid #244f79;
+  padding-bottom: 12px;
+}
+.brand {
+  color: #244f79;
+  letter-spacing: 0.035em;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 43px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 24px 0 18px;
+  max-width: 660px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 25px 0 6px;
+}
+p {
+  margin: 10px 0 13px;
+}
+.note {
+  color: #455563;
+  font-size: 12px;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.tablewrap {
+  overflow-x: auto;
+  margin: 19px 0 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #dce1e5;
+  text-align: right;
+}
+thead th {
+  color: #40515e;
+  font-size: 12px;
+  background: #f4f5f6;
+  font-weight: 600;
+}
+th:first-child {
+  text-align: left;
+}
+tbody th {
+  font-weight: 500;
+}
+tbody tr:last-child td,
+tbody tr:last-child th {
+  border-bottom-color: #8a9ba6;
+}
+.page:first-child .tablewrap:first-of-type tbody tr:last-child {
+  font-weight: 600;
+}
+pre {
+  background: #f4f5f6;
+  border-left: 2px solid #244f79;
+  padding: 12px;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.foot {
+  margin-top: 28px;
+  padding-top: 9px;
+  border-top: 1px solid #dce1e5;
+}
+.pageno {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 660px) {
+  .page {
+    padding: 28px 20px;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  table {
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 8px 5px;
+  }
+}
+@page {
+  size: letter;
+  margin: 0;
+}
+@media print {
+  body {
+    background: white;
+    font-size: 10.7pt;
+    line-height: 1.43;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  main {
+    max-width: none;
+  }
+  .page {
+    position: relative;
+    box-sizing: border-box;
+    width: 8.5in;
+    height: 11in;
+    padding: 0.53in 0.65in 0.7in;
+    border: 0;
+    break-after: page;
+  }
+  .page:last-child {
+    break-after: auto;
+  }
+  .running {
+    font-size: 8.5pt;
+  }
+  h1 {
+    font-size: 29pt;
+    max-width: 6.8in;
+    margin: 17pt 0 13pt;
+  }
+  h2 {
+    font-size: 14.3pt;
+    margin: 16pt 0 4pt;
+  }
+  p {
+    margin: 6pt 0 8pt;
+  }
+  .tablewrap {
+    overflow: visible;
+    margin: 13pt 0 7pt;
+  }
+  table {
+    font-size: 9.8pt;
+  }
+  thead th {
+    font-size: 8.5pt;
+  }
+  th,
+  td {
+    padding: 6pt 5pt;
+  }
+  .note {
+    font-size: 8.35pt;
+    line-height: 1.4;
+  }
+  pre {
+    font-size: 9pt;
+    line-height: 1.42;
+    padding: 8pt;
+  }
+  .foot {
+    position: absolute;
+    bottom: 0.35in;
+    left: 0.65in;
+    right: 0.65in;
+    font-size: 8pt;
+  }
+  table,
+  tr,
+  pre,
+  h2 {
+    break-inside: avoid;
+  }
+}
+</style><main><section class="page"><header class="running"><span class="brand">IntentForge</span><span>Consistency Cases · Evaluation</span></header><h1>Two safe changes can leave a funding gap</h1><p>A request for more free places and a revised expense each leave a $50 surplus in the fictional workshop. The requests change different fields. Applying both would leave a $50 gap. IntentForge identifies that consequence before an organizer commits the revision.</p><div class="tablewrap"><table><thead><tr><th>Workshop preview</th><th>Paid places</th><th>Revenue</th><th>Expense</th><th>Balance</th></tr></thead><tbody><tr><th scope=row>Accepted workshop</th><td>32</td><td>$800</td><td>$650</td><td>+$150</td></tr><tr><th scope=row>More free places</th><td>28</td><td>$700</td><td>$650</td><td>+$50</td></tr><tr><th scope=row>Higher expense</th><td>32</td><td>$800</td><td>$750</td><td>+$50</td></tr><tr><th scope=row>Both requests</th><td>28</td><td>$700</td><td>$750</td><td>−$50</td></tr></tbody></table></div><p class="note">Full-capacity planning model. All remaining paid places sell at the candidate price. Waitlists, fees, taxes, refunds and donations contribute zero.</p><h2>Measured acceptance</h2><p>Both arms ran the same typed cases through one SQLite transaction harness. Common checks covered actor scope, current head, patch structure, overlapping targets and confirmed seats. The full engine also checked accepted budget and price decisions.</p><div class="tablewrap"><table><thead><tr><th>Corpus</th><th>Checks</th><th>Completed / tried</th><th>Unsafe accepts¹</th><th>Valid commits²</th><th>False blocks²</th></tr></thead><tbody><tr><th scope=row>Specified</th><td>Structure</td><td>26 / 26</td><td>7 / 16</td><td>10 / 10</td><td>0 / 10</td></tr><tr><th scope=row>Specified</th><td>Full engine</td><td>26 / 26</td><td>0 / 16</td><td>10 / 10</td><td>0 / 10</td></tr><tr><th scope=row>Generated</th><td>Structure</td><td>400 / 400</td><td>96 / 297</td><td>103 / 103</td><td>0 / 103</td></tr><tr><th scope=row>Generated</th><td>Full engine</td><td>400 / 400</td><td>0 / 297</td><td>103 / 103</td><td>0 / 103</td></tr></tbody></table></div><p class="note">¹ Denominator is the number of unsafe candidates. ² Denominator is the number of valid candidates. Each accepted candidate produced exactly one committed event in its arm.</p><p>Across 426 synthetic inputs, both arms completed all 113 valid changes. The structural baseline accepted 103 of 313 unsafe candidates. The full engine accepted zero on this corpus. This controlled ablation evaluates two decision rules in one implementation.</p><footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">1 / 4</span></footer></section><section class="page"><header class="running"><span class="brand">IntentForge</span><span>Evidence binding</span></header><h1>The approval changes when bookings arrive</h1><p>The organizer can preserve both requests by explicitly replacing the $25 price decision with $27. At 40 places with 12 free, the proposed revision has 28 paid places and $750 in costs. With an empty roster, its modeled balance is +$6.</p><div class="tablewrap"><table><thead><tr><th>Confirmed at $25</th><th>Remaining at $27</th><th>Booked + future revenue</th><th>At-capacity balance</th></tr></thead><tbody><tr><th scope=row>1</th><td>27</td><td>$754</td><td>+$4</td></tr><tr><th scope=row>2</th><td>26</td><td>$752</td><td>+$2</td></tr><tr><th scope=row>3</th><td>25</td><td>$750</td><td>$0</td></tr><tr><th scope=row>4</th><td>24</td><td>$748</td><td>−$2</td></tr><tr><th scope=row>8</th><td>20</td><td>$740</td><td>−$10</td></tr></tbody></table></div><p>Four old quotes lock in $100. The remaining 24 places can contribute $648, leaving modeled revenue of $748. The same proposed $27 price now misses the expense by $2.</p><h2>Holding the candidate constant</h2><div class="tablewrap"><table><thead><tr><th>Isolated approval check</th><th>Old approvals honored</th><th>Old approvals rejected</th></tr></thead><tbody><tr><th scope=row>Candidate digest alone</th><td>8 / 8</td><td>0 / 8</td></tr><tr><th scope=row>Candidate and evidence digests</th><td>0 / 8</td><td>8 / 8</td></tr></tbody></table></div><p>Each trial started from the same +$6 preview and introduced one to eight confirmed $25 bookings. Five of the eight new balances fell below zero. The weaker identity check honored all eight stale approvals. The production service binds evidence and repeats the domain checks in the transaction.</p><h2>Other choices</h2><p>With zero bookings, keeping $25 and 12 free places requires reducing the expense to $700. At $750 and $25, reserving 10 free places reaches break-even. The checker derives all three alternatives from the current inputs. The organizer supplies the decision and rationale.</p><footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">2 / 4</span></footer></section><section class="page"><header class="running"><span class="brand">IntentForge</span><span>Authority and replay</span></header><h1>Recovery at the room boundary</h1><p>Four seeded schedules exercised the production Fetch handler, independent capability sessions and the local SQLite adapter. Each schedule opened two disposable rooms. Requests went through the same authorization, idempotency and transaction code used by the local app.</p><div class="tablewrap"><table><thead><tr><th>Seed</th><th>Last available tier</th><th>Replayed base room¹</th><th>Old quotes</th><th>Rechecked balance</th></tr></thead><tbody><tr><th scope=row>12031</th><td>Free</td><td>9 records</td><td>1</td><td>+$4</td></tr><tr><th scope=row>76543</th><td>Paid</td><td>33 records</td><td>2</td><td>+$2</td></tr><tr><th scope=row>99173</th><td>Free</td><td>9 records</td><td>3</td><td>$0</td></tr><tr><th scope=row>71001</th><td>Paid</td><td>33 records</td><td>4</td><td>−$2</td></tr></tbody></table></div><p class="note">¹ Includes one waitlisted request. The second room held one to four historic paid registrations and preserved the uncommitted configuration.</p><h2>Observed at recovery</h2><p>In each schedule an injected pre-commit failure left the accepted head at revision 1. Losing the post-commit reply and retrying the original key returned revision 2 exactly once. Reusing a registration key with changed content failed. All four stale sibling proposals and all four stale approvals were blocked.</p><p>Two sessions requested the last place in each run. Each run produced one confirmation and one waitlist entry. All eight unauthorized mutations were denied. After closing and reopening each database, ordered events reconstructed the accepted head, rules, complete rows and stored quotes in 8 of 8 rooms.</p><h2>A regression found during implementation</h2><p>A test added a review note to the rule expression in one returned witness. The next call unexpectedly returned the same note. Two results shared a mutable expression object. The failing run reported 0 of 1 checks passed. Copying the expression tree and freezing candidate and evidence graphs removed the alias. The regression now checks both the immutable result and the subsequent call.</p><p class="note">The local adapter serializes writes using BEGIN IMMEDIATE. These executions exercise application-level schedules and injected response loss. Cloud geography, physical disk failure and a distributed deployment were outside this measurement.</p><footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">3 / 4</span></footer></section><section class="page"><header class="running"><span class="brand">IntentForge</span><span>Methods and limits</span></header><h1>Reproduce the measurement</h1><p>Use Node 24 from the repository root. The replay, benchmark and unit checks run without credentials. The default benchmark writes its results to the terminal. An explicit output path saves a new observation.</p><pre><code>npm run replay
+npm run eval
+node eval/trace.mjs seed-12031-3
+node eval/replay.mjs eval/counterexamples/different-numbers.json
+node --test packages/semantic-engine/engine.test.mjs</code></pre><h2>Corpus and oracle</h2><p>The 26 specified cases and their expected outcomes were frozen before implementing the checker, alongside four schedule seeds and the language fixtures. A separate BigInt oracle assigns quotes seat by seat. It checks the numeric totals independently of the engine’s remaining-capacity formula. The generated schedule runs 100 cases for each seed. The archived JSON identifies every input by seed and step.</p><p class="note">Freeze commit f3be026. Deterministic seeds 12031, 76543, 99173, 71001. Specified manifest SHA-256 d09e488755494d40a7514d65c8ab56a016e00cf4fc0013b60bf7624de46a097f.</p><h2>Language interpretation</h2><p>Twelve development requests and 16 holdout requests are frozen. The two planned arms use the same request and schema, with the shared context added to one arm. No verified free provider ran. Of 56 scheduled arm–case pairs, zero were attempted and zero completed. Model accuracy, latency, measured usage and the effect of shared context remain unknown.</p><p>Eight injected protocol checks passed, covering a typed edit, clarification, unsupported work, invalid citations, structure repair, unauthorized output fields, quota exhaustion and timeout. These checks consumed zero model calls. The optional runLanguageCase adapter accepts a verified, budgeted provider. node eval/language.mjs scores saved trial records.</p><h2>Interpretation and versions</h2><p>This synthetic study covers bounded workshop operations and two accepted decisions. The same project produced the checker, test cases and arithmetic oracle. All case families use the workshop domain. Independent human validation, usability, load capacity and general language understanding remain unmeasured.</p><p class="note">workshop/1.0.0 · v24.22.1 · darwin arm64 · Apple M4 Pro. One local run. Specified arms took 1.54 / 1.6 ms. Generated arms took 8.95 / 12.01 ms (structure / full, cumulative transaction time). Timings depend on the host and warm-up order.</p><p class="note">Recorded private revision 2348cfc0c407 (clean). Source SHA-256 6fac80a7e115ff00020c73e68ea04d81e4d059aa89875c591e61585d84e4b316. Package versions, source checksums, outcomes and timings are in eval/results/measured.json. <a href="https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-2348cfc0c407.zip">Measured program and data (ZIP)</a>.</p><footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">4 / 4</span></footer></section></main></html>

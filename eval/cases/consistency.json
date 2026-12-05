@@ -1,0 +1,1749 @@
+{
+  "name": "IntentForge Consistency Cases",
+  "version": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "access-alone",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 12
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 5000
+      }
+    },
+    {
+      "id": "expense-alone",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 75000
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 5000
+      }
+    },
+    {
+      "id": "flagship",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 75000
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": -5000,
+        "individual": [
+          5000,
+          5000
+        ]
+      }
+    },
+    {
+      "id": "flagship-order",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 75000
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 12
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": -5000,
+        "individual": [
+          5000,
+          5000
+        ]
+      }
+    },
+    {
+      "id": "price-replacement",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 75000
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "baseHead": 1,
+            "sourceIds": [
+              "p3"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2700
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        },
+        "decision": {
+          "ruleId": "ticket-price",
+          "fromVersion": 1,
+          "valueCents": 2700,
+          "rationale": "Organizer explicitly revises the ticket price."
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 600
+      }
+    },
+    {
+      "id": "four-older-quotes",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1,
+          "p3": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 75000
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "baseHead": 1,
+            "sourceIds": [
+              "p3"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2700
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 4,
+          "paidConfirmed": 4,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 10000
+        },
+        "decision": {
+          "ruleId": "ticket-price",
+          "fromVersion": 1,
+          "valueCents": 2700,
+          "rationale": "Organizer explicitly revises the ticket price."
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": -200
+      }
+    },
+    {
+      "id": "unchanged-accepted-price",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2700
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": 21400
+      }
+    },
+    {
+      "id": "cut-expense",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 70000
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 0
+      }
+    },
+    {
+      "id": "cut-free-places",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 75000
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 0
+      }
+    },
+    {
+      "id": "one-cent-gap",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 80001
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": -1
+      }
+    },
+    {
+      "id": "one-cent-margin",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 79999
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 1
+      }
+    },
+    {
+      "id": "all-free-no-cost",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 0,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 40
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 0
+      }
+    },
+    {
+      "id": "all-free-with-cost",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 40
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": -65000
+      }
+    },
+    {
+      "id": "held-free-seats",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 3,
+          "paidConfirmed": 0,
+          "freeConfirmed": 3,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "held-paid-seats",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 38
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 3,
+          "paidConfirmed": 3,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 7500
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "allocation-over-capacity",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 6
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "overlapping-field",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 48
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 56
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "stale-head",
+      "input": {
+        "head": 4,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 3,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 48
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "fractional-cent",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 123.5
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "unknown-target",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "arbitrary",
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "optional-select",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "addField",
+                "field": {
+                  "id": "experience",
+                  "label": "Experience level",
+                  "kind": "select",
+                  "required": false,
+                  "options": [
+                    "Beginner",
+                    "Some experience",
+                    "Advanced"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 15000
+      }
+    },
+    {
+      "id": "duplicate-select",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": [
+            {
+              "id": "experience",
+              "label": "Experience level",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Beginner",
+                "Some experience",
+                "Advanced"
+              ]
+            }
+          ]
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "addField",
+                "field": {
+                  "id": "experience",
+                  "label": "Experience level",
+                  "kind": "select",
+                  "required": false,
+                  "options": [
+                    "Beginner",
+                    "Some experience",
+                    "Advanced"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    },
+    {
+      "id": "different-numbers",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 25,
+          "freePlaces": 5,
+          "priceCents": 2400,
+          "expenseCents": 35000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2400
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "freePlaces",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 41500
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "rule-failure",
+        "balanceCents": -3100,
+        "individual": [
+          3400,
+          6500
+        ]
+      }
+    },
+    {
+      "id": "existing-mixed-quotes",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 22,
+          "freePlaces": 2,
+          "priceCents": 2100,
+          "expenseCents": 40000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2100
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 40000
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 5,
+          "paidConfirmed": 3,
+          "freeConfirmed": 2,
+          "paidQuotedCents": 6000
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 1700
+      }
+    },
+    {
+      "id": "compatible-title-and-field",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1,
+          "p2": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "title",
+                "value": "Field workshop"
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "baseHead": 1,
+            "sourceIds": [
+              "p2"
+            ],
+            "ops": [
+              {
+                "op": "addField",
+                "field": {
+                  "id": "experience",
+                  "label": "Experience level",
+                  "kind": "select",
+                  "required": false,
+                  "options": [
+                    "Beginner",
+                    "Some experience",
+                    "Advanced"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        }
+      },
+      "expected": {
+        "outcome": "accept",
+        "balanceCents": 15000
+      }
+    },
+    {
+      "id": "price-decision-value-mismatch",
+      "input": {
+        "head": 1,
+        "spec": {
+          "schemaVersion": 1,
+          "capacity": 40,
+          "freePlaces": 8,
+          "priceCents": 2500,
+          "expenseCents": 65000,
+          "title": "Workshop registration",
+          "fields": []
+        },
+        "rules": {
+          "budget": {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "brief"
+          },
+          "price": {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "brief",
+            "valueCents": 2500
+          }
+        },
+        "sourceVersions": {
+          "brief": 1,
+          "p1": 1
+        },
+        "proposals": [
+          {
+            "id": "p1",
+            "baseHead": 1,
+            "sourceIds": [
+              "p1"
+            ],
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2700
+              }
+            ]
+          }
+        ],
+        "data": {
+          "dataVersion": 0,
+          "paidConfirmed": 0,
+          "freeConfirmed": 0,
+          "paidQuotedCents": 0
+        },
+        "decision": {
+          "ruleId": "ticket-price",
+          "fromVersion": 1,
+          "valueCents": 2800,
+          "rationale": "Organizer explicitly revises the ticket price."
+        }
+      },
+      "expected": {
+        "outcome": "structural",
+        "balanceCents": null
+      }
+    }
+  ]
+}

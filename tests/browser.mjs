@@ -1,0 +1,266 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium } from "playwright";
+
+const listener = createServer();
+listener.listen(0, "127.0.0.1");
+await once(listener, "listening");
+const port = listener.address().port;
+await new Promise((resolve) => listener.close(resolve));
+const base = "http://127.0.0.1:" + port;
+const service = spawn(process.execPath, ["server/local.ts"], {
+  env: {
+    ...process.env,
+    PORT: String(port),
+    HOST: "127.0.0.1",
+    INTENTFORGE_DB: ":memory:",
+  },
+  stdio: ["ignore", "pipe", "inherit"],
+});
+let browser;
+let passed = 0;
+const errors = [];
+const ok = (message) => {
+  console.log("PASS", message);
+  passed++;
+};
+try {
+  let ready = false;
+  for (let n = 0; n < 80 && !ready; n++) {
+    if (service.exitCode !== null)
+      throw Error("Room service exited before readiness");
+    try {
+      ready = (await fetch(base)).ok;
+    } catch {}
+    if (!ready) await delay(100);
+  }
+  assert.ok(ready, "Build the production client before running browser checks");
+  browser = await chromium.launch();
+  console.log("Browser", browser.version());
+  const page = async () => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: "reduce",
+    });
+    const tab = await ctx.newPage();
+    tab.on("pageerror", (e) => errors.push(e.message));
+    return tab;
+  };
+  async function room(tab) {
+    await tab.goto(base);
+    await tab.getByLabel("Attendee name").waitFor();
+  }
+  const button = (tab, name) => tab.getByRole("button", { name, exact: true });
+  async function click(tab, name) {
+    await button(tab, name).first().click();
+  }
+  async function command(tab, route, data) {
+    return tab.evaluate(
+      async ({ route, data }) => {
+        const session = JSON.parse(
+          sessionStorage.getItem("intentforge.active-room.v1"),
+        );
+        const res = await fetch("/api/rooms/" + session.roomId + "/" + route, {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + session.token,
+            "Content-Type": "application/json",
+            "Idempotency-Key": crypto.randomUUID(),
+          },
+          body: JSON.stringify(data),
+        });
+        return { status: res.status, result: await res.json() };
+      },
+      { route, data },
+    );
+  }
+  async function joined(owner, role, name) {
+    const invite = await command(owner, "invite", { role, name });
+    assert.equal(invite.status, 200);
+    const tab = await page();
+    await tab.goto(base + "/#join=" + encodeURIComponent(invite.result.code));
+    await tab.getByLabel("Attendee name").waitFor();
+    assert.equal(new URL(tab.url()).hash, "");
+    return tab;
+  }
+  async function compare(tab) {
+    await click(tab, "Compare 2 changes");
+    await tab.getByRole("button", { name: /Set ticket to \$27/ }).waitFor();
+    assert.match(
+      await tab.locator(".proof-total:visible").innerText(),
+      /\$50\s*gap/,
+    );
+  }
+  async function approvePrice(tab) {
+    await tab.getByRole("button", { name: /Set ticket to \$27/ }).click();
+    await tab
+      .getByLabel("Reason for the decision")
+      .fill("Keep twelve free seats and cover the revised venue cost.");
+    await click(tab, "Review updated terms");
+    await click(tab, "Approve these terms");
+    await button(tab, "Accept revision").waitFor();
+    assert.match(
+      await tab.locator(".proof-total:visible").innerText(),
+      /\$6\s*surplus/,
+    );
+  }
+  async function register(tab, name, experience) {
+    await tab.getByLabel("Attendee name").fill(name);
+    if (experience)
+      await tab.getByLabel(/Experience level/).selectOption(experience);
+    await click(tab, "Reserve place");
+    await tab.getByText(new RegExp("Registered · " + name)).waitFor();
+  }
+  const owner = await page();
+  await room(owner);
+  const editor = await joined(owner, "editor", "Fictional editor");
+  const viewer = await joined(owner, "viewer", "Fictional observer");
+  assert.ok(await button(viewer, "Viewer access").isDisabled());
+  assert.equal(
+    (await command(viewer, "propose", { preset: "experience" })).status,
+    403,
+  );
+  ok(
+    "Independent browser contexts exchange scoped invitations and enforce viewer permissions",
+  );
+  await compare(owner);
+  await approvePrice(owner);
+  for (let i = 1; i <= 4; i++) await register(editor, "Sample " + i);
+  await owner
+    .getByText("Evidence has changed", { exact: true })
+    .waitFor({ timeout: 12000 });
+  assert.equal(await button(owner, "Accept revision").count(), 0);
+  await click(owner, "Recheck candidate");
+  await owner.waitForFunction(() =>
+    document.querySelector(".proof-total")?.textContent.includes("$2gap"),
+  );
+  ok(
+    "Four earlier quotes invalidate an approved $27 candidate and recheck gives a $2 gap",
+  );
+  const fresh = await page();
+  await room(fresh);
+  await compare(fresh);
+  await approvePrice(fresh);
+  await click(fresh, "Accept revision");
+  await fresh.getByText("Revision 2 accepted.", { exact: false }).waitFor();
+  await register(fresh, "Avery Reed");
+  await click(fresh, "Propose change");
+  const dialog = fresh.getByRole("dialog");
+  await dialog.getByLabel("What should change?").selectOption("experience");
+  await dialog
+    .getByRole("button", { name: "Propose change", exact: true })
+    .click();
+  await click(fresh, "Preview this request");
+  await fresh.getByLabel(/Experience level/).waitFor();
+  await click(fresh, "Accept revision");
+  await fresh.getByText("Revision 3 accepted.", { exact: false }).waitFor();
+  await register(fresh, "River Ellis", "Advanced");
+  await fresh.reload();
+  await fresh.getByRole("button", { name: /^Records 2/ }).click();
+  const records = fresh.locator(".record-list li");
+  assert.match(
+    await records.filter({ hasText: "Avery Reed" }).innerText(),
+    /Not provided/,
+  );
+  assert.match(
+    await records.filter({ hasText: "River Ellis" }).innerText(),
+    /Advanced/,
+  );
+  assert.match(
+    await records.filter({ hasText: "River Ellis" }).innerText(),
+    /\$27/,
+  );
+  ok(
+    "Decision supersession, field addition and registration preserve historical and new records after reload",
+  );
+  // Restore an accepted form that predates the optional dropdown.
+  const restore = await command(fresh, "restore", {
+    head: 2,
+    rationale: "Return to the original registration form.",
+  });
+  const selection = { proposalIds: [restore.result.proposalId] };
+  const review = await command(fresh, "preview", selection);
+  const hashes = {
+    candidateHash: review.result.candidateHash,
+    evidenceHash: review.result.evidenceHash,
+  };
+  const approval = await command(fresh, "approve", { ...selection, ...hashes });
+  const applied = await command(fresh, "apply", {
+    approvalId: approval.result.approvalId,
+    ...hashes,
+  });
+  assert.equal(applied.result.head, 4);
+  await fresh.reload();
+  await fresh.getByRole("button", { name: /^Records 2/ }).click();
+  assert.match(
+    await fresh
+      .locator(".record-list li")
+      .filter({ hasText: "River Ellis" })
+      .innerText(),
+    /Advanced/,
+  );
+  ok(
+    "Historical answers remain visible when the accepted form drops a field through restoration",
+  );
+
+  const recovery = await page();
+  await room(recovery);
+  await recovery.route(
+    "**/register",
+    async (route) => {
+      const committed = await route.fetch();
+      assert.equal(committed.status(), 200);
+      await route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: {
+            code: "internal_error",
+            message: "Test response interrupted after commit.",
+          },
+        }),
+      });
+    },
+    { times: 1 },
+  );
+  await recovery.getByLabel("Attendee name").fill("Sample retry");
+  await click(recovery, "Reserve place");
+  await recovery.getByText("Test response interrupted after commit.").waitFor();
+  await recovery.reload();
+  await register(recovery, "Sample retry");
+  await recovery.getByRole("button", { name: /^Records / }).click();
+  assert.equal(await recovery.locator(".record-list li").count(), 1);
+  ok(
+    "Retrying the same registration after a committed 500 response and reload preserves one original row",
+  );
+  const proof = await page();
+  await proof.route("**/api/**", (route) => route.abort());
+  await proof.goto(base + "/guided.html");
+  const verdict = proof.locator(".verdict strong");
+  assert.equal(await verdict.innerText(), "−$50");
+  await proof.getByLabel("Preview a replacement price").check();
+  assert.equal(await verdict.innerText(), "+$6");
+  await proof.getByLabel("Paid places already quoted at $25").fill("4");
+  assert.equal(await verdict.innerText(), "−$2");
+  await proof.getByLabel("Organizer · Future paid ticket ($)").fill("28");
+  assert.equal(await verdict.innerText(), "+$22");
+  const downloaded = proof.waitForEvent("download");
+  await click(proof, "Export replayable witness");
+  assert.equal(
+    (await downloaded).suggestedFilename(),
+    "workshop-counterexample.json",
+  );
+  ok(
+    "Static guided route recomputes custom inputs and exports a portable witness without the API",
+  );
+  assert.deepEqual(errors, []);
+  console.log(
+    passed + " browser workflows passed; zero uncaught page exceptions",
+  );
+} finally {
+  if (browser) await browser.close();
+  service.kill("SIGTERM");
+}

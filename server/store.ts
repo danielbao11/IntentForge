@@ -1,0 +1,129 @@
+// All authority decisions run inside the caller's synchronous SQLite transaction.
+import { createHash, randomBytes, createHmac } from "node:crypto";
+
+export type SqlValue = string | number | null;
+export interface Store {
+  rows(query: string, ...args: SqlValue[]): Record<string, SqlValue>[];
+  transaction<T>(fn: () => T): T;
+}
+
+export class Problem extends Error {
+  status: number;
+  code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+export function demand(
+  ok: unknown,
+  status: number,
+  code: string,
+  message: string,
+): asserts ok {
+  if (!ok) throw new Problem(status, code, message);
+}
+export const now = () => Date.now();
+export const secret = () => randomBytes(32).toString("base64url");
+export const id = () => crypto.randomUUID();
+export const hash = (value: string) =>
+  createHash("sha256").update(value).digest("hex");
+export const derived = (token: string, label: string) =>
+  createHmac("sha256", token).update(label).digest("base64url");
+export const ROOM_TTL = 24 * 60 * 60 * 1000;
+
+export function initialize(store: Store) {
+  for (const sql of [
+    "CREATE TABLE IF NOT EXISTS rooms (room TEXT PRIMARY KEY, expires INTEGER NOT NULL, state TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS events (room TEXT NOT NULL, seq INTEGER NOT NULL, event TEXT NOT NULL, PRIMARY KEY(room,seq))",
+    "CREATE TABLE IF NOT EXISTS retries (room TEXT NOT NULL, actor TEXT NOT NULL, k TEXT NOT NULL, payload TEXT NOT NULL, response TEXT NOT NULL, PRIMARY KEY(room,actor,k))",
+    "CREATE TABLE IF NOT EXISTS meters (k TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL)",
+    "CREATE INDEX IF NOT EXISTS rooms_expiry ON rooms(expires)",
+    "CREATE INDEX IF NOT EXISTS meter_expiry ON meters(expires)",
+  ])
+    store.rows(sql);
+}
+
+export function purge(store: Store, time = now()) {
+  store.transaction(() => {
+    for (const row of store.rows(
+      "SELECT room FROM rooms WHERE expires<=? LIMIT 32",
+      time,
+    )) {
+      store.rows("DELETE FROM events WHERE room=?", row.room);
+      store.rows("DELETE FROM retries WHERE room=?", row.room);
+      store.rows("DELETE FROM rooms WHERE room=?", row.room);
+    }
+    store.rows(
+      "DELETE FROM meters WHERE k IN (SELECT k FROM meters WHERE expires<=? LIMIT 100)",
+      time,
+    );
+  });
+}
+
+export function charge(
+  store: Store,
+  key: string,
+  limit: number,
+  expires: number,
+  units = 1,
+  errorCode = "rate_limited",
+) {
+  const count = Number(
+    store.rows("SELECT count FROM meters WHERE k=?", key)[0]?.count || 0,
+  );
+  demand(
+    count + units <= limit,
+    429,
+    errorCode,
+    errorCode === "quota_exhausted"
+      ? "The inference allowance is exhausted. Use a curated or structured proposal."
+      : "This room or connection has reached its request limit. Try again later.",
+  );
+  store.rows(
+    "INSERT INTO meters(k,count,expires) VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET count=excluded.count,expires=excluded.expires",
+    key,
+    count + units,
+    expires,
+  );
+}
+
+export function reserveAttempt(
+  store: Store,
+  room: string,
+  actor: string,
+  estimatedNeurons: number,
+  time = now(),
+) {
+  demand(
+    Number.isInteger(estimatedNeurons) &&
+      estimatedNeurons >= 1 &&
+      estimatedNeurons <= 6000,
+    503,
+    "ai_unavailable",
+    "A verified model envelope is required.",
+  );
+  const day = new Date(time).toISOString().slice(0, 10);
+  const end = Date.parse(day + "T00:00:00Z") + 86400000;
+  store.transaction(() => {
+    charge(store, day + "/attempts", 30, end, 1, "quota_exhausted");
+    charge(
+      store,
+      day + "/neurons",
+      6000,
+      end,
+      estimatedNeurons,
+      "quota_exhausted",
+    );
+    charge(store, day + "/room/" + room, 8, end, 1, "quota_exhausted");
+    charge(
+      store,
+      day + "/session/" + room + "/" + actor,
+      4,
+      end,
+      1,
+      "quota_exhausted",
+    );
+  });
+}
