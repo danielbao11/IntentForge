@@ -25,3 +25,5 @@ The engine tests cover the two executable workshop decisions and seat accounting
 ## Decision provenance after a source edit
 
 When an organizer inspects an accepted budget or price decision, the source panel resolves the document version that authorized that decision. The current brief remains available for the next change. A Chromium regression edits the brief, accepts a replacement ticket decision, reloads and opens the historical sources. An authority regression covers legacy decision documents created by an earlier release. [Browser workflow](../tests/browser.mjs) · [Authority regression](../tests/server-authority.test.ts)
+
+The private frozen evaluator supports all 56 manifest slots. Tests cover durable recovery, the historical observations, concurrent claims and refusal before dispatch. Eight live observations are available for credential-free scoring. [Operator tests](../tests/server-frozen.test.ts) · [Observed trials](../eval/LIVE.md)

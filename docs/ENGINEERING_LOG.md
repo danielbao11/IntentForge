@@ -49,3 +49,11 @@ The refreshed walkthrough follows the curated requests through the $50 shortfall
 The optional experience question now has its own history. A reviewer can follow the request that introduced the field and the restoration that later removed it, starting from an attendee’s historical answer. A local Chromium run retained the recorded **Advanced** answer after removal. Visual review found the two links looked like one action, so they now occupy separate lines. [Field history capture](design/screens/experience-field-history.png)
 
 The release verification passed and GitHub flagged two action definitions for a deprecated JavaScript runtime. The workflow now pins the official Node 24 checkout and setup actions by commit. It skips package caching and requires only repository read access.
+
+## December 4 recheck
+
+A reviewer could edit the brief and then see newer wording when inspecting a previously accepted decision. The source panel now resolves the document version at adoption. Replacement decisions keep their own rationale. The regression includes a later revision, reload and a legacy-room read. The public browser check passed.
+
+At the 1200-pixel desktop breakpoint the side rails were too narrow. The revised layout gives the source list 248 pixels and the review pane 300 pixels at that width. Seven viewport checks exercised source inspection and authorized approval. [Screens and geometry](design/audit.md)
+
+The original live comparison could collect four specific cases-and-conditions combinations. The operator can now collect all 56 in frozen order under the original daily cap. The coordinator stores durable receipts and recovers the four historical observations. A new operator session attempted the first two development requests in both conditions. All four failed validation. [Measured failures](../eval/LIVE.md)
