@@ -60,4 +60,6 @@ The work draws on prior research on preserving invariants under composition and 
 
 An AI coding assistant implemented the software, authored the synthetic cases, ran the recorded checks, inspected the interface and prepared the documentation and demonstration. The project owner supplied the product direction and constraints. Independent user validation and the owner's personal walkthrough remain pending. The [engineering log](docs/ENGINEERING_LOG.md) records observed failures and fixes.
 
+The Git author and committer fields use the project owner’s publishing account.
+
 MIT license for original project code. The self-hosted IBM Plex fonts retain their licenses in `web/public/licenses/`. Other dependencies retain their respective notices. [Design review](docs/design/audit.md) · [Requirement-to-test traceability](docs/TRACEABILITY.md)
