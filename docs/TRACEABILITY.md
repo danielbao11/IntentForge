@@ -21,3 +21,7 @@ Run `npm test` for deterministic engine and room tests. Run `npm run eval` for t
 | Frozen language comparison | The separate v2 scoring run covers 4/56 arm–case trials, with 3/4 valid outputs, 2/4 matching the expected outcome, 2/2 correct clarifications and 0/2 correct source readbacks. | [Frozen trial records and offline scoring](../eval/LIVE.md) · [Release gates](RELEASE.md) |
 
 The engine tests cover the two executable workshop decisions and seat accounting. The language cases and browser observations have their own scopes and denominators. [Implementation contract](SPECIFICATION.md) · [Current status](../IMPLEMENTATION_STATUS.md)
+
+## Decision provenance after a source edit
+
+When an organizer inspects an accepted budget or price decision, the source panel resolves the document version that authorized that decision. The current brief remains available for the next change. A Chromium regression edits the brief, accepts a replacement ticket decision, reloads and opens the historical sources. An authority regression covers legacy decision documents created by an earlier release. [Browser workflow](../tests/browser.mjs) · [Authority regression](../tests/server-authority.test.ts)

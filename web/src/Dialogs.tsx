@@ -693,16 +693,17 @@ export function Knowledge({
   s,
   room,
   send,
-  version,
+  showCurrent,
 }: {
   s: Source;
   room: Room;
   send: Send;
-  version?: number;
+  showCurrent: () => void;
 }) {
   const [editing, setEditing] = useState(false),
     [draft, setDraft] = useState(s.text);
   const { run, working, error } = useFormAction();
+  const current = room.sources.find((cur) => cur.id === s.id);
   return (
     <div className="stack">
       <div className="spread">
@@ -710,10 +711,12 @@ export function Knowledge({
         <code>v{s.version}</code>
       </div>
       <h3>{s.title}</h3>
-      {room.sources.find((cur) => cur.id === s.id)?.version !== s.version && (
+      {current && current.version !== s.version && (
         <Notice>
-          This is the version cited by the request. The current shared source
-          has a newer version.
+          This source has a newer version.{" "}
+          <button className="link" onClick={showCurrent}>
+            View current source (v{current.version})
+          </button>
         </Notice>
       )}
       <blockquote>{s.text}</blockquote>
@@ -724,7 +727,7 @@ export function Knowledge({
       {room.actor.role === "owner" &&
         !s.id.startsWith("request-") &&
         !s.id.startsWith("decision-") &&
-        room.sources.find((cur) => cur.id === s.id)?.version === s.version &&
+        current?.version === s.version &&
         (editing ? (
           <form
             className="stack"
@@ -774,6 +777,7 @@ export function History({
   target,
   previewSpec,
   thread,
+  showPriceSource,
 }: {
   room: Room;
   send: Send;
@@ -781,6 +785,7 @@ export function History({
   target?: string;
   previewSpec?: Spec;
   thread: (id: string) => void;
+  showPriceSource: (head: number) => void;
 }) {
   const [restore, setRestore] = useState<number | null>(null),
     [reason, setReason] = useState("");
@@ -834,6 +839,11 @@ export function History({
               {money(r.spec.priceCents)} tickets · {money(r.spec.expenseCents)}{" "}
               cost
             </div>
+          )}
+          {target === "priceCents" && (
+            <button className="link" onClick={() => showPriceSource(r.head)}>
+              Read ticket decision source <Icon name="chev" size={12} />
+            </button>
           )}
           {r.proposalIds?.map((id) => {
             const p = room.proposals.find((x) => x.id === id);

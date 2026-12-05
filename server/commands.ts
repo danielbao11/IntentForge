@@ -576,6 +576,7 @@ export function command(
         a.selection.rationale ??
         lookup(s, a.selection.proposalIds[0]).rationale ??
         "Accepted the reviewed request.";
+      const revisionSources = { ...r.input.sourceVersions };
       if (r.decision) {
         const oldPrice = (s.rules.price.valueCents / 100).toFixed(2);
         const newPrice = (r.decision.valueCents / 100).toFixed(2);
@@ -592,6 +593,7 @@ export function command(
         );
         s.sources.push(ref);
         s.sourceHistory.push(ref);
+        revisionSources[ref.id] = ref.version;
         s.rules = {
           ...s.rules,
           price: {
@@ -619,7 +621,7 @@ export function command(
         approvalId: a.id,
         candidateHash: a.candidateHash,
         evidenceHash: a.evidenceHash,
-        sourceVersions: r.input.sourceVersions,
+        sourceVersions: revisionSources,
         actor,
         createdAt: now(),
         ...(restored === undefined ? {} : { restoredFrom: restored }),

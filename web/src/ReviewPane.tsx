@@ -10,7 +10,7 @@ type Props = {
   preview: (payload: Selection) => Promise<void>;
   approve: () => Promise<void>;
   apply: () => Promise<void>;
-  showSource: (id: string) => void;
+  showBudgetSource: () => void;
   thread: (id: string) => void;
   evidence: () => void;
   history: () => void;
@@ -29,7 +29,7 @@ export function ReviewPane({
   preview,
   approve,
   apply,
-  showSource,
+  showBudgetSource,
   thread,
   evidence,
   history,
@@ -332,10 +332,7 @@ export function ReviewPane({
             At full capacity, ticket revenue must cover the planned workshop
             cost.
           </p>
-          <button
-            className="link"
-            onClick={() => showSource(room.rules.budget.sourceId)}
-          >
+          <button className="link" onClick={showBudgetSource}>
             Read source <Icon name="chev" size={12} />
           </button>
         </section>

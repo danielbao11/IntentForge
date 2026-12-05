@@ -10,8 +10,9 @@ import { ReviewPane } from "./ReviewPane";
 import { History, Knowledge, Propose, Share, Thread } from "./Dialogs";
 import type { Send } from "./Dialogs";
 import { Brand, Dialog, Icon, Notice, Status, download } from "./ui";
-import type { Preview, Room, Selection, Review, Target } from "./types";
+import type { Preview, Room, Rules, Selection, Review, Target } from "./types";
 import {
+  acceptedRuleSource,
   balance,
   label,
   money,
@@ -228,6 +229,11 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
   };
   const source = (id: string, version?: number) =>
     open({ kind: "source", id, version });
+  const showRuleSource = (key: keyof Rules, head = room.head) => {
+    const ref = acceptedRuleSource(room, key, head);
+    if (ref) source(ref.id, ref.version);
+    else setError("The source version for this decision is unavailable.");
+  };
   const thread = (id: string) => open({ kind: "thread", id });
   const done = (id: string) => {
     setSelected([id]);
@@ -242,7 +248,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     preview,
     approve,
     apply,
-    showSource: source,
+    showBudgetSource: () => showRuleSource("budget"),
     thread,
     evidence: () => open({ kind: "evidence" }),
     history: () => open({ kind: "history" }),
@@ -492,10 +498,10 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 <Icon name="book" />
                 Team brief
               </h3>
-              <button onClick={() => source(room.rules.budget.sourceId)}>
+              <button onClick={() => showRuleSource("budget")}>
                 Cover costs at capacity <Icon name="chev" size={13} />
               </button>
-              <button onClick={() => source(room.rules.price.sourceId)}>
+              <button onClick={() => showRuleSource("price")}>
                 Paid ticket <b>{money(room.rules.price.valueCents)}</b>
                 <Icon name="chev" size={13} />
               </button>
@@ -627,10 +633,11 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           )}
           {sheet.kind === "source" && src && (
             <Knowledge
+              key={src.id + "@" + src.version}
               s={src}
               room={room}
               send={post}
-              version={sheet.version}
+              showCurrent={() => source(src.id)}
             />
           )}
           {(sheet.kind === "history" || sheet.kind === "lineage") && (
@@ -673,6 +680,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 send={post}
                 previewSpec={review?.result.spec}
                 thread={thread}
+                showPriceSource={(head) => showRuleSource("price", head)}
                 done={(id) => {
                   void preview({ proposalIds: [id] });
                 }}

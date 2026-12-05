@@ -112,6 +112,7 @@ export type Room = {
     parentHead: number;
     spec: Spec;
     rules: Rules;
+    sourceVersions: Record<string, number>;
     summary: string;
     rationale: string;
     proposalIds: string[];
@@ -119,6 +120,31 @@ export type Room = {
   }[];
   ai: { available: boolean; reason: string };
 };
+export function acceptedRuleSource(
+  room: Pick<Room, "revisions" | "sourceHistory">,
+  key: keyof Rules,
+  head: number,
+): Source | undefined {
+  const rule = room.revisions.find((revision) => revision.head === head)?.rules[
+    key
+  ];
+  if (!rule) return;
+  const adopted = room.revisions.find(
+    ({ rules }) =>
+      rules[key].id === rule.id &&
+      rules[key].version === rule.version &&
+      rules[key].sourceId === rule.sourceId,
+  );
+  if (!adopted) return;
+  // Earlier releases appended a new, immutable decision source in the same
+  // transaction as its revision, after collecting the preview's source pins.
+  const version =
+    adopted.sourceVersions[rule.sourceId] ??
+    (rule.sourceId === "decision-" + adopted.head ? 1 : undefined);
+  return room.sourceHistory.find(
+    (s) => s.id === rule.sourceId && s.version === version,
+  );
+}
 export type Witness = {
   balanceCents: number;
   revenueCents: number;
