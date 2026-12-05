@@ -34,3 +34,7 @@ On December 2, 2026, two independent editor sessions in one hosted workshop each
 | Retain the exact failing inputs in a credential-free portable fixture. | Replay the shipped exhibit with one command. | An engineer can check the claim independently of the presentation. |
 
 The local room service uses SQLite. The hosted room uses a SQLite-backed Durable Object. The standalone proof sheet lets a reviewer vary the inputs and replay the calculation without a room. Reported correctness and interpretation measurements apply to the specified workshop rules and observed cases. [Operations](OPERATIONS.md) · [Requirement-to-test traceability](TRACEABILITY.md)
+
+### Inspecting the decision a source authorized
+
+An accepted rule links to the document version in the revision that first adopted that rule. Later brief edits and subsequent application revisions preserve that link. A replacement price decision carries its own source document and rationale. The source panel distinguishes the historical version from the currently editable brief. Earlier releases created replacement decision documents inside the acceptance transaction. Those immutable documents remain readable after an upgrade.
