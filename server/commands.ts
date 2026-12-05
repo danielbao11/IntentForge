@@ -105,6 +105,23 @@ export function selection(b: Body): ReviewSelection {
   }
   return out;
 }
+// Clients that began a draft against a visible room send the exact revision
+// and source versions they reviewed. Check them before creating a request.
+export function checkDraftContext(s: State, body: Body, sourceIds: string[]) {
+  demand(
+    body.baseHead === undefined || body.baseHead === s.head,
+    409,
+    "stale_proposal",
+    "The accepted workshop changed. Review the new revision.",
+  );
+  if (body.sourceVersions !== undefined)
+    demand(
+      fingerprint(body.sourceVersions) === fingerprint(versions(s, sourceIds)),
+      409,
+      "stale_source",
+      "A source changed while you were drafting. Review its current wording.",
+    );
+}
 export function lookup(s: State, k: unknown) {
   const p = s.proposals.find((x) => x.id === k);
   demand(p, 404, "proposal_missing", "Choose an existing proposal.");
@@ -261,13 +278,8 @@ export function command(
         "parentId",
         "preset",
         "baseHead",
+        "sourceVersions",
       ]);
-      demand(
-        b.baseHead === undefined || b.baseHead === s.head,
-        409,
-        "stale_proposal",
-        "The accepted workshop changed. Review the new revision.",
-      );
       const src =
         b.sourceIds === undefined ? ["brief"] : strings(b.sourceIds, 6);
       demand(
@@ -276,6 +288,7 @@ export function command(
         "source_missing",
         "Choose a versioned source for this request.",
       );
+      checkDraftContext(s, b, src);
       let ops = b.ops as Op[],
         status = "pending",
         interpretation: string | undefined;

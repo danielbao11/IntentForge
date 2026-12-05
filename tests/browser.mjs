@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
+import { draftRaces } from "./browser-room-drafts.mjs";
 import { interpretationUI } from "./browser-interpretation.mjs";
 
 const listener = createServer();
@@ -127,6 +129,14 @@ try {
   ok(
     "Independent browser contexts exchange scoped invitations and enforce viewer permissions",
   );
+  const draftingOwner = await page();
+  await room(draftingOwner);
+  const draftingEditor = await joined(
+    draftingOwner,
+    "editor",
+    "Source reviewer",
+  );
+  await draftRaces(draftingOwner, draftingEditor, command, ok);
   await compare(owner);
   await approvePrice(owner);
   for (let i = 1; i <= 4; i++) await register(editor, "Sample " + i);
@@ -312,6 +322,76 @@ try {
   ok(
     "Retrying the same registration after a committed 500 response and reload preserves one original row",
   );
+  // Lose each successful bootstrap response after the server already committed.
+  async function loseBootstrap(tab, endpoint) {
+    let original;
+    await tab.route(
+      "**/api/" + endpoint,
+      async (route) => {
+        const accepted = await route.fetch();
+        assert.ok(accepted.ok());
+        original = await accepted.json();
+        await route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          body: JSON.stringify({
+            error: {
+              code: "disconnected",
+              message: "The bootstrap response was interrupted.",
+            },
+          }),
+        });
+      },
+      { times: 1 },
+    );
+    return async () => {
+      await tab.getByText("The bootstrap response was interrupted.").waitFor();
+      assert.equal(new URL(tab.url()).hash, "");
+      await tab.reload();
+      await tab.getByLabel("Attendee name").waitFor();
+      const saved = await tab.evaluate(() => ({
+        session: JSON.parse(
+          sessionStorage.getItem("intentforge.active-room.v1"),
+        ),
+        pending: sessionStorage.getItem("intentforge.bootstrap.v1"),
+      }));
+      assert.ok(
+        saved.session.roomId === original.roomId &&
+          saved.session.token === original.token,
+        "Reload must recover the original room and capability.",
+      );
+      assert.equal(saved.pending, null);
+    };
+  }
+  const interruptedOwner = await page();
+  const recoverOwner = await loseBootstrap(interruptedOwner, "rooms");
+  await interruptedOwner.goto(base);
+  await recoverOwner();
+  const oneUse = await command(interruptedOwner, "invite", {
+    role: "editor",
+    name: "Fictional reconnecting editor",
+  });
+  assert.equal(oneUse.status, 200);
+  const interruptedEditor = await page();
+  const recoverEditor = await loseBootstrap(interruptedEditor, "join");
+  await interruptedEditor.goto(
+    base + "/#join=" + encodeURIComponent(oneUse.result.code),
+  );
+  await recoverEditor();
+  await register(interruptedEditor, "Example recovered session");
+  await interruptedOwner.getByRole("button", { name: /^Records 1/ }).waitFor();
+  ok(
+    "Lost create and invite bootstrap responses recover the original room and editor after reload",
+  );
+  await interruptedOwner.goto(
+    base + "/#join=" + encodeURIComponent(oneUse.result.code),
+  );
+  await click(interruptedOwner, "Return to previous workshop");
+  await interruptedOwner.getByRole("button", { name: /^Records 1/ }).waitFor();
+  assert.ok(await button(interruptedOwner, "Compare 2 changes").isEnabled());
+  ok(
+    "Opening a spent invitation lets the participant return to their existing workshop",
+  );
   const proof = await page();
   await proof.route("**/api/**", (route) => route.abort());
   await proof.goto(base + "/guided.html");
@@ -319,15 +399,30 @@ try {
   assert.equal(await verdict.innerText(), "−$50");
   await proof.getByLabel("Preview a replacement price").check();
   assert.equal(await verdict.innerText(), "+$6");
+  const replacementPrice = proof.getByLabel(
+    "Organizer · Future paid ticket ($)",
+  );
+  await replacementPrice.fill("");
+  await proof.getByRole("alert").waitFor();
+  await proof.getByLabel("Combine both requests").check();
+  assert.equal(await verdict.textContent({ timeout: 2000 }), "−$50");
+  await proof.getByLabel("Preview a replacement price").check();
+  assert.equal(await replacementPrice.inputValue(), "");
+  await replacementPrice.fill("27");
   await proof.getByLabel("Paid places already quoted at $25").fill("4");
   assert.equal(await verdict.innerText(), "−$2");
   await proof.getByLabel("Organizer · Future paid ticket ($)").fill("28");
   assert.equal(await verdict.innerText(), "+$22");
   const downloaded = proof.waitForEvent("download");
   await click(proof, "Export replayable witness");
-  assert.equal(
-    (await downloaded).suggestedFilename(),
-    "workshop-counterexample.json",
+  const download = await downloaded;
+  assert.equal(download.suggestedFilename(), "workshop-counterexample.json");
+  const exported = JSON.parse(await readFile(await download.path(), "utf8"));
+  assert.equal(exported.format, "intentforge-counterexample/v2");
+  assert.equal(exported.expected.witness.balanceCents, 2200);
+  assert.deepEqual(
+    exported.expected.sourceVersions,
+    exported.input.sourceVersions,
   );
   ok(
     "Static guided route recomputes custom inputs and exports a portable witness without the API",

@@ -151,6 +151,8 @@ export async function interpretationUI(tab, base) {
     .waitFor();
   assert.equal(aiRequests, 1);
   assert.deepEqual(submitted, {
+    baseHead: 1,
+    sourceVersions: { brief: 1, "fixture-note": 2 },
     sourceIds: ["fixture-note"],
     parentId: "fixture-clarification",
     request: "Reserve 16 free places.",
