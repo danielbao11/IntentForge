@@ -2,7 +2,7 @@
 
 The public workshop runs on the verified Workers Free account. On December 2, 2026, two independent editor sessions produced correct source-linked live proposals in one hosted room. A simulated organizer approved and applied the $27 resolution. Hosted SQLite storage and desktop/mobile browser rechecks passed on the same deployed build. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Hosted evidence](docs/HOSTED_VERIFICATION.md)
 
-The original release candidate includes the offline proof sheet, captioned recording and measured evaluation. The evaluation identifies application revision `2348cfc0c407e2a9a0713eeeac865cd6d4e95a7b`. The `v1.0.0-rc.1` evidence package points to `22d1bf13815b23c1d9f19a6c9ac4c958862b9e38`. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1)
+The original release candidate includes the offline proof sheet, captioned recording and measured evaluation. The evaluation identifies application revision `2348cfc0c407e2a9a0713eeeac865cd6d4e95a7b`. The original `v1.0.0-rc.1` evidence package was recorded at `22d1bf13815b23c1d9f19a6c9ac4c958862b9e38`. [Release assets](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1)
 
 | Gate | Outcome and evidence |
 | --- | --- |
