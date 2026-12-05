@@ -8,6 +8,7 @@ import type {
 import { demand } from "./store.ts";
 import {
   dataSummary,
+  checkVersionLineage,
   versions,
   problemFreeCheck,
   fingerprint,
@@ -33,6 +34,7 @@ export function prepare(s: State, selection: ReviewSelection) {
   const items = [...proposalIds].sort().map((key) => {
     const p = s.proposals.find((x) => x.id === key);
     demand(p, 404, "proposal_missing", "This proposal was not found.");
+    checkVersionLineage(s, p);
     demand(
       p.status === "pending" && p.baseHead === s.head,
       409,

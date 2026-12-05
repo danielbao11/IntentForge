@@ -1,17 +1,23 @@
 # Release checklist
 
-Daniel Bao set the product direction and constraints. [Measured source and data](SOURCE_REVISIONS.md)
+Daniel Bao set the product direction and constraints.
 
-This release candidate is published as `v1.0.0-rc.1`. The public tag includes edited release documentation. Download the [release-candidate program and evaluation data](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-22d1bf13815b.zip) to inspect the program and data selected from the original revision. The benchmark records its underlying application SHA separately so later documentation and media do not change what it measured.
+The release candidate is published as `v1.0.0-rc.1`. Its evaluation predates the hosted trials. The public tag includes edited release documentation. Download the [release-candidate program and evaluation data](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-22d1bf13815b.zip) to inspect the program and data selected from the original revision. The benchmark records its underlying application SHA separately. The stable release collects the updated report, 93-second MP4 and offline proof sheet. [Stable release](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0) · [Archived prerelease](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1) · [Measured source and data](SOURCE_REVISIONS.md)
 
 - [x] Freeze the case manifests before implementing the engine. Verify their hashes on every run.
 - [x] Clone the private GitHub repository into a new directory. Install the lockfile, lint, typecheck, build, test, replay, run the benchmark and exercise six browser workflows.
 - [x] Verify a transaction and a post-commit retry, separate capability sessions, historical terms after restore, and the stale four-quote case.
 - [x] Verify the Worker bundle by dry-run and execute the SQLite/notification/replay smoke in local workerd.
-- [x] Review screenshots and the corrected states at desktop, tablet and mobile dimensions. Inspect actual walkthrough frames and captions. Inspect all four evaluation report pages.
+- [x] Review screenshots and the corrected states at desktop, tablet and mobile dimensions. Inspect actual walkthrough frames and captions. Inspect the four archived evaluation pages and the added hosted results pages.
 - [x] Check tracked paths, Git history and media for sensitive material. Include open-font licenses and document project contributions. Keep private interview preparation outside the repository.
-- [ ] Verify an authenticated Workers Free account, current model eligibility, account restrictions and quota. Capture redacted provider evidence after one deployed storage operation and one separately reserved structured response.
-- [ ] Obtain the owner's authorization to make any application or repository public. Recheck plan, permissions, Git history, links, content and files immediately before publication.
+- [x] Obtain the owner's authorization for public GitHub and Cloudflare publication. Audit the public Git history and media and publish the GitHub release.
+- [x] Verify the prospective deployment account is on Workers Free.
+- [x] Verify public assets, hosted room creation, durable registration, retry and ordered replay.
+- [x] Verify Workers Free on the selected account and exercise one separately reserved real structured response from the fixed model. Record its source match, pending proposal, latency and provider-reported tokens.
+- [x] Run the two selected holdout cases under both input conditions, preserve all four results including validation failure, and rescore the archived file offline. [December 2 supplement](../eval/LIVE.md)
+- [x] Exercise the public app in desktop and narrow mobile browser views with a separate editor session, including the stale $27 approval. [Hosted verification](HOSTED_VERIFICATION.md)
+- [x] Rebuild the deployed application revision from a clean checkout. Pass all 58 deterministic tests and seven browser workflows, re-score the frozen model results, run the offline benchmark, and dry-bundle the Worker. [Download measured program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-ecdcb98aab3a.zip)
+- [x] In the same hosted room, verify independent editor sessions, two real source-backed interpretations on the same base, the combined shortfall and an explicitly approved $27 price decision. Both proposals applied together in the simulated organizer session. [Operational evidence](HOSTED_VERIFICATION.md)
 - [ ] Complete the private owner walkthrough, run the benchmark, explain a failure, and make a tested change before claiming individual familiarity.
 
-If the dynamic service is unavailable, the static proof sheet still evaluates its inputs. The reviewer package includes a self-contained HTML derivative; it can be regenerated with `node scripts/export-guided.mjs /path/to/proof.html` and opened directly from disk. Full registration and collaboration require the room service. The private local package and the public hosted release have different completion states.
+If the dynamic service is unavailable, the static proof sheet still evaluates its inputs. The reviewer package includes a self-contained HTML derivative; it can be regenerated with `node scripts/export-guided.mjs /path/to/proof.html` and opened directly from disk. The public workshop supplies the room service for registration, collaboration and budgeted interpretation. [Current status](../IMPLEMENTATION_STATUS.md)

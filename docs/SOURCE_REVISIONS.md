@@ -9,3 +9,8 @@ Each package includes `REPRODUCTION.md` and `REPRODUCTION-MANIFEST.json`. The ma
 | Frozen fixtures and seeds | `f3be026a8e9e` | [Frozen fixtures (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-f3be026a8e9e.zip) |
 | Release-candidate benchmark | `2348cfc0c407` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-2348cfc0c407.zip) |
 | Release-candidate program and evidence | `22d1bf13815b` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-22d1bf13815b.zip) |
+| Frozen hosted language trials | `4f3671c10e71` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-4f3671c10e71.zip) |
+| Two-editor workshop check | `3e8d91054ca4` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-3e8d91054ca4.zip) |
+| First application run with revised interpretation | `0384ac101f99` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-0384ac101f99.zip) |
+| JSON-object mode verification | `61d3387253dd` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-61d3387253dd.zip) |
+| Release 1.0 application and hosted checks | `ecdcb98aab3a` | [Program and data (ZIP)](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-ecdcb98aab3a.zip) |

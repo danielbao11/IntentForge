@@ -1,0 +1,111 @@
+{
+  "origin": "https://intentforge.danielb292749.workers.dev",
+  "promptRevision": "workshop-interpreter/6",
+  "time": "2026-12-02T14:24:16.789Z",
+  "fictional": true,
+  "passed": true,
+  "simulatedOrganizerRequested": true,
+  "requests": [
+    {
+      "contributor": "Maya",
+      "sourceId": "access-note",
+      "dispatch": "received",
+      "status": "pending",
+      "livePending": true,
+      "fromOriginalLiveRequest": true,
+      "promptRevisionMatches": true,
+      "observedNumericOps": [
+        {
+          "target": "freePlaces",
+          "value": 12
+        }
+      ],
+      "fixtureSourceQuotes": [
+        {
+          "sourceId": "access-note",
+          "sourceVersion": 1,
+          "quote": "Reserve 12 free places for this workshop."
+        }
+      ],
+      "authorMatches": true,
+      "sameBase": true,
+      "expectedOperation": true,
+      "sourceMatched": true,
+      "sourceVersionMatched": true,
+      "sourceVersion": 1,
+      "errorCode": null,
+      "physicalAttempts": [
+        {
+          "outcome": "valid",
+          "validationReason": null,
+          "latencyMs": 1341,
+          "promptTokens": 332,
+          "outputTokens": 7
+        }
+      ],
+      "passed": true
+    },
+    {
+      "contributor": "Leo",
+      "sourceId": "cost-note",
+      "dispatch": "received",
+      "status": "pending",
+      "livePending": true,
+      "fromOriginalLiveRequest": true,
+      "promptRevisionMatches": true,
+      "observedNumericOps": [
+        {
+          "target": "expenseCents",
+          "value": 75000
+        }
+      ],
+      "fixtureSourceQuotes": [
+        {
+          "sourceId": "cost-note",
+          "sourceVersion": 1,
+          "quote": "The updated workshop expense is $750."
+        }
+      ],
+      "authorMatches": true,
+      "sameBase": true,
+      "expectedOperation": true,
+      "sourceMatched": true,
+      "sourceVersionMatched": true,
+      "sourceVersion": 1,
+      "errorCode": null,
+      "physicalAttempts": [
+        {
+          "outcome": "valid",
+          "validationReason": null,
+          "latencyMs": 536,
+          "promptTokens": 329,
+          "outputTokens": 7
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "stage": "complete",
+  "distinctEditorSessions": true,
+  "liveMatched": 2,
+  "twoLiveProposalsPassed": true,
+  "simulatedContributorCorrections": [],
+  "preview": {
+    "initialBalanceCents": 15000,
+    "individualBalanceCents": [
+      5000,
+      5000
+    ],
+    "combinedBalanceCents": -5000,
+    "acceptedHeadAfterReview": 1
+  },
+  "simulatedOrganizer": {
+    "priorPriceCents": 2500,
+    "approvedPriceCents": 2700,
+    "head": 2,
+    "balanceCents": 600,
+    "priceDecisionVersion": 2,
+    "selectedLiveProposalsApplied": 2,
+    "selectedStructuredProposalsApplied": 0
+  }
+}

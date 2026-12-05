@@ -777,6 +777,7 @@ legend {
   line-height: 1.35;
 }
 .field > small,
+.question-label small,
 .field-sample b small {
   font-weight: 400;
   color: var(--muted);
@@ -1186,6 +1187,10 @@ blockquote {
 .revision .link {
   margin-top: 6px;
 }
+.revision-restore {
+  display: flex;
+  width: fit-content;
+}
 .identifiers dd {
   background: var(--bench);
   padding: 7px;
@@ -1567,4 +1572,38 @@ details .stack {
   .seat-sheet::after {
     display: none;
   }
+}
+
+.revision-context,
+.citation-list > div {
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+  overflow-wrap: anywhere;
+}
+.revision-context h3 {
+  color: var(--muted);
+  font-size: 0.85714rem;
+  margin: 10px 0 2px;
+}
+.revision-context h3:first-child {
+  margin-top: 0;
+}
+.citation-list > div + div {
+  margin-top: 12px;
+}
+.citation-list blockquote {
+  border: 0;
+  padding: 0;
+  font-size: 1rem;
+}
+.citation-list .link {
+  margin-top: 4px;
+}
+.reply-choices .btn {
+  display: block;
+  margin-top: 8px;
+  min-height: 44px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

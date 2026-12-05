@@ -1,5 +1,7 @@
 # Operation and recovery
 
+The hosted app uses the account's existing `workers.dev` subdomain, a SQLite Durable Object per room, and a separate global budget coordinator. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Launch verification](HOSTED_VERIFICATION.md)
+
 ## Local operation
 
 Use Node 24. Keep the HTTP listener on loopback for the normal local demonstration. The default database is `.local/rooms.sqlite`. Set `INTENTFORGE_DB` to a separate file before starting another instance for testing. A room expires after 24 hours. A fresh room starts an isolated workshop. An invite can grant an editor or viewer session and expires after ten minutes. Participants use fictional names.
@@ -12,8 +14,32 @@ The static entry at `/guided.html` runs the checker in the browser. It lets a re
 
 Public documentation checked December 2, 2026. Workers Free has a limited request/CPU allocation. SQLite-backed Durable Objects are available on Free and fail when their relevant allowance is exhausted. Workers AI allocates 10,000 neurons per UTC day, shared at account level. Some models require paid billing. [Workers](https://developers.cloudflare.com/workers/platform/pricing/) · [Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/) · [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
-Wrangler returned no usable authenticated account here. The hosted storage operation and structured model call have zero attempts. Local SQLite write/read and local Worker verification are recorded separately in the release evidence. No deployed service or model has been provisioned.
+The selected account's Workers plans view showed **Free** as the **Current plan** on December 2, 2026. Check the intended account immediately before deployment. Confirm available account-wide usage and model eligibility. Skip activation if the provider requests a card, credits, an upgrade, or a paid model. [Provider JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/) · [Model terms and rates](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/)
 
-Before a public launch the account owner verifies Workers Free and available usage in the dashboard, selects a free-eligible model with documented JSON support, and checks its per-token rate and the worst-case input/output reservation. Keep AI disabled while deploying and verifying assets and a disposable room. Then smoke-test one explicitly reserved structured response in the authorized account. Keep the result, latency and available usage without credentials. A paid plan or payment-method requirement ends that route. [Provider JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/)
+## Reproduce a hosted deployment
 
-The private GitHub repository skips hosted CI jobs to avoid private-runner charges. The deterministic workflow can run on standard public runners after an approved public release. Local verification uses the same commands. No deployment or quota-consuming evaluation runs from CI.
+Use Node 24, authenticate Wrangler to the intended Free account, then install the lockfile and build the assets with `npm ci` and `npm run build`. The local workerd checks use the repository's pinned Wrangler 4.92.0. The recorded hosted deployment used Wrangler 4.170.0. The following commands pin the hosted CLI to that version.
+
+1. From the repository root, generate and deploy the storage-only configuration.
+
+   ```sh
+   node scripts/hosted-config.mjs storage
+   npx --yes wrangler@4.170.0 deploy --config .wrangler/hosted-release.json
+   ```
+
+   The generator writes an ignored configuration under `.wrangler/` and leaves the local default intact. Open the assigned public URL. Create a disposable room and register one fictional attendee. Retry the same payload with the same actor and idempotency key. Verify the original quote, a single saved row, and the ordered registration event.
+
+2. After storage verification and the Free-plan/model checks, generate the configuration with the fixed Workers AI binding and deploy it.
+
+   ```sh
+   node scripts/hosted-config.mjs verified-free-ai
+   npx --yes wrangler@4.170.0 deploy --config .wrangler/hosted-release.json
+   ```
+
+   Open **Propose change → Live AI** in a fresh room and request twelve free places against the access request source. Review the stored pending proposal, source quotation, and $50 preview. Check the unchanged accepted head. Capture only the model ID, physical attempt count, observed result, latency, token usage if supplied, and app budget reservation. Keep room and session capabilities private. Each attempt, including a structure repair, consumes its own reservation.
+
+3. To reproduce the optional paired evaluation, follow the separate collector instructions. The fixed evaluator admits at most four physical attempts per UTC day within the shared production allowances. All four attempts ran on December 2, 2026. You can reproduce the scores offline using the archived trial file. [Live trial instructions and results](../eval/LIVE.md)
+
+4. To operate the room service with AI disabled again, regenerate and redeploy the storage-only configuration. Existing room data uses the same Durable Object bindings. The hosted checker and structured editing remain available independently of inference.
+
+The repository is public. Its CI workflow uses a standard GitHub-hosted runner for deterministic checks and browser tests. It contains no deployment step or inference calls. The workflow skips its job when run in a private repository. [Workflow](../.github/workflows/check.yml)

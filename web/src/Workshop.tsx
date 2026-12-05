@@ -53,10 +53,12 @@ function Records({
   records,
   fields,
   revisions,
+  lineage,
 }: {
   records: Registration[];
   revisions: Room["revisions"];
   fields: Spec["fields"];
+  lineage: Props["lineage"];
 }) {
   const [filter, setFilter] = useState("all");
   const visibleFields = (r: Registration) => {
@@ -113,7 +115,14 @@ function Records({
               </div>
               {visibleFields(r).map((f) => (
                 <div key={f.id} className="answer">
-                  {f.label}
+                  <button
+                    className="link"
+                    onClick={() => lineage("field." + f.id)}
+                  >
+                    {f.label}
+                    <span className="sr-only"> history</span>
+                    <Icon name="history" size={13} />
+                  </button>
                   <span>{r.answers?.[f.id] || "Not provided"}</span>
                 </div>
               ))}
@@ -272,6 +281,7 @@ export function Workshop({
             records={room.registrations}
             fields={room.spec.fields}
             revisions={room.revisions}
+            lineage={lineage}
           />
         ) : (
           <>
@@ -333,10 +343,23 @@ export function Workshop({
                 />
               </label>
               {spec.fields.map((f) => (
-                <label className="field" key={f.id}>
-                  {f.label}{" "}
-                  <small>{f.required ? "Required" : "Optional"}</small>
+                <div className="field" key={f.id}>
+                  <div className="spread question-label">
+                    <label htmlFor={"question-" + f.id}>
+                      {f.label}{" "}
+                      <small>{f.required ? "Required" : "Optional"}</small>
+                    </label>
+                    <button
+                      type="button"
+                      className="link"
+                      onClick={() => lineage("field." + f.id)}
+                    >
+                      <Icon name="history" size={13} />
+                      History<span className="sr-only"> for {f.label}</span>
+                    </button>
+                  </div>
                   <select
+                    id={"question-" + f.id}
                     required={f.required}
                     value={answers[f.id] || ""}
                     onChange={(e) => {
@@ -349,7 +372,7 @@ export function Workshop({
                       <option key={o}>{o}</option>
                     ))}
                   </select>
-                </label>
+                </div>
               ))}
               {changedTerms && (
                 <Notice bad>

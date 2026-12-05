@@ -3,74 +3,16 @@
 // production global + room + session budget authority for each physical call.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-import { interpret, validateOutput, PROMPT_REVISION } from "../server/ai.ts";
+import { validateOutput, FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 import {
-  defaultSpec,
-  initialRules,
-} from "../packages/semantic-engine/index.ts";
-const manifest = JSON.parse(
-  fs.readFileSync(new URL("./cases/interpretation.json", import.meta.url)),
-);
-const rows = [...manifest.development, ...manifest.holdout];
-const arms = ["shared-brief", "request-only"];
-const settings = Object.freeze({
-  temperature: 0,
-  maxOutputTokens: 512,
-  responseFormat: "json_object",
-});
-function matchingSettings(actual) {
-  return (
-    actual &&
-    Object.entries(settings).every(([key, value]) => actual[key] === value)
-  );
-}
-export function languageContext(row, arm) {
-  if (!arms.includes(arm)) throw Error("Unknown interpretation arm.");
-  const sources = [{ id: "request", version: 1, text: row.request }];
-  if (arm === "shared-brief")
-    sources.push(...structuredClone(manifest.sources));
-  return {
-    requestId: row.id,
-    request: row.request,
-    role: "editor",
-    head: 1,
-    data: {
-      dataVersion: 0,
-      paidConfirmed: 0,
-      freeConfirmed: 0,
-      paidQuotedCents: 0,
-    },
-    spec: defaultSpec(),
-    rules: arm === "shared-brief" ? initialRules() : {},
-    sources,
-    thread: [],
-  };
-}
-export async function runLanguageCase(provider, room, session, id, arm) {
-  const row = rows.find((x) => x.id === id);
-  if (
-    !row ||
-    !provider ||
-    typeof provider.reserve !== "function" ||
-    !provider.model ||
-    !matchingSettings(provider.settings)
-  )
-    throw Error("A verified budgeted provider and manifest case are required.");
-  const outcome = await interpret(
-    provider,
-    room,
-    session,
-    languageContext(row, arm),
-  );
-  return {
-    id,
-    arm,
-    model: provider.model,
-    settings,
-    promptRevision: PROMPT_REVISION,
-    ...outcome,
-  };
-}
+  arms,
+  rows,
+  manifest,
+  settings,
+  matchingSettings,
+  languageContext,
+} from "./language-context.mjs";
+export { languageContext, runLanguageCase } from "./language-context.mjs";
 function patchMatches(expected, output) {
   if (output?.kind !== "proposal" || output.ops.length !== 1) return false;
   const op = output.ops[0];
@@ -151,7 +93,7 @@ export function reportLanguage(trials) {
     models = new Set();
   for (const t of trials) {
     if (
-      t.promptRevision !== PROMPT_REVISION ||
+      t.promptRevision !== FROZEN_PROMPT_REVISION ||
       !matchingSettings(t.settings) ||
       !t.model ||
       !Array.isArray(t.attempts) ||
@@ -170,7 +112,7 @@ export function reportLanguage(trials) {
   return {
     synthetic: true,
     model: [...models][0] ?? null,
-    promptRevision: PROMPT_REVISION,
+    promptRevision: FROZEN_PROMPT_REVISION,
     settings,
     arms: arms.flatMap((arm) =>
       ["development", "holdout"].map((split) => {

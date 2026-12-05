@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>IntentForge Consistency Cases · Hosted evaluation</title>
+<style>
+{{reportStyle}}
+.trial-table td:nth-child(2), .trial-table th:nth-child(2) { text-align: left; }
+.trial-table thead th { white-space: nowrap; }
+.page:first-child .tablewrap:first-of-type tbody tr:last-child { font-weight: normal; }
+  .product-table th, .product-table td { text-align: left; vertical-align: top; }
+  .product-table th:nth-child(2), .product-table td:nth-child(2) { text-align: right; white-space: nowrap; }
+  .product-table td:last-child { padding-left: 14px; }
+</style>
+<main>
+  <section class="page">
+    <header class="running"><span class="brand">IntentForge</span><span>Hosted interpretation · December 2, 2026</span></header>
+    <h1>The model clarified ticket counts and missed the $750 expense</h1>
+    <p>Two synthetic holdout requests ran with and without a shared brief. Across <strong>{{attempted}} of {{scheduled}} planned trials</strong>, {{valid}} responses passed validation and {{correct}} matched the frozen expectation. Both matches were clarifying questions about an unspecified ticket quantity.</p>
+    <div class="tablewrap"><table class="trial-table">
+      <thead><tr><th scope="col">Request / context</th><th scope="col">Observed result</th><th scope="col">Latency (s)</th><th scope="col">Tokens in</th><th scope="col">Tokens out</th></tr></thead>
+      <tbody>{{rows}}</tbody>
+    </table></div>
+    <p class="note">One physical model call per row and zero repairs. Latency measures the recorded attempt. Token counts come from the provider. Billed cost per trial was unavailable.</p>
+    <h2>The $750 expense readback failed in both arms</h2>
+    <p>The expected proposal set the expense to $750 and cited the corresponding sentence in the brief. With the brief present, the validator rejected the response for an unexpected set of fields. The log does not identify which field was missing or extra. Given only the request, the model asked for the revised amount. Neither arm produced the required proposal or source quotation.</p>
+    <h2>The ticket quantity warranted a question</h2>
+    <p>Both arms asked how many additional free tickets to reserve. The shared-brief response also offered three possible quantities. The scorer expected a clarification and did not grade the quality of those choices.</p>
+    <h2>A separate application check produced a proposal</h2>
+    <p>In the hosted workshop, one live request generated a pending change to 12 free places with a verified source quotation. Its preview showed a $50 surplus. The call took 2.035 s and used 487 input and 62 output tokens. This check ran outside the frozen comparison.</p>
+    <p class="note">Two of 16 holdout requests per arm ran. All 12 development requests per arm remain untried. Four attempts cannot establish a general accuracy rate or a context advantage. Pages 1–4 preserve the earlier offline evaluation.</p>
+    <p class="note">Cloudflare inference · {{model}} · {{prompt}}. Temperature {{temperature}}, JSON object, {{outputLimit}} output-token limit. To rescore offline, run <code>node eval/language.mjs eval/results/hosted-language-2026-12-02.ndjson</code>.</p>
+    <footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">5 / 6</span></footer>
+  </section>
+  <section class="page">
+    <header class="running"><span class="brand">IntentForge</span><span>Workshop application checks · December 2, 2026</span></header>
+    <h1>Two source-backed requests exposed a $50 shortfall</h1>
+    <p>Each run opened a fresh room with two fictional editors and two planned requests against revision 1. A proposal passed when the author, source version, quotation, operation, target and value matched the submitted request. The denominator counts requests actually sent.</p>
+
+    <div class="tablewrap"><table class="product-table">
+      <thead><tr><th scope="col">App protocol</th><th scope="col">Matched / sent</th><th scope="col">Observed in one room</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">v2 · JSON object</th><td>1 / 2</td><td>The 12-free-place proposal passed. The expense proposal failed the check for 75,000 cents. Its returned numeric value was unavailable.</td></tr>
+        <tr><th scope="row">v3 · money validation</th><td>1 / 2</td><td>The $750 expense and its source passed. The allocation response failed output validation. The receipt did not identify the invalid field.</td></tr>
+        <tr><th scope="row">v4 · provider schema</th><td>0 / 1</td><td>The provider returned an error in 266 ms and supplied no token counts. The operator stopped before dispatching the second request.</td></tr>
+        <tr><th scope="row">v5 · JSON object</th><td>0 / 2</td><td>Maya’s output had unexpected fields (6.087 s, 541 input/160 output tokens). Leo’s triggered the markup filter (2.698 s, 544/74). The run ended without a correction or acceptance.</td></tr>
+        <tr><th scope="row">v6 · source choices</th><td>{{latestMatches}}</td><td>{{latestSummary}}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">These are operational observations on a synthetic scenario across product revisions. The frozen two-arm interpretation comparison and its 56 scheduled arm–case slots are on page 5.</p>
+
+    <h2>What the organizer could verify</h2>
+    <p>{{latestWorkflow}}</p>
+    <h2>Reproduction and coverage</h2>
+    <p>Revision <code>{{testedShort}}</code> passed {{testCount}} of {{testCount}} deterministic tests and seven local browser workflows. Separate hosted checks showed four $25 bookings changed the $27 candidate from a $6 surplus to a $2 shortfall, invalidating approval. After reload, an earlier attendee’s dropdown answer remained absent and a later attendee’s “Advanced” answer persisted.</p>
+    <p class="note">v5 passed 50/50 tests at <code>61d3387</code>. Recorded source <code>{{testedSource}}</code>. <a href="https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-ecdcb98aab3a.zip">Measured program and data (ZIP)</a>. These checks used fictional participants. From a clean checkout with Node 24, run <code>npm ci</code>, <code>npm test</code> and <code>npm run eval</code>. See the <a href="https://github.com/danielbao11/IntentForge/blob/main/docs/HOSTED_VERIFICATION.md">hosted verification record</a> for deployment versions and conditions.</p>
+    <footer class="foot"><span>IntentForge Consistency Cases</span><span class="pageno">6 / 6</span></footer>
+  </section>
+</main>
+</html>

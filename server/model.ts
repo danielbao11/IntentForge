@@ -31,6 +31,7 @@ export type Proposal = {
   interpretation: string;
   mode: "curated" | "structured" | "live";
   status: string;
+  supersededBy?: string;
   createdAt: number;
   parentId?: string;
   restoreHead?: number;
@@ -146,6 +147,40 @@ export function versions(s: State, ids: string[]) {
     result[key] = src.version;
   }
   return result;
+}
+export function checkVersionLineage(s: State, version: Proposal) {
+  // Older room snapshots can contain multiple pending children of a single
+  // superseded request, without a recorded winner. Require a fresh request
+  // when history cannot identify a unique active branch.
+  let current = version;
+  while (current.parentId) {
+    const parent = s.proposals.find((item) => item.id === current.parentId);
+    demand(
+      parent,
+      409,
+      "closed_proposal",
+      "The earlier request is unavailable.",
+    );
+    const conflictingSibling =
+      parent.status === "superseded" &&
+      !parent.supersededBy &&
+      s.proposals.some(
+        (other) =>
+          other.parentId === parent.id &&
+          other.id !== current.id &&
+          ["pending", "applied"].includes(other.status),
+      );
+    demand(
+      parent.status !== "rejected" &&
+        parent.status !== "applied" &&
+        (!parent.supersededBy || parent.supersededBy === current.id) &&
+        !conflictingSibling,
+      409,
+      "closed_proposal",
+      "This branch was closed or has competing historical versions. Submit a fresh request using the current sources.",
+    );
+    current = parent;
+  }
 }
 export function save(store: Store, s: State) {
   const state = JSON.stringify(s);

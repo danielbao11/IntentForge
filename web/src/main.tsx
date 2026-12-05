@@ -11,7 +11,14 @@ import { History, Knowledge, Propose, Share, Thread } from "./Dialogs";
 import type { Send } from "./Dialogs";
 import { Brand, Dialog, Icon, Notice, Status, download } from "./ui";
 import type { Preview, Room, Selection, Review, Target } from "./types";
-import { balance, label, money, shortTitle, term } from "./types";
+import {
+  balance,
+  label,
+  money,
+  questionChanges,
+  shortTitle,
+  term,
+} from "./types";
 import { useRoom } from "./room";
 type Sheet = {
   kind:
@@ -26,6 +33,7 @@ type Sheet = {
     | "lineage";
   id?: string;
   version?: number;
+  reply?: string;
 } | null;
 type Surface = "app" | "requests" | "review";
 type Props = {
@@ -543,11 +551,18 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                     </span>
                   </button>
                 ))}
-              {review.result.spec.fields
-                .filter((f) => !room.spec.fields.some((old) => old.id === f.id))
-                .map((f) => (
-                  <p key={f.id}>{f.label} · New optional field</p>
-                ))}
+              {questionChanges(room.spec, review.result.spec).map((change) => (
+                <button
+                  key={change.id}
+                  className="ledger-link"
+                  onClick={() =>
+                    open({ kind: "lineage", id: "field." + change.id })
+                  }
+                >
+                  <span>{change.label}</span>
+                  <b>{change.action}</b>
+                </button>
+              ))}
             </section>
           )}
         </div>
@@ -580,7 +595,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
         >
           {error && <Notice bad>{error}</Notice>}
           {sheet.kind === "new" && (
-            <Propose room={room} send={post} done={done} parent={chosen} />
+            <Propose
+              room={room}
+              send={post}
+              done={done}
+              parent={chosen}
+              reply={sheet.reply}
+            />
           )}
           {sheet.kind === "thread" && chosen && (
             <>
@@ -599,7 +620,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 p={chosen}
                 preview={(id) => preview({ proposalIds: [id] })}
                 source={(id) => source(id, chosen.sourceVersions[id])}
-                revise={() => open({ kind: "new", id: chosen.id })}
+                revise={(reply) => open({ kind: "new", id: chosen.id, reply })}
                 done={done}
               />
             </>
@@ -620,9 +641,14 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                   {review.selection.proposalIds.map((id) => {
                     const p = room.proposals.find((p) => p.id === id);
                     return (
-                      p?.ops.some(
-                        (o) => o.op === "set" && o.target === sheet.id,
-                      ) && (
+                      p &&
+                      (p.restoreHead !== undefined ||
+                        p.ops.some(
+                          (o) =>
+                            (o.op === "set"
+                              ? o.target
+                              : "field." + o.field.id) === sheet.id,
+                        )) && (
                         <button
                           className="link"
                           key={id}
@@ -645,6 +671,8 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               <History
                 room={room}
                 send={post}
+                previewSpec={review?.result.spec}
+                thread={thread}
                 done={(id) => {
                   void preview({ proposalIds: [id] });
                 }}

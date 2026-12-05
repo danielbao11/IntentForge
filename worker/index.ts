@@ -1,5 +1,12 @@
 /// <reference types="@cloudflare/workers-types" />
-import { DurableObject } from "cloudflare:workers";
+import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
+import { settings } from "../eval/language-context.mjs";
+import { frozenEvaluation } from "./frozen-evaluation.ts";
+import {
+  bindingInput,
+  checkBindingInput,
+  attemptReservation,
+} from "./model-input.ts";
 import {
   createApp,
   createRoom,
@@ -73,8 +80,13 @@ export class Gate extends DurableObject<Env> {
         b = await readBody(req);
       purge(this.store);
       if (path === "/create") limitCreation(this.store, String(b.peer));
-      else if (path === "/reserve")
-        reserveAttempt(this.store, String(b.room), String(b.actor), 200);
+      else if (path === "/reserve" || path === "/reserve-frozen")
+        reserveAttempt(
+          this.store,
+          String(b.room),
+          String(b.actor),
+          attemptReservation,
+        );
       else throw new Problem(404, "not_found", "Unknown admission action.");
       return json({ ok: true });
     } catch (e) {
@@ -90,6 +102,8 @@ function modelProvider(env: Env): Provider | undefined {
   const ai = env.AI;
   return {
     model,
+    supportsReadbacks: true,
+    checkInput: checkBindingInput,
     async reserve(room, actor) {
       const answer = await globalGate(env).fetch(
         internal("reserve", { room, actor }),
@@ -102,27 +116,18 @@ function modelProvider(env: Env): Provider | undefined {
       );
     },
     async run(system, context) {
-      demand(
-        new TextEncoder().encode(system + context).length <= 2700,
-        422,
-        "context_too_large",
-        "The prompt exceeds its byte budget.",
-      );
+      const payload = bindingInput(system, context);
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        const call = ai.run(model, {
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: context },
-          ],
-          max_tokens: 512,
-          temperature: 0,
-          response_format: { type: "json_object" },
-        });
+        const call = ai.run(model, payload);
         const result = await Promise.race([
           call,
           new Promise<never>((_, reject) => {
-            timer = setTimeout(() => reject(new Error("timeout")), 20000);
+            timer = setTimeout(
+              () =>
+                reject(new DOMException("Inference timed out", "TimeoutError")),
+              20000,
+            );
           }),
         ]);
         const raw = result as {
@@ -146,6 +151,13 @@ function modelProvider(env: Env): Provider | undefined {
       }
     },
   };
+}
+
+export class FrozenEvaluation extends WorkerEntrypoint<Env> {
+  async fetch(req: Request) {
+    const provider = modelProvider(this.env);
+    return frozenEvaluation(req, provider && { ...provider, settings });
+  }
 }
 
 type SocketIdentity = { room: string; actorId: string };

@@ -47,13 +47,18 @@ try {
   await tab.goto("http://127.0.0.1:" + port);
   await tab.getByLabel("Attendee name").waitFor();
   caption(
-    "This workshop has 40 places. Its team agreed that ticket revenue at full capacity must cover costs.",
+    "This fictional workshop has 40 places. The team agreed that a full workshop should cover its costs.",
   );
   await at(8);
   await click("Discussion for 12 free places");
+  await click("Earlier request and clarification");
   caption(
-    "Maya asks for more access. The organizer asks how many places. Maya confirms twelve.",
+    "Maya asks for more access. The organizer asks how many free places to reserve.",
   );
+  await at(13);
+  await click("Close dialog");
+  await click("Discussion for 12 free places");
+  caption("Maya confirms twelve free places, with total capacity held at 40.");
   await at(17);
   await click("Close dialog");
   await click("$750 planned cost");
@@ -73,14 +78,16 @@ try {
   );
   await at(41);
   await tab
-    .getByRole("button", { name: /Set ticket to \$27/ })
-    .scrollIntoViewIfNeeded();
+    .locator(".alternatives")
+    .evaluate((list) => list.scrollIntoView({ block: "center" }));
   caption(
     "The organizer can change the price, reduce the expense, or reserve fewer free places.",
   );
   await at(48);
   await tab.getByRole("button", { name: /Set ticket to \$27/ }).click();
-  await tab.getByLabel("Reason for the decision").scrollIntoViewIfNeeded();
+  await tab
+    .getByLabel("Reason for the decision")
+    .evaluate((field) => field.scrollIntoView({ block: "center" }));
   caption(
     "At $27, both requests fit with $6 to spare. Earlier registrations keep their original quotes.",
   );

@@ -54,6 +54,8 @@ The final specification and the everyday organizer’s workflow guided the form.
 
 ## Additional release repairs
 
+The **Experience level** history now follows the named question from preview to its requesting thread and source, then through acceptance and restoration. A historical answer links back to the field even after it leaves the form. In the first 1440 × 900 capture the request link and restoration link appeared to form a single action. Separating them onto two lines clarified their targets. Chromium 151 repeated the workflow with the corrected layout and retained the recorded **Advanced** answer. [Revised field history](screens/experience-field-history.png)
+
 A stored answer used to disappear from the records view when a restored configuration omitted its question. The renderer now reads the labels at each attendee’s creation revision and also shows current optional questions, using “Not provided” for absent answers.
 
 The client originally held retry keys in memory and discarded them after a 500 response. A tab now persists its opaque request key under a scoped payload digest before submitting. A lost response or readback failure retains that binding across reload. The key is cleared after authoritative readback, definitive rejection or room reset. These two edge cases have corresponding workflows in the repository browser suite.
@@ -63,3 +65,11 @@ A second browser run used the production assets against a loopback Wrangler runt
 The stale-review recovery also exercised a fresh alternative after four earlier bookings. The original $27 terms now yielded a $2 gap. Selecting the displayed $28 price produced a $22 surplus. Other priorities can be reconsidered from the original pair, so one replacement cannot disappear underneath another.
 
 The [supporting reference index](supporting-references.md) records the rest of the supplied library. The static proof sheet also passed a file-based browser check with zero network requests and reproduced the −$2 changed-quote result.
+
+## Live interpretation controls
+
+A local Chrome 151 browser run used injected synthetic provider outputs with the production client and a disposable SQLite room. These images document UI behavior. The provider made zero network calls.
+
+* The [cited passage at 1440 × 900](screens/fixture-citation-desktop.png) links to version 1 of an allocation note while the shared source has reached version 2. The test opened the earlier text and checked that the original request could not be edited.
+* The [clarification at 390 × 844](screens/fixture-clarification-mobile.png) exposes two suggested replies. Pressing Enter on a choice opened an [editable revision](screens/fixture-reply-mobile.png), with the original request, question and linked source. Editing the reply sent zero commands. Only explicit submission reached the intercepted inference route, which received the edited text and the parent proposal ID.
+* The first keyboard check found focus on the dialog close control. Placing focus after the modal opens now puts the caret in the draft. The rerun also verified the source selector’s accessible name and checked for horizontal overflow. Visual inspection exposed a preview action on a stale cited proposal, so the thread now directs that state to refresh or revision.

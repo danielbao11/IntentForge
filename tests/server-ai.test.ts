@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
+import { load, save } from "../server/model.ts";
 import { validateOutput, type Provider } from "../server/ai.ts";
+import { checkRequestedMoney, copiedCents } from "../server/money-request.ts";
+import type { Op } from "../packages/semantic-engine/types.ts";
 
 const allowed = {
   kind: "proposal",
@@ -40,12 +43,17 @@ async function trial(provider: Provider) {
     session = owner,
     key = crypto.randomUUID(),
   ) => send("/api/rooms/" + owner.roomId + "/" + route, b, session, key);
-  const invite = (
-    await room("invite", { role: "editor", name: "Example Editor" })
-  ).data;
-  const editor = (await send("/api/join", { code: invite.code }))
-    .data as Session;
-  return { room, owner, editor };
+  async function joinEditor(name: string) {
+    const invite = (await room("invite", { role: "editor", name })).data;
+    return (await send("/api/join", { code: invite.code })).data as Session;
+  }
+  return {
+    store,
+    room,
+    owner,
+    editor: await joinEditor("Example Editor"),
+    joinEditor,
+  };
 }
 function mock(replies: unknown[], reserveLimit = 20) {
   let attempts = 0,
@@ -204,11 +212,12 @@ test("unidentifiable, oversized or invalid source content is rejected before a r
   }
 });
 test("timeout keeps reservation and quota denial is replayable without another physical attempt", async () => {
-  const m = mock([Error("Timeout")]),
+  const m = mock([new DOMException("Deadline elapsed", "TimeoutError")]),
     t = await trial(m.provider);
   await t.room("interpret", { request: "Change the free allocation." });
   let s = (await t.room("state")).data;
   assert.equal(s.proposals.at(-1).inference.code, "provider_error");
+  assert.equal(s.proposals.at(-1).inference.attempts[0].reason, "timeout");
   assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
   const blocked = mock([[allowed]], 1),
     t2 = await trial(blocked.provider),
@@ -313,3 +322,574 @@ for (const change of [
     },
   );
 }
+
+test("explicit money binds named settings in exact cents and preserves other supported edits", () => {
+  const price: Op = { op: "set", target: "priceCents", value: 3945 };
+  const expense: Op = { op: "set", target: "expenseCents", value: 150000 };
+  const capacity: Op = { op: "set", target: "capacity", value: 54 };
+  const two =
+    "Set the ticket price to $39.45 and the planned expense to $1,500.";
+  assert.equal(checkRequestedMoney(two, [price, expense]), undefined);
+  assert.ok(checkRequestedMoney(two, [price]));
+  assert.ok(checkRequestedMoney(two, [expense, { ...price, value: 39 }]));
+  assert.equal(
+    checkRequestedMoney(
+      "Update the expense to USD 1500.00 and increase capacity to 54.",
+      [expense, capacity],
+    ),
+    undefined,
+  );
+  assert.equal(
+    checkRequestedMoney("Charge $39.45 per ticket.", [price]),
+    undefined,
+  );
+  assert.equal(
+    checkRequestedMoney("Set ticket price to 39.45 dollars.", [price]),
+    undefined,
+  );
+  assert.ok(checkRequestedMoney("Set ticket price to $39.45.", [expense]));
+  assert.ok(checkRequestedMoney("Set ticket price to $39.45.", [capacity]));
+  assert.ok(
+    checkRequestedMoney("Set ticket price to $39.45.", [price, expense]),
+  );
+  for (const unclear of [
+    "Set the expense to $1,500 or $2,000.",
+    "Reduce the $1,500 expense by $100.",
+    "Do not set the expense to $1,500.",
+    "Refund $1,500.",
+    "Set the expense to $1,50.",
+    "Set the expense to $1.234.",
+  ])
+    assert.ok(checkRequestedMoney(unclear, [expense]), unclear);
+  assert.equal(
+    checkRequestedMoney("Set capacity to 54. Our sponsor donated $100.", [
+      capacity,
+    ]),
+    undefined,
+  );
+  assert.equal(
+    checkRequestedMoney("Apply the dollar amount in the source.", [expense]),
+    undefined,
+  );
+  assert.equal(copiedCents("$39.45", ["The quote is $39.45."]), 3945);
+  assert.equal(copiedCents("$1,500", ["The quote is $1,500."]), 150000);
+  for (const [literal, text] of [
+    ["$1", "$1,500"],
+    ["$39", "$39.45"],
+    ["$39.45", "$39.456"],
+    ["$39.45", "The debit is -$39.45."],
+    ["$1", "$1k"],
+    ["$5.12", "$5.13"],
+  ])
+    assert.equal(copiedCents(literal, [text]), undefined);
+});
+
+test("independent live-path editors can combine a literal-cost proposal, while integer mismatch needs an explicit revision", async () => {
+  const access = {
+    ...allowed,
+    refs: [{ sourceId: "access-note", quote: "Reserve 12 free places" }],
+  };
+  const money = (value: string | number) => ({
+    kind: "proposal",
+    interpretation: "Update the workshop expense.",
+    ops: [{ op: "set", target: "expenseCents", value }],
+    refs: [
+      { sourceId: "cost-note", quote: "The updated workshop expense is $750." },
+    ],
+  });
+  const provider = mock([access, money(750), money("$750")]);
+  const t = await trial(provider.provider);
+  const editorB = await t.joinEditor("Second Editor");
+  const a = (
+    await t.room(
+      "interpret",
+      { request: "Set the free places to 12.", sourceIds: ["access-note"] },
+      t.editor,
+    )
+  ).data.proposalId;
+  const request = {
+    request: "Set the planned workshop expense to $750.",
+    sourceIds: ["cost-note"],
+  };
+  const b = (await t.room("interpret", request, editorB)).data.proposalId;
+  const rejected = (await t.room("state")).data.proposals.find(
+    (p: any) => p.id === b,
+  );
+  assert.equal(rejected.status, "clarification");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/6");
+  assert.equal(rejected.inference.code, "money_clarification");
+  assert.deepEqual(rejected.inference.attempts[0].observedSets, [
+    { target: "expenseCents", value: 750 },
+  ]);
+  assert.deepEqual(rejected.ops, []);
+  assert.notEqual((await t.room("preview", { proposalIds: [b] })).status, 200);
+  assert.deepEqual(provider.counts(), { attempts: 2, reservations: 2 });
+  const c = (await t.room("interpret", { ...request, parentId: b }, editorB))
+    .data.proposalId;
+  const snapshot = (await t.room("state")).data;
+  const first = snapshot.proposals.find((p: any) => p.id === a),
+    corrected = snapshot.proposals.find((p: any) => p.id === c);
+  assert.equal(corrected.status, "pending");
+  assert.equal(corrected.ops[0].value, 75000);
+  assert.notEqual(corrected.author.id, first.author.id);
+  assert.equal(snapshot.head, 1);
+  assert.equal(first.baseHead, corrected.baseHead);
+  assert.equal(
+    snapshot.proposals.find((p: any) => p.id === b).status,
+    "superseded",
+  );
+  const comparison = (await t.room("preview", { proposalIds: [a, c] })).data;
+  assert.deepEqual(
+    comparison.individual.map((v: any) => v.balanceCents),
+    [5000, 5000],
+  );
+  assert.equal(comparison.witness.balanceCents, -5000);
+  assert.deepEqual(provider.counts(), { attempts: 3, reservations: 3 });
+});
+
+test("literal money requires a cited, full token and only applies to supported money targets", async () => {
+  for (const [target, value, quote] of [
+    ["expenseCents", "$75", "$75"],
+    ["expenseCents", "$180", "$750"],
+    ["freePlaces", "$750", "$750"],
+    ["refund", "$750", "$750"],
+  ]) {
+    const m = mock([
+      {
+        ...allowed,
+        ops: [{ op: "set", target, value }],
+        refs: [{ sourceId: "cost-note", quote }],
+      },
+    ]);
+    const t = await trial(m.provider);
+    await t.room("interpret", {
+      request: "Set the expense to $750.",
+      sourceIds: ["cost-note"],
+    });
+    const p = (await t.room("state")).data.proposals.at(-1);
+    assert.equal(p.status, "error");
+    assert.deepEqual(p.ops, []);
+    assert.equal(m.counts().attempts, 1);
+  }
+});
+
+const ask = {
+  kind: "clarification",
+  question: "How many more free places?",
+  choices: ["Two", "Four"],
+};
+const unsupported = {
+  kind: "unsupported",
+  reason: "This workshop cannot collect payments.",
+};
+function delayedReplies() {
+  const replies: ReturnType<typeof Promise.withResolvers<unknown>>[] = [];
+  const arrivals: ReturnType<typeof Promise.withResolvers<void>>[] = [];
+  const provider: Provider = {
+    model: "fixture:version-lifecycle",
+    async reserve() {},
+    async run() {
+      const index = replies.length;
+      const reply = Promise.withResolvers<unknown>();
+      replies.push(reply);
+      arrivals[index]?.resolve();
+      return { text: JSON.stringify(await reply.promise) };
+    },
+  };
+  return {
+    provider,
+    async started(index: number) {
+      if (replies[index]) return;
+      arrivals[index] = Promise.withResolvers<void>();
+      await arrivals[index].promise;
+    },
+    finish(index: number, output: unknown) {
+      replies[index].resolve(output);
+    },
+  };
+}
+
+test("the first valid concurrent reply closes its sibling branch and preserves the late response as history", async () => {
+  const delayed = delayedReplies();
+  const t = await trial(delayed.provider);
+  const parentId = "maya-access";
+  const first = t.room("interpret", {
+    parentId,
+    request: "Reconsider the allocation.",
+  });
+  await delayed.started(0);
+  const second = t.room("interpret", {
+    parentId,
+    request: "Ask before fixing the allocation.",
+  });
+  await delayed.started(1);
+  assert.equal(
+    (await t.room("preview", { proposalIds: [parentId] })).status,
+    200,
+  );
+  delayed.finish(1, ask);
+  const winner = (await second).data.proposalId;
+  delayed.finish(0, allowed);
+  const late = (await first).data.proposalId;
+  const s = (await t.room("state")).data;
+  const find = (id: string) => s.proposals.find((p: any) => p.id === id);
+  assert.equal(find(parentId).status, "superseded");
+  assert.equal(find(winner).status, "clarification");
+  assert.deepEqual(find(winner).inference.choices, ask.choices);
+  assert.equal(find(late).status, "superseded");
+  assert.equal(find(late).inference.lateResult, "proposal");
+  assert.deepEqual(find(late).anchors, allowed.refs);
+  for (const proposalId of [late, parentId]) {
+    assert.equal(
+      (await t.room("preview", { proposalIds: [proposalId] })).status,
+      409,
+    );
+    assert.equal((await t.room("refresh", { proposalId })).status, 409);
+  }
+  assert.equal(s.head, 1);
+});
+
+test("rejection and structured replacement keep a late unsupported reply out of the active intent", async () => {
+  for (const action of ["reject", "propose"] as const) {
+    const delayed = delayedReplies();
+    const t = await trial(delayed.provider);
+    const parentId = "maya-access";
+    const pending = t.room("interpret", {
+      parentId,
+      request: "Reconsider this request.",
+    });
+    await delayed.started(0);
+    const response =
+      action === "reject"
+        ? await t.room("reject", {
+            proposalId: parentId,
+            reason: "Withdraw the request.",
+          })
+        : await t.room("propose", {
+            parentId,
+            request: "Use the specified allocation.",
+            ops: allowed.ops,
+          });
+    assert.equal(response.status, 200);
+    delayed.finish(0, unsupported);
+    const child = (await pending).data.proposalId;
+    const s = (await t.room("state")).data;
+    const p = s.proposals.find((x: any) => x.id === child);
+    assert.equal(p.status, "superseded");
+    assert.equal(p.interpretation, unsupported.reason);
+    assert.equal(
+      (
+        await t.room("propose", {
+          parentId: child,
+          request: "Try the old branch.",
+          ops: allowed.ops,
+        })
+      ).status,
+      409,
+    );
+  }
+});
+
+test("non-executable replies revalidate record and discussion evidence without retiring their parent", async () => {
+  for (const [output, reason] of [
+    [ask, "records"],
+    [unsupported, "discussion"],
+  ] as const) {
+    const delayed = delayedReplies();
+    const t = await trial(delayed.provider);
+    const parentId = "maya-access";
+    const pending = t.room("interpret", {
+      parentId,
+      request: "Reconsider this edit.",
+    });
+    await delayed.started(0);
+    if (reason === "records")
+      await t.room("register", {
+        head: 1,
+        ticketTier: "paid",
+        quotedPriceCents: 2500,
+        name: "Fictional Guest",
+        answers: {},
+      });
+    else
+      await t.room("comment", {
+        proposalId: parentId,
+        kind: "objection",
+        text: "The group still needs to discuss this.",
+      });
+    delayed.finish(0, output);
+    const child = (await pending).data.proposalId;
+    const s = (await t.room("state")).data;
+    assert.equal(s.proposals.find((p: any) => p.id === child).status, "stale");
+    assert.equal(
+      s.proposals.find((p: any) => p.id === parentId).status,
+      "pending",
+    );
+    assert.equal(
+      (await t.room("preview", { proposalIds: [parentId] })).status,
+      200,
+    );
+    const replacement = await t.room("propose", {
+      parentId: child,
+      request: "We discussed the allocation.",
+      ops: allowed.ops,
+    });
+    assert.equal(replacement.status, 200);
+    assert.equal(
+      (await t.room("preview", { proposalIds: [parentId] })).status,
+      409,
+    );
+  }
+});
+
+test("a failed revision preserves its parent, and a later valid unsupported revision supersedes it", async () => {
+  const m = mock([new Error("Provider unavailable."), unsupported]);
+  const t = await trial(m.provider);
+  const parentId = "maya-access";
+  const failed = (
+    await t.room("interpret", { parentId, request: "Discuss payment support." })
+  ).data.proposalId;
+  assert.equal(
+    (await t.room("preview", { proposalIds: [parentId] })).status,
+    200,
+  );
+  const successor = (
+    await t.room("interpret", {
+      parentId: failed,
+      request: "Enable payment collection.",
+    })
+  ).data.proposalId;
+  const s = (await t.room("state")).data;
+  const find = (id: string) => s.proposals.find((p: any) => p.id === id);
+  assert.equal(find(successor).status, "unsupported");
+  assert.equal(find(failed).status, "superseded");
+  assert.equal(find(parentId).status, "superseded");
+});
+
+test("human carry-forward preserves provenance and changed live sources require explicit revision", async () => {
+  const t = await trial(mock([allowed, allowed]).provider);
+  const request = "Review the allocation for this workshop.";
+  const original = (await t.room("interpret", { request }, t.editor)).data
+    .proposalId;
+  const carried = (await t.room("refresh", { proposalId: original })).data
+    .proposalId;
+  let s = (await t.room("state")).data;
+  const old = s.proposals.find((p: any) => p.id === original);
+  const fresh = s.proposals.find((p: any) => p.id === carried);
+  assert.equal(old.mode, "live");
+  assert.deepEqual(old.anchors, allowed.refs);
+  assert.equal(fresh.mode, "structured");
+  assert.equal(fresh.author.role, "owner");
+  assert.equal(fresh.request, request);
+  assert.equal(fresh.parentId, original);
+  assert.equal(fresh.anchors, undefined);
+  assert.equal(fresh.inference, undefined);
+  assert.match(fresh.interpretation, /carried forward/i);
+  const newer = (await t.room("interpret", { request }, t.editor)).data
+    .proposalId;
+  await t.room("source", {
+    id: "brief",
+    version: 1,
+    title: "Workshop brief",
+    text: "The allocation now needs review.",
+  });
+  const denied = await t.room("refresh", { proposalId: newer });
+  assert.equal(denied.data.error.code, "stale_source");
+  const revised = await t.room("propose", {
+    parentId: newer,
+    request: "Use twelve free places after checking the revised brief.",
+    sourceIds: ["brief"],
+    ops: allowed.ops,
+  });
+  assert.equal(revised.status, 200);
+  s = (await t.room("state")).data;
+  assert.equal(
+    s.proposals.find((p: any) => p.id === revised.data.proposalId)
+      .sourceVersions.brief,
+    2,
+  );
+});
+
+test("applying the earlier accepted intent during inference closes the unused version", async () => {
+  const delayed = delayedReplies();
+  const t = await trial(delayed.provider);
+  const parentId = "maya-access";
+  const selection = { proposalIds: [parentId] };
+  const preview = (await t.room("preview", selection)).data;
+  const binding = {
+    candidateHash: preview.candidateHash,
+    evidenceHash: preview.evidenceHash,
+  };
+  const approval = (await t.room("approve", { ...selection, ...binding })).data;
+  const pending = t.room("interpret", {
+    parentId,
+    request: "Reconsider the allocation.",
+  });
+  await delayed.started(0);
+  assert.equal(
+    (await t.room("apply", { approvalId: approval.approvalId, ...binding }))
+      .status,
+    200,
+  );
+  delayed.finish(0, allowed);
+  const child = (await pending).data.proposalId;
+  const s = (await t.room("state")).data;
+  assert.equal(s.head, 2);
+  assert.equal(
+    s.proposals.find((p: any) => p.id === child).status,
+    "superseded",
+  );
+  assert.equal((await t.room("refresh", { proposalId: child })).status, 409);
+});
+
+test("a persisted pre-fix room with competing active siblings cannot use either old approval", async () => {
+  const t = await trial(mock([]).provider);
+  const roomId = t.owner.roomId;
+  const selection = { proposalIds: ["maya-access"] };
+  const v = (await t.room("preview", selection)).data;
+  const binding = {
+    candidateHash: v.candidateHash,
+    evidenceHash: v.evidenceHash,
+  };
+  const approval = (await t.room("approve", { ...selection, ...binding })).data;
+  t.store.transaction(() => {
+    const s = load(t.store, roomId);
+    const original = s.proposals.find((p) => p.id === "maya-access")!;
+    s.proposals.push({ ...original, id: "legacy-sibling" });
+    save(t.store, s);
+  });
+  for (const proposalId of ["maya-access", "legacy-sibling"]) {
+    assert.equal(
+      (await t.room("preview", { proposalIds: [proposalId] })).status,
+      409,
+    );
+    assert.equal((await t.room("refresh", { proposalId })).status, 409);
+  }
+  assert.equal(
+    (await t.room("apply", { approvalId: approval.approvalId, ...binding }))
+      .status,
+    409,
+  );
+  assert.equal((await t.room("state")).data.head, 1);
+});
+
+test("oversize model input fails before reserving quota or counting a provider attempt", async () => {
+  const { provider, counts } = mock([]);
+  provider.checkInput = () => {
+    throw Error("Oversize input");
+  };
+  const t = await trial(provider);
+  const result = await t.room("interpret", { request: "Try 14 free places." });
+  const state = (await t.room("state")).data;
+  const proposal = state.proposals.find(
+    (p: any) => p.id === result.data.proposalId,
+  );
+  assert.deepEqual(counts(), { attempts: 0, reservations: 0 });
+  assert.equal(proposal.inference.code, "context_too_large");
+  assert.deepEqual(proposal.inference.attempts, []);
+  assert.equal(proposal.status, "error");
+  assert.equal(state.head, 1);
+});
+
+test("provider diagnostics store only a known failure class and retain the original reservation", async () => {
+  for (const [status, expected] of [
+    [403, "access_denied"],
+    [429, "rate_limited"],
+    [400, "request_rejected"],
+    [503, "upstream_failure"],
+    [0, "unclassified"],
+  ] as const) {
+    const marker = "private exception payload fixture";
+    const m = mock([Object.assign(new Error(marker), { status })]);
+    const t = await trial(m.provider);
+    await t.room("interpret", { request: "Change workshop capacity." });
+    const p = (await t.room("state")).data.proposals.at(-1);
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/6");
+    assert.equal(p.inference.attempts[0].reason, expected);
+    assert.ok(!JSON.stringify(p).includes(marker));
+    assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
+    assert.equal(p.ops.length, 0);
+  }
+});
+
+test("live source selection creates an attributed pending proposal and no autonomous application", async () => {
+  const client = mock([]);
+  let seenCalls = 0;
+  client.provider.supportsReadbacks = true;
+  client.provider.run = async (_system, body) => {
+    const wire = JSON.parse(body);
+    assert.equal(wire.readings.length, 1);
+    assert.equal(wire.readings[0].sourceId, "access-note");
+    assert.ok(wire.readings[0].quote.includes("12 free places"));
+    seenCalls++;
+    return { text: JSON.stringify({ choice: wire.readings[0].id }) };
+  };
+  const r = await trial(client.provider);
+  const result = await r.room(
+    "interpret",
+    { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
+    r.editor,
+  );
+  const { data } = await r.room("state");
+  const p = data.proposals.find((x: any) => x.id === result.data.proposalId);
+  assert.equal(seenCalls, 1);
+  assert.equal(client.counts().reservations, 1);
+  assert.equal(p.status, "pending");
+  assert.equal(p.author.role, "editor");
+  assert.equal(p.mode, "live");
+  assert.equal(p.inference.attempts[0].readback, "R1");
+  assert.deepEqual(p.ops, [{ op: "set", target: "freePlaces", value: 12 }]);
+  assert.equal(p.anchors[0].sourceId, "access-note");
+  assert.equal(data.head, 1);
+  r.store.close();
+});
+
+test("an unlisted reading, added authority, or an interpreter abstention cannot create a numeric edit", async () => {
+  for (const [reply, status] of [
+    [{ choice: "R99" }, "error"],
+    [{ choice: "R1", approve: true }, "error"],
+    [{ choice: "clarify" }, "clarification"],
+    [{ choice: "other" }, "clarification"],
+    [{ choice: "unsupported" }, "unsupported"],
+  ] as const) {
+    const client = mock([reply]);
+    client.provider.supportsReadbacks = true;
+    const r = await trial(client.provider);
+    const result = await r.room(
+      "interpret",
+      { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
+      r.editor,
+    );
+    const { data } = await r.room("state");
+    const p = data.proposals.find((x: any) => x.id === result.data.proposalId);
+    assert.equal(p.status, status);
+    assert.equal(data.head, 1);
+    assert.deepEqual(p.ops, []);
+    assert.deepEqual(client.counts(), { attempts: 1, reservations: 1 });
+    r.store.close();
+  }
+});
+
+test("a model selection among alternative quantities still needs a contributor's decision", async () => {
+  const client = mock([{ choice: "R2" }]);
+  client.provider.supportsReadbacks = true;
+  const r = await trial(client.provider);
+  await r.room("source", {
+    id: "access-note",
+    title: "Space planning",
+    version: 1,
+    text: "Reserve 7 or 9 free seats.",
+  });
+  const submitted = await r.room(
+    "interpret",
+    { request: "Reserve 7 or 9 free seats.", sourceIds: ["access-note"] },
+    r.editor,
+  );
+  const { data } = await r.room("state");
+  const p = data.proposals.find((x: any) => x.id === submitted.data.proposalId);
+  assert.equal(p.status, "clarification");
+  assert.equal(p.inference.choices.length, 2);
+  assert.deepEqual(p.ops, []);
+  assert.equal(data.head, 1);
+  r.store.close();
+});

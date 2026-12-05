@@ -35,6 +35,9 @@ import {
   strings,
   canWrite,
   lookup,
+  mayRevise,
+  closedVersion,
+  activateRevision,
   type Body,
 } from "./commands.ts";
 import { prepare, exportReview } from "./review.ts";
@@ -185,6 +188,7 @@ function stateView(s: State, actor: Actor, options: Options) {
     mode: options.mode ?? "local",
     ai: {
       available: !!options.provider,
+      ...(options.provider ? { promptRevision: PROMPT_REVISION } : {}),
       reason: options.provider
         ? "Verified free binding enabled."
         : "Live inference is unavailable. Curated and structured edits use the real checker.",
@@ -353,7 +357,12 @@ export function createApp(store: Store, options: Options = {}) {
     const payload = hash(canonical({ route, b })),
       provider = options.provider;
     let inference:
-      | { context: ReturnType<typeof freezeContext>; pid: string }
+      | {
+          context: ReturnType<typeof freezeContext>;
+          pid: string;
+          parentStatus?: string;
+          parentCommentId?: string;
+        }
       | undefined;
     let seq: number | undefined;
     let response = store.transaction(() => {
@@ -401,14 +410,7 @@ export function createApp(store: Store, options: Options = {}) {
         );
         const parent =
           b.parentId === undefined ? undefined : lookup(s, b.parentId);
-        if (parent)
-          demand(
-            (actor.role === "owner" || parent.author.id === actor.id) &&
-              !["applied", "rejected", "superseded"].includes(parent.status),
-            403,
-            "permission_denied",
-            "Choose your own open request to revise.",
-          );
+        if (parent) mayRevise(s, actor, parent);
         const requestSource = source(
           "request-" + id(),
           1,
@@ -444,7 +446,14 @@ export function createApp(store: Store, options: Options = {}) {
         };
         s.proposals.push(p);
         emit(store, s, "interpretation.started", { proposalId: p.id });
-        inference = { context, pid: p.id };
+        inference = {
+          context,
+          pid: p.id,
+          parentStatus: parent?.status,
+          parentCommentId: s.comments.findLast(
+            (c) => c.proposalId === parent?.id,
+          )?.id,
+        };
         out = { proposalId: p.id };
       } else out = command(store, s, actor, route, b, key, token);
       save(store, s);
@@ -462,7 +471,7 @@ export function createApp(store: Store, options: Options = {}) {
     });
     if (seq !== undefined) options.onChange?.(room, seq);
     if (inference && provider) {
-      const { context, pid } = inference;
+      const { context, pid, parentStatus, parentCommentId } = inference;
       const result = await interpret(provider, room, actor.id, context);
       store.transaction(() => {
         const s = load(store, room),
@@ -474,47 +483,47 @@ export function createApp(store: Store, options: Options = {}) {
           attempts: result.attempts,
           code: result.code ?? null,
         };
+        // Keep even a late response inspectable without reopening a closed version.
+        if (out?.kind === "proposal") {
+          p.ops = out.ops;
+          p.interpretation = out.interpretation;
+          p.anchors = out.refs;
+        } else if (out?.kind === "clarification") {
+          p.interpretation = out.question;
+          p.inference.choices = out.choices;
+        } else {
+          p.interpretation =
+            out?.reason ?? result.reason ?? "The interpretation failed.";
+        }
+        const parent = p.parentId ? lookup(s, p.parentId) : undefined;
         if (p.status !== "interpreting") {
           p.inference.lateResult = out?.kind ?? "error";
         } else if (!out) {
           p.status = "error";
-          p.interpretation = result.reason ?? "The interpretation failed.";
-        } else if (out.kind === "proposal") {
-          p.ops = out.ops;
-          p.interpretation = out.interpretation;
-          p.anchors = out.refs;
-          p.status = "pending";
-          if (
-            !s.sessions.some((session) => session.actor.id === actor.id) ||
-            p.baseHead !== s.head ||
-            context.data.dataVersion !== s.dataVersion ||
-            fingerprint(p.sourceVersions) !==
-              fingerprint(versions(s, p.sourceIds))
-          )
-            p.status = "stale";
-          else
-            try {
-              prepare(s, { proposalIds: [p.id] });
-            } catch (e) {
-              p.status = "error";
-              p.interpretation =
-                e instanceof Error ? e.message : "Invalid proposal.";
-            }
+        } else if (
+          !s.sessions.some((session) => session.actor.id === actor.id) ||
+          p.baseHead !== s.head ||
+          context.data.dataVersion !== s.dataVersion ||
+          fingerprint(p.sourceVersions) !==
+            fingerprint(versions(s, p.sourceIds)) ||
+          (parent &&
+            (closedVersion(parent) || parent.status !== parentStatus)) ||
+          s.comments.findLast((c) => c.proposalId === p.parentId)?.id !==
+            parentCommentId ||
+          s.comments.some((c) => c.proposalId === p.id)
+        ) {
+          p.status = "stale";
         } else {
-          p.status = out.kind;
-          p.interpretation =
-            out.kind === "clarification" ? out.question : out.reason;
-          if (out.kind === "clarification") p.inference.choices = out.choices;
+          p.status = out.kind === "proposal" ? "pending" : out.kind;
+          try {
+            if (p.status === "pending") prepare(s, { proposalIds: [p.id] });
+            activateRevision(s, p);
+          } catch (e) {
+            p.status = "error";
+            p.interpretation =
+              e instanceof Error ? e.message : "Invalid proposal.";
+          }
         }
-        const parent = p.parentId
-          ? s.proposals.find((x) => x.id === p.parentId)
-          : undefined;
-        if (
-          parent &&
-          !["applied", "rejected", "superseded"].includes(parent.status) &&
-          p.status === "pending"
-        )
-          parent.status = "superseded";
         emit(store, s, "interpretation.completed", {
           proposalId: pid,
           status: p.status,

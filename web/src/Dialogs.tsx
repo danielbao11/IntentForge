@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { FormEvent } from "react";
-import type { Op, Proposal, Room, Source, Target } from "./types";
-import { label, money, shortTitle, term } from "./types";
+import type { Op, Proposal, Room, Source, Spec, Target } from "./types";
+import { label, money, questionChanges, shortTitle, term } from "./types";
 import { Icon, Notice, Status } from "./ui";
 export type Send = <T>(path: string, data: object) => Promise<T>;
 type Common = { room: Room; send: Send; busy: boolean };
@@ -26,25 +26,57 @@ export function Propose({
   send,
   done,
   parent,
+  reply,
 }: {
   room: Room;
   send: Send;
   done: (id: string) => void;
   parent?: Proposal;
+  reply?: string;
 }) {
+  const sourceLabel = useId();
+  const clarification = parent?.status === "clarification";
+  const priorEdit =
+    parent?.ops.length === 1 && parent.ops[0].op === "set"
+      ? parent.ops[0]
+      : undefined;
+  const inherited =
+    parent?.sourceIds.filter((id) => !id.startsWith("request-")) || [];
   const [guided, setGuided] = useState("clarify");
-  const [mode, setMode] = useState("structured"),
-    [target, setTarget] = useState<Target | "experience">("experience"),
-    [value, setValue] = useState(""),
-    [request, setRequest] = useState(""),
-    [source, setSource] = useState("brief");
+  const [mode, setMode] = useState(
+      parent?.mode === "live" && room.ai.available ? "live" : "structured",
+    ),
+    [target, setTarget] = useState<Target | "experience" | "">(
+      priorEdit?.target ||
+        (clarification
+          ? parent.mode === "curated"
+            ? "freePlaces"
+            : ""
+          : "experience"),
+    ),
+    [value, setValue] = useState(
+      priorEdit
+        ? String(
+            priorEdit.target.endsWith("Cents")
+              ? Number(priorEdit.value) / 100
+              : priorEdit.value,
+          )
+        : "",
+    ),
+    [request, setRequest] = useState(
+      reply ?? (clarification ? "" : (parent?.request ?? "")),
+    ),
+    [source, setSource] = useState(
+      inherited.length > 1 ? "inherited" : inherited[0] || "brief",
+    );
+  const sourceIds = source === "inherited" ? inherited : [source];
   const { error, run, working } = useFormAction();
   const submit = (e: FormEvent) => {
     e.preventDefault();
     void run(async () => {
       let route = "propose";
       let payload: Record<string, unknown> = {
-        sourceIds: [source],
+        sourceIds,
         ...(parent ? { parentId: parent.id } : {}),
       };
       if (mode !== "live") payload.baseHead = room.head;
@@ -70,6 +102,7 @@ export function Propose({
             "Add an optional experience-level dropdown to registration.",
         };
       else {
+        if (!target) throw Error("Choose the field this reply should change.");
         const v =
           target === "title"
             ? value.trim()
@@ -112,21 +145,30 @@ export function Propose({
         ))}
       </div>
       {parent && (
-        <p className="context-line">
-          New version of <b>{shortTitle(parent)}</b>
-        </p>
+        <section className="revision-context">
+          <h3>Original request</h3>
+          <p>{parent.request}</p>
+          {clarification && (
+            <>
+              <h3>Clarification</h3>
+              <p>{parent.interpretation}</p>
+            </>
+          )}
+        </section>
       )}
       {mode === "structured" ? (
         <>
           <label className="field">
             What should change?
             <select
+              required
               value={target}
               onChange={(e) => {
                 setTarget(e.target.value as typeof target);
                 setValue("");
               }}
             >
+              {clarification && <option value="">Choose a field</option>}
               <option value="experience">Add experience-level dropdown</option>
               {(Object.keys(label) as Target[]).map((k) => (
                 <option key={k} value={k}>
@@ -142,7 +184,7 @@ export function Propose({
               </b>
               <p>Beginner · Some experience · Advanced</p>
             </div>
-          ) : (
+          ) : target ? (
             <label className="field">
               New {label[target].toLowerCase()}
               {target.endsWith("Cents") ? " (USD)" : ""}
@@ -159,7 +201,7 @@ export function Propose({
                 }
               />
             </label>
-          )}
+          ) : null}
         </>
       ) : mode === "guided" ? (
         <label className="field">
@@ -183,16 +225,19 @@ export function Propose({
         </p>
       )}
       <label className="field">
-        {mode === "guided"
-          ? "Original request"
-          : mode === "live"
-            ? "Request"
-            : "Request note"}
-        {mode === "structured" && <small>Optional</small>}
+        {clarification
+          ? "Your revised request"
+          : mode === "guided"
+            ? "Original request"
+            : mode === "live"
+              ? "Request"
+              : "Request note"}
+        {mode === "structured" && !clarification && <small>Optional</small>}
         <textarea
           rows={3}
           maxLength={800}
-          required={mode === "live"}
+          required={mode === "live" || clarification}
+          data-dialog-focus={clarification || undefined}
           placeholder={
             mode === "guided"
               ? guided === "clarify"
@@ -207,13 +252,28 @@ export function Propose({
         />
       </label>
       <label className="field">
-        Source
-        <select value={source} onChange={(e) => setSource(e.target.value)}>
-          {room.sources.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.title} · v{s.version}
+        <span id={sourceLabel}>Source</span>
+        <select
+          aria-labelledby={sourceLabel}
+          value={source}
+          onChange={(e) => setSource(e.target.value)}
+        >
+          {inherited.length > 1 && (
+            <option value="inherited">
+              Keep linked sources (
+              {inherited
+                .map((id) => room.sources.find((s) => s.id === id)?.title || id)
+                .join(", ")}
+              )
             </option>
-          ))}
+          )}
+          {room.sources
+            .filter((s) => !s.id.startsWith("request-"))
+            .map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.title} · v{s.version}
+              </option>
+            ))}
         </select>
       </label>
       {error && <Notice bad>{error}</Notice>}
@@ -227,7 +287,9 @@ export function Propose({
             ? guided === "clarify"
               ? "Open clarification"
               : "Review unsupported request"
-            : "Propose change"}
+            : parent
+              ? "Submit revised request"
+              : "Propose change"}
         <Icon name="arrow" />
       </button>
     </form>
@@ -247,7 +309,7 @@ export function Thread({
   p: Proposal;
   preview: (id: string) => void;
   source: (s: string) => void;
-  revise: () => void;
+  revise: (reply?: string) => void;
   done: (id: string) => void;
 }) {
   const { run, working, error } = useFormAction(),
@@ -260,6 +322,15 @@ export function Thread({
     canEdit &&
     (room.actor.role === "owner" || room.actor.id === p.author.id) &&
     !["applied", "rejected", "superseded"].includes(p.status);
+  const sourceChanged = Object.entries(p.sourceVersions).some(
+    ([id, v]) => room.sources.find((s) => s.id === id)?.version !== v,
+  );
+  const needsRefresh =
+    p.baseHead !== room.head || p.status === "stale" || sourceChanged;
+  const needsNewInterpretation = p.mode === "live" && sourceChanged;
+  const canCarryForward =
+    (p.ops.length > 0 || p.restoreHead !== undefined) &&
+    !needsNewInterpretation;
   return (
     <div className="stack">
       <div className="spread">
@@ -276,6 +347,13 @@ export function Thread({
       {p.interpretation && p.interpretation !== p.request && (
         <p>{p.interpretation}</p>
       )}
+      {p.ops.length > 0 &&
+        p.inference?.attempts?.some((attempt) => attempt.readback) && (
+          <p className="fine">
+            The live model selected this reading of the quoted source. The
+            workshop supplied the typed edit.
+          </p>
+        )}
       <Status
         tone={
           p.status === "rejected" ? "bad" : p.ops.length ? "neutral" : "warn"
@@ -296,17 +374,65 @@ export function Thread({
           </div>
         ),
       )}
+      {!!p.anchors?.length && (
+        <section className="separated citation-list">
+          <h3>Cited passages</h3>
+          {p.anchors.map((ref, i) => {
+            const version = p.sourceVersions[ref.sourceId];
+            const pinned = room.sourceHistory.find(
+              (s) => s.id === ref.sourceId && s.version === version,
+            );
+            return (
+              <div key={i}>
+                <blockquote>{ref.quote}</blockquote>
+                <button className="link" onClick={() => source(ref.sourceId)}>
+                  <Icon name="page" />
+                  {pinned?.title || ref.sourceId} · v{version}
+                </button>
+              </div>
+            );
+          })}
+        </section>
+      )}
       <div className="wrap-links">
-        {p.sourceIds.map((id) => (
-          <button className="link" key={id} onClick={() => source(id)}>
-            <Icon name="page" />
-            {room.sources.find((s) => s.id === id)?.title || id}
-          </button>
-        ))}
+        {p.sourceIds
+          .filter((id) => !p.anchors?.some((ref) => ref.sourceId === id))
+          .map((id) => (
+            <button className="link" key={id} onClick={() => source(id)}>
+              <Icon name="page" />
+              {room.sourceHistory.find(
+                (s) => s.id === id && s.version === p.sourceVersions[id],
+              )?.title || id}
+            </button>
+          ))}
       </div>
+      {p.status === "clarification" && !!p.inference?.choices?.length && (
+        <section className="separated reply-choices">
+          <h3>Suggested replies</h3>
+          {canRevise && (
+            <p className="fine">
+              Choose a reply to edit before submitting a new version.
+            </p>
+          )}
+          {p.inference.choices.map((choice, i) =>
+            canRevise ? (
+              <button
+                key={i}
+                type="button"
+                className="btn secondary"
+                onClick={() => revise(choice)}
+              >
+                {choice}
+              </button>
+            ) : (
+              <p key={i}>{choice}</p>
+            ),
+          )}
+        </section>
+      )}
       {(!!p.ops.length || p.restoreHead !== undefined) &&
-        p.baseHead === room.head &&
-        !["rejected", "superseded", "applied"].includes(p.status) && (
+        p.status === "pending" &&
+        !needsRefresh && (
           <button className="btn secondary" onClick={() => preview(p.id)}>
             Preview this request <Icon name="eye" />
           </button>
@@ -369,14 +495,16 @@ export function Thread({
       )}
       {canRevise && (
         <div className="wrap-links">
-          <button className="link" onClick={revise}>
+          {needsNewInterpretation && (
+            <p className="fine">
+              A linked source has changed. Review its current wording in a new
+              proposal.
+            </p>
+          )}
+          <button className="link" onClick={() => revise()}>
             Propose a revision
           </button>
-          {(p.baseHead !== room.head ||
-            p.status === "stale" ||
-            Object.entries(p.sourceVersions).some(
-              ([id, v]) => room.sources.find((s) => s.id === id)?.version !== v,
-            )) && (
+          {needsRefresh && canCarryForward && (
             <button
               className="link"
               disabled={working}
@@ -594,6 +722,8 @@ export function Knowledge({
         separately.
       </p>
       {room.actor.role === "owner" &&
+        !s.id.startsWith("request-") &&
+        !s.id.startsWith("decision-") &&
         room.sources.find((cur) => cur.id === s.id)?.version === s.version &&
         (editing ? (
           <form
@@ -642,71 +772,103 @@ export function History({
   send,
   done,
   target,
+  previewSpec,
+  thread,
 }: {
   room: Room;
   send: Send;
   done: (id: string) => void;
   target?: string;
+  previewSpec?: Spec;
+  thread: (id: string) => void;
 }) {
   const [restore, setRestore] = useState<number | null>(null),
     [reason, setReason] = useState("");
   const { run, working, error } = useFormAction();
+  const fieldId = target?.startsWith("field.") ? target.slice(6) : undefined;
+  const history = room.revisions.toReversed().flatMap((revision) => {
+    const parent = room.revisions.find((r) => r.head === revision.parentHead);
+    const change = fieldId
+      ? questionChanges(parent?.spec, revision.spec).find(
+          (c) => c.id === fieldId,
+        )
+      : undefined;
+    if (fieldId && !change) return [];
+    if (
+      target &&
+      !fieldId &&
+      parent &&
+      parent.spec[target as Target] === revision.spec[target as Target]
+    )
+      return [];
+    return [{ revision, change }];
+  });
+  const fieldName =
+    previewSpec?.fields.find((f) => f.id === fieldId)?.label ??
+    history[0]?.change?.label;
   return (
     <div className="stack">
       {target && (
         <p className="context-line">
-          Lineage for {label[target as Target] || target}
+          Lineage for {fieldName || label[target as Target] || target}
         </p>
       )}
-      {room.revisions
-        .toReversed()
-        .filter((r, _i) => {
-          if (!target) return true;
-          const p = room.revisions.find((x) => x.head === r.parentHead);
-          return (
-            !p ||
-            r.head === r.parentHead ||
-            p.spec[target as Target] !== r.spec[target as Target]
-          );
-        })
-        .map((r) => (
-          <article key={r.head} className="revision">
-            <div className="spread">
-              <b>Revision {r.head}</b>
-              {r.head === room.head && (
-                <Status tone="good">Accepted head</Status>
-              )}
-            </div>
-            <h3>{r.summary || "Workshop configuration"}</h3>
-            <p>{r.rationale}</p>
+      {fieldId && !history.length && (
+        <p className="fine">This question has no accepted revision yet.</p>
+      )}
+      {history.map(({ revision: r, change }) => (
+        <article key={r.head} className="revision">
+          <div className="spread">
+            <b>Revision {r.head}</b>
+            {r.head === room.head && <Status tone="good">Accepted head</Status>}
+          </div>
+          <h3>{change?.action ?? (r.summary || "Workshop configuration")}</h3>
+          <p>{r.rationale}</p>
+          {change ? (
+            change.current && (
+              <p className="meta">{change.current.options.join(" · ")}</p>
+            )
+          ) : (
             <div className="meta">
               {r.spec.capacity} places · {r.spec.freePlaces} free ·{" "}
               {money(r.spec.priceCents)} tickets · {money(r.spec.expenseCents)}{" "}
               cost
             </div>
-            {r.proposalIds?.map((id) => {
-              const p = room.proposals.find((x) => x.id === id);
-              return (
-                p && (
-                  <p key={id} className="fine">
-                    {p.author.name} requested {shortTitle(p).toLowerCase()}.
-                  </p>
+          )}
+          {r.proposalIds?.map((id) => {
+            const p = room.proposals.find((x) => x.id === id);
+            return (
+              p &&
+              (fieldId ? (
+                (p.restoreHead !== undefined ||
+                  p.ops.some(
+                    (o) => o.op === "addField" && o.field.id === fieldId,
+                  )) && (
+                  <button key={id} className="link" onClick={() => thread(id)}>
+                    {p.author.name} · {shortTitle(p)}{" "}
+                    <Icon name="chev" size={12} />
+                  </button>
                 )
-              );
-            })}
-            {room.actor.role === "owner" && r.head !== room.head && (
-              <button
-                className="link"
-                onClick={() => {
-                  setRestore(r.head);
-                  setReason("");
-                }}
-              >
-                Preview restoration
-              </button>
-            )}
-          </article>
-        ))}
+              ) : (
+                <p key={id} className="fine">
+                  {p.author.name} requested {shortTitle(p).toLowerCase()}.
+                </p>
+              ))
+            );
+          })}
+          {room.actor.role === "owner" && r.head !== room.head && (
+            <button
+              className="link revision-restore"
+              onClick={() => {
+                setRestore(r.head);
+                setReason("");
+              }}
+            >
+              Preview restoration
+            </button>
+          )}
+        </article>
+      ))}
       {restore !== null && (
         <form
           className="stack"
