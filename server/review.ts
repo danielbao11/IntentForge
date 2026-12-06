@@ -1,4 +1,3 @@
-import { portable } from "../packages/semantic-engine/index.ts";
 import type {
   Input,
   Proposal as Patch,
@@ -129,6 +128,14 @@ export function prepare(s: State, selection: ReviewSelection) {
         "Hypothetical price replacement pending organizer rationale.",
     };
     input.decision = decision;
+    // Keep the editor's independently evaluated ticket edit under the old
+    // price rule. The organizer adopts the new value on the combined plan.
+    if (!alternative && !restored) {
+      input.resolution = {
+        target: "priceCents",
+        value: decision.valueCents,
+      };
+    }
   }
   const result = decision ? problemFreeCheck(input) : preliminary;
   const bundle = {
@@ -158,7 +165,4 @@ export function prepare(s: State, selection: ReviewSelection) {
       ...(pinned === undefined ? {} : { alternativeValue: pinned }),
     },
   };
-}
-export function exportReview(s: State, selection: ReviewSelection) {
-  return portable(prepare(s, selection).input);
 }

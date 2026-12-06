@@ -37,3 +37,7 @@ On the public service the v7 two-step clarification used two first attempts. All
 ## Post-release verification
 
 The maintained review covers the revised local source. Publishing this revision requires a new release, a current Workers Free account check, and verification of the new deployment. Existing release artifacts retain their original measurements. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)
+
+## Follow-up release evidence
+
+The local verification now includes an automated Worker alarm, committed-selection and exported-witness checks, and interpretation protocol v8. Hosted deployment and a live v8 measurement remain separate release steps. [Findings and verification](SECOND_ENGINEERING_REVIEW.md)

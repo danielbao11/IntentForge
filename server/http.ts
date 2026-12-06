@@ -1,6 +1,7 @@
 import {
   canonical,
   InvalidCandidate,
+  portable,
 } from "../packages/semantic-engine/index.ts";
 import {
   type Store,
@@ -44,7 +45,7 @@ import {
   activateRevision,
   type Body,
 } from "./commands.ts";
-import { prepare, exportReview } from "./review.ts";
+import { prepare } from "./review.ts";
 import {
   freezeContext,
   interpret,
@@ -436,9 +437,10 @@ export function createApp(store: Store, options: Options = {}) {
       );
       const events = store
         .rows(
-          "SELECT event FROM events WHERE room=? AND seq>? ORDER BY seq LIMIT 200",
+          "SELECT event FROM events WHERE room=? AND seq>? AND seq<=? ORDER BY seq LIMIT 200",
           room,
           after,
+          s.seq,
         )
         .map((x) => JSON.parse(String(x.event)));
       return json({
@@ -456,13 +458,32 @@ export function createApp(store: Store, options: Options = {}) {
     const b = await readBody(req);
     if (route === "preview" || route === "export") {
       const live = authenticated(store, room, token).s;
-      keys(b, selKeys);
-      const selected = selection(b);
-      return json(
-        route === "preview"
-          ? prepare(live, selected).view
-          : exportReview(live, selected),
+      keys(
+        b,
+        route === "export"
+          ? [...selKeys, "candidateHash", "evidenceHash"]
+          : selKeys,
       );
+      const review = prepare(live, selection(b));
+      if (route === "preview") return json(review.view);
+      if (b.candidateHash !== undefined || b.evidenceHash !== undefined) {
+        demand(
+          [b.candidateHash, b.evidenceHash].every(
+            (v) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v),
+          ),
+          422,
+          "invalid_review_digests",
+          "Supply both the candidate and evidence digests from the review.",
+        );
+        demand(
+          b.candidateHash === review.view.candidateHash &&
+            b.evidenceHash === review.view.evidenceHash,
+          409,
+          "stale_evidence",
+          "The reviewed evidence changed. Recheck the candidate before exporting.",
+        );
+      }
+      return json(portable(review.input));
     }
     const key = req.headers.get("Idempotency-Key");
     demand(

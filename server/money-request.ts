@@ -27,22 +27,54 @@ function parseCents(amount: string): bigint {
   return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, "0"));
 }
 
-// Only a complete money token from a supplied source may be copied into a
-// production interpretation. Never turn a guessed or truncated literal into an edit.
+// References contain a quotation without an offset. Keep a monetary token
+// only if every occurrence of that quotation includes the complete token.
+export function citedMoney(text: string, quote: string) {
+  if (!quote) return [];
+  const tokens = new RegExp(
+    `(?<![-−\\w$])(?<!\\d[.,])${money}(?!\\w|[.,]\\d)`,
+    "gi",
+  );
+  const matches = [...text.matchAll(tokens)];
+  let common: Set<string> | undefined;
+  for (
+    let at = text.indexOf(quote);
+    at >= 0;
+    at = text.indexOf(quote, at + 1)
+  ) {
+    const end = at + quote.length;
+    const present = new Set(
+      matches
+        .filter((m) => m.index >= at && m.index + m[0].length <= end)
+        .map((m) => m[0]),
+    );
+    if (!common) common = present;
+    else
+      for (const literal of common)
+        if (!present.has(literal)) common.delete(literal);
+    if (!common.size) break;
+  }
+  return [...(common ?? [])].flatMap((literal) => {
+    const cents = parseCents(literal);
+    return cents <= BigInt(Number.MAX_SAFE_INTEGER)
+      ? [{ literal, cents: Number(cents) }]
+      : [];
+  });
+}
+
+// String-valued operations can copy an exact dollar literal from a citation.
 export function copiedCents(
   value: string,
   sourceTexts: string[],
+  quote?: string,
 ): number | undefined {
   if (value.length > 24 || !new RegExp(`^\\$${dollars}$`).test(value)) return;
-  const tokens = new RegExp(`(?<![-−\\w$])\\$${dollars}(?!\\w|[.,]\\d)`, "g");
-  if (
-    !sourceTexts.some((s) =>
-      [...s.matchAll(tokens)].some(([literal]) => literal === value),
-    )
-  )
-    return;
-  const cents = parseCents(value);
-  return cents <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(cents) : undefined;
+  for (const text of sourceTexts) {
+    const match = citedMoney(text, quote ?? text).find(
+      (m) => m.literal === value,
+    );
+    if (match) return match.cents;
+  }
 }
 
 // This guard only binds directly stated USD amounts to existing workshop

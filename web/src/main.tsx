@@ -22,7 +22,7 @@ import {
   shortTitle,
   term,
 } from "./types";
-import { useRoom } from "./room";
+import { RoomError, useRoom } from "./room";
 type Sheet = {
   kind:
     | "new"
@@ -163,8 +163,6 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             ? { alternativeValue: result.alternativeValue }
             : {}),
         },
-        dataVersion: room.dataVersion,
-        sourceVersions: srcStamp,
       });
       setSelected(selection.proposalIds);
       setSheet(null);
@@ -218,9 +216,17 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       await commit(review, review.approvalId);
     });
   const toggle = (id: string) => {
-    if (selected.includes(id)) setSelected(selected.filter((s) => s !== id));
-    else if (filtered.length < 3) setSelected([...filtered, id]);
-    else setError("Compare up to three requests at once.");
+    if (!selected.includes(id) && filtered.length >= 3) {
+      setError("Compare up to three requests at once.");
+      return;
+    }
+    setSelected(
+      filtered.includes(id)
+        ? filtered.filter((s) => s !== id)
+        : [...filtered, id],
+    );
+    setReview(null);
+    setTabletReview(false);
   };
   const source = (id: string, version?: number) =>
     open({ kind: "source", id, version });
@@ -243,7 +249,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     preview,
     approve,
     apply,
-    showBudgetSource: () => showRuleSource("budget"),
+    showBudgetSource: () => showRuleSource("budget", review?.result.baseHead),
     thread,
     evidence: () => open({ kind: "evidence" }),
     history: () => open({ kind: "history" }),
@@ -412,7 +418,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                         type="checkbox"
                         aria-label={"Select " + shortTitle(p)}
                         checked={filtered.includes(p.id)}
-                        disabled={!ready}
+                        disabled={!ready || busy}
                         onChange={() => toggle(p.id)}
                       />
                     </label>
@@ -545,7 +551,11 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             <section className="changed">
               <h3>Changed fields</h3>
               {(Object.keys(label) as Target[])
-                .filter((k) => room.spec[k] !== review.result.spec[k])
+                .filter(
+                  (k) =>
+                    review.result.candidate.baseSpec[k] !==
+                    review.result.spec[k],
+                )
                 .map((k) => (
                   <button
                     key={k}
@@ -554,12 +564,15 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                   >
                     <span>{label[k]}</span>
                     <span>
-                      <del>{term(k, room.spec[k])}</del> →{" "}
-                      <b>{term(k, review.result.spec[k])}</b>
+                      <del>{term(k, review.result.candidate.baseSpec[k])}</del>{" "}
+                      → <b>{term(k, review.result.spec[k])}</b>
                     </span>
                   </button>
                 ))}
-              {questionChanges(room.spec, review.result.spec).map((change) => (
+              {questionChanges(
+                review.result.candidate.baseSpec,
+                review.result.spec,
+              ).map((change) => (
                 <button
                   key={change.id}
                   className="ledger-link"
@@ -724,17 +737,34 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 className="btn secondary"
                 disabled={stale || busy}
                 onClick={() =>
-                  operate(async () =>
-                    download(
-                      "intentforge-case.json",
-                      await post<object>("export", review.selection),
-                    ),
-                  )
+                  operate(async () => {
+                    try {
+                      const exported = await post<object>("export", {
+                        ...review.selection,
+                        candidateHash: review.result.candidateHash,
+                        evidenceHash: review.result.evidenceHash,
+                      });
+                      download("intentforge-case.json", exported);
+                    } catch (error) {
+                      if (error instanceof RoomError && error.status === 409)
+                        await refresh();
+                      throw error;
+                    }
+                  })
                 }
               >
                 <Icon name="download" />
                 Export counterexample JSON
               </button>
+              {stale && (
+                <button
+                  className="btn secondary"
+                  disabled={busy}
+                  onClick={() => preview(review.selection)}
+                >
+                  Recheck candidate
+                </button>
+              )}
             </div>
           )}
           {sheet.kind === "all" && (

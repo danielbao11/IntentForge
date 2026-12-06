@@ -10,7 +10,13 @@ import {
   eraseExpiredRegistration,
   recoveryAcrossRevision,
   idleHostedRecovery,
+  revokedSocket,
 } from "./browser-delivery.mjs";
+import {
+  reviewedExport,
+  selectionChange,
+  staleFieldDiff,
+} from "./browser-review-integrity.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
 import { interpretationUI } from "./browser-interpretation.mjs";
 
@@ -123,6 +129,18 @@ try {
     await click(tab, "Reserve place");
     await tab.getByText(new RegExp("Registered · " + name)).waitFor();
   }
+  await reviewedExport({
+    page,
+    room,
+    joined,
+    compare,
+    approvePrice,
+    command,
+    click,
+    ok,
+  });
+  await selectionChange({ page, room, compare, approvePrice, click, ok });
+  await staleFieldDiff({ page, room, joined, compare, command, ok });
   const owner = await page();
   await room(owner);
   const editor = await joined(owner, "editor", "Fictional editor");
@@ -364,6 +382,7 @@ try {
   ])
     await eraseExpiredRegistration(await page(), base, ok, cause);
   await idleHostedRecovery(await page(), base, ok);
+  await revokedSocket({ page, base, room, command, ok });
   // Lose each successful bootstrap response after the server already committed.
   async function loseBootstrap(tab, endpoint) {
     let original;

@@ -1,3 +1,4 @@
+import { citedMoney } from "./money-request.ts";
 import type { NumericTarget, Op } from "../packages/semantic-engine/types.ts";
 import { caps } from "../packages/semantic-engine/validation.ts";
 
@@ -9,7 +10,8 @@ export type GroundedChoice = {
 };
 
 const count = String.raw`(?:0|[1-9]\d{0,4})`;
-const amount = String.raw`\$(?:\d{1,3}(?:,\d{3})+|0|[1-9]\d{0,6})(?:\.\d{1,2})?`;
+const decimal = String.raw`(?:\d{1,3}(?:,\d{3})+|0|[1-9]\d{0,6})(?:\.\d{1,2})?`;
+const amount = String.raw`(?:\$${decimal}|USD\s+${decimal}|${decimal}\s+(?:dollars?|USD))`;
 const seats = String.raw`(?:places?|seats?|tickets?)`;
 const action = String.raw`(?:set|update|change|revise|adjust|raise|lower|increase|reduce|decrease)`;
 const qualifier = String.raw`(?:(?:planned|updated|revised|new|total|workshop|event)\s+)*`;
@@ -89,8 +91,8 @@ const qualified =
   /\b(?:not|never|avoid|cancelled|canceled|withdrawn|superseded|ignore|obsolete|formerly|previously|hypothetical|unless|if|maybe|might|perhaps|example)\b|n['’]t\b/i;
 
 function numericValue(token: string) {
-  if (!token.startsWith("$")) return Number(token);
-  const [whole, fraction = ""] = token.slice(1).replaceAll(",", "").split(".");
+  if (/^\d+$/.test(token)) return Number(token);
+  const [whole, fraction = ""] = token.replace(/[^0-9.]/g, "").split(".");
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
 }
 
@@ -138,7 +140,7 @@ function quoteHasValue(text: string, target: NumericTarget, value: number) {
     target === "priceCents" || target === "expenseCents" ? amount : count;
   const tokens = new RegExp(
     String.raw`(?<![\w$.,−-])${unit}(?!\w|[.,]\d)`,
-    "g",
+    "gi",
   );
   return [...text.matchAll(tokens)].some(
     ([token]) => numericValue(token) === value,
@@ -250,6 +252,50 @@ export function buildGroundedChoices(
   return wanted.values.map((value) => choices.get(value)!);
 }
 
+// A direct request to copy a price or expense can name a document without
+// repeating its number. Check an unambiguous quoted fact before offering a
+// numeric edit, including when the provider returned integer cents.
+function checkCopiedSetting(
+  request: string,
+  sources: readonly Source[],
+  ops: Op[],
+  refs: { sourceId: string; quote: string }[],
+) {
+  const instruction =
+    /^(?:please\s+)?(?:use|copy|apply|match|adopt)\s+(?:the\s+)?(?:(?:updated|revised|new|planned|paid|workshop)\s+)*(ticket price|ticket quote|price|expense|cost)\s+(?:from|in|on)\s+(?:the\s+)?(?:(?:attached|updated|revised)\s+)?(?:invoice|estimate|quote|brief|note|document|source)[.!]?$/i.exec(
+      request.trim(),
+    );
+  if (!instruction) return;
+  const target = /price|quote/i.test(instruction[1])
+    ? "priceCents"
+    : "expenseCents";
+  const amounts = new Set<number>();
+  for (const ref of refs) {
+    const source = sources.find((s) => s.id === ref.sourceId);
+    if (!source) continue;
+    for (const { cents } of citedMoney(source.text, ref.quote))
+      amounts.add(cents);
+  }
+  const [op] = ops;
+  if (
+    amounts.size === 1 &&
+    ops.length === 1 &&
+    op.op === "set" &&
+    op.target === target &&
+    typeof op.value === "number" &&
+    amounts.has(op.value)
+  )
+    return;
+  return {
+    question:
+      "Which final amount should the workshop use for " +
+      labels[target].toLowerCase() +
+      "? The proposed change and its source need confirmation.",
+    choices: [],
+    code: "money_clarification",
+  };
+}
+
 // A provider without a menu, or a free-form revision, may return any structurally
 // valid edit. For a complete, recognized numeric directive the server can also
 // verify the exact operation and the sentence that supports it.
@@ -262,7 +308,7 @@ export function checkNumericProposal(
   clarifiedRequest?: string,
 ) {
   const wanted = requestedValues(request, clarifiedRequest);
-  if (!wanted) return;
+  if (!wanted) return checkCopiedSetting(request, sources, ops, refs);
   let question: string | undefined;
   let choices: string[] = [];
   if (wanted.values.length > 1) {

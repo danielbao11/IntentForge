@@ -2,6 +2,8 @@
 
 ## Post-release engineering review
 
+The second review corrected selection and export races, price-decision provenance, monetary interpretation, concurrent startup, event paging and Worker expiry. The revised local interpreter is v8. [Second review and reproduction](docs/SECOND_ENGINEERING_REVIEW.md)
+
 The local revision fixes booking retries across price changes, evidence attribution, restore comparisons and interrupted interpretations. The published v1.0.2 artifacts describe the earlier implementation. [Evidence and reproduction commands](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
 
 ## Published release

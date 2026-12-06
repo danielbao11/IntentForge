@@ -9,11 +9,13 @@ import { createApp } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import { createApi, type Body, type Session } from "./authority-client.ts";
 
-type Command = { session: Session; endpoint: string; body: Body };
+type Command =
+  | { session: Session; endpoint: string; body: Body }
+  | { session?: never; endpoint: "/api/rooms"; body: Body };
 type Reply = Awaited<ReturnType<ReturnType<typeof createApi>>>;
 
 // The ordinary async test client runs handlers on a single event loop. Each
-// racer here opens its own file-backed connection before the shared gate opens.
+// racer opens its own connection. For a cold bootstrap, synchronize before opening SQLite.
 export async function raceRoomCommands(
   path: string,
   commands: Command[],
@@ -69,15 +71,21 @@ if (!isMainThread) {
     gate: Int32Array;
     retry: boolean;
   };
+  function startTogether() {
+    parentPort!.postMessage("ready");
+    assert.notEqual(Atomics.wait(gate, 0, 0, 15_000), "timed-out");
+  }
+  const { session, endpoint, body } = command;
+  if (!session) startTogether();
   const store = createLocalStore(path);
   try {
     const api = createApi(createApp(store));
-    const { session, endpoint, body } = command;
     const key = crypto.randomUUID();
-    const send = () =>
-      api("/api/rooms/" + session.roomId + "/" + endpoint, body, session, key);
-    parentPort!.postMessage("ready");
-    assert.notEqual(Atomics.wait(gate, 0, 0, 15_000), "timed-out");
+    const route = session
+      ? "/api/rooms/" + session.roomId + "/" + endpoint
+      : endpoint;
+    const send = () => api(route, body, session, key);
+    if (session) startTogether();
     const reply = await send();
     if (retry) assert.deepEqual(await send(), reply);
     parentPort!.postMessage(reply);

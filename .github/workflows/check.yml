@@ -18,5 +18,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run lint && npm run check && npm run build
       - run: npm test && npm run eval && npm run replay
+      - run: npm run test:worker
+        env:
+          WRANGLER_SEND_METRICS: "false"
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

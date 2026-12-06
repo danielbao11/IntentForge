@@ -322,3 +322,66 @@ export async function idleHostedRecovery(tab, base, ok) {
   );
   await tab.context().close();
 }
+
+export async function revokedSocket({ page, base, room, command, ok }) {
+  const owner = await page();
+  await room(owner);
+  const invite = await command(owner, "invite", {
+    role: "viewer",
+    name: "Fictional observer",
+  });
+  assert.equal(invite.status, 200);
+  assert.equal(
+    (
+      await command(owner, "register", {
+        name: "Example prior booking",
+        ticketTier: "paid",
+        quotedPriceCents: 2500,
+        head: 1,
+        answers: {},
+      })
+    ).status,
+    200,
+  );
+  const observer = await page();
+  let socket;
+  await observer.routeWebSocket("**/socket", (route) => {
+    socket = route;
+  });
+  await observer.route("**/api/rooms/*/state", async (route) => {
+    const response = await route.fetch();
+    const snapshot = await response.json();
+    return route.fulfill({ response, json: { ...snapshot, mode: "hosted" } });
+  });
+  const synced = observer.waitForResponse((r) => r.url().includes("/events?"));
+  const roomState = observer.waitForResponse((r) => r.url().endsWith("/state"));
+  await observer.goto(
+    base + "/#join=" + encodeURIComponent(invite.result.code),
+  );
+  const id = (await (await roomState).json()).actor.id;
+  await synced;
+  await observer
+    .getByRole("button", { name: "Records 1", exact: true })
+    .click();
+  const record = observer.getByText("Example prior booking", { exact: true });
+  await record.waitFor();
+  assert.equal((await command(owner, "revoke", { id })).status, 200);
+  assert.ok(socket);
+  // Deliver the authority's final frame and withhold the physical close.
+  socket.send(JSON.stringify({ type: "session.ended" }));
+  await observer
+    .getByRole("heading", { name: "Workshop unavailable" })
+    .waitFor({ timeout: 2000 });
+  assert.equal(await record.count(), 0);
+  assert.equal(
+    await observer.evaluate(() =>
+      sessionStorage.getItem("intentforge.active-room.v1"),
+    ),
+    null,
+  );
+  ok(
+    "A revoked viewer drops the historical records and token before the physical WebSocket closes",
+  );
+  await observer.context().close();
+  await owner.context().close();
+}

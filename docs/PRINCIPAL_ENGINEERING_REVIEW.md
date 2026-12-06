@@ -1,5 +1,7 @@
 # Principal engineering review
 
+This document records the first review and its measurements. The follow-up examined commit `1420791` and reproduced additional failures. [Second review and current local results](SECOND_ENGINEERING_REVIEW.md)
+
 **December 5, 2026.** The highest-impact defect was a duplicate booking after a perfectly ordinary retry. The server correctly deduplicated matching commands, but the browser turned a lost $25 receipt into a new $27 command after the organizer changed the price. Two other defects made the decision record misleading even when the arithmetic was right.
 
 The comparison point is public v1.0.2, commit `659b2f7c023e7c2edc37e796b84fbc74f9ca0969`. Findings below concern the local revised source. The release video, hosted measurements and published evaluation describe their original builds. This was an automated engineering review against the final build contracts, with fictional participants, isolated browsers, temporary SQLite files and local workerd.

@@ -1,5 +1,6 @@
 // Run separately against the local Wrangler emulator. No provider calls.
 import assert from "node:assert/strict";
+import { once } from "node:events";
 const origin =
   "http://127.0.0.1:" + Number(process.env.WORKER_TEST_PORT || 8796);
 let session;
@@ -171,4 +172,80 @@ assert.deepEqual(
 );
 console.log(
   "Emulated Durable Object: two distinct editors +$50 each, joint −$50, approved +$6, then −$2 and 409 after four $25 registrations. Head stayed 1.",
+);
+
+const invite = await inRoom("invite", {
+  role: "viewer",
+  name: "Example reviewer",
+});
+const observer = await request("/api/join", { code: invite.code });
+const observerState = await inRoom("state", undefined, observer);
+function socketEvent(ws, event, context, timeoutMs = 8000) {
+  return once(ws, event, { signal: AbortSignal.timeout(timeoutMs) }).catch(
+    (cause) => {
+      throw new Error(
+        "Timed out during " + context + " (socket state " + ws.readyState + ")",
+        { cause },
+      );
+    },
+  );
+}
+async function connectObserver() {
+  const ws = new WebSocket(
+    origin.replace("http:", "ws:") + roomPath + "/socket",
+    ["intentforge-v1", "session." + observer.token],
+  );
+  const [message] = await socketEvent(ws, "message", "connecting the viewer");
+  return { ws, seq: JSON.parse(message.data).seq };
+}
+const online = await connectObserver();
+assert.equal(online.seq, observerState.seq);
+const disconnected = socketEvent(
+  online.ws,
+  "close",
+  "disconnecting the viewer",
+);
+online.ws.close(1000);
+await disconnected;
+await inRoom("register", {
+  name: "Example free attendee",
+  ticketTier: "free",
+  head: 1,
+  quotedPriceCents: 0,
+  answers: {},
+});
+const resumed = await connectObserver();
+assert.equal(resumed.seq, online.seq + 1);
+const missed = await inRoom("events?after=" + online.seq, undefined, observer);
+assert.equal(missed.seq, resumed.seq);
+assert.deepEqual(
+  missed.events.map((event) => event.type),
+  ["registration.created"],
+);
+assert.equal(missed.events[0].seq, resumed.seq);
+assert.deepEqual(
+  (await inRoom("events?after=" + resumed.seq, undefined, observer)).events,
+  [],
+);
+const notice = socketEvent(
+  resumed.ws,
+  "message",
+  "notifying the revoked viewer",
+);
+const transportClosed = socketEvent(
+  resumed.ws,
+  "close",
+  "finishing the close handshake",
+  20_000,
+);
+await inRoom("revoke", { id: observerState.actor.id });
+assert.equal(
+  (await send(roomPath + "/state", undefined, observer)).status,
+  403,
+);
+const [[ended], [closedEvent]] = await Promise.all([notice, transportClosed]);
+assert.deepEqual(JSON.parse(ended.data), { type: "session.ended" });
+assert.equal(closedEvent.code, 1008);
+console.log(
+  "Worker reconnect passed. A viewer replayed one missed registration exactly once. Revocation denied further reads, sent a terminal notice without room data and closed the socket with 1008.",
 );

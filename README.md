@@ -8,7 +8,7 @@ IntentForge lets an organizer inspect the two requests, see which accepted decis
 
 ![Two independent requests each leave $50. The registration preview reserves twelve free places and the combined budget shows a $50 shortfall.](docs/design/screens/conflict-1440x900.png)
 
-The post-release engineering review documents booking retries, source attribution, SQLite contention and recovery in the revised local implementation. [Engineering review](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
+Two post-release reviews tested the local implementation. The follow-up covers a selection that committed the wrong requests, a stale witness download, source interpretation, and real Worker expiry. [Latest engineering review](docs/SECOND_ENGINEERING_REVIEW.md) · [First review](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
 
 ## Try the decision
 

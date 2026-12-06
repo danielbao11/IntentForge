@@ -16,17 +16,27 @@ export function oracle(input) {
     priceCents: 10000000,
     expenseCents: 100000000,
   };
+  function validAllocation({ capacity, freePlaces }) {
+    return (
+      capacity >= 1 &&
+      freePlaces <= capacity &&
+      freePlaces >= data.freeConfirmed &&
+      capacity - freePlaces >= data.paidConfirmed
+    );
+  }
   for (const p of proposals) {
+    const alone = { capacity: spec.capacity, freePlaces: spec.freePlaces };
     if (p.baseHead !== input.head)
       return { outcome: "structural", balanceCents: null };
     for (const edit of p.ops) {
-      const key = edit.op === "addField" ? edit.field.id : edit.target;
+      const key =
+        edit.op === "addField" ? "field." + edit.field.id : edit.target;
       if (writes.has(key)) return { outcome: "structural", balanceCents: null };
       writes.add(key);
       if (edit.op === "addField") {
-        if (fieldIds.has(key))
+        if (fieldIds.has(edit.field.id))
           return { outcome: "structural", balanceCents: null };
-        fieldIds.add(key);
+        fieldIds.add(edit.field.id);
       } else if (key !== "title") {
         if (
           !Object.hasOwn(limits, key) ||
@@ -36,15 +46,13 @@ export function oracle(input) {
         )
           return { outcome: "structural", balanceCents: null };
         values[key] = edit.value;
+        if (key === "capacity" || key === "freePlaces") alone[key] = edit.value;
       }
     }
+    if (!validAllocation(alone))
+      return { outcome: "structural", balanceCents: null };
   }
-  if (
-    values.capacity < 1 ||
-    values.freePlaces > values.capacity ||
-    values.freePlaces < data.freeConfirmed ||
-    values.capacity - values.freePlaces < data.paidConfirmed
-  )
+  if (!validAllocation(values))
     return { outcome: "structural", balanceCents: null };
   if (
     decision &&

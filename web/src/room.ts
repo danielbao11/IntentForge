@@ -365,8 +365,21 @@ export function useRoom() {
         void sync();
       };
       socket.onmessage = (event) => {
+        if (!active || terminal) return;
         try {
           const msg = JSON.parse(event.data);
+          if (msg.type === "session.ended") {
+            terminal = true;
+            endSession(
+              session,
+              new RoomError(
+                "Access to this workshop has ended.",
+                "session_ended",
+                403,
+              ),
+            );
+            return;
+          }
           if (Number.isSafeInteger(msg.seq) && msg.seq > seq.current)
             void sync();
         } catch {
@@ -374,7 +387,7 @@ export function useRoom() {
         }
       };
       socket.onclose = () => {
-        if (!active) return;
+        if (!active || terminal) return;
         setIssue(
           new RoomError(
             "The shared connection closed. Reconnecting to the workshop…",

@@ -40,3 +40,7 @@ The private frozen evaluator supports all 56 manifest slots. Tests cover durable
 ## Additional fault and concurrency coverage
 
 Review coverage includes two independent SQLite connections, both registration delivery outcomes, pinned source versions, restoration from the accepted head, interrupted interpretations and export compatibility. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)
+
+## Independent re-review
+
+Decision-bound exports, visible selection, separate contributor checks, record-sensitive citations, cold starts, replay cursors, expiry alarms and the benchmark’s independent oracle now have permanent regressions. [Findings and verification](SECOND_ENGINEERING_REVIEW.md)

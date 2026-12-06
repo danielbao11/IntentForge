@@ -942,3 +942,94 @@ test("a restoration compares the accepted configuration with the earlier revisio
   assert.equal(e.expected.witness.proposalIds.length, 1);
   assert.ok(!JSON.stringify(e).includes(p.body.proposalId));
 });
+
+test("explicit replacement leaves a contributor's individual price check under its adopted decision", async (test) => {
+  const t = await setup();
+  test.after(() => t.store.close());
+  const editor = await t.invite("editor", "Example ticket editor");
+  const priceId = await t.propose(
+    "Raise the ticket to $30.",
+    [{ op: "set", target: "priceCents", value: 3000 }],
+    editor,
+  );
+  const selected = { proposalIds: [priceId, "maya-access"] };
+  const original = (await t.call("preview", selected)).body;
+  const replacement = {
+    ...selected,
+    replacePrice: true,
+    rationale: "Fund the same workshop with twelve free places.",
+  };
+  const revised = (await t.call("preview", replacement)).body;
+  assert.equal(original.ok, false);
+  assert.equal(revised.ok, true);
+  const priceCheck = (result: any) =>
+    result.checks.find((c: any) => c.id === "ticket-price");
+  const alone = (view: any) =>
+    view.individual.find((p: any) => p.proposalId === priceId);
+  assert.deepEqual(priceCheck(alone(original)).comparison, [3000, "=", 2500]);
+  assert.equal(
+    priceCheck(alone(revised)).ok,
+    false,
+    "Organizer consent cannot turn the editor’s independent price check into a pass.",
+  );
+  assert.deepEqual(revised.individual, original.individual);
+  assert.deepEqual(priceCheck(revised.witness).comparison, [3000, "=", 3000]);
+  assert.deepEqual(revised.candidate.proposals, original.candidate.proposals);
+  assert.deepEqual(revised.candidate.resolution, {
+    target: "priceCents",
+    value: 3000,
+  });
+  const e = (await t.call("export", replacement)).body;
+  assert.equal(e.format, "intentforge-counterexample/v3");
+  assert.ok(e.expected.individual.some((p: any) => !priceCheck(p).ok));
+  assert.equal(priceCheck(e.expected.witness).ok, true);
+  const approval = await t.approval(replacement);
+  const receipt = (await t.call("receipt?id=" + approval.approvalId)).body;
+  assert.deepEqual(receipt.input.resolution, revised.candidate.resolution);
+  const applied = await t.call("apply", approval);
+  assert.equal(applied.status, 200);
+  assert.equal(applied.body.revision.rules.price.valueCents, 3000);
+  assert.equal(applied.body.revision.rules.price.version, 2);
+});
+
+test("concurrent cold starts of the same fresh SQLite file persist every distinct room admission", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "intent-first-open-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, "workshops.sqlite");
+  const shared = randomBytes(32).toString("base64url");
+  const keys = [
+    shared,
+    shared,
+    randomBytes(32).toString("base64url"),
+    randomBytes(32).toString("base64url"),
+  ];
+  const replies = await raceRoomCommands(
+    path,
+    keys.map((bootstrapKey) => ({
+      endpoint: "/api/rooms",
+      body: { bootstrapKey },
+    })),
+  );
+  assert.deepEqual(
+    replies.map((r) => r.status),
+    [201, 201, 201, 201],
+  );
+  assert.deepEqual(replies[0].body, replies[1].body);
+  assert.equal(new Set(replies.map((r) => r.body.roomId)).size, 3);
+  const reopened = createLocalStore(path);
+  try {
+    const read = createApi(createApp(reopened));
+    assert.equal(reopened.rows("SELECT COUNT(*) AS n FROM rooms")[0].n, 3);
+    for (const { body } of replies) {
+      const result = await read(
+        "/api/rooms/" + body.roomId + "/state",
+        undefined,
+        body as Session,
+      );
+      assert.equal(result.status, 200);
+      assert.equal(result.body.head, 1);
+    }
+  } finally {
+    reopened.close();
+  }
+});

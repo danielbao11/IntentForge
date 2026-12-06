@@ -417,7 +417,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/7");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/8");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -888,7 +888,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/7");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/8");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -1180,4 +1180,262 @@ test("submitting an offered numeric clarification reply keeps the parent, source
   assert.equal(after.spec.freePlaces, 8);
   assert.equal(after.head, 1);
   t.store.close();
+});
+
+test("an offered numeric reply still binds the contributor's choice during discussion", async () => {
+  for (const interpretedValue of [12, 15]) {
+    let calls = 0;
+    const t = await trial({
+      model: "fixture:clarification-discussion",
+      supportsReadbacks: true,
+      async reserve() {},
+      async run(_system, body) {
+        const context = JSON.parse(body);
+        if (++calls === 1)
+          return { text: JSON.stringify({ choice: "clarify" }) };
+        assert.equal(context.thread.at(-1).kind, "objection");
+        assert.equal(context.thread.at(-1).text, "I prefer 12.");
+        return {
+          text: JSON.stringify({
+            kind: "proposal",
+            interpretation: "Update free places.",
+            ops: [{ op: "set", target: "freePlaces", value: interpretedValue }],
+            refs: [
+              { sourceId: context.sources.at(-1).id, quote: context.request },
+            ],
+          }),
+        };
+      },
+    });
+    try {
+      const first = await t.room(
+        "interpret",
+        { request: "Reserve 12 or 15 free seats." },
+        t.editor,
+      );
+      assert.equal(first.status, 200);
+      const parent = (await t.room("state")).data.proposals.at(-1);
+      assert.equal(parent.status, "clarification");
+      const reply = parent.inference.choices[1];
+      assert.equal(reply, "Free places — 15");
+      assert.equal(
+        (
+          await t.room("comment", {
+            proposalId: parent.id,
+            kind: "objection",
+            text: "I prefer 12.",
+          })
+        ).status,
+        200,
+      );
+      const revision = await t.room(
+        "interpret",
+        { parentId: parent.id, request: reply },
+        t.editor,
+      );
+      assert.equal(revision.status, 200, JSON.stringify(revision.data));
+      const state = (await t.room("state")).data;
+      const p = state.proposals.at(-1);
+      assert.equal(p.author.id, parent.author.id);
+      assert.equal(p.request, reply);
+      assert.equal(
+        p.status,
+        interpretedValue === 15 ? "pending" : "clarification",
+      );
+      assert.deepEqual(
+        p.ops,
+        interpretedValue === 15
+          ? [{ op: "set", target: "freePlaces", value: 15 }]
+          : [],
+      );
+      assert.equal(state.head, 1);
+      assert.equal(calls, 2);
+    } finally {
+      t.store.close();
+    }
+  }
+});
+
+test("a copied dollar amount must be complete at the cited occurrence, including the excerpt boundary", async () => {
+  const lead = "The workshop expense is ";
+  const truncated =
+    "x".repeat(450 - lead.length - 3) + lead + "$750. The deposit is $75.";
+  for (const scenario of [
+    {
+      text: lead + "$750. The deposit is $75.",
+      quote: lead + "$75",
+      value: "$75",
+      valid: false,
+    },
+    {
+      text: lead + "$750. The deposit is $75.",
+      quote: "$75",
+      value: "$75",
+      valid: false,
+    },
+    { text: truncated, quote: lead + "$75", value: "$75", valid: false },
+    {
+      text: lead + "$750. The deposit is $75.",
+      quote: lead + "$750",
+      value: "$750",
+      valid: true,
+    },
+    {
+      text: "Deposit $75. " + lead + "$750.",
+      quote: "Deposit $75",
+      value: "$75",
+      valid: true,
+    },
+  ]) {
+    const m = mock([
+      {
+        kind: "proposal",
+        interpretation: "Set a plan amount.",
+        ops: [{ op: "set", target: "expenseCents", value: scenario.value }],
+        refs: [{ sourceId: "invoice", quote: scenario.quote }],
+      },
+    ]);
+    const t = await trial(m.provider);
+    try {
+      assert.equal(
+        (
+          await t.room("source", {
+            id: "invoice",
+            version: 0,
+            title: "Invoice",
+            text: scenario.text,
+          })
+        ).status,
+        200,
+      );
+      const response = await t.room(
+        "interpret",
+        { request: "Use the amount from the invoice.", sourceIds: ["invoice"] },
+        t.editor,
+      );
+      assert.equal(response.status, 200, JSON.stringify(response.data));
+      const s = (await t.room("state")).data,
+        p = s.proposals.at(-1);
+      assert.equal(
+        p.status,
+        scenario.valid ? "pending" : "error",
+        scenario.quote,
+      );
+      assert.deepEqual(
+        p.ops,
+        scenario.valid
+          ? [
+              {
+                op: "set",
+                target: "expenseCents",
+                value: Number(scenario.value.slice(1)) * 100,
+              },
+            ]
+          : [],
+      );
+      assert.equal(s.head, 1);
+      assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
+    } finally {
+      t.store.close();
+    }
+  }
+});
+
+test("live interpretation distinguishes a decision's adoption source from the current selected document", async () => {
+  let sent: any;
+  const t = await trial({
+    model: "fixture:adoption",
+    async reserve() {},
+    async run(_system, body) {
+      sent = JSON.parse(body);
+      return { text: JSON.stringify(ask) };
+    },
+  });
+  try {
+    assert.equal(
+      (
+        await t.room("source", {
+          id: "brief",
+          version: 1,
+          title: "Current brief",
+          text: "The team is discussing another ticket price.",
+        })
+      ).status,
+      200,
+    );
+    const submitted = await t.room(
+      "interpret",
+      { request: "Revisit the ticket price." },
+      t.editor,
+    );
+    assert.equal(submitted.status, 200);
+    const s = (await t.room("state")).data;
+    const snapshot = s.proposals.at(-1).inference.context;
+    for (const context of [sent, snapshot]) {
+      assert.equal(context.rules.price.valueCents, 2500);
+      assert.equal(context.rules.price.sourceVersion, 1);
+      assert.equal(context.rules.budget.sourceVersion, 1);
+      assert.equal(
+        context.sources.find((source: any) => source.id === "brief").version,
+        2,
+      );
+    }
+    assert.equal(s.head, 1);
+  } finally {
+    t.store.close();
+  }
+});
+
+test("copying the expense from a cited invoice checks integer cents against its stated amount", async () => {
+  const invoice = "The updated workshop expense is $750.";
+  for (const [request, value, quote, expected] of [
+    ["Use the expense from the invoice.", 750, invoice, "clarification"],
+    ["Use the expense from the invoice.", 75000, invoice, "pending"],
+    [
+      "Use the expense from the invoice.",
+      7500,
+      "expense is $75",
+      "clarification",
+    ],
+    ["Set the expense to USD 700.", 70000, invoice, "clarification"],
+    ["Set the expense to 700 dollars.", 70000, invoice, "clarification"],
+    ["Set the expense to USD 750.", 75000, invoice, "pending"],
+    ["Set the expense to 750 dollars.", 75000, invoice, "pending"],
+  ] as const) {
+    const m = mock([
+      {
+        kind: "proposal",
+        interpretation: "Update the cost.",
+        ops: [{ op: "set", target: "expenseCents", value }],
+        refs: [{ sourceId: "invoice", quote }],
+      },
+    ]);
+    const t = await trial(m.provider);
+    try {
+      await t.room("source", {
+        id: "invoice",
+        version: 0,
+        title: "Invoice",
+        text: invoice,
+      });
+      const result = await t.room(
+        "interpret",
+        { request, sourceIds: ["invoice"] },
+        t.editor,
+      );
+      assert.equal(result.status, 200);
+      const s = (await t.room("state")).data,
+        p = s.proposals.at(-1);
+      assert.equal(p.status, expected);
+      assert.deepEqual(
+        p.ops,
+        expected === "pending"
+          ? [{ op: "set", target: "expenseCents", value }]
+          : [],
+      );
+      assert.equal(s.head, 1);
+    } finally {
+      t.store.close();
+    }
+  }
 });

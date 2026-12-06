@@ -179,6 +179,7 @@ export type Selection = {
   rationale?: string;
 };
 export type Preview = {
+  candidate: { baseSpec: Spec };
   alternativeValue?: number;
   base: Witness;
   evidence: {
@@ -202,16 +203,9 @@ export type Preview = {
 export type Review = {
   result: Preview;
   selection: Selection;
-  dataVersion: number;
-  sourceVersions: string;
   approvalId?: string;
 };
 export type Session = { roomId: string; token: string };
-export const sourceStamp = (s: Source[]) =>
-  s
-    .map((x) => x.id + "/" + x.version)
-    .sort()
-    .join(" ");
 export const money = (cents: number) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",

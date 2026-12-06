@@ -38,20 +38,20 @@ interface Env {
   AI?: Ai;
   VERIFIED_FREE_AI?: string;
 }
-function sqlite(ctx: DurableObjectState): Store {
-  const store: Store = {
+function sqlite(ctx: DurableObjectState, checkAvailable?: () => void): Store {
+  return {
     rows(query, ...args: SqlValue[]) {
+      checkAvailable?.();
       return ctx.storage.sql.exec(query, ...args).toArray() as Record<
         string,
         SqlValue
       >[];
     },
     transaction(fn) {
+      checkAvailable?.();
       return ctx.storage.transactionSync(fn);
     },
   };
-  initialize(store);
-  return store;
 }
 const globalGate = (env: Env) =>
   env.GATE.get(env.GATE.idFromName("utc-budget-and-room-admission"));
@@ -71,6 +71,7 @@ export class Gate extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.store = sqlite(ctx);
+    initialize(this.store);
   }
   async fetch(req: Request) {
     try {
@@ -182,9 +183,21 @@ export class FrozenEvaluation extends WorkerEntrypoint<Env> {
 type SocketIdentity = { room: string; actorId: string };
 export class Room extends DurableObject<Env> {
   store: Store;
+  private initialized: boolean;
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
-    this.store = sqlite(ctx);
+    this.initialized =
+      sqlite(ctx).rows(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='rooms'",
+      ).length > 0;
+    this.store = sqlite(ctx, () =>
+      demand(
+        this.initialized,
+        410,
+        "room_expired",
+        "This room has expired or is unavailable. Open a new fictional workshop.",
+      ),
+    );
   }
   changed(room: string, seq: number) {
     const s = load(this.store, room);
@@ -194,9 +207,15 @@ export class Room extends DurableObject<Env> {
         if (
           identity.room !== room ||
           !s.sessions.some((x) => x.actor.id === identity.actorId)
-        )
-          ws.close(1008, "Session ended");
-        else ws.send(JSON.stringify({ seq }));
+        ) {
+          // A transport can stay in CLOSING after revocation. Signal the
+          // authenticated tab to discard its room view before that handshake.
+          try {
+            ws.send(JSON.stringify({ type: "session.ended" }));
+          } finally {
+            ws.close(1008, "Session ended");
+          }
+        } else ws.send(JSON.stringify({ seq }));
       } catch {
         try {
           ws.close(1011, "Reconnect for the accepted state");
@@ -211,7 +230,18 @@ export class Room extends DurableObject<Env> {
         const b = await readBody(req);
         // Persist the expiry alarm first; an interrupted bootstrap leaves at most an empty room.
         const expires = Number(b.expires);
+        demand(
+          expires > Date.now(),
+          410,
+          "room_expired",
+          "This room reservation expired.",
+        );
         await this.ctx.storage.setAlarm(expires + 2000);
+        if (!this.initialized) {
+          const storage = sqlite(this.ctx);
+          storage.transaction(() => initialize(storage));
+          this.initialized = true;
+        }
         return json(
           createRoom(
             this.store,
@@ -286,6 +316,7 @@ export class Room extends DurableObject<Env> {
     } catch {}
   }
   async alarm() {
+    this.initialized = false;
     for (const ws of this.ctx.getWebSockets()) ws.close(1001, "Room expired");
     await this.ctx.storage.deleteAll();
   }

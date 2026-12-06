@@ -73,3 +73,7 @@ The offline proof sheet previously validated a hidden price after switching mode
 ## Review of the v1.0.2 implementation
 
 The review reproduced duplicate bookings, incorrect decision evidence and lost acknowledgements. The audit records each reproduction, its cause, the regression check and release limitations. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)
+
+## Second review of the local implementation
+
+The released comparison and the previously reviewed checkout had distinct failure modes. The follow-up records the observed failures at 1420791 and the corrected outcomes. [Findings and verification](SECOND_ENGINEERING_REVIEW.md)
