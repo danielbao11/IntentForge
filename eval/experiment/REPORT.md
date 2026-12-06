@@ -93,7 +93,7 @@ The provider returned 12/12 times across three collection dates. Of 56 scheduled
 
 Frozen prompt workshop-interpreter/2 · Llama 3.3 70B FP8 Fast · temperature 0 · JSON object · 512 output-token ceiling. Across 12 attempts the measured median was 2,517 ms (range 876–5,871). Receipts reported 4,144 input and 823 output tokens. No repair ran. These are attempt timings including validation.
 
-On December 6 the account showed Workers Free. Four physical attempts reserved 800 estimated neurons in total. The evaluator denied the next slot before dispatch at its four-attempt limit. A per-request neuron meter was unavailable. These scores cover the frozen v2 interpreter. Eight separate offline protocol checks exercised bounded repair, invalid references, ambiguity, unsupported requests and quota or provider failure.
+On December 6 the account showed Workers Free. Four physical attempts reserved 800 estimated neurons in total. The evaluator denied the next slot before dispatch at its four-attempt limit. The delayed daily account meter rose from 0 to 84.92/10,000 by 09:27 UTC. Individual neuron charges were unavailable. These scores cover the frozen v2 interpreter. Eight separate offline protocol checks exercised bounded repair, invalid references, ambiguity, unsupported requests and quota or provider failure.
 
 [Trial receipts, scoring and limitations](../LIVE.md) · [Per-arm and split metrics](../results/language-summary-2026-12-06.json) · [Provider pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
