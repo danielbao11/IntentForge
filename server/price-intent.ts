@@ -4,7 +4,11 @@ import { readTicketPrice, type PriceReading } from "./ticket-price.ts";
 type Source = { id: string; text: string; truncated?: boolean };
 type Clause = { text: string; quote: string };
 type Amount = { literal: string; cents: number };
-type Evidence = Amount & { sourceId: string; quote: string };
+type Evidence = Amount & {
+  sourceId: string;
+  quote: string;
+  startingCents?: number;
+};
 export type TicketIntent = PriceReading | { outside: string };
 
 // Price has only one executable meaning: the absolute USD rate for a future
@@ -80,6 +84,58 @@ export function historicalSpending(text: string) {
     !/[;\n]/.test(text)
   );
 }
+// Interpret grammar on a separate view. Evidence always refers to the original
+// passage, including the money token and any surrounding qualifications.
+function priceWording(text: string) {
+  return text
+    .replace(
+      /\b(?:I|we) (?:would like|'?d like|want) to (?=(?:set|charge|offer|quote|make|change|use|apply|price|list|sell|adopt)\b)/gi,
+      "please ",
+    )
+    .replace(
+      /\b(?:people|anyone|everyone|those) (?:joining|signing up|enrolling|registering|booking) (?:after (?:today|now|this (?:one|change))|from (?:today|now)(?: on)?)\b/gi,
+      "future registrants",
+    )
+    .replace(/\bpaid entry\b/gi, "paid admission")
+    .replace(/\b(?:enrolling|enrolment|enrollments?)\b/gi, "registration");
+}
+
+// A venue line item describes an input to the budget. Omit an unrequested
+// model expense edit only on an entire, explicitly attributed one-amount fact.
+export function backgroundCost(text: string) {
+  const amounts = citedMoney(text, text);
+  if (amounts.length !== 1) return false;
+  const form = text.trim().replace(amounts[0].literal, "VALUE");
+  return /^(?:(?:the|our) )?(?:hall|venue|room|studio|supplies|materials|equipment|catering)(?: rental| hire)? (?:will cost|costs?|is priced at|is quoted at) VALUE[.!]?$/i.test(
+    form,
+  );
+}
+function isIncludedCost(text: string, amount: Amount) {
+  const after = text.slice(
+    text.indexOf(amount.literal) + amount.literal.length,
+  );
+  return (
+    /^[ ,]*(?:(?:per (?:seat|person|attendee)|each|apiece)[ ,]+)?(?:including|inclusive of|with) (?:all )?(?:materials|supplies|workbooks)(?: included)?[.!]?$/i.test(
+      after,
+    ) && !expense.test(text.slice(0, text.indexOf(amount.literal)))
+  );
+}
+// A second source can corroborate the verified starting price of a from/to
+// change. It can never supply the destination value or replace its citation.
+export function confirmsStartingPrice(
+  p: { sourceId: string; quote: string },
+  cents: unknown,
+) {
+  if (p.sourceId !== "brief" || typeof cents !== "number") return false;
+  const [amount, ...others] = citedMoney(p.quote, p.quote);
+  return (
+    amount?.cents === cents &&
+    !others.length &&
+    /^(?:the |our )?(?:current|accepted|existing) (?:paid )?(?:ticket|admission)(?: (?:price|rate|fee))? (?:costs|is|stands at) VALUE[.!]?$/i.test(
+      p.quote.replace(amount.literal, "VALUE"),
+    )
+  );
+}
 function requestsChange(text: string) {
   // Direct questions and observations have a monetary subject, but convey no
   // authorization to propose that amount. A polite imperative is a request.
@@ -140,11 +196,25 @@ function unsupported(text: string) {
   }
   return false;
 }
-function candidates(source: Source, document: boolean) {
+function candidates(
+  source: Source,
+  document: boolean,
+  expanded: boolean,
+  current: number,
+) {
   const found: Evidence[] = [];
   let blocked = false;
-  for (const { quote, text } of parts(source.text)) {
+  for (const { quote, text: original } of parts(source.text)) {
+    const text = expanded ? priceWording(original) : original;
     if (past(text)) continue;
+    if (
+      expanded &&
+      document &&
+      /^(?:an?|the) (?:early|earlier|original|previous) (?:edition|circular|notice|schedule|flyer|publication|card|sheet|draft) (?:listed|quoted|stated|showed) [^.!?]*\$\d+(?:\.\d{1,2})?[.!]?$/i.test(
+        text,
+      )
+    )
+      continue;
     if (
       /["“‘][^"”’]*?(?:\$|USD\b|dollars?\b)[^"”’]*["”’]/i.test(text) ||
       /\b(?:avoid|refrain|postpone|refrained|disallow|defer|don’t|shouldn't|shouldn’t|won’t|won't|mustn't|mustn’t|tentative|unapproved|proposal only|not approved)\b/i.test(
@@ -160,12 +230,37 @@ function candidates(source: Source, document: boolean) {
       blocked = true;
       continue;
     }
-    const amounts = citedMoney(source.text, text);
+    const amounts = citedMoney(source.text, original);
+    let selected = amounts.length === 1 ? amounts[0] : undefined;
+    let startingCents: number | undefined;
+    if (
+      expanded &&
+      !document &&
+      amounts.length === 2 &&
+      priceTheme(text) &&
+      /\b(?:change|raise|lower|move|switch|update|adjust|reduce|increase|drop)\b/i.test(
+        text,
+      )
+    ) {
+      const [before, after] = amounts;
+      if (
+        before.cents === current &&
+        text
+          .toLowerCase()
+          .includes(
+            ("from " + before.literal + " to " + after.literal).toLowerCase(),
+          )
+      ) {
+        selected = after;
+        startingCents = before.cents;
+      }
+    }
     if (
       amounts.length &&
       ticket.test(text) &&
       expense.test(text) &&
-      !historicalSpending(text)
+      !historicalSpending(text) &&
+      !(expanded && selected && isIncludedCost(text, selected))
     ) {
       // The cost of materials for a ticket is not its selling price.
       blocked = true;
@@ -178,6 +273,13 @@ function candidates(source: Source, document: boolean) {
       );
     if (
       historicalSpending(text) ||
+      (expanded && backgroundCost(original)) ||
+      (expanded &&
+        document &&
+        selected &&
+        /^(?:[\w -]{1,48}:\s*)?(?:venue|hall|studio|room) (?:rental|hire)(?: cost| fee)?\s*:?\s*VALUE[.!]?$/i.test(
+          text.replace(selected.literal, "VALUE"),
+        )) ||
       ((ancillary || expense.test(text)) &&
         !ticket.test(text) &&
         !activeEdit.test(text))
@@ -198,7 +300,13 @@ function candidates(source: Source, document: boolean) {
         activeEdit.test(text) &&
         !priceTheme(text) &&
         !/\b(?:set|use|put|apply) (?:that|this|it)\b/i.test(text) &&
-        !protectedQuotes.test(text)
+        !protectedQuotes.test(text) &&
+        !(
+          expanded &&
+          /^(?:please )?(?:update|reflect (?:this|that) (?:on|in)) (?:the |our )?(?:registration|booking|signup|sign-up) (?:form|page)(?: accordingly| to match)?[.!]?$/i.test(
+            text,
+          )
+        )
       )
         blocked = true;
       continue;
@@ -206,9 +314,17 @@ function candidates(source: Source, document: boolean) {
     const mentionsPrice =
       priceTheme(text) || (document && /\b(?:price|rate|fee)\b/i.test(text));
     if (
-      amounts.length !== 1 ||
+      !selected ||
       !mentionsPrice ||
-      (!assignment.test(text) && !(document && rate.test(text)))
+      (!assignment.test(text) &&
+        !(document && rate.test(text)) &&
+        !(
+          expanded &&
+          document &&
+          /^\s*(?:(?:standard|paid|regular|workshop|public|general) )*(?:ticket|admission|registration)s?\s*[:—–-]?\s*VALUE(?: (?:each|apiece|per (?:seat|person|ticket|attendee)))?[.!]?$/i.test(
+            text.replace(selected.literal, "VALUE"),
+          )
+        ))
     ) {
       blocked = true;
       continue;
@@ -253,7 +369,12 @@ function candidates(source: Source, document: boolean) {
       blocked = true;
       continue;
     }
-    found.push({ ...amounts[0], sourceId: source.id, quote });
+    found.push({
+      ...selected,
+      sourceId: source.id,
+      quote,
+      ...(startingCents === undefined ? {} : { startingCents }),
+    });
   }
   return { found, blocked };
 }
@@ -267,6 +388,7 @@ function chooseDocument(
   request: string,
   sources: readonly Source[],
   titles: ReadonlyMap<string, string>,
+  expanded: boolean,
 ) {
   const docs = sources.filter(
     (s) =>
@@ -274,8 +396,24 @@ function chooseDocument(
       (s.id !== "brief" || /\bbrief\b/i.test(request)),
   );
   const current = parts(request)
-    .filter((c) => !past(c.text))
-    .map((c) => c.text)
+    .map((c) =>
+      expanded
+        ? c.text.replace(
+            /,\s*not (?:the )?(?:last season['’]s|last year['’]s|old|previous|archived|obsolete)(?: [\w-]+)?[.!]?$/i,
+            "",
+          )
+        : c.text,
+    )
+    .filter((text) => !past(text))
+    .filter(
+      (text) =>
+        !(
+          expanded &&
+          /^(?:the |our )?(?:[\w-]+ ){0,3}(?:invoice|receipt|bill|estimate) (?:is (?:only )?(?:about|for)|covers|describes|lists) (?:the )?(?:supplies|materials|rental|catering|equipment)(?: only)?[.!]?$/i.test(
+            text,
+          )
+        ),
+    )
     .join(" ");
   const ref = " " + key(current.split(/,?\s+not the\s+/i)[0]) + " ";
   const matches = docs.filter((s) => {
@@ -285,6 +423,24 @@ function chooseDocument(
     );
   });
   if (matches.length) return matches.length === 1 ? matches[0] : undefined;
+  if (expanded) {
+    // An organizer may say "the handout" when the selected attachment is
+    // titled "Workshop handout". Match the document type in immutable room
+    // metadata, without using the model's nominated amount to pick a file.
+    const types = [
+      ...ref.matchAll(
+        /\b(?:the|our|that|this) (?:attached |workshop )?(\w+)\b/g,
+      ),
+    ]
+      .map((match) => match[1])
+      .filter((word) => pricingDocument.test(word));
+    const byType = docs.filter((doc) =>
+      types.some((word) =>
+        (" " + key(titles.get(doc.id) ?? "") + " ").includes(" " + word + " "),
+      ),
+    );
+    if (byType.length) return byType.length === 1 ? byType[0] : undefined;
+  }
   if (docs.length !== 1) return;
   const [one] = docs;
   const match =
@@ -311,15 +467,17 @@ export function reviewPriceIntent(
   sources: readonly Source[],
   current: number,
   titles: ReadonlyMap<string, string> = new Map(),
+  expanded = false,
 ): TicketIntent | undefined {
   const original = sources.at(-1);
+  const wording = expanded ? priceWording(request) : request;
   if (
     !original ||
     original.text !== request ||
     original.truncated ||
     !(
-      priceTheme(request) ||
-      (population.test(request) && citedMoney(request, request).length)
+      priceTheme(wording) ||
+      (population.test(wording) && citedMoney(request, request).length)
     )
   )
     return;
@@ -336,7 +494,7 @@ export function reviewPriceIntent(
       outside:
         "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation.",
     };
-  if (!requestsChange(request))
+  if (!requestsChange(wording))
     return clarify(
       "Is this a question about the current rate, or a request to change the price of future paid tickets?",
     );
@@ -350,7 +508,7 @@ export function reviewPriceIntent(
       "Which changes should be reviewed together? The request includes a setting in addition to ticket price.",
     );
   const previous = readTicketPrice(request, sources, current, titles);
-  const direct = candidates(original, false);
+  const direct = candidates(original, false, expanded, current);
   const potentialDoc =
     pricingDocument.test(request) ||
     sources
@@ -373,12 +531,12 @@ export function reviewPriceIntent(
       )
     )
       return clarify();
-    const doc = chooseDocument(request, sources.slice(0, -1), titles);
+    const doc = chooseDocument(request, sources.slice(0, -1), titles, expanded);
     if (!doc || doc.truncated)
       return clarify(
         "Which selected document gives the applicable rate for a future paid ticket?",
       );
-    const facts = candidates(doc, true);
+    const facts = candidates(doc, true, expanded, current);
     return facts.found.length === 1 && !facts.blocked
       ? { evidence: facts.found[0] }
       : clarify(

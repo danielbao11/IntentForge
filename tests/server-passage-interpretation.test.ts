@@ -776,3 +776,139 @@ test("full-envelope fallback cannot bypass an unresolved or mismatched ticket-pr
   const result = await interpret(provider, "r", "a", c);
   assert.equal(result.output?.kind, "clarification");
 });
+
+test("published price clarifications recover their exact source on replay; release 13 still asks", async () => {
+  const { freshContext } = await import(
+    "../eval/price-confirmation/protocol.mjs"
+  );
+  const { readFileSync } = await import("node:fs");
+  const rows = readFileSync(
+    new URL(
+      "../eval/price-confirmation/results/receipts.ndjson",
+      import.meta.url,
+    ),
+    "utf8",
+  )
+    .trim()
+    .split("\n")
+    .map((s) => JSON.parse(s));
+  for (const [id, cents, source] of [
+    ["pc01", 1190, "request-pc01"],
+    ["pc05", 2108, "current-flyer"],
+    ["pc07", 3850, "circular"],
+    ["pc19", 3370, "request-pc19"],
+    ["pc30", 4002, "request-pc30"],
+    ["pc34", 2739, "decision"],
+    ["pc38", 2501, "request-pc38"],
+    ["pc40", 2266, "handout"],
+    ["pc47", 710, "request-pc47"],
+    ["pc57", 2604, "timetable"],
+    ["pc60", 3129, "request-pc60"],
+    ["pc71", 3695, "operations"],
+  ] as const) {
+    const entry = rows.find((r) => r.id === id);
+    let calls = 0;
+    const archived: Provider = {
+      model: "archived",
+      supportsReadbacks: true,
+      checkInput: checkBindingInput,
+      async reserve() {},
+      async run() {
+        calls++;
+        return { text: entry.physical[0].rawText };
+      },
+    };
+    const args = [
+      archived,
+      "price-confirmation-evaluation",
+      "study-operator",
+      freshContext(id),
+    ] as const;
+    const previous = await interpret(...args, "workshop-interpreter/13");
+    assert.equal(previous.output?.kind, "clarification", id);
+    const next = (await interpret(...args)).output;
+    assert.equal(calls, 2, id);
+    assert.deepEqual(
+      next?.kind === "proposal" && next.ops,
+      [{ op: "set", target: "priceCents", value: cents }],
+      id,
+    );
+    assert.deepEqual(
+      next?.kind === "proposal" && next.refs.map((r) => r.sourceId),
+      [source],
+      id,
+    );
+  }
+});
+
+test("choosing a document requires the price-bearing instruction, not a matching amount in an ancillary file", async () => {
+  const card = {
+    id: "card",
+    version: 1,
+    text: "Ticket rate on the card: $32.41.",
+  };
+  const invoice = {
+    id: "invoice",
+    version: 1,
+    text: "The supply invoice total is $32.41.",
+  };
+  const wanted =
+    "Use the rate on the card for future paid tickets. The invoice covers supplies.";
+  for (const [request, ref] of [
+    [wanted, "P2"],
+    [wanted, ["P1", "P2"]],
+    ["Use the card or the invoice for future paid tickets.", "P1"],
+    ["Use the card for future paid tickets if the invoice is approved.", "P1"],
+    [
+      "The card lists a paid ticket price of $32.41. Is that still the right price?",
+      "P1",
+    ],
+  ] as const) {
+    const { result } = await probe(
+      request,
+      { edits: [["price", "$32.41", ref]] },
+      [card, invoice],
+    );
+    assert.notEqual(result.output?.kind, "proposal", request);
+  }
+});
+
+test("repairs for old and inclusive figures preserve scope, current-price preconditions and extra edits", async () => {
+  for (const [request, edits] of [
+    [
+      "Change the ticket price from $24 to $32.41 going forward.",
+      [["price", "$32.41", "P1"]],
+    ],
+    [
+      "The materials for each paid ticket will cost $32.41.",
+      [["price", "$32.41", "P1"]],
+    ],
+    [
+      "The ticket fee will be $32.41 plus materials.",
+      [["price", "$32.41", "P1"]],
+    ],
+    [
+      "I would like to know whether the future admission rate is $32.41.",
+      [["price", "$32.41", "P1"]],
+    ],
+    [
+      "I would like to offer a ticket for $32.41 if we book the venue.",
+      [["price", "$32.41", "P1"]],
+    ],
+    [
+      "New tickets cost $32.41. Update the registration form to require a mailing address.",
+      [["price", "$32.41", "P1"]],
+    ],
+    [
+      "Set the room rental to $200. For future tickets charge $32.41.",
+      [
+        ["expense", "$200", "P1"],
+        ["price", "$32.41", "P2"],
+      ],
+    ],
+  ] as const) {
+    const { result } = await probe(request, { edits });
+    if (result.output?.kind === "proposal")
+      assert.equal(result.output.ops.length, 2, request);
+  }
+});

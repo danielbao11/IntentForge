@@ -2,7 +2,12 @@ import type { Op } from "../packages/semantic-engine/types.ts";
 import type { Output } from "./ai.ts";
 import { citedMoney } from "./money-request.ts";
 import { demand } from "./store.ts";
-import { historicalSpending, type TicketIntent } from "./price-intent.ts";
+import {
+  historicalSpending,
+  backgroundCost,
+  confirmsStartingPrice,
+  type TicketIntent,
+} from "./price-intent.ts";
 import { requestsExistingControlEdit } from "./registration-request.ts";
 
 type Source = {
@@ -265,7 +270,7 @@ export function passageOutput(
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
-  protocol: 9 | 10 | 11 | 12 | 13 = 9,
+  protocol: 9 | 10 | 11 | 12 | 13 | 14 = 9,
   priceReading?: TicketIntent,
 ): Output {
   const refined = protocol >= 10;
@@ -292,7 +297,7 @@ export function passageOutput(
     };
   }
   if (
-    protocol === 13 &&
+    protocol >= 13 &&
     priceReading &&
     "outside" in priceReading &&
     ("ask" in raw || "edits" in raw || "outside" in raw)
@@ -310,7 +315,7 @@ export function passageOutput(
     "Provide one to four supported edits.",
   );
   if (
-    protocol === 13 &&
+    protocol >= 13 &&
     priceReading &&
     "question" in priceReading &&
     raw.edits.some((edit) => Array.isArray(edit) && edit[0] === "price")
@@ -321,7 +326,7 @@ export function passageOutput(
       choices: [],
     };
   const edits =
-    protocol === 13 &&
+    protocol >= 13 &&
     priceReading &&
     "evidence" in priceReading &&
     raw.edits.length > 1
@@ -339,7 +344,8 @@ export function passageOutput(
             typeof ids[0] === "string" &&
             Object.hasOwn(passages, ids[0]) &&
             passages[ids[0]].sourceId === sources.at(-1)?.id &&
-            historicalSpending(passages[ids[0]].quote) &&
+            (historicalSpending(passages[ids[0]].quote) ||
+              (protocol >= 14 && backgroundCost(passages[ids[0]].quote))) &&
             citedMoney(request, passages[ids[0]].quote).some(
               (m) => m.literal === edit[1],
             )
@@ -449,7 +455,12 @@ export function passageOutput(
         ids.some(
           (id) =>
             passages[id].sourceId !== evidence.sourceId &&
-            passages[id].sourceId !== original,
+            passages[id].sourceId !== original &&
+            !(
+              protocol >= 14 &&
+              "startingCents" in evidence &&
+              confirmsStartingPrice(passages[id], evidence.startingCents)
+            ),
         )
       )
         return {
