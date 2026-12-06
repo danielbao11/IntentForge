@@ -2,7 +2,6 @@ import { portable } from "../packages/semantic-engine/index.ts";
 import type {
   Input,
   Proposal as Patch,
-  Op,
   Decision,
 } from "../packages/semantic-engine/types.ts";
 import { demand } from "./store.ts";
@@ -10,6 +9,7 @@ import {
   dataSummary,
   checkVersionLineage,
   versions,
+  reviewedRules,
   problemFreeCheck,
   fingerprint,
   type State,
@@ -57,9 +57,6 @@ export function prepare(s: State, selection: ReviewSelection) {
     "Review a restoration separately.",
   );
   const rationale = selection.rationale ?? restored?.rationale;
-  const originalSpec = restored
-    ? s.revisions.find((r) => r.head === restored.restoreHead)!.spec
-    : s.spec;
   const refs = versions(
     s,
     items.flatMap((x) => x.sourceIds),
@@ -74,12 +71,27 @@ export function prepare(s: State, selection: ReviewSelection) {
     }));
   const input: Input = {
     head: s.head,
-    spec: originalSpec,
-    rules: s.rules,
+    spec: s.spec,
+    rules: reviewedRules(s),
     data: dataSummary(s),
     sourceVersions: refs,
     proposals: patches,
   };
+  if (restored && restored.restoreHead !== undefined) {
+    const historical = s.revisions.find((r) => r.head === restored.restoreHead);
+    demand(
+      historical,
+      409,
+      "revision_missing",
+      "The requested historical revision is unavailable.",
+    );
+    input.restoration = {
+      revision: historical.head,
+      proposalId: restored.id,
+      sourceIds: [...restored.sourceIds],
+      spec: historical.spec,
+    };
+  }
   let preliminary = problemFreeCheck(input);
   let pinned: number | undefined;
   if (alternative) {
@@ -100,28 +112,7 @@ export function prepare(s: State, selection: ReviewSelection) {
       "invalid_alternative",
       "This alternative is unavailable at the current quantities.",
     );
-    const op: Op = { op: "set", target, value: pinned };
-    const existing = patches.find((p) =>
-      p.ops.some((x) => x.op === "set" && x.target === target),
-    );
-    if (existing) {
-      existing.id += "-alternative";
-      existing.ops = existing.ops.map((x) =>
-        x.op === "set" && x.target === target ? op : x,
-      );
-    } else {
-      // A derived, explicitly reviewed bundle still obeys the engine's selection/operation limits.
-      if (patches.length === 3) {
-        patches[2].id += "-alternative";
-        patches[2].ops.push(op);
-      } else
-        patches.push({
-          id: "resolution-" + alternative,
-          baseHead: s.head,
-          sourceIds: [s.rules.price.sourceId],
-          ops: [op],
-        });
-    }
+    input.resolution = { target, value: pinned };
     preliminary = problemFreeCheck(input);
   }
   let decision: Decision | undefined;

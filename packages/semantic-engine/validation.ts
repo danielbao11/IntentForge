@@ -219,29 +219,35 @@ export function validateProposal(
     "A proposal supports 1 to 8 operations.",
   );
   p.ops.forEach(validateOp);
+  validateSources(p.sourceIds, refs);
+}
+export function validateSources(
+  sourceIds: string[],
+  refs: Record<string, number>,
+) {
   requireValue(
-    Array.isArray(p.sourceIds) &&
-      p.sourceIds.length > 0 &&
-      p.sourceIds.length <= 8,
+    Array.isArray(sourceIds) && sourceIds.length > 0 && sourceIds.length <= 8,
     "A proposal needs 1 to 8 source references.",
   );
-  p.sourceIds.forEach((s) => {
+  sourceIds.forEach((s) => {
     id(s, "source ID");
     requireValue(Object.hasOwn(refs, s), "Unknown source reference.");
   });
   requireValue(
-    new Set(p.sourceIds).size === p.sourceIds.length,
+    new Set(sourceIds).size === sourceIds.length,
     "Duplicate source reference.",
   );
 }
 export function validateRules(r: Rules, refs: Record<string, number>) {
   exact(r, ["price", "budget"], "accepted rules");
-  exact(r.budget, ["id", "version", "sourceId"], "budget rule");
-  exact(
-    r.price,
-    ["id", "version", "sourceId", "valueCents"],
-    "ticket-price rule",
-  );
+  const refKeys = (rule: Rules[keyof Rules]) => [
+    "id",
+    "version",
+    "sourceId",
+    ...(rule?.sourceVersion === undefined ? [] : ["sourceVersion"]),
+  ];
+  exact(r.budget, refKeys(r.budget), "budget rule");
+  exact(r.price, [...refKeys(r.price), "valueCents"], "ticket-price rule");
   requireValue(
     r.budget.id === "budget-coverage" && r.price.id === "ticket-price",
     "Unsupported accepted rule.",
@@ -254,6 +260,13 @@ export function validateRules(r: Rules, refs: Record<string, number>) {
       Object.hasOwn(refs, rule.sourceId),
       "Missing accepted rule source.",
     );
+    if (rule.sourceVersion !== undefined)
+      whole(
+        rule.sourceVersion,
+        "Source version at rule adoption",
+        refs[rule.sourceId],
+        1,
+      );
   }
 }
 export function validateDecision(d: Decision, r: Rules, spec: Spec) {

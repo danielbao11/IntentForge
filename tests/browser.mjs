@@ -5,6 +5,12 @@ import { createServer } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
+import {
+  acknowledgedRegistration,
+  eraseExpiredRegistration,
+  recoveryAcrossRevision,
+  idleHostedRecovery,
+} from "./browser-delivery.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
 import { interpretationUI } from "./browser-interpretation.mjs";
 
@@ -137,6 +143,24 @@ try {
     "Source reviewer",
   );
   await draftRaces(draftingOwner, draftingEditor, command, ok);
+  await compare(owner);
+  await owner.getByRole("button", { name: /Set cost to \$700/ }).click();
+  await owner.getByLabel("Reason for the decision").waitFor();
+  assert.match(
+    await owner.locator(".proof-total:visible").innerText(),
+    /\$0\s*balance/,
+  );
+  for (const author of ["Maya", "Leo"]) {
+    assert.match(
+      await owner
+        .getByRole("button", { name: new RegExp(author + " alone") })
+        .innerText(),
+      /\+\$50/,
+    );
+  }
+  ok(
+    "The $700 expense alternative breaks even and preserves both separate original $50 surpluses",
+  );
   await compare(owner);
   await approvePrice(owner);
   for (let i = 1; i <= 4; i++) await register(editor, "Sample " + i);
@@ -316,12 +340,30 @@ try {
   await click(recovery, "Reserve place");
   await recovery.getByText("Test response interrupted after commit.").waitFor();
   await recovery.reload();
-  await register(recovery, "Sample retry");
+  await recovery
+    .getByRole("button", { name: "Retry original registration" })
+    .waitFor();
+  assert.equal(
+    await recovery.getByLabel("Attendee name").inputValue(),
+    "Sample retry",
+  );
+  await click(recovery, "Retry original registration");
+  await recovery.getByText(/Registered · Sample retry · \$25/).waitFor();
   await recovery.getByRole("button", { name: /^Records / }).click();
   assert.equal(await recovery.locator(".record-list li").count(), 1);
   ok(
     "Retrying the same registration after a committed 500 response and reload preserves one original row",
   );
+  await recoveryAcrossRevision({ page, room, joined, compare, click, ok });
+  await acknowledgedRegistration(await page(), base, ok);
+  for (const cause of [
+    "initial state",
+    "events",
+    "deadline",
+    "interrupted join",
+  ])
+    await eraseExpiredRegistration(await page(), base, ok, cause);
+  await idleHostedRecovery(await page(), base, ok);
   // Lose each successful bootstrap response after the server already committed.
   async function loseBootstrap(tab, endpoint) {
     let original;

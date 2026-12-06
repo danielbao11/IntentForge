@@ -156,7 +156,7 @@ const usd = new Intl.NumberFormat("en-US", {
   currency: "USD",
 });
 
-function numericRequest(request: string) {
+export function numericRequest(request: string) {
   if (typeof request !== "string" || request.length > 800) return;
   const input = request.trim();
   const citation = sourceInstruction.exec(input);

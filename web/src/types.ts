@@ -3,6 +3,7 @@ import {
   summarize,
 } from "../../packages/semantic-engine/index.ts";
 import type { Spec, Field } from "../../packages/semantic-engine/types.ts";
+import { adoptedSource } from "../../packages/semantic-engine/rule-source.ts";
 export type { Spec, Field } from "../../packages/semantic-engine/types.ts";
 export function questionChanges(before: Spec | undefined, after: Spec) {
   const oldFields = before?.fields ?? [];
@@ -77,6 +78,7 @@ export type Rules = {
 };
 export type Registration = {
   id: string;
+  requestKey?: string;
   name: string;
   ticketTier: "paid" | "free";
   status: "confirmed" | "waitlisted";
@@ -84,6 +86,10 @@ export type Registration = {
   creationRevision: number;
   quotedPriceCents: number;
 };
+export type RegistrationInput = Pick<
+  Registration,
+  "name" | "ticketTier" | "answers" | "quotedPriceCents"
+> & { head: number };
 export type Room = {
   roomId: string;
   actor: Actor;
@@ -141,22 +147,7 @@ export function acceptedRuleSource(
   const rule = room.revisions.find((revision) => revision.head === head)?.rules[
     key
   ];
-  if (!rule) return;
-  const adopted = room.revisions.find(
-    ({ rules }) =>
-      rules[key].id === rule.id &&
-      rules[key].version === rule.version &&
-      rules[key].sourceId === rule.sourceId,
-  );
-  if (!adopted) return;
-  // Earlier releases appended a new, immutable decision source in the same
-  // transaction as its revision, after collecting the preview's source pins.
-  const version =
-    adopted.sourceVersions[rule.sourceId] ??
-    (rule.sourceId === "decision-" + adopted.head ? 1 : undefined);
-  return room.sourceHistory.find(
-    (s) => s.id === rule.sourceId && s.version === version,
-  );
+  if (rule) return adoptedSource(room.revisions, room.sourceHistory, key, rule);
 }
 export type Witness = {
   balanceCents: number;

@@ -1,16 +1,27 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { check, canonical } from "../packages/semantic-engine/index.ts";
+import {
+  check,
+  checkerVersion,
+  canonical,
+} from "../packages/semantic-engine/index.ts";
 const file =
   process.argv[2] ??
   new URL("./counterexamples/flagship.json", import.meta.url);
 const fixture = JSON.parse(fs.readFileSync(file, "utf8"));
 const legacy = fixture.format === "intentforge-counterexample/v1";
 assert.ok(
-  legacy || fixture.format === "intentforge-counterexample/v2",
+  legacy ||
+    fixture.format === "intentforge-counterexample/v2" ||
+    fixture.format === "intentforge-counterexample/v3",
   "Unsupported fixture format.",
 );
 const { base, individual, candidate, witness, evidence } = check(fixture.input);
+assert.equal(
+  fixture.format === "intentforge-counterexample/v3",
+  witness.checkerVersion === checkerVersion,
+  "The fixture header and witness contract disagree.",
+);
 const expected = { ...fixture.expected };
 if (!legacy) {
   assert.deepEqual(

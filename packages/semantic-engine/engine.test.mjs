@@ -265,3 +265,96 @@ test("CLI verifies the source-version snapshot in new exports and replays histor
   assert.notEqual(changed.status, 0);
   assert.match(changed.stderr, /source versions/i);
 });
+
+test("resolved and restored witness exports retain the original requests and replay their separate decision", (t) => {
+  const dir = fs.mkdtempSync(join(tmpdir(), "intentforge-review-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const pair = item("flagship");
+  const resolution = {
+    ...pair,
+    resolution: { target: "expenseCents", value: 70000 },
+  };
+  const oldField = item("optional-select").proposals[0].ops[0].field;
+  const current = {
+    ...oldField,
+    label: "Fictional private label",
+    options: ["North", "South"],
+  };
+  const restored = {
+    ...pair,
+    head: 2,
+    spec: { ...pair.spec, fields: [current] },
+    proposals: [],
+    restoration: {
+      revision: 1,
+      proposalId: "private-restore-request",
+      sourceIds: [pair.rules.budget.sourceId],
+      spec: {
+        ...pair.spec,
+        fields: [
+          {
+            ...current,
+            label: "Earlier private label",
+            options: ["South", "North"],
+          },
+        ],
+      },
+    },
+  };
+  for (const input of [resolution, restored]) {
+    const result = check(input);
+    const fixture = portable(input);
+    assert.equal(fixture.format, "intentforge-counterexample/v3");
+    assert.equal(fixture.expected.base.balanceCents, result.base.balanceCents);
+    assert.equal(
+      fixture.expected.witness.balanceCents,
+      result.witness.balanceCents,
+    );
+    if (input === restored) {
+      assert.deepEqual(result.witness.affectedFields, ["field." + current.id]);
+      assert.deepEqual(fixture.expected.witness.affectedFields, [
+        "field.question-01",
+      ]);
+      assert.deepEqual(fixture.expected.witness.proposalIds, ["restoration-1"]);
+      assert.doesNotMatch(JSON.stringify(fixture), /private|North|South/);
+    } else {
+      assert.deepEqual(
+        fixture.expected.individual.map((w) => w.balanceCents),
+        [5000, 5000],
+      );
+      assert.equal(fixture.expected.witness.balanceCents, 0);
+      assert.deepEqual(fixture.expected.candidate.resolution, input.resolution);
+    }
+    const file = join(dir, "case.json");
+    fs.writeFileSync(file, JSON.stringify(fixture));
+    const replay = spawnSync(
+      process.execPath,
+      [fileURLToPath(new URL("../../eval/replay.mjs", import.meta.url)), file],
+      { encoding: "utf8" },
+    );
+    assert.equal(replay.status, 0, replay.stderr);
+  }
+});
+
+test("portable witnesses declare the checker contract their source pins require", () => {
+  const legacy = item("flagship");
+  assert.equal(portable(legacy).format, "intentforge-counterexample/v2");
+  const original = check(legacy);
+  assert.equal(original.witness.checkerVersion, "workshop/1.0.0");
+  const resolved = check({
+    ...legacy,
+    resolution: { target: "expenseCents", value: 70000 },
+  });
+  assert.deepEqual(resolved.base, original.base);
+  assert.deepEqual(resolved.individual, original.individual);
+  assert.equal(resolved.witness.checkerVersion, "workshop/1.1.0");
+  const pinned = structuredClone(legacy);
+  pinned.rules.budget.sourceVersion =
+    pinned.sourceVersions[pinned.rules.budget.sourceId];
+  const fixture = portable(pinned);
+  assert.equal(fixture.format, "intentforge-counterexample/v3");
+  assert.equal(fixture.expected.witness.checkerVersion, "workshop/1.1.0");
+  const replay = check(fixture.input);
+  assert.deepEqual(replay.witness, fixture.expected.witness);
+  assert.equal(replay.evidence.checkerVersion, replay.witness.checkerVersion);
+});

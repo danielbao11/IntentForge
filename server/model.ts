@@ -6,6 +6,7 @@ import {
   canonical,
 } from "../packages/semantic-engine/index.ts";
 import { demand, hash, id, now, ROOM_TTL, type Store } from "./store.ts";
+import { adoptedSource } from "../packages/semantic-engine/rule-source.ts";
 
 export type Spec = ReturnType<typeof defaultSpec>;
 export type Rules = ReturnType<typeof initialRules>;
@@ -186,10 +187,42 @@ export function checkVersionLineage(s: State, version: Proposal) {
     current = parent;
   }
 }
-export function save(store: Store, s: State) {
+export function reviewedRules(s: State): Rules {
+  const pin = (key: keyof Rules) => {
+    const ref = adoptedSource(s.revisions, s.sourceHistory, key, s.rules[key]);
+    demand(
+      ref,
+      409,
+      "rule_source_unavailable",
+      "The source version that authorized the accepted decision is unavailable.",
+    );
+    return ref.version;
+  };
+  return {
+    budget: { ...s.rules.budget, sourceVersion: pin("budget") },
+    price: { ...s.rules.price, sourceVersion: pin("price") },
+  };
+}
+export const EVENT_ADMISSION_LIMIT = 1000;
+function encodeSnapshot(s: State) {
   const state = JSON.stringify(s);
+  // An already admitted provider task can still append its completion event
+  // after the room fills. Budget the full width of the room's event cursor.
+  const cursorHeadroom = Math.max(
+    0,
+    String(EVENT_ADMISSION_LIMIT).length - String(s.seq).length,
+  );
+  return Buffer.byteLength(state) + cursorHeadroom <= 900000
+    ? state
+    : undefined;
+}
+export function fitsAfterEvent(s: State) {
+  return encodeSnapshot({ ...s, seq: s.seq + 1 }) !== undefined;
+}
+export function save(store: Store, s: State) {
+  const state = encodeSnapshot(s);
   demand(
-    Buffer.byteLength(state) <= 900000,
+    state !== undefined,
     429,
     "room_full",
     "This room has reached its storage limit. Open a fresh workshop.",

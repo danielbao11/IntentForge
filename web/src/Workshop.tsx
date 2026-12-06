@@ -1,5 +1,12 @@
-import { useMemo, useState } from "react";
-import type { Registration, Room, Review, Spec } from "./types";
+import { useMemo, useRef, useState } from "react";
+import type {
+  Registration,
+  RegistrationInput,
+  Room,
+  Review,
+  Spec,
+} from "./types";
+import { pendingRegistration } from "./room";
 import { money, plan } from "./types";
 import { Icon, Notice, Status } from "./ui";
 type Props = {
@@ -8,7 +15,9 @@ type Props = {
   busy: boolean;
   showAccepted: () => void;
   lineage: (target: string) => void;
-  register: (payload: object) => Promise<unknown>;
+  register: (
+    payload: RegistrationInput,
+  ) => Promise<{ registration: Registration }>;
   full: boolean;
   toggleFull: () => void;
 };
@@ -143,13 +152,18 @@ export function Workshop({
   full,
   toggleFull,
 }: Props) {
+  const original = pendingRegistration(room.roomId)?.payload;
   const [tab, setTab] = useState("form"),
-    [name, setName] = useState(""),
-    [tier, setTier] = useState<"paid" | "free">("paid"),
-    [answers, setAnswers] = useState<Record<string, string>>({});
+    [name, setName] = useState(original?.name ?? ""),
+    [tier, setTier] = useState<"paid" | "free">(original?.ticketTier ?? "paid"),
+    [answers, setAnswers] = useState<Record<string, string>>(
+      original?.answers ?? {},
+    );
   const [sent, setSent] = useState(""),
     [fail, setFail] = useState(""),
-    [terms, setTerms] = useState<number | null>(null);
+    [terms, setTerms] = useState<number | null>(original?.head ?? null),
+    [sending, setSending] = useState(false);
+  const inFlight = useRef(false);
   const spec = review?.result.spec || room.spec;
   const calc = useMemo(
     () => review?.result.witness || plan(spec, room.registrations),
@@ -167,36 +181,44 @@ export function Workshop({
     e.preventDefault();
     setFail("");
     setSent("");
-    if (changedTerms) {
+    if (inFlight.current || review || room.actor.role === "viewer") return;
+    if (!original && changedTerms) {
       setTerms(room.head);
       return;
     }
-    if (review || room.actor.role === "viewer") return;
+    inFlight.current = true;
+    setSending(true);
     try {
-      const r = (await register({
-        name: name.trim(),
-        ticketTier: tier,
-        head: terms ?? room.head,
-        quotedPriceCents: tier === "paid" ? spec.priceCents : 0,
-        answers: Object.fromEntries(
-          spec.fields
-            .filter((f) => answers[f.id])
-            .map((f) => [f.id, answers[f.id]]),
-        ),
-      })) as { status?: string; registration?: Registration };
-      const state = r.registration?.status || r.status;
+      const { registration } = await register(
+        original ?? {
+          name: name.trim(),
+          ticketTier: tier,
+          head: terms ?? room.head,
+          quotedPriceCents: tier === "paid" ? spec.priceCents : 0,
+          answers: Object.fromEntries(
+            spec.fields
+              .filter((f) => answers[f.id])
+              .map((f) => [f.id, answers[f.id]]),
+          ),
+        },
+      );
       setSent(
-        (state === "waitlisted" ? "Waitlisted" : "Registered") +
+        (registration.status === "waitlisted" ? "Waitlisted" : "Registered") +
           " · " +
-          name.trim() +
+          registration.name +
           " · " +
-          (tier === "paid" ? money(spec.priceCents) : "Free place"),
+          (registration.ticketTier === "paid"
+            ? money(registration.quotedPriceCents)
+            : "Free place"),
       );
       setName("");
       setAnswers({});
       setTerms(null);
     } catch (e) {
       setFail((e as Error).message);
+    } finally {
+      inFlight.current = false;
+      setSending(false);
     }
   };
   return (
@@ -290,7 +312,7 @@ export function Workshop({
               One ticket per fictional attendee. No payment is collected.
             </p>
             <form onSubmit={submit}>
-              <fieldset>
+              <fieldset disabled={sending || !!original}>
                 <legend>Ticket type</legend>
                 <div className="ticket-options">
                   {(["paid", "free"] as const).map((t) => {
@@ -335,6 +357,7 @@ export function Workshop({
                   required
                   value={name}
                   autoComplete="off"
+                  readOnly={sending || !!original}
                   onChange={(e) => {
                     updateTerms();
                     setName(e.target.value);
@@ -361,6 +384,7 @@ export function Workshop({
                   <select
                     id={"question-" + f.id}
                     required={f.required}
+                    disabled={sending || !!original}
                     value={answers[f.id] || ""}
                     onChange={(e) => {
                       updateTerms();
@@ -374,7 +398,15 @@ export function Workshop({
                   </select>
                 </div>
               ))}
-              {changedTerms && (
+              {original && !sending && (
+                <Notice>
+                  The outcome of {original.name}’s registration is unconfirmed.
+                  Retry the original {original.ticketTier} place at{" "}
+                  {money(original.quotedPriceCents)} from revision{" "}
+                  {original.head}.
+                </Notice>
+              )}
+              {!original && changedTerms && (
                 <Notice bad>
                   The application changed while you were entering this
                   registration. Check the displayed terms before submitting.
@@ -395,7 +427,10 @@ export function Workshop({
               )}
               <button
                 className={"btn " + (review ? "secondary" : "primary")}
-                disabled={busy || !!review || room.actor.role === "viewer"}
+                disabled={
+                  busy || sending || !!review || room.actor.role === "viewer"
+                }
+                formNoValidate={!!original}
               >
                 {review ? (
                   <>
@@ -404,6 +439,10 @@ export function Workshop({
                   </>
                 ) : room.actor.role === "viewer" ? (
                   "Viewer access"
+                ) : sending ? (
+                  "Submitting registration…"
+                ) : original ? (
+                  "Retry original registration"
                 ) : changedTerms ? (
                   "Review updated terms"
                 ) : available <= 0 ? (

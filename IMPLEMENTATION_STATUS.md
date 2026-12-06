@@ -1,5 +1,11 @@
 # Implementation status
 
+## Post-release engineering review
+
+The local revision fixes booking retries across price changes, evidence attribution, restore comparisons and interrupted interpretations. The published v1.0.2 artifacts describe the earlier implementation. [Evidence and reproduction commands](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
+
+## Published release
+
 Release 1.0.2 is deployed on Workers Free. The public v7 interpreter preserved a two-way seat choice and cited the contributor’s actual reply. Public sessions recovered lost bootstrap responses, retained drafts across source changes and exercised both required workshop demonstrations. A clean application checkout passed 72 deterministic tests, 12 Chromium workflows and all 426 synthetic consistency cases per comparison arm. The remaining personal owner exercise and independent human usability check require human participation. [Release 1.0.2 evidence](docs/HOSTED_VERIFICATION.md#release-102-verification)
 
 The public workshop runs on the verified Workers Free account. On December 2, 2026, two independent editor sessions produced correct source-linked live proposals in one hosted room. A simulated organizer approved and applied the $27 resolution. Hosted SQLite storage and desktop/mobile browser rechecks passed on the same deployed build. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Hosted evidence](docs/HOSTED_VERIFICATION.md)

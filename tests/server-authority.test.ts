@@ -9,32 +9,13 @@ import { createLocalStore } from "../server/local-store.ts";
 import { reserveAttempt } from "../server/store.ts";
 import { acceptedRuleSource, type Room } from "../web/src/types.ts";
 
-type Session = { roomId: string; token: string };
-type Body = Record<string, unknown>;
+import { createApi, type Session, type Body } from "./authority-client.ts";
+import { raceRoomCommands } from "./sqlite-race.ts";
+
 async function setup(options: Options = {}, path = ":memory:") {
   const store = createLocalStore(path),
     app = createApp(store, options);
-  async function api(
-    path: string,
-    body?: Body,
-    session?: Session,
-    key = crypto.randomUUID(),
-    headers: Record<string, string> = {},
-  ) {
-    const r = await app.fetch(
-      new Request("http://local" + path, {
-        method: body ? "POST" : "GET",
-        headers: {
-          "Content-Type": "application/json",
-          "Idempotency-Key": key,
-          ...(session ? { Authorization: "Bearer " + session.token } : {}),
-          ...headers,
-        },
-        ...(body ? { body: JSON.stringify(body) } : {}),
-      }),
-    );
-    return { status: r.status, body: (await r.json()) as Record<string, any> };
-  }
+  const api = createApi(app);
   const initial = await api("/api/rooms", {});
   assert.equal(initial.status, 201);
   const owner = initial.body as Session;
@@ -266,7 +247,8 @@ test("three actual checks, portable counterexample, authorized decision replacem
     422,
   );
   const exp = await t.call("export", pair);
-  assert.equal(exp.body.format, "intentforge-counterexample/v2");
+  assert.equal(exp.body.format, "intentforge-counterexample/v3");
+  assert.equal(exp.body.expected.witness.checkerVersion, "workshop/1.1.0");
   assert.ok(!JSON.stringify(exp.body).includes(t.owner.roomId));
   for (const [alternative, expected] of [
     ["free", 10],
@@ -306,6 +288,94 @@ test("three actual checks, portable counterexample, authorized decision replacem
       .body.registration.quotedPriceCents,
     2700,
   );
+});
+test("a later brief revision is watched while the witness, receipt and export cite the adopted source", async () => {
+  const t = await setup();
+  try {
+    await t.apply(alternative);
+    // The first release stored this immutable replacement in the original
+    // transaction without copying its source pin to the adopting revision.
+    const persisted = JSON.parse(
+      String(
+        t.store.rows("SELECT state FROM rooms WHERE room=?", t.owner.roomId)[0]
+          .state,
+      ),
+    );
+    delete persisted.revisions[1].sourceVersions["decision-2"];
+    t.store.rows(
+      "UPDATE rooms SET state=? WHERE room=?",
+      JSON.stringify(persisted),
+      t.owner.roomId,
+    );
+    const brief = (version: number) => ({
+      id: "brief",
+      title: "Workshop brief",
+      text: "Revised wording " + version,
+      version,
+    });
+    assert.equal((await t.call("source", brief(1))).status, 200);
+    const pid = await t.propose("Name this edition.", [
+      { op: "set", target: "title", value: "Winter workshop" },
+    ]);
+    const selection = { proposalIds: [pid] };
+    const preview = await t.call("preview", selection);
+    assert.equal(preview.status, 200);
+    assert.equal(preview.body.evidence.sourceVersions.brief, 2);
+    const [budget, price] = preview.body.witness.checks;
+    assert.equal(
+      budget.sourceVersion ??
+        preview.body.evidence.sourceVersions[budget.sourceId],
+      1,
+      "The accepted budget was adopted from brief v1, while the fresh proposal cites brief v2.",
+    );
+    assert.deepEqual([budget.sourceId, budget.sourceVersion], ["brief", 1]);
+    assert.deepEqual([price.sourceId, price.sourceVersion], ["decision-2", 1]);
+    const approval = await t.approval(selection);
+    const exported = (await t.call("export", selection)).body;
+    const publicBrief = exported.input.rules.budget.sourceId;
+    assert.equal(exported.input.sourceVersions[publicBrief], 2);
+    assert.equal(exported.input.rules.budget.sourceVersion, 1);
+    assert.equal(exported.expected.witness.checks[0].sourceVersion, 1);
+    assert.equal((await t.call("source", brief(2))).status, 200);
+    assert.equal((await t.call("apply", approval)).status, 409);
+    const receipt = (await t.call("receipt?id=" + approval.approvalId)).body;
+    assert.equal(receipt.input.sourceVersions.brief, 2);
+    assert.equal(receipt.witness.checks[0].sourceVersion, 1);
+    const state = (await t.call("state")).body as Room;
+    assert.equal(state.head, 2);
+    assert.equal(acceptedRuleSource(state, "budget", state.head)?.version, 1);
+    const restore = await t.call("restore", {
+      head: 1,
+      rationale: "Return to the original terms.",
+    });
+    assert.equal(restore.status, 200);
+    const selected = { proposalIds: [restore.body.proposalId] };
+    const restoring = await t.call("preview", selected);
+    assert.equal(restoring.status, 200);
+    assert.equal(restoring.body.evidence.rules.budget.sourceVersion, 1);
+    assert.equal(restoring.body.evidence.sourceVersions.brief, 3);
+    // An absent mutable source pin cannot be reconstructed from today's
+    // source text. Withhold the review without losing the room records.
+    const oldRoom = JSON.parse(
+      String(
+        t.store.rows("SELECT state FROM rooms WHERE room=?", t.owner.roomId)[0]
+          .state,
+      ),
+    );
+    delete oldRoom.revisions[0].sourceVersions.brief;
+    t.store.rows(
+      "UPDATE rooms SET state=? WHERE room=?",
+      JSON.stringify(oldRoom),
+      t.owner.roomId,
+    );
+    assert.equal(
+      (await t.call("preview", selected)).body.error.code,
+      "rule_source_unavailable",
+    );
+    assert.equal((await t.call("state")).body.head, 2);
+  } finally {
+    t.store.close();
+  }
 });
 test("changed quotes invalidate a pinned $27 candidate; newest valid alternative cannot inherit its approval", async () => {
   const t = await setup(),
@@ -634,6 +704,110 @@ test("competing exact approvals serialize and only one can advance the head", as
   assert.deepEqual(simultaneous.map((x) => x.status).sort(), [200, 409]);
   assert.equal((await t.call("state")).body.head, 2);
 });
+for (const tier of ["paid", "free"] as const) {
+  test(
+    "independent SQLite connections race for the last " +
+      tier +
+      " place and the same head",
+    async (ctx) => {
+      const dir = mkdtempSync(join(tmpdir(), "intentforge-race-"));
+      ctx.after(() => rmSync(dir, { recursive: true, force: true }));
+      const path = join(dir, "rooms.sqlite");
+      const t = await setup({}, path);
+      const quota = tier === "paid" ? 32 : 8;
+      const registration = (name: string) => ({
+        ...ticket,
+        name,
+        ticketTier: tier,
+        quotedPriceCents: tier === "paid" ? 2500 : 0,
+      });
+      try {
+        const editors = [
+          await t.invite("editor", "Lee"),
+          await t.invite("editor", "Mina"),
+        ];
+        for (let i = 1; i < quota; i++) {
+          const result = await t.call(
+            "register",
+            registration("Fictional attendee " + i),
+          );
+          assert.equal(result.body.registration.status, "confirmed");
+        }
+        const replies = await raceRoomCommands(
+          path,
+          editors.map((session, i) => ({
+            endpoint: "register",
+            session,
+            body: registration("Fictional contestant " + i),
+          })),
+          true,
+        );
+        assert.deepEqual(
+          replies.map(({ status }) => status),
+          [200, 200],
+        );
+        assert.deepEqual(
+          replies.map(({ body }) => body.registration.status).sort(),
+          ["confirmed", "waitlisted"],
+        );
+
+        const commands = [];
+        for (const [i, editor] of editors.entries()) {
+          const title = "Workshop " + (i + 1);
+          const id = await t.propose(
+            title,
+            [{ op: "set", target: "title", value: title }],
+            editor,
+          );
+          commands.push({
+            session: t.owner,
+            endpoint: "apply",
+            body: await t.approval({ proposalIds: [id] }),
+          });
+        }
+        const revisions = await raceRoomCommands(path, commands);
+        assert.deepEqual(
+          revisions.map(({ status }) => status).sort(),
+          [200, 409],
+        );
+      } finally {
+        t.store.close();
+      }
+      const reopened = createLocalStore(path);
+      try {
+        const api = createApi(createApp(reopened));
+        const roomPath = "/api/rooms/" + t.owner.roomId + "/";
+        const { body: state } = await api(
+          roomPath + "state",
+          undefined,
+          t.owner,
+        );
+        const {
+          body: { events },
+        } = await api(roomPath + "events?after=0", undefined, t.owner);
+        assert.equal(state.head, 2);
+        assert.equal(state.registrations.length, quota + 1);
+        assert.deepEqual(
+          events.map((e: { seq: number }) => e.seq),
+          Array.from({ length: state.seq }, (_, i) => i + 1),
+        );
+        assert.deepEqual(
+          events
+            .filter((e: { type: string }) => e.type === "registration.created")
+            .map((e: { registration: unknown }) => e.registration),
+          state.registrations,
+        );
+        assert.equal(
+          events.filter((e: { type: string }) => e.type === "revision.applied")
+            .length,
+          1,
+        );
+      } finally {
+        reopened.close();
+      }
+    },
+  );
+}
 test("daily attempts, neuron ceiling, per-session and per-room reservations are atomic", () => {
   const s = createLocalStore(),
     time = Date.UTC(2025, 0, 1);
@@ -689,4 +863,82 @@ test("three selected requests produce the same resolution receipt in every selec
   assert.equal(first.status, 200);
   assert.equal(reversed.body.candidateHash, first.body.candidateHash);
   assert.equal(reversed.body.evidenceHash, first.body.evidenceHash);
+});
+
+test("an organizer's alternative preserves each contributor's independently checked proposal", async () => {
+  const t = await setup();
+  const editor = await t.invite("editor", "Example editor");
+  const title = await t.propose(
+    "Name the workshop.",
+    [{ op: "set", target: "title", value: "Community workshop" }],
+    editor,
+  );
+  for (const proposalIds of [pair.proposalIds, [...pair.proposalIds, title]]) {
+    const original = (await t.call("preview", { proposalIds })).body;
+    for (const [alternative, balanceCents] of [
+      ["expense", 0],
+      ["free", 0],
+      ["price", 600],
+    ] as const) {
+      const selection = {
+        proposalIds,
+        alternative,
+        rationale: "Reviewed by the organizer.",
+      };
+      const v = await t.call("preview", selection);
+      assert.equal(v.status, 200);
+      assert.deepEqual(
+        v.body.candidate.proposals,
+        original.candidate.proposals,
+        "Selecting an alternative must retain the independently submitted edits.",
+      );
+      assert.deepEqual(v.body.individual, original.individual);
+      assert.deepEqual(
+        v.body.witness.proposalIds,
+        original.witness.proposalIds,
+      );
+      assert.equal(v.body.witness.balanceCents, balanceCents);
+      assert.notEqual(v.body.candidateHash, original.candidateHash);
+      const e = (await t.call("export", selection)).body;
+      assert.equal(e.expected.individual.length, proposalIds.length);
+      assert.deepEqual(
+        e.expected.individual.map((w: any) => w.balanceCents),
+        original.individual.map((w: any) => w.balanceCents),
+      );
+      assert.equal(e.expected.witness.balanceCents, balanceCents);
+    }
+  }
+});
+
+test("a restoration compares the accepted configuration with the earlier revision in its witness and export", async () => {
+  const t = await setup();
+  await t.apply(alternative);
+  const p = await t.call("restore", {
+    head: 1,
+    rationale: "Restore the earlier ticket policy.",
+  });
+  const selection = { proposalIds: [p.body.proposalId] };
+  const v = await t.call("preview", selection);
+  assert.equal(v.status, 200);
+  assert.equal(
+    v.body.base.balanceCents,
+    600,
+    "The accepted workshop still projects a $6 surplus.",
+  );
+  assert.equal(v.body.witness.balanceCents, 15000);
+  assert.deepEqual(v.body.witness.affectedFields, [
+    "expenseCents",
+    "freePlaces",
+    "priceCents",
+  ]);
+  assert.deepEqual(v.body.witness.proposalIds, selection.proposalIds);
+  assert.deepEqual(
+    v.body.candidate.baseSpec,
+    (await t.call("state")).body.spec,
+  );
+  const e = (await t.call("export", selection)).body;
+  assert.equal(e.expected.base.balanceCents, 600);
+  assert.equal(e.expected.witness.balanceCents, 15000);
+  assert.equal(e.expected.witness.proposalIds.length, 1);
+  assert.ok(!JSON.stringify(e).includes(p.body.proposalId));
 });

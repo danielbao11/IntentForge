@@ -5,6 +5,7 @@ import { createLocalStore } from "../server/local-store.ts";
 import { load, save } from "../server/model.ts";
 import { validateOutput, type Provider } from "../server/ai.ts";
 import { checkRequestedMoney, copiedCents } from "../server/money-request.ts";
+import { checkBindingInput } from "../worker/model-input.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
 
 const allowed = {
@@ -789,6 +790,89 @@ test("oversize model input fails before reserving quota or counting a provider a
   assert.deepEqual(proposal.inference.attempts, []);
   assert.equal(proposal.status, "error");
   assert.equal(state.head, 1);
+});
+
+test("a numeric request after form expansion fits the verified budget and retains the full original form", async () => {
+  let sent: any;
+  let reservations = 0;
+  const t = await trial({
+    model: "fixture:numeric-settings",
+    supportsReadbacks: true,
+    checkInput: checkBindingInput,
+    async reserve() {
+      reservations++;
+    },
+    async run(_policy, body) {
+      sent = JSON.parse(body);
+      return { text: JSON.stringify({ choice: "R1" }) };
+    },
+  });
+  try {
+    // Build the form through the public commands, including normal organizer review.
+    for (let group = 0; group < 2; group++) {
+      const ops = Array.from({ length: 3 }, (_, i) => ({
+        op: "addField",
+        field: {
+          id: "track-" + (group * 3 + i),
+          label: "Which workshop track do you prefer?",
+          kind: "select",
+          required: false,
+          options: ["Morning session", "Afternoon session", "Evening session"],
+        },
+      }));
+      const proposed = await t.room("propose", {
+        request: "Add optional program choices.",
+        ops,
+      });
+      assert.equal(proposed.status, 200);
+      const selection = { proposalIds: [proposed.data.proposalId] };
+      const preview = await t.room("preview", selection);
+      assert.equal(preview.status, 200);
+      const binding = {
+        candidateHash: preview.data.candidateHash,
+        evidenceHash: preview.data.evidenceHash,
+      };
+      const approved = await t.room("approve", { ...selection, ...binding });
+      assert.equal(
+        (
+          await t.room("apply", {
+            ...binding,
+            approvalId: approved.data.approvalId,
+          })
+        ).status,
+        200,
+      );
+    }
+    const result = await t.room(
+      "interpret",
+      { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
+      t.editor,
+    );
+    assert.equal(result.status, 200, JSON.stringify(result.data));
+    assert.equal(reservations, 1);
+    assert.equal(sent.current.customFieldCount, 6);
+    assert.equal(sent.current.capacity, 40);
+    assert.equal(sent.readings[0].sourceId, "access-note");
+    const state = (await t.room("state")).data;
+    const p = state.proposals.find((p: any) => p.id === result.data.proposalId);
+    assert.equal(p.status, "pending");
+    assert.equal(p.author.name, "Example Editor");
+    assert.equal(p.inference.context.inputProfile, "numeric-settings/1");
+    assert.deepEqual(p.inference.context.spec.fields, state.spec.fields);
+    assert.equal(p.inference.context.spec.fields.length, 6);
+    assert.equal(state.spec.freePlaces, 8);
+    assert.deepEqual(p.ops, [{ op: "set", target: "freePlaces", value: 12 }]);
+    const large = await t.room(
+      "interpret",
+      { request: "Change the list of workshop tracks." },
+      t.editor,
+    );
+    assert.equal(large.status, 422);
+    assert.equal(large.data.error.code, "context_too_large");
+    assert.equal(reservations, 1);
+  } finally {
+    t.store.close();
+  }
 });
 
 test("provider diagnostics store only a known failure class and retain the original reservation", async () => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Room, Session } from "./types";
+import type { RegistrationInput, Room, Session } from "./types";
 import { digest } from "../../packages/semantic-engine/index.ts";
 const KEY = "intentforge.active-room.v1";
 const BOOTSTRAP = "intentforge.bootstrap.v1";
@@ -20,9 +20,87 @@ function newBootstrap(code: string): Bootstrap {
   return { code, key, started: Date.now() };
 }
 const RETRY_PREFIX = "intentforge.pending.v1.";
+const registrationSlot = (roomId: string) =>
+  RETRY_PREFIX + "registration." + roomId;
+type RegistrationAttempt = {
+  payload: RegistrationInput;
+  slot: string;
+  key: string;
+  expiresAt: number;
+};
+export function pendingRegistration(
+  roomId: string,
+): RegistrationAttempt | null {
+  const slot = registrationSlot(roomId);
+  try {
+    const attempt: RegistrationAttempt | null = JSON.parse(
+      sessionStorage.getItem(slot) || "null",
+    );
+    if (!attempt || attempt.expiresAt > Date.now()) return attempt;
+    if (attempt.slot?.startsWith(RETRY_PREFIX))
+      sessionStorage.removeItem(attempt.slot);
+  } catch {
+    // An unreadable tab-local envelope cannot authorize a retry.
+  }
+  sessionStorage.removeItem(slot);
+  return null;
+}
 function clearPendingRequests() {
   for (const k of Object.keys(sessionStorage))
     if (k.startsWith(RETRY_PREFIX)) sessionStorage.removeItem(k);
+}
+
+async function commandSlot(current: Session, route: string, payload: object) {
+  return (
+    RETRY_PREFIX +
+    (await digest({
+      room: current.roomId,
+      session: current.token,
+      route,
+      payload,
+    }))
+  );
+}
+
+async function legacyRegistrationAttempt(
+  current: Session,
+  room: Room,
+): Promise<RegistrationAttempt | undefined> {
+  const expiresAt = new Date(room.expiresAt).getTime();
+  if (
+    expiresAt <= Date.now() ||
+    !room.registrations.length ||
+    pendingRegistration(room.roomId)
+  )
+    return;
+  // v1.0.2 retained only the opaque command key. The immutable booking
+  // recovers the body; its scoped digest must also match this tab's request.
+  const keys = new Set(
+    Object.keys(sessionStorage)
+      .filter((slot) => slot.startsWith(RETRY_PREFIX))
+      .map((slot) => sessionStorage.getItem(slot)),
+  );
+  if (!keys.size) return;
+  for (const {
+    requestKey,
+    name,
+    ticketTier,
+    creationRevision,
+    quotedPriceCents,
+    answers,
+  } of room.registrations) {
+    if (!requestKey || !keys.has(requestKey)) continue;
+    const payload = {
+      name,
+      ticketTier,
+      head: creationRevision,
+      quotedPriceCents,
+      answers,
+    };
+    const slot = await commandSlot(current, "register", payload);
+    if (sessionStorage.getItem(slot) === requestKey)
+      return { key: requestKey, slot, payload, expiresAt };
+  }
 }
 
 function readSession(): Session | null {
@@ -70,21 +148,54 @@ export function useRoom() {
   const [session, setSession] = useState<Session | null>(null);
   const sessionRef = useRef<Session | null>(null),
     seq = useRef(-1),
-    generation = useRef(0);
+    generation = useRef(0),
+    synchronize = useRef<(() => Promise<void>) | null>(null);
 
-  const read = useCallback(async (current: Session) => {
-    const data = await api<Room>(
-      "/api/rooms/" + encodeURIComponent(current.roomId) + "/state",
-      { headers: { Authorization: "Bearer " + current.token } },
-    );
-    if (current !== sessionRef.current) return;
-    if (data.seq >= seq.current) {
-      seq.current = data.seq;
-      setRoom(data);
-    }
-    setIssue(null);
-    return data;
+  const endSession = useCallback((current: Session, problem: RoomError) => {
+    if (
+      current !== sessionRef.current ||
+      ![401, 403, 410].includes(problem.status)
+    )
+      return false;
+    clearPendingRequests();
+    sessionStorage.removeItem(KEY);
+    sessionRef.current = null;
+    setRoom(null);
+    setSession(null);
+    setIssue(problem);
+    return true;
   }, []);
+  const read = useCallback(
+    async (current: Session) => {
+      const data = await api<Room>(
+        "/api/rooms/" + encodeURIComponent(current.roomId) + "/state",
+        { headers: { Authorization: "Bearer " + current.token } },
+      ).catch((e: RoomError) => {
+        endSession(current, e);
+        throw e;
+      });
+      if (current !== sessionRef.current) return;
+      const legacy = await legacyRegistrationAttempt(current, data);
+      if (current !== sessionRef.current) return;
+      if (data.seq >= seq.current) {
+        if (
+          legacy &&
+          legacy.expiresAt > Date.now() &&
+          sessionStorage.getItem(legacy.slot) === legacy.key &&
+          !pendingRegistration(data.roomId)
+        )
+          sessionStorage.setItem(
+            registrationSlot(data.roomId),
+            JSON.stringify(legacy),
+          );
+        seq.current = data.seq;
+        setRoom(data);
+      }
+      setIssue(null);
+      return data;
+    },
+    [endSession],
+  );
   const boot = useCallback(
     async (reset = false, shareCode = "") => {
       const g = ++generation.current;
@@ -149,6 +260,39 @@ export function useRoom() {
     window.addEventListener("hashchange", joinFromFragment);
     return () => window.removeEventListener("hashchange", joinFromFragment);
   }, [boot]);
+  const retainedRoomId = session?.roomId || readSession()?.roomId;
+  const expiresAt = room
+    ? new Date(room.expiresAt).getTime()
+    : retainedRoomId && pendingRegistration(retainedRoomId)?.expiresAt;
+  useEffect(() => {
+    if (!retainedRoomId || !expiresAt) return;
+    const expire = () => {
+      if (Date.now() < expiresAt) return;
+      const current = sessionRef.current;
+      if (current?.roomId === retainedRoomId) {
+        endSession(
+          current,
+          new RoomError(
+            "This workshop expired. Open a new workshop.",
+            "room_expired",
+            410,
+          ),
+        );
+      } else {
+        // An interrupted invitation can leave the previous room resumable.
+        pendingRegistration(retainedRoomId);
+      }
+    };
+    const timeout = window.setTimeout(
+      expire,
+      Math.max(0, expiresAt - Date.now()),
+    );
+    document.addEventListener("visibilitychange", expire);
+    return () => {
+      clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", expire);
+    };
+  }, [retainedRoomId, expiresAt, endSession]);
   const mode = room?.mode;
   useEffect(() => {
     if (!session || !mode) return;
@@ -183,6 +327,10 @@ export function useRoom() {
       } catch (e) {
         if (!active) return;
         const problem = e as RoomError;
+        if (endSession(session, problem)) {
+          terminal = true;
+          return;
+        }
         if (problem.code === "resync_required") {
           try {
             await read(session);
@@ -191,11 +339,6 @@ export function useRoom() {
           }
         } else {
           setIssue(problem);
-          terminal = [
-            "unauthorized",
-            "permission_denied",
-            "room_expired",
-          ].includes(problem.code);
         }
       } finally {
         inFlight = false;
@@ -205,6 +348,7 @@ export function useRoom() {
         }
       }
     };
+    synchronize.current = sync;
     const connect = () => {
       if (!active || terminal) return;
       const url = new URL(
@@ -250,13 +394,26 @@ export function useRoom() {
     window.addEventListener("online", sync);
     return () => {
       active = false;
+      synchronize.current = null;
       clearInterval(poll);
       clearTimeout(reconnect);
       socket?.close();
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("online", sync);
     };
-  }, [session, mode, read]);
+  }, [session, mode, read, endSession]);
+  const awaitsProvider =
+    mode === "hosted" &&
+    room?.proposals.some((p) => p.status === "interpreting");
+  useEffect(() => {
+    if (!awaitsProvider) return;
+    // An interrupted provider task may never emit a socket notification.
+    const timer = window.setInterval(
+      () => void synchronize.current?.(),
+      30_000,
+    );
+    return () => clearInterval(timer);
+  }, [awaitsProvider]);
   const post = useCallback(
     async <T>(route: string, payload: object): Promise<T> => {
       const current = sessionRef.current;
@@ -264,19 +421,48 @@ export function useRoom() {
       const path = "/api/rooms/" + current.roomId + "/" + route;
       const body = JSON.stringify(payload);
       const writes = !["preview", "export"].includes(route);
-      // Keep only an opaque key and scoped digest. An ambiguous response may follow a durable commit.
-      const slot = writes
-        ? RETRY_PREFIX +
-          (await digest({
-            room: current.roomId,
-            session: current.token,
-            route,
-            payload,
-          }))
+      // The key still identifies the original command when a response is lost.
+      const slot = writes ? await commandSlot(current, route, payload) : null;
+      const registration =
+        route === "register" ? registrationSlot(current.roomId) : null;
+      if (current !== sessionRef.current)
+        throw new Error(
+          "The active workshop changed before the request was sent.",
+        );
+      if (registration && (!expiresAt || Date.now() >= expiresAt))
+        throw new RoomError(
+          "This workshop expired. Open a new workshop.",
+          "room_expired",
+          410,
+        );
+      const uncertain = registration
+        ? pendingRegistration(current.roomId)
         : null;
+      if (uncertain && uncertain.slot !== slot)
+        throw new Error(
+          "Retry the original registration before submitting another attendee.",
+        );
       const idempotencyKey =
-        (slot && sessionStorage.getItem(slot)) || crypto.randomUUID();
-      if (slot) sessionStorage.setItem(slot, idempotencyKey);
+        uncertain?.key ||
+        (slot && sessionStorage.getItem(slot)) ||
+        crypto.randomUUID();
+      // Only an unresolved fictional registration needs its exact form and quote
+      // retained in this tab: the current revision can move before recovery.
+      if (registration)
+        sessionStorage.setItem(
+          registration,
+          JSON.stringify({ payload, slot, key: idempotencyKey, expiresAt }),
+        );
+      else if (slot) sessionStorage.setItem(slot, idempotencyKey);
+      const finishAttempt = () => {
+        if (slot && sessionStorage.getItem(slot) === idempotencyKey)
+          sessionStorage.removeItem(slot);
+        if (
+          registration &&
+          pendingRegistration(current.roomId)?.key === idempotencyKey
+        )
+          sessionStorage.removeItem(registration);
+      };
       let result: T;
       try {
         result = await api<T>(path, {
@@ -289,15 +475,28 @@ export function useRoom() {
           body,
         });
       } catch (e) {
-        if (slot && e instanceof RoomError && e.status >= 400 && e.status < 500)
-          sessionStorage.removeItem(slot);
+        if (
+          e instanceof RoomError &&
+          e.code !== "disconnected" &&
+          e.status >= 400 &&
+          e.status < 500
+        )
+          finishAttempt();
         throw e;
       }
-      if (writes) await read(current);
-      if (slot) sessionStorage.removeItem(slot);
+      finishAttempt();
+      // A failed snapshot fetch cannot undo an acknowledged command. Surface
+      // the read failure separately so retrying the write does not repeat it.
+      if (writes) {
+        try {
+          await read(current);
+        } catch (e) {
+          if (current === sessionRef.current) setIssue(e as RoomError);
+        }
+      }
       return result;
     },
-    [read],
+    [read, expiresAt],
   );
   return {
     room,

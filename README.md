@@ -8,6 +8,8 @@ IntentForge lets an organizer inspect the two requests, see which accepted decis
 
 ![Two independent requests each leave $50. The registration preview reserves twelve free places and the combined budget shows a $50 shortfall.](docs/design/screens/conflict-1440x900.png)
 
+The post-release engineering review documents booking retries, source attribution, SQLite contention and recovery in the revised local implementation. [Engineering review](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
+
 ## Try the decision
 
 The full workshop starts with 40 places, eight free seats, $25 paid tickets and $650 in planned costs. Select **Compare 2 changes** to review Maya's request for twelve free seats alongside Leo's updated $750 expense. Choose an alternative and enter a rationale. An organizer can explicitly replace the $25 ticket decision with $27, leaving a $6 surplus if the remaining paid seats sell. Accepting the revision updates the registration form and preserves the earlier decision in its history.

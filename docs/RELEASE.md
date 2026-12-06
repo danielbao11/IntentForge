@@ -33,3 +33,7 @@ The new captioned recording was captured from the patch build. The updated repor
 A clean checkout of the deployed code passed formatting, type checks, build, all 72 deterministic tests, all 12 Chromium workflows, fixture replay, 426 synthetic comparisons per arm and a Worker dry build. Local workerd verified SQLite storage, ordered replay and socket notification. Independent Chromium sessions also verified post-commit response loss on both Node SQLite and workerd.
 
 On the public service the v7 two-step clarification used two first attempts. All required workshop demonstrations passed. The first concurrent-draft run recorded and retained a background preview race. The repeat passed. The offline ZIP can be generated from the lockfile checkout with `python3 scripts/package-offline.py /tmp/IntentForge-Offline-Demo.zip`. The report has a credential-free build command. [Current verification](evidence/v1.0.2-verification.json) · [Report reproduction](../eval/publication/README.md)
+
+## Post-release verification
+
+The maintained review covers the revised local source. Publishing this revision requires a new release, a current Workers Free account check, and verification of the new deployment. Existing release artifacts retain their original measurements. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)

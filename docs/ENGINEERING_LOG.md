@@ -69,3 +69,7 @@ A delayed editor could submit a draft against a more recent source without notic
 The browser previously lost a bootstrap response after the room or invitation exchange committed. Durable admission and the original tab’s scoped recovery secret now recover the active session after reload. Consumed invitations remain one-time for other visitors, and revocation still applies.
 
 The offline proof sheet previously validated a hidden price after switching modes. A redacted fixture with ten fields could reorder the ninth and tenth questions. A modified source-version input also passed the old replay scope. The regression suite covers all three fixes and still replays the published v1 fixtures. The frozen language scorer now rejects a claimed successful output with zero physical attempts. The measured provider files passed the stricter check with identical aggregate scores. [Technical verification](HOSTED_VERIFICATION.md#release-102-verification)
+
+## Review of the v1.0.2 implementation
+
+The review reproduced duplicate bookings, incorrect decision evidence and lost acknowledgements. The audit records each reproduction, its cause, the regression check and release limitations. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)

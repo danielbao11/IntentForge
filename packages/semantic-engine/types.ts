@@ -33,6 +33,8 @@ export interface RuleRef {
   id: string;
   version: number;
   sourceId: string;
+  /** Source at adoption. Older standalone fixtures record only the observed source version. */
+  sourceVersion?: number;
 }
 export interface Rules {
   budget: RuleRef;
@@ -58,6 +60,14 @@ export interface Input {
   proposals: Proposal[];
   sourceVersions: Record<string, number>;
   decision?: Decision;
+  // Organizer choices are separate from the independently submitted requests.
+  resolution?: Pick<Alternative, "target" | "value">;
+  restoration?: {
+    revision: number;
+    proposalId: string;
+    sourceIds: string[];
+    spec: Spec;
+  };
 }
 export interface RecordQuote {
   status: "confirmed" | "waitlisted";

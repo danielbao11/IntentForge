@@ -21,8 +21,10 @@ import {
   type Proposal,
   load,
   save,
+  fitsAfterEvent,
   seed,
   emit,
+  EVENT_ADMISSION_LIMIT,
   versions,
   fingerprint,
   source,
@@ -351,6 +353,24 @@ export function joinRoom(store: Store, b: Body) {
   });
 }
 
+// Allow both 20-second provider attempts and reservation/transport overhead.
+// A process loss can leave a durable draft without a live completion handler.
+const interpretationDeadlineMs = 120_000;
+function overdue(p: Proposal, time: number) {
+  return (
+    p.status === "interpreting" &&
+    p.createdAt + interpretationDeadlineMs <= time
+  );
+}
+function interruptDraft(store: Store, s: State, p: Proposal) {
+  p.status = "error";
+  // Even a previously admitted 900,000-byte snapshot must remain readable.
+  // This replacement frees four bytes, including room for cursor growth.
+  p.interpretation = "Revise draft.";
+  p.inference = { ...p.inference, code: "interrupted" };
+  emit(store, s, "interpretation.interrupted", { proposalId: p.id });
+}
+
 export function createApp(store: Store, options: Options = {}) {
   async function handle(req: Request, peer = "loopback") {
     originCheck(req);
@@ -373,7 +393,25 @@ export function createApp(store: Store, options: Options = {}) {
     const [, room, route] = path;
     const token =
       req.headers.get("Authorization")?.replace(/^Bearer /, "") ?? "";
-    const { s, actor } = authenticated(store, room, token);
+    const session = authenticated(store, room, token);
+    const actor = session.actor;
+    let s = session.s;
+    const time = now();
+    if (s.proposals.some((p) => overdue(p, time))) {
+      let changed = false;
+      s = store.transaction(() => {
+        const current = authenticated(store, room, token).s;
+        for (const p of current.proposals) {
+          if (overdue(p, time)) {
+            interruptDraft(store, current, p);
+            changed = true;
+          }
+        }
+        if (changed) save(store, current);
+        return current;
+      });
+      if (changed) options.onChange?.(room, s.seq);
+    }
     if (req.method === "GET" && route === "state")
       return json(stateView(s, actor, options));
     if (req.method === "GET" && route === "receipt") {
@@ -444,6 +482,7 @@ export function createApp(store: Store, options: Options = {}) {
         }
       | undefined;
     let seq: number | undefined;
+    let stillRunning = false;
     let response = store.transaction(() => {
       const { s, actor } = authenticated(store, room, token);
       canWrite(actor);
@@ -460,10 +499,14 @@ export function createApp(store: Store, options: Options = {}) {
           "key_reused",
           "This request key already identifies different content.",
         );
-        return JSON.parse(String(old.response));
+        const receipt = JSON.parse(String(old.response));
+        stillRunning =
+          route === "interpret" &&
+          lookup(s, receipt.proposalId).status === "interpreting";
+        return receipt;
       }
       demand(
-        s.seq < 1000,
+        s.seq < EVENT_ADMISSION_LIMIT,
         429,
         "room_full",
         "The room has reached its event limit. Open a fresh workshop.",
@@ -560,9 +603,23 @@ export function createApp(store: Store, options: Options = {}) {
       const { context, pid, parentStatus, parentCommentId } = inference;
       const result = await interpret(provider, room, actor.id, context);
       store.transaction(() => {
-        const s = load(store, room),
-          p = lookup(s, pid),
+        let s = load(store, room);
+        const p = lookup(s, pid),
           out = result.output;
+        if (overdue(p, now())) interruptDraft(store, s, p);
+        if (p.inference?.code === "interrupted") {
+          // Late evidence goes in the ordered log so it fits even when intervening
+          // writes have filled the snapshot. No returned operation can enter review.
+          emit(store, s, "interpretation.late", {
+            proposalId: pid,
+            attempts: result.attempts,
+            lateResult: out?.kind ?? "error",
+            code: result.code ?? null,
+          });
+          save(store, s);
+          seq = s.seq;
+          return;
+        }
         // Returning inference can only fill its own attributed draft.
         p.inference = {
           ...p.inference,
@@ -610,15 +667,43 @@ export function createApp(store: Store, options: Options = {}) {
               e instanceof Error ? e.message : "Invalid proposal.";
           }
         }
-        emit(store, s, "interpretation.completed", {
-          proposalId: pid,
-          status: p.status,
-        });
+        let refusal =
+          result.code === "quota_exhausted"
+            ? { code: result.code, message: result.reason }
+            : undefined;
+        if (fitsAfterEvent(s)) {
+          emit(store, s, "interpretation.completed", {
+            proposalId: pid,
+            status: p.status,
+          });
+        } else {
+          // Discard the uncommitted result, including any proposed parent or
+          // sibling changes. Preserve the attempt and stable retry response in
+          // separate SQLite rows in this same transaction.
+          s = load(store, room);
+          const original = lookup(s, pid);
+          if (original.status === "interpreting") original.status = "error";
+          original.interpretation = "Room full";
+          original.inference = { ...original.inference, code: "room_full" };
+          refusal = {
+            code: "room_full",
+            message:
+              "This room is full. Open a fresh workshop to submit the request again.",
+          };
+          emit(store, s, "interpretation.completed", {
+            proposalId: pid,
+            status: original.status,
+            code: refusal.code,
+            resultKind: out?.kind ?? "error",
+            providerCode: result.code ?? null,
+            attempts: result.attempts,
+          });
+        }
         save(store, s);
         seq = s.seq;
-        if (result.code === "quota_exhausted") {
+        if (refusal) {
           const error = {
-            error: { code: "quota_exhausted", message: result.reason },
+            error: refusal,
             proposalId: pid,
           };
           store.rows(
@@ -641,7 +726,11 @@ export function createApp(store: Store, options: Options = {}) {
     options.afterCommit?.();
     return json(
       response,
-      response?.error?.code === "quota_exhausted" ? 429 : 200,
+      ["quota_exhausted", "room_full"].includes(response?.error?.code)
+        ? 429
+        : stillRunning
+          ? 202
+          : 200,
     );
   }
   return {
