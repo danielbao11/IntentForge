@@ -1,8 +1,12 @@
 # Implementation status
 
+## Completed language comparison · December 6, 2026
+
+Every scheduled request now has an observed response from both conditions. The 56 physical attempts yielded 31 schema-valid outputs and 15 task matches. The final collection used 18 calls after explicit authorization for a one-day private evaluator allowance of 49 attempts and 9,800 estimated neurons. The daily ledger spent 48 reservations totaling 9,600 estimated neurons. Independent replay checks all 56 unique slots, messages, scores and receipt totals. [Final report](eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Recorded trial data](eval/results/hosted-language-2026-12-06-completion.ndjson) · [Independent audit](eval/results/language-audit-2026-12-06.json)
+
 ## Extended language comparison · December 6, 2026
 
-The private evaluator collected 26 additional observations under the existing global limit. Combined coverage reached 38/56 slots across 19 paired requests. Eighteen responses passed validation, nine matched the task, and 7/28 expected proposals had the required source reference. After 30 physical reservations in the UTC day, the authority refused the next slot before dispatch. The other 18 slots remain unobserved. The offline reproduction checks the original cohort, the cumulative scores and the dated supplement. [Language supplement](eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md) · [Collection receipt](eval/results/hosted-language-2026-12-06-extension-run.json)
+The private evaluator collected 26 additional observations under the existing global limit. Combined coverage reached 38/56 slots across 19 paired requests. Eighteen responses passed validation, nine matched the task, and 7/28 expected proposals had the required source reference. After 30 physical reservations in the UTC day, the authority refused the next slot before dispatch. The other 18 slots were outstanding at that checkpoint. The offline reproduction checks the original cohort, the cumulative scores and the dated supplement. [Language supplement](eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md) · [Collection receipt](eval/results/hosted-language-2026-12-06-extension-run.json)
 
 ## Original engineering experiment · December 6, 2026
 

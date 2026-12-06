@@ -1,5 +1,10 @@
 # Release checklist
 
+## Completed frozen language schedule
+
+The final collection recorded the last 18 slots under the separately authorized private evaluator policy. All 28 cases now have a receipt in each condition. Ordinary workshop limits remained 30 attempts and 6,000 estimated neurons per UTC day. The reproducibility command checks the original and intermediate cohorts before regenerating the final report and audit. [Final language results](../eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Final collection receipt](../eval/results/hosted-language-2026-12-06-completion-run.json)
+
+
 ## December 6 language collection
 
 The time-limited private evaluator consumed 26 additional reservations. All 38 archived observations can be rescored offline, including invalid outputs and task mismatches. The next slot was refused before dispatch at the daily ceiling. Reproduce the case ledger, both language summaries and the dated supplement with `npm run experiment`. [Report supplement](../eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md) · [Quota controls](../tests/server-frozen-budget.test.ts) · [Durable stop receipt](../eval/results/hosted-language-2026-12-06-extension-run.json)
@@ -58,3 +63,5 @@ Local verification covered 94 engine and service tests, 29 Chromium workflows, 4
 - [x] Verify that the private collector and server agree on the authorized UTC day and debit every physical attempt against the existing 30-attempt and 6,000-estimated-neuron global counters.
 - [x] Exercise expiry, competing reservations and workshop fallback at the exhausted budget. The automated workflow preserved an old $25 record and accepted a new experience-level answer after the refusal.
 - [x] Verify storage continuity on rollout. The disposable hosted room retained its original $25 registration at revision 1. [Implementation and trial receipts](../eval/LIVE.md)
+
+The completion run consumed 18 additional single attempts on Workers Free. All 56 scheduled observations are archived. The operator removed the dated election, verified the ordinary private plan, and read back the 18 new receipts from the restored deployment. [Final study](../eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Hosted verification](HOSTED_VERIFICATION.md#frozen-study-completion-and-restored-limits)

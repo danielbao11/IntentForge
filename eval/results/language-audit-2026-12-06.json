@@ -1,0 +1,51 @@
+{
+  "caseManifestSha256": "90f8e8d14bf7883f8b842f8ef3f6593e79d31d092aaba012e56fdb076a44c152",
+  "protocolSourceSha256": {
+    "eval/cases/interpretation.json": "90f8e8d14bf7883f8b842f8ef3f6593e79d31d092aaba012e56fdb076a44c152",
+    "eval/language-context.mjs": "52bb87a9f519a480734a6d34db8785c1b18c6defea8db9891a46cd7f349ac938",
+    "server/ai.ts": "f1f119ac91b4c8d9338b73ebfef7b9c770d3e71c5f67b430be80781fa1651f0c",
+    "worker/model-input.ts": "978635262c9b955bee13aa70643898c73c388475509ffa02c641c4ce95889d28"
+  },
+  "firstDispatchMessages": 56,
+  "firstDispatchMessagesSha256": "e049d62872fd550d485d1685b37e3da84a4adb9ff8a020669cb92815881fea9e",
+  "receiptFiles": {
+    "hosted-language-through-2026-12-05.ndjson": {
+      "sha256": "57735aea2052d160d264fdfbb6ef3489158abae892655afaf0f1378c2294abb3",
+      "slots": 8
+    },
+    "hosted-language-2026-12-06.ndjson": {
+      "sha256": "c89372f17e44d06289c3042044eff9cc805ec1134c367afd4c105a356682523f",
+      "slots": 4
+    },
+    "hosted-language-2026-12-06-extension.ndjson": {
+      "sha256": "f16a4a726dd05bbe911349b0227b66b605e7ffa58a81cd4ee7387c2287f64f6b",
+      "slots": 26
+    },
+    "hosted-language-2026-12-06-completion.ndjson": {
+      "sha256": "abf95a8ae41e6826a814eeb6ddad4aa14caa53cbcafe1563d1de19332b8b863b",
+      "slots": 18
+    }
+  },
+  "scheduledSlots": 56,
+  "uniqueObservedSlots": 56,
+  "nextUnobserved": null,
+  "independentlyScoredSlots": 56,
+  "validOutputs": 31,
+  "taskMatches": 15,
+  "physicalAttempts": 56,
+  "tokens": {
+    "promptTokens": 19400,
+    "outputTokens": 4023
+  },
+  "medianAttemptLatencyMs": 2205.5,
+  "previousAttemptsToday": 30,
+  "finalCollectionAttempts": 18,
+  "todayRecordedAttempts": 48,
+  "todayReservedEstimate": 9600,
+  "bothCorrect": 4,
+  "sharedBriefOnlyCorrect": 3,
+  "requestOnlyCorrect": 4,
+  "neitherCorrect": 17,
+  "oneAttempted": 0,
+  "neitherAttempted": 0
+}

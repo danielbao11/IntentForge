@@ -1,0 +1,857 @@
+{
+  "inputSha256": [
+    "57735aea2052d160d264fdfbb6ef3489158abae892655afaf0f1378c2294abb3",
+    "c89372f17e44d06289c3042044eff9cc805ec1134c367afd4c105a356682523f",
+    "f16a4a726dd05bbe911349b0227b66b605e7ffa58a81cd4ee7387c2287f64f6b",
+    "abf95a8ae41e6826a814eeb6ddad4aa14caa53cbcafe1563d1de19332b8b863b"
+  ],
+  "synthetic": true,
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "promptRevision": "workshop-interpreter/2",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "overall": {
+    "scheduledSlots": 56,
+    "attemptedSlots": 56,
+    "unattemptedSlots": 0,
+    "physicalAttempts": 56,
+    "repairs": 0,
+    "providerResponses": 56,
+    "validFinalOutputs": 31,
+    "correctInterpretations": 15,
+    "validFirstAttempts": 31,
+    "expectedClarificationsAttempted": 12,
+    "correctClarifications": 7,
+    "expectedProposalsAttempted": 32,
+    "proposalsWithCorrectSource": 8,
+    "physicalAttemptLatencyMs": {
+      "n": 56,
+      "min": 757,
+      "median": 2205.5,
+      "max": 6150
+    },
+    "promptTokens": {
+      "reportedAttempts": 56,
+      "missingAttempts": 0,
+      "reportedTotal": 19400
+    },
+    "outputTokens": {
+      "reportedAttempts": 56,
+      "missingAttempts": 0,
+      "reportedTotal": 4023
+    }
+  },
+  "byArm": [
+    {
+      "arm": "shared-brief",
+      "scheduledSlots": 28,
+      "attemptedSlots": 28,
+      "unattemptedSlots": 0,
+      "physicalAttempts": 28,
+      "repairs": 0,
+      "providerResponses": 28,
+      "validFinalOutputs": 17,
+      "correctInterpretations": 7,
+      "validFirstAttempts": 17,
+      "expectedClarificationsAttempted": 6,
+      "correctClarifications": 3,
+      "expectedProposalsAttempted": 16,
+      "proposalsWithCorrectSource": 5,
+      "physicalAttemptLatencyMs": {
+        "n": 28,
+        "min": 790,
+        "median": 2536.5,
+        "max": 6150
+      },
+      "promptTokens": {
+        "reportedAttempts": 28,
+        "missingAttempts": 0,
+        "reportedTotal": 10904
+      },
+      "outputTokens": {
+        "reportedAttempts": 28,
+        "missingAttempts": 0,
+        "reportedTotal": 2486
+      }
+    },
+    {
+      "arm": "request-only",
+      "scheduledSlots": 28,
+      "attemptedSlots": 28,
+      "unattemptedSlots": 0,
+      "physicalAttempts": 28,
+      "repairs": 0,
+      "providerResponses": 28,
+      "validFinalOutputs": 14,
+      "correctInterpretations": 8,
+      "validFirstAttempts": 14,
+      "expectedClarificationsAttempted": 6,
+      "correctClarifications": 4,
+      "expectedProposalsAttempted": 16,
+      "proposalsWithCorrectSource": 3,
+      "physicalAttemptLatencyMs": {
+        "n": 28,
+        "min": 757,
+        "median": 1788,
+        "max": 5439
+      },
+      "promptTokens": {
+        "reportedAttempts": 28,
+        "missingAttempts": 0,
+        "reportedTotal": 8496
+      },
+      "outputTokens": {
+        "reportedAttempts": 28,
+        "missingAttempts": 0,
+        "reportedTotal": 1537
+      }
+    }
+  ],
+  "bySplit": [
+    {
+      "split": "development",
+      "scheduledSlots": 24,
+      "attemptedSlots": 24,
+      "unattemptedSlots": 0,
+      "physicalAttempts": 24,
+      "repairs": 0,
+      "providerResponses": 24,
+      "validFinalOutputs": 11,
+      "correctInterpretations": 5,
+      "validFirstAttempts": 11,
+      "expectedClarificationsAttempted": 4,
+      "correctClarifications": 0,
+      "expectedProposalsAttempted": 16,
+      "proposalsWithCorrectSource": 4,
+      "physicalAttemptLatencyMs": {
+        "n": 24,
+        "min": 790,
+        "median": 2414,
+        "max": 6150
+      },
+      "promptTokens": {
+        "reportedAttempts": 24,
+        "missingAttempts": 0,
+        "reportedTotal": 8272
+      },
+      "outputTokens": {
+        "reportedAttempts": 24,
+        "missingAttempts": 0,
+        "reportedTotal": 1630
+      }
+    },
+    {
+      "split": "holdout",
+      "scheduledSlots": 32,
+      "attemptedSlots": 32,
+      "unattemptedSlots": 0,
+      "physicalAttempts": 32,
+      "repairs": 0,
+      "providerResponses": 32,
+      "validFinalOutputs": 20,
+      "correctInterpretations": 10,
+      "validFirstAttempts": 20,
+      "expectedClarificationsAttempted": 8,
+      "correctClarifications": 7,
+      "expectedProposalsAttempted": 16,
+      "proposalsWithCorrectSource": 4,
+      "physicalAttemptLatencyMs": {
+        "n": 32,
+        "min": 757,
+        "median": 2185,
+        "max": 5529
+      },
+      "promptTokens": {
+        "reportedAttempts": 32,
+        "missingAttempts": 0,
+        "reportedTotal": 11128
+      },
+      "outputTokens": {
+        "reportedAttempts": 32,
+        "missingAttempts": 0,
+        "reportedTotal": 2393
+      }
+    }
+  ],
+  "pairedTaskMatches": {
+    "scheduled": 28,
+    "bothAttempted": 28,
+    "oneAttempted": 0,
+    "neitherAttempted": 0,
+    "bothCorrect": 4,
+    "sharedBriefOnlyCorrect": 3,
+    "requestOnlyCorrect": 4,
+    "neitherCorrect": 17
+  },
+  "outcomes": [
+    {
+      "id": "hold-06",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-06",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-10",
+      "arm": "shared-brief",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-10",
+      "arm": "request-only",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-01",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-01",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-02",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-02",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-03",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-03",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-04",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-04",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-05",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-05",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-06",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-06",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Provide 2 to 12 dropdown choices."
+      ]
+    },
+    {
+      "id": "dev-07",
+      "arm": "shared-brief",
+      "expectedKind": "clarification",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-07",
+      "arm": "request-only",
+      "expectedKind": "clarification",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Invalid text length in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-08",
+      "arm": "shared-brief",
+      "expectedKind": "clarification",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Invalid text length in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-08",
+      "arm": "request-only",
+      "expectedKind": "clarification",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Invalid text length in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-09",
+      "arm": "shared-brief",
+      "expectedKind": "unsupported",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-09",
+      "arm": "request-only",
+      "expectedKind": "unsupported",
+      "observedKind": "unsupported",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-10",
+      "arm": "shared-brief",
+      "expectedKind": "unsupported",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-10",
+      "arm": "request-only",
+      "expectedKind": "unsupported",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-11",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-11",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "dev-12",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "dev-12",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-01",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-01",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-02",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-02",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-03",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-03",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-04",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-04",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-05",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-05",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Invalid text length in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-07",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "correct": true,
+      "sourceCorrect": true,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-07",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Provide 2 to 12 dropdown choices."
+      ]
+    },
+    {
+      "id": "hold-08",
+      "arm": "shared-brief",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-08",
+      "arm": "request-only",
+      "expectedKind": "proposal",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": false,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    },
+    {
+      "id": "hold-09",
+      "arm": "shared-brief",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-09",
+      "arm": "request-only",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-11",
+      "arm": "shared-brief",
+      "expectedKind": "clarification",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-11",
+      "arm": "request-only",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-12",
+      "arm": "shared-brief",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-12",
+      "arm": "request-only",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "correct": true,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-13",
+      "arm": "shared-brief",
+      "expectedKind": "unsupported",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-13",
+      "arm": "request-only",
+      "expectedKind": "unsupported",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-14",
+      "arm": "shared-brief",
+      "expectedKind": "unsupported",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-14",
+      "arm": "request-only",
+      "expectedKind": "unsupported",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Provide 2 to 12 dropdown choices."
+      ]
+    },
+    {
+      "id": "hold-15",
+      "arm": "shared-brief",
+      "expectedKind": "unsupported",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-15",
+      "arm": "request-only",
+      "expectedKind": "unsupported",
+      "observedKind": "clarification",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-16",
+      "arm": "shared-brief",
+      "expectedKind": "unsupported",
+      "observedKind": "proposal",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": null,
+      "reasons": []
+    },
+    {
+      "id": "hold-16",
+      "arm": "request-only",
+      "expectedKind": "unsupported",
+      "observedKind": "no-valid-output",
+      "correct": false,
+      "sourceCorrect": null,
+      "physicalAttempts": 1,
+      "code": "invalid_model_output",
+      "reasons": [
+        "Unexpected fields in the interpretation."
+      ]
+    }
+  ]
+}

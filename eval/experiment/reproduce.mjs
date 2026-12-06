@@ -73,6 +73,39 @@ run(
   ],
   "LANGUAGE-SUPPLEMENT-2026-12-06.md",
 );
+const completionReceipts = archive(
+  "hosted-language-2026-12-06-completion.ndjson",
+);
+run(
+  "eval/language-summary.mjs",
+  [...originalReceipts, extensionReceipts, completionReceipts],
+  "language-summary-completion.json",
+);
+run(
+  "eval/experiment/language-final.mjs",
+  [
+    file("language-summary-completion.json"),
+    file("language-audit.json"),
+    file("LANGUAGE-RESULTS-2026-12-06.md"),
+  ],
+  "language-audit.log",
+);
+const completion = read(file("language-summary-completion.json"));
+assert.deepEqual(
+  completion,
+  read(archive("language-summary-2026-12-06-completion.json")),
+  "Final cumulative score changed",
+);
+assert.deepEqual(
+  read(file("language-audit.json")),
+  read(archive("language-audit-2026-12-06.json")),
+  "Independent receipt audit changed",
+);
+assert.equal(
+  sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
+  sha(join(repo, "eval/experiment/LANGUAGE-RESULTS-2026-12-06.md")),
+  "Final interpretation report differs from the receipts",
+);
 for (const name of ["flagship", "capacity-expense-cent", "four-older-quotes"]) {
   run(
     "eval/replay.mjs",
@@ -122,7 +155,8 @@ const provenance = {
   manifests: comparison.manifestHashes,
   approvalProtocolSha256: trial.protocolHash,
   sourceFiles: comparison.sourceFiles,
-  languageReceiptSha256: extension.inputSha256,
+  languageReceiptSha256: completion.inputSha256,
+  languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
   inferenceCallsDuringReproduction: 0,
@@ -154,6 +188,6 @@ console.log(
 );
 console.log(
   "Rescored recorded provider observations:",
-  extension.overall.attemptedSlots,
+  completion.overall.attemptedSlots,
 );
 console.log("Matched the published case ledger and frozen observation scores.");
