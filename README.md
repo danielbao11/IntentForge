@@ -4,7 +4,7 @@ Maya wants more free seats. Leo has a higher venue bill. Each request leaves thi
 
 IntentForge lets an organizer inspect the two requests, see which accepted decision they violate, and choose how to revise a working registration app. Each attendee keeps the price they were quoted.
 
-[**Open the public workshop**](https://intentforge.danielb292749.workers.dev) · [Watch the 93-second walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Try the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.1.1/IntentForge-Offline-Demo.zip) · [Read the evaluation (v1.0.2 PDF)](https://intentforge.danielb292749.workers.dev/evaluation.pdf)
+[**Open the public workshop**](https://intentforge.danielb292749.workers.dev) · [Watch the 93-second walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Try the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.1.1/IntentForge-Offline-Demo.zip) · [Read the engineering experiment (PDF)](docs/evidence/IntentForge-Engineering-Experiment.pdf)
 
 ![Maya and Leo each have a $50 surplus alone. The workshop preview shows twelve free places and $750 in costs. The combined witness shows a $50 gap and three alternatives.](docs/design/review/workflows/witness-1440x900.png)
 
@@ -34,15 +34,17 @@ The server saves room state to SQLite. Open **Share room** to invite an editor o
 
 ## Reproduce the evaluation
 
-With just Node 24 and the checkout, you can replay the recorded counterexample.
+Use Node 24. The experiment runs from a clean checkout without credentials or installed packages.
 
 ```sh
-npm run replay
+npm run experiment
 ```
 
-On the 426 synthetic benchmark cases, the structural baseline accepted 103 of 313 unsafe candidates. The full engine accepted 0 of 313. Both completed all 113 valid candidates. The same frozen inputs and independent arithmetic oracle support both arms. The original report also covers exact approval binding, retries, seat races, replay and eight synthetic interpretation protocol checks. [Original benchmark](eval/REPORT.md) · [Measured results and source fingerprints](eval/results/measured.json) · [Reviewed-build results](docs/SECOND_ENGINEERING_REVIEW.md)
+Across 506 synthetic inputs, 138 pairs changed distinct fields and passed individually. Of those, 65 violated an accepted decision together. The structural baseline committed all 65. The full checker blocked all 65, and both arms committed all 73 valid combinations. The experiment includes a one-cent boundary case, eight changed-quote cases, independent SQLite writers and isolated browser sessions. [Engineering report](eval/experiment/REPORT.md) · [Downloadable PDF](docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Case ledger](eval/results/interaction-cases.ndjson) · [Archived release evaluation](eval/REPORT.md)
 
-The separate frozen language benchmark has eight observed trials out of 56. Three responses passed validation and two correctly asked for clarification. All four newly observed responses to explicit changes contained unexpected fields. The production workshop used a later interpreter for its two-editor demonstration. You can rescore every frozen observation locally without credentials. [Live trial results and reproduction](eval/LIVE.md)
+In a separate live interpretation comparison, 12 of 56 scheduled trials ran on Workers Free. Six responses passed validation and five matched the task. Two of six matched with the shared brief and three of six with only the request. The observations leave the effect of context unresolved. The reproduction command rescores the archived provider receipts offline. [Live observations and scoring](eval/LIVE.md)
+
+The Markdown report and PDF are generated from the saved measurements. On the current main branch, run `npm ci`, `npx playwright install chromium` and `npm run experiment:report` to regenerate both.
 
 For the full credential-free verification, first install dependencies and build the client as above, then run the following checks.
 

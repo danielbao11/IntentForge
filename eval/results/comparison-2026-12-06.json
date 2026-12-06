@@ -1,0 +1,4048 @@
+{
+  "gitRevision": "f9195eeef4f6ea1845baecab70c7bc2646b33f59",
+  "measuredSourcesClean": true,
+  "name": "IntentForge Consistency Cases",
+  "synthetic": true,
+  "checkerVersion": "workshop/1.1.0",
+  "sourceDigest": "88906af6531810baa0bf6a293696f11aa54bf24d8674c678a0790d2f58852104",
+  "node": "v24.1.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M4 Pro",
+  "manifestHashes": {
+    "consistency.json": "d09e488755494d40a7514d65c8ab56a016e00cf4fc0013b60bf7624de46a097f",
+    "interpretation.json": "90f8e8d14bf7883f8b842f8ef3f6593e79d31d092aaba012e56fdb076a44c152",
+    "schedules.json": "ae5050f179bd3fbcc21838f47f40d543a5ec97636c32c3e48fa76f30a20b61c1"
+  },
+  "seeds": [
+    12031,
+    76543,
+    99173,
+    71001
+  ],
+  "sourceFiles": {
+    ".github/workflows/check.yml": "ab39073fe0b0322894c06398e9c03a6e2d1fb3eee04ae8836579365105c4c78b",
+    "eval/approval-systems.mjs": "7f109e66d168e462ce3b9a9404630bf31c42e7f4076b7149be25f229c1288344",
+    "eval/interaction-grid.mjs": "6d5c9e190e00e10a17c0d6fdeac38c5f84cf7dcfe8e556c09b460ae2f7821288",
+    "eval/interaction-study.mjs": "d57a0d53b53f0cfa6abf69479773182a0e883976a9fe5548ef757758db393b44",
+    "eval/interaction-study.test.mjs": "6a409aa82119124106619d94e7b2533f388fda766233332b26db0f404d621b68",
+    "eval/interpretation-checks.mjs": "951e965d8e42c8a95b7c01921472308d76a89041974bab727b6ace5463b165e6",
+    "eval/language-context.mjs": "52bb87a9f519a480734a6d34db8785c1b18c6defea8db9891a46cd7f349ac938",
+    "eval/language-summary.mjs": "c3ec3fa04796a3a0ac77b2693b6f683f0c8371a18a90c24513c260fea37de383",
+    "eval/language.mjs": "62abb45f0f401034c3699ac8e5e6d6651bd845d3148cf69dbc87ac92800309fb",
+    "eval/oracle.mjs": "753e5aaf38be4c43be942f4c5c0a572341cd29b2c3872c335150e84b1c92fe77",
+    "eval/oracle.test.mjs": "9e25593be534a962eb1d22846877d36944b3d280ef94891926f5ccc3102a266e",
+    "eval/quoted-seat-sweep.mjs": "d97464aa70683d6d4b78c2c058196968b28354cefdbc1c8f9799bf20756c5598",
+    "eval/replay.mjs": "4a5ae43952d6d7f27ed37707b9344d7629efb6db442fbe3c43e3f0d307e04242",
+    "eval/report.css": "453d1deab6b117d6c5a6f90b099bf64e5e7fd35d7cef1f253ec80cc602b80c30",
+    "eval/report.mjs": "5361d00dad5693b41abae617fc0f02acad5e280f254318ab25eb9161fb665eb5",
+    "eval/room-schedules.mjs": "fd40f7a2862c06e6d96362fe028273068ba4ea957e4189335b5a1b82c6266af9",
+    "eval/run.mjs": "9b376d08b598112e1b314ce754b45d47076c99d38657d37a61c04f159bf85a7f",
+    "eval/runner.mjs": "8ee0c1a1892e9c717a27dd0db2d30bc65d71cf1c7f776ba0b655f907c3257043",
+    "eval/trace.mjs": "b80d0b397e91dc21633db84ac1fd53abea3a270e0a8c846b0e3765b19516e93d",
+    "package-lock.json": "a1b3307fddb760af80499eb5383fa38430106ece845c6e05f5ee9b42964646f9",
+    "package.json": "8d2d09ecd5655688a4ed8ea2c8d3dc323ef8d9c7ed11c3f26c43f12ddb9352cb",
+    "packages/semantic-engine/engine.test.mjs": "f1a671de82267d3f99023389c66dd05be69ca3879f2a5ef2c2f29cd4e36d7194",
+    "packages/semantic-engine/expression.ts": "2cf1ba8fd619fc5f1d89b63d8ac78d57dccf5ddab942da335eb691866bc13876",
+    "packages/semantic-engine/index.ts": "f481f9b1f8cf59d6ce1a224055f428c0547259adbbc8fd017a4cab4d424d757c",
+    "packages/semantic-engine/rule-source.ts": "9aff2c09a003b88d5a1c5ddb835d6b3601cc56537c51644c5bac57697a6af02d",
+    "packages/semantic-engine/types.ts": "c7fd473e807124723e713ac4d4db945991ed694a0202b0028f2979b3aa59b09f",
+    "packages/semantic-engine/validation.ts": "1efe861d24b9490eb4545a02a6c13ac22fc977eb2567cba38ad0f58d17a1dbc6",
+    "server/ai.ts": "f1f119ac91b4c8d9338b73ebfef7b9c770d3e71c5f67b430be80781fa1651f0c",
+    "server/commands.ts": "cc136fc6cf5cd4e9bde7d0eeea519caca963703321b40c64e9f1cab71e778d66",
+    "server/grounded-choices.ts": "7ac3d2630148a9b63cbfaa0889ae6dd40f2f41379c4dbb5bea94cdab8ac7674a",
+    "server/http.ts": "107e45f6f236e10e267d91007d8bc8efcbb4db3f758b37f3c69754a00dab0f47",
+    "server/local-store.ts": "3ec3aeda1cb5dae8799a622a37ee16083f6a47c21a5290c42360e4142abb0d9c",
+    "server/local.ts": "dbffbbf211c2b126e97eb21fc45715a235e28f68a6e398c03d4d5782acf9d3be",
+    "server/model.ts": "6e773720174e81320bfed24a9804e38845e92fdd14dfe157ec7152bf141b1bf5",
+    "server/money-request.ts": "51feda52fba6e87ba12b3a7f0b4f00ae66c87ad780431aa9494ea1700496bece",
+    "server/review.ts": "9c349613e5f7711a74db648cc88846cd043448edf5545f67faf4238190d6a35a",
+    "server/store.ts": "9fbbe21d0d63677e35af99c02175511111e319d8c2e64b6edf006599564543d4",
+    "tsconfig.json": "6ea483ed71c9179ce63d041e7c06b7e64c0a49db81b2e06c0664721445c723ca"
+  },
+  "hand": {
+    "structural": {
+      "attempted": 26,
+      "completed": 26,
+      "validCases": 10,
+      "unsafeCases": 16,
+      "validCompletions": 10,
+      "unsafeAccepts": 7,
+      "falseBlocks": 0,
+      "committedEvents": 17,
+      "runtimeMs": 2.19,
+      "failures": [
+        {
+          "id": "flagship",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "flagship-order",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "four-older-quotes",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "unchanged-accepted-price",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "one-cent-gap",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "all-free-with-cost",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "different-numbers",
+          "expected": "rule-failure",
+          "observed": "accept"
+        }
+      ]
+    },
+    "full": {
+      "attempted": 26,
+      "completed": 26,
+      "validCases": 10,
+      "unsafeCases": 16,
+      "validCompletions": 10,
+      "unsafeAccepts": 0,
+      "falseBlocks": 0,
+      "committedEvents": 10,
+      "runtimeMs": 3.17,
+      "failures": []
+    }
+  },
+  "generated": {
+    "structural": {
+      "attempted": 400,
+      "completed": 400,
+      "validCases": 103,
+      "unsafeCases": 297,
+      "validCompletions": 103,
+      "unsafeAccepts": 96,
+      "falseBlocks": 0,
+      "committedEvents": 199,
+      "runtimeMs": 11.49,
+      "failures": [
+        {
+          "id": "seed-12031-3",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-6",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-8",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-9",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-10",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-11",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-13",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-25",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-28",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-33",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-39",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-42",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-46",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-47",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-52",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-55",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-56",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-63",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-66",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-70",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-73",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-74",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-80",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-12031-84",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-8",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-9",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-11",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-14",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-18",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-19",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-21",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-23",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-25",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-30",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-43",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-51",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-53",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-56",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-58",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-60",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-63",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-64",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-65",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-70",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-74",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-77",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-85",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-92",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-99",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-76543-100",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-3",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-5",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-6",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-8",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-21",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-36",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-37",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-41",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-42",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-44",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-47",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-63",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-64",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-65",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-66",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-70",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-72",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-77",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-79",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-82",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-85",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-96",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-99173-98",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-2",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-9",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-10",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-21",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-26",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-27",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-32",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-33",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-43",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-45",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-49",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-52",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-55",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-58",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-59",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-67",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-70",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-74",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-82",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-85",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-91",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-92",
+          "expected": "rule-failure",
+          "observed": "accept"
+        },
+        {
+          "id": "seed-71001-95",
+          "expected": "rule-failure",
+          "observed": "accept"
+        }
+      ]
+    },
+    "full": {
+      "attempted": 400,
+      "completed": 400,
+      "validCases": 103,
+      "unsafeCases": 297,
+      "validCompletions": 103,
+      "unsafeAccepts": 0,
+      "falseBlocks": 0,
+      "committedEvents": 103,
+      "runtimeMs": 16.17,
+      "failures": []
+    }
+  },
+  "generatedIndex": [
+    {
+      "id": "seed-12031-1",
+      "seed": 12031,
+      "step": 1,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-2",
+      "seed": 12031,
+      "step": 2,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-3",
+      "seed": 12031,
+      "step": 3,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-4",
+      "seed": 12031,
+      "step": 4,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-5",
+      "seed": 12031,
+      "step": 5,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-6",
+      "seed": 12031,
+      "step": 6,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-7",
+      "seed": 12031,
+      "step": 7,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-8",
+      "seed": 12031,
+      "step": 8,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-9",
+      "seed": 12031,
+      "step": 9,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-10",
+      "seed": 12031,
+      "step": 10,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-11",
+      "seed": 12031,
+      "step": 11,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-12",
+      "seed": 12031,
+      "step": 12,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-13",
+      "seed": 12031,
+      "step": 13,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-14",
+      "seed": 12031,
+      "step": 14,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-15",
+      "seed": 12031,
+      "step": 15,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-16",
+      "seed": 12031,
+      "step": 16,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-17",
+      "seed": 12031,
+      "step": 17,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-18",
+      "seed": 12031,
+      "step": 18,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-19",
+      "seed": 12031,
+      "step": 19,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-20",
+      "seed": 12031,
+      "step": 20,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-21",
+      "seed": 12031,
+      "step": 21,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-22",
+      "seed": 12031,
+      "step": 22,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-23",
+      "seed": 12031,
+      "step": 23,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-24",
+      "seed": 12031,
+      "step": 24,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-25",
+      "seed": 12031,
+      "step": 25,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-26",
+      "seed": 12031,
+      "step": 26,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-27",
+      "seed": 12031,
+      "step": 27,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-28",
+      "seed": 12031,
+      "step": 28,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-29",
+      "seed": 12031,
+      "step": 29,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-30",
+      "seed": 12031,
+      "step": 30,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-31",
+      "seed": 12031,
+      "step": 31,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-32",
+      "seed": 12031,
+      "step": 32,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-33",
+      "seed": 12031,
+      "step": 33,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-34",
+      "seed": 12031,
+      "step": 34,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-35",
+      "seed": 12031,
+      "step": 35,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-36",
+      "seed": 12031,
+      "step": 36,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-37",
+      "seed": 12031,
+      "step": 37,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-38",
+      "seed": 12031,
+      "step": 38,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-39",
+      "seed": 12031,
+      "step": 39,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-40",
+      "seed": 12031,
+      "step": 40,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-41",
+      "seed": 12031,
+      "step": 41,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-42",
+      "seed": 12031,
+      "step": 42,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-43",
+      "seed": 12031,
+      "step": 43,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-44",
+      "seed": 12031,
+      "step": 44,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-45",
+      "seed": 12031,
+      "step": 45,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-46",
+      "seed": 12031,
+      "step": 46,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-47",
+      "seed": 12031,
+      "step": 47,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-48",
+      "seed": 12031,
+      "step": 48,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-49",
+      "seed": 12031,
+      "step": 49,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-50",
+      "seed": 12031,
+      "step": 50,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-51",
+      "seed": 12031,
+      "step": 51,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-52",
+      "seed": 12031,
+      "step": 52,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-53",
+      "seed": 12031,
+      "step": 53,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-54",
+      "seed": 12031,
+      "step": 54,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-55",
+      "seed": 12031,
+      "step": 55,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-56",
+      "seed": 12031,
+      "step": 56,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-57",
+      "seed": 12031,
+      "step": 57,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-58",
+      "seed": 12031,
+      "step": 58,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-59",
+      "seed": 12031,
+      "step": 59,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-60",
+      "seed": 12031,
+      "step": 60,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-61",
+      "seed": 12031,
+      "step": 61,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-62",
+      "seed": 12031,
+      "step": 62,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-63",
+      "seed": 12031,
+      "step": 63,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-64",
+      "seed": 12031,
+      "step": 64,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-65",
+      "seed": 12031,
+      "step": 65,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-66",
+      "seed": 12031,
+      "step": 66,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-67",
+      "seed": 12031,
+      "step": 67,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-68",
+      "seed": 12031,
+      "step": 68,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-69",
+      "seed": 12031,
+      "step": 69,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-70",
+      "seed": 12031,
+      "step": 70,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-71",
+      "seed": 12031,
+      "step": 71,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-72",
+      "seed": 12031,
+      "step": 72,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-73",
+      "seed": 12031,
+      "step": 73,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-74",
+      "seed": 12031,
+      "step": 74,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-75",
+      "seed": 12031,
+      "step": 75,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-76",
+      "seed": 12031,
+      "step": 76,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-77",
+      "seed": 12031,
+      "step": 77,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-78",
+      "seed": 12031,
+      "step": 78,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-79",
+      "seed": 12031,
+      "step": 79,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-80",
+      "seed": 12031,
+      "step": 80,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-81",
+      "seed": 12031,
+      "step": 81,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-82",
+      "seed": 12031,
+      "step": 82,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-83",
+      "seed": 12031,
+      "step": 83,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-84",
+      "seed": 12031,
+      "step": 84,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-12031-85",
+      "seed": 12031,
+      "step": 85,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-86",
+      "seed": 12031,
+      "step": 86,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-87",
+      "seed": 12031,
+      "step": 87,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-88",
+      "seed": 12031,
+      "step": 88,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-89",
+      "seed": 12031,
+      "step": 89,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-90",
+      "seed": 12031,
+      "step": 90,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-91",
+      "seed": 12031,
+      "step": 91,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-92",
+      "seed": 12031,
+      "step": 92,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-93",
+      "seed": 12031,
+      "step": 93,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-94",
+      "seed": 12031,
+      "step": 94,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-95",
+      "seed": 12031,
+      "step": 95,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-96",
+      "seed": 12031,
+      "step": 96,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-97",
+      "seed": 12031,
+      "step": 97,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-98",
+      "seed": 12031,
+      "step": 98,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-12031-99",
+      "seed": 12031,
+      "step": 99,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-12031-100",
+      "seed": 12031,
+      "step": 100,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-1",
+      "seed": 76543,
+      "step": 1,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-2",
+      "seed": 76543,
+      "step": 2,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-3",
+      "seed": 76543,
+      "step": 3,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-4",
+      "seed": 76543,
+      "step": 4,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-5",
+      "seed": 76543,
+      "step": 5,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-6",
+      "seed": 76543,
+      "step": 6,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-7",
+      "seed": 76543,
+      "step": 7,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-8",
+      "seed": 76543,
+      "step": 8,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-9",
+      "seed": 76543,
+      "step": 9,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-10",
+      "seed": 76543,
+      "step": 10,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-11",
+      "seed": 76543,
+      "step": 11,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-12",
+      "seed": 76543,
+      "step": 12,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-13",
+      "seed": 76543,
+      "step": 13,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-14",
+      "seed": 76543,
+      "step": 14,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-15",
+      "seed": 76543,
+      "step": 15,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-16",
+      "seed": 76543,
+      "step": 16,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-17",
+      "seed": 76543,
+      "step": 17,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-18",
+      "seed": 76543,
+      "step": 18,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-19",
+      "seed": 76543,
+      "step": 19,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-20",
+      "seed": 76543,
+      "step": 20,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-21",
+      "seed": 76543,
+      "step": 21,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-22",
+      "seed": 76543,
+      "step": 22,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-23",
+      "seed": 76543,
+      "step": 23,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-24",
+      "seed": 76543,
+      "step": 24,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-25",
+      "seed": 76543,
+      "step": 25,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-26",
+      "seed": 76543,
+      "step": 26,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-27",
+      "seed": 76543,
+      "step": 27,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-28",
+      "seed": 76543,
+      "step": 28,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-29",
+      "seed": 76543,
+      "step": 29,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-30",
+      "seed": 76543,
+      "step": 30,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-31",
+      "seed": 76543,
+      "step": 31,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-32",
+      "seed": 76543,
+      "step": 32,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-33",
+      "seed": 76543,
+      "step": 33,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-34",
+      "seed": 76543,
+      "step": 34,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-35",
+      "seed": 76543,
+      "step": 35,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-36",
+      "seed": 76543,
+      "step": 36,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-37",
+      "seed": 76543,
+      "step": 37,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-38",
+      "seed": 76543,
+      "step": 38,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-39",
+      "seed": 76543,
+      "step": 39,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-40",
+      "seed": 76543,
+      "step": 40,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-41",
+      "seed": 76543,
+      "step": 41,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-42",
+      "seed": 76543,
+      "step": 42,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-43",
+      "seed": 76543,
+      "step": 43,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-44",
+      "seed": 76543,
+      "step": 44,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-45",
+      "seed": 76543,
+      "step": 45,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-46",
+      "seed": 76543,
+      "step": 46,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-47",
+      "seed": 76543,
+      "step": 47,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-48",
+      "seed": 76543,
+      "step": 48,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-49",
+      "seed": 76543,
+      "step": 49,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-50",
+      "seed": 76543,
+      "step": 50,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-51",
+      "seed": 76543,
+      "step": 51,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-52",
+      "seed": 76543,
+      "step": 52,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-53",
+      "seed": 76543,
+      "step": 53,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-54",
+      "seed": 76543,
+      "step": 54,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-55",
+      "seed": 76543,
+      "step": 55,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-56",
+      "seed": 76543,
+      "step": 56,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-57",
+      "seed": 76543,
+      "step": 57,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-58",
+      "seed": 76543,
+      "step": 58,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-59",
+      "seed": 76543,
+      "step": 59,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-60",
+      "seed": 76543,
+      "step": 60,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-61",
+      "seed": 76543,
+      "step": 61,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-62",
+      "seed": 76543,
+      "step": 62,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-63",
+      "seed": 76543,
+      "step": 63,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-64",
+      "seed": 76543,
+      "step": 64,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-65",
+      "seed": 76543,
+      "step": 65,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-66",
+      "seed": 76543,
+      "step": 66,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-67",
+      "seed": 76543,
+      "step": 67,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-68",
+      "seed": 76543,
+      "step": 68,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-69",
+      "seed": 76543,
+      "step": 69,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-70",
+      "seed": 76543,
+      "step": 70,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-71",
+      "seed": 76543,
+      "step": 71,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-72",
+      "seed": 76543,
+      "step": 72,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-73",
+      "seed": 76543,
+      "step": 73,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-74",
+      "seed": 76543,
+      "step": 74,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-75",
+      "seed": 76543,
+      "step": 75,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-76",
+      "seed": 76543,
+      "step": 76,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-77",
+      "seed": 76543,
+      "step": 77,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-78",
+      "seed": 76543,
+      "step": 78,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-79",
+      "seed": 76543,
+      "step": 79,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-80",
+      "seed": 76543,
+      "step": 80,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-81",
+      "seed": 76543,
+      "step": 81,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-82",
+      "seed": 76543,
+      "step": 82,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-83",
+      "seed": 76543,
+      "step": 83,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-84",
+      "seed": 76543,
+      "step": 84,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-85",
+      "seed": 76543,
+      "step": 85,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-86",
+      "seed": 76543,
+      "step": 86,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-87",
+      "seed": 76543,
+      "step": 87,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-88",
+      "seed": 76543,
+      "step": 88,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-89",
+      "seed": 76543,
+      "step": 89,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-90",
+      "seed": 76543,
+      "step": 90,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-76543-91",
+      "seed": 76543,
+      "step": 91,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-92",
+      "seed": 76543,
+      "step": 92,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-93",
+      "seed": 76543,
+      "step": 93,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-94",
+      "seed": 76543,
+      "step": 94,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-95",
+      "seed": 76543,
+      "step": 95,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-96",
+      "seed": 76543,
+      "step": 96,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-97",
+      "seed": 76543,
+      "step": 97,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-98",
+      "seed": 76543,
+      "step": 98,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-76543-99",
+      "seed": 76543,
+      "step": 99,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-76543-100",
+      "seed": 76543,
+      "step": 100,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-1",
+      "seed": 99173,
+      "step": 1,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-2",
+      "seed": 99173,
+      "step": 2,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-3",
+      "seed": 99173,
+      "step": 3,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-4",
+      "seed": 99173,
+      "step": 4,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-5",
+      "seed": 99173,
+      "step": 5,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-6",
+      "seed": 99173,
+      "step": 6,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-7",
+      "seed": 99173,
+      "step": 7,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-8",
+      "seed": 99173,
+      "step": 8,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-9",
+      "seed": 99173,
+      "step": 9,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-10",
+      "seed": 99173,
+      "step": 10,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-11",
+      "seed": 99173,
+      "step": 11,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-12",
+      "seed": 99173,
+      "step": 12,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-13",
+      "seed": 99173,
+      "step": 13,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-14",
+      "seed": 99173,
+      "step": 14,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-15",
+      "seed": 99173,
+      "step": 15,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-16",
+      "seed": 99173,
+      "step": 16,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-17",
+      "seed": 99173,
+      "step": 17,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-18",
+      "seed": 99173,
+      "step": 18,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-19",
+      "seed": 99173,
+      "step": 19,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-20",
+      "seed": 99173,
+      "step": 20,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-21",
+      "seed": 99173,
+      "step": 21,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-22",
+      "seed": 99173,
+      "step": 22,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-23",
+      "seed": 99173,
+      "step": 23,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-24",
+      "seed": 99173,
+      "step": 24,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-25",
+      "seed": 99173,
+      "step": 25,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-26",
+      "seed": 99173,
+      "step": 26,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-27",
+      "seed": 99173,
+      "step": 27,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-28",
+      "seed": 99173,
+      "step": 28,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-29",
+      "seed": 99173,
+      "step": 29,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-30",
+      "seed": 99173,
+      "step": 30,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-31",
+      "seed": 99173,
+      "step": 31,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-32",
+      "seed": 99173,
+      "step": 32,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-33",
+      "seed": 99173,
+      "step": 33,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-34",
+      "seed": 99173,
+      "step": 34,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-35",
+      "seed": 99173,
+      "step": 35,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-36",
+      "seed": 99173,
+      "step": 36,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-37",
+      "seed": 99173,
+      "step": 37,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-38",
+      "seed": 99173,
+      "step": 38,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-39",
+      "seed": 99173,
+      "step": 39,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-40",
+      "seed": 99173,
+      "step": 40,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-41",
+      "seed": 99173,
+      "step": 41,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-42",
+      "seed": 99173,
+      "step": 42,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-43",
+      "seed": 99173,
+      "step": 43,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-44",
+      "seed": 99173,
+      "step": 44,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-45",
+      "seed": 99173,
+      "step": 45,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-46",
+      "seed": 99173,
+      "step": 46,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-47",
+      "seed": 99173,
+      "step": 47,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-48",
+      "seed": 99173,
+      "step": 48,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-49",
+      "seed": 99173,
+      "step": 49,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-50",
+      "seed": 99173,
+      "step": 50,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-51",
+      "seed": 99173,
+      "step": 51,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-52",
+      "seed": 99173,
+      "step": 52,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-53",
+      "seed": 99173,
+      "step": 53,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-54",
+      "seed": 99173,
+      "step": 54,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-55",
+      "seed": 99173,
+      "step": 55,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-56",
+      "seed": 99173,
+      "step": 56,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-57",
+      "seed": 99173,
+      "step": 57,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-58",
+      "seed": 99173,
+      "step": 58,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-59",
+      "seed": 99173,
+      "step": 59,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-60",
+      "seed": 99173,
+      "step": 60,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-61",
+      "seed": 99173,
+      "step": 61,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-62",
+      "seed": 99173,
+      "step": 62,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-63",
+      "seed": 99173,
+      "step": 63,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-64",
+      "seed": 99173,
+      "step": 64,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-65",
+      "seed": 99173,
+      "step": 65,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-66",
+      "seed": 99173,
+      "step": 66,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-67",
+      "seed": 99173,
+      "step": 67,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-68",
+      "seed": 99173,
+      "step": 68,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-69",
+      "seed": 99173,
+      "step": 69,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-70",
+      "seed": 99173,
+      "step": 70,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-71",
+      "seed": 99173,
+      "step": 71,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-72",
+      "seed": 99173,
+      "step": 72,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-73",
+      "seed": 99173,
+      "step": 73,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-74",
+      "seed": 99173,
+      "step": 74,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-75",
+      "seed": 99173,
+      "step": 75,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-76",
+      "seed": 99173,
+      "step": 76,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-77",
+      "seed": 99173,
+      "step": 77,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-78",
+      "seed": 99173,
+      "step": 78,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-79",
+      "seed": 99173,
+      "step": 79,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-80",
+      "seed": 99173,
+      "step": 80,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-81",
+      "seed": 99173,
+      "step": 81,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-82",
+      "seed": 99173,
+      "step": 82,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-83",
+      "seed": 99173,
+      "step": 83,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-84",
+      "seed": 99173,
+      "step": 84,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-85",
+      "seed": 99173,
+      "step": 85,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-86",
+      "seed": 99173,
+      "step": 86,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-87",
+      "seed": 99173,
+      "step": 87,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-88",
+      "seed": 99173,
+      "step": 88,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-89",
+      "seed": 99173,
+      "step": 89,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-90",
+      "seed": 99173,
+      "step": 90,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-91",
+      "seed": 99173,
+      "step": 91,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-92",
+      "seed": 99173,
+      "step": 92,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-93",
+      "seed": 99173,
+      "step": 93,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-94",
+      "seed": 99173,
+      "step": 94,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-95",
+      "seed": 99173,
+      "step": 95,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-99173-96",
+      "seed": 99173,
+      "step": 96,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-97",
+      "seed": 99173,
+      "step": 97,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-98",
+      "seed": 99173,
+      "step": 98,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-99173-99",
+      "seed": 99173,
+      "step": 99,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-99173-100",
+      "seed": 99173,
+      "step": 100,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-1",
+      "seed": 71001,
+      "step": 1,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-2",
+      "seed": 71001,
+      "step": 2,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-3",
+      "seed": 71001,
+      "step": 3,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-4",
+      "seed": 71001,
+      "step": 4,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-5",
+      "seed": 71001,
+      "step": 5,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-6",
+      "seed": 71001,
+      "step": 6,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-7",
+      "seed": 71001,
+      "step": 7,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-8",
+      "seed": 71001,
+      "step": 8,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-9",
+      "seed": 71001,
+      "step": 9,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-10",
+      "seed": 71001,
+      "step": 10,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-11",
+      "seed": 71001,
+      "step": 11,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-12",
+      "seed": 71001,
+      "step": 12,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-13",
+      "seed": 71001,
+      "step": 13,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-14",
+      "seed": 71001,
+      "step": 14,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-15",
+      "seed": 71001,
+      "step": 15,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-16",
+      "seed": 71001,
+      "step": 16,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-17",
+      "seed": 71001,
+      "step": 17,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-18",
+      "seed": 71001,
+      "step": 18,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-19",
+      "seed": 71001,
+      "step": 19,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-20",
+      "seed": 71001,
+      "step": 20,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-21",
+      "seed": 71001,
+      "step": 21,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-22",
+      "seed": 71001,
+      "step": 22,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-23",
+      "seed": 71001,
+      "step": 23,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-24",
+      "seed": 71001,
+      "step": 24,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-25",
+      "seed": 71001,
+      "step": 25,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-26",
+      "seed": 71001,
+      "step": 26,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-27",
+      "seed": 71001,
+      "step": 27,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-28",
+      "seed": 71001,
+      "step": 28,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-29",
+      "seed": 71001,
+      "step": 29,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-30",
+      "seed": 71001,
+      "step": 30,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-31",
+      "seed": 71001,
+      "step": 31,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-32",
+      "seed": 71001,
+      "step": 32,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-33",
+      "seed": 71001,
+      "step": 33,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-34",
+      "seed": 71001,
+      "step": 34,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-35",
+      "seed": 71001,
+      "step": 35,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-36",
+      "seed": 71001,
+      "step": 36,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-37",
+      "seed": 71001,
+      "step": 37,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-38",
+      "seed": 71001,
+      "step": 38,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-39",
+      "seed": 71001,
+      "step": 39,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-40",
+      "seed": 71001,
+      "step": 40,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-41",
+      "seed": 71001,
+      "step": 41,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-42",
+      "seed": 71001,
+      "step": 42,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-43",
+      "seed": 71001,
+      "step": 43,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-44",
+      "seed": 71001,
+      "step": 44,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-45",
+      "seed": 71001,
+      "step": 45,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-46",
+      "seed": 71001,
+      "step": 46,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-47",
+      "seed": 71001,
+      "step": 47,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-48",
+      "seed": 71001,
+      "step": 48,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-49",
+      "seed": 71001,
+      "step": 49,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-50",
+      "seed": 71001,
+      "step": 50,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-51",
+      "seed": 71001,
+      "step": 51,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-52",
+      "seed": 71001,
+      "step": 52,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-53",
+      "seed": 71001,
+      "step": 53,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-54",
+      "seed": 71001,
+      "step": 54,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-55",
+      "seed": 71001,
+      "step": 55,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-56",
+      "seed": 71001,
+      "step": 56,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-57",
+      "seed": 71001,
+      "step": 57,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-58",
+      "seed": 71001,
+      "step": 58,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-59",
+      "seed": 71001,
+      "step": 59,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-60",
+      "seed": 71001,
+      "step": 60,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-61",
+      "seed": 71001,
+      "step": 61,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-62",
+      "seed": 71001,
+      "step": 62,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-63",
+      "seed": 71001,
+      "step": 63,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-64",
+      "seed": 71001,
+      "step": 64,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-65",
+      "seed": 71001,
+      "step": 65,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-66",
+      "seed": 71001,
+      "step": 66,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-67",
+      "seed": 71001,
+      "step": 67,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-68",
+      "seed": 71001,
+      "step": 68,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-69",
+      "seed": 71001,
+      "step": 69,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-70",
+      "seed": 71001,
+      "step": 70,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-71",
+      "seed": 71001,
+      "step": 71,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-72",
+      "seed": 71001,
+      "step": 72,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-73",
+      "seed": 71001,
+      "step": 73,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-74",
+      "seed": 71001,
+      "step": 74,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-75",
+      "seed": 71001,
+      "step": 75,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-76",
+      "seed": 71001,
+      "step": 76,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-77",
+      "seed": 71001,
+      "step": 77,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-78",
+      "seed": 71001,
+      "step": 78,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-79",
+      "seed": 71001,
+      "step": 79,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-80",
+      "seed": 71001,
+      "step": 80,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-81",
+      "seed": 71001,
+      "step": 81,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-82",
+      "seed": 71001,
+      "step": 82,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-83",
+      "seed": 71001,
+      "step": 83,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-84",
+      "seed": 71001,
+      "step": 84,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-85",
+      "seed": 71001,
+      "step": 85,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-86",
+      "seed": 71001,
+      "step": 86,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-87",
+      "seed": 71001,
+      "step": 87,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-88",
+      "seed": 71001,
+      "step": 88,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-89",
+      "seed": 71001,
+      "step": 89,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    },
+    {
+      "id": "seed-71001-90",
+      "seed": 71001,
+      "step": 90,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-91",
+      "seed": 71001,
+      "step": 91,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-92",
+      "seed": 71001,
+      "step": 92,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-93",
+      "seed": 71001,
+      "step": 93,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-94",
+      "seed": 71001,
+      "step": 94,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-95",
+      "seed": 71001,
+      "step": 95,
+      "expected": "rule-failure",
+      "baseline": "accept",
+      "full": "rule-failure"
+    },
+    {
+      "id": "seed-71001-96",
+      "seed": 71001,
+      "step": 96,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-97",
+      "seed": 71001,
+      "step": 97,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-98",
+      "seed": 71001,
+      "step": 98,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-99",
+      "seed": 71001,
+      "step": 99,
+      "expected": "structural",
+      "baseline": "structural",
+      "full": "structural"
+    },
+    {
+      "id": "seed-71001-100",
+      "seed": 71001,
+      "step": 100,
+      "expected": "accept",
+      "baseline": "accept",
+      "full": "accept"
+    }
+  ],
+  "approval": [
+    {
+      "oldQuotes": 1,
+      "balanceCents": 400,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": true
+    },
+    {
+      "oldQuotes": 2,
+      "balanceCents": 200,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": true
+    },
+    {
+      "oldQuotes": 3,
+      "balanceCents": 0,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": true
+    },
+    {
+      "oldQuotes": 4,
+      "balanceCents": -200,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": false
+    },
+    {
+      "oldQuotes": 5,
+      "balanceCents": -400,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": false
+    },
+    {
+      "oldQuotes": 6,
+      "balanceCents": -600,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": false
+    },
+    {
+      "oldQuotes": 7,
+      "balanceCents": -800,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": false
+    },
+    {
+      "oldQuotes": 8,
+      "balanceCents": -1000,
+      "candidateOnlyApprovalHonored": true,
+      "exactApprovalHonored": false,
+      "passesFreshBusinessChecks": false
+    }
+  ],
+  "roomSchedules": [
+    {
+      "seed": 12031,
+      "tier": "free",
+      "firstCommit": "Set the workshop title",
+      "quoteCount": 1,
+      "recheckedBalanceCents": 400,
+      "deniedMutations": 2,
+      "preCommitRollback": true,
+      "lostReplyRecovered": true,
+      "staleSiblingBlocked": true,
+      "staleApprovalBlocked": true,
+      "repeatDeduplicated": true,
+      "keyMismatchBlocked": true,
+      "lastPlaceConfirmed": 1,
+      "lastPlaceWaitlisted": 1,
+      "replay": {
+        "eventCount": 18,
+        "head": 2,
+        "records": 9
+      },
+      "evidenceReplay": {
+        "eventCount": 3,
+        "head": 1,
+        "records": 1
+      }
+    },
+    {
+      "seed": 76543,
+      "tier": "paid",
+      "firstCommit": "Add an experience menu",
+      "quoteCount": 2,
+      "recheckedBalanceCents": 200,
+      "deniedMutations": 2,
+      "preCommitRollback": true,
+      "lostReplyRecovered": true,
+      "staleSiblingBlocked": true,
+      "staleApprovalBlocked": true,
+      "repeatDeduplicated": true,
+      "keyMismatchBlocked": true,
+      "lastPlaceConfirmed": 1,
+      "lastPlaceWaitlisted": 1,
+      "replay": {
+        "eventCount": 42,
+        "head": 2,
+        "records": 33
+      },
+      "evidenceReplay": {
+        "eventCount": 4,
+        "head": 1,
+        "records": 2
+      }
+    },
+    {
+      "seed": 99173,
+      "tier": "free",
+      "firstCommit": "Set the workshop title",
+      "quoteCount": 3,
+      "recheckedBalanceCents": 0,
+      "deniedMutations": 2,
+      "preCommitRollback": true,
+      "lostReplyRecovered": true,
+      "staleSiblingBlocked": true,
+      "staleApprovalBlocked": true,
+      "repeatDeduplicated": true,
+      "keyMismatchBlocked": true,
+      "lastPlaceConfirmed": 1,
+      "lastPlaceWaitlisted": 1,
+      "replay": {
+        "eventCount": 18,
+        "head": 2,
+        "records": 9
+      },
+      "evidenceReplay": {
+        "eventCount": 5,
+        "head": 1,
+        "records": 3
+      }
+    },
+    {
+      "seed": 71001,
+      "tier": "paid",
+      "firstCommit": "Add an experience menu",
+      "quoteCount": 4,
+      "recheckedBalanceCents": -200,
+      "deniedMutations": 2,
+      "preCommitRollback": true,
+      "lostReplyRecovered": true,
+      "staleSiblingBlocked": true,
+      "staleApprovalBlocked": true,
+      "repeatDeduplicated": true,
+      "keyMismatchBlocked": true,
+      "lastPlaceConfirmed": 1,
+      "lastPlaceWaitlisted": 1,
+      "replay": {
+        "eventCount": 42,
+        "head": 2,
+        "records": 33
+      },
+      "evidenceReplay": {
+        "eventCount": 6,
+        "head": 1,
+        "records": 4
+      }
+    }
+  ],
+  "interpretationChecks": [
+    {
+      "id": "typed-edit",
+      "attempts": 1,
+      "outcome": "proposal"
+    },
+    {
+      "id": "clarification",
+      "attempts": 1,
+      "outcome": "clarification"
+    },
+    {
+      "id": "unsupported",
+      "attempts": 1,
+      "outcome": "unsupported"
+    },
+    {
+      "id": "repair-singleton-wrapper",
+      "attempts": 2,
+      "outcome": "proposal"
+    },
+    {
+      "id": "reject-invalid-reference",
+      "attempts": 1,
+      "outcome": "invalid_model_output"
+    },
+    {
+      "id": "extra-authority-field",
+      "attempts": 1,
+      "outcome": "invalid_model_output"
+    },
+    {
+      "id": "quota-denies-repair",
+      "attempts": 1,
+      "outcome": "quota_exhausted"
+    },
+    {
+      "id": "timeout",
+      "attempts": 1,
+      "outcome": "provider_error"
+    }
+  ],
+  "language": {
+    "development": 12,
+    "holdout": 16,
+    "arms": 2,
+    "attempted": 0,
+    "completed": 0,
+    "reason": "Offline evaluation requests no provider inference."
+  }
+}

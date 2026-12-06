@@ -1,0 +1,54 @@
+{
+  "node": "v24.1.0",
+  "chromium": "151.0.7922.34",
+  "unitAndIntegration": {
+    "command": "npm test",
+    "total": 99,
+    "passed": 99,
+    "failed": 0
+  },
+  "browser": {
+    "command": "npm run build && npm run test:browser",
+    "summary": "29 browser workflows passed; zero uncaught page exceptions",
+    "passed": [
+      "A request points to its accepted setting and opens its isolated one-request proof",
+      "The phone opens the combined witness directly and the keyboard skip link restores the working view",
+      "An export crossing four new registrations refuses the changed witness, then exports the -$2 recheck",
+      "Changing the selected requests retires an earlier approval and accepts only the newly reviewed selection",
+      "A delayed review retains its frozen field comparison after another organizer changes an unrelated title",
+      "Independent browser contexts exchange scoped invitations and enforce viewer permissions",
+      "A delayed editor submission preserves its draft and requires review of the organizer's changed source",
+      "A concurrent organizer edit retains the unsaved source text and requires an explicit new base",
+      "The $700 expense alternative breaks even and preserves both separate original $50 surpluses",
+      "Four earlier quotes invalidate an approved $27 candidate and recheck gives a $2 gap",
+      "Decision supersession, field addition and registration preserve historical and new records after reload",
+      "Accepted rules and superseded ticket decisions retain their original sources across a brief edit and a new revision",
+      "Historical answers remain visible when the accepted form drops a field through restoration",
+      "Retrying the same registration after a committed 500 response and reload preserves one original row",
+      "A committed v1.0.2 key-only attempt recovers its original $25 receipt across a $27 revision",
+      "An uncommitted v1.0.2 key has no receipt; the attendee re-enters the form under the current $27 quote",
+      "Post-commit response loss and reload after a price revision recover one original $25 registration",
+      "Pre-commit request loss and reload after a price revision require the attendee to review $27 before booking",
+      "An acknowledged registration stays successful when its following snapshot read fails",
+      "An unresolved registration is erased at initial state (410)",
+      "An unresolved registration is erased at events (401)",
+      "An unresolved registration is erased at deadline (offline timer)",
+      "An unresolved registration is erased at interrupted join (offline timer)",
+      "A silent hosted socket still reconciles a pending interpretation and stops polling once it settles",
+      "A revoked viewer drops the historical records and token before the physical WebSocket closes",
+      "Lost create and invite bootstrap responses recover the original room and editor after reload",
+      "Opening a spent invitation lets the participant return to their existing workshop",
+      "Static guided route recomputes custom inputs and exports a portable witness without the API",
+      "Pinned citations, read-only request sources and an editable keyboard clarification reply with zero provider calls"
+    ]
+  },
+  "worker": {
+    "command": "npm run test:worker",
+    "observations": [
+      "Emulated Durable Object: room, persisted quote, hibernation-API socket notification, ordered replay passed. Zero model calls.",
+      "Emulated Durable Object: two distinct editors +$50 each, joint −$50, approved +$6, then −$2 and 409 after four $25 registrations. Head stayed 1.",
+      "Worker reconnect passed. A viewer replayed one missed registration exactly once. Revocation denied further reads, sent a terminal notice without room data and closed the socket with 1008.",
+      "Worker lifecycle passed. Unused room and expired room had zero application tables. Reconnect returned 410 room_expired."
+    ]
+  }
+}

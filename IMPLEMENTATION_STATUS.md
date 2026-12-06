@@ -1,5 +1,9 @@
 # Implementation status
 
+## Engineering experiment · December 6, 2026
+
+A clean Node 24 checkout reproduced the 506-case ledger and offline scores for all 12 observed language trials. The local review also ran 99 unit and integration tests, 29 Chromium workflows and the Worker lifecycle checks. The frozen language protocol has 44 unrun slots. Synthetic cases and automated sessions provide the evidence for this report. [Research report](eval/experiment/REPORT.md) · [Machine-readable measurements](eval/results/interaction-summary.json) · [Frozen language record](eval/LIVE.md)
+
 ## Release 1.1.1
 
 The signed-out review found that the hosted film restarted when a visitor sought ahead. The updated player uses one download of the 3 MB film for native playback and seeking. The evaluation has a stable direct PDF link. [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Archived evaluation](https://intentforge.danielb292749.workers.dev/evaluation.pdf)
