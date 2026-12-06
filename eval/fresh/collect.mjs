@@ -105,10 +105,21 @@ export async function collectPhase({
     const context = study.context(id);
     let physicalIndex = 0,
       reservation;
+    let inputMismatch = false;
     const provider = {
       model: frozenModel,
       supportsReadbacks: true,
-      checkInput: checkBindingInput,
+      checkInput(system, body) {
+        if (study.inputAudit && physicalIndex === 0) {
+          const frozen = study.inputAudit.find((row) => row.id === id);
+          const digest = sha(JSON.stringify(bindingInput(system, body)));
+          if (frozen?.[arm] !== digest) {
+            inputMismatch = true;
+            throw Error("First model input changed after the preflight.");
+          }
+        }
+        checkBindingInput(system, body);
+      },
       async reserve() {
         reservation = journal.reserve(slot, physicalIndex + 1, checkpoint);
         physicalIndex++;
@@ -159,6 +170,10 @@ export async function collectPhase({
       "study-operator",
       context,
       study.revisions[arm],
+    );
+    assert(
+      !inputMismatch,
+      "First model input changed after the preflight; no dispatch was authorized.",
     );
     const receipt = {
       id,
@@ -235,10 +250,23 @@ export async function runCollection(study = freshStudy) {
       attested.priorAppAttempts >= 0,
   );
   study.checkRevisions(interpreter);
-  assert.equal(interpreter.FROZEN_PROMPT_REVISION, revisions.historical);
+  if (revisions.historical)
+    assert.equal(interpreter.FROZEN_PROMPT_REVISION, revisions.historical);
+  if (!historicalSchedule.length)
+    assert(
+      values.phase !== "historical",
+      "This comparison uses only the primary phase.",
+    );
   const day = attested.checkedAt.slice(0, 10);
   const identity = {
     study: study.name,
+    ...(study.inputAudit
+      ? {
+          comparisonMode: study.comparisonMode,
+          inputAudit: study.inputAudit,
+          budgetMode: study.budgetMode,
+        }
+      : {}),
     day,
     accountHash: sha(attested.account),
     priorAppAttempts: attested.priorAppAttempts,

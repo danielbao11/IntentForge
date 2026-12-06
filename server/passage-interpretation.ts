@@ -2,6 +2,7 @@ import type { Op } from "../packages/semantic-engine/types.ts";
 import type { Output } from "./ai.ts";
 import { citedMoney } from "./money-request.ts";
 import { demand } from "./store.ts";
+import { requestsExistingControlEdit } from "./registration-request.ts";
 
 type Source = {
   id: string;
@@ -263,8 +264,9 @@ export function passageOutput(
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
-  refined = false,
+  protocol: 9 | 10 | 11 = 9,
 ): Output {
+  const refined = protocol >= 10;
   check(
     raw !== null &&
       typeof raw === "object" &&
@@ -272,6 +274,21 @@ export function passageOutput(
       Object.keys(raw).length === 1,
     "Expected one edits, ask, or outside field.",
   );
+  if (
+    protocol === 11 &&
+    (("ask" in raw && typeof raw.ask === "string") ||
+      ("edits" in raw &&
+        Array.isArray(raw.edits) &&
+        raw.edits.length >= 1 &&
+        raw.edits.length <= 4)) &&
+    requestsExistingControlEdit(request)
+  ) {
+    return {
+      kind: "unsupported",
+      reason:
+        "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately.",
+    };
+  }
   if ("ask" in raw)
     return { kind: "clarification", question: raw.ask as string, choices: [] };
   if ("outside" in raw)
@@ -295,7 +312,19 @@ export function passageOutput(
     };
   const ops: Op[] = [];
   const refs = new Map<string, { sourceId: string; quote: string }>();
-  for (const edit of raw.edits) {
+  for (const item of raw.edits) {
+    // A field envelope may hold the entire tagged edit, including its source
+    // reference. Unwrap exactly one known constructor; validate every member.
+    const edit =
+      protocol === 11 &&
+      Array.isArray(item) &&
+      item.length === 2 &&
+      (item[0] === "fields" || item[0] === "field") &&
+      Array.isArray(item[1]) &&
+      item[1].length === 3 &&
+      item[1][0] === "dropdown"
+        ? item[1]
+        : item;
     check(
       Array.isArray(edit) && edit.length === 3 && typeof edit[0] === "string",
       "An edit needs a target, copied value and passage ID.",
@@ -305,7 +334,7 @@ export function passageOutput(
     // Decode only this lossless tuple; all values still undergo normal validation.
     if (
       refined &&
-      target === "fields" &&
+      (target === "fields" || (protocol === 11 && target === "field")) &&
       Array.isArray(value) &&
       value.length === 2 &&
       value[0] === "dropdown" &&
@@ -313,6 +342,17 @@ export function passageOutput(
     ) {
       target = "dropdown";
       value = value[1];
+    }
+    if (
+      protocol === 11 &&
+      target === "dropdown" &&
+      Array.isArray(value) &&
+      value.length === 2 &&
+      typeof value[0] === "string" &&
+      Array.isArray(value[1]) &&
+      value[1].length <= 12
+    ) {
+      value = [value[0], ...value[1]];
     }
     let ids = Array.isArray(from) ? from : [from];
     check(

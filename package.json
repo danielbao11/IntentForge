@@ -16,7 +16,7 @@
     "build": "vite build",
     "start": "node server/local.ts",
     "check": "tsc --noEmit",
-    "test": "node --test tests/server*.test.ts packages/semantic-engine/*.test.mjs eval/*.test.mjs eval/fresh/*.test.mjs eval/transfer/*.test.mjs",
+    "test": "node --test tests/server*.test.ts packages/semantic-engine/*.test.mjs eval/*.test.mjs eval/fresh/*.test.mjs eval/transfer/*.test.mjs eval/generalization/*.test.mjs",
     "eval": "node eval/run.mjs",
     "replay": "node eval/replay.mjs eval/counterexamples/flagship.json",
     "test:browser": "node tests/browser.mjs",

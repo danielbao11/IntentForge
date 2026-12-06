@@ -417,7 +417,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/10");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/11");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -888,7 +888,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/10");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/11");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -1464,7 +1464,7 @@ test("a passage selection reaches the live proposal ledger with the author's exa
     );
     assert.equal(proposal.status, "pending");
     assert.equal(proposal.author.name, "Example Editor");
-    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/10");
+    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/11");
     assert.deepEqual(proposal.ops, [
       { op: "set", target: "title", value: "Larch Studio" },
     ]);
@@ -1473,6 +1473,33 @@ test("a passage selection reaches the live proposal ledger with the author's exa
     assert.equal(proposal.sourceVersions[proposal.anchors[0].sourceId], 1);
     assert.equal(state.head, 1);
     assert.notEqual(state.spec.title, "Larch Studio");
+  } finally {
+    t.store.close();
+  }
+});
+
+test("a room can explain a requested field edit outside its operation schema without changing accepted settings", async () => {
+  const p = mock([{ edits: [["unknown property edit"]] }]);
+  p.provider.supportsReadbacks = true;
+  const t = await trial(p.provider);
+  try {
+    const r = await t.room(
+      "interpret",
+      { request: "Relabel the required Name field to Badge name." },
+      t.editor,
+    );
+    assert.equal(r.status, 200);
+    const state = (await t.room("state")).data;
+    const draft = state.proposals.find(
+      (item: any) => item.id === r.data.proposalId,
+    );
+    assert.equal(draft.status, "unsupported");
+    assert.match(draft.interpretation, /existing registration controls/i);
+    assert.deepEqual(draft.ops, []);
+    assert.equal(draft.author.name, "Example Editor");
+    assert.equal(draft.inference.promptRevision, "workshop-interpreter/11");
+    assert.equal(state.head, 1);
+    assert.deepEqual(p.counts(), { attempts: 1, reservations: 1 });
   } finally {
     t.store.close();
   }

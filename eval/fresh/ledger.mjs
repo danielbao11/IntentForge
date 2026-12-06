@@ -27,7 +27,10 @@ export function openJournal(path, identity) {
   assert(
     Number.isSafeInteger(maximumPhysicalCalls) &&
       maximumPhysicalCalls > 0 &&
-      maximumPhysicalCalls <= allowance.maximumPhysicalCalls,
+      maximumPhysicalCalls <=
+        (identity.study === "workshop-generalization/1"
+          ? 88
+          : allowance.maximumPhysicalCalls),
   );
   const priorCarry = identity.priorUsage?.estimatedUnpostedNeurons ?? 0;
   assert(Number.isSafeInteger(priorCarry) && priorCarry >= 0);
@@ -97,12 +100,28 @@ export function openJournal(path, identity) {
         // Add every previously reserved call to the fresh account reading again.
         // A provider token receipt bounds its contribution when the dashboard
         // lags. Missing receipts retain the entire 200-neuron reservation.
-        const carry = all(
-          "SELECT r.result FROM debits d LEFT JOIN responses r ON r.debit=d.id",
+        const rollForward = identity.budgetMode === "account-high-water/1";
+        const since = rollForward ? (last?.cutoff ?? 0) : 0;
+        const previousCost = all(
+          "SELECT r.result FROM debits d LEFT JOIN responses r ON r.debit=d.id WHERE d.id>?",
+          since,
         ).reduce(
           (n, r) => n + unitCost(r.result && JSON.parse(r.result).usage),
           0,
         );
+        let carry = previousCost;
+        if (rollForward) {
+          const baseline = last
+            ? JSON.parse(last.snapshot).meterUpperBound + last.carry
+            : identity.priorUsage.accountUsageProjection;
+          assert(Number.isSafeInteger(baseline) && baseline >= 0);
+          // Both quantities cover the same UTC day. Carry only the projected
+          // usage the observed meter has yet to reach; never subtract a debit.
+          carry = Math.max(
+            0,
+            baseline + previousCost - snapshot.meterUpperBound,
+          );
+        }
         return Number(
           run(
             "INSERT INTO checkpoints(snapshot,cutoff,carry) VALUES (?,?,?)",

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
+  GROUNDED_PROMPT_REVISION,
   interpret,
   PREVIOUS_PROMPT_REVISION,
   PROMPT_REVISION,
@@ -38,6 +39,7 @@ async function probe(
   sources: Source[] = [],
   revision:
     | typeof PREVIOUS_PROMPT_REVISION
+    | typeof GROUNDED_PROMPT_REVISION
     | typeof PROMPT_REVISION = PROMPT_REVISION,
 ) {
   let reserved = 0,
@@ -371,4 +373,123 @@ test("well-typed ungrounded quantities ask for the final value; malformed field 
     const bad = await probe(field, { edits: [["fields", tuple, "P1"]] });
     assert.equal(bad.result.output, null);
   }
+});
+
+test("a complete optional dropdown can be unwrapped without changing a reference, value or option order", async () => {
+  const request =
+    "Add an optional Print run dropdown with Proof, Edition, and Archive.";
+  const values = ["Print run", "Proof", "Edition", "Archive"];
+  for (const form of [
+    ["fields", ["dropdown", values, ["P1"]]],
+    ["field", ["dropdown", ["Print run", values.slice(1)], "P1"]],
+  ]) {
+    const { result, payload } = await probe(request, { edits: [form] });
+    const old = await probe(
+      request,
+      { edits: [form] },
+      [],
+      GROUNDED_PROMPT_REVISION,
+    );
+    assert.deepEqual(payload, old.payload);
+    assert.equal(old.result.output, null);
+    assert.equal(result.output?.kind, "proposal");
+    if (result.output?.kind === "proposal") {
+      assert.deepEqual(result.output.ops, [
+        {
+          op: "addField",
+          field: {
+            id: "print-run",
+            label: values[0],
+            kind: "select",
+            required: false,
+            options: values.slice(1),
+          },
+        },
+      ]);
+      assert.deepEqual(result.output.refs, [
+        { sourceId: "request-check", quote: request },
+      ]);
+    }
+  }
+  for (const form of [
+    ["fields", ["dropdown", values, "P9"]],
+    ["fields", ["dropdown", ["Print run", "Metal", "Archive"], "P1"]],
+    [
+      "fields",
+      ["dropdown", ["Print run", "Archive", "Edition", "Proof"], "P1"],
+    ],
+    ["fields", ["dropdown", values, "P1", true]],
+    ["fields", ["rename", values, "P1"]],
+  ])
+    assert.notEqual(
+      (await probe(request, { edits: [form] })).result.output?.kind,
+      "proposal",
+    );
+});
+
+test("future ticket assignments bind one absolute dollar amount and the immutable contributor source", async () => {
+  for (const request of [
+    "Online bookings are open. Set the ticket rate for new signups to $28.71.",
+    "For future paid bookings, please set the admission fee at $28.71.",
+    "Quote $28.71 for subsequent registrations.",
+    "All upcoming sign-ups will pay $28.71 each.",
+    "Set the ticket price to $28.71 for future attendees. Keep existing quotes intact.",
+  ]) {
+    const p = request.startsWith("Online") ? "P2" : "P1";
+    const response = await probe(request, { edits: [["price", "$28.71", p]] });
+    assert.deepEqual(
+      response.result.output?.kind === "proposal" && response.result.output.ops,
+      [{ op: "set", target: "priceCents", value: 2871 }],
+      request,
+    );
+  }
+  const request = "Set the admission fee for new sign-ups to $28.71.";
+  for (const change of [
+    "Do not set the admission fee for new sign-ups to $28.71.",
+    "Set the admission fee for new sign-ups to $28.71 if the grant clears.",
+    "Increase the ticket rate for new bookings by $28.71.",
+    "For new bookings, raise the ticket price $28.71.",
+    "For future attendees, choose $28.71 or $31.",
+    "Set the admission fee for new sign-ups to $28.71 but also reprice existing registrations.",
+    "For future attendees only if demand doubles, quote $28.71.",
+    "For new attendees, set the ticket price to $28.71. Cancel that instruction.",
+  ])
+    assert.notEqual(
+      (await probe(change, { edits: [["price", "$28.71", "P1"]] })).result
+        .output?.kind,
+      "proposal",
+      change,
+    );
+  const other = {
+    id: "other",
+    version: 1,
+    text: "A different event costs $28.71.",
+  };
+  assert.notEqual(
+    (await probe(request, { edits: [["price", "$28.71", "P1"]] }, [other]))
+      .result.output?.kind,
+    "proposal",
+  );
+});
+
+test("existing-control instructions get a bounded supported-scope explanation, with no partial edit", async () => {
+  const bad = { edits: [["unknown-field-operation"]] };
+  for (const request of [
+    "Rename the attendee name field to Signatory.",
+    "Update the label of the existing Room menu to Location.",
+    "Hide the ticket type selector.",
+    "Add an optional Ink dropdown and remove the old Name input.",
+  ])
+    assert.equal(
+      (await probe(request, bad)).result.output?.kind,
+      "unsupported",
+      request,
+    );
+  for (const request of [
+    "Do not rename the current Ink field.",
+    "Rename the workshop to “Hide the ticket selector”.",
+    "Add an optional replacement dropdown.",
+    "Set the options for a new optional dropdown to Kite and Tern.",
+  ])
+    assert.equal((await probe(request, bad)).result.output, null, request);
 });
