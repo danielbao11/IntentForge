@@ -14,6 +14,8 @@ Revision 12 recovered five previously missed prices. On a separate set of **36 n
 
 Across the 36 requests for a supported price change, revision 11 asked for clarification 23 times and rejected 11 outputs as invalid. Revision 12 asked for clarification 29 times and rejected five outputs as invalid. The two prices accepted by each revision account for the remaining cases. Across all 60 inputs the count of structurally valid responses went from 45 to 51. That increase yielded no net gain in exact tasks. [Outcomes and origins of every response](results/scores.json)
 
+Of the 36 correct raw price edits, 35 were the only edit in the first model response. One response also interpreted historical spending as a request to update the planned expense. A raw price match alone would miss that extra edit. [Per-request diagnostic](results/diagnosis.json)
+
 ### Where the repair helped and where it regressed
 
 * **Gain, pr41.** The organizer asked to use a bulletin's published admission price. The model supplied $15.70 and cited the bulletin. Revision 11 asked which value to use. Revision 12 produced the exact price and quoted the source.
@@ -46,6 +48,7 @@ Run from the repository root with Node 24. The optional independent grader uses 
 ```sh
 node eval/pricing/score.mjs eval/pricing/results/receipts.ndjson eval/pricing/results/run.json
 python3 eval/pricing/audit.py
+node eval/pricing/diagnose.mjs pricing
 node eval/pricing/regression.mjs
 ```
 

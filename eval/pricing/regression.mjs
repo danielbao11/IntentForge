@@ -8,6 +8,8 @@ import { bindingInput, checkBindingInput } from "../../worker/model-input.ts";
 import { readReceipts, sha } from "../transfer/score.mjs";
 import { freshContext as firstContext } from "../fresh/protocol.mjs";
 import { freshContext as transferContext } from "../transfer/protocol.mjs";
+import { freshContext as priceContext } from "./protocol.mjs";
+import { grade as gradePrice } from "./score.mjs";
 import { freshContext as generalContext } from "../generalization/protocol.mjs";
 
 const read = (file) =>
@@ -23,8 +25,29 @@ const corpora = [
   { name: "transfer", context: transferContext, count: 12 },
   { name: "generalization", context: generalContext, count: 40 },
 ];
+const args = process.argv.slice(2);
+assert(
+  args.length === 0 || (args.length === 1 && args[0] === "--revision=13"),
+  "Expected no flags or --revision=13",
+);
+const revision = args.length ? "13" : "12";
+if (revision === "13")
+  corpora.push({ name: "pricing", context: priceContext, count: 60 });
+const oldPrice =
+  revision === "13"
+    ? new Map(read("./results/scores.json").rows.map((r) => [r.id, r.previous]))
+    : null;
 const requiredPriceFixes = new Set(["g14", "g21", "g28", "g30", "g34"]);
 function grade(expected, output, sources) {
+  if (expected.id.startsWith("pr")) {
+    const scored = gradePrice(expected.id, output);
+    return {
+      kind: scored.observedKind,
+      exact: scored.exact,
+      source: scored.correctSource,
+      output,
+    };
+  }
   const checked = output && validateOutput(output, sources);
   let op =
     checked?.kind === "proposal" && checked.ops.length === 1
@@ -100,7 +123,12 @@ for (const { name, context, count } of corpora) {
   // dedicated candidate-arm observation per request, selected before scoring.
   const replies = readReceipts(
     new URL("../" + name + "/results/receipts.ndjson", import.meta.url),
-  ).filter((row) => name === "generalization" || row.arm === "candidate");
+  ).filter(
+    (row) =>
+      name === "generalization" ||
+      name === "pricing" ||
+      row.arm === "candidate",
+  );
   assert.equal(replies.length, count);
   assert.equal(new Set(replies.map((r) => r.id)).size, count);
   const rows = [];
@@ -108,7 +136,7 @@ for (const { name, context, count } of corpora) {
     const request = context(trial.id),
       gold = enabled.find((x) => x.id === trial.id);
     const [previous, candidate] = await Promise.all(
-      ["11", "12"].map(async (rev) =>
+      ["11", revision].map(async (rev) =>
         grade(
           gold,
           await replay(
@@ -121,8 +149,10 @@ for (const { name, context, count } of corpora) {
         ),
       ),
     );
-    if (name === "generalization") {
-      const published = oldGeneral.get(trial.id);
+    if (name === "generalization" || name === "pricing") {
+      const published = (name === "generalization" ? oldGeneral : oldPrice).get(
+        trial.id,
+      );
       assert.deepEqual(previous.output, published.output);
       assert.equal(previous.exact, published.exact);
       assert.equal(previous.source, published.correctSource);
