@@ -9,7 +9,12 @@ import { createLocalStore } from "../server/local-store.ts";
 import { reserveAttempt } from "../server/store.ts";
 import { acceptedRuleSource, type Room } from "../web/src/types.ts";
 
-import { createApi, type Session, type Body } from "./authority-client.ts";
+import {
+  createApi,
+  observe,
+  type Session,
+  type Body,
+} from "./authority-client.ts";
 import { raceRoomCommands } from "./sqlite-race.ts";
 
 async function setup(options: Options = {}, path = ":memory:") {
@@ -626,7 +631,7 @@ test("restoration cannot erase already confirmed places or silently replace a pr
   await t2.apply(sel);
   assert.equal((await t2.call("state")).body.rules.price.version, 3);
 });
-test("replay, rollback before commit, lost response retry, conflicting key, and durable reopen", async () => {
+test("replay, rollback before commit, lost response retry, conflicting key, and durable reopen", async (ctx) => {
   const dir = mkdtempSync(join(tmpdir(), "intentforge-test-")),
     file = join(dir, "room.sqlite");
   let before = false,
@@ -646,19 +651,24 @@ test("replay, rollback before commit, lost response retry, conflicting key, and 
     const a = await t.approval(alternative),
       key = crypto.randomUUID();
     before = true;
-    assert.equal((await t.call("apply", a, t.owner, key)).status, 500);
+    const preCommit = await t.call("apply", a, t.owner, key);
+    assert.equal(preCommit.status, 500);
     before = false;
-    assert.equal((await t.call("state")).body.head, 1);
+    const rollbackHead = (await t.call("state")).body.head;
+    assert.equal(rollbackHead, 1);
     after = true;
-    assert.equal((await t.call("apply", a, t.owner, key)).status, 500);
+    const lostReply = await t.call("apply", a, t.owner, key);
+    assert.equal(lostReply.status, 500);
     after = false;
     const retry = await t.call("apply", a, t.owner, key);
     assert.equal(retry.body.head, 2);
-    assert.equal(
-      (await t.call("apply", { ...a, approvalId: "different" }, t.owner, key))
-        .body.error.code,
-      "key_reused",
+    const mismatch = await t.call(
+      "apply",
+      { ...a, approvalId: "different" },
+      t.owner,
+      key,
     );
+    assert.equal(mismatch.body.error.code, "key_reused");
     await t.call("register", { ...ticket, head: 2, quotedPriceCents: 2700 });
     const state = (await t.call("state")).body,
       events = (await t.call("events?after=0")).body.events;
@@ -687,10 +697,18 @@ test("replay, rollback before commit, lost response retry, conflicting key, and 
         headers: { Authorization: "Bearer " + t.owner.token },
       }),
     );
-    assert.deepEqual(
-      ((await current.json()) as any).revisions,
-      state.revisions,
-    );
+    const recovered = (await current.json()) as any;
+    assert.deepEqual(recovered.revisions, state.revisions);
+    observe(ctx, "lost-response", {
+      preCommitStatus: preCommit.status,
+      rollbackHead,
+      lostReplyStatus: lostReply.status,
+      retryStatus: retry.status,
+      retriedHead: retry.body.head,
+      mismatchCode: mismatch.body.error.code,
+      eventCount: events.length,
+      reopenedHead: recovered.head,
+    });
     reopened.close();
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -766,6 +784,10 @@ for (const tier of ["paid", "free"] as const) {
           });
         }
         const revisions = await raceRoomCommands(path, commands);
+        observe(ctx, tier + "-race", {
+          seatOutcomes: replies.map((r) => r.body.registration.status),
+          applyStatuses: revisions.map((r) => r.status),
+        });
         assert.deepEqual(
           revisions.map(({ status }) => status).sort(),
           [200, 409],
@@ -787,6 +809,11 @@ for (const tier of ["paid", "free"] as const) {
         } = await api(roomPath + "events?after=0", undefined, t.owner);
         assert.equal(state.head, 2);
         assert.equal(state.registrations.length, quota + 1);
+        observe(ctx, tier + "-race", {
+          reopenedHead: state.head,
+          reopenedRegistrations: state.registrations.length,
+          replayedEventCount: events.length,
+        });
         assert.deepEqual(
           events.map((e: { seq: number }) => e.seq),
           Array.from({ length: state.seq }, (_, i) => i + 1),
@@ -1019,7 +1046,14 @@ test("concurrent cold starts of the same fresh SQLite file persist every distinc
   const reopened = createLocalStore(path);
   try {
     const read = createApi(createApp(reopened));
-    assert.equal(reopened.rows("SELECT COUNT(*) AS n FROM rooms")[0].n, 3);
+    const persistedRooms = reopened.rows("SELECT COUNT(*) AS n FROM rooms")[0]
+      .n;
+    assert.equal(persistedRooms, 3);
+    observe(t, "cold-start", {
+      admissionStatuses: replies.map((r) => r.status),
+      persistedRooms,
+      distinctBootstrapKeys: new Set(keys).size,
+    });
     for (const { body } of replies) {
       const result = await read(
         "/api/rooms/" + body.roomId + "/state",

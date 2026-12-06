@@ -7,7 +7,7 @@ import { createLocalStore } from "../server/local-store.ts";
 import { authenticated, createApp } from "../server/http.ts";
 import { command } from "../server/commands.ts";
 import { save } from "../server/model.ts";
-import { createApi } from "./authority-client.ts";
+import { createApi, observe } from "./authority-client.ts";
 
 test("a replay page cannot include a registration committed after its advertised cursor", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "intentforge-page-"));
@@ -77,4 +77,11 @@ test("a replay page cannot include a registration committed after its advertised
   );
   assert.equal(second.seq, before + 1);
   assert.equal(second.more, false);
+  observe(t, "cursor-boundary", {
+    initialCursor: before,
+    firstPageCursor: first.seq,
+    lastEventOnFirstPage: first.events.at(-1).seq,
+    secondPageCursor: second.seq,
+    nextEventTypes: second.events.map((e: { type: string }) => e.type),
+  });
 });

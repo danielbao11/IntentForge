@@ -1,0 +1,131 @@
+// Run the released experiment offline. Historical provider observations are inputs.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = fileURLToPath(new URL("../../", import.meta.url));
+const args = process.argv.slice(2);
+if (args.length > 1)
+  throw Error("Usage: npm run experiment -- [new-output-directory]");
+const output = args.length
+  ? resolve(args[0])
+  : mkdtempSync(join(tmpdir(), "intentforge-study-"));
+if (args.length) mkdirSync(output); // Preserve archived measurements and previous runs.
+const file = (name) => join(output, name);
+const read = (path) => JSON.parse(readFileSync(path, "utf8"));
+const archive = (name) => join(repo, "eval/results", name);
+const sha = (path) =>
+  createHash("sha256").update(readFileSync(path)).digest("hex");
+
+function run(script, args, log) {
+  const result = spawnSync(process.execPath, [script, ...args], {
+    cwd: repo,
+    encoding: "utf8",
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  writeFileSync(file(log), result.stdout || "");
+  if (result.error || result.status !== 0) {
+    process.stderr.write(result.stderr || "");
+    throw result.error || Error(script + " failed; inspect " + file(log));
+  }
+}
+
+console.log("Experiment outputs:", output);
+run("eval/run.mjs", ["--output", file("comparison.json")], "comparison.log");
+run(
+  "eval/interaction-study.mjs",
+  [
+    "--output",
+    file("interaction-summary.json"),
+    file("interaction-cases.ndjson"),
+  ],
+  "interaction.log",
+);
+run(
+  "eval/approval-systems.mjs",
+  [file("approval-systems.json")],
+  "approval.log",
+);
+run(
+  "eval/language-summary.mjs",
+  [
+    archive("hosted-language-through-2026-12-05.ndjson"),
+    archive("hosted-language-2026-12-06.ndjson"),
+  ],
+  "language-summary.json",
+);
+for (const name of ["flagship", "capacity-expense-cent", "four-older-quotes"]) {
+  run(
+    "eval/replay.mjs",
+    ["eval/counterexamples/" + name + ".json"],
+    name + ".log",
+  );
+}
+const rows = read(file("interaction-summary.json"));
+assert.equal(sha(file("interaction-cases.ndjson")), rows.ledgerSha256);
+assert.equal(
+  rows.ledgerSha256,
+  read(archive("interaction-summary.json")).ledgerSha256,
+  "Case verdicts differ from the published ledger",
+);
+assert.deepEqual(
+  read(file("language-summary.json")),
+  read(archive("language-summary-2026-12-06.json")),
+  "Frozen observation scoring changed",
+);
+const trial = read(file("approval-systems.json"));
+const comparison = read(file("comparison.json"));
+const git = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {
+  cwd: repo,
+  encoding: "utf8",
+});
+const provenance = {
+  generatedAt: new Date().toISOString(),
+  checkout: git.status === 0 ? git.stdout.trim() : null,
+  node: process.version,
+  sqlite: process.versions.sqlite,
+  platform: process.platform,
+  arch: process.arch,
+  checker: rows.checkerVersion,
+  seeds: comparison.seeds,
+  ledgerSha256: rows.ledgerSha256,
+  manifests: comparison.manifestHashes,
+  approvalProtocolSha256: trial.protocolHash,
+  sourceFiles: comparison.sourceFiles,
+  driverSha256: sha(fileURLToPath(import.meta.url)),
+  inferenceCallsDuringReproduction: 0,
+};
+writeFileSync(
+  file("provenance.json"),
+  JSON.stringify(provenance, null, 2) + "\n",
+);
+console.table(
+  Object.fromEntries(
+    Object.entries(rows.families).map(([k, v]) => [
+      k,
+      {
+        completed: v.completed,
+        eligible: v.eligible,
+        unsafe: v.jointRuleFailures,
+        compatible: v.jointValid,
+        structuralUnsafe: v.structural.unsafeAccepts,
+        fullUnsafe: v.full.unsafeAccepts,
+      },
+    ]),
+  ),
+);
+console.log(
+  "Approval cases:",
+  trial.approval.counts,
+  "Systems checks:",
+  trial.integration.counts,
+);
+console.log(
+  "Rescored recorded provider observations:",
+  read(file("language-summary.json")).overall.attemptedSlots,
+);
+console.log("Matched the published case ledger and frozen observation scores.");

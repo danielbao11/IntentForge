@@ -1,6 +1,45 @@
 # Frozen interpretation trials
 
-## Latest measurement through December 4, 2026, Pacific time
+## December 6 paired results
+
+Twelve of 56 scheduled trials have real provider responses. Six produced valid outputs and five matched the task. Both conditions proposed the correct $27 price on the new ticket case. On the new capacity case, the request-only response correctly proposed 48 places and the shared-brief response failed validation. One discordant pair among six observed requests offers little evidence about the effect of shared context. [Cumulative scores and input hashes](results/language-summary-2026-12-06.json)
+
+| Frozen v2 comparison | Shared brief | Request only | Total |
+| --- | ---: | ---: | ---: |
+| Attempts / scheduled trials | 6/28 | 6/28 | 12/56 |
+| Valid output / attempted | 2/6 | 4/6 | 6/12 |
+| Correct interpretation / attempted | 2/6 | 3/6 | 5/12 |
+| Correct clarification / expected clarification attempted | 1/1 | 1/1 | 2/2 |
+| Correct citation / expected proposal attempted | 1/5 | 2/5 | 3/10 |
+| Median attempt latency | 2,680.5 ms | 2,257 ms | 2,517 ms |
+
+Both arms succeeded on two requests, only request-only succeeded on one, and neither succeeded on three. Of eight attempted development trials, three matched the task. Two of four attempted holdout trials matched. Six of 12 responses failed the schema with unexpected fields. One valid response requested an expense estimate where the frozen task expected a proposal. Forty-four slots are unobserved, including all expected unsupported requests. [Frozen requests and targets](cases/interpretation.json) · [First eight receipts](results/hosted-language-through-2026-12-05.ndjson) · [Four new receipts](results/hosted-language-2026-12-06.ndjson)
+
+| December 6 request | Condition | Observed result | Attempt latency | Input / output tokens |
+| --- | --- | --- | ---: | ---: |
+| Try a $27 paid ticket | Shared brief | Proposed 2,700 cents, cited request | 3,075 ms | 387 / 61 |
+| Try a $27 paid ticket | Request only | Proposed 2,700 cents, cited request | 2,700 ms | 301 / 61 |
+| Cap registration at 48 | Shared brief | Rejected for unexpected fields | 3,027 ms | 385 / 62 |
+| Cap registration at 48 | Request only | Proposed capacity 48, cited request | 1,814 ms | 299 / 52 |
+
+The same fixed operator resumed at the next scheduled development slot. Each of its four calls reserved 200 estimated neurons before dispatch. No repair ran. At 09:18:13 UTC the next reservation, for the shared-brief title request, was refused with zero attempts. The dashboard showed Workers Free and 0/10,000 neurons used before the run. The provider reported 1,372 input and 236 output tokens for this cohort. Across all dates, all 12 attempts reported usage totaling 4,144 input and 823 output tokens. Attempt timings span dispatch through local validation and range from 876 to 5,871 milliseconds. The 800 reserved neurons for this cohort are an application estimate. [Deployment, stop receipt, settings and checksums](results/hosted-language-2026-12-06-run.json)
+
+### Method and limits
+
+Each of 12 development and 16 holdout requests has two slots. Both receive the same request, role, accepted configuration, empty booking summary, system prompt, model and output schema. The shared condition also includes the brief and accepted rules. Their individual effects cannot be isolated. Two holdout cases were selected before the initial run. Subsequent observations follow manifest order, always shared-brief first. This small, partly selected sample has one observation per slot across several days. Model weights behind the hosted alias and sampling seeds were unavailable. [Frozen input construction](language-context.mjs) · [Ordered collector](../scripts/live-language.mjs)
+
+An interpretation match requires the expected response kind and, for a proposal, the expected single operation and value. The clarification score checks response kind. It does not grade the wording or choices. A citation must first pass the server’s literal quote check. Source scoring then tests the request source for self-contained proposals, or the brief and its expected excerpt and value for a lookup. A missing proposal scores zero on that metric. All three successful citations came from the original request. The two attempted trials requiring a brief citation yielded zero such citations. The request-only condition cannot recover a missing amount from an omitted brief. Asking for the estimate can therefore be reasonable while still missing the fixed task target. [Frozen scorer](language.mjs)
+
+A credential-free capture compared all 56 first-dispatch system and user messages against verified source edition `4f3671c10e71`. Every byte matched. The test pins their common SHA-256 digest. The original receipts include validation reasons for rejected responses, so their exact rejected JSON fields cannot be reconstructed. A provider model revision, individual request neuron meter, and user-perceived latency are unavailable. [Source edition](../docs/SOURCE_REVISIONS.md) · [Message capture and analysis tests](../tests/server-language-scoring.test.ts)
+
+Recreate the cumulative JSON without credentials or inference. The two files below contain disjoint observations. Supplying the December 2 file as well would double count four receipts and the scorer rejects duplicates.
+
+```sh
+node eval/language-summary.mjs eval/results/hosted-language-through-2026-12-05.ndjson eval/results/hosted-language-2026-12-06.ndjson
+node --test tests/server-language-scoring.test.ts tests/server-frozen.test.ts
+```
+
+## Historical measurement through December 4, 2026, Pacific time
 
 Eight of 56 frozen trials have run. The provider returned eight times. Three responses passed validation. Two matched the expected outcome, both on the request that needed clarification. The six requested proposals yielded zero correct source references. Each input condition produced one correct result across its four observed trials. Forty-eight trials are unobserved.
 
@@ -82,7 +121,7 @@ Collection uses the lockfile's Wrangler 4.92.0 `getPlatformProxy` and the operat
 
 The upgraded budget authority stores one SQLite receipt for each frozen case and arm across both schedules. A second submission for a finished slot returns its original result. A concurrent or indeterminate dispatch stays pending. The ledger covers up to 56 slots in this deployment and survives UTC budget resets. The service imports each December 2 receipt on demand from a bundled copy verified byte-for-byte against the original JSONL by tests. An empty local output can recover those observations from either schedule without a model call. The read-only private action `POST /full/receipt` accepts a frozen `id` and `arm` and returns the observed row, a pending status, or a missing receipt. A missing row after an interrupted response can be recovered by copying all finished rows into a fresh local working file and running the same schedule against the same authority. The journal in the original location remains available for inspection. Keep the archived file under `eval/results` unchanged.
 
-Eight of the 56 slots have published live measurements across the two collection dates. Full-schedule coverage in the automated tests uses synthetic provider responses. The development and holdout sets share some scenario families, including capacity, fields and labels.
+The December 2 and December 5 UTC cohorts cover eight slots. The December 6 cohort adds four. Full-schedule coverage in the automated tests uses synthetic provider responses. The development and holdout sets share some scenario families, including capacity, fields and labels.
 
 ## Production release 1.0.2
 

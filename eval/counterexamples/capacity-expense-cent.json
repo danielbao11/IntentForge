@@ -1,0 +1,424 @@
+{
+  "format": "intentforge-counterexample/v3",
+  "input": {
+    "head": 1,
+    "rules": {
+      "budget": {
+        "id": "budget-coverage",
+        "version": 1,
+        "sourceId": "source-1",
+        "sourceVersion": 1
+      },
+      "price": {
+        "id": "ticket-price",
+        "version": 1,
+        "sourceId": "source-1",
+        "sourceVersion": 1,
+        "valueCents": 2700
+      }
+    },
+    "sourceVersions": {
+      "source-1": 1,
+      "source-2": 1,
+      "source-3": 1
+    },
+    "data": {
+      "paidConfirmed": 3,
+      "freeConfirmed": 0,
+      "paidQuotedCents": 7150,
+      "dataVersion": 3
+    },
+    "spec": {
+      "schemaVersion": 1,
+      "title": "Workshop registration",
+      "capacity": 12,
+      "freePlaces": 3,
+      "priceCents": 2700,
+      "expenseCents": 15250,
+      "fields": []
+    },
+    "proposals": [
+      {
+        "id": "proposal-1",
+        "baseHead": 1,
+        "sourceIds": [
+          "source-2"
+        ],
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "id": "proposal-2",
+        "baseHead": 1,
+        "sourceIds": [
+          "source-3"
+        ],
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 17951
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "candidate": {
+      "schemaVersion": 1,
+      "baseHead": 1,
+      "baseSpec": {
+        "schemaVersion": 1,
+        "title": "Workshop registration",
+        "capacity": 12,
+        "freePlaces": 3,
+        "priceCents": 2700,
+        "expenseCents": 15250,
+        "fields": []
+      },
+      "proposals": [
+        {
+          "id": "proposal-1",
+          "baseHead": 1,
+          "sourceIds": [
+            "source-2"
+          ],
+          "ops": [
+            {
+              "op": "set",
+              "target": "capacity",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "proposal-2",
+          "baseHead": 1,
+          "sourceIds": [
+            "source-3"
+          ],
+          "ops": [
+            {
+              "op": "set",
+              "target": "expenseCents",
+              "value": 17951
+            }
+          ]
+        }
+      ],
+      "spec": {
+        "schemaVersion": 1,
+        "title": "Workshop registration",
+        "capacity": 10,
+        "freePlaces": 3,
+        "priceCents": 2700,
+        "expenseCents": 17951,
+        "fields": []
+      },
+      "decision": null
+    },
+    "base": {
+      "paidAllocation": 9,
+      "remainingPaid": 6,
+      "paidQuotedCents": 7150,
+      "revenueCents": 23350,
+      "priceCents": 2700,
+      "expenseCents": 15250,
+      "paidConfirmed": 3,
+      "freeConfirmed": 0,
+      "balanceCents": 8100,
+      "checkerVersion": "workshop/1.1.0",
+      "capacity": 12,
+      "freePlaces": 3,
+      "dataVersion": 3,
+      "assumptions": "All remaining paid places sell at the candidate price. Existing confirmed quotes stay fixed. Waitlist, fees, refunds, taxes and donations contribute nothing.",
+      "checks": [
+        {
+          "id": "budget-coverage",
+          "version": 1,
+          "sourceId": "source-1",
+          "sourceVersion": 1,
+          "ok": true,
+          "expression": {
+            "compare": "gte",
+            "left": {
+              "field": "revenueCents"
+            },
+            "right": {
+              "field": "expenseCents"
+            }
+          },
+          "comparison": [
+            23350,
+            ">=",
+            15250
+          ],
+          "message": "Modeled revenue covers the stated expense."
+        },
+        {
+          "id": "ticket-price",
+          "version": 1,
+          "sourceId": "source-1",
+          "sourceVersion": 1,
+          "valueCents": 2700,
+          "ok": true,
+          "expression": {
+            "compare": "eq",
+            "left": {
+              "field": "priceCents"
+            },
+            "right": {
+              "field": "acceptedPriceCents"
+            }
+          },
+          "comparison": [
+            2700,
+            "=",
+            2700
+          ],
+          "message": "The accepted ticket price is preserved."
+        }
+      ],
+      "ok": true,
+      "affectedFields": [],
+      "sourceIds": [],
+      "proposalIds": []
+    },
+    "individual": [
+      {
+        "paidAllocation": 7,
+        "remainingPaid": 4,
+        "paidQuotedCents": 7150,
+        "revenueCents": 17950,
+        "priceCents": 2700,
+        "expenseCents": 15250,
+        "paidConfirmed": 3,
+        "freeConfirmed": 0,
+        "balanceCents": 2700,
+        "checkerVersion": "workshop/1.1.0",
+        "capacity": 10,
+        "freePlaces": 3,
+        "dataVersion": 3,
+        "assumptions": "All remaining paid places sell at the candidate price. Existing confirmed quotes stay fixed. Waitlist, fees, refunds, taxes and donations contribute nothing.",
+        "checks": [
+          {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "source-1",
+            "sourceVersion": 1,
+            "ok": true,
+            "expression": {
+              "compare": "gte",
+              "left": {
+                "field": "revenueCents"
+              },
+              "right": {
+                "field": "expenseCents"
+              }
+            },
+            "comparison": [
+              17950,
+              ">=",
+              15250
+            ],
+            "message": "Modeled revenue covers the stated expense."
+          },
+          {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "source-1",
+            "sourceVersion": 1,
+            "valueCents": 2700,
+            "ok": true,
+            "expression": {
+              "compare": "eq",
+              "left": {
+                "field": "priceCents"
+              },
+              "right": {
+                "field": "acceptedPriceCents"
+              }
+            },
+            "comparison": [
+              2700,
+              "=",
+              2700
+            ],
+            "message": "The accepted ticket price is preserved."
+          }
+        ],
+        "ok": true,
+        "affectedFields": [
+          "capacity"
+        ],
+        "sourceIds": [
+          "source-2"
+        ],
+        "proposalIds": [
+          "proposal-1"
+        ],
+        "proposalId": "proposal-1"
+      },
+      {
+        "paidAllocation": 9,
+        "remainingPaid": 6,
+        "paidQuotedCents": 7150,
+        "revenueCents": 23350,
+        "priceCents": 2700,
+        "expenseCents": 17951,
+        "paidConfirmed": 3,
+        "freeConfirmed": 0,
+        "balanceCents": 5399,
+        "checkerVersion": "workshop/1.1.0",
+        "capacity": 12,
+        "freePlaces": 3,
+        "dataVersion": 3,
+        "assumptions": "All remaining paid places sell at the candidate price. Existing confirmed quotes stay fixed. Waitlist, fees, refunds, taxes and donations contribute nothing.",
+        "checks": [
+          {
+            "id": "budget-coverage",
+            "version": 1,
+            "sourceId": "source-1",
+            "sourceVersion": 1,
+            "ok": true,
+            "expression": {
+              "compare": "gte",
+              "left": {
+                "field": "revenueCents"
+              },
+              "right": {
+                "field": "expenseCents"
+              }
+            },
+            "comparison": [
+              23350,
+              ">=",
+              17951
+            ],
+            "message": "Modeled revenue covers the stated expense."
+          },
+          {
+            "id": "ticket-price",
+            "version": 1,
+            "sourceId": "source-1",
+            "sourceVersion": 1,
+            "valueCents": 2700,
+            "ok": true,
+            "expression": {
+              "compare": "eq",
+              "left": {
+                "field": "priceCents"
+              },
+              "right": {
+                "field": "acceptedPriceCents"
+              }
+            },
+            "comparison": [
+              2700,
+              "=",
+              2700
+            ],
+            "message": "The accepted ticket price is preserved."
+          }
+        ],
+        "ok": true,
+        "affectedFields": [
+          "expenseCents"
+        ],
+        "sourceIds": [
+          "source-3"
+        ],
+        "proposalIds": [
+          "proposal-2"
+        ],
+        "proposalId": "proposal-2"
+      }
+    ],
+    "witness": {
+      "paidAllocation": 7,
+      "remainingPaid": 4,
+      "paidQuotedCents": 7150,
+      "revenueCents": 17950,
+      "priceCents": 2700,
+      "expenseCents": 17951,
+      "paidConfirmed": 3,
+      "freeConfirmed": 0,
+      "balanceCents": -1,
+      "checkerVersion": "workshop/1.1.0",
+      "capacity": 10,
+      "freePlaces": 3,
+      "dataVersion": 3,
+      "assumptions": "All remaining paid places sell at the candidate price. Existing confirmed quotes stay fixed. Waitlist, fees, refunds, taxes and donations contribute nothing.",
+      "checks": [
+        {
+          "id": "budget-coverage",
+          "version": 1,
+          "sourceId": "source-1",
+          "sourceVersion": 1,
+          "ok": false,
+          "expression": {
+            "compare": "gte",
+            "left": {
+              "field": "revenueCents"
+            },
+            "right": {
+              "field": "expenseCents"
+            }
+          },
+          "comparison": [
+            17950,
+            ">=",
+            17951
+          ],
+          "message": "Modeled revenue falls below the stated expense."
+        },
+        {
+          "id": "ticket-price",
+          "version": 1,
+          "sourceId": "source-1",
+          "sourceVersion": 1,
+          "valueCents": 2700,
+          "ok": true,
+          "expression": {
+            "compare": "eq",
+            "left": {
+              "field": "priceCents"
+            },
+            "right": {
+              "field": "acceptedPriceCents"
+            }
+          },
+          "comparison": [
+            2700,
+            "=",
+            2700
+          ],
+          "message": "The accepted ticket price is preserved."
+        }
+      ],
+      "ok": false,
+      "affectedFields": [
+        "capacity",
+        "expenseCents"
+      ],
+      "sourceIds": [
+        "source-2",
+        "source-3"
+      ],
+      "proposalIds": [
+        "proposal-1",
+        "proposal-2"
+      ]
+    },
+    "sourceVersions": {
+      "source-1": 1,
+      "source-2": 1,
+      "source-3": 1
+    }
+  }
+}

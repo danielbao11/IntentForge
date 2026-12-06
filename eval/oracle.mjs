@@ -1,6 +1,6 @@
 // Independent model for numeric test families. Build a list of seats and tag
 // each one, then sum seat quotes as BigInt. Do not import the engine or reducer.
-export function oracle(input) {
+export function inspectWithOracle(input) {
   const { spec, data, rules, proposals, decision } = input;
   const values = Object.fromEntries(
     ["capacity", "freePlaces", "priceCents", "expenseCents"].map((k) => [
@@ -64,6 +64,7 @@ export function oracle(input) {
   // Stored historic quotes arrive as an aggregate. Visit unoccupied seats
   // independently, assigning a price only to future paid seats.
   let ledger = BigInt(data.paidQuotedCents);
+  let remainingPaid = 0;
   for (let seat = 0; seat < values.capacity; seat++) {
     if (
       seat < values.freePlaces ||
@@ -71,6 +72,7 @@ export function oracle(input) {
     )
       continue;
     ledger += BigInt(values.priceCents);
+    remainingPaid++;
   }
   const balanceCents = Number(ledger - BigInt(values.expenseCents));
   const authorizedQuote = decision?.valueCents ?? rules.price.valueCents;
@@ -80,5 +82,28 @@ export function oracle(input) {
         ? "accept"
         : "rule-failure",
     balanceCents,
+    facts: {
+      ...values,
+      ...data,
+      paidAllocation: remainingPaid + data.paidConfirmed,
+      remainingPaid,
+      revenueCents: Number(ledger),
+      balanceCents,
+    },
+    checks: {
+      [rules.budget.id]: {
+        ok: balanceCents >= 0,
+        comparison: [Number(ledger), ">=", values.expenseCents],
+      },
+      [rules.price.id]: {
+        ok: authorizedQuote === values.priceCents,
+        comparison: [values.priceCents, "=", authorizedQuote],
+      },
+    },
   };
+}
+
+export function oracle(input) {
+  const { outcome, balanceCents } = inspectWithOracle(input);
+  return { outcome, balanceCents };
 }

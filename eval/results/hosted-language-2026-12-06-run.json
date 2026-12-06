@@ -1,0 +1,43 @@
+{
+  "cohort": "2026-12-06 UTC",
+  "syntheticRequests": true,
+  "providerResponses": "live",
+  "workerVersion": "07734498-d7a3-4ec0-bbd2-4a041760d64c",
+  "workerTrafficPercent": 100,
+  "deployedAt": "2026-12-06T05:36:30.066504Z",
+  "operatorCheckoutHead": "67a54e7b1c4602719ed088e14eafe663c906649c",
+  "node": "v24.22.1",
+  "wrangler": "4.92.0",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "promptRevision": "workshop-interpreter/2",
+  "temperature": 0,
+  "maxOutputTokens": 512,
+  "responseFormat": "json_object",
+  "planCheckedBeforeDispatch": "Workers Free, current plan",
+  "accountNeuronsUsedBeforeDispatch": 0,
+  "accountDailyFreeAllowance": 10000,
+  "physicalAttempts": 4,
+  "reservedEstimatePerAttempt": 200,
+  "totalReservedEstimate": 800,
+  "firstUnrunSlot": {
+    "id": "dev-05",
+    "arm": "shared-brief",
+    "time": "2026-12-06T09:18:13.216Z",
+    "code": "quota_exhausted",
+    "physicalAttempts": 0
+  },
+  "originalFirstDispatchMessagesSha256": "e049d62872fd550d485d1685b37e3da84a4adb9ff8a020669cb92815881fea9e",
+  "originalSourceRevision": "4f3671c10e71e37fe40a1558044d4cb7eb7528eb",
+  "sourceSha256": {
+    "eval/cases/interpretation.json": "90f8e8d14bf7883f8b842f8ef3f6593e79d31d092aaba012e56fdb076a44c152",
+    "eval/results/hosted-language-through-2026-12-05.ndjson": "57735aea2052d160d264fdfbb6ef3489158abae892655afaf0f1378c2294abb3",
+    "eval/results/hosted-language-2026-12-06.ndjson": "c89372f17e44d06289c3042044eff9cc805ec1134c367afd4c105a356682523f",
+    "package-lock.json": "a1b3307fddb760af80499eb5383fa38430106ece845c6e05f5ee9b42964646f9",
+    "worker/frozen-evaluation.ts": "0f9e0db30986cb0b17b81514b61627a67615a38ec3dc719dea21ad8400a456c5",
+    "server/ai.ts": "f1f119ac91b4c8d9338b73ebfef7b9c770d3e71c5f67b430be80781fa1651f0c",
+    "eval/language-context.mjs": "52bb87a9f519a480734a6d34db8785c1b18c6defea8db9891a46cd7f349ac938",
+    "scripts/live-language.mjs": "1f0ffa3f52be091324fb0f615e2fc0e59a2444563160ec250304daf5233d7fbc",
+    "worker/model-input.ts": "978635262c9b955bee13aa70643898c73c388475509ffa02c641c4ce95889d28",
+    "server/store.ts": "9fbbe21d0d63677e35af99c02175511111e319d8c2e64b6edf006599564543d4"
+  }
+}

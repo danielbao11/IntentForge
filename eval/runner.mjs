@@ -22,9 +22,9 @@ export function makeHarness(mode) {
   const event = db.prepare("INSERT INTO events (room,value) VALUES (?,?)");
   let id = 0;
   return {
-    execute(input, role = "owner") {
+    execute(input, role = "owner", storedHead = input.head) {
       id++;
-      insert.run(id, input.head, canonical(input.data), canonical(input.spec));
+      insert.run(id, storedHead, canonical(input.data), canonical(input.spec));
       db.exec("BEGIN IMMEDIATE");
       try {
         const state = read.get(id);

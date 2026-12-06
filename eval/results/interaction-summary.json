@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "synthetic": true,
+  "checkerVersion": "workshop/1.1.0",
+  "node": "v24.1.0",
+  "protocolSha256": "204d41221d4220d9062a8f33696369c976b4ab2ebc5d8b21da15e5f53ffd76b7",
+  "ledgerSha256": "f4cea56110029000e58583e1228ecb7eef98964abb345ea03fe981c8e02ad19d",
+  "families": {
+    "hand": {
+      "attempted": 26,
+      "completed": 26,
+      "eligible": 6,
+      "jointRuleFailures": 3,
+      "jointValid": 3,
+      "structural": {
+        "unsafeAccepts": 3,
+        "validAccepts": 3,
+        "falseBlocks": 0
+      },
+      "full": {
+        "unsafeAccepts": 0,
+        "validAccepts": 3,
+        "falseBlocks": 0
+      },
+      "orderChecked": 9,
+      "witnessChecked": 17,
+      "exclusions": {
+        "outside-two-single-edits": 16,
+        "explicit-decision": 3,
+        "overlapping-targets": 1
+      }
+    },
+    "generated": {
+      "attempted": 400,
+      "completed": 400,
+      "eligible": 68,
+      "jointRuleFailures": 30,
+      "jointValid": 38,
+      "structural": {
+        "unsafeAccepts": 30,
+        "validAccepts": 38,
+        "falseBlocks": 0
+      },
+      "full": {
+        "unsafeAccepts": 0,
+        "validAccepts": 38,
+        "falseBlocks": 0
+      },
+      "orderChecked": 400,
+      "witnessChecked": 199,
+      "exclusions": {
+        "individual-invalid": 318,
+        "unchanged-value": 14
+      }
+    },
+    "grid": {
+      "attempted": 80,
+      "completed": 80,
+      "eligible": 64,
+      "jointRuleFailures": 32,
+      "jointValid": 32,
+      "structural": {
+        "unsafeAccepts": 32,
+        "validAccepts": 32,
+        "falseBlocks": 0
+      },
+      "full": {
+        "unsafeAccepts": 0,
+        "validAccepts": 32,
+        "falseBlocks": 0
+      },
+      "orderChecked": 80,
+      "witnessChecked": 80,
+      "exclusions": {
+        "individual-invalid": 16
+      }
+    }
+  },
+  "authorityControls": [
+    {
+      "id": "flagship",
+      "role": "owner",
+      "storedHead": 1,
+      "structural": {
+        "outcome": "accept",
+        "committedEvents": 1
+      },
+      "full": {
+        "outcome": "rule-failure",
+        "committedEvents": 0
+      }
+    },
+    {
+      "id": "flagship",
+      "role": "owner",
+      "storedHead": 2,
+      "structural": {
+        "outcome": "structural",
+        "committedEvents": 0
+      },
+      "full": {
+        "outcome": "structural",
+        "committedEvents": 0
+      }
+    },
+    {
+      "id": "flagship",
+      "role": "reader",
+      "storedHead": 1,
+      "structural": {
+        "outcome": "structural",
+        "committedEvents": 0
+      },
+      "full": {
+        "outcome": "structural",
+        "committedEvents": 0
+      }
+    },
+    {
+      "id": "flagship",
+      "role": "reader",
+      "storedHead": 2,
+      "structural": {
+        "outcome": "structural",
+        "committedEvents": 0
+      },
+      "full": {
+        "outcome": "structural",
+        "committedEvents": 0
+      }
+    },
+    {
+      "id": "access-alone",
+      "role": "owner",
+      "storedHead": 1,
+      "structural": {
+        "outcome": "accept",
+        "committedEvents": 1
+      },
+      "full": {
+        "outcome": "accept",
+        "committedEvents": 1
+      }
+    },
+    {
+      "id": "access-alone",
+      "role": "owner",
+      "storedHead": 2,
+      "structural": {
+        "outcome": "structural",
+        "committedEvents": 0
+      },
+      "full": {
+        "outcome": "structural",
+        "committedEvents": 0
+      }
+    },
+    {
+      "id": "access-alone",
+      "role": "reader",
+      "storedHead": 1,
+      "structural": {
+        "outcome": "structural",
+        "committedEvents": 0
+      },
+      "full": {
+        "outcome": "structural",
+        "committedEvents": 0
+      }
+    },
+    {
+      "id": "access-alone",
+      "role": "reader",
+      "storedHead": 2,
+      "structural": {
+        "outcome": "structural",
+        "committedEvents": 0
+      },
+      "full": {
+        "outcome": "structural",
+        "committedEvents": 0
+      }
+    }
+  ],
+  "errors": []
+}

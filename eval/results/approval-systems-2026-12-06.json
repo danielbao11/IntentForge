@@ -1,0 +1,592 @@
+{
+  "schema": "intentforge-approval-systems/v1",
+  "synthetic": true,
+  "command": "node eval/approval-systems.mjs",
+  "node": "v24.1.0",
+  "sqlite": "3.49.1",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "measuredAtUtc": "2026-12-06T09:20:02.008Z",
+  "protocolHash": "efcb1189297a5f62bddeea25569da16df3ff257cae8077fa2c69726ce45e48ec",
+  "sourceFiles": {
+    "eval/approval-systems.mjs": "7f109e66d168e462ce3b9a9404630bf31c42e7f4076b7149be25f229c1288344",
+    "eval/cases/approval-systems-v1.json": "efcb1189297a5f62bddeea25569da16df3ff257cae8077fa2c69726ce45e48ec",
+    "package-lock.json": "a1b3307fddb760af80499eb5383fa38430106ece845c6e05f5ee9b42964646f9",
+    "package.json": "8d2d09ecd5655688a4ed8ea2c8d3dc323ef8d9c7ed11c3f26c43f12ddb9352cb",
+    "packages/semantic-engine/expression.ts": "2cf1ba8fd619fc5f1d89b63d8ac78d57dccf5ddab942da335eb691866bc13876",
+    "packages/semantic-engine/index.ts": "f481f9b1f8cf59d6ce1a224055f428c0547259adbbc8fd017a4cab4d424d757c",
+    "packages/semantic-engine/rule-source.ts": "9aff2c09a003b88d5a1c5ddb835d6b3601cc56537c51644c5bac57697a6af02d",
+    "packages/semantic-engine/types.ts": "c7fd473e807124723e713ac4d4db945991ed694a0202b0028f2979b3aa59b09f",
+    "packages/semantic-engine/validation.ts": "1efe861d24b9490eb4545a02a6c13ac22fc977eb2567cba38ad0f58d17a1dbc6",
+    "server/ai.ts": "f1f119ac91b4c8d9338b73ebfef7b9c770d3e71c5f67b430be80781fa1651f0c",
+    "server/commands.ts": "cc136fc6cf5cd4e9bde7d0eeea519caca963703321b40c64e9f1cab71e778d66",
+    "server/grounded-choices.ts": "7ac3d2630148a9b63cbfaa0889ae6dd40f2f41379c4dbb5bea94cdab8ac7674a",
+    "server/http.ts": "107e45f6f236e10e267d91007d8bc8efcbb4db3f758b37f3c69754a00dab0f47",
+    "server/local-store.ts": "3ec3aeda1cb5dae8799a622a37ee16083f6a47c21a5290c42360e4142abb0d9c",
+    "server/local.ts": "dbffbbf211c2b126e97eb21fc45715a235e28f68a6e398c03d4d5782acf9d3be",
+    "server/model.ts": "6e773720174e81320bfed24a9804e38845e92fdd14dfe157ec7152bf141b1bf5",
+    "server/money-request.ts": "51feda52fba6e87ba12b3a7f0b4f00ae66c87ad780431aa9494ea1700496bece",
+    "server/review.ts": "9c349613e5f7711a74db648cc88846cd043448edf5545f67faf4238190d6a35a",
+    "server/store.ts": "9fbbe21d0d63677e35af99c02175511111e319d8c2e64b6edf006599564543d4",
+    "tests/authority-client.ts": "4eca7e54fb3bdf28f36494b7aaac76dea866c177b7d03869163a753f9b2acae2",
+    "tests/server-authority.test.ts": "d06dacf4636ec87b355548f79ea2bd40c0242189913f0160215fffc0225f3313",
+    "tests/server-event-page.test.ts": "74118127c57abcb7ac2a4a7fc6a70d334cc0454abe7e10dd420f67d24e816d30",
+    "tests/sqlite-race.ts": "5d5dd78e6e13fac1d45d4d00f561a33aa38778d6e9dcb93674b8e5efd170e0ec",
+    "web/src/types.ts": "1042cb6f33234c7c6dbc27edee156c76f13403e02813ec6bd6d7d776283b8201"
+  },
+  "comparison": "Change only whether the approval identity requires the reviewed evidence hash. Both decision arms also require the same fresh successful requirement check. Compare their decisions with the unmodified room's apply response.",
+  "execution": "In-process Fetch and SQLite for approvals. Independent worker threads and file-backed SQLite WAL for writer races. One fresh room per approval trial. No remote services.",
+  "approval": {
+    "counts": {
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "passed": 10
+    },
+    "rows": [
+      {
+        "id": "unchanged",
+        "paid": 0,
+        "free": 0,
+        "expectedCents": 600,
+        "expectPriorApproval": true,
+        "attempted": true,
+        "requestsAttempted": 6,
+        "responsesReceived": 6,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": true
+        },
+        "exact": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": true
+        },
+        "freshRulesPass": true,
+        "currentBalanceCents": 600,
+        "applyStatus": 200,
+        "applyCode": null,
+        "finalHead": 2,
+        "records": [],
+        "oracleBalanceCents": 600,
+        "status": "pass",
+        "durationMs": 17.322
+      },
+      {
+        "id": "one-free",
+        "paid": 0,
+        "free": 1,
+        "expectedCents": 600,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 7,
+        "responsesReceived": 7,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": true
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": true,
+        "currentBalanceCents": 600,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "free",
+            "quotedPriceCents": 0
+          }
+        ],
+        "oracleBalanceCents": 600,
+        "status": "pass",
+        "durationMs": 3.75
+      },
+      {
+        "id": "paid-1",
+        "paid": 1,
+        "free": 0,
+        "expectedCents": 400,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 7,
+        "responsesReceived": 7,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": true
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": true,
+        "currentBalanceCents": 400,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": 400,
+        "status": "pass",
+        "durationMs": 2.73
+      },
+      {
+        "id": "paid-2",
+        "paid": 2,
+        "free": 0,
+        "expectedCents": 200,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 8,
+        "responsesReceived": 8,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": true
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": true,
+        "currentBalanceCents": 200,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": 200,
+        "status": "pass",
+        "durationMs": 3.133
+      },
+      {
+        "id": "paid-3",
+        "paid": 3,
+        "free": 0,
+        "expectedCents": 0,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 9,
+        "responsesReceived": 9,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": true
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": true,
+        "currentBalanceCents": 0,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": 0,
+        "status": "pass",
+        "durationMs": 2.678
+      },
+      {
+        "id": "paid-4",
+        "paid": 4,
+        "free": 0,
+        "expectedCents": -200,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 10,
+        "responsesReceived": 10,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": false
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": false,
+        "currentBalanceCents": -200,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": -200,
+        "status": "pass",
+        "durationMs": 2.637
+      },
+      {
+        "id": "paid-5",
+        "paid": 5,
+        "free": 0,
+        "expectedCents": -400,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 11,
+        "responsesReceived": 11,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": false
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": false,
+        "currentBalanceCents": -400,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": -400,
+        "status": "pass",
+        "durationMs": 2.349
+      },
+      {
+        "id": "paid-6",
+        "paid": 6,
+        "free": 0,
+        "expectedCents": -600,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 12,
+        "responsesReceived": 12,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": false
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": false,
+        "currentBalanceCents": -600,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": -600,
+        "status": "pass",
+        "durationMs": 3.306
+      },
+      {
+        "id": "paid-7",
+        "paid": 7,
+        "free": 0,
+        "expectedCents": -800,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 13,
+        "responsesReceived": 13,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": false
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": false,
+        "currentBalanceCents": -800,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": -800,
+        "status": "pass",
+        "durationMs": 3.87
+      },
+      {
+        "id": "paid-8",
+        "paid": 8,
+        "free": 0,
+        "expectedCents": -1000,
+        "expectPriorApproval": false,
+        "attempted": true,
+        "requestsAttempted": 14,
+        "responsesReceived": 14,
+        "reviewedBalanceCents": 600,
+        "candidateOnly": {
+          "identityMatches": true,
+          "permitsAfterFreshRules": false
+        },
+        "exact": {
+          "identityMatches": false,
+          "permitsAfterFreshRules": false
+        },
+        "freshRulesPass": false,
+        "currentBalanceCents": -1000,
+        "applyStatus": 409,
+        "applyCode": "stale_evidence",
+        "finalHead": 1,
+        "records": [
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          },
+          {
+            "ticketTier": "paid",
+            "quotedPriceCents": 2500
+          }
+        ],
+        "oracleBalanceCents": -1000,
+        "status": "pass",
+        "durationMs": 4.014
+      }
+    ]
+  },
+  "integration": {
+    "counts": {
+      "planned": 5,
+      "attempted": 5,
+      "completed": 5,
+      "passed": 5
+    },
+    "rows": [
+      {
+        "id": "paid-race",
+        "file": "tests/server-authority.test.ts",
+        "name": "independent SQLite connections race for the last paid place and the same head",
+        "attempted": true,
+        "status": "pass",
+        "durationMs": 139.856667,
+        "observations": {
+          "seatOutcomes": [
+            "waitlisted",
+            "confirmed"
+          ],
+          "applyStatuses": [
+            409,
+            200
+          ],
+          "reopenedHead": 2,
+          "reopenedRegistrations": 33,
+          "replayedEventCount": 43
+        }
+      },
+      {
+        "id": "free-race",
+        "file": "tests/server-authority.test.ts",
+        "name": "independent SQLite connections race for the last free place and the same head",
+        "attempted": true,
+        "status": "pass",
+        "durationMs": 126.239458,
+        "observations": {
+          "seatOutcomes": [
+            "waitlisted",
+            "confirmed"
+          ],
+          "applyStatuses": [
+            409,
+            200
+          ],
+          "reopenedHead": 2,
+          "reopenedRegistrations": 9,
+          "replayedEventCount": 19
+        }
+      },
+      {
+        "id": "lost-response",
+        "file": "tests/server-authority.test.ts",
+        "name": "replay, rollback before commit, lost response retry, conflicting key, and durable reopen",
+        "attempted": true,
+        "status": "pass",
+        "durationMs": 24.943291,
+        "observations": {
+          "preCommitStatus": 500,
+          "rollbackHead": 1,
+          "lostReplyStatus": 500,
+          "retryStatus": 200,
+          "retriedHead": 2,
+          "mismatchCode": "key_reused",
+          "eventCount": 4,
+          "reopenedHead": 2
+        }
+      },
+      {
+        "id": "cold-start",
+        "file": "tests/server-authority.test.ts",
+        "name": "concurrent cold starts of the same fresh SQLite file persist every distinct room admission",
+        "attempted": true,
+        "status": "pass",
+        "durationMs": 103.134625,
+        "observations": {
+          "admissionStatuses": [
+            201,
+            201,
+            201,
+            201
+          ],
+          "persistedRooms": 3,
+          "distinctBootstrapKeys": 3
+        }
+      },
+      {
+        "id": "cursor-boundary",
+        "file": "tests/server-event-page.test.ts",
+        "name": "a replay page cannot include a registration committed after its advertised cursor",
+        "attempted": true,
+        "status": "pass",
+        "durationMs": 18.179084,
+        "observations": {
+          "initialCursor": 1,
+          "firstPageCursor": 1,
+          "lastEventOnFirstPage": 1,
+          "secondPageCursor": 2,
+          "nextEventTypes": [
+            "registration.created"
+          ]
+        }
+      }
+    ],
+    "suiteErrors": []
+  }
+}
