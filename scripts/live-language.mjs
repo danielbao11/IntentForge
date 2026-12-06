@@ -13,6 +13,7 @@ import { isDeepStrictEqual, parseArgs } from "node:util";
 import {
   frozenAllowanceDay,
   frozenBudgetPolicy,
+  frozenCompletionElection,
 } from "../worker/frozen-budget.ts";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import {
@@ -34,26 +35,8 @@ const schedule = (full) =>
 const base = "https://evaluation.internal";
 const key = (trial) => trial.id + "-" + trial.arm;
 
-export async function collectFrozenTrials(
-  service,
-  file,
-  { full = false, allowanceDay, clock = Date.now } = {},
-) {
-  const budgetPolicy = collectorPolicy(full, allowanceDay, clock());
-  // Protect the dated publication, including aliases created as links.
-  const target = await stat(file).catch((error) => {
-    if (error.code !== "ENOENT") throw error;
-  });
-  if (target) {
-    const names = await readdir(publicationDirectory);
-    for (const name of names.filter((name) => name.endsWith(".ndjson"))) {
-      const archive = await stat(new URL(name, publicationDirectory));
-      if (target.dev === archive.dev && target.ino === archive.ino)
-        throw Error("Use a copy of the archived observations for collection.");
-    }
-  }
+export async function verifyRemotePlan(service, full, budgetPolicy) {
   const endpoint = full ? base + "/full" : base;
-  const plan = schedule(full);
   const check = await service.fetch(endpoint + "/plan");
   if (!check.ok) throw Error("Private evaluation service preflight failed.");
   const remote = await check.json();
@@ -75,12 +58,54 @@ export async function collectFrozenTrials(
     throw Error(
       "The deployed model or frozen protocol does not match this checkout.",
     );
+  return remote;
+}
+
+export async function collectFrozenTrials(
+  service,
+  file,
+  { full = false, allowanceDay, completionDay, clock = Date.now } = {},
+) {
+  const budgetPolicy = collectorPolicy(
+    full,
+    allowanceDay,
+    completionDay,
+    clock(),
+  );
+  // Protect the dated publication, including aliases created as links.
+  const target = await stat(file).catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+  });
+  if (target) {
+    const names = await readdir(publicationDirectory);
+    for (const name of names.filter((name) => name.endsWith(".ndjson"))) {
+      const archive = await stat(new URL(name, publicationDirectory));
+      if (target.dev === archive.dev && target.ino === archive.ino)
+        throw Error("Use a copy of the archived observations for collection.");
+    }
+  }
+  await verifyRemotePlan(service, full, budgetPolicy);
+  const endpoint = full ? base + "/full" : base;
+  const plan = schedule(full);
 
   let prior = "";
   try {
     prior = await readFile(file, "utf8");
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
+  }
+  if (completionDay) {
+    const archived = await Promise.all(
+      [
+        "hosted-language-through-2026-12-05.ndjson",
+        "hosted-language-2026-12-06.ndjson",
+        "hosted-language-2026-12-06-extension.ndjson",
+      ].map((name) => readFile(new URL(name, publicationDirectory), "utf8")),
+    );
+    if (!prior.startsWith(archived.join("")))
+      throw Error(
+        "The completion run must resume the exact 38 published receipts. No trial sent.",
+      );
   }
   const rows = prior
     .split("\n")
@@ -104,8 +129,9 @@ export async function collectFrozenTrials(
   for (const trial of plan) {
     if (complete.has(key(trial))) continue;
     if (
-      allowanceDay &&
-      !frozenBudgetPolicy(allowanceDay, clock()).elevatedUtcDay
+      budgetPolicy.elevatedUtcDay &&
+      new Date(clock()).toISOString().slice(0, 10) !==
+        budgetPolicy.elevatedUtcDay
     )
       return { completedRows: rows.length, stopped: "allowance_window_closed" };
     // Write before dispatch; a crash or uncertain delivery cannot trigger a retry on restart.
@@ -170,16 +196,20 @@ export async function collectFrozenTrials(
   return { completedRows: rows.length, stopped: null };
 }
 
-function collectorPolicy(full, allowanceDay, time) {
-  if (
-    allowanceDay !== undefined &&
-    (!full || allowanceDay !== frozenAllowanceDay)
-  )
+function collectorPolicy(full, allowanceDay, completionDay, time) {
+  if (completionDay !== undefined && allowanceDay !== undefined)
+    throw Error("Choose a single dated budget election.");
+  const day = completionDay ?? allowanceDay;
+  if (day !== undefined && (!full || day !== frozenAllowanceDay))
     throw Error(
       "The dated study allowance requires --full and the authorized UTC day.",
     );
-  const policy = frozenBudgetPolicy(allowanceDay, time);
-  if (allowanceDay && policy.elevatedUtcDay !== allowanceDay)
+  const policy = frozenBudgetPolicy(
+    day,
+    time,
+    completionDay ? frozenCompletionElection : undefined,
+  );
+  if (day && policy.elevatedUtcDay !== day)
     throw Error("The dated study allowance is outside its authorized UTC day.");
   return policy;
 }
@@ -188,18 +218,35 @@ async function main() {
   const { values } = parseArgs({
     options: {
       plan: { type: "boolean" },
+      "verify-plan": { type: "boolean" },
       run: { type: "string" },
       full: { type: "boolean", default: false },
       "allowance-day": { type: "string" },
+      "finish-frozen-study": { type: "string" },
     },
     strict: true,
   });
-  const { plan, run: file, full, "allowance-day": allowanceDay } = values;
-  if (Boolean(plan) === Boolean(file) || file?.startsWith("--"))
+  const {
+    plan,
+    "verify-plan": verify,
+    run: file,
+    full,
+    "allowance-day": allowanceDay,
+    "finish-frozen-study": completionDay,
+  } = values;
+  if (
+    [plan, verify, file].filter(Boolean).length !== 1 ||
+    file?.startsWith("--")
+  )
     throw Error(
-      "Choose --plan or --run <output.ndjson>, optionally --full and --allowance-day YYYY-MM-DD.",
+      "Choose --plan, --verify-plan or --run <output.ndjson>, optionally --full and one dated budget election.",
     );
-  const budgetPolicy = collectorPolicy(full, allowanceDay, Date.now());
+  const budgetPolicy = collectorPolicy(
+    full,
+    allowanceDay,
+    completionDay,
+    Date.now(),
+  );
   if (plan) {
     console.log(
       JSON.stringify(
@@ -224,11 +271,22 @@ async function main() {
     remoteBindings: true,
   });
   try {
+    if (verify) {
+      console.log(
+        JSON.stringify(
+          await verifyRemotePlan(proxy.env.EVALUATION, full, budgetPolicy),
+          null,
+          2,
+        ),
+      );
+      return;
+    }
     console.log(
       JSON.stringify(
         await collectFrozenTrials(proxy.env.EVALUATION, resolve(file), {
           full,
           allowanceDay,
+          completionDay,
         }),
       ),
     );

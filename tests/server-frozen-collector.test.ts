@@ -3,10 +3,14 @@ import test from "node:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { collectFrozenTrials } from "../scripts/live-language.mjs";
+import {
+  collectFrozenTrials,
+  verifyRemotePlan,
+} from "../scripts/live-language.mjs";
 import {
   frozenAllowanceDay,
   frozenBudgetPolicy,
+  frozenCompletionElection,
 } from "../worker/frozen-budget.ts";
 import {
   allCases,
@@ -95,5 +99,55 @@ test("the collector closes a dated run at UTC expiry without claiming another sl
     completedRows: 0,
     stopped: "allowance_window_closed",
   });
+  assert.deepEqual(service.paths, ["/full/plan"]);
+});
+
+test("the completion election requires its own deployed policy and the exact prior cohort", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "intentforge-completion-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = join(dir, "trials.ndjson");
+  const firstEdition = frozenBudgetPolicy(frozenAllowanceDay, within);
+  const completion = frozenBudgetPolicy(
+    frozenAllowanceDay,
+    within,
+    frozenCompletionElection,
+  );
+  for (const [opts, policy, expected] of [
+    [
+      { completionDay: frozenAllowanceDay },
+      firstEdition,
+      /budget policy differs/,
+    ],
+    [{ allowanceDay: frozenAllowanceDay }, completion, /budget policy differs/],
+    [
+      { completionDay: frozenAllowanceDay, allowanceDay: frozenAllowanceDay },
+      completion,
+      /single dated/,
+    ],
+    [
+      { completionDay: frozenAllowanceDay },
+      completion,
+      /38 published receipts/,
+    ],
+  ] as const) {
+    const service = planService(policy);
+    await assert.rejects(
+      collectFrozenTrials(service, file, {
+        full: true,
+        clock: () => within,
+        ...opts,
+      }),
+      expected,
+    );
+    assert.ok(service.paths.every((p) => p === "/full/plan"));
+  }
+});
+
+test("verification checks the full private plan without touching a trial or a receipt", async () => {
+  const policy = frozenBudgetPolicy();
+  const service = planService(policy);
+  const result = await verifyRemotePlan(service, true, policy);
+  assert.deepEqual(result.budgetPolicy, policy);
+  assert.equal(result.manifestFingerprint, manifestFingerprint);
   assert.deepEqual(service.paths, ["/full/plan"]);
 });

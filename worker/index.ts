@@ -44,6 +44,7 @@ interface Env {
   AI?: Ai;
   VERIFIED_FREE_AI?: string;
   FROZEN_EVAL_ALLOWANCE_UTC_DAY?: string;
+  FROZEN_EVAL_ELECTION?: string;
 }
 function sqlite(ctx: DurableObjectState, checkAvailable?: () => void): Store {
   return {
@@ -90,7 +91,11 @@ export class Gate extends DurableObject<Env> {
           req,
           provider && { ...provider, settings },
           this.store,
-          frozenBudgetPolicy(this.env.FROZEN_EVAL_ALLOWANCE_UTC_DAY),
+          frozenBudgetPolicy(
+            this.env.FROZEN_EVAL_ALLOWANCE_UTC_DAY,
+            Date.now(),
+            this.env.FROZEN_EVAL_ELECTION,
+          ),
         );
       }
       const b = await readBody(req);
@@ -134,7 +139,12 @@ function modelProvider(env: Env, localGate?: Store): Provider | undefined {
           "permission_denied",
           "This binding admits only the frozen evaluator.",
         );
-        reserveFrozenAttempt(localGate, env.FROZEN_EVAL_ALLOWANCE_UTC_DAY);
+        reserveFrozenAttempt(
+          localGate,
+          env.FROZEN_EVAL_ALLOWANCE_UTC_DAY,
+          Date.now(),
+          env.FROZEN_EVAL_ELECTION,
+        );
         return;
       }
       const answer = await globalGate(env).fetch(

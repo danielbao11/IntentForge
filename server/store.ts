@@ -108,10 +108,31 @@ export function reserveAttempt(
   actor: string,
   estimatedNeurons: number,
   time = now(),
-  scopedLimits: {
+) {
+  return reserveWithinLimits(
+    store,
+    room,
+    actor,
+    estimatedNeurons,
+    time,
+    dailyInferenceLimits,
+  );
+}
+
+// Callers choose a server-owned policy. All policies use the same UTC meter
+// keys so a stricter caller sees debits made under a private allowance.
+export function reserveWithinLimits(
+  store: Store,
+  room: string,
+  actor: string,
+  estimatedNeurons: number,
+  time: number,
+  limits: {
+    globalAttempts: number;
+    globalEstimatedNeurons: number;
     roomAttempts: number;
     sessionAttempts: number;
-  } = dailyInferenceLimits,
+  },
 ) {
   demand(
     Number.isInteger(estimatedNeurons) &&
@@ -127,7 +148,7 @@ export function reserveAttempt(
     charge(
       store,
       day + "/attempts",
-      dailyInferenceLimits.globalAttempts,
+      limits.globalAttempts,
       end,
       1,
       "quota_exhausted",
@@ -135,7 +156,7 @@ export function reserveAttempt(
     charge(
       store,
       day + "/neurons",
-      dailyInferenceLimits.globalEstimatedNeurons,
+      limits.globalEstimatedNeurons,
       end,
       estimatedNeurons,
       "quota_exhausted",
@@ -143,7 +164,7 @@ export function reserveAttempt(
     charge(
       store,
       day + "/room/" + room,
-      scopedLimits.roomAttempts,
+      limits.roomAttempts,
       end,
       1,
       "quota_exhausted",
@@ -151,7 +172,7 @@ export function reserveAttempt(
     charge(
       store,
       day + "/session/" + room + "/" + actor,
-      scopedLimits.sessionAttempts,
+      limits.sessionAttempts,
       end,
       1,
       "quota_exhausted",
