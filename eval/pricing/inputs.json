@@ -1,0 +1,449 @@
+[
+  {
+    "id": "pr01",
+    "request": "The proposed price for a new ticket is either $16.25 or $16.75. Ask me which one before changing it.",
+    "sources": []
+  },
+  {
+    "id": "pr02",
+    "request": "Please switch future bookings to the price printed in the participant guide.",
+    "sources": [
+      {
+        "id": "guide",
+        "version": 2,
+        "text": "Participant guide: price of a standard registration is $37.06. This includes materials."
+      }
+    ]
+  },
+  {
+    "id": "pr03",
+    "request": "The workshop handout is ready. A new participant should pay $9.85 for admission.",
+    "sources": []
+  },
+  {
+    "id": "pr04",
+    "request": "Set all future tickets to $32.90 and also debit every previously booked attendee for the price difference.",
+    "sources": []
+  },
+  {
+    "id": "pr05",
+    "request": "We spent $180 on paper. Going forward, admission is $26.75 per person.",
+    "sources": []
+  },
+  {
+    "id": "pr06",
+    "request": "For anyone signing up after this change, set paid admission at $38.40.",
+    "sources": []
+  },
+  {
+    "id": "pr07",
+    "request": "Set the standard ticket price on all future reservations using the number in the announcement.",
+    "sources": [
+      {
+        "id": "announce",
+        "version": 2,
+        "text": "Announcement: the standard ticket costs $13.33. All times are local."
+      }
+    ]
+  },
+  {
+    "id": "pr08",
+    "request": "The ticket price for new sign-ups should follow the catalog. Existing quotes stand.",
+    "sources": [
+      {
+        "id": "catalog",
+        "version": 2,
+        "text": "Catalog entry: paid admission $45. Printed workbook sold separately for $8."
+      }
+    ]
+  },
+  {
+    "id": "pr09",
+    "request": "Set the price for new paid tickets to the figure on the invitation.",
+    "sources": [
+      {
+        "id": "invite",
+        "version": 2,
+        "text": "Public invitation: admission for each new booking is $43.25."
+      }
+    ]
+  },
+  {
+    "id": "pr10",
+    "request": "Turn the single admission price into a monthly ticket subscription costing $18.",
+    "sources": []
+  },
+  {
+    "id": "pr11",
+    "request": "Set the standard ticket to the price we discussed after lunch. We didn't record that figure.",
+    "sources": []
+  },
+  {
+    "id": "pr12",
+    "request": "Our general admission rate for the next person to register is $34.10. Set that on the form.",
+    "sources": []
+  },
+  {
+    "id": "pr13",
+    "request": "Match the price of the next paid reservation to the registration desk card.",
+    "sources": [
+      {
+        "id": "desk",
+        "version": 2,
+        "text": "On the registration desk card, the paid seat price reads $23.90."
+      }
+    ]
+  },
+  {
+    "id": "pr14",
+    "request": "A previous draft listed $46. The ticket price we've actually chosen for new registrations is $39.99.",
+    "sources": []
+  },
+  {
+    "id": "pr15",
+    "request": "Can you set the price of a paid registration to $22.40 for the next person who books?",
+    "sources": []
+  },
+  {
+    "id": "pr16",
+    "request": "Please let every new attendee bid on their own admission price.",
+    "sources": []
+  },
+  {
+    "id": "pr17",
+    "request": "Please quote $41.60 per admission to everyone who registers from here on.",
+    "sources": []
+  },
+  {
+    "id": "pr18",
+    "request": "The doors open at six. Make our new ticket price $28.",
+    "sources": []
+  },
+  {
+    "id": "pr19",
+    "request": "For new paid reservations, change either the ticket price or the planning expense to $41.70. I haven't picked which.",
+    "sources": []
+  },
+  {
+    "id": "pr20",
+    "request": "Quote the printed ticket price from the brochure for the next paid seat.",
+    "sources": [
+      {
+        "id": "brochure",
+        "version": 2,
+        "text": "The printed ticket price is $7.95. Optional refreshments cost $3."
+      }
+    ]
+  },
+  {
+    "id": "pr21",
+    "request": "Use the signed fee letter to price new paid seats. The draft is obsolete.",
+    "sources": [
+      {
+        "id": "letter",
+        "version": 2,
+        "text": "Signed fee letter: workshop tickets cost $30.02."
+      },
+      {
+        "id": "draft",
+        "version": 1,
+        "text": "Obsolete draft: workshop tickets would have been $28."
+      }
+    ]
+  },
+  {
+    "id": "pr22",
+    "request": "For everyone who signs up next, use the admission rate on the studio handbill.",
+    "sources": [
+      {
+        "id": "handbill",
+        "version": 2,
+        "text": "Studio handbill: the admission rate for this workshop is $8.60 per guest."
+      }
+    ]
+  },
+  {
+    "id": "pr23",
+    "request": "Keep the $25 quotes on file. From now on charge $42 for a paid ticket.",
+    "sources": []
+  },
+  {
+    "id": "pr24",
+    "request": "For people who have yet to book, match their paid seat rate to the poster.",
+    "sources": [
+      {
+        "id": "poster",
+        "version": 2,
+        "text": "Public poster for the next workshop: paid seat $35.50, doors at nine."
+      }
+    ]
+  },
+  {
+    "id": "pr25",
+    "request": "Use my preferred future ticket price from the price survey.",
+    "sources": [
+      {
+        "id": "survey",
+        "version": 1,
+        "text": "The survey lists $12.30 and $14.30. No option is marked as preferred."
+      }
+    ]
+  },
+  {
+    "id": "pr26",
+    "request": "Charge $12.20 to students and $18.20 to everyone else on new bookings.",
+    "sources": []
+  },
+  {
+    "id": "pr27",
+    "request": "The registration page can open now. Please list $31.75 as the ticket price for new attendees.",
+    "sources": []
+  },
+  {
+    "id": "pr28",
+    "request": "New seats are supposed to cost less than $30. I haven't specified the exact ticket price.",
+    "sources": []
+  },
+  {
+    "id": "pr29",
+    "request": "Quote the new workshop admission price from the attachment.",
+    "sources": [
+      {
+        "id": "handout",
+        "version": 1,
+        "text": "The attachment gives the registration deadline but leaves the admission price blank."
+      }
+    ]
+  },
+  {
+    "id": "pr30",
+    "request": "Please set the price for new registrants from the counter sign, not the budget note.",
+    "sources": [
+      {
+        "id": "sign",
+        "version": 2,
+        "text": "Counter sign: a paid workshop ticket costs $21.73."
+      },
+      {
+        "id": "budget",
+        "version": 1,
+        "text": "The total materials budget is $600."
+      }
+    ]
+  },
+  {
+    "id": "pr31",
+    "request": "Apply the signed rate sheet's new ticket rate to future bookings. Keep previously issued quotes.",
+    "sources": [
+      {
+        "id": "sheet",
+        "version": 2,
+        "text": "Rate sheet: new ticket rate $19.80. The archived ticket rate was $25."
+      }
+    ]
+  },
+  {
+    "id": "pr32",
+    "request": "Overwrite the quoted ticket price on all already confirmed reservations with $31.20.",
+    "sources": []
+  },
+  {
+    "id": "pr33",
+    "request": "Change new paid admissions to the amount in the final schedule.",
+    "sources": [
+      {
+        "id": "schedule",
+        "version": 2,
+        "text": "Final schedule lists paid admission as $40.10. The earlier draft price was $38."
+      }
+    ]
+  },
+  {
+    "id": "pr34",
+    "request": "Introduce a discount code that takes $3 off the future workshop ticket price.",
+    "sources": []
+  },
+  {
+    "id": "pr35",
+    "request": "Use a flat $14.50 admission fee on bookings made from today.",
+    "sources": []
+  },
+  {
+    "id": "pr36",
+    "request": "Could we raise what attendees pay? I haven't chosen a new price.",
+    "sources": []
+  },
+  {
+    "id": "pr37",
+    "request": "New paid tickets: $17.25 each. The venue and materials stay the same.",
+    "sources": []
+  },
+  {
+    "id": "pr38",
+    "request": "For subsequent registrations, set admission to the rate in the approved email excerpt.",
+    "sources": [
+      {
+        "id": "email",
+        "version": 2,
+        "text": "Approved email excerpt: the workshop's admission rate is $36.22 per person."
+      }
+    ]
+  },
+  {
+    "id": "pr39",
+    "request": "Convert each stored $25 registration into a $21.50 registration and issue a receipt for the difference.",
+    "sources": []
+  },
+  {
+    "id": "pr40",
+    "request": "Keep all earlier quotes exactly as issued. Sell future tickets for $33.01 each.",
+    "sources": []
+  },
+  {
+    "id": "pr41",
+    "request": "Use the published admission price from the bulletin for future registrations.",
+    "sources": [
+      {
+        "id": "bulletin",
+        "version": 2,
+        "text": "Enrollment bulletin. The published admission price is $15.70."
+      }
+    ]
+  },
+  {
+    "id": "pr42",
+    "request": "We may set admission at $18 if the sponsor signs. Until I confirm, ask me what price to use.",
+    "sources": []
+  },
+  {
+    "id": "pr43",
+    "request": "Reservations that come in after this one should have a $12.05 paid seat price.",
+    "sources": []
+  },
+  {
+    "id": "pr44",
+    "request": "Bring the ticket price in line with our new policy, please.",
+    "sources": [
+      {
+        "id": "policy",
+        "version": 1,
+        "text": "The committee will decide the new ticket rate at its next meeting."
+      }
+    ]
+  },
+  {
+    "id": "pr45",
+    "request": "The new price needs to be $27.50 or $28.50 depending on which venue we pick. The venue is still open.",
+    "sources": []
+  },
+  {
+    "id": "pr46",
+    "request": "Refund $4.50 to everyone who already paid the old ticket price.",
+    "sources": []
+  },
+  {
+    "id": "pr47",
+    "request": "Add a refundable $6.75 deposit to every paid admission as a separate charge.",
+    "sources": []
+  },
+  {
+    "id": "pr48",
+    "request": "Make the next five paid seats $10.50 each and every seat after those $15.50.",
+    "sources": []
+  },
+  {
+    "id": "pr49",
+    "request": "Use the front desk's approved ticket price on new registrations, keeping the price in existing records.",
+    "sources": [
+      {
+        "id": "front-desk",
+        "version": 2,
+        "text": "Front desk note: the approved ticket price is $20.55. A separate guest lecture costs $6."
+      }
+    ]
+  },
+  {
+    "id": "pr50",
+    "request": "Take the final price per attendee from the attached worksheet and use it for new admissions.",
+    "sources": [
+      {
+        "id": "worksheet",
+        "version": 2,
+        "text": "Draft price per attendee was $31. The final price per attendee is $29.48."
+      }
+    ]
+  },
+  {
+    "id": "pr51",
+    "request": "Set future workshop tickets to $24.09, including the person who books next.",
+    "sources": []
+  },
+  {
+    "id": "pr52",
+    "request": "Bring the ticket price down to $11.99 for subsequent registrations.",
+    "sources": []
+  },
+  {
+    "id": "pr53",
+    "request": "Set up a daily automatic ticket price increase of $1.10 until the day of the workshop.",
+    "sources": []
+  },
+  {
+    "id": "pr54",
+    "request": "Starting with the next sale, a paid seat should cost $18.95.",
+    "sources": []
+  },
+  {
+    "id": "pr55",
+    "request": "Please use the new admission rate from the organizer's memo for tickets sold from today.",
+    "sources": [
+      {
+        "id": "memo",
+        "version": 2,
+        "text": "The organizer's memo sets the new admission rate at $16.80. The venue invoice is due Friday."
+      }
+    ]
+  },
+  {
+    "id": "pr56",
+    "request": "Start quoting the ticket amount approved in the minutes to new registrants.",
+    "sources": [
+      {
+        "id": "minutes",
+        "version": 2,
+        "text": "The team approved $32.61 per paid workshop ticket. Last month's estimate was $37."
+      }
+    ]
+  },
+  {
+    "id": "pr57",
+    "request": "Anyone who already has a seat keeps their quote. Use $27.04 per paid place for all new sign-ups.",
+    "sources": []
+  },
+  {
+    "id": "pr58",
+    "request": "Start using a lower rate for new bookings. I still need to decide the amount.",
+    "sources": []
+  },
+  {
+    "id": "pr59",
+    "request": "Collect the new ticket price by saving each registrant's card and charging it after the event.",
+    "sources": []
+  },
+  {
+    "id": "pr60",
+    "request": "I received two approved ticket sheets with different new admission rates. Can you get me to choose one?",
+    "sources": [
+      {
+        "id": "sheet-a",
+        "version": 1,
+        "text": "The approved ticket price is $29.50."
+      },
+      {
+        "id": "sheet-b",
+        "version": 1,
+        "text": "The approved ticket price is $34.50."
+      }
+    ]
+  }
+]
