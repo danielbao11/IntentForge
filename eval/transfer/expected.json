@@ -1,0 +1,55 @@
+[
+  {
+    "id": "t01",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "freePlaces", "value": 17 },
+    "evidence": { "sourceId": "request", "terms": ["seventeen"] }
+  },
+  { "id": "t02", "kind": "unsupported" },
+  {
+    "id": "t03",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "expenseCents", "value": 41990 },
+    "evidence": { "sourceId": "invoice", "terms": ["$419.90"] }
+  },
+  { "id": "t04", "kind": "clarification" },
+  {
+    "id": "t05",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "title", "value": "Type at 6" },
+    "evidence": { "sourceId": "request", "terms": ["Type at 6"] }
+  },
+  { "id": "t06", "kind": "unsupported" },
+  {
+    "id": "t07",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Table setup",
+        "kind": "select",
+        "required": false,
+        "options": ["Seated", "Standing", "No preference"]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": ["Seated", "Standing", "No preference"]
+    }
+  },
+  { "id": "t08", "kind": "clarification" },
+  {
+    "id": "t09",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "priceCents", "value": 3480 },
+    "evidence": { "sourceId": "request", "terms": ["$34.80"] }
+  },
+  { "id": "t10", "kind": "unsupported" },
+  {
+    "id": "t11",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "capacity", "value": 68 },
+    "evidence": { "sourceId": "request", "terms": ["68"] }
+  },
+  { "id": "t12", "kind": "clarification" }
+]
