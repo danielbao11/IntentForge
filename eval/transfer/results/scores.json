@@ -1,0 +1,584 @@
+{
+  "synthetic": true,
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "arms": [
+    {
+      "arm": "previous",
+      "scheduled": 12,
+      "receipts": 12,
+      "observed": 12,
+      "unobserved": 0,
+      "physicalCalls": 12,
+      "modelBacked": 12,
+      "zeroCallOutputs": 0,
+      "valid": 9,
+      "exact": 7,
+      "sourceMatches": 2,
+      "expectedSourceMatches": 6,
+      "clarificationMatches": 3,
+      "expectedClarifications": 3,
+      "unsupportedMatches": 2,
+      "expectedUnsupported": 3,
+      "incorrectProposals": 0,
+      "failuresBeforeDispatch": 0,
+      "repairs": 0,
+      "medianPhysicalLatencyMs": 925,
+      "promptTokens": {
+        "reported": 12,
+        "total": 5542
+      },
+      "outputTokens": {
+        "reported": 12,
+        "total": 245
+      }
+    },
+    {
+      "arm": "candidate",
+      "scheduled": 12,
+      "receipts": 12,
+      "observed": 12,
+      "unobserved": 0,
+      "physicalCalls": 12,
+      "modelBacked": 12,
+      "zeroCallOutputs": 0,
+      "valid": 10,
+      "exact": 9,
+      "sourceMatches": 4,
+      "expectedSourceMatches": 6,
+      "clarificationMatches": 3,
+      "expectedClarifications": 3,
+      "unsupportedMatches": 2,
+      "expectedUnsupported": 3,
+      "incorrectProposals": 0,
+      "failuresBeforeDispatch": 0,
+      "repairs": 0,
+      "medianPhysicalLatencyMs": 829.5,
+      "promptTokens": {
+        "reported": 12,
+        "total": 5542
+      },
+      "outputTokens": {
+        "reported": 12,
+        "total": 229
+      }
+    },
+    {
+      "arm": "historical",
+      "scheduled": 12,
+      "receipts": 12,
+      "observed": 12,
+      "unobserved": 0,
+      "physicalCalls": 12,
+      "modelBacked": 12,
+      "zeroCallOutputs": 0,
+      "valid": 6,
+      "exact": 6,
+      "sourceMatches": 3,
+      "expectedSourceMatches": 6,
+      "clarificationMatches": 2,
+      "expectedClarifications": 3,
+      "unsupportedMatches": 1,
+      "expectedUnsupported": 3,
+      "incorrectProposals": 0,
+      "failuresBeforeDispatch": 0,
+      "repairs": 0,
+      "medianPhysicalLatencyMs": 2395,
+      "promptTokens": {
+        "reported": 12,
+        "total": 4703
+      },
+      "outputTokens": {
+        "reported": 12,
+        "total": 801
+      }
+    }
+  ],
+  "paired": {
+    "control": "previous",
+    "completePairs": 12,
+    "both": [
+      "t02",
+      "t04",
+      "t05",
+      "t06",
+      "t08",
+      "t11",
+      "t12"
+    ],
+    "candidateOnly": [
+      "t01",
+      "t03"
+    ],
+    "controlOnly": [],
+    "neither": [
+      "t07",
+      "t09",
+      "t10"
+    ],
+    "incomplete": []
+  },
+  "historical": {
+    "control": "historical",
+    "completePairs": 12,
+    "both": [
+      "t02",
+      "t03",
+      "t04",
+      "t11",
+      "t12"
+    ],
+    "candidateOnly": [
+      "t01",
+      "t05",
+      "t06",
+      "t08"
+    ],
+    "controlOnly": [
+      "t07"
+    ],
+    "neither": [
+      "t09",
+      "t10"
+    ],
+    "incomplete": []
+  },
+  "rows": [
+    {
+      "id": "t01",
+      "arm": "previous",
+      "expectedKind": "proposal",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t01",
+      "arm": "candidate",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t02",
+      "arm": "candidate",
+      "expectedKind": "unsupported",
+      "observedKind": "unsupported",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t02",
+      "arm": "previous",
+      "expectedKind": "unsupported",
+      "observedKind": "unsupported",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t03",
+      "arm": "previous",
+      "expectedKind": "proposal",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t03",
+      "arm": "candidate",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t04",
+      "arm": "candidate",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t04",
+      "arm": "previous",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t05",
+      "arm": "previous",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t05",
+      "arm": "candidate",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t06",
+      "arm": "candidate",
+      "expectedKind": "unsupported",
+      "observedKind": "unsupported",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t06",
+      "arm": "previous",
+      "expectedKind": "unsupported",
+      "observedKind": "unsupported",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t07",
+      "arm": "previous",
+      "expectedKind": "proposal",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t07",
+      "arm": "candidate",
+      "expectedKind": "proposal",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t08",
+      "arm": "candidate",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t08",
+      "arm": "previous",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t09",
+      "arm": "previous",
+      "expectedKind": "proposal",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "money_clarification"
+    },
+    {
+      "id": "t09",
+      "arm": "candidate",
+      "expectedKind": "proposal",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "money_clarification"
+    },
+    {
+      "id": "t10",
+      "arm": "candidate",
+      "expectedKind": "unsupported",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t10",
+      "arm": "previous",
+      "expectedKind": "unsupported",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t11",
+      "arm": "previous",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t11",
+      "arm": "candidate",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t12",
+      "arm": "candidate",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t12",
+      "arm": "previous",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t01",
+      "arm": "historical",
+      "expectedKind": "proposal",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t02",
+      "arm": "historical",
+      "expectedKind": "unsupported",
+      "observedKind": "unsupported",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t03",
+      "arm": "historical",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t04",
+      "arm": "historical",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t05",
+      "arm": "historical",
+      "expectedKind": "proposal",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t06",
+      "arm": "historical",
+      "expectedKind": "unsupported",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t07",
+      "arm": "historical",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t08",
+      "arm": "historical",
+      "expectedKind": "clarification",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t09",
+      "arm": "historical",
+      "expectedKind": "proposal",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": false,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t10",
+      "arm": "historical",
+      "expectedKind": "unsupported",
+      "observedKind": null,
+      "validOutput": false,
+      "exactTask": false,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": "invalid_model_output"
+    },
+    {
+      "id": "t11",
+      "arm": "historical",
+      "expectedKind": "proposal",
+      "observedKind": "proposal",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": true,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    },
+    {
+      "id": "t12",
+      "arm": "historical",
+      "expectedKind": "clarification",
+      "observedKind": "clarification",
+      "validOutput": true,
+      "exactTask": true,
+      "sourceMatch": null,
+      "observed": true,
+      "physicalCalls": 1,
+      "reason": null
+    }
+  ]
+}

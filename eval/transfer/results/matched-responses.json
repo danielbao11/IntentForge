@@ -1,0 +1,660 @@
+{
+  "method": "offline decoding of the originally recorded first provider response",
+  "newPhysicalCalls": 0,
+  "summary": [
+    {
+      "sourceArm": "previous",
+      "scheduled": 12,
+      "assessed": 12,
+      "missingSlot": 0,
+      "noDispatch": 0,
+      "providerError": 0,
+      "differentPrompt": 0,
+      "unobservedRepair": 0,
+      "both": 7,
+      "candidateOnly": 2,
+      "previousOnly": 0,
+      "neither": 3
+    },
+    {
+      "sourceArm": "candidate",
+      "scheduled": 12,
+      "assessed": 12,
+      "missingSlot": 0,
+      "noDispatch": 0,
+      "providerError": 0,
+      "differentPrompt": 0,
+      "unobservedRepair": 0,
+      "both": 7,
+      "candidateOnly": 2,
+      "previousOnly": 0,
+      "neither": 3
+    }
+  ],
+  "rows": [
+    {
+      "id": "t01",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "b524360fb3cb398489e9e4884784c7892922732be92770cc41c40b3c6b4851c1",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "b524360fb3cb398489e9e4884784c7892922732be92770cc41c40b3c6b4851c1",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "candidateOnly"
+    },
+    {
+      "id": "t01",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "b524360fb3cb398489e9e4884784c7892922732be92770cc41c40b3c6b4851c1",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "b524360fb3cb398489e9e4884784c7892922732be92770cc41c40b3c6b4851c1",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "candidateOnly"
+    },
+    {
+      "id": "t02",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "300e690583979347b3df03583e78dd8f9efad5d4d3205452e921d0cfd9162a6e",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "300e690583979347b3df03583e78dd8f9efad5d4d3205452e921d0cfd9162a6e",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t02",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "300e690583979347b3df03583e78dd8f9efad5d4d3205452e921d0cfd9162a6e",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "300e690583979347b3df03583e78dd8f9efad5d4d3205452e921d0cfd9162a6e",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t03",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "5fc521b37dc1f7a38421fc53a57d0914dbb53cfde28ae8538a462e104a0c0b1a",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "5fc521b37dc1f7a38421fc53a57d0914dbb53cfde28ae8538a462e104a0c0b1a",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "candidateOnly"
+    },
+    {
+      "id": "t03",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "5fc521b37dc1f7a38421fc53a57d0914dbb53cfde28ae8538a462e104a0c0b1a",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "5fc521b37dc1f7a38421fc53a57d0914dbb53cfde28ae8538a462e104a0c0b1a",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "candidateOnly"
+    },
+    {
+      "id": "t04",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "e0daee9e3f12d67a93198915b986f1562111fecf847cd0fa795e3138925400df",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "e0daee9e3f12d67a93198915b986f1562111fecf847cd0fa795e3138925400df",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t04",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "e0daee9e3f12d67a93198915b986f1562111fecf847cd0fa795e3138925400df",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "e0daee9e3f12d67a93198915b986f1562111fecf847cd0fa795e3138925400df",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t05",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "ac4dd56d0956a6a1974b9ac20be335f6d272f36e5361932993e4e02f1f232441",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "inputDigest": "ac4dd56d0956a6a1974b9ac20be335f6d272f36e5361932993e4e02f1f232441",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t05",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "ac4dd56d0956a6a1974b9ac20be335f6d272f36e5361932993e4e02f1f232441",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "inputDigest": "ac4dd56d0956a6a1974b9ac20be335f6d272f36e5361932993e4e02f1f232441",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t06",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "a658342e881d864432bbcbd7c437039837ffb539b613c20c6a8ca068c971699f",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "a658342e881d864432bbcbd7c437039837ffb539b613c20c6a8ca068c971699f",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t06",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "a658342e881d864432bbcbd7c437039837ffb539b613c20c6a8ca068c971699f",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "a658342e881d864432bbcbd7c437039837ffb539b613c20c6a8ca068c971699f",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t07",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "82902c00ae248b6d001f190ff866ad5768c7ae74ac99a4e681528df1380240c6",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "82902c00ae248b6d001f190ff866ad5768c7ae74ac99a4e681528df1380240c6",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "outcome": "neither"
+    },
+    {
+      "id": "t07",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "82902c00ae248b6d001f190ff866ad5768c7ae74ac99a4e681528df1380240c6",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "82902c00ae248b6d001f190ff866ad5768c7ae74ac99a4e681528df1380240c6",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "outcome": "neither"
+    },
+    {
+      "id": "t08",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "f96d0212d73c7d19ca19cec85d4a5b9152681d8226dacb938fe4eaccd928b94a",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "f96d0212d73c7d19ca19cec85d4a5b9152681d8226dacb938fe4eaccd928b94a",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t08",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "f96d0212d73c7d19ca19cec85d4a5b9152681d8226dacb938fe4eaccd928b94a",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "f96d0212d73c7d19ca19cec85d4a5b9152681d8226dacb938fe4eaccd928b94a",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t09",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "638efe9917b50a1fe39788345ee237115643d5e9545ec73497fe75365602b284",
+        "needsRepair": false,
+        "code": "money_clarification",
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "638efe9917b50a1fe39788345ee237115643d5e9545ec73497fe75365602b284",
+        "needsRepair": false,
+        "code": "money_clarification",
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "outcome": "neither"
+    },
+    {
+      "id": "t09",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "638efe9917b50a1fe39788345ee237115643d5e9545ec73497fe75365602b284",
+        "needsRepair": false,
+        "code": "money_clarification",
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "inputDigest": "638efe9917b50a1fe39788345ee237115643d5e9545ec73497fe75365602b284",
+        "needsRepair": false,
+        "code": "money_clarification",
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "outcome": "neither"
+    },
+    {
+      "id": "t10",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "fa2cbca42450428002dd0ea69cbaacd5b35bef1e92e7cb048939fc38dae7257e",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "unsupported",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "fa2cbca42450428002dd0ea69cbaacd5b35bef1e92e7cb048939fc38dae7257e",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "unsupported",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": null
+      },
+      "outcome": "neither"
+    },
+    {
+      "id": "t10",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "fa2cbca42450428002dd0ea69cbaacd5b35bef1e92e7cb048939fc38dae7257e",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "unsupported",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "fa2cbca42450428002dd0ea69cbaacd5b35bef1e92e7cb048939fc38dae7257e",
+        "needsRepair": false,
+        "code": "invalid_model_output",
+        "expectedKind": "unsupported",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": null
+      },
+      "outcome": "neither"
+    },
+    {
+      "id": "t11",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "13de605e0ebd8f3007bc25f46a9472b2f37f13ab8e9cdef3fb28a7a78f972189",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "inputDigest": "13de605e0ebd8f3007bc25f46a9472b2f37f13ab8e9cdef3fb28a7a78f972189",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t11",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "13de605e0ebd8f3007bc25f46a9472b2f37f13ab8e9cdef3fb28a7a78f972189",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "inputDigest": "13de605e0ebd8f3007bc25f46a9472b2f37f13ab8e9cdef3fb28a7a78f972189",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t12",
+      "sourceArm": "candidate",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "f1c9903b77818a256373788160abde8e96fef27476c26929416eb83abe60455b",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "f1c9903b77818a256373788160abde8e96fef27476c26929416eb83abe60455b",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    },
+    {
+      "id": "t12",
+      "sourceArm": "previous",
+      "status": "assessed",
+      "previous": {
+        "inputDigest": "f1c9903b77818a256373788160abde8e96fef27476c26929416eb83abe60455b",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "inputDigest": "f1c9903b77818a256373788160abde8e96fef27476c26929416eb83abe60455b",
+        "needsRepair": false,
+        "code": null,
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "outcome": "both"
+    }
+  ]
+}

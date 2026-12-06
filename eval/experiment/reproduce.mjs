@@ -103,6 +103,31 @@ assert.equal(
   freshReplay.physicalPromptsAndResponsesReplayed,
   freshRun.budget.physicalDebits,
 );
+const transfer = (name) => join(repo, "eval/transfer/results", name);
+for (const [script, summary] of [
+  ["score", "scores.json"],
+  ["decoder-check", "matched-responses.json"],
+]) {
+  run(
+    "eval/transfer/" + script + ".mjs",
+    [transfer("receipts.ndjson")],
+    "transfer-" + summary,
+  );
+  assert.deepEqual(read(file("transfer-" + summary)), read(transfer(summary)));
+}
+run(
+  "eval/transfer/replay.mjs",
+  [transfer("receipts.ndjson")],
+  "transfer-replay.json",
+);
+const transferReplay = read(file("transfer-replay.json"));
+const transferRun = read(transfer("run.json"));
+assert.equal(transferRun.budget.unresolvedSlots, 0);
+assert.equal(transferReplay.receipts, transferRun.receiptCount);
+assert.equal(
+  transferReplay.physicalPromptsAndResponsesReplayed,
+  transferRun.budget.physicalDebits,
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -169,6 +194,7 @@ const provenance = {
   sourceFiles: comparison.sourceFiles,
   languageReceiptSha256: completion.inputSha256,
   freshReceiptSha256: sha(fresh("receipts.ndjson")),
+  transferReceiptSha256: sha(transfer("receipts.ndjson")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -207,4 +233,8 @@ console.log("Matched the published case ledger and frozen observation scores.");
 console.log(
   "Fresh comparison: replayed physical responses",
   freshReplay.physicalPromptsAndResponsesReplayed,
+);
+console.log(
+  "Transfer comparison: replayed physical responses",
+  transferReplay.physicalPromptsAndResponsesReplayed,
 );

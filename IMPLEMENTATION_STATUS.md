@@ -1,5 +1,9 @@
 # Implementation status
 
+## Released interpreter v10 · December 6, 2026
+
+All 36 live confirmation slots completed on Workers Free. Revision 10 matched 9/12 unseen tasks. Its predecessor matched 7/12 and the original research interpreter matched 6/12 on the same cases. The released implementation still misses an explicit dropdown, one prospective price phrasing and an unsupported field rename. Offline reproduction checks all three studies and the matched-response analysis. [Final report](eval/transfer/REPORT.md) · [Release record](docs/RELEASE.md)
+
 ## Interpreter repair and fresh comparison · December 6, 2026
 
 Revision 9 grounds typed changes in versioned source passages. All 16 fresh requests ran under three interpreter versions with 48 real responses on Workers Free. The offline experiment reconstructs all physical prompts and decodes the saved responses. The repaired interpreter scored 10/16, the previous production version 0/16 and the original study version 9/16. [Results, costs and remaining failures](eval/fresh/REPORT.md)

@@ -49,3 +49,5 @@ Review coverage includes two independent SQLite connections, both registration d
 Decision-bound exports, visible selection, separate contributor checks, record-sensitive citations, cold starts, replay cursors, expiry alarms and the benchmark’s independent oracle now have permanent regressions. [Findings and verification](SECOND_ENGINEERING_REVIEW.md)
 
 The December 6 engineering experiment publishes the disjoint-pair inclusion rule, the complete case ledger, counterexamples, before-and-after harness repair and local storage observations. [Experiment and reproduction](../eval/experiment/REPORT.md)
+
+The repaired language path has three retained comparisons. Reproduce the original 56 observations, all 48 responses from the first repair, and all 36 responses from the independent confirmation with `npm run experiment`. The latter also reuses identical recorded responses to isolate the decoder change. [Original](../eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [First repair](../eval/fresh/REPORT.md) · [Released interpreter](../eval/transfer/REPORT.md)

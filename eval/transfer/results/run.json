@@ -1,0 +1,238 @@
+{
+  "study": "workshop-transfer/1",
+  "day": "2026-12-06",
+  "priorAppAttempts": 96,
+  "priorUsage": {
+    "physicalCalls": 96,
+    "estimatedUnpostedNeurons": 2549,
+    "receiptHashes": {
+      "eval/results/hosted-language-2026-12-06.ndjson": "c89372f17e44d06289c3042044eff9cc805ec1134c367afd4c105a356682523f",
+      "eval/results/hosted-language-2026-12-06-extension.ndjson": "f16a4a726dd05bbe911349b0227b66b605e7ffa58a81cd4ee7387c2287f64f6b",
+      "eval/results/hosted-language-2026-12-06-completion.ndjson": "abf95a8ae41e6826a814eeb6ddad4aa14caa53cbcafe1563d1de19332b8b863b",
+      "eval/fresh/results/receipts.ndjson": "a5aa66020e155096a7947f5c7512057fcf86d496de9cb3dc1cf3ce43058f00ec"
+    }
+  },
+  "sourceHashes": {
+    "eval/fresh/collect.mjs": "fcf173ca12f371f6fb41b47eda5ab8e169fc0f4b44dfb7d6501e9abc841c82cf",
+    "eval/fresh/inputs.json": "a0b5eacc630b11baf7cfa7c632176c4b504dcf9f406dc5bb40846e3bb580fd04",
+    "eval/fresh/ledger.mjs": "3512fd1ce766681997634214aaca063574739fe205995cef47d2b42e132b359d",
+    "eval/fresh/protocol.mjs": "3cf94d8ad8a7771856eb9eada9ca7ba655f39787ce93fe48fca33f3325e2962f",
+    "eval/language-context.mjs": "52bb87a9f519a480734a6d34db8785c1b18c6defea8db9891a46cd7f349ac938",
+    "eval/transfer/DESIGN.md": "68f34602e4ab5b197bf343dc2d44946b4ac6b08b5c2131d2ca453b8655d9d41a",
+    "eval/transfer/collect.mjs": "629b458184e85dca5d0f22d446b99211ecd2ad6e0c898fd7a1a3d3b60d0c7e6a",
+    "eval/transfer/expected.json": "1a26417366b20c25db42e599c3bec320657c655eb1202f3d54de09c228a3a15a",
+    "eval/transfer/inputs.json": "eed4e0767470e2b0aec45b3e1a8f8dd2ad4150c2f2dc618a2a1def5403b1cc47",
+    "eval/transfer/protocol.mjs": "92f30224c5a2fe800798927f31a43493af898d5f7f12da60e425a556ff64b3cf",
+    "eval/transfer/replay.mjs": "96dcae97df005ef6db17a11898530c4f4662b85d38dd4e582dc43f0ee25867f6",
+    "eval/transfer/score.mjs": "503a5d5c1e4ed6f338986635084e66a92d41f1266fa2c6dc919037014fe30c06",
+    "packages/semantic-engine/expression.ts": "2cf1ba8fd619fc5f1d89b63d8ac78d57dccf5ddab942da335eb691866bc13876",
+    "packages/semantic-engine/index.ts": "f481f9b1f8cf59d6ce1a224055f428c0547259adbbc8fd017a4cab4d424d757c",
+    "packages/semantic-engine/rule-source.ts": "9aff2c09a003b88d5a1c5ddb835d6b3601cc56537c51644c5bac57697a6af02d",
+    "packages/semantic-engine/types.ts": "c7fd473e807124723e713ac4d4db945991ed694a0202b0028f2979b3aa59b09f",
+    "packages/semantic-engine/validation.ts": "1efe861d24b9490eb4545a02a6c13ac22fc977eb2567cba38ad0f58d17a1dbc6",
+    "server/ai.ts": "3d56e4e9763fa434ae5b70f7dcfed2b50ec074720b02c3b01b980f6d3931a787",
+    "server/commands.ts": "cc136fc6cf5cd4e9bde7d0eeea519caca963703321b40c64e9f1cab71e778d66",
+    "server/grounded-choices.ts": "7ac3d2630148a9b63cbfaa0889ae6dd40f2f41379c4dbb5bea94cdab8ac7674a",
+    "server/http.ts": "107e45f6f236e10e267d91007d8bc8efcbb4db3f758b37f3c69754a00dab0f47",
+    "server/local-store.ts": "3ec3aeda1cb5dae8799a622a37ee16083f6a47c21a5290c42360e4142abb0d9c",
+    "server/local.ts": "dbffbbf211c2b126e97eb21fc45715a235e28f68a6e398c03d4d5782acf9d3be",
+    "server/model.ts": "6e773720174e81320bfed24a9804e38845e92fdd14dfe157ec7152bf141b1bf5",
+    "server/money-request.ts": "51feda52fba6e87ba12b3a7f0b4f00ae66c87ad780431aa9494ea1700496bece",
+    "server/passage-interpretation.ts": "4d6acae5ab699679f0224c34036d2beee98b2e7b9f1b68ca4c57eb05b49bf074",
+    "server/review.ts": "9c349613e5f7711a74db648cc88846cd043448edf5545f67faf4238190d6a35a",
+    "server/store.ts": "83d677eab35839127d542d58e371e56e2911349c19aa675daa941801650b572c",
+    "worker/model-input.ts": "978635262c9b955bee13aa70643898c73c388475509ffa02c641c4ce95889d28"
+  },
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "schedule": [
+    {
+      "id": "t01",
+      "arm": "previous"
+    },
+    {
+      "id": "t01",
+      "arm": "candidate"
+    },
+    {
+      "id": "t02",
+      "arm": "candidate"
+    },
+    {
+      "id": "t02",
+      "arm": "previous"
+    },
+    {
+      "id": "t03",
+      "arm": "previous"
+    },
+    {
+      "id": "t03",
+      "arm": "candidate"
+    },
+    {
+      "id": "t04",
+      "arm": "candidate"
+    },
+    {
+      "id": "t04",
+      "arm": "previous"
+    },
+    {
+      "id": "t05",
+      "arm": "previous"
+    },
+    {
+      "id": "t05",
+      "arm": "candidate"
+    },
+    {
+      "id": "t06",
+      "arm": "candidate"
+    },
+    {
+      "id": "t06",
+      "arm": "previous"
+    },
+    {
+      "id": "t07",
+      "arm": "previous"
+    },
+    {
+      "id": "t07",
+      "arm": "candidate"
+    },
+    {
+      "id": "t08",
+      "arm": "candidate"
+    },
+    {
+      "id": "t08",
+      "arm": "previous"
+    },
+    {
+      "id": "t09",
+      "arm": "previous"
+    },
+    {
+      "id": "t09",
+      "arm": "candidate"
+    },
+    {
+      "id": "t10",
+      "arm": "candidate"
+    },
+    {
+      "id": "t10",
+      "arm": "previous"
+    },
+    {
+      "id": "t11",
+      "arm": "previous"
+    },
+    {
+      "id": "t11",
+      "arm": "candidate"
+    },
+    {
+      "id": "t12",
+      "arm": "candidate"
+    },
+    {
+      "id": "t12",
+      "arm": "previous"
+    },
+    {
+      "id": "t01",
+      "arm": "historical"
+    },
+    {
+      "id": "t02",
+      "arm": "historical"
+    },
+    {
+      "id": "t03",
+      "arm": "historical"
+    },
+    {
+      "id": "t04",
+      "arm": "historical"
+    },
+    {
+      "id": "t05",
+      "arm": "historical"
+    },
+    {
+      "id": "t06",
+      "arm": "historical"
+    },
+    {
+      "id": "t07",
+      "arm": "historical"
+    },
+    {
+      "id": "t08",
+      "arm": "historical"
+    },
+    {
+      "id": "t09",
+      "arm": "historical"
+    },
+    {
+      "id": "t10",
+      "arm": "historical"
+    },
+    {
+      "id": "t11",
+      "arm": "historical"
+    },
+    {
+      "id": "t12",
+      "arm": "historical"
+    }
+  ],
+  "allowance": {
+    "freeNeurons": 10000,
+    "perPhysicalCall": 200,
+    "maximumPhysicalCalls": 40,
+    "freeHeadroom": 300
+  },
+  "budget": {
+    "checkpoints": [
+      {
+        "id": 1,
+        "plan": "Workers Free",
+        "day": "2026-12-06",
+        "checkedAt": "2026-12-06T10:51:38.365Z",
+        "meterUpperBound": 2600,
+        "previousDebits": 0,
+        "unpostedAllowance": 0
+      },
+      {
+        "id": 2,
+        "plan": "Workers Free",
+        "day": "2026-12-06",
+        "checkedAt": "2026-12-06T10:54:44.600Z",
+        "meterUpperBound": 2600,
+        "previousDebits": 12,
+        "unpostedAllowance": 197
+      },
+      {
+        "id": 3,
+        "plan": "Workers Free",
+        "day": "2026-12-06",
+        "checkedAt": "2026-12-06T10:55:21.537Z",
+        "meterUpperBound": 2600,
+        "previousDebits": 24,
+        "unpostedAllowance": 407
+      }
+    ],
+    "physicalDebits": 36,
+    "unresolvedSlots": 0
+  },
+  "receiptCount": 36
+}
