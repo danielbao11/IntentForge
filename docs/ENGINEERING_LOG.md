@@ -1,5 +1,11 @@
 # Engineering log
 
+### December 6 · Why the interpreter asked for a price it already had
+
+The original five failures contained the correct price in the model response. The server could reject the number when a request mentioned a past quote or an invoice, or when the quoted instruction and amount came from different sources. A first repair recovered all five examples, then tied the prior decoder at 2/36 actionable prices in a new test. Both the gain and the loss from that repair are archived. [First study](../eval/pricing/REPORT.md)
+
+Revision 13 checks the role of the amount in its cited passage and whether the request actually asks to change the future paid ticket price. On another 72 frozen cases the model supplied the exact amount for all 48 actionable requests. The revised server produced 36 correct, cited proposals. Its predecessor produced three from the same replies. The $22.66 handout case regressed when the organizer also mentioned a $154 supplies invoice. All 12 actionable misses and seven missed unsupported classifications remain in the public ledger. [Confirmation](../eval/price-confirmation/REPORT.md)
+
 ### December 6 · Price grounding, dropdowns and existing controls
 
 Revision 10 missed three known requests despite returning the right prospective price and dropdown choices in two raw replies. Revision 11 recovered all three on the original bytes. The separate 40-request test exposed the limit of that repair. The decoder accepted the new Press size dropdown and correctly explained two unsupported form changes, yet it missed the exact $7.50 on a new booking request. Both versions scored 13/16 on the broader workflow cases. The study records every failed output and keeps the earlier measurements intact. [Cases, changes and evidence](../eval/generalization/REPORT.md)

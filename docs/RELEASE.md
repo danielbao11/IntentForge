@@ -1,5 +1,13 @@
 # Release checklist
 
+## Released interpreter v13
+
+At 12:55 UTC on December 6, 2026, Cloudflare routed 100% of the existing public Worker to version `76119b2a-bf39-40dc-9b63-29ae387caf64`. The Workers Free deployment retained its existing SQLite objects, native AI binding and ordinary workshop budget. An existing room kept both $25 registration quotes and the optional answer “Advanced” at revision 2. [Public workshop](https://intentforge.danielb292749.workers.dev/)
+
+A separate fictional workshop contained a $25 registration created before deployment. A structured $32.08 proposal went through preview, explicit replacement of the earlier price decision, approval and apply. Its next registration received $32.08 and the earlier quote remained $25. The first inference check supplied an empty source selection and received HTTP 422 before dispatch. With the workshop brief selected, the public route returned HTTP 429 `quota_exhausted` and recorded zero physical attempts. The 60 first-study and 72 confirmation responses were collected on the same verified Free account through a separately capped research runner. Additional cost was $0. [First study](../eval/pricing/REPORT.md) · [Confirmation](../eval/price-confirmation/REPORT.md)
+
+Local verification passed 171 tests and 29 Chromium workflows. The SQLite Worker test reproduced the combined $50 shortfall and rejected the stale approval after four $25 registrations changed a modeled $6 surplus to a $2 shortfall. The offline command reproduces both price studies alongside all earlier evaluations. [Traceability](TRACEABILITY.md)
+
 ## Released interpreter v11
 
 At 11:31 UTC on December 6, 2026, Cloudflare routed 100% of the public Worker to version `3a8a7290-b2dc-47d6-8bb8-6b94a201c2a5`. A read of an existing room confirmed interpreter revision 11, head 2, two original $25 quotes, and the saved optional answer “Advanced”. The release used the ordinary public AI limits and the existing SQLite Durable Objects. A separate private study used 40 calls on the verified Workers Free account. The deployment and checks incurred zero additional cost. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Research results](../eval/generalization/REPORT.md)

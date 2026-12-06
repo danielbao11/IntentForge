@@ -191,6 +191,47 @@ assert.deepEqual(
   read(file("pricing-regression.json")),
   read(pricing("regression.json")),
 );
+const confirmation = (name) =>
+  join(repo, "eval/price-confirmation/results", name);
+const finalRun = read(confirmation("run.json"));
+for (const study of ["pricing", "price-confirmation"]) {
+  run("eval/pricing/diagnose.mjs", [study], study + "-diagnosis.json");
+  assert.deepEqual(
+    read(file(study + "-diagnosis.json")),
+    read(join(repo, "eval", study, "results/diagnosis.json")),
+  );
+}
+assert.equal(
+  sha(confirmation("receipts.ndjson")),
+  "e801076f5621abe4d8755338c51fe10aeba57c35e13ba2c34511146c1df1b0cb",
+  "Confirmation receipts changed",
+);
+for (const name of [
+  "DESIGN.md",
+  "inputs.json",
+  "expected.json",
+  "protocol.mjs",
+  "score.mjs",
+]) {
+  const path = "eval/price-confirmation/" + name;
+  assert.equal(sha(join(repo, path)), finalRun.sourceHashes[path], path);
+}
+run(
+  "eval/price-confirmation/score.mjs",
+  [confirmation("receipts.ndjson"), confirmation("run.json")],
+  "price-confirmation.json",
+);
+const confirmationScores = read(file("price-confirmation.json"));
+assert.deepEqual(confirmationScores, read(confirmation("scores.json")));
+run(
+  "eval/pricing/regression.mjs",
+  ["--revision=13"],
+  "confirmation-regression.json",
+);
+assert.deepEqual(
+  read(file("confirmation-regression.json")),
+  read(confirmation("regression.json")),
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -260,6 +301,7 @@ const provenance = {
   transferReceiptSha256: sha(transfer("receipts.ndjson")),
   generalizationReceiptSha256: sha(generalization("receipts.ndjson")),
   pricingReceiptSha256: sha(pricing("receipts.ndjson")),
+  priceConfirmationReceiptSha256: sha(confirmation("receipts.ndjson")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -315,4 +357,11 @@ console.log(
   priceScores.arms.candidate.correctProposals,
   "of",
   priceScores.arms.candidate.requestedProposals,
+);
+console.log(
+  "Pricing confirmation: exact amounts (v11, v13) on scheduled actionable requests",
+  confirmationScores.arms.previous.correctProposals,
+  confirmationScores.arms.candidate.correctProposals,
+  "of",
+  confirmationScores.arms.candidate.requestedProposals,
 );

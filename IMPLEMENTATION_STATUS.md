@@ -1,5 +1,11 @@
 # Implementation status
 
+## Released interpreter v13 · December 6, 2026
+
+Revision 13 produced the exact price and a supporting quotation for 36/48 new actionable pricing requests, up from 3/48 for revision 11. It still requested clarification on twelve, including one previously successful handout lookup. On 128 previously disclosed requests it retained every revision 11 success and recovered the five original pricing misses. The first repair tied the original decoder at 2/36 in its own fresh study. Both studies and the original observations replay offline. [72-request confirmation](eval/price-confirmation/REPORT.md) · [First repair](eval/pricing/REPORT.md)
+
+Cloudflare serves revision 13 on the existing Workers Free deployment. A fictional attendee kept a $25 quote through the rollout and a subsequent booking received the approved $32.08 price. The public inference guard refused the post-deployment request before dispatch. The 132 real study responses came through the separate free research path. [Release checks](docs/RELEASE.md)
+
 ## Released interpreter v11 · December 6, 2026
 
 All three disclosed misses are fixed on replay of their original replies. On 40 new requests v11 matched 24, up from 21 for v10 using the same real responses. Both missed 16, including every actionable prospective-price request. All prior observations still reproduce. The public Worker serves revision 11 and retained the existing test room's quoted prices and saved form answer. [Study and reproduction](eval/generalization/REPORT.md) · [Release record](docs/RELEASE.md)

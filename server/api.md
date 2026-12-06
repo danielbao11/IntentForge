@@ -99,6 +99,14 @@ Revision 10 uses the same first-call model instructions as revision 9. A count r
 
 A projected future ticket price can coexist with an instruction to preserve earlier quotes. A request to rewrite a confirmed registration’s quote remains outside the interpreter’s scope. A well-formed but ungrounded quantity can produce a focused clarification. A field envelope is accepted only when it contains the exact optional dropdown shape, with every label and choice still subject to the usual source checks. All three public result variants still require a reserved model call.
 
+### Ticket prices in workshop-interpreter/12
+
+For a supported absolute price change, the decoder identifies the operative instruction, its exact amount in integer cents, and the passage that supports it. It can distinguish a prior quote or an administrative note from a new instruction. For a lookup it can match a selected source by title, identifier, or an unambiguous reference and inspect the rate it actually states. The model must identify the matching price and supporting passage. Ambiguous targets, conflicting rates, uncertain conditions, and demands to rewrite existing records can require clarification or an unsupported response. The organizer reviews a proposal and authorizes any replacement of the accepted price decision. Registration records retain their quoted prices. [Implementation](ticket-price.ts) · [Regression cases](../tests/server-passage-interpretation.test.ts) · [Pricing study](../eval/pricing/REPORT.md)
+
+### Ticket prices in workshop-interpreter/13
+
+The server checks what role each quoted amount plays in the contributor's request. A proposed price must match the one applicable amount for a future paid ticket and cite its immutable passage. A background expense or a prior ticket quote can coexist with the new rate. A model's extra expense edit can be dropped only when its cited amount describes money already spent. Asking what a ticket costs, proposing a conditional rate, and authorizing a new price are distinct outcomes. A supported price proposal still passes through preview, approval and application. [Price interpretation](price-intent.ts) · [Independent confirmation](../eval/price-confirmation/REPORT.md)
+
 ## Local verification
 
 Run the Node room suite from the repository root.

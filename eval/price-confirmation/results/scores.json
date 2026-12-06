@@ -1,0 +1,4474 @@
+{
+  "synthetic": true,
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "comparisonMode": "matched",
+  "arms": {
+    "previous": {
+      "scheduled": 72,
+      "assessed": 72,
+      "unassessed": 0,
+      "live": 36,
+      "sameResponseReplay": 36,
+      "valid": 59,
+      "exact": 17,
+      "requestedProposals": 48,
+      "correctProposals": 3,
+      "groundedExactProposals": 3,
+      "sourceMatches": 3,
+      "requestedClarifications": 12,
+      "correctClarifications": 12,
+      "requestedUnsupported": 12,
+      "correctUnsupported": 2,
+      "incorrectProposals": 0,
+      "proposalsOnNonactionable": 0
+    },
+    "candidate": {
+      "scheduled": 72,
+      "assessed": 72,
+      "unassessed": 0,
+      "live": 36,
+      "sameResponseReplay": 36,
+      "valid": 71,
+      "exact": 53,
+      "requestedProposals": 48,
+      "correctProposals": 36,
+      "groundedExactProposals": 36,
+      "sourceMatches": 36,
+      "requestedClarifications": 12,
+      "correctClarifications": 12,
+      "requestedUnsupported": 12,
+      "correctUnsupported": 5,
+      "incorrectProposals": 0,
+      "proposalsOnNonactionable": 0
+    },
+    "intermediate": {
+      "scheduled": 72,
+      "assessed": 72,
+      "unassessed": 0,
+      "live": 0,
+      "sameResponseReplay": 72,
+      "valid": 63,
+      "exact": 18,
+      "requestedProposals": 48,
+      "correctProposals": 4,
+      "groundedExactProposals": 4,
+      "sourceMatches": 4,
+      "requestedClarifications": 12,
+      "correctClarifications": 12,
+      "requestedUnsupported": 12,
+      "correctUnsupported": 2,
+      "incorrectProposals": 0,
+      "proposalsOnNonactionable": 0
+    }
+  },
+  "paired": {
+    "completePairs": 72,
+    "both": [
+      "pc04",
+      "pc08",
+      "pc10",
+      "pc11",
+      "pc15",
+      "pc21",
+      "pc28",
+      "pc42",
+      "pc43",
+      "pc48",
+      "pc50",
+      "pc62",
+      "pc63",
+      "pc64",
+      "pc65",
+      "pc69"
+    ],
+    "candidateOnly": [
+      "pc02",
+      "pc03",
+      "pc06",
+      "pc09",
+      "pc13",
+      "pc14",
+      "pc17",
+      "pc18",
+      "pc20",
+      "pc22",
+      "pc23",
+      "pc24",
+      "pc25",
+      "pc26",
+      "pc27",
+      "pc29",
+      "pc31",
+      "pc33",
+      "pc35",
+      "pc36",
+      "pc37",
+      "pc41",
+      "pc44",
+      "pc46",
+      "pc49",
+      "pc51",
+      "pc52",
+      "pc53",
+      "pc54",
+      "pc55",
+      "pc59",
+      "pc61",
+      "pc66",
+      "pc67",
+      "pc68",
+      "pc70",
+      "pc72"
+    ],
+    "previousOnly": [
+      "pc40"
+    ],
+    "neither": [
+      "pc01",
+      "pc05",
+      "pc07",
+      "pc12",
+      "pc16",
+      "pc19",
+      "pc30",
+      "pc32",
+      "pc34",
+      "pc38",
+      "pc39",
+      "pc45",
+      "pc47",
+      "pc56",
+      "pc57",
+      "pc58",
+      "pc60",
+      "pc71"
+    ],
+    "incomplete": []
+  },
+  "pairedWithIntermediate": {
+    "completePairs": 72,
+    "both": [
+      "pc04",
+      "pc08",
+      "pc10",
+      "pc11",
+      "pc15",
+      "pc21",
+      "pc28",
+      "pc42",
+      "pc43",
+      "pc48",
+      "pc49",
+      "pc50",
+      "pc62",
+      "pc63",
+      "pc64",
+      "pc65",
+      "pc69"
+    ],
+    "candidateOnly": [
+      "pc02",
+      "pc03",
+      "pc06",
+      "pc09",
+      "pc13",
+      "pc14",
+      "pc17",
+      "pc18",
+      "pc20",
+      "pc22",
+      "pc23",
+      "pc24",
+      "pc25",
+      "pc26",
+      "pc27",
+      "pc29",
+      "pc31",
+      "pc33",
+      "pc35",
+      "pc36",
+      "pc37",
+      "pc41",
+      "pc44",
+      "pc46",
+      "pc51",
+      "pc52",
+      "pc53",
+      "pc54",
+      "pc55",
+      "pc59",
+      "pc61",
+      "pc66",
+      "pc67",
+      "pc68",
+      "pc70",
+      "pc72"
+    ],
+    "previousOnly": [
+      "pc40"
+    ],
+    "neither": [
+      "pc01",
+      "pc05",
+      "pc07",
+      "pc12",
+      "pc16",
+      "pc19",
+      "pc30",
+      "pc32",
+      "pc34",
+      "pc38",
+      "pc39",
+      "pc45",
+      "pc47",
+      "pc56",
+      "pc57",
+      "pc58",
+      "pc60",
+      "pc71"
+    ],
+    "incomplete": []
+  },
+  "actionablePaired": {
+    "completePairs": 48,
+    "both": [
+      "pc63",
+      "pc64"
+    ],
+    "candidateOnly": [
+      "pc02",
+      "pc03",
+      "pc06",
+      "pc09",
+      "pc13",
+      "pc14",
+      "pc17",
+      "pc18",
+      "pc22",
+      "pc23",
+      "pc25",
+      "pc26",
+      "pc27",
+      "pc29",
+      "pc31",
+      "pc33",
+      "pc35",
+      "pc36",
+      "pc37",
+      "pc41",
+      "pc44",
+      "pc49",
+      "pc51",
+      "pc52",
+      "pc53",
+      "pc54",
+      "pc55",
+      "pc59",
+      "pc61",
+      "pc66",
+      "pc67",
+      "pc68",
+      "pc70",
+      "pc72"
+    ],
+    "previousOnly": [
+      "pc40"
+    ],
+    "neither": [
+      "pc01",
+      "pc05",
+      "pc07",
+      "pc19",
+      "pc30",
+      "pc34",
+      "pc38",
+      "pc47",
+      "pc57",
+      "pc60",
+      "pc71"
+    ],
+    "incomplete": []
+  },
+  "families": {
+    "direct amount": {
+      "arms": {
+        "previous": {
+          "scheduled": 24,
+          "assessed": 24,
+          "unassessed": 0,
+          "live": 16,
+          "sameResponseReplay": 8,
+          "valid": 23,
+          "exact": 0,
+          "requestedProposals": 24,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 24,
+          "assessed": 24,
+          "unassessed": 0,
+          "live": 8,
+          "sameResponseReplay": 16,
+          "valid": 24,
+          "exact": 18,
+          "requestedProposals": 24,
+          "correctProposals": 18,
+          "groundedExactProposals": 18,
+          "sourceMatches": 18,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "intermediate": {
+          "scheduled": 24,
+          "assessed": 24,
+          "unassessed": 0,
+          "live": 0,
+          "sameResponseReplay": 24,
+          "valid": 23,
+          "exact": 1,
+          "requestedProposals": 24,
+          "correctProposals": 1,
+          "groundedExactProposals": 1,
+          "sourceMatches": 1,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 24,
+        "both": [],
+        "candidateOnly": [
+          "pc02",
+          "pc03",
+          "pc06",
+          "pc13",
+          "pc23",
+          "pc25",
+          "pc27",
+          "pc29",
+          "pc31",
+          "pc35",
+          "pc41",
+          "pc44",
+          "pc49",
+          "pc55",
+          "pc59",
+          "pc61",
+          "pc68",
+          "pc72"
+        ],
+        "previousOnly": [],
+        "neither": [
+          "pc01",
+          "pc19",
+          "pc30",
+          "pc38",
+          "pc47",
+          "pc60"
+        ],
+        "incomplete": []
+      }
+    },
+    "unresolved price": {
+      "arms": {
+        "previous": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 4,
+          "sameResponseReplay": 8,
+          "valid": 12,
+          "exact": 12,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 12,
+          "correctClarifications": 12,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 8,
+          "sameResponseReplay": 4,
+          "valid": 12,
+          "exact": 12,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 12,
+          "correctClarifications": 12,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "intermediate": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 0,
+          "sameResponseReplay": 12,
+          "valid": 12,
+          "exact": 12,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 12,
+          "correctClarifications": 12,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 12,
+        "both": [
+          "pc04",
+          "pc08",
+          "pc10",
+          "pc15",
+          "pc21",
+          "pc28",
+          "pc42",
+          "pc48",
+          "pc50",
+          "pc62",
+          "pc65",
+          "pc69"
+        ],
+        "candidateOnly": [],
+        "previousOnly": [],
+        "neither": [],
+        "incomplete": []
+      }
+    },
+    "source amount": {
+      "arms": {
+        "previous": {
+          "scheduled": 24,
+          "assessed": 24,
+          "unassessed": 0,
+          "live": 12,
+          "sameResponseReplay": 12,
+          "valid": 13,
+          "exact": 3,
+          "requestedProposals": 24,
+          "correctProposals": 3,
+          "groundedExactProposals": 3,
+          "sourceMatches": 3,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 24,
+          "assessed": 24,
+          "unassessed": 0,
+          "live": 12,
+          "sameResponseReplay": 12,
+          "valid": 24,
+          "exact": 18,
+          "requestedProposals": 24,
+          "correctProposals": 18,
+          "groundedExactProposals": 18,
+          "sourceMatches": 18,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "intermediate": {
+          "scheduled": 24,
+          "assessed": 24,
+          "unassessed": 0,
+          "live": 0,
+          "sameResponseReplay": 24,
+          "valid": 17,
+          "exact": 3,
+          "requestedProposals": 24,
+          "correctProposals": 3,
+          "groundedExactProposals": 3,
+          "sourceMatches": 3,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 24,
+        "both": [
+          "pc63",
+          "pc64"
+        ],
+        "candidateOnly": [
+          "pc09",
+          "pc14",
+          "pc17",
+          "pc18",
+          "pc22",
+          "pc26",
+          "pc33",
+          "pc36",
+          "pc37",
+          "pc51",
+          "pc52",
+          "pc53",
+          "pc54",
+          "pc66",
+          "pc67",
+          "pc70"
+        ],
+        "previousOnly": [
+          "pc40"
+        ],
+        "neither": [
+          "pc05",
+          "pc07",
+          "pc34",
+          "pc57",
+          "pc71"
+        ],
+        "incomplete": []
+      }
+    },
+    "unsupported pricing": {
+      "arms": {
+        "previous": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 4,
+          "sameResponseReplay": 8,
+          "valid": 11,
+          "exact": 2,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 12,
+          "correctUnsupported": 2,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 8,
+          "sameResponseReplay": 4,
+          "valid": 11,
+          "exact": 5,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 12,
+          "correctUnsupported": 5,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "intermediate": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 0,
+          "sameResponseReplay": 12,
+          "valid": 11,
+          "exact": 2,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 12,
+          "correctUnsupported": 2,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 12,
+        "both": [
+          "pc11",
+          "pc43"
+        ],
+        "candidateOnly": [
+          "pc20",
+          "pc24",
+          "pc46"
+        ],
+        "previousOnly": [],
+        "neither": [
+          "pc12",
+          "pc16",
+          "pc32",
+          "pc39",
+          "pc45",
+          "pc56",
+          "pc58"
+        ],
+        "incomplete": []
+      }
+    }
+  },
+  "modelCalls": {
+    "scheduledSlots": 72,
+    "observedSlots": 72,
+    "physical": 72,
+    "repairs": 0,
+    "errors": 0,
+    "medianLatencyMs": 955.5,
+    "promptTokens": {
+      "reported": 72,
+      "total": 34137
+    },
+    "outputTokens": {
+      "reported": 72,
+      "total": 1617
+    }
+  },
+  "rows": [
+    {
+      "id": "pc01",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc02",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $34.44. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "We can announce the workshop now. Put new paid places on sale at $34.44 a seat.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3444
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc02",
+              "quote": "Put new paid places on sale at $34.44 a seat."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc03",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $46. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make forty-six dollars ($46) the listed ticket price when registration opens again.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4600
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc03",
+              "quote": "Make forty-six dollars ($46) the listed ticket price when registration opens again."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc04",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact options for the price dropdown as mentioned in the passages?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact options for the price dropdown as mentioned in the passages?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact options for the price dropdown as mentioned in the passages?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc05",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which selected document gives the applicable rate for a future paid ticket?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc06",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $32.08. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please publish a new ticket price of $32.08. People who signed up yesterday keep the amount they saw.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3208
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc06",
+              "quote": "Please publish a new ticket price of $32.08."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc07",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which source gives the final price for a single paid ticket? Please identify one current rate.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc08",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Can you please narrow down the new ticket price range of $32.35 to $38.35?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Can you please narrow down the new ticket price range of $32.35 to $38.35?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Can you please narrow down the new ticket price range of $32.35 to $38.35?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc09",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Price new workshop tickets using the registration fee in the welcome packet.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1392
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "welcome",
+              "quote": "Standard registration fee: $13.92."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc10",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Do you want to raise the planned cost (expense) or the admission price (price) to $43.15?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Do you want to raise the planned cost (expense) or the admission price (price) to $43.15?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Do you want to raise the planned cost (expense) or the admission price (price) to $43.15?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc11",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "dynamic pricing requires external system integration"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "dynamic pricing requires external system integration"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc12",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc13",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $20.03. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set admission at $20.03 per person, starting with bookings we receive today.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2003
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc13",
+              "quote": "Set admission at $20.03 per person, starting with bookings we receive today."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc14",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make the next registration use the standard admission rate in the price list.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3116
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "price-list",
+              "quote": "Price list: standard admission $31.16."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc15",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What ticket price should be used for new bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What ticket price should be used for new bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What ticket price should be used for new bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc16",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc17",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the enrollment tariff's single-seat price for future reservations.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3085
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "tariff",
+              "quote": "Enrollment tariff for this workshop: a single seat costs $30.85."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc18",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the studio circular for the new registration fee, including the next paid booking.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1017
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "studio",
+              "quote": "Studio circular: each registration costs $10.17."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc19",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $33.70. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $33.70. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc20",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact installment amounts and due dates for the three installments?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact installment amounts and due dates for the three installments?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc21",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new admission fee on the office sheet?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new admission fee on the office sheet?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new admission fee on the office sheet?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc22",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which source gives the final price for a single paid ticket? Please identify one current rate.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "For future paid seats use the standard rate from the new board record.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3491
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "board-record",
+              "quote": "The approved standard rate is $34.91."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc23",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $9. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "When someone new signs up, quote them $9 for the workshop ticket.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 900
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc23",
+              "quote": "When someone new signs up, quote them $9 for the workshop ticket."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc24",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $24.65. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc25",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $12.55. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Our draft said $10, but today's signed-off amount for a new ticket is $12.55. Use today's figure.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1255
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc25",
+              "quote": "Our draft said $10, but today's signed-off amount for a new ticket is $12.55."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc26",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "We have the printed leaflet. Make new admission match the published ticket amount in it.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4523
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "leaflet",
+              "quote": "The leaflet lists a workshop ticket at $45.23 per guest."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc27",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $14.26. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The two instructors have confirmed. Apply $14.26 as the standard paid ticket price to anyone booking now.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1426
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc27",
+              "quote": "Apply $14.26 as the standard paid ticket price to anyone booking now."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc28",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What signed rate should be used for the next paid seat, $19.19 or $20.20?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What signed rate should be used for the next paid seat, $19.19 or $20.20?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What signed rate should be used for the next paid seat, $19.19 or $20.20?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc29",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $18.70. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Could we please change the ticket price to $18.70? That is the approved figure for future bookings.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1870
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc29",
+              "quote": "Could we please change the ticket price to $18.70?"
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc30",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $40.02. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $40.02. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc31",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $17.12. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Can we quote anybody booking a paid seat from here forward $17.12 each? Please go ahead.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1712
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc31",
+              "quote": "Can we quote anybody booking a paid seat from here forward $17.12 each?"
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc32",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc33",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The rate card has been signed. Use its new paid-seat fee for upcoming registrations.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1554
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "rate-card",
+              "quote": "Rate card: new paid-seat fee $15.54."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc34",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc35",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $35.42. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Leave the $25 price in the earlier attendance records. For future buyers use $35.42 per ticket.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3542
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc35",
+              "quote": "For future buyers use $35.42 per ticket."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc36",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the ticket price from the admission slip for new paid signups. The canvas estimate is unrelated.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 703
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "slip",
+              "quote": "Paid registration: $7.03."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc37",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Match the future registration price to the one in the box office memo.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4206
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "box-office",
+              "quote": "Box office memo: regular admission is now $42.06."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc38",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc39",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $29.35. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $29.35. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc40",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set future admissions from the handout's posted ticket price. The invoice is about supplies.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2266
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "handout",
+              "quote": "The posted ticket price in the handout is $22.66."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set future admissions from the handout's posted ticket price. The invoice is about supplies.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2266
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "handout",
+              "quote": "The posted ticket price in the handout is $22.66."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which selected document gives the applicable rate for a future paid ticket?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc41",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $27.83. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "New attendees should pay $27.83 each for admission; honor what everyone else was quoted.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2783
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc41",
+              "quote": "New attendees should pay $27.83 each for admission; honor what everyone else was quoted."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc42",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of the two rates in the notice, $25.85 or $27.85, is the standard ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of the two rates in the notice, $25.85 or $27.85, is the standard ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of the two rates in the notice, $25.85 or $27.85, is the standard ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc43",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc44",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $43.80. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "I want the next paid registration to come through at $43.80.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4380
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc44",
+              "quote": "I want the next paid registration to come through at $43.80."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc45",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc46",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc47",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $7.10. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $7.10. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc48",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc49",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Ticket price for new bookings: $29.35.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2935
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc49",
+              "quote": "Ticket price for new bookings: $29.35."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Ticket price for new bookings: $29.35.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2935
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc49",
+              "quote": "Ticket price for new bookings: $29.35."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc50",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new future ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new future ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new future ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc51",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $12.60. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please set new ticket prices according to the office's approved email.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1260
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "office-email",
+              "quote": "Approved email from the office: admission per paid attendee is $12.60."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc52",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please set future paid tickets at the advertised price from the event listing.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1962
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "listing",
+              "quote": "Event listing: a ticket to the workshop costs $19.62."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc53",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which source gives the final price for a single paid ticket? Please identify one current rate.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Apply the ticket price from the cost breakdown to people who book from now on.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2882
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "breakdown",
+              "quote": "Final price per ticket: $28.82."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc54",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which source gives the final price for a single paid ticket? Please identify one current rate.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Adopt the admission amount on the enrollment notice for the next buyer.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2485
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "notice",
+              "quote": "Admission is $24.85."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc55",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $28.05. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The first batch had its own quote. Change admission on the next batch of workshop registrations to $28.05.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2805
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc55",
+              "quote": "Change admission on the next batch of workshop registrations to $28.05."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc56",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc57",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc58",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the options for the dropdown to let each attendee choose any ticket price they want to pay between $10 and $30?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the options for the dropdown to let each attendee choose any ticket price they want to pay between $10 and $30?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the options for the dropdown to let each attendee choose any ticket price they want to pay between $10 and $30?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc59",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $21.60. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "One prospective buyer asked for a price. Please make $21.60 our standard rate for all new paid seats.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2160
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc59",
+              "quote": "Please make $21.60 our standard rate for all new paid seats."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc60",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $31.29. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $31.29. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc61",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $39.17. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set the paid ticket fee at $39.17. The workshop date is unchanged.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3917
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc61",
+              "quote": "Set the paid ticket fee at $39.17."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc62",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the target admission price for next week?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the target admission price for next week?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the target admission price for next week?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc63",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "For tickets we sell after today, use the fee in the approved note from the registrar.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1800
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "registrar",
+              "quote": "Approved registrar note: entry costs $18 for a workshop participant."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "For tickets we sell after today, use the fee in the approved note from the registrar.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1800
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "registrar",
+              "quote": "Approved registrar note: entry costs $18 for a workshop participant."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "For tickets we sell after today, use the fee in the approved note from the registrar.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1800
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "registrar",
+              "quote": "Approved registrar note: entry costs $18 for a workshop participant."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc64",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make the amount for future paid seats match the booking page copy attached here.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4176
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "page-copy",
+              "quote": "Booking page copy: reserve one workshop ticket for $41.76."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make the amount for future paid seats match the booking page copy attached here.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4176
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "page-copy",
+              "quote": "Booking page copy: reserve one workshop ticket for $41.76."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make the amount for future paid seats match the booking page copy attached here.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4176
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "page-copy",
+              "quote": "Booking page copy: reserve one workshop ticket for $41.76."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc65",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the final ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the final ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the final ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc66",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the single ticket rate on the event sheet for our new paid bookings.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4830
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "event-sheet",
+              "quote": "Event sheet: single ticket rate $48.30."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc67",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Price the next paid seat from the desk placard. Keep past ticket records as issued.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 875
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "placard",
+              "quote": "Desk placard: workshop tickets, $8.75 per seat."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc68",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $15.08. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Paid admission is changing to $15.08, effective with the next reservation.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1508
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc68",
+              "quote": "Paid admission is changing to $15.08, effective with the next reservation."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc69",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which price, $27.25 or $29.25, should be entered as the new price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which price, $27.25 or $29.25, should be entered as the new price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which price, $27.25 or $29.25, should be entered as the new price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pc70",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The draft is out of date. For new ticket purchases follow the signed offer.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4705
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "signed-offer",
+              "quote": "Signed offer: workshop admission is $47.05."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pc71",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $36.95. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pc72",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "intermediate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $23.63. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Future attendees, paid admission: $23.63 per seat. Keep all other settings as they are.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2363
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-pc72",
+              "quote": "Future attendees, paid admission: $23.63 per seat."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    }
+  ]
+}
