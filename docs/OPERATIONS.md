@@ -40,7 +40,7 @@ Use Node 24, authenticate Wrangler to the intended Free account, then install th
 
    Open **Propose change → Live AI** in a fresh room and request twelve free places against the access request source. Review the stored pending proposal, source quotation, and $50 preview. Check the unchanged accepted head. Capture only the model ID, physical attempt count, observed result, latency, token usage if supplied, and app budget reservation. Keep room and session capabilities private. Each attempt, including a structure repair, consumes its own reservation.
 
-3. To reproduce the optional paired evaluation, follow the separate collector instructions. The fixed evaluator admits at most four physical attempts per UTC day within the shared production allowances. Four observed attempts ran on December 2 and four more on December 4, 2026, Pacific time. You can rescore all eight attempts offline from the cumulative trial file. [Live trial instructions and results](../eval/LIVE.md)
+3. For the paired evaluation, run the credential-free experiment to rescore published observations. The private collector normally gets four physical attempts per UTC day. On December 6, 2026 UTC only, an operator explicitly authorized it to use the remaining shared global allowance. The dated binding, the plan checked by the collector, and the existing quota records enforce that boundary. The UTC rollover restores the ordinary allowance. [Live collection and measured results](../eval/LIVE.md)
 
 4. To operate the room service with AI disabled again, regenerate and redeploy the storage-only configuration. Existing room data uses the same Durable Object bindings. The hosted checker and structured editing remain available independently of inference.
 

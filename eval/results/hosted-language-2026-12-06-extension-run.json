@@ -1,0 +1,72 @@
+{
+  "cohort": "2026-12-06 UTC, expanded private operator allowance",
+  "syntheticRequests": true,
+  "providerResponses": "live",
+  "workerVersion": "278d1156-4bb8-40d7-9bc9-717c554837c9",
+  "workerTrafficPercent": 100,
+  "deployedAt": "2026-12-06T09:57:04.977867Z",
+  "operatorCheckoutHead": "0c9809e3842f10ca9be805514c8824554f16563e",
+  "node": "v24.22.1",
+  "wrangler": "4.92.0",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "promptRevision": "workshop-interpreter/2",
+  "temperature": 0,
+  "maxOutputTokens": 512,
+  "responseFormat": "json_object",
+  "manifestFingerprint": "75132e136c49d38715070065592a253038f54a4ec26cc29340ad4bedf785982c",
+  "planCheckedBeforeDispatch": "Workers Free, current plan",
+  "accountNeuronsUsedBeforeDispatch": 84.92,
+  "accountDailyFreeAllowance": 10000,
+  "previousAttemptsInSameEvaluatorUtcBucket": 4,
+  "privateEvaluatorBudget": {
+    "revision": "frozen-budget/1",
+    "elevatedUtcDay": "2026-12-06",
+    "globalAttempts": 30,
+    "globalEstimatedNeurons": 6000,
+    "roomAttempts": 30,
+    "sessionAttempts": 30,
+    "estimatedNeuronsPerAttempt": 200
+  },
+  "ordinaryBudget": {
+    "revision": "frozen-budget/1",
+    "elevatedUtcDay": null,
+    "globalAttempts": 30,
+    "globalEstimatedNeurons": 6000,
+    "roomAttempts": 8,
+    "sessionAttempts": 4,
+    "estimatedNeuronsPerAttempt": 200
+  },
+  "attemptedSlots": 26,
+  "physicalAttempts": 26,
+  "reservedEstimatePerAttempt": 200,
+  "totalReservedEstimate": 5200,
+  "lastProviderReceiptAt": "2026-12-06T09:58:28.932Z",
+  "firstUnrunSlot": {
+    "id": "hold-07",
+    "arm": "shared-brief",
+    "time": "2026-12-06T09:58:29.294Z",
+    "code": "quota_exhausted",
+    "physicalAttempts": 0
+  },
+  "sourceSha256": {
+    "eval/cases/interpretation.json": "90f8e8d14bf7883f8b842f8ef3f6593e79d31d092aaba012e56fdb076a44c152",
+    "eval/results/hosted-language-through-2026-12-05.ndjson": "57735aea2052d160d264fdfbb6ef3489158abae892655afaf0f1378c2294abb3",
+    "eval/results/hosted-language-2026-12-06.ndjson": "c89372f17e44d06289c3042044eff9cc805ec1134c367afd4c105a356682523f",
+    "eval/results/hosted-language-2026-12-06-extension.ndjson": "f16a4a726dd05bbe911349b0227b66b605e7ffa58a81cd4ee7387c2287f64f6b",
+    "package-lock.json": "a1b3307fddb760af80499eb5383fa38430106ece845c6e05f5ee9b42964646f9",
+    "worker/frozen-evaluation.ts": "10dc193bb69acf6a7f780494d8ec4390a9eb278fbb21cdc121f2f61866f7e315",
+    "worker/frozen-budget.ts": "77ac20e428435c23b42b63f01645a95edd71753f6e9ee3e4c7d27fd921529ec0",
+    "worker/index.ts": "d98cef91ca86c4d78b696288e3372f7f6f4437b4f8a98962d61a2f505856b135",
+    "server/ai.ts": "f1f119ac91b4c8d9338b73ebfef7b9c770d3e71c5f67b430be80781fa1651f0c",
+    "eval/language-context.mjs": "52bb87a9f519a480734a6d34db8785c1b18c6defea8db9891a46cd7f349ac938",
+    "scripts/live-language.mjs": "c5b0922e0307a8686c10ebc441dfa147e6877560f2ddbbee076bdfad09095124",
+    "worker/model-input.ts": "978635262c9b955bee13aa70643898c73c388475509ffa02c641c4ce95889d28",
+    "server/store.ts": "4b67589c76995c2a603ee51371471cc4527db1fac6c67efd5749733767f141b0"
+  },
+  "postRunAccountMeter": {
+    "observedAtUtcMinute": "2026-12-06T10:00Z",
+    "neuronsUsedToday": 663.05,
+    "dailyAllowance": 10000,
+    "scope": "Account-wide daily meter, reported with delay. Per-request neuron attribution unavailable."
+  }
+}

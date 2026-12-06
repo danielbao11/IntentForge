@@ -7,6 +7,10 @@ import { tmpdir } from "node:os";
 import { createApp, type Options } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import { reserveAttempt } from "../server/store.ts";
+import {
+  frozenAllowanceDay,
+  reserveFrozenAttempt,
+} from "../worker/frozen-budget.ts";
 import { acceptedRuleSource, type Room } from "../web/src/types.ts";
 
 import {
@@ -1066,4 +1070,65 @@ test("concurrent cold starts of the same fresh SQLite file persist every distinc
   } finally {
     reopened.close();
   }
+});
+
+test("a full shared inference budget still allows a structured field change and registration", async (context) => {
+  const gate = createLocalStore();
+  context.after(() => gate.close());
+  const now = Date.parse(frozenAllowanceDay + "T12:00:00Z");
+  for (let attempt = 0; attempt < 30; attempt++)
+    reserveFrozenAttempt(gate, frozenAllowanceDay, now);
+
+  let dispatches = 0;
+  const t = await setup({
+    provider: {
+      model: "fixture:quota-boundary",
+      async reserve(room, actor) {
+        reserveAttempt(gate, room, actor, 200, now);
+      },
+      async run() {
+        dispatches++;
+        throw Error("No provider dispatch should have occurred.");
+      },
+    },
+  });
+  context.after(() => t.store.close());
+  assert.equal((await t.call("register", ticket)).status, 200);
+  const denied = await t.call("interpret", {
+    request: "Add an optional experience-level dropdown.",
+  });
+  assert.equal(denied.status, 429);
+  const unchanged = (await t.call("state")).body;
+  assert.equal(unchanged.head, 1);
+  assert.equal(unchanged.proposals.at(-1).inference.code, "quota_exhausted");
+
+  const edit = await t.call("propose", { preset: "experience" });
+  assert.equal(edit.status, 200);
+  await t.apply({ proposalIds: [edit.body.proposalId] });
+  assert.equal(
+    (
+      await t.call("register", {
+        ...ticket,
+        head: 2,
+        name: "Second Example Guest",
+        answers: { experience: "Advanced" },
+      })
+    ).status,
+    200,
+  );
+  const final = (await t.call("state")).body;
+  assert.equal(final.head, 2);
+  assert.deepEqual(
+    final.registrations.map(
+      (row: { quotedPriceCents: number; answers: Record<string, string> }) => [
+        row.quotedPriceCents,
+        row.answers,
+      ],
+    ),
+    [
+      [2500, {}],
+      [2500, { experience: "Advanced" }],
+    ],
+  );
+  assert.equal(dispatches, 0);
 });

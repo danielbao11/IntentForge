@@ -1,6 +1,44 @@
 # Frozen interpretation trials
 
-## December 6 paired results
+## Frozen comparison through December 6, 09:58 UTC
+
+Of 56 scheduled slots, 38 produced a provider response. Eighteen passed validation and nine matched the requested task. The two input conditions each saw the same 19 requests. The shared-brief condition got four right and request-only got five right. Shared context supplied missing dropdown options in one case and introduced two unrequested changes in another. With one observation per slot, a fixed arm order and nine unobserved pairs, the experiment cannot establish an overall advantage for either condition. [Cumulative scores](results/language-summary-2026-12-06-extension.json) · [All frozen requests and targets](cases/interpretation.json)
+
+| Frozen v2 comparison | Shared brief | Request only | Total |
+| --- | ---: | ---: | ---: |
+| Attempted / scheduled | 19/28 | 19/28 | 38/56 |
+| Valid output / attempted | 9/19 | 9/19 | 18/38 |
+| Correct task / attempted | 4/19 | 5/19 | 9/38 |
+| Correct proposal / expected proposal attempted | 3/14 | 3/14 | 6/28 |
+| Correct clarification / expected clarification attempted | 1/3 | 1/3 | 2/6 |
+| Correct unsupported response / expected unsupported attempted | 0/2 | 1/2 | 1/4 |
+| Correct citation / expected proposal attempted | 4/14 | 3/14 | 7/28 |
+| Median attempt latency | 2,334 ms | 1,662 ms | 2,115 ms |
+
+Both arms matched the target on two requests. Shared brief alone matched on two, request only alone matched on three, and both missed on twelve. In development, 11/24 outputs validated and 5/24 matched. In the holdout, 7/14 attempted outputs validated and 4/14 matched. The remaining 18 slots are all holdout slots. Among the 20 invalid outputs, 15 had unexpected fields, four failed text-length checks, and one failed dropdown-choice validation. The other nine misses passed the schema. [Trial-level scores and validation reasons](results/language-summary-2026-12-06-extension.json)
+
+| Synthetic request | Observed behavior |
+| --- | --- |
+| Add the optional experience-level dropdown from the brief | Shared brief returned the requested optional menu, the three intended options and the source quotation. Request only failed the dropdown-choice check. |
+| Call the workshop Paper Systems | Shared brief proposed the title plus 12 free seats and a new dropdown. Its typed operations passed validation, but the frozen task asked for the title change alone. Request only failed schema validation. |
+| Reserve eleven seats for free tickets | Shared brief quoted the request exactly and set the free allocation to 19. The accepted base was eight and the target was eleven. The scorer awarded source credit and withheld task credit. Request only failed validation for unexpected fields. |
+
+Source scoring awarded six of 20 self-contained proposal trials and one of eight brief-lookup trials. The four request-only lookup slots had no access to the brief. A clarification can be appropriate for that input even though it misses the same fixed proposal target scored for both arms. The clarification metric tests the response kind. [Raw extension receipts](results/hosted-language-2026-12-06-extension.ndjson) · [Frozen scorer](language.mjs)
+
+### Additional 26 calls on the verified Free account
+
+The operator authorized a one-day change to the private evaluator's ordinary four-attempt cap. The original room, actor, meter and completed case receipts carried forward. Both conditions kept the same frozen prompt, model, sampling settings and schedule. The extension added 26 first attempts, 12 valid outputs and four task matches. Including the four earlier attempts that day, the global meter reached 30 attempts and 6,000 estimated reserved neurons. No repairs ran. At 09:58:29 UTC the authority refused `hold-07/shared-brief` before dispatch. This stopped collection with 18 unobserved slots. [Verified Worker version, caps and stop receipt](results/hosted-language-2026-12-06-extension-run.json)
+
+The provider reported 9,004 input and 1,718 output tokens for the extension, and 13,148 input and 2,541 output tokens across all cohorts. Each physical trial supplied usage. Aggregate attempt latency ranged from 757 to 6,150 ms and includes local validation. Immediately before the extension, the dashboard showed Workers Free and 84.92/10,000 neurons used account-wide. At 10:00 UTC the delayed account meter showed 663.05/10,000. These readings cover the whole account. Application reservations are estimates. [Run metadata](results/hosted-language-2026-12-06-extension-run.json)
+
+The authenticated collector ran once with `--run .local/study-2026-12-06.ndjson --full --allowance-day 2026-12-06`. This dated option checks the approved policy and expires on December 7 UTC. Regenerate the cumulative JSON offline from the three disjoint files.
+
+```sh
+node eval/language-summary.mjs eval/results/hosted-language-through-2026-12-05.ndjson eval/results/hosted-language-2026-12-06.ndjson eval/results/hosted-language-2026-12-06-extension.ndjson
+node --test tests/server-language-scoring.test.ts tests/server-frozen*.test.ts
+```
+
+## First December 6 run, 09:18 UTC
 
 Twelve of 56 scheduled trials have real provider responses. Six produced valid outputs and five matched the task. Both conditions proposed the correct $27 price on the new ticket case. On the new capacity case, the request-only response correctly proposed 48 places and the shared-brief response failed validation. One discordant pair among six observed requests offers little evidence about the effect of shared context. [Cumulative scores and input hashes](results/language-summary-2026-12-06.json)
 
@@ -91,7 +129,7 @@ Run these commands from the repository root. Use Node 24.22.1 for the authentica
 node scripts/live-language.mjs --plan
 ```
 
-After confirming the target account is on Workers Free, deploying this revision with its verified inference binding, and signing in to Wrangler for the same account, retrieve the four original observations through the default schedule. The collector connects to the named `FrozenEvaluation` service binding using a local Wrangler proxy. Its preflight checks the deployed model, prompt revision, settings and case schedule. The upgraded service retrieves their original receipts for a new local output. Across both schedules, unobserved arms share one four-attempt UTC-day limit, including structure repairs and subject to the remaining production allowances.
+After confirming the target account is on Workers Free, deploying this revision with its verified inference binding, and signing in to Wrangler for the same account, retrieve the four original observations through the default schedule. The collector connects to the named `FrozenEvaluation` service binding using a local Wrangler proxy. Its preflight checks the deployed model, prompt revision, settings and case schedule. The upgraded service retrieves their original receipts for a new local output. Across both schedules, unobserved arms ordinarily share one four-attempt UTC-day limit, including structure repairs and subject to the remaining production allowances. The dated research window is described below.
 
 ```sh
 node scripts/live-language.mjs --run .local/frozen-v1.ndjson
@@ -101,6 +139,8 @@ node eval/language.mjs .local/frozen-v1.ndjson
 Keep the trial file and its sibling `.journal` directory together. Each JSONL row captures an observed arm, including any provider or validation failure, per-attempt timing and available token counts. An interruption after dispatch leaves a journal claim to prevent redelivery. Preserve that claim and report the arm as indeterminate if its outcome cannot be established. When the authority confirms that it refused a reservation before any physical attempt, the collector records the denial in the journal and stops. Running the same command with the same files after the UTC reset resumes the unfinished schedule. The scorer includes all 56 frozen arm–case slots in its split denominators. Four selected trials support case-level observations only.
 
 ## Continue across the full frozen manifest
+
+The normal private evaluator has four physical attempts per actor per UTC day. A separately authorized December 6 research window lets only the fixed private evaluator use the remaining shared daily allowance of 30 attempts and 6,000 estimated neurons. The same SQLite meter keys count earlier reservations. Public workshop sessions retain their ordinary limits. The temporary setting expires at 00:00 UTC on December 7. Both the Worker and collector check the date. The collector checks the complete deployed policy before dispatch. [Operator controls](../worker/frozen-budget.ts) · [Collector checks](../tests/server-frozen-collector.test.ts)
 
 The default plan continues to select the original two holdout requests. The optional full plan enumerates all 12 development and 16 holdout requests in their frozen order, each with both input conditions. These commands use the same frozen v2 prompt, fixed model, 512-token output limit and shared session budget. A plan command runs offline.
 

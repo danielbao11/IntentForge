@@ -50,13 +50,28 @@ run(
   [file("approval-systems.json")],
   "approval.log",
 );
+const extensionReceipts = archive(
+  "hosted-language-2026-12-06-extension.ndjson",
+);
+const originalReceipts = [
+  archive("hosted-language-through-2026-12-05.ndjson"),
+  archive("hosted-language-2026-12-06.ndjson"),
+];
+run("eval/language-summary.mjs", originalReceipts, "language-summary.json");
 run(
   "eval/language-summary.mjs",
+  [...originalReceipts, extensionReceipts],
+  "language-summary-extension.json",
+);
+run(
+  "eval/experiment/language-supplement.mjs",
   [
-    archive("hosted-language-through-2026-12-05.ndjson"),
-    archive("hosted-language-2026-12-06.ndjson"),
+    file("language-summary-extension.json"),
+    file("language-summary.json"),
+    extensionReceipts,
+    archive("hosted-language-2026-12-06-extension-run.json"),
   ],
-  "language-summary.json",
+  "LANGUAGE-SUPPLEMENT-2026-12-06.md",
 );
 for (const name of ["flagship", "capacity-expense-cent", "four-older-quotes"]) {
   run(
@@ -77,6 +92,17 @@ assert.deepEqual(
   read(archive("language-summary-2026-12-06.json")),
   "Frozen observation scoring changed",
 );
+const extension = read(file("language-summary-extension.json"));
+assert.deepEqual(
+  extension,
+  read(archive("language-summary-2026-12-06-extension.json")),
+  "Extended observation scoring changed",
+);
+assert.equal(
+  sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
+  sha(join(repo, "eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md")),
+  "The published language supplement differs from the current evidence",
+);
 const trial = read(file("approval-systems.json"));
 const comparison = read(file("comparison.json"));
 const git = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {
@@ -96,6 +122,8 @@ const provenance = {
   manifests: comparison.manifestHashes,
   approvalProtocolSha256: trial.protocolHash,
   sourceFiles: comparison.sourceFiles,
+  languageReceiptSha256: extension.inputSha256,
+  languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
   inferenceCallsDuringReproduction: 0,
 };
@@ -126,6 +154,6 @@ console.log(
 );
 console.log(
   "Rescored recorded provider observations:",
-  read(file("language-summary.json")).overall.attemptedSlots,
+  extension.overall.attemptedSlots,
 );
 console.log("Matched the published case ledger and frozen observation scores.");

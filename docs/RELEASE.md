@@ -1,5 +1,10 @@
 # Release checklist
 
+## December 6 language collection
+
+The time-limited private evaluator consumed 26 additional reservations. All 38 archived observations can be rescored offline, including invalid outputs and task mismatches. The next slot was refused before dispatch at the daily ceiling. Reproduce the case ledger, both language summaries and the dated supplement with `npm run experiment`. [Report supplement](../eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md) · [Quota controls](../tests/server-frozen-budget.test.ts) · [Durable stop receipt](../eval/results/hosted-language-2026-12-06-extension-run.json)
+
+
 Daniel Bao set the product direction and constraints.
 
 The release candidate is published as `v1.0.0-rc.1`. Its evaluation predates the hosted trials. The public tag includes edited release documentation. Download the [release-candidate program and evaluation data](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-source-22d1bf13815b.zip) to inspect the program and data selected from the original revision. The benchmark records its underlying application SHA separately. The stable release collects the updated report, 93-second MP4 and offline proof sheet. [Stable release](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0) · [Archived prerelease](https://github.com/danielbao11/IntentForge/releases/tag/v1.0.0-rc.1) · [Measured source and data](SOURCE_REVISIONS.md)
@@ -45,3 +50,11 @@ For the standalone player regression, build the client, install Google Chrome an
 The revised interface passed the four-viewport screen check, both main workflows and the difficult-state review. The walkthrough was captured from this release’s reviewed application in a disposable local room. Independent physical-device and screen-reader checks remain open. [Watch the walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Recording in the repository](design/review/video/IntentForge-workshop.mp4) · [Captions](design/review/video/workshop.vtt) · [Visual release evidence](design/review/README.md)
 
 Local verification covered 94 engine and service tests, 29 Chromium workflows, 426 synthetic cases per comparison arm, and workerd checks for storage, alarms, replay, expiry and revocation. The reviewed interpreter is v8. The archived language trials and evaluation PDF retain their original versions, sample sizes and conclusions. [Findings and verification](SECOND_ENGINEERING_REVIEW.md) · [Frozen language results](../eval/LIVE.md) · [Evaluation PDF from v1.0.2](evidence/IntentForge-Evaluation-v1.0.2.pdf)
+
+
+## December 6 private evaluation allowance
+
+- [x] Confirm the existing Workers Free plan, model eligibility and remaining account allowance before dispatch.
+- [x] Verify that the private collector and server agree on the authorized UTC day and debit every physical attempt against the existing 30-attempt and 6,000-estimated-neuron global counters.
+- [x] Exercise expiry, competing reservations and workshop fallback at the exhausted budget. The automated workflow preserved an old $25 record and accepted a new experience-level answer after the refusal.
+- [x] Verify storage continuity on rollout. The disposable hosted room retained its original $25 registration at revision 1. [Implementation and trial receipts](../eval/LIVE.md)

@@ -42,7 +42,7 @@ npm run experiment
 
 Across 506 synthetic inputs, 138 pairs changed distinct fields and passed individually. Of those, 65 violated an accepted decision together. The structural baseline committed all 65. The full checker blocked all 65, and both arms committed all 73 valid combinations. The experiment includes a one-cent boundary case, eight changed-quote cases, independent SQLite writers and isolated browser sessions. [Engineering report](eval/experiment/REPORT.md) · [Downloadable PDF](docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Case ledger](eval/results/interaction-cases.ndjson) · [Archived release evaluation](eval/REPORT.md)
 
-In a separate live interpretation comparison, 12 of 56 scheduled trials ran on Workers Free. Six responses passed validation and five matched the task. Two of six matched with the shared brief and three of six with only the request. The observations leave the effect of context unresolved. The reproduction command rescores the archived provider receipts offline. [Live observations and scoring](eval/LIVE.md)
+The frozen language comparison ran 38 of 56 scheduled trials on Workers Free. Eighteen responses passed validation and nine matched the task. The shared-brief condition matched 4/19 requests and the request-only condition matched 5/19. On one held-out request, the model quoted “eleven seats” and proposed 19. The offline experiment reproduces the tables and failure analysis from provider receipts. [Language supplement](eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md) · [Live collection record](eval/LIVE.md)
 
 The Markdown report and PDF are generated from the saved measurements. On the current main branch, run `npm ci`, `npx playwright install chromium` and `npm run experiment:report` to regenerate both.
 

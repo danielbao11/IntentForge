@@ -1,8 +1,12 @@
 # Implementation status
 
-## Engineering experiment · December 6, 2026
+## Extended language comparison · December 6, 2026
 
-A clean Node 24 checkout reproduced the 506-case ledger and offline scores for all 12 observed language trials. The local review also ran 99 unit and integration tests, 29 Chromium workflows and the Worker lifecycle checks. The frozen language protocol has 44 unrun slots. Synthetic cases and automated sessions provide the evidence for this report. [Research report](eval/experiment/REPORT.md) · [Machine-readable measurements](eval/results/interaction-summary.json) · [Frozen language record](eval/LIVE.md)
+The private evaluator collected 26 additional observations under the existing global limit. Combined coverage reached 38/56 slots across 19 paired requests. Eighteen responses passed validation, nine matched the task, and 7/28 expected proposals had the required source reference. After 30 physical reservations in the UTC day, the authority refused the next slot before dispatch. The other 18 slots remain unobserved. The offline reproduction checks the original cohort, the cumulative scores and the dated supplement. [Language supplement](eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md) · [Collection receipt](eval/results/hosted-language-2026-12-06-extension-run.json)
+
+## Original engineering experiment · December 6, 2026
+
+A clean Node 24 checkout reproduced the 506-case ledger and offline scores for all 12 observed language trials. The local review also ran 99 unit and integration tests, 29 Chromium workflows and the Worker lifecycle checks. At the time of that report, the frozen language protocol had 44 unrun slots. Synthetic cases and automated sessions provide the evidence for this report. [Research report](eval/experiment/REPORT.md) · [Machine-readable measurements](eval/results/interaction-summary.json) · [Frozen language record](eval/LIVE.md)
 
 ## Release 1.1.1
 
