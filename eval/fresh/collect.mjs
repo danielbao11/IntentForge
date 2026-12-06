@@ -224,7 +224,12 @@ export async function runCollection(study = freshStudy) {
       (Number.isSafeInteger(maximumNewSlots) && maximumNewSlots > 0),
     "Invalid segment size.",
   );
-  if (study.batchSlots)
+  if (study.allowShortBatch) {
+    assert(
+      maximumNewSlots <= study.batchSlots,
+      "Segment exceeds its preregistered maximum.",
+    );
+  } else if (study.batchSlots)
     assert.equal(
       maximumNewSlots,
       study.batchSlots,

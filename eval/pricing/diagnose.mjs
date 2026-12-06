@@ -6,8 +6,8 @@ import { readReceipts } from "../transfer/score.mjs";
 
 const [study] = process.argv.slice(2);
 assert(
-  ["pricing", "price-confirmation"].includes(study),
-  "Supply pricing or price-confirmation.",
+  ["pricing", "price-confirmation", "price-expansion"].includes(study),
+  "Supply one of the three pricing study directories.",
 );
 const dir = new URL("../" + study + "/", import.meta.url);
 const load = (path) => JSON.parse(readFileSync(new URL(path, dir), "utf8"));

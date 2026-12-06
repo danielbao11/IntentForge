@@ -29,6 +29,8 @@ export function openJournal(path, identity) {
       "workshop-generalization/1": 88,
       "workshop-pricing/1":
         { matched: 68, independent: 128 }[identity.comparisonMode] ?? 0,
+      "workshop-price-expansion/1":
+        identity.comparisonMode === "matched" ? 116 : 0,
       "workshop-price-confirmation/1":
         { matched: 80, independent: 152 }[identity.comparisonMode] ?? 0,
     }[identity.study] ?? allowance.maximumPhysicalCalls;
