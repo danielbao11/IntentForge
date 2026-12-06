@@ -912,3 +912,64 @@ test("repairs for old and inclusive figures preserve scope, current-price precon
       assert.equal(result.output.ops.length, 2, request);
   }
 });
+
+test("a group rate in either the request or its selected source cannot be applied per person", async () => {
+  const group = [
+    "Make the ticket price $28.66 per pair. That price is for two people together.",
+    "Set the admission price to $28.66. The amount is for three participants together.",
+    "Make the new ticket a family rate of $28.66.",
+  ];
+  for (const request of group) {
+    const r = await probe(request, { edits: [["price", "$28.66", "P1"]] });
+    assert.notEqual(r.result.output?.kind, "proposal", request);
+  }
+  const source = {
+    id: "handout",
+    version: 1,
+    text: "Paid workshop tickets cost $28.66 per couple.",
+  };
+  const r = await probe(
+    "Use the ticket price from the handout.",
+    { edits: [["price", "$28.66", "P1"]] },
+    [source],
+  );
+  assert.notEqual(r.result.output?.kind, "proposal");
+  const valid = await probe(
+    "Set tickets to $28.66 per person. Two people are signing up tomorrow.",
+    { edits: [["price", "$28.66", "P1"]] },
+  );
+  assert.equal(valid.result.output?.kind, "proposal");
+});
+
+test("a stated source gap cannot be satisfied by a same-price background attachment", async () => {
+  const guide = {
+    id: "printed-handout",
+    version: 1,
+    text: "Printed handout. Ticket price $28.66.",
+  };
+  for (const request of [
+    "Set the ticket price from the missing signed note. I attached the printed handout for background.",
+    "Use the signed note to price future tickets. I attached the handout for context only.",
+    "Set the ticket price from the unavailable signed note.",
+  ]) {
+    const r = await probe(request, { edits: [["price", "$28.66", "P2"]] }, [
+      guide,
+    ]);
+    assert.notEqual(r.result.output?.kind, "proposal", request);
+  }
+  const source = {
+    id: "signed-note",
+    version: 1,
+    text: "Signed note. Standard admission costs $28.66.",
+  };
+  const valid = await probe(
+    "Use the signed note to price future tickets. I attached the printed handout for background.",
+    { edits: [["price", "$28.66", "P4"]] },
+    [guide, source],
+  );
+  assert.deepEqual(
+    valid.result.output?.kind === "proposal" &&
+      valid.result.output.refs.map((r) => r.sourceId),
+    [source.id],
+  );
+});

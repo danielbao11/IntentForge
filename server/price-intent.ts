@@ -196,6 +196,13 @@ function unsupported(text: string) {
   }
   return false;
 }
+// A group price cannot be applied as the absolute per-registration rate. This
+// unit can be stated in a separate sentence or in the cited rate sheet.
+function groupRate(text: string) {
+  return /\b(?:per|for (?:a|each|one)|a|each) (?:pair|couple|family|group|bundle|package)\b|\b(?:pair|family|group|bundle|package) (?:rate|price|ticket|fee)s?\b|\b(?:price|rate|fee|admission|ticket|charge|amount|total)\b[^.!?;]{0,65}\bfor (?:both|two|three|four|five|six|ten|[2-9]\d*|[1-9]\d+) (?:people|persons?|attendees?|guests?|seats?|tickets?|registrations?|participants?|adults?|children)\b|\b(?:two|three|four|\d+)[ -]for[ -](?:one|two|\d+)\b/i.test(
+    text,
+  );
+}
 function candidates(
   source: Source,
   document: boolean,
@@ -207,6 +214,10 @@ function candidates(
   for (const { quote, text: original } of parts(source.text)) {
     const text = expanded ? priceWording(original) : original;
     if (past(text)) continue;
+    if (expanded && document && groupRate(text)) {
+      blocked = true;
+      continue;
+    }
     if (
       expanded &&
       document &&
@@ -395,7 +406,13 @@ function chooseDocument(
       !s.id.startsWith("request-") &&
       (s.id !== "brief" || /\bbrief\b/i.test(request)),
   );
-  const current = parts(request)
+  const contextOnly = (text: string) =>
+    /\b(?:for (?:background|context|filing|reference)(?: only)?|as (?:background|context)|background only)\b/i.test(
+      text,
+    );
+  const clauses = parts(request);
+  const current = clauses
+    .filter((c) => !(expanded && contextOnly(c.text)))
     .map((c) =>
       expanded
         ? c.text.replace(
@@ -415,6 +432,17 @@ function chooseDocument(
         ),
     )
     .join(" ");
+  if (
+    expanded &&
+    (!current ||
+      /\b(?:missing|unavailable|unattached|not (?:yet )?(?:attached|provided|shared|available|uploaded)|haven['’]t (?:yet )?(?:attached|shared|uploaded))\b/i.test(
+        current,
+      ))
+  )
+    return;
+  // An attachment offered only as background cannot stand in for a missing
+  // source, even when its amount exactly matches the model's chosen price.
+  const background = expanded && clauses.some((c) => contextOnly(c.text));
   const ref = " " + key(current.split(/,?\s+not the\s+/i)[0]) + " ";
   const matches = docs.filter((s) => {
     const names = [s.id, titles.get(s.id) ?? "", s.text.split(/[:.]/, 1)[0]];
@@ -441,7 +469,7 @@ function chooseDocument(
     );
     if (byType.length) return byType.length === 1 ? byType[0] : undefined;
   }
-  if (docs.length !== 1) return;
+  if (docs.length !== 1 || background) return;
   const [one] = docs;
   const match =
     /\b(?:from|in|on|using|match|follow) (?:the |our )?([\w-]+) (notice|card|sheet|guide|list|memo|brochure)\b/i.exec(
@@ -489,7 +517,10 @@ export function reviewPriceIntent(
     )
   )
     return;
-  if (unsupported(request))
+  if (
+    unsupported(request) ||
+    (expanded && parts(request).some((c) => !past(c.text) && groupRate(c.text)))
+  )
     return {
       outside:
         "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation.",
