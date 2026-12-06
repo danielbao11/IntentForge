@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { copyFile, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { frozenBudgetPolicy } from "../worker/frozen-budget.ts";
 import { reserveAttempt } from "../server/store.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import { allCases, arms, settings } from "../eval/language-context.mjs";
@@ -102,6 +103,7 @@ test("ambiguous transport loss leaves a durable claim and prevents redispatch", 
       if (url.endsWith("/plan"))
         return Response.json({
           model,
+          budgetPolicy: frozenBudgetPolicy(),
           pinnedCases: ["hold-06", "hold-10"],
           arms: ["shared-brief", "request-only"],
           settings,

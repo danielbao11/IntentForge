@@ -12,12 +12,18 @@ import historicalObservations from "../eval/results/hosted-language-2026-12-02.j
 import { type Provider, FROZEN_PROMPT_REVISION } from "../server/ai.ts";
 import { json, failure, readBody } from "../server/http.ts";
 import { demand, type Store } from "../server/store.ts";
+import {
+  frozenBudgetPolicy,
+  frozenOperator,
+  frozenRoom,
+} from "./frozen-budget.ts";
 
 // The named service binding supplies this handler. No application route calls it.
 export async function frozenEvaluation(
   req: Request,
   provider?: Provider & { settings: typeof settings },
   store?: Store,
+  budgetPolicy = frozenBudgetPolicy(),
 ) {
   try {
     const path = new URL(req.url).pathname.replace(/^\/frozen(?=\/)/, "");
@@ -32,6 +38,7 @@ export async function frozenEvaluation(
         arms,
         promptRevision: FROZEN_PROMPT_REVISION,
         settings,
+        budgetPolicy,
         model: provider?.model ?? null,
       });
     }
@@ -123,8 +130,8 @@ export async function frozenEvaluation(
     // Both schedules and both arms debit the same global/room/session identity.
     const result = await runLanguageCase(
       provider,
-      "frozen-language-v1",
-      "evaluation-operator",
+      frozenRoom,
+      frozenOperator,
       body.id,
       body.arm,
     );

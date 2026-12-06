@@ -95,17 +95,28 @@ export function charge(
   );
 }
 
+export const dailyInferenceLimits = Object.freeze({
+  globalAttempts: 30,
+  globalEstimatedNeurons: 6000,
+  roomAttempts: 8,
+  sessionAttempts: 4,
+});
+
 export function reserveAttempt(
   store: Store,
   room: string,
   actor: string,
   estimatedNeurons: number,
   time = now(),
+  scopedLimits: {
+    roomAttempts: number;
+    sessionAttempts: number;
+  } = dailyInferenceLimits,
 ) {
   demand(
     Number.isInteger(estimatedNeurons) &&
       estimatedNeurons >= 1 &&
-      estimatedNeurons <= 6000,
+      estimatedNeurons <= dailyInferenceLimits.globalEstimatedNeurons,
     503,
     "ai_unavailable",
     "A verified model envelope is required.",
@@ -113,20 +124,34 @@ export function reserveAttempt(
   const day = new Date(time).toISOString().slice(0, 10);
   const end = Date.parse(day + "T00:00:00Z") + 86400000;
   store.transaction(() => {
-    charge(store, day + "/attempts", 30, end, 1, "quota_exhausted");
+    charge(
+      store,
+      day + "/attempts",
+      dailyInferenceLimits.globalAttempts,
+      end,
+      1,
+      "quota_exhausted",
+    );
     charge(
       store,
       day + "/neurons",
-      6000,
+      dailyInferenceLimits.globalEstimatedNeurons,
       end,
       estimatedNeurons,
       "quota_exhausted",
     );
-    charge(store, day + "/room/" + room, 8, end, 1, "quota_exhausted");
+    charge(
+      store,
+      day + "/room/" + room,
+      scopedLimits.roomAttempts,
+      end,
+      1,
+      "quota_exhausted",
+    );
     charge(
       store,
       day + "/session/" + room + "/" + actor,
-      4,
+      scopedLimits.sessionAttempts,
       end,
       1,
       "quota_exhausted",

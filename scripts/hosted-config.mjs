@@ -1,11 +1,26 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import {
+  frozenAllowanceDay,
+  frozenBudgetPolicy,
+} from "../worker/frozen-budget.ts";
 
 const root = resolve(import.meta.dirname, "..");
-const [phase, ...extra] = process.argv.slice(2);
-if (!["storage", "verified-free-ai"].includes(phase) || extra.length) {
+const [phase, allowanceFlag, ...extra] = process.argv.slice(2);
+const electFrozenAllowance =
+  allowanceFlag === "--frozen-allowance-utc-day=" + frozenAllowanceDay;
+if (
+  !["storage", "verified-free-ai"].includes(phase) ||
+  extra.length ||
+  (allowanceFlag !== undefined &&
+    (!electFrozenAllowance ||
+      phase !== "verified-free-ai" ||
+      !frozenBudgetPolicy(frozenAllowanceDay).elevatedUtcDay))
+) {
   console.error(
-    "Usage: node scripts/hosted-config.mjs storage|verified-free-ai",
+    "Usage: node scripts/hosted-config.mjs storage|verified-free-ai [--frozen-allowance-utc-day=" +
+      frozenAllowanceDay +
+      "] (dated allowance requires verified-free-ai on that UTC day)",
   );
   process.exit(2);
 }
@@ -22,6 +37,8 @@ config.workers_dev = true;
 if (phase === "verified-free-ai") {
   config.ai = { binding: "AI" };
   config.vars = { VERIFIED_FREE_AI: "free-account-and-model-verified-v1" };
+  if (electFrozenAllowance)
+    config.vars.FROZEN_EVAL_ALLOWANCE_UTC_DAY = frozenAllowanceDay;
 }
 
 const directory = resolve(root, ".wrangler");

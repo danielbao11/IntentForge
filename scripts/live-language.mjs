@@ -9,6 +9,11 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { isDeepStrictEqual, parseArgs } from "node:util";
+import {
+  frozenAllowanceDay,
+  frozenBudgetPolicy,
+} from "../worker/frozen-budget.ts";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import {
   allCases,
@@ -32,8 +37,9 @@ const key = (trial) => trial.id + "-" + trial.arm;
 export async function collectFrozenTrials(
   service,
   file,
-  { full = false } = {},
+  { full = false, allowanceDay, clock = Date.now } = {},
 ) {
+  const budgetPolicy = collectorPolicy(full, allowanceDay, clock());
   // Protect the dated publication, including aliases created as links.
   const target = await stat(file).catch((error) => {
     if (error.code !== "ENOENT") throw error;
@@ -51,6 +57,10 @@ export async function collectFrozenTrials(
   const check = await service.fetch(endpoint + "/plan");
   if (!check.ok) throw Error("Private evaluation service preflight failed.");
   const remote = await check.json();
+  if (!isDeepStrictEqual(remote.budgetPolicy, budgetPolicy))
+    throw Error(
+      "The deployed evaluator budget policy differs from the operator plan. No trial sent.",
+    );
   if (
     remote.model !== model ||
     remote.promptRevision !== FROZEN_PROMPT_REVISION ||
@@ -93,6 +103,11 @@ export async function collectFrozenTrials(
   await mkdir(journal, { recursive: true });
   for (const trial of plan) {
     if (complete.has(key(trial))) continue;
+    if (
+      allowanceDay &&
+      !frozenBudgetPolicy(allowanceDay, clock()).elevatedUtcDay
+    )
+      return { completedRows: rows.length, stopped: "allowance_window_closed" };
     // Write before dispatch; a crash or uncertain delivery cannot trigger a retry on restart.
     const marker = resolve(journal, key(trial) + ".json");
     try {
@@ -155,25 +170,51 @@ export async function collectFrozenTrials(
   return { completedRows: rows.length, stopped: null };
 }
 
+function collectorPolicy(full, allowanceDay, time) {
+  if (
+    allowanceDay !== undefined &&
+    (!full || allowanceDay !== frozenAllowanceDay)
+  )
+    throw Error(
+      "The dated study allowance requires --full and the authorized UTC day.",
+    );
+  const policy = frozenBudgetPolicy(allowanceDay, time);
+  if (allowanceDay && policy.elevatedUtcDay !== allowanceDay)
+    throw Error("The dated study allowance is outside its authorized UTC day.");
+  return policy;
+}
+
 async function main() {
-  const args = process.argv.slice(2);
-  const full = args.at(-1) === "--full";
-  if (full) args.pop();
-  const [mode, file, ...extra] = args;
-  if (mode === "--plan" && args.length === 1) {
+  const { values } = parseArgs({
+    options: {
+      plan: { type: "boolean" },
+      run: { type: "string" },
+      full: { type: "boolean", default: false },
+      "allowance-day": { type: "string" },
+    },
+    strict: true,
+  });
+  const { plan, run: file, full, "allowance-day": allowanceDay } = values;
+  if (Boolean(plan) === Boolean(file) || file?.startsWith("--"))
+    throw Error(
+      "Choose --plan or --run <output.ndjson>, optionally --full and --allowance-day YYYY-MM-DD.",
+    );
+  const budgetPolicy = collectorPolicy(full, allowanceDay, Date.now());
+  if (plan) {
     console.log(
       JSON.stringify(
-        { model, plan: schedule(full), maximumPhysicalAttemptsPerUtcDay: 4 },
+        {
+          model,
+          plan: schedule(full),
+          maximumPhysicalAttemptsPerUtcDay: budgetPolicy.sessionAttempts,
+          budgetPolicy,
+        },
         null,
         2,
       ),
     );
     return;
   }
-  if (mode !== "--run" || !file || file.startsWith("--") || extra.length)
-    throw Error(
-      "Usage: node scripts/live-language.mjs --plan [--full] | --run .local/frozen-v1.ndjson [--full]",
-    );
   const { getPlatformProxy } = await import("wrangler");
   const proxy = await getPlatformProxy({
     configPath: fileURLToPath(
@@ -187,6 +228,7 @@ async function main() {
       JSON.stringify(
         await collectFrozenTrials(proxy.env.EVALUATION, resolve(file), {
           full,
+          allowanceDay,
         }),
       ),
     );

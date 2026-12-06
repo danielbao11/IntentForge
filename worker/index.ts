@@ -3,6 +3,12 @@ import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 import { settings } from "../eval/language-context.mjs";
 import { frozenEvaluation } from "./frozen-evaluation.ts";
 import {
+  frozenBudgetPolicy,
+  frozenOperator,
+  frozenRoom,
+  reserveFrozenAttempt,
+} from "./frozen-budget.ts";
+import {
   bindingInput,
   checkBindingInput,
   attemptReservation,
@@ -37,6 +43,7 @@ interface Env {
   ASSETS: Fetcher;
   AI?: Ai;
   VERIFIED_FREE_AI?: string;
+  FROZEN_EVAL_ALLOWANCE_UTC_DAY?: string;
 }
 function sqlite(ctx: DurableObjectState, checkAvailable?: () => void): Store {
   return {
@@ -83,6 +90,7 @@ export class Gate extends DurableObject<Env> {
           req,
           provider && { ...provider, settings },
           this.store,
+          frozenBudgetPolicy(this.env.FROZEN_EVAL_ALLOWANCE_UTC_DAY),
         );
       }
       const b = await readBody(req);
@@ -120,7 +128,13 @@ function modelProvider(env: Env, localGate?: Store): Provider | undefined {
     checkInput: checkBindingInput,
     async reserve(room, actor) {
       if (localGate) {
-        reserveAttempt(localGate, room, actor, attemptReservation);
+        demand(
+          room === frozenRoom && actor === frozenOperator,
+          403,
+          "permission_denied",
+          "This binding admits only the frozen evaluator.",
+        );
+        reserveFrozenAttempt(localGate, env.FROZEN_EVAL_ALLOWANCE_UTC_DAY);
         return;
       }
       const answer = await globalGate(env).fetch(
