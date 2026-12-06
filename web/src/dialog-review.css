@@ -1,0 +1,102 @@
+.dialog {
+  overscroll-behavior: contain;
+  scroll-padding-block: 5rem 1rem;
+}
+.dialog > header h2:focus {
+  outline: none;
+}
+.dialog .dialog-body {
+  overflow-wrap: anywhere;
+}
+.dialog .field,
+.dialog .field > :is(select, input, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.dialog .proposal-editor .proposed-field {
+  display: block;
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 0;
+  background: var(--soft-blue);
+}
+.dialog .proposed-field p {
+  margin-block-start: 3px;
+}
+.dialog .request-error {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.dialog .request-error > .link {
+  white-space: normal;
+  text-align: start;
+}
+.dialog .thread-summary {
+  display: grid;
+  gap: 12px;
+}
+.dialog .thread-summary h3 {
+  font-size: 1.42857rem;
+  line-height: 1.23;
+}
+.dialog .thread-summary blockquote {
+  font-size: 1.14286rem;
+  line-height: 1.5;
+  border-inline-start-color: var(--primary);
+}
+.dialog .thread-change {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 16px;
+  background: transparent;
+  border-radius: 0;
+  padding: 9px 0;
+  border-block: 1px solid var(--line);
+}
+.dialog .thread-change span {
+  font-variant-numeric: tabular-nums;
+}
+.dialog .thread-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 16px;
+}
+.dialog .comment {
+  background: transparent;
+  border-radius: 0;
+  padding: 4px 0 4px 12px;
+  border-inline-start: 2px solid var(--line);
+}
+.dialog .thread-disposition {
+  border-top: 1px solid var(--line);
+  padding-block-start: 8px;
+}
+.dialog .thread-discussion .fine {
+  margin-bottom: 0;
+}
+@media (max-width: 880px), (pointer: coarse) {
+  .dialog .icon-btn,
+  .dialog .segmented button,
+  .dialog .btn,
+  .dialog .link,
+  .dialog :is(input, select, textarea) {
+    min-block-size: 44px;
+  }
+  .dialog .icon-btn {
+    min-inline-size: 44px;
+  }
+}
+.dialog .request-thread > .stale-explanation {
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--warm);
+  color: var(--warm);
+}
+.dialog .proposal-current {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.85714rem;
+  color: var(--muted);
+  font-weight: 400;
+}

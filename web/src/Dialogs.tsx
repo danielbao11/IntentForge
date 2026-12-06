@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Op, Proposal, Room, Source, Spec, Target } from "./types";
 import {
@@ -10,23 +10,31 @@ import {
   term,
 } from "./types";
 import { Icon, Notice, Status } from "./ui";
+import { RoomError } from "./room";
+import "./dialog-review.css";
 export type Send = <T>(path: string, data: object) => Promise<T>;
 type Common = { room: Room; send: Send; busy: boolean };
 function useFormAction() {
-  const [error, setError] = useState(""),
+  const [failure, setFailure] = useState<Error | null>(null),
     [working, setWorking] = useState(false);
   const run = async (task: () => Promise<void>) => {
-    setError("");
+    setFailure(null);
     setWorking(true);
     try {
       await task();
     } catch (e) {
-      setError((e as Error).message);
+      setFailure(e instanceof Error ? e : new Error("The request failed."));
     } finally {
       setWorking(false);
     }
   };
-  return { error, working, run, clearError: () => setError("") };
+  return {
+    error: failure?.message || "",
+    code: failure instanceof RoomError ? failure.code : "",
+    working,
+    run,
+    clearError: () => setFailure(null),
+  };
 }
 function draftContext(room: Room) {
   return {
@@ -50,6 +58,10 @@ export function Propose({
 }) {
   const [reviewed, setReviewed] = useState(() => draftContext(room));
   const sourceLabel = useId();
+  const valueHint = useId();
+  const valueLabel = useId();
+  const fieldPicker = useRef<HTMLSelectElement>(null);
+  const [pickedField, setPickedField] = useState(false);
   const clarification = parent?.status === "clarification";
   const priorEdit =
     parent?.ops.length === 1 && parent.ops[0].op === "set"
@@ -94,10 +106,26 @@ export function Propose({
   const changed = relevant.filter((s) => reviewed.versions[s.id] !== s.version);
   const headChanged = room.head !== reviewed.head;
   const needsReview = headChanged || changed.length > 0;
-  const { error, run, working, clearError } = useFormAction();
+  const { error, code, run, working, clearError } = useFormAction();
+  const outOfQuota = mode === "live" && code === "quota_exhausted";
+  const switchMode = (next: string) => {
+    if (working || next === mode) return;
+    if (
+      mode === "live" &&
+      next === "structured" &&
+      request.trim() &&
+      !priorEdit &&
+      target === "experience" &&
+      !pickedField
+    ) {
+      setTarget("");
+    }
+    clearError();
+    setMode(next);
+  };
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (needsReview) return;
+    if (needsReview || outOfQuota) return;
     void run(async () => {
       let route = "propose";
       let payload: Record<string, unknown> = {
@@ -155,8 +183,8 @@ export function Propose({
     });
   };
   return (
-    <form onSubmit={submit} className="stack">
-      <div className="segmented">
+    <form onSubmit={submit} className="stack proposal-editor">
+      <div className="segmented" role="group" aria-label="Request method">
         {[
           ["structured", "Structured edit"],
           ["guided", "Guided question"],
@@ -166,7 +194,8 @@ export function Propose({
             key={id}
             type="button"
             aria-pressed={mode === id}
-            onClick={() => setMode(id)}
+            disabled={working}
+            onClick={() => switchMode(id)}
           >
             {s}
           </button>
@@ -189,14 +218,16 @@ export function Propose({
           <label className="field">
             What should change?
             <select
+              ref={fieldPicker}
               required
               value={target}
               onChange={(e) => {
+                setPickedField(true);
                 setTarget(e.target.value as typeof target);
                 setValue("");
               }}
             >
-              {clarification && <option value="">Choose a field</option>}
+              {!target && <option value="">Choose a field</option>}
               <option value="experience">Add experience-level dropdown</option>
               {(Object.keys(label) as Target[]).map((k) => (
                 <option key={k} value={k}>
@@ -206,7 +237,7 @@ export function Propose({
             </select>
           </label>
           {target === "experience" ? (
-            <div className="field-sample">
+            <div className="field-sample proposed-field">
               <b>
                 Experience level <small>Optional</small>
               </b>
@@ -214,20 +245,27 @@ export function Propose({
             </div>
           ) : target ? (
             <label className="field">
-              New {label[target].toLowerCase()}
-              {target.endsWith("Cents") ? " (USD)" : ""}
+              <span id={valueLabel}>
+                New {label[target].toLowerCase()}
+                {target.endsWith("Cents") ? " (USD)" : ""}
+              </span>
               <input
                 required
                 type={target === "title" ? "text" : "number"}
                 maxLength={100}
                 min={target === "capacity" ? 1 : 0}
+                aria-labelledby={valueLabel}
+                aria-describedby={valueHint}
                 step={target.endsWith("Cents") ? "0.01" : 1}
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
-                placeholder={
-                  "Current value: " + term(target, room.spec[target])
-                }
               />
+              <span id={valueHint} className="proposal-current">
+                Accepted at revision {room.head}:{" "}
+                {term(target, room.spec[target])}
+                {target === "freePlaces" &&
+                  ` of ${room.spec.capacity} total places`}
+              </span>
             </label>
           ) : null}
         </>
@@ -339,24 +377,44 @@ export function Propose({
           </button>
         </section>
       )}
-      {error && <Notice bad>{error}</Notice>}
-      <button
-        className="btn primary"
-        disabled={
-          working || needsReview || (mode === "live" && !room.ai.available)
-        }
-      >
-        {working
-          ? "Checking request…"
-          : mode === "guided"
-            ? guided === "clarify"
-              ? "Open clarification"
-              : "Review unsupported request"
-            : parent
-              ? "Submit revised request"
-              : "Propose change"}
-        <Icon name="arrow" />
-      </button>
+      {error && (
+        <div className="request-error">
+          <Notice bad>{error}</Notice>
+          {mode === "live" && (
+            <button
+              type="button"
+              className={outOfQuota ? "btn primary" : "link"}
+              onClick={() => {
+                switchMode("structured");
+                requestAnimationFrame(() => fieldPicker.current?.focus());
+              }}
+            >
+              Continue as a structured edit <Icon name="arrow" />
+            </button>
+          )}
+        </div>
+      )}
+      {!outOfQuota && (
+        <button
+          className="btn primary"
+          disabled={
+            working || needsReview || (mode === "live" && !room.ai.available)
+          }
+        >
+          {working
+            ? "Checking request…"
+            : mode === "live" && error
+              ? "Retry live request"
+              : mode === "guided"
+                ? guided === "clarify"
+                  ? "Open clarification"
+                  : "Review unsupported request"
+                : parent
+                  ? "Submit revised request"
+                  : "Propose change"}
+          <Icon name="arrow" />
+        </button>
+      )}
     </form>
   );
 }
@@ -391,12 +449,13 @@ export function Thread({
   const needsRefresh =
     p.baseHead !== room.head || p.status === "stale" || sourceChanged;
   const needsNewInterpretation = p.mode === "live" && sourceChanged;
+  const stale = needsRefresh && ["pending", "stale"].includes(p.status);
   const canCarryForward =
     (p.ops.length > 0 || p.restoreHead !== undefined) &&
     !needsNewInterpretation;
   return (
-    <div className="stack">
-      <div className="spread">
+    <div className="stack request-thread">
+      <div className="spread thread-byline">
         <span className="actor">
           <span className="avatar">{p.author.name[0]}</span>
           <strong>{p.author.name}</strong>
@@ -405,11 +464,13 @@ export function Thread({
           Revision {p.baseHead} · {p.mode}
         </span>
       </div>
-      <h3>{shortTitle(p)}</h3>
-      <blockquote>{p.request}</blockquote>
-      {p.interpretation && p.interpretation !== p.request && (
-        <p>{p.interpretation}</p>
-      )}
+      <div className="thread-summary">
+        <h3>{shortTitle(p)}</h3>
+        <blockquote>{p.request}</blockquote>
+        {p.interpretation && p.interpretation !== p.request && (
+          <p className="request-reading">{p.interpretation}</p>
+        )}
+      </div>
       {p.ops.length > 0 &&
         p.inference?.attempts?.some((attempt) => attempt.readback) && (
           <p className="fine">
@@ -419,19 +480,27 @@ export function Thread({
         )}
       <Status
         tone={
-          p.status === "rejected" ? "bad" : p.ops.length ? "neutral" : "warn"
+          p.status === "rejected"
+            ? "bad"
+            : stale || !p.ops.length
+              ? "warn"
+              : "neutral"
         }
       >
-        {p.status}
+        {stale
+          ? sourceChanged
+            ? "Source changed"
+            : "Earlier revision"
+          : p.status}
       </Status>
       {p.ops.map((o, i) =>
         o.op === "set" ? (
-          <div className="field-sample" key={i}>
+          <div className="field-sample thread-change" key={i}>
             <b>{label[o.target]}</b>
             <span>{term(o.target, o.value)}</span>
           </div>
         ) : (
-          <div className="field-sample" key={i}>
+          <div className="field-sample thread-change" key={i}>
             <b>{o.field.label}</b>
             <span>{o.field.options.join(" · ")}</span>
           </div>
@@ -466,6 +535,9 @@ export function Thread({
               {room.sourceHistory.find(
                 (s) => s.id === id && s.version === p.sourceVersions[id],
               )?.title || id}
+              {!id.startsWith("request-") &&
+                p.sourceVersions[id] &&
+                ` · v${p.sourceVersions[id]}`}
             </button>
           ))}
       </div>
@@ -500,7 +572,51 @@ export function Thread({
             Preview this request <Icon name="eye" />
           </button>
         )}
-      <section className="separated">
+      {stale && (
+        <p className="stale-explanation">
+          {needsNewInterpretation
+            ? "A linked source has changed. Review its current wording in a new proposal."
+            : sourceChanged
+              ? "A linked source has changed since this request was prepared."
+              : "This request was prepared for an earlier workshop revision."}
+        </p>
+      )}
+      {canRevise && (
+        <div className="thread-actions">
+          <button
+            className={
+              p.status === "clarification" || needsNewInterpretation
+                ? "btn primary"
+                : "link"
+            }
+            onClick={() => revise()}
+          >
+            {p.status === "clarification"
+              ? "Answer clarification"
+              : "Propose a revision"}
+          </button>
+          {needsRefresh && canCarryForward && (
+            <button
+              className="link"
+              disabled={working}
+              onClick={() =>
+                run(async () =>
+                  done(
+                    (
+                      await send<{ proposalId: string }>("refresh", {
+                        proposalId: p.id,
+                      })
+                    ).proposalId,
+                  ),
+                )
+              }
+            >
+              Refresh at current head
+            </button>
+          )}
+        </div>
+      )}
+      <section className="separated thread-discussion">
         <h3>Discussion</h3>
         {room.comments
           .filter((c) => c.proposalId === p.id)
@@ -557,35 +673,7 @@ export function Thread({
         </form>
       )}
       {canRevise && (
-        <div className="wrap-links">
-          {needsNewInterpretation && (
-            <p className="fine">
-              A linked source has changed. Review its current wording in a new
-              proposal.
-            </p>
-          )}
-          <button className="link" onClick={() => revise()}>
-            Propose a revision
-          </button>
-          {needsRefresh && canCarryForward && (
-            <button
-              className="link"
-              disabled={working}
-              onClick={() =>
-                run(async () =>
-                  done(
-                    (
-                      await send<{ proposalId: string }>("refresh", {
-                        proposalId: p.id,
-                      })
-                    ).proposalId,
-                  ),
-                )
-              }
-            >
-              Refresh at current head
-            </button>
-          )}
+        <div className="wrap-links thread-disposition">
           {room.actor.role === "owner" &&
             !["applied", "rejected", "superseded"].includes(p.status) && (
               <button

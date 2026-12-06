@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Alternative, Room, Review, Selection } from "./types";
-import { balance, money, plan, shortTitle } from "./types";
+import { balance, canPreview, money, plan, shortTitle } from "./types";
 import { Icon, Status } from "./ui";
+import "./proof-review.css";
 type Props = {
   room: Room;
   review: Review | null;
@@ -49,7 +50,10 @@ export function ReviewPane({
   const bal = numbers.balanceCents;
   const tone = stale ? "warn" : check && !check.ok ? "bad" : "good";
   const alternative = review?.selection.alternative;
-  const paidDecisionDiff = spec.priceCents !== room.rules.price.valueCents;
+  const priorPrice =
+    room.revisions.find((r) => r.head === check?.baseHead)?.rules.price ??
+    room.rules.price;
+  const paidDecisionDiff = spec.priceCents !== priorPrice.valueCents;
   const requiresRationale = !!alternative || paidDecisionDiff;
   const graded = review && !stale;
   const amount = money(Math.abs(bal));
@@ -60,6 +64,20 @@ export function ReviewPane({
       alternativeValue: value,
     });
   const branch = review?.selection.proposalIds || [];
+  const contributors = room.proposals.filter((p) => branch.includes(p.id));
+  const canRecheck =
+    check &&
+    check.baseHead === room.head &&
+    contributors.length === branch.length &&
+    contributors.every((p) => canPreview(p, room));
+  const ops = contributors.flatMap((p) => p.ops);
+  const formOnly =
+    !alternative &&
+    contributors.every((p) => p.restoreHead === undefined) &&
+    ops.length === 1 &&
+    ops[0].op === "addField"
+      ? ops[0].field
+      : null;
   const restoring = branch.some(
     (id) => room.proposals.find((p) => p.id === id)?.restoreHead !== undefined,
   );
@@ -71,10 +89,97 @@ export function ReviewPane({
         (option) => !alternative || altKeys[option.target] === alternative,
       );
   const needsPriceDecision = check?.witness.checks.some(
-    (c) => c.id === room.rules.price.id && !c.ok,
+    (c) => c.id === priorPrice.id && !c.ok,
+  );
+  const sourceRows = contributors.length > 0 && (
+    <section className="proof-contributors">
+      <h3>
+        {contributors.length > 1 ? "Checked separately" : "Source request"}
+      </h3>
+      {contributors.map((p) => {
+        const evaluation = check?.individual.find((i) => i.proposalId === p.id);
+        return (
+          <button className="proof-row" key={p.id} onClick={() => thread(p.id)}>
+            <span className="proof-attribution">
+              <strong>
+                {p.author.name}
+                {contributors.length > 1 ? " alone" : ""}
+              </strong>
+              <small>{shortTitle(p)}</small>
+              {evaluation && !evaluation.ok && (
+                <small className="negative">Decision required</small>
+              )}
+            </span>
+            {contributors.length > 1 && evaluation && (
+              <b
+                className={
+                  evaluation.balanceCents >= 0 ? "positive" : "negative"
+                }
+              >
+                {balance(evaluation.balanceCents)}
+              </b>
+            )}
+            <Icon name="chev" size={14} />
+          </button>
+        );
+      })}
+    </section>
+  );
+  const financialProof = (
+    <>
+      <dl
+        className="proof-equation"
+        aria-label="Revenue and cost at full capacity"
+      >
+        <div className="proof-allocation">
+          <dt>
+            {spec.capacity} total − {spec.freePlaces} free
+          </dt>
+          <dd>{spec.capacity - spec.freePlaces} paid</dd>
+        </div>
+        {numbers.paidConfirmed > 0 && (
+          <div>
+            <dt>Existing quotes · {numbers.paidConfirmed} paid</dt>
+            <dd>{money(numbers.paidQuotedCents)}</dd>
+          </div>
+        )}
+        <div>
+          <dt>
+            {numbers.remainingPaid}{" "}
+            {numbers.paidConfirmed ? "remaining" : "paid"}{" "}
+            {numbers.remainingPaid === 1 ? "place" : "places"} ×{" "}
+            {money(numbers.priceCents)}
+          </dt>
+          <dd>{money(numbers.revenueCents - numbers.paidQuotedCents)}</dd>
+        </div>
+        <div>
+          <dt>Planned cost</dt>
+          <dd>−{money(numbers.expenseCents)}</dd>
+        </div>
+      </dl>
+      <details className="proof-assumptions">
+        <summary>Planning assumptions</summary>
+        <p>
+          Every remaining paid place sells at the listed price. Confirmed
+          tickets keep their original quotes. Fees, refunds, donations and taxes
+          are excluded.
+        </p>
+      </details>
+      <section className="proof-rule">
+        <div className="proof-rule-copy">
+          <h3>Accepted rule</h3>
+          <button className="link" onClick={showBudgetSource}>
+            Read source <Icon name="chev" size={12} />
+          </button>
+        </div>
+        <p>
+          At full capacity, ticket revenue must cover the planned workshop cost.
+        </p>
+      </section>
+    </>
   );
   return (
-    <section className="proof" aria-label="Planning proof">
+    <section className="proof proof-sheet" aria-label="Planning proof">
       <div className="panel-heading">
         <Icon name="sliders" />
         <h2>{review ? "Change review" : "Planning proof"}</h2>
@@ -101,133 +206,116 @@ export function ReviewPane({
                   ? "Approved candidate"
                   : "Ready for review"}
         </Status>
-        <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
-          {amount}
-          <span>{bal < 0 ? "gap" : bal === 0 ? "balance" : "surplus"}</span>
-        </h3>
-        <p className="at-capacity">
-          {review && branch.length > 1
-            ? "Combined plan at full capacity"
-            : "At full capacity"}
-        </p>
-        {stale && (
-          <div className="warn-box">
+        <div className={"proof-outcome" + (formOnly ? " form-outcome" : "")}>
+          {formOnly && (
+            <>
+              <p className="proof-caption">Proposed registration question</p>
+              <h3 className="proof-field-title">{formOnly.label}</h3>
+              <p className="proof-question-meta">
+                Optional dropdown · {formOnly.options.length} choices
+              </p>
+              <ul className="proof-field-options" aria-label="Answer choices">
+                {formOnly.options.map((option) => (
+                  <li key={option}>{option}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p className="proof-caption">
+            {stale
+              ? "Previously reviewed at full capacity"
+              : review && branch.length > 1
+                ? alternative
+                  ? "Revised plan at full capacity"
+                  : "Combined plan at full capacity"
+                : "At full capacity"}
+          </p>
+          <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
+            {amount}
+            <span>{bal < 0 ? "gap" : bal === 0 ? "balance" : "surplus"}</span>
+          </h3>
+        </div>
+        {stale && review && (
+          <div className="warn-box proof-stale">
             <b>Evidence has changed</b>
             <p>
-              Another registration or revision changed the inputs to this
-              review.
+              {check?.baseHead !== room.head
+                ? "The accepted revision has moved. Return to the requests to review their current status."
+                : check.evidence.data.dataVersion !== room.dataVersion
+                  ? "Registration records changed after this calculation. Recheck the candidate against the current quotes."
+                  : "A request or source changed after this calculation. Review the current requests."}
             </p>
-            <button
-              className="btn secondary"
-              disabled={busy}
-              onClick={() => preview(review!.selection)}
-            >
-              Recheck candidate
-            </button>
+            {canRecheck ? (
+              <button
+                className="btn secondary"
+                disabled={busy}
+                onClick={() => preview(review.selection)}
+              >
+                Recheck candidate
+              </button>
+            ) : (
+              <button className="btn secondary" onClick={clear}>
+                Dismiss outdated review
+              </button>
+            )}
           </div>
         )}
-        <dl className="calculation">
-          {numbers.paidConfirmed > 0 && (
-            <div>
-              <dt>Existing paid quotes ({numbers.paidConfirmed})</dt>
-              <dd>{money(numbers.paidQuotedCents)}</dd>
+        {formOnly && check?.ok && !stale ? (
+          <details className="proof-finance">
+            <summary>Inspect budget calculation</summary>
+            {financialProof}
+          </details>
+        ) : (
+          financialProof
+        )}
+        {!check?.ok && sourceRows}
+        {graded && !check?.ok && (
+          <section className="proof-options">
+            <div className="proof-choice-title">
+              <h3>Review an alternative</h3>
+              {offers.length > 0 && <small>Balance</small>}
             </div>
-          )}
-          <div>
-            <dt>
-              {numbers.paidConfirmed ? "Remaining paid places" : "Paid places"}
-            </dt>
-            <dd>{numbers.remainingPaid}</dd>
-          </div>
-          <div>
-            <dt>Ticket quote</dt>
-            <dd>× {money(spec.priceCents)}</dd>
-          </div>
-          <div>
-            <dt>Modeled revenue</dt>
-            <dd>{money(numbers.revenueCents)}</dd>
-          </div>
-          <div>
-            <dt>Planned cost</dt>
-            <dd>− {money(spec.expenseCents)}</dd>
-          </div>
-          <div className="sum">
-            <dt>Balance</dt>
-            <dd className={bal < 0 ? "negative" : "positive"}>
-              {balance(bal)}
-            </dd>
-          </div>
-        </dl>
-        <p className="fine">
-          Assumes every paid place sells. Excludes fees, refunds, donations and
-          taxes.
-        </p>
-        {review && branch.length > 1 && (
-          <section className="proof-section">
-            <h3>Checked separately</h3>
-            {check!.individual
-              .filter((i) => room.proposals.some((p) => p.id === i.proposalId))
-              .map((i) => {
-                const p = room.proposals.find((p) => p.id === i.proposalId);
+            <div className="proof-choices">
+              {offers.map((a) => {
+                const label =
+                  a.target === "priceCents"
+                    ? "Set ticket to " + money(a.value)
+                    : a.target === "expenseCents"
+                      ? "Set cost to " + money(a.value)
+                      : "Reserve " + a.value + " free places";
                 return (
                   <button
-                    key={i.proposalId}
-                    className="ledger-link"
-                    onClick={() => thread(i.proposalId)}
+                    className="proof-row"
+                    key={a.target}
+                    disabled={busy}
+                    aria-label={
+                      label + " " + balance(a.balanceCents) + " at capacity"
+                    }
+                    onClick={() => altPreview(altKeys[a.target], a.value)}
                   >
-                    <span>{p?.author.name || "Contributor"} alone</span>
-                    <b
-                      className={i.balanceCents >= 0 ? "positive" : "negative"}
-                    >
-                      {balance(i.balanceCents)}
-                    </b>
+                    <strong>{label}</strong>
+                    <b>{balance(a.balanceCents)}</b>
+                    <Icon name="chev" size={14} />
                   </button>
                 );
               })}
-          </section>
-        )}
-        {graded && !check?.ok && (
-          <section className="proof-section">
-            <h3>Review an alternative</h3>
-            <div className="alternatives">
-              {offers.map((a) => (
-                <button
-                  key={a.target}
-                  disabled={busy}
-                  onClick={() => altPreview(altKeys[a.target], a.value)}
-                >
-                  <span>
-                    <strong>
-                      {a.target === "priceCents"
-                        ? "Set ticket to " + money(a.value)
-                        : a.target === "expenseCents"
-                          ? "Set cost to " + money(a.value)
-                          : "Reserve " + a.value + " free places"}
-                    </strong>
-                    <small>{balance(a.balanceCents)} at capacity</small>
-                  </span>
-                  <Icon name="chev" />
-                </button>
-              ))}
             </div>
             {needsPriceDecision && !review.selection.replacePrice && (
-              <button
-                className="btn secondary"
-                onClick={() =>
-                  preview({ ...review.selection, replacePrice: true })
-                }
-              >
-                Review ticket decision replacement
-              </button>
-            )}
-            {alternative && (
-              <button
-                className="link"
-                disabled={busy}
-                onClick={() => preview({ proposalIds: branch })}
-              >
-                Compare the original requests
-              </button>
+              <div className="proof-price-decision">
+                <p>
+                  The accepted ticket decision is {money(priorPrice.valueCents)}
+                  . This candidate sets {money(spec.priceCents)}.
+                </p>
+                <button
+                  className="btn secondary"
+                  disabled={busy}
+                  onClick={() =>
+                    preview({ ...review.selection, replacePrice: true })
+                  }
+                >
+                  Review ticket decision replacement
+                </button>
+              </div>
             )}
             {!offers.length && !needsPriceDecision && (
               <p className="fine">
@@ -237,7 +325,7 @@ export function ReviewPane({
           </section>
         )}
         {graded && check?.ok && (
-          <section className="proof-section">
+          <section className="proof-signoff">
             <h3>
               {review.approvalId
                 ? "Apply approved revision"
@@ -247,9 +335,9 @@ export function ReviewPane({
             </h3>
             {paidDecisionDiff && (
               <p>
-                Replace the {money(room.rules.price.valueCents)} ticket decision
-                with <b>{money(spec.priceCents)}</b>. Existing quotes stay with
-                their records.
+                Replace the {money(priorPrice.valueCents)} ticket decision with{" "}
+                <b>{money(spec.priceCents)}</b>. Existing quotes stay with their
+                records.
               </p>
             )}
             {alternative === "free" && (
@@ -323,53 +411,27 @@ export function ReviewPane({
             )}
           </section>
         )}
-        <section className="proof-section rule">
-          <h3>
-            <Icon name="book" />
-            Accepted rule
-          </h3>
-          <p>
-            At full capacity, ticket revenue must cover the planned workshop
-            cost.
-          </p>
-          <button className="link" onClick={showBudgetSource}>
-            Read source <Icon name="chev" size={12} />
-          </button>
-        </section>
-        {check && (
-          <>
-            <div className="proof-section">
-              <h3>Source requests</h3>
-              {branch.map((id) => {
-                const p = room.proposals.find((p) => p.id === id);
-                return (
-                  p && (
-                    <button
-                      className="ledger-link"
-                      key={id}
-                      onClick={() => thread(id)}
-                    >
-                      <span>
-                        {p.author.name} · {shortTitle(p)}
-                      </span>
-                      <Icon name="chev" />
-                    </button>
-                  )
-                );
-              })}
-            </div>
-            <button className="link" onClick={evidence}>
-              <Icon name="page" />
-              Inspect evidence
+        {check?.ok && sourceRows}
+        <footer className="proof-foot">
+          {graded && alternative && !review.approvalId && (
+            <button
+              className="link"
+              disabled={busy}
+              onClick={() => preview({ proposalIds: branch })}
+            >
+              Compare the original requests
             </button>
-          </>
-        )}
-        {!review && (
-          <button className="link" onClick={history}>
-            <Icon name="history" />
-            Decision history
-          </button>
-        )}
+          )}
+          {check ? (
+            <button className="link" onClick={evidence}>
+              <Icon name="page" size={14} /> Inspect evidence
+            </button>
+          ) : (
+            <button className="link" onClick={history}>
+              <Icon name="history" size={14} /> Decision history
+            </button>
+          )}
+        </footer>
       </div>
     </section>
   );

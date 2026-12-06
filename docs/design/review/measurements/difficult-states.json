@@ -1,0 +1,204 @@
+{
+  "phase": "after",
+  "axeVersion": "4.11.4",
+  "viewportChecks": [
+    {
+      "w": 1440,
+      "h": 900,
+      "dialogOverflow": 0,
+      "bodyOverflow": 0,
+      "minH": 30
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "dialogOverflow": 0,
+      "bodyOverflow": 0,
+      "minH": 30
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "dialogOverflow": 0,
+      "bodyOverflow": 0,
+      "minH": 44
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "dialogOverflow": 0,
+      "bodyOverflow": 0,
+      "minH": 44
+    }
+  ],
+  "a11y": [
+    {
+      "name": "workspace desktop",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 25
+    },
+    {
+      "name": "proposal phone",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 19
+    },
+    {
+      "name": "clarification",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 16
+    },
+    {
+      "name": "empty records",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 27
+    },
+    {
+      "name": "failed model",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "examples": [
+            {
+              "html": "<p>The model can propose a bounded edit or ask for clarification. Review its interpretation before applying it.</p>",
+              "notes": [
+                "Element's background color could not be determined because it partially overlaps other elements"
+              ]
+            },
+            {
+              "html": "<span>The interpreter is unavailable. Try again or use a structured edit.</span>",
+              "notes": [
+                "Element's background color could not be determined because it partially overlaps other elements"
+              ]
+            }
+          ]
+        }
+      ],
+      "passes": 19
+    },
+    {
+      "name": "stale request",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 16
+    },
+    {
+      "name": "expired",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 14
+    },
+    {
+      "name": "double text",
+      "violations": [],
+      "incomplete": [],
+      "manual": [],
+      "passes": 20
+    }
+  ],
+  "screens": [
+    "loading",
+    "propose-desktop",
+    "propose-1440",
+    "propose-1280",
+    "propose-768",
+    "propose-390",
+    "invalid-allocation-phone",
+    "clarification",
+    "unsupported",
+    "empty-records",
+    "model-failure",
+    "quota",
+    "quota-recovery",
+    "stale-source",
+    "recorded-rejection",
+    "long-objection-phone",
+    "connection-lost",
+    "expired",
+    "double-text"
+  ],
+  "recovery": {
+    "invalidDraft": "41",
+    "staleQuota": 0,
+    "retainedNote": true,
+    "structuredTarget": "",
+    "reconnected": true,
+    "expiredNewRoom": true
+  },
+  "timings": [
+    64.59999990463257,
+    64.89999985694885,
+    61.90000009536743,
+    60.09999990463257,
+    62.09999990463257,
+    60.5,
+    60.60000014305115
+  ],
+  "browser": "158.0.8127.108",
+  "contrast": [
+    {
+      "selector": ".proposal-editor > p",
+      "fg": "rgb(24, 36, 46)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 15.781880557148861
+    },
+    {
+      "selector": ".notice span",
+      "fg": "rgb(102, 69, 24)",
+      "bg": "rgb(250, 244, 232)",
+      "ratio": 7.8909834166057315
+    },
+    {
+      "selector": ".request-error .link",
+      "fg": "rgb(36, 79, 121)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 8.503739837130546
+    },
+    {
+      "selector": ".btn.primary",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(36, 79, 121)",
+      "ratio": 8.503739837130546
+    }
+  ],
+  "longText": {
+    "dialogOverflow": 0,
+    "docOverflow": 0
+  },
+  "focus": {
+    "onOpen": "<h2 id=\"_r_0_\" tabindex=\"-1\">Propose change</h2>",
+    "outline": "rgb(54, 121, 185) solid 3px",
+    "trapped": true,
+    "restored": true
+  },
+  "doubleText": {
+    "font": "28px",
+    "dialogOverflow": 0,
+    "docOverflow": 0
+  },
+  "narrow": {
+    "dialogOverflow": 0,
+    "docOverflow": 0
+  },
+  "reduced": {
+    "matches": true,
+    "runningAnimations": 0
+  },
+  "touch": {
+    "available": 1,
+    "proposalSaved": true
+  }
+}

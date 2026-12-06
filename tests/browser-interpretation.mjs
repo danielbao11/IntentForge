@@ -11,6 +11,8 @@ export async function interpretationUI(tab, base) {
   const requestId = "request-fixture";
   let aiRequests = 0;
   let submitted;
+  let responseStatus = 503;
+  let responseMessage = "Offline fixture received the explicit submission.";
   const commands = [];
   tab.on("request", (r) => {
     if (
@@ -24,11 +26,11 @@ export async function interpretationUI(tab, base) {
     aiRequests++;
     submitted = route.request().postDataJSON();
     await route.fulfill({
-      status: 503,
+      status: responseStatus,
       json: {
         error: {
-          code: "fixture",
-          message: "Offline fixture received the explicit submission.",
+          code: responseStatus === 429 ? "quota_exhausted" : "fixture",
+          message: responseMessage,
         },
       },
     });
@@ -103,6 +105,9 @@ export async function interpretationUI(tab, base) {
     await dialog().locator(".citation-list blockquote").textContent(),
     quote,
   );
+  assert.ok(
+    await dialog().getByText("Source changed", { exact: true }).isVisible(),
+  );
   assert.equal(await btn("Preview this request").count(), 0);
   assert.equal(await btn("Refresh at current head").count(), 0);
   await capture("citation-desktop.png");
@@ -158,4 +163,44 @@ export async function interpretationUI(tab, base) {
     request: "Reserve 16 free places.",
   });
   assert.equal(await draft.inputValue(), "Reserve 16 free places.");
+
+  // A failed interpreter must leave the draft recoverable with the keyboard.
+  await btn("Continue as a structured edit").focus();
+  await tab.keyboard.press("Enter");
+  const picker = dialog().getByLabel("What should change?");
+  await picker.waitFor();
+  await tab.waitForFunction(() => document.activeElement?.tagName === "SELECT");
+  assert.ok(await picker.evaluate((e) => document.activeElement === e));
+  assert.equal(await picker.inputValue(), "");
+  assert.equal(await draft.inputValue(), "Reserve 16 free places.");
+  assert.equal(await dialog().getByRole("alert").count(), 0);
+  assert.equal(aiRequests, 1);
+
+  // A new, unstructured request must not silently inherit the example dropdown.
+  await tab.keyboard.press("Escape");
+  await btn("Propose change").click();
+  await btn("Live AI").click();
+  const note = "Reserve ten free places for this workshop.";
+  responseStatus = 429;
+  responseMessage = "The daily inference allowance is exhausted.";
+  await dialog().getByLabel("Request", { exact: true }).fill(note);
+  await dialog()
+    .getByRole("button", { name: "Propose change", exact: true })
+    .click();
+  await dialog().getByText(responseMessage, { exact: true }).waitFor();
+  assert.equal(await btn("Retry live request").count(), 0);
+  assert.ok(await btn("Continue as a structured edit").isVisible());
+  await btn("Structured edit").click();
+  assert.equal(await picker.inputValue(), "");
+  assert.equal(await dialog().getByRole("alert").count(), 0);
+  assert.equal(await dialog().getByRole("textbox").inputValue(), note);
+  assert.equal(await picker.evaluate((e) => e.checkValidity()), false);
+  await picker.selectOption("freePlaces");
+  await dialog().getByLabel("New free places").fill("10");
+  await dialog()
+    .getByRole("button", { name: "Propose change", exact: true })
+    .click();
+  await btn("Preview this request").waitFor();
+  assert.ok(await dialog().getByText(note, { exact: true }).isVisible());
+  assert.equal(aiRequests, 2);
 }

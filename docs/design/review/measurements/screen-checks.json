@@ -1,0 +1,216 @@
+{
+  "chromium": "151.0.7922.34",
+  "comparisonPaintMs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "ms": 23
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "ms": 23
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ms": 38
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ms": 24
+    }
+  ],
+  "views": [
+    {
+      "filename": "workshop-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "source-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "blockquote"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "decision-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(4) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "accepted-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "field-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "record-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "workshop-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "pageWidth": 1280,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "pageWidth": 1280,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "workshop-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > .proof-allocation > dt"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > div:nth-child(2) > dt"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-contributors > .proof-row:nth-child(2) > .proof-attribution > strong"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "workshop-390x844.png",
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "requests-390x844.png",
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-390x844.png",
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

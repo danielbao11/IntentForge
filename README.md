@@ -6,7 +6,9 @@ IntentForge lets an organizer inspect the two requests, see which accepted decis
 
 [**Open the public workshop**](https://intentforge.danielb292749.workers.dev) · [Watch the 93-second walkthrough](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-workshop-v1.0.2.mp4) · [Try the offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.0.2/IntentForge-Offline-Demo.zip) · [Read the evaluation](docs/evidence/IntentForge-Evaluation-v1.0.2.pdf)
 
-![Two independent requests each leave $50. The registration preview reserves twelve free places and the combined budget shows a $50 shortfall.](docs/design/screens/conflict-1440x900.png)
+![Current local build. Maya and Leo each have a $50 surplus alone. The workshop preview shows twelve free places and $750 in costs. The combined witness shows a $50 gap and three alternatives.](docs/design/review/workflows/witness-1440x900.png)
+
+The screenshot shows the post-release design review. The public workshop and release walkthrough above show v1.0.2. See the revised local workflow, four native viewport captures, stale $27 decision and stored dropdown answer. [Current 93-second walkthrough](docs/design/review/video/IntentForge-workshop.mp4) · [Visual QA log](docs/design/review/README.md)
 
 Two post-release reviews tested the local implementation. The follow-up covers a selection that committed the wrong requests, a stale witness download, source interpretation, and real Worker expiry. [Latest engineering review](docs/SECOND_ENGINEERING_REVIEW.md) · [First review](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
 

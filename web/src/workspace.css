@@ -1,0 +1,143 @@
+.top {
+  min-height: 68px;
+}
+.brand-row h1 {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 20px;
+  font-size: 1.71429rem;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.workspace {
+  padding-top: 24px;
+}
+.notice-area:not(:empty) {
+  margin-top: 14px;
+}
+.requests {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.requests .panel-heading {
+  border-top: 2px solid var(--ink);
+  justify-content: space-between;
+  padding-inline: 0;
+}
+.requests .counter {
+  color: var(--muted);
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.requests .request-body {
+  padding: 12px 0;
+}
+.requests .brief {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.request .avatar {
+  border-radius: 50%;
+}
+.empty-queue {
+  margin: 2px 0 16px;
+}
+.request .request-title {
+  margin-top: 4px;
+}
+.request .alone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.alone-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.check-hit {
+  min-height: 36px;
+  min-width: 36px;
+}
+@media (pointer: coarse) {
+  .check-hit,
+  .request .alone-link,
+  .request-bottom .link,
+  .user-avatar,
+  .request-title,
+  .history-shortcut {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1099px) {
+  .workspace {
+    padding-top: 16px;
+  }
+  .brand-row,
+  .top-actions {
+    gap: 10px;
+  }
+  .session-label {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .top {
+    padding-block: 9px;
+    min-height: 64px;
+  }
+  .brand-row {
+    flex-direction: column;
+    align-items: start;
+    gap: 1px;
+  }
+  .brand-row h1 {
+    border: 0;
+    padding: 0;
+    font-size: 0.87rem;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .history-shortcut {
+    min-width: 42px;
+    min-height: 44px;
+  }
+  .history-shortcut span {
+    display: none;
+  }
+  .top-actions {
+    gap: 5px;
+  }
+  .top .share {
+    padding-inline: 10px;
+  }
+  .share-room-word {
+    display: none;
+  }
+  .surface-tabs {
+    align-items: center;
+    gap: 0 8px;
+    margin-bottom: 0;
+    background: white;
+  }
+  .surface-tabs button {
+    padding-inline: 5px;
+  }
+  .surface-tabs .mobile-compare {
+    margin-inline-start: auto;
+    color: var(--primary);
+    font-size: 0.92rem;
+  }
+  .workspace {
+    padding-top: 12px;
+  }
+  .requests {
+    padding: 0 4px;
+  }
+}

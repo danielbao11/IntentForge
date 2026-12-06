@@ -1,0 +1,78 @@
+{
+  "combined": [
+    {
+      "key": "Changed number",
+      "selector": ".ledger-link b",
+      "fg": "rgb(24, 36, 46)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 15.78
+    },
+    {
+      "key": "Prior number",
+      "selector": ".ledger-link del",
+      "fg": "rgb(82, 97, 109)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.38
+    },
+    {
+      "key": "Separator arrow",
+      "selector": ".ledger-link > span:nth-child(2)",
+      "fg": "rgb(24, 36, 46)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 15.78
+    },
+    {
+      "key": "Failed total",
+      "selector": ".proof-total.negative",
+      "fg": "rgb(156, 59, 42)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.83
+    },
+    {
+      "key": "Text-input boundary",
+      "selector": "input[placeholder=\"Enter a fictional name\"]",
+      "fg": "rgb(120, 138, 152)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 3.57
+    },
+    {
+      "key": "Individual surplus",
+      "selector": ".proof-row .positive",
+      "fg": "rgb(36, 100, 72)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.02
+    }
+  ],
+  "source": [
+    {
+      "key": "Source quote",
+      "selector": ".dialog blockquote",
+      "fg": "rgb(24, 36, 46)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 15.78
+    }
+  ],
+  "tablet": [
+    {
+      "key": "Allocation row",
+      "selector": ".dialog .proof-allocation dt",
+      "fg": "rgb(82, 97, 109)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.38
+    },
+    {
+      "key": "Revenue row",
+      "selector": ".dialog .proof-equation > div:nth-child(2) dt",
+      "fg": "rgb(82, 97, 109)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.38
+    },
+    {
+      "key": "Contributor",
+      "selector": ".dialog .proof-attribution strong",
+      "fg": "rgb(24, 36, 46)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 15.78
+    }
+  ]
+}

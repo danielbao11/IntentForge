@@ -23,6 +23,7 @@ import {
   term,
 } from "./types";
 import { RoomError, useRoom } from "./room";
+import "./workspace.css";
 type Sheet = {
   kind:
     | "new"
@@ -57,6 +58,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [info, setInfo] = useState("");
+  const [inspected, setInspected] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Sheet>(null),
     [surface, setSurface] = useState<Surface>("app"),
     [full, setFull] = useState(false),
@@ -68,8 +70,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       Record<string, { balanceCents: number; ok: boolean }>
     >({});
   const reviewFocus = useRef<HTMLDivElement>(null),
-    pending = useRef(false),
-    compareBtn = useRef<HTMLButtonElement>(null);
+    pending = useRef(false);
   const open = (s: Sheet) => {
     setSheet(s);
     setError("");
@@ -81,6 +82,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     active.some((p) => p.id === id && canPreview(p, room)),
   );
   const activeCount = active.length;
+  const selectedTargets = active
+    .find((p) => p.id === inspected && canPreview(p, room))
+    ?.ops.map((op) => (op.op === "set" ? op.target : "field." + op.field.id));
+  const comparisonLabel =
+    filtered.length === 1
+      ? "Preview 1 change"
+      : "Compare " + filtered.length + " changes";
   const stale =
     !!review &&
     (room.head !== review.result.baseHead ||
@@ -148,9 +156,10 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     setSurface("review");
     if (tablet) setTabletReview(true);
     else
-      requestAnimationFrame(() =>
-        reviewFocus.current?.focus({ preventScroll: true }),
-      );
+      requestAnimationFrame(() => {
+        reviewFocus.current?.focus({ preventScroll: true });
+        if (matchMedia("(max-width:720px)").matches) window.scrollTo(0, 0);
+      });
   };
   const preview = async (selection: Selection) =>
     operate(async () => {
@@ -165,17 +174,21 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
         },
       });
       setSelected(selection.proposalIds);
+      setInspected(null);
       setSheet(null);
       focusReview();
     });
+  const returnToApp = () => {
+    setSurface("app");
+    requestAnimationFrame(() => {
+      document.getElementById("application")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  };
   const clear = () => {
     setReview(null);
     setTabletReview(false);
-    setSurface("app");
-    if (!matchMedia("(max-width:720px)").matches)
-      requestAnimationFrame(() =>
-        compareBtn.current?.focus({ preventScroll: true }),
-      );
+    returnToApp();
   };
   const commit = async (r: Review, approvalId: string) => {
     const v = await post<{ head: number }>("apply", {
@@ -185,7 +198,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     });
     setReview(null);
     setSelected([]);
-    setSurface("app");
+    returnToApp();
     setTabletReview(false);
     setInfo(
       "Revision " +
@@ -220,11 +233,11 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       setError("Compare up to three requests at once.");
       return;
     }
-    setSelected(
-      filtered.includes(id)
-        ? filtered.filter((s) => s !== id)
-        : [...filtered, id],
-    );
+    const next = filtered.includes(id)
+      ? filtered.filter((s) => s !== id)
+      : [...filtered, id];
+    setSelected(next);
+    setInspected(next.includes(id) ? id : next.length === 1 ? next[0] : null);
     setReview(null);
     setTabletReview(false);
   };
@@ -274,29 +287,48 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
   };
   return (
     <>
-      <a className="skip" href="#application">
+      <a
+        className="skip"
+        href="#application"
+        onClick={() => {
+          setSurface("app");
+          requestAnimationFrame(() =>
+            document.getElementById("application")?.focus(),
+          );
+        }}
+      >
         Skip to workshop app
       </a>
       <header className="top">
         <div className="brand-row">
           <Brand />
-          <i />
-          <span>Shared workspace</span>
+          <h1>Workshop planning</h1>
         </div>
         <div className="top-actions">
-          <button
-            className="session-label"
-            onClick={() => open({ kind: "room" })}
-          >
+          <span className="session-label">
             <span className={issue ? "offline-dot" : "online-dot"} />
-            {room.mode === "local" ? "Local room" : "Shared room"}
+            {issue
+              ? "Disconnected"
+              : room.mode === "local"
+                ? "Local room"
+                : "Shared room"}
+          </span>
+          <button
+            className="quiet history-shortcut"
+            aria-label="Decision history"
+            onClick={() => open({ kind: "history" })}
+          >
+            <Icon name="history" /> <span>Decision history</span>
           </button>
           <button
             className="btn secondary share"
+            aria-label="Share room"
             onClick={() => open({ kind: "share" })}
           >
             <Icon name="share" />
-            Share room
+            <span>
+              Share<span className="share-room-word"> room</span>
+            </span>
           </button>
           <button
             className="user-avatar"
@@ -307,19 +339,6 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           </button>
         </div>
       </header>
-      <div className="workspace-heading">
-        <div>
-          <div className="crumb">
-            <Icon name="folder" />
-            Workspace <span>/</span> Fictional workshop
-          </div>
-          <h1>Workshop planning</h1>
-        </div>
-        <button className="quiet" onClick={() => open({ kind: "history" })}>
-          <Icon name="history" />
-          Decision history
-        </button>
-      </div>
       <nav className="surface-tabs" aria-label="Workspace views">
         {(["app", "requests", "review"] as const).map((t) => (
           <button
@@ -327,6 +346,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             aria-pressed={surface === t}
             key={t}
             onClick={() => {
+              setFull(false);
               setSurface(t);
               if (t === "review" && tablet) setTabletReview(true);
             }}
@@ -334,6 +354,15 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             {t === "app" ? "App" : t === "requests" ? "Requests" : "Review"}
           </button>
         ))}
+        {surface === "app" && !review && filtered.length > 0 && (
+          <button
+            className="mobile-compare"
+            disabled={busy || !!issue}
+            onClick={() => preview({ proposalIds: filtered })}
+          >
+            {comparisonLabel} <Icon name="arrow" size={14} />
+          </button>
+        )}
       </nav>
       <div className="notice-area">
         {issue && (
@@ -370,19 +399,22 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       <main
         className={"workspace " + (full ? "full " : "") + "surface-" + surface}
       >
-        <aside className="requests">
+        <aside className="requests" aria-label="Team requests">
           <div className="panel-heading">
-            <Icon name="branch" />
             <h2>Team requests</h2>
             <span className="counter">{activeCount}</span>
           </div>
           <div className="request-body">
-            <div className="list-meta">
-              Pending review <span>Revision {room.head}</span>
-            </div>
+            {activeCount > 0 && (
+              <div className="list-meta">
+                Pending review <span>Revision {room.head}</span>
+              </div>
+            )}
             {active.length === 0 && (
-              <p className="fine">
-                No pending requests. Propose the next workshop change.
+              <p className="fine empty-queue">
+                {room.actor.role === "viewer"
+                  ? "No requests are awaiting review."
+                  : "No pending requests. Propose the next workshop change."}
               </p>
             )}
             {active.map((p) => {
@@ -392,7 +424,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               const op = p.ops[0];
               const current = op?.op === "set" ? room.spec[op.target] : null;
               return (
-                <article className="request" key={p.id}>
+                <article
+                  className="request"
+                  key={p.id}
+                  onFocusCapture={() =>
+                    setInspected(filtered.includes(p.id) ? p.id : null)
+                  }
+                >
                   <div className="spread">
                     <span className="actor">
                       <span
@@ -438,16 +476,24 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                   )}
                   <div className="request-bottom">
                     {alone[p.id] ? (
-                      <span
-                        className={alone[p.id].ok ? "positive" : "negative"}
+                      <button
+                        className={
+                          "alone-link " +
+                          (alone[p.id].ok ? "positive" : "negative")
+                        }
+                        disabled={!ready || busy || !!issue}
+                        aria-label={
+                          "Preview " +
+                          p.author.name +
+                          "'s request alone: " +
+                          shortTitle(p)
+                        }
+                        onClick={() => preview({ proposalIds: [p.id] })}
                       >
-                        <Icon
-                          name={alone[p.id].ok ? "check" : "alert"}
-                          size={13}
-                        />
                         {alone[p.id].ok ? "Alone" : "Needs review"}{" "}
                         {balance(alone[p.id].balanceCents)}
-                      </span>
+                        <Icon name="chev" size={12} />
+                      </button>
                     ) : (
                       <small>
                         {old
@@ -475,17 +521,18 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 </article>
               );
             })}
-            <button
-              ref={compareBtn}
-              className="btn primary block compare"
-              disabled={!filtered.length || busy || !!issue}
-              onClick={() => preview({ proposalIds: filtered })}
-            >
-              {filtered.length === 1
-                ? "Preview 1 change"
-                : "Compare " + filtered.length + " changes"}
-              <Icon name="arrow" />
-            </button>
+            {active.some((proposal) => canPreview(proposal, room)) && (
+              <button
+                className="btn primary block compare"
+                disabled={!filtered.length || busy || !!issue}
+                onClick={() => preview({ proposalIds: filtered })}
+              >
+                {filtered.length
+                  ? comparisonLabel
+                  : "Select requests to compare"}
+                <Icon name="arrow" />
+              </button>
+            )}
             {room.actor.role !== "viewer" && (
               <button
                 className="btn secondary block"
@@ -523,7 +570,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             </button>
           </div>
         </aside>
-        <div id="application" className="app-column">
+        <div
+          id="application"
+          className="app-column"
+          tabIndex={-1}
+          role="region"
+          aria-label="Workshop app"
+        >
           <button
             className="tablet-trigger btn secondary"
             onClick={() => {
@@ -536,6 +589,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           </button>
           <Workshop
             room={room}
+            selectedTargets={review ? undefined : selectedTargets}
             review={review}
             full={full}
             toggleFull={() => {

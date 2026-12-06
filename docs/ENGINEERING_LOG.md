@@ -1,5 +1,7 @@
 # Engineering log
 
+The December 5 local design review reproduced and corrected the missing request-to-setting link, the phone comparison path, retained quota errors and unclear source/revision recovery. It also caught an expense that wrapped mid-number despite a passing page-width check. [Before and after evidence](design/review/README.md)
+
 This log describes the original development and validation runs, including work before the first public release snapshot. The original development history and its workflow runs are private. [Measured source and data](SOURCE_REVISIONS.md)
 
 | Stage | Observation | Change and recheck |

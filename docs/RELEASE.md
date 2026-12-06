@@ -40,4 +40,6 @@ The maintained review covers the revised local source. Publishing this revision 
 
 ## Follow-up release evidence
 
+The revised local interface passed the four-viewport screen check, both main workflows and the difficult-state review. The independent physical-device and screen-reader checks remain open. [Current visual release evidence](design/review/README.md)
+
 The local verification now includes an automated Worker alarm, committed-selection and exported-witness checks, and interpretation protocol v8. Hosted deployment and a live v8 measurement remain separate release steps. [Findings and verification](SECOND_ENGINEERING_REVIEW.md)

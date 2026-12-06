@@ -1,5 +1,9 @@
 # Implementation status
 
+## Local product-design review
+
+The working form, request rail, consequence witness and recovery dialogs now share the actual proposal fields and quoted amounts. Four viewport sizes, both main workflows, real stale registrations, and synthetic provider failures were checked locally. The current release link still serves v1.0.2. [Screenshots, measurements and reproduction](docs/design/review/README.md)
+
 ## Post-release engineering review
 
 The second review corrected selection and export races, price-decision provenance, monetary interpretation, concurrent startup, event paging and Worker expiry. The revised local interpreter is v8. [Second review and reproduction](docs/SECOND_ENGINEERING_REVIEW.md)

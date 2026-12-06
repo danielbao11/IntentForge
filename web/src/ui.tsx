@@ -92,7 +92,10 @@ export function Dialog({
     const d = ref.current;
     const prior = document.activeElement as HTMLElement;
     d?.showModal();
-    d?.querySelector<HTMLElement>("[data-dialog-focus]")?.focus();
+    const initial =
+      d?.querySelector<HTMLElement>("[data-dialog-focus]") ??
+      d?.querySelector<HTMLElement>("header h2");
+    initial?.focus({ preventScroll: true });
     return () => {
       d?.close();
       if (prior?.isConnected) prior.focus();
@@ -121,7 +124,9 @@ export function Dialog({
       }}
     >
       <header>
-        <h2 id={id}>{title}</h2>
+        <h2 id={id} tabIndex={-1}>
+          {title}
+        </h2>
         <button
           className="icon-btn"
           aria-label="Close dialog"

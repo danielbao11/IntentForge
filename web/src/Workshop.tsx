@@ -7,11 +7,13 @@ import type {
   Spec,
 } from "./types";
 import { pendingRegistration } from "./room";
-import { money, plan } from "./types";
+import { money, plan, questionChanges } from "./types";
+import "./workshop-review.css";
 import { Icon, Notice, Status } from "./ui";
 type Props = {
   room: Room;
   review: Review | null;
+  selectedTargets?: readonly string[];
   busy: boolean;
   showAccepted: () => void;
   lineage: (target: string) => void;
@@ -21,41 +23,116 @@ type Props = {
   full: boolean;
   toggleFull: () => void;
 };
-function SeatSheet({
+const count = new Intl.NumberFormat("en-US");
+
+function WorkshopSummary({
   spec,
-  freeCount,
-  paidCount,
+  base,
+  selected,
+  lineage,
 }: {
   spec: Spec;
-  freeCount: number;
-  paidCount: number;
+  base?: Spec;
+  selected: readonly string[];
+  lineage: Props["lineage"];
 }) {
-  const total = spec.capacity,
-    individualSeats = total <= 80;
-  const count = individualSeats ? total : 40;
+  // Show the same field keys as the requests and the decision history.
+  const values = [
+    {
+      key: "freePlaces",
+      label: "Free places",
+      value: count.format(spec.freePlaces),
+      before: base && count.format(base.freePlaces),
+    },
+    {
+      key: "paid",
+      label: "Paid places",
+      value: count.format(spec.capacity - spec.freePlaces),
+      before: base && count.format(base.capacity - base.freePlaces),
+    },
+    {
+      key: "expenseCents",
+      label: "Planned cost",
+      value: money(spec.expenseCents),
+      before: base && money(base.expenseCents),
+    },
+  ];
   return (
-    <figure className="seat-sheet">
-      <div className="seat-map" aria-hidden="true">
-        {Array.from({ length: count }, (_, i) => {
-          const pos = individualSeats ? i : (i * total) / count;
-          return (
-            <i
-              key={i}
-              className={
-                (pos < spec.freePlaces ? "free" : "paid") +
-                (pos < freeCount ||
-                (pos >= spec.freePlaces && pos < spec.freePlaces + paidCount)
-                  ? " taken"
-                  : "")
-              }
-            />
-          );
-        })}
+    <section className="allocation-sheet" aria-label="Workshop allocation">
+      <div className="allocation-heading">
+        <h2 data-related={selected.includes("title") || undefined}>
+          {spec.title}
+          {selected.includes("title") && (
+            <small className="request-marker">Selected request</small>
+          )}
+        </h2>
+        <span
+          className="allocation-capacity"
+          data-related={selected.includes("capacity") || undefined}
+        >
+          {base && base.capacity !== spec.capacity && (
+            <del>{count.format(base.capacity)}</del>
+          )}
+          {count.format(spec.capacity)} places
+          {selected.includes("capacity") && (
+            <small className="request-marker">Selected request</small>
+          )}
+        </span>
       </div>
-      <figcaption>
-        {total} places {individualSeats ? "in total" : "· proportional view"}
-      </figcaption>
-    </figure>
+      {base && base.title !== spec.title && (
+        <p className="previous-title">Previously {base.title}</p>
+      )}
+      <div className="allocation-scale" aria-hidden="true">
+        <i style={{ width: (100 * spec.freePlaces) / spec.capacity + "%" }} />
+      </div>
+      <dl className="allocation-values">
+        {values.map(({ key, label, value, before }) => (
+          <div
+            key={key}
+            data-changed={
+              (before !== undefined && before !== value) || undefined
+            }
+            data-related={selected.includes(key) || undefined}
+          >
+            <dt>
+              {key !== "expenseCents" && (
+                <i
+                  className={
+                    "allocation-key " + (key === "paid" ? "paid" : "free")
+                  }
+                  aria-hidden="true"
+                />
+              )}
+              {key === "paid" ? (
+                label
+              ) : (
+                <button
+                  type="button"
+                  aria-label={"Review history for " + label.toLowerCase()}
+                  title={"Review history for " + label.toLowerCase()}
+                  onClick={() => lineage(key)}
+                >
+                  {label} <Icon name="history" size={12} />
+                </button>
+              )}
+            </dt>
+            <dd>
+              {before !== undefined && before !== value && (
+                <>
+                  <span className="sr-only">From </span>
+                  <del>{before}</del>
+                  <span className="sr-only"> to </span>
+                </>
+              )}
+              <span className="allocation-figure">{value}</span>
+            </dd>
+            {selected.includes(key) && (
+              <small className="request-marker">Selected request</small>
+            )}
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 function Records({
@@ -63,7 +140,9 @@ function Records({
   fields,
   revisions,
   lineage,
+  openRegistration,
 }: {
+  openRegistration?: () => void;
   records: Registration[];
   revisions: Room["revisions"];
   fields: Spec["fields"];
@@ -99,28 +178,46 @@ function Records({
         </select>
       </div>
       {shown.length === 0 ? (
-        <div className="empty">
-          <Icon name="list" size={23} />
+        <div className="records-empty">
           <h3>
             {records.length ? "No matching records" : "No registrations yet"}
           </h3>
           <p>
             {records.length
               ? "Choose another status to see attendees."
-              : "Reserve a fictional attendee’s place to see their ticket and original quote here."}
+              : "Each registration keeps the attendee’s ticket price and form answers."}
           </p>
+          {records.length ? (
+            <button className="link" onClick={() => setFilter("all")}>
+              Show all records
+            </button>
+          ) : (
+            openRegistration && (
+              <button className="link" onClick={openRegistration}>
+                Register an attendee <Icon name="arrow" size={14} />
+              </button>
+            )
+          )}
         </div>
       ) : (
         <ul className="record-list">
           {shown.toReversed().map((r) => (
             <li key={r.id}>
-              <div className="spread">
-                <strong>{r.name}</strong>
-                <strong>{money(r.quotedPriceCents)}</strong>
-              </div>
-              <div className="meta">
-                {r.ticketTier === "free" ? "Free" : "Paid"} place · {r.status} ·
-                Registered at revision {r.creationRevision}
+              <div className="registration-entry">
+                <div>
+                  <strong className="attendee-name">{r.name}</strong>
+                  <span className="record-detail">
+                    {r.ticketTier === "free" ? "Free" : "Paid"} place · Revision{" "}
+                    {r.creationRevision}
+                  </span>
+                </div>
+                <Status tone={r.status === "confirmed" ? "good" : "warn"}>
+                  {r.status === "confirmed" ? "Confirmed" : "Waitlisted"}
+                </Status>
+                <div className="record-quote">
+                  <strong>{money(r.quotedPriceCents)}</strong>
+                  <span className="record-detail">Original quote</span>
+                </div>
               </div>
               {visibleFields(r).map((f) => (
                 <div key={f.id} className="answer">
@@ -145,6 +242,7 @@ function Records({
 export function Workshop({
   room,
   review,
+  selectedTargets = [],
   busy,
   showAccepted,
   lineage,
@@ -164,7 +262,20 @@ export function Workshop({
     [terms, setTerms] = useState<number | null>(original?.head ?? null),
     [sending, setSending] = useState(false);
   const inFlight = useRef(false);
+  const nameInput = useRef<HTMLInputElement>(null);
+  const base = review?.result.candidate.baseSpec;
   const spec = review?.result.spec || room.spec;
+  const fieldChanges = new Map(
+    (base ? questionChanges(base, spec) : []).map((change) => [
+      change.id,
+      change.action,
+    ]),
+  );
+  const pendingQuestion = selectedTargets.some(
+    (target) =>
+      target.startsWith("field.") &&
+      !spec.fields.some((field) => target === "field." + field.id),
+  );
   const calc = useMemo(
     () => review?.result.witness || plan(spec, room.registrations),
     [review, spec, room.registrations],
@@ -222,7 +333,7 @@ export function Workshop({
     }
   };
   return (
-    <article className="workshop">
+    <article className="workshop" data-preview={!!review || undefined}>
       <div className="app-bar">
         <span>
           <Icon name="ticket" />
@@ -244,31 +355,13 @@ export function Workshop({
           </button>
         </div>
       </div>
-      <div className="ticket-sheet">
-        <div className="ticket-copy">
-          <div className="ticket-kicker">
-            <Icon name="ticket" />
-            Workshop admission
-          </div>
-          <h1>{spec.title}</h1>
-          <div className="ticket-legend">
-            <span>
-              <i className="swatch free" />
-              {spec.freePlaces} free
-            </span>
-            <span>
-              <i className="swatch paid" />
-              {spec.capacity - spec.freePlaces} paid
-            </span>
-          </div>
-        </div>
-        <SeatSheet
-          spec={spec}
-          freeCount={calc.freeConfirmed}
-          paidCount={calc.paidConfirmed}
-        />
-      </div>
-      <div className="app-tabs" aria-label="Application views">
+      <WorkshopSummary
+        spec={spec}
+        base={base}
+        selected={selectedTargets}
+        lineage={lineage}
+      />
+      <div className="app-tabs" role="group" aria-label="Application views">
         <button
           className={tab === "form" ? "active" : ""}
           aria-pressed={tab === "form"}
@@ -291,7 +384,9 @@ export function Workshop({
           <div className="preview-note">
             <span>
               <Icon name="eye" />
-              Preview only
+              {tab === "records"
+                ? "Records from the accepted app"
+                : "Form preview · submissions disabled"}
             </span>
             <button className="link" onClick={showAccepted}>
               Back to accepted app
@@ -304,6 +399,14 @@ export function Workshop({
             fields={room.spec.fields}
             revisions={room.revisions}
             lineage={lineage}
+            openRegistration={
+              room.actor.role !== "viewer" && !review
+                ? () => {
+                    setTab("form");
+                    requestAnimationFrame(() => nameInput.current?.focus());
+                  }
+                : undefined
+            }
           />
         ) : (
           <>
@@ -320,6 +423,11 @@ export function Workshop({
                     return (
                       <label
                         key={t}
+                        data-related={
+                          selectedTargets.includes(
+                            t === "paid" ? "priceCents" : "freePlaces",
+                          ) || undefined
+                        }
                         className={
                           "ticket-choice " + (tier === t ? "chosen" : "")
                         }
@@ -338,10 +446,27 @@ export function Workshop({
                             {t === "paid" ? "Paid place" : "Free place"}
                           </strong>
                           <small>
-                            {n > 0 ? n + " available" : "Waitlist open"}
+                            {n > 0
+                              ? count.format(n) + " available"
+                              : "Waitlist open"}
                           </small>
+                          {t === "paid" &&
+                            selectedTargets.includes("priceCents") && (
+                              <small className="request-marker">
+                                Selected request
+                              </small>
+                            )}
                         </span>
                         <b>
+                          {t === "paid" &&
+                            base &&
+                            base.priceCents !== spec.priceCents && (
+                              <>
+                                <span className="sr-only">From </span>
+                                <del>{money(base.priceCents)}</del>
+                                <span className="sr-only"> to </span>
+                              </>
+                            )}
                           {t === "paid" ? money(spec.priceCents) : money(0)}
                         </b>
                       </label>
@@ -352,6 +477,7 @@ export function Workshop({
               <label className="field">
                 Attendee name{" "}
                 <input
+                  ref={nameInput}
                   placeholder="Enter a fictional name"
                   maxLength={64}
                   required
@@ -365,8 +491,29 @@ export function Workshop({
                   pattern=".*\S.*"
                 />
               </label>
+              {pendingQuestion && !review && (
+                <p className="pending-question">
+                  The selected request changes this form. Compare it to see the
+                  proposed question.
+                </p>
+              )}
               {spec.fields.map((f) => (
-                <div className="field" key={f.id}>
+                <div
+                  className="field"
+                  key={f.id}
+                  data-related={
+                    selectedTargets.includes("field." + f.id) || undefined
+                  }
+                  data-changed={fieldChanges.has(f.id) || undefined}
+                >
+                  {selectedTargets.includes("field." + f.id) && (
+                    <small className="request-marker">Selected request</small>
+                  )}
+                  {fieldChanges.has(f.id) && (
+                    <span className="field-diff">
+                      {fieldChanges.get(f.id)} · Preview
+                    </span>
+                  )}
                   <div className="spread question-label">
                     <label htmlFor={"question-" + f.id}>
                       {f.label}{" "}
@@ -413,7 +560,7 @@ export function Workshop({
                 </Notice>
               )}
               {fail && <Notice bad>{fail}</Notice>}
-              {sent && (
+              {sent && !review && (
                 <Notice>
                   {sent}{" "}
                   <button
@@ -459,7 +606,9 @@ export function Workshop({
       <footer className="app-footer">
         <span>
           <Icon name="branch" />
-          Revision {room.head}
+          {review
+            ? "Preview based on revision " + review.result.baseHead
+            : "Revision " + room.head}
         </span>
         <button className="link" onClick={() => lineage("priceCents")}>
           Ticket decision <Icon name="chev" size={13} />

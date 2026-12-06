@@ -19,6 +19,7 @@ import {
 } from "./browser-review-integrity.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
 import { interpretationUI } from "./browser-interpretation.mjs";
+import { reviewFromPhone, reviewFromRequest } from "./browser-design.mjs";
 
 const listener = createServer();
 listener.listen(0, "127.0.0.1");
@@ -129,6 +130,8 @@ try {
     await click(tab, "Reserve place");
     await tab.getByText(new RegExp("Registered · " + name)).waitFor();
   }
+  await reviewFromRequest({ page, room, ok });
+  await reviewFromPhone({ page, room, ok });
   await reviewedExport({
     page,
     room,

@@ -1,5 +1,7 @@
 # Workshop interface review
 
+This is the release-era visual record. The local follow-up contains the revised allocation, consequence witness, four-viewport gallery and measured accessibility checks. [Current visual QA log](review/README.md)
+
 The registration ticket carries the allocation itself. The blue area shows one mark per place for allocations through 80 places and a labeled proportional view for larger workshops. Two short labels give the exact free and paid counts. A dotted tear line separates the workshop title from the allocation. The form is a real registration surface. The review pane derives its ledger from the checked candidate and stored ticket quotes.
 
 ## Composition studies
