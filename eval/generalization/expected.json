@@ -1,0 +1,474 @@
+[
+  {
+    "id": "g01",
+    "family": "dropdown",
+    "kind": "clarification"
+  },
+  {
+    "id": "g02",
+    "family": "dropdown",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Thread color",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Ochre",
+          "Teal",
+          "Slate"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Ochre",
+        "Teal",
+        "Slate"
+      ]
+    }
+  },
+  {
+    "id": "g03",
+    "family": "prospective price",
+    "kind": "clarification"
+  },
+  {
+    "id": "g04",
+    "family": "prospective price",
+    "kind": "clarification"
+  },
+  {
+    "id": "g05",
+    "family": "dropdown",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Press size",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Pocket",
+          "Folio"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Pocket",
+        "Folio"
+      ]
+    }
+  },
+  {
+    "id": "g06",
+    "family": "prospective price",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g07",
+    "family": "existing form",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Badge design",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Leaf",
+          "Wave"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Leaf",
+        "Wave"
+      ]
+    }
+  },
+  {
+    "id": "g08",
+    "family": "existing form",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g09",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "g10",
+    "family": "broader workflow",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g11",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 58804
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$588.04"
+      ]
+    }
+  },
+  {
+    "id": "g12",
+    "family": "existing form",
+    "kind": "clarification"
+  },
+  {
+    "id": "g13",
+    "family": "dropdown",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g14",
+    "family": "prospective price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2425
+    },
+    "evidence": {
+      "sourceId": "rates",
+      "terms": [
+        "$24.25"
+      ]
+    }
+  },
+  {
+    "id": "g15",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 37
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "thirty-seven"
+      ]
+    }
+  },
+  {
+    "id": "g16",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 51132
+    },
+    "evidence": {
+      "sourceId": "receipt",
+      "terms": [
+        "$511.32"
+      ]
+    }
+  },
+  {
+    "id": "g17",
+    "family": "existing form",
+    "kind": "clarification"
+  },
+  {
+    "id": "g18",
+    "family": "existing form",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g19",
+    "family": "existing form",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g20",
+    "family": "broader workflow",
+    "kind": "clarification"
+  },
+  {
+    "id": "g21",
+    "family": "prospective price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3208
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$32.08"
+      ]
+    }
+  },
+  {
+    "id": "g22",
+    "family": "broader workflow",
+    "kind": "clarification"
+  },
+  {
+    "id": "g23",
+    "family": "broader workflow",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g24",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 12
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "g25",
+    "family": "dropdown",
+    "kind": "clarification"
+  },
+  {
+    "id": "g26",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 58
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "58"
+      ]
+    }
+  },
+  {
+    "id": "g27",
+    "family": "existing form",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g28",
+    "family": "prospective price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 750
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$7.50"
+      ]
+    }
+  },
+  {
+    "id": "g29",
+    "family": "broader workflow",
+    "kind": "clarification"
+  },
+  {
+    "id": "g30",
+    "family": "prospective price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3675
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$36.75"
+      ]
+    }
+  },
+  {
+    "id": "g31",
+    "family": "dropdown",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Seat zone",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Window",
+          "Aisle"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Window",
+        "Aisle"
+      ]
+    }
+  },
+  {
+    "id": "g32",
+    "family": "dropdown",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Apron fit",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Short",
+          "Regular",
+          "Long"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Short",
+        "Regular",
+        "Long"
+      ]
+    }
+  },
+  {
+    "id": "g33",
+    "family": "broader workflow",
+    "kind": "clarification"
+  },
+  {
+    "id": "g34",
+    "family": "prospective price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 1920
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$19.20"
+      ]
+    }
+  },
+  {
+    "id": "g35",
+    "family": "dropdown",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Handoff",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Collect onsite",
+          "Ship later"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "packing",
+      "terms": [
+        "Collect onsite",
+        "Ship later"
+      ]
+    }
+  },
+  {
+    "id": "g36",
+    "family": "existing form",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g37",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Bindery 204"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Bindery 204"
+      ]
+    }
+  },
+  {
+    "id": "g38",
+    "family": "broader workflow",
+    "kind": "unsupported"
+  },
+  {
+    "id": "g39",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 13
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "thirteen"
+      ]
+    }
+  },
+  {
+    "id": "g40",
+    "family": "broader workflow",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Maps in Miniature"
+    },
+    "evidence": {
+      "sourceId": "program",
+      "terms": [
+        "Maps in Miniature"
+      ]
+    }
+  }
+]
