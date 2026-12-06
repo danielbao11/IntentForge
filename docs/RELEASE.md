@@ -40,6 +40,8 @@ The first review reproduced and fixed failures in booking retries, witness attri
 
 ## Release 1.1.0
 
+For the standalone player regression, build the client, install Google Chrome and run `npm run test:demo`. A disposable HTTP server returns the full MP4 for every request. The check exercises native playback, seeks to three captioned decisions on desktop and phone layouts, counts downloads and verifies recovery after a failed media request.
+
 The revised interface passed the four-viewport screen check, both main workflows and the difficult-state review. The walkthrough was captured from this release’s reviewed application in a disposable local room. Independent physical-device and screen-reader checks remain open. [Watch the walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Recording in the repository](design/review/video/IntentForge-workshop.mp4) · [Captions](design/review/video/workshop.vtt) · [Visual release evidence](design/review/README.md)
 
 Local verification covered 94 engine and service tests, 29 Chromium workflows, 426 synthetic cases per comparison arm, and workerd checks for storage, alarms, replay, expiry and revocation. The reviewed interpreter is v8. The archived language trials and evaluation PDF retain their original versions, sample sizes and conclusions. [Findings and verification](SECOND_ENGINEERING_REVIEW.md) · [Frozen language results](../eval/LIVE.md) · [Evaluation PDF from v1.0.2](evidence/IntentForge-Evaluation-v1.0.2.pdf)

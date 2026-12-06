@@ -1,5 +1,13 @@
 # Hosted workshop verification
 
+## Public reading and playback in 1.1.1
+
+Worker version `07734498-d7a3-4ec0-bbd2-4a041760d64c` serves the release on the same Free account. The signed-out 1.1.0 review found that a 256-byte MP4 range request returned HTTP 200 and all 3,027,421 bytes. The film played but dragging the timeline restarted it in Chrome. Release 1.1.1 lets the browser seek within one complete download and offers the release download if playback fails.
+
+The stable evaluation URL returned HTTP 200 with the PDF content type. Its 341,740 bytes match the four-page v1.0.2 report, SHA-256 `6bc4e4a1b9aad9f46fc6713c37d42721097196de0128198da3ece194bf876bc0`. The captioned film retains SHA-256 `a40fdcb451e78c1f476ae9e15fa46e16a1221bb2ada96fc70fa743176966d69d`. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Read the report](https://intentforge.danielb292749.workers.dev/evaluation.pdf)
+
+On the reviewed public workshop, two independent browser sessions checked the combined $50 gap and the $27 price decision. Four $25 registrations invalidated the organizer’s reviewed $6 surplus. Rechecking showed $100 in original quotes and $648 from the remaining paid places against the $750 cost, leaving a $2 gap. The signed-out visitor check also accepted a fresh revision and reloaded the saved $27 registration. These checks made zero model calls.
+
 ## Reviewed workshop release 1.1.0
 
 On December 5, 2026 (Pacific), the deployment account’s Workers plans page showed **Free** as the current plan. Release 1.1.0 updated the existing Worker to version `06e34c90-4940-496b-ae19-f832c041d679`. It kept the existing room and quota Durable Objects and the capped model binding. The deployment and visitor checks use static assets, deterministic previews and fictional registrations. No paid service or plan upgrade was activated.

@@ -1,6 +1,8 @@
 # Implementation status
 
-## Release 1.1.0
+## Release 1.1.1
+
+The signed-out review found that the hosted film restarted when a visitor sought ahead. The updated player uses one download of the 3 MB film for native playback and seeking. The evaluation has a stable direct PDF link. [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Archived evaluation](https://intentforge.danielb292749.workers.dev/evaluation.pdf)
 
 The reviewed workshop was deployed to the existing Workers Free service on December 5. An existing room kept its original $25 registration through the rollout. [Deployment record](docs/HOSTED_VERIFICATION.md#reviewed-workshop-release-110)
 

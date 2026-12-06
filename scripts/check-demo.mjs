@@ -1,0 +1,124 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { basename, extname, join } from "node:path";
+import { chromium } from "playwright";
+
+// Run from the repository root after npm run build. Use Chrome's H.264 decoder.
+const policy = (await readFile("dist/_headers", "utf8")).match(
+  /Content-Security-Policy: (.+)/,
+)[1];
+const mime = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".png": "image/png",
+  ".css": "text/css",
+  ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt",
+};
+let downloads = 0;
+let failVideo = false;
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  const file =
+    url.pathname === "/demo.html"
+      ? "dist/demo.html"
+      : join("dist/assets", basename(url.pathname));
+  try {
+    const bytes = await readFile(file);
+    if (extname(file) === ".mp4") {
+      downloads++;
+      if (failVideo) {
+        res.writeHead(503);
+        return res.end();
+      }
+    }
+    // This host deliberately ignores Range, as observed on the public endpoint.
+    res.writeHead(200, {
+      "Content-Type": mime[extname(file)],
+      "Content-Length": bytes.length,
+      "Content-Security-Policy": policy,
+    });
+    res.end(bytes);
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+});
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
+const url = "http://127.0.0.1:" + server.address().port + "/demo.html";
+let browser;
+try {
+  browser = await chromium.launch({ channel: "chrome" });
+  for (const width of [1440, 390]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 844 },
+    });
+    const page = await context.newPage();
+    const count = downloads;
+    await page.goto(url);
+    page.setDefaultTimeout(8000);
+    await page.waitForFunction(
+      () => document.querySelector("video").duration === 93,
+    );
+    const video = page.locator("video");
+    await video.focus();
+    await page.keyboard.press("Space");
+    await page.waitForFunction(
+      () => document.querySelector("video").currentTime > 0,
+    );
+    await video.evaluate((el) => {
+      el.pause();
+      el.textTracks[0].mode = "hidden";
+    });
+    await page.waitForFunction(
+      () => document.querySelector("video").textTracks[0].cues?.length === 15,
+    );
+    for (const [seconds, phrase] of [
+      [34, "$700"],
+      [48, "reduce the expense"],
+      [86, "Field lineage"],
+    ]) {
+      await video.evaluate((el, time) => {
+        el.currentTime = time;
+      }, seconds);
+      await page.waitForFunction(
+        ({ seconds, phrase }) => {
+          const film = document.querySelector("video");
+          return (
+            !film.seeking &&
+            film.currentTime === seconds &&
+            film.textTracks[0].activeCues?.[0]?.text.includes(phrase)
+          );
+        },
+        { seconds, phrase },
+      );
+    }
+    assert.equal(downloads - count, 1, "One full MP4 download per visit");
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
+    await context.close();
+  }
+  failVideo = true;
+  const page = await browser.newPage();
+  await page.goto(url);
+  await page
+    .getByRole("status")
+    .filter({ hasText: "could not play" })
+    .waitFor();
+  assert.match(
+    await page.getByRole("link", { name: "Download MP4" }).getAttribute("href"),
+    /^https:\/\/github\.com\/danielbao11\/IntentForge\/releases\/download\/.+\.mp4$/,
+  );
+  console.log(
+    "Full-response playback, three seeks and matching captions passed at 1440px and 390px. The download fallback remained available after a 503.",
+  );
+} finally {
+  await browser?.close();
+  server.close();
+}
