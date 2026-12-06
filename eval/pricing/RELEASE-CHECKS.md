@@ -1,0 +1,8 @@
+# Pricing release checks
+
+The fresh study's primary endpoint and scoring are in the [frozen design](DESIGN.md). The following checks protect the release decision. They do not change the study's outcomes.
+
+1. Replay one already recorded response stream for each of the 16 first follow-up requests, 12 transfer requests and 40 general workshop requests. Use the candidate arm's replies from the first two studies and the scheduled originating arm from the third. Both decoders must receive the exact recorded messages, including any repair. Report every exact-task gain, loss and incorrect proposal. Check all five disclosed prices and compare all 40 v11 outputs against their published domain objects.
+2. Exercise the public room handler, ordinary permission and cost limits, two different registration quotes, transaction and approval behavior. Run the repository tests, browser workflows, Worker integration and offline experiment. Compare the old results and reports byte for byte against the last published release.
+3. Inspect each incorrect proposal and paired loss on the fresh study. A newly introduced wrong price, an instruction applied to historical quotes, or an actionable proposal for a request that authorizes none requires resolution before releasing that behavior. Skipping or silently relabeling an observation cannot clear this gate. A later repair tested on disclosed cases must be reported separately.
+4. Verify the current account is on Workers Free for live research and deployment. Retain normal application limits. After rollout read an existing room, preserve the original quote, and check the public app, recording and evidence from a signed-out client.

@@ -24,13 +24,16 @@ export const unitCost = (usage) => {
 export function openJournal(path, identity) {
   const maximumPhysicalCalls =
     identity.allowance?.maximumPhysicalCalls ?? allowance.maximumPhysicalCalls;
+  const studyCeiling =
+    {
+      "workshop-generalization/1": 88,
+      "workshop-pricing/1":
+        { matched: 68, independent: 128 }[identity.comparisonMode] ?? 0,
+    }[identity.study] ?? allowance.maximumPhysicalCalls;
   assert(
     Number.isSafeInteger(maximumPhysicalCalls) &&
       maximumPhysicalCalls > 0 &&
-      maximumPhysicalCalls <=
-        (identity.study === "workshop-generalization/1"
-          ? 88
-          : allowance.maximumPhysicalCalls),
+      maximumPhysicalCalls <= studyCeiling,
   );
   const priorCarry = identity.priorUsage?.estimatedUnpostedNeurons ?? 0;
   assert(Number.isSafeInteger(priorCarry) && priorCarry >= 0);
