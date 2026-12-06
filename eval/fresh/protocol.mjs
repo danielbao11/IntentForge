@@ -40,7 +40,7 @@ export function freshContext(id) {
         text: "Ticket revenue at capacity should cover workshop expense. The accepted paid ticket costs $25.",
       },
       ...structuredClone(item.sources),
-      { id: "request", version: 1, text: item.request },
+      { id: "request-" + id, version: 1, text: item.request },
     ],
     thread: [],
   };
