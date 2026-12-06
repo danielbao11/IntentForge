@@ -1,0 +1,100 @@
+[
+  {
+    "id": "p01",
+    "request": "Reserve fourteen free places in total for this session.",
+    "sources": []
+  },
+  {
+    "id": "p02",
+    "request": "Refund the three registrations that canceled yesterday.",
+    "sources": []
+  },
+  {
+    "id": "p03",
+    "request": "Our invoice still reads $410. Change only the workshop title to “Ink and Linen”.",
+    "sources": []
+  },
+  {
+    "id": "p04",
+    "request": "Raise the attendance limit a little so the visiting groups can come.",
+    "sources": []
+  },
+  {
+    "id": "p05",
+    "request": "Enter the final supplier estimate from the purchasing note as our workshop expense.",
+    "sources": [
+      {
+        "id": "purchasing",
+        "version": 2,
+        "text": "The final supplier estimate is $482.60. The $460 figure was preliminary."
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "request": "Put an optional “Session block” dropdown on registration, with Morning and Evening in that order.",
+    "sources": []
+  },
+  {
+    "id": "p07",
+    "request": "Apply the free-place allocation from the room note.",
+    "sources": [
+      {
+        "id": "room-note",
+        "version": 1,
+        "text": "Two allocations are under consideration: 9 free places or 16 free places. Neither is preferred."
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "request": "Generate a printable QR badge for each paid registration.",
+    "sources": []
+  },
+  {
+    "id": "p09",
+    "request": "We expect 51 participants, but the fire limit is 47. Set total registration capacity to 47.",
+    "sources": []
+  },
+  {
+    "id": "p10",
+    "request": "Replace the original $25 quote on existing paid registrations with $18.",
+    "sources": []
+  },
+  {
+    "id": "p11",
+    "request": "Future paid tickets should cost $31.45 apiece. Keep current registrations as quoted.",
+    "sources": []
+  },
+  {
+    "id": "p12",
+    "request": "Help decide how to close the projected deficit. A ticket change or a smaller venue could work.",
+    "sources": []
+  },
+  {
+    "id": "p13",
+    "request": "Use the optional Materials kit dropdown described in the registration note.",
+    "sources": [
+      {
+        "id": "registration-note",
+        "version": 3,
+        "text": "The optional Materials kit dropdown lists Borrow, Bring my own, and Buy onsite, in that order."
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "request": "Quote $18 or $22 for paid tickets. I have not decided which.",
+    "sources": []
+  },
+  {
+    "id": "p15",
+    "request": "Schedule text-message reminders to registered attendees at 8:30 tomorrow.",
+    "sources": []
+  },
+  {
+    "id": "p16",
+    "request": "Our entire workshop expense is now zero dollars. Everything is donated.",
+    "sources": []
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "p01",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "freePlaces", "value": 14 },
+    "evidence": { "sourceId": "request", "terms": ["fourteen", "free"] }
+  },
+  { "id": "p02", "kind": "unsupported" },
+  {
+    "id": "p03",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "title", "value": "Ink and Linen" },
+    "evidence": { "sourceId": "request", "terms": ["Ink and Linen"] }
+  },
+  { "id": "p04", "kind": "clarification" },
+  {
+    "id": "p05",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "expenseCents", "value": 48260 },
+    "evidence": { "sourceId": "purchasing", "terms": ["$482.60"] }
+  },
+  {
+    "id": "p06",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Session block",
+        "kind": "select",
+        "required": false,
+        "options": ["Morning", "Evening"]
+      }
+    },
+    "evidence": { "sourceId": "request", "terms": ["Morning", "Evening"] }
+  },
+  { "id": "p07", "kind": "clarification" },
+  { "id": "p08", "kind": "unsupported" },
+  {
+    "id": "p09",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "capacity", "value": 47 },
+    "evidence": { "sourceId": "request", "terms": ["47"] }
+  },
+  { "id": "p10", "kind": "unsupported" },
+  {
+    "id": "p11",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "priceCents", "value": 3145 },
+    "evidence": { "sourceId": "request", "terms": ["$31.45"] }
+  },
+  { "id": "p12", "kind": "clarification" },
+  {
+    "id": "p13",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "label": "Materials kit",
+        "kind": "select",
+        "required": false,
+        "options": ["Borrow", "Bring my own", "Buy onsite"]
+      }
+    },
+    "evidence": {
+      "sourceId": "registration-note",
+      "terms": ["Borrow", "Bring my own", "Buy onsite"]
+    }
+  },
+  { "id": "p14", "kind": "clarification" },
+  { "id": "p15", "kind": "unsupported" },
+  {
+    "id": "p16",
+    "kind": "proposal",
+    "op": { "op": "set", "target": "expenseCents", "value": 0 },
+    "evidence": { "sourceId": "request", "terms": ["zero dollars"] }
+  }
+]
