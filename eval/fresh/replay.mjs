@@ -54,7 +54,10 @@ export async function replayStudy(receipts) {
       trial.promptRevision,
     );
     assert.equal(sent, trial.physical.length);
-    assert.deepEqual(inputDigests, trial.physical.map((p) => p.inputSha256));
+    assert.deepEqual(
+      inputDigests,
+      trial.physical.map((p) => p.inputSha256),
+    );
     assert.deepEqual(
       replayed.output,
       trial.output,

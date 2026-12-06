@@ -83,6 +83,14 @@ As in v3, a production response can return an exact dollar literal for a ticket 
 
 For a directly named setting and amount, the server checks the proposed target and value against the request. It can bind separately named prices and expenses in the same request. An unresolved mapping, including alternative amounts for the same setting, or a mismatch generates a clarification with no executable operations. A contributor can explicitly revise that request. Single-setting USD and “dollars” directives also require a consistent citation. For a direct copy request such as “Use the expense from the invoice,” the proposed setting and integer cents must agree with a single full dollar amount in the cited evidence. Computed changes and other source-only phrasing still rely on interpretation and human review. The published v1.0.2 model observations used protocol v7. Historical records keep their original prompt revision. The frozen comparison continues to run and score the measured `workshop-interpreter/2` contract.
 
+### Passage selections in workshop-interpreter/9
+
+The provider receives numbered passages for a new request that falls outside the numeric reading menu. Each passage represents an exact sentence from one version of a selected source or from the contributor’s immutable request. A model can return a question, an explanation of an unsupported action, or up to four edits. An edit identifies the setting, the literal to copy, and its passage. The server resolves passage IDs to real source IDs and exact quotes, converts amounts to integer cents, and validates the same operation and output types used by the room. An optional dropdown carries its label and ordered choices. Model responses cannot approve or apply a proposal.
+
+For example, the source “Quote $13.48 for future paid registrations.” can support a future price of 1,348 cents. An excerpt such as “$13” cannot support that change. The original request, a cited sentence and an explicit instruction remain separate evidence. A cited sentence may still be irrelevant or contain competing quantities. A valid proposal therefore requires human review. Numeric English count words up to ninety-nine are supported on this path. Nonliteral transformations, long text and unsupported wording can require clarification or a structured edit.
+
+Numeric readbacks and discussion-based revisions retain the existing protocol. A long or truncated passage uses the full source context, as does a passage map that exceeds the binding budget. Every attempted model dispatch reserves quota. The frozen v2 study and the pre-change v8 comparison keep their respective messages and validation behavior. [Interpreter regression tests](../tests/server-passage-interpretation.test.ts)
+
 ## Local verification
 
 Run the Node room suite from the repository root.

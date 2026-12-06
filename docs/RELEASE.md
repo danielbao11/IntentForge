@@ -65,3 +65,6 @@ Local verification covered 94 engine and service tests, 29 Chromium workflows, 4
 - [x] Verify storage continuity on rollout. The disposable hosted room retained its original $25 registration at revision 1. [Implementation and trial receipts](../eval/LIVE.md)
 
 The completion run consumed 18 additional single attempts on Workers Free. All 56 scheduled observations are archived. The operator removed the dated election, verified the ordinary private plan, and read back the 18 new receipts from the restored deployment. [Final study](../eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Hosted verification](HOSTED_VERIFICATION.md#frozen-study-completion-and-restored-limits)
+### Source-grounded interpreter verification
+
+Revision 9 passed 126 deterministic checks, 29 Chromium workflows, the local Worker integration suite and independent replay of 48 fresh responses and the 56 original observations. On December 6 at 10:48 UTC the existing Workers Free deployment served version `4bfa39b5-100d-476a-9b2b-cd56b187c832` at 100%. The previously verified room still had its two original $25 quotes and the stored experience answer at revision 2. The public inference limits stayed at their ordinary values. [Fresh comparison](../eval/fresh/REPORT.md)

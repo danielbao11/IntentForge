@@ -91,6 +91,18 @@ run(
   "language-audit.log",
 );
 const completion = read(file("language-summary-completion.json"));
+const fresh = (name) => join(repo, "eval/fresh/results", name);
+run("eval/fresh/score.mjs", [fresh("receipts.ndjson")], "fresh-scores.json");
+assert.deepEqual(read(file("fresh-scores.json")), read(fresh("scores.json")));
+run("eval/fresh/replay.mjs", [fresh("receipts.ndjson")], "fresh-replay.json");
+const freshRun = read(fresh("run.json"));
+const freshReplay = read(file("fresh-replay.json"));
+assert.equal(freshRun.budget.unresolvedSlots, 0);
+assert.equal(freshReplay.receipts, freshRun.receiptCount);
+assert.equal(
+  freshReplay.physicalPromptsAndResponsesReplayed,
+  freshRun.budget.physicalDebits,
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -156,6 +168,7 @@ const provenance = {
   approvalProtocolSha256: trial.protocolHash,
   sourceFiles: comparison.sourceFiles,
   languageReceiptSha256: completion.inputSha256,
+  freshReceiptSha256: sha(fresh("receipts.ndjson")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -191,3 +204,7 @@ console.log(
   completion.overall.attemptedSlots,
 );
 console.log("Matched the published case ledger and frozen observation scores.");
+console.log(
+  "Fresh comparison: replayed physical responses",
+  freshReplay.physicalPromptsAndResponsesReplayed,
+);

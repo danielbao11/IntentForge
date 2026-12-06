@@ -1,5 +1,9 @@
 # Implementation status
 
+## Interpreter repair and fresh comparison · December 6, 2026
+
+Revision 9 grounds typed changes in versioned source passages. All 16 fresh requests ran under three interpreter versions with 48 real responses on Workers Free. The offline experiment reconstructs all physical prompts and decodes the saved responses. The repaired interpreter scored 10/16, the previous production version 0/16 and the original study version 9/16. [Results, costs and remaining failures](eval/fresh/REPORT.md)
+
 ## Completed language comparison · December 6, 2026
 
 Every scheduled request now has an observed response from both conditions. The 56 physical attempts yielded 31 schema-valid outputs and 15 task matches. The final collection used 18 calls after explicit authorization for a one-day private evaluator allowance of 49 attempts and 9,800 estimated neurons. The daily ledger spent 48 reservations totaling 9,600 estimated neurons. Independent replay checks all 56 unique slots, messages, scores and receipt totals. [Final report](eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Recorded trial data](eval/results/hosted-language-2026-12-06-completion.ndjson) · [Independent audit](eval/results/language-audit-2026-12-06.json)
