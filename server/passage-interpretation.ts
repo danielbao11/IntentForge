@@ -2,7 +2,7 @@ import type { Op } from "../packages/semantic-engine/types.ts";
 import type { Output } from "./ai.ts";
 import { citedMoney } from "./money-request.ts";
 import { demand } from "./store.ts";
-import type { PriceReading } from "./ticket-price.ts";
+import { historicalSpending, type TicketIntent } from "./price-intent.ts";
 import { requestsExistingControlEdit } from "./registration-request.ts";
 
 type Source = {
@@ -265,8 +265,8 @@ export function passageOutput(
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
-  protocol: 9 | 10 | 11 | 12 = 9,
-  priceReading?: PriceReading,
+  protocol: 9 | 10 | 11 | 12 | 13 = 9,
+  priceReading?: TicketIntent,
 ): Output {
   const refined = protocol >= 10;
   check(
@@ -291,6 +291,13 @@ export function passageOutput(
         "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately.",
     };
   }
+  if (
+    protocol === 13 &&
+    priceReading &&
+    "outside" in priceReading &&
+    ("ask" in raw || "edits" in raw || "outside" in raw)
+  )
+    return { kind: "unsupported", reason: priceReading.outside };
   if ("ask" in raw)
     return { kind: "clarification", question: raw.ask as string, choices: [] };
   if ("outside" in raw)
@@ -303,12 +310,47 @@ export function passageOutput(
     "Provide one to four supported edits.",
   );
   if (
-    protocol === 12 &&
+    protocol === 13 &&
+    priceReading &&
+    "question" in priceReading &&
+    raw.edits.some((edit) => Array.isArray(edit) && edit[0] === "price")
+  )
+    return {
+      kind: "clarification",
+      question: priceReading.question,
+      choices: [],
+    };
+  const edits =
+    protocol === 13 &&
     priceReading &&
     "evidence" in priceReading &&
-    (raw.edits.length !== 1 ||
-      !Array.isArray(raw.edits[0]) ||
-      raw.edits[0][0] !== "price")
+    raw.edits.length > 1
+      ? raw.edits.filter((edit) => {
+          if (
+            !Array.isArray(edit) ||
+            edit.length !== 3 ||
+            edit[0] !== "expense" ||
+            typeof edit[1] !== "string"
+          )
+            return true;
+          const ids = Array.isArray(edit[2]) ? edit[2] : [edit[2]];
+          return !(
+            ids.length === 1 &&
+            typeof ids[0] === "string" &&
+            Object.hasOwn(passages, ids[0]) &&
+            passages[ids[0]].sourceId === sources.at(-1)?.id &&
+            historicalSpending(passages[ids[0]].quote) &&
+            citedMoney(request, passages[ids[0]].quote).some(
+              (m) => m.literal === edit[1],
+            )
+          );
+        })
+      : raw.edits;
+  if (
+    protocol >= 12 &&
+    priceReading &&
+    "evidence" in priceReading &&
+    (edits.length !== 1 || !Array.isArray(edits[0]) || edits[0][0] !== "price")
   )
     return {
       kind: "clarification",
@@ -328,7 +370,7 @@ export function passageOutput(
     };
   const ops: Op[] = [];
   const refs = new Map<string, { sourceId: string; quote: string }>();
-  for (const item of raw.edits) {
+  for (const item of edits) {
     // A field envelope may hold the entire tagged edit, including its source
     // reference. Unwrap exactly one known constructor; validate every member.
     const edit =
@@ -380,10 +422,11 @@ export function passageOutput(
       "Choose a supplied evidence passage.",
     );
     if (
-      protocol === 12 &&
+      protocol >= 12 &&
       priceReading &&
+      !("outside" in priceReading) &&
       target === "price" &&
-      raw.edits.length === 1
+      edits.length === 1
     ) {
       if ("question" in priceReading)
         return {

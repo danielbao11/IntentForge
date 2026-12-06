@@ -657,3 +657,122 @@ test("uncertain pricing retains the read amount in the clarification and never a
     assert.equal(r.result.output?.kind, "clarification");
   }
 });
+
+test("an amount in a question, observation, quotation or conditional is insufficient to propose a price", async () => {
+  for (const request of [
+    "Do tickets cost $28?",
+    "I saw a ticket advertised at $28.",
+    "The poster says a ticket is $28. Is that still accurate?",
+    "We have not approved making new paid tickets $28.",
+    "The agenda quotes the sentence “new registrations should cost $28”.",
+    "Set the new paid seat price to $28, and also update the workshop capacity.",
+    "The new rate will be $28 unless the city grants a waiver.",
+    "Make paid admission CAD $28.",
+    "Set the future paid price to $28. Existing quotes stay unchanged if suppliers agree.",
+    "Make paid admission $28 for student members only.",
+    "Materials for future tickets cost $28.",
+  ]) {
+    const { result } = await probe(request, {
+      edits: [["price", "$28", "P1"]],
+    });
+    assert.notEqual(result.output?.kind, "proposal", request);
+  }
+  const { result } = await probe(
+    "Can you set paid admission at $28 per person?",
+    { edits: [["price", "$28", "P1"]] },
+  );
+  assert.deepEqual(result.output?.kind === "proposal" && result.output.ops, [
+    { op: "set", target: "priceCents", value: 2800 },
+  ]);
+});
+
+test("only an independently cited past expense may be omitted alongside a future price", async () => {
+  const original =
+    "We already spent $97 on ink. A new ticket will cost $31.81.";
+  const valid = await probe(original, {
+    edits: [
+      ["expense", "$97", "P1"],
+      ["price", "$31.81", "P2"],
+    ],
+  });
+  assert.deepEqual(
+    valid.result.output?.kind === "proposal" && valid.result.output.ops,
+    [{ op: "set", target: "priceCents", value: 3181 }],
+  );
+  for (const [request, other] of [
+    [original, ["expense", "$97", "P2"]],
+    [original, ["expense", "$91", "P1"]],
+    [original, ["capacity", "97", "P1"]],
+    [
+      "Set the workshop expense to $97. A new ticket will cost $31.81.",
+      ["expense", "$97", "P1"],
+    ],
+  ] as const) {
+    const reply = await probe(request, {
+      edits: [other, ["price", "$31.81", "P2"]],
+    });
+    if (request === original)
+      assert.notEqual(reply.result.output?.kind, "proposal");
+    else if (reply.result.output?.kind === "proposal")
+      assert.equal(
+        reply.result.output.ops.length,
+        2,
+        "A requested expense must survive if a combined draft passes.",
+      );
+  }
+});
+
+test("document role distinguishes current per-ticket value from a prior price or unrelated purchase", async () => {
+  const source = {
+    id: "leaflet",
+    version: 4,
+    text: "Workshop leaflet: admission costs $32.18. The old ticket fee was $19. Optional notebooks cost $4.",
+  };
+  const request =
+    "Match paid admission for the next reservation to the workshop leaflet.";
+  const correct = await probe(
+    request,
+    { edits: [["price", "$32.18", ["P1", "P4"]]] },
+    [source],
+  );
+  assert.deepEqual(
+    correct.result.output?.kind === "proposal" && correct.result.output.refs,
+    [
+      {
+        sourceId: "leaflet",
+        quote: "Workshop leaflet: admission costs $32.18.",
+      },
+    ],
+  );
+  for (const [value, passage] of [
+    ["$19", "P2"],
+    ["$4", "P3"],
+    ["$32.18", "P4"],
+  ]) {
+    const wrong = await probe(request, { edits: [["price", value, passage]] }, [
+      source,
+    ]);
+    assert.notEqual(wrong.result.output?.kind, "proposal");
+  }
+});
+
+test("full-envelope fallback cannot bypass an unresolved or mismatched ticket-price proof", async () => {
+  const request = "Would next week's tickets cost $28?";
+  const c = context(request);
+  const provider: Provider = {
+    model: "fixture",
+    async reserve() {},
+    async run() {
+      return {
+        text: JSON.stringify({
+          kind: "proposal",
+          interpretation: request,
+          ops: [{ op: "set", target: "priceCents", value: 2800 }],
+          refs: [{ sourceId: "request-check", quote: request }],
+        }),
+      };
+    },
+  };
+  const result = await interpret(provider, "r", "a", c);
+  assert.equal(result.output?.kind, "clarification");
+});
