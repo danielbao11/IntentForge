@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "population": "Eight published paid-registration transitions (schedules.json) plus two diagnostic controls. These cases use the documented workshop and are not a blind holdout.",
+  "intervention": "Change only whether the approval identity requires the reviewed evidence hash. Both decision arms also require the same fresh successful requirement check. Compare their decisions with the unmodified room's apply response.",
+  "selection": {
+    "proposalIds": ["maya-access", "leo-cost"],
+    "alternative": "price",
+    "alternativeValue": 2700,
+    "rationale": "Retain the proposed access and expense while funding the workshop."
+  },
+  "expectedInitialCents": 600,
+  "cases": [
+    {"id":"unchanged","paid":0,"free":0,"expectedCents":600,"expectPriorApproval":true},
+    {"id":"one-free","paid":0,"free":1,"expectedCents":600,"expectPriorApproval":false},
+    {"id":"paid-1","paid":1,"free":0,"expectedCents":400,"expectPriorApproval":false},
+    {"id":"paid-2","paid":2,"free":0,"expectedCents":200,"expectPriorApproval":false},
+    {"id":"paid-3","paid":3,"free":0,"expectedCents":0,"expectPriorApproval":false},
+    {"id":"paid-4","paid":4,"free":0,"expectedCents":-200,"expectPriorApproval":false},
+    {"id":"paid-5","paid":5,"free":0,"expectedCents":-400,"expectPriorApproval":false},
+    {"id":"paid-6","paid":6,"free":0,"expectedCents":-600,"expectPriorApproval":false},
+    {"id":"paid-7","paid":7,"free":0,"expectedCents":-800,"expectPriorApproval":false},
+    {"id":"paid-8","paid":8,"free":0,"expectedCents":-1000,"expectPriorApproval":false}
+  ],
+  "integrationTests": [
+    {"id":"paid-race","file":"tests/server-authority.test.ts","name":"independent SQLite connections race for the last paid place and the same head"},
+    {"id":"free-race","file":"tests/server-authority.test.ts","name":"independent SQLite connections race for the last free place and the same head"},
+    {"id":"lost-response","file":"tests/server-authority.test.ts","name":"replay, rollback before commit, lost response retry, conflicting key, and durable reopen"},
+    {"id":"cold-start","file":"tests/server-authority.test.ts","name":"concurrent cold starts of the same fresh SQLite file persist every distinct room admission"},
+    {"id":"cursor-boundary","file":"tests/server-event-page.test.ts","name":"a replay page cannot include a registration committed after its advertised cursor"}
+  ]
+}

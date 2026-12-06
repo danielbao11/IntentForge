@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "capacity": [12, 39],
+  "freePlaces": 3,
+  "priceCents": [1500, 2700],
+  "historicQuotesCents": [[], [1700, 3200, 2250]],
+  "seatEdit": ["freePlaces", "capacity"],
+  "expenseIncreases": [
+    "one-cent-below",
+    "break-even",
+    "one-cent-above",
+    "two-tickets",
+    "invalid-alone"
+  ],
+  "baseSurplusTickets": 3,
+  "paidSeatsRemoved": 2
+}

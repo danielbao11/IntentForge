@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "eligibility": "A valid base, exactly two independent typed proposals with one effective change each to distinct targets, each successful against the same original records and rules, and structural compatibility of their union. Decision replacements, resolutions, and restorations are separate experiments.",
+  "outcome": "Within the eligible pairs, count oracle rule failures, unsafe accepts, valid accepts, false blocks and paired commit disagreements. Compare both arms on every original case. Repeat every candidate containing two or more proposals with the order reversed as a paired check, not an additional independent case.",
+  "gridDesignSha256": "0612c0667090fec5e9b3699a580401b3b20c496412f1c7a9371fb0bdf27f14c7",
+  "expandedGridWithExpectedSha256": "ace04f4657a4c0c85986e86e6852a1778357fda24f66da59d6b37a849217708f",
+  "outputEncoding": "Expanded grid digest uses UTF-8 JSON.stringify(gridCases(design)), without a trailing newline."
+}
