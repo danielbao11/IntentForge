@@ -1,0 +1,70 @@
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #18242e;
+  background: #f4f5f6;
+  font:
+    1rem/1.5 "IBM Plex Sans",
+    system-ui,
+    sans-serif;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dce1e5;
+  padding: 12px clamp(16px, 4vw, 64px);
+}
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #244f79;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+video:focus-visible {
+  outline: 3px solid #3679b9;
+  outline-offset: 3px;
+}
+.brand {
+  color: #18242e;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+main {
+  width: min(960px, calc(100% - 32px));
+  margin: clamp(16px, 4vh, 32px) auto;
+}
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+p {
+  max-width: 72ch;
+  margin: 0.5rem 0 1rem;
+}
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #18242e;
+}
+footer {
+  color: #52616d;
+  font-size: 0.9rem;
+}

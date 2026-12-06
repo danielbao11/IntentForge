@@ -1,20 +1,22 @@
 # Implementation status
 
-## Local product-design review
+## Release 1.1.0
 
-The working form, request rail, consequence witness and recovery dialogs now share the actual proposal fields and quoted amounts. Four viewport sizes, both main workflows, real stale registrations, and synthetic provider failures were checked locally. The current release link still serves v1.0.2. [Screenshots, measurements and reproduction](docs/design/review/README.md)
+The reviewed workshop was deployed to the existing Workers Free service on December 5. An existing room kept its original $25 registration through the rollout. [Deployment record](docs/HOSTED_VERIFICATION.md#reviewed-workshop-release-110)
 
-## Post-release engineering review
+The working form, request rail, consequence witness and recovery dialogs now share the actual proposal fields and quoted amounts. The reviewed build passed 94 engine and service tests and 29 Chromium workflows locally. Four viewport sizes, both main workflows, real stale registrations and synthetic provider failures were checked. The 93-second recording uses the reviewed frontend and a disposable SQLite room. [Watch the release walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Screenshots, measurements and reproduction](docs/design/review/README.md)
 
-The second review corrected selection and export races, price-decision provenance, monetary interpretation, concurrent startup, event paging and Worker expiry. The revised local interpreter is v8. [Second review and reproduction](docs/SECOND_ENGINEERING_REVIEW.md)
+## Engineering reviews included in 1.1.0
 
-The local revision fixes booking retries across price changes, evidence attribution, restore comparisons and interrupted interpretations. The published v1.0.2 artifacts describe the earlier implementation. [Evidence and reproduction commands](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
+The second review corrected selection and export races, price-decision provenance, monetary interpretation, concurrent startup, event paging and Worker expiry. The reviewed interpreter is v8. Its validation and error handling were exercised with synthetic inputs. [Second review and reproduction](docs/SECOND_ENGINEERING_REVIEW.md)
 
-## Published release
+The first review fixed booking retries across price changes, evidence attribution, restore comparisons and interrupted interpretations. The published v1.0.2 artifacts describe the earlier implementation. [Evidence and reproduction commands](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
 
-Release 1.0.2 is deployed on Workers Free. The public v7 interpreter preserved a two-way seat choice and cited the contributor’s actual reply. Public sessions recovered lost bootstrap responses, retained drafts across source changes and exercised both required workshop demonstrations. A clean application checkout passed 72 deterministic tests, 12 Chromium workflows and all 426 synthetic consistency cases per comparison arm. The remaining personal owner exercise and independent human usability check require human participation. [Release 1.0.2 evidence](docs/HOSTED_VERIFICATION.md#release-102-verification)
+## Earlier release evidence
 
-The public workshop runs on the verified Workers Free account. On December 2, 2026, two independent editor sessions produced correct source-linked live proposals in one hosted room. A simulated organizer approved and applied the $27 resolution. Hosted SQLite storage and desktop/mobile browser rechecks passed on the same deployed build. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Hosted evidence](docs/HOSTED_VERIFICATION.md)
+Release 1.0.2 ran on Workers Free. The public v7 interpreter preserved a two-way seat choice and cited the contributor’s actual reply. Public sessions recovered lost bootstrap responses, retained drafts across source changes and exercised both required workshop demonstrations. A clean application checkout passed 72 deterministic tests, 12 Chromium workflows and all 426 synthetic consistency cases per comparison arm. The remaining personal owner exercise and independent human usability check require human participation. [Release 1.0.2 evidence](docs/HOSTED_VERIFICATION.md#release-102-verification)
+
+On December 2, 2026, the account showed Workers Free and two independent editor sessions produced correct source-linked live proposals in one hosted room. A simulated organizer approved and applied the $27 resolution. Hosted SQLite storage and desktop/mobile browser rechecks passed on the same deployed build. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Hosted evidence](docs/HOSTED_VERIFICATION.md)
 
 On December 4, a clean checkout of patch source `e83e758` passed 60 deterministic tests and eight Chromium workflows. The public workshop passed the stale-quote, optional-field and accepted-decision source checks. The full frozen evaluator can now resume all 56 trials across UTC resets. Eight have live observations, including four newly measured validation failures. [December 4 verification](docs/HOSTED_VERIFICATION.md#december-4-patch-verification) · [Frozen scores](eval/LIVE.md)
 
@@ -39,4 +41,4 @@ A clean checkout of deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` p
 
 ## Current boundaries
 
-The app assembles one supported fictional workshop from seeded knowledge. Generic application synthesis, arbitrary business rules and enterprise identity are outside the implemented scope. A room snapshot preserves discussions and sources. Event projection reconstructs accepted configuration, decisions and registration quotes. The current browser recovers lost room creation and invitation responses using the pending tab’s random bootstrap key. Older API clients can opt into that behavior. Authenticated room commands retain scoped, payload-bound retries. The local default omits the AI binding. The public deployment binds the fixed model after account verification. The live comparison covers four synthetic requests in two input conditions. Overall interpretation accuracy, load capacity, billed cost per request and independent usability remain unmeasured.
+The app assembles one supported fictional workshop from seeded knowledge. Generic application synthesis, arbitrary business rules and enterprise identity are outside the implemented scope. A room snapshot preserves discussions and sources. Event projection reconstructs accepted configuration, decisions and registration quotes. The current browser recovers lost room creation and invitation responses using the pending tab’s random bootstrap key. Older API clients can opt into that behavior. Authenticated room commands retain scoped, payload-bound retries. The local default omits the AI binding. The hosted configuration supports a fixed-model binding after account verification. The live comparison covers four synthetic requests in two input conditions. Overall interpretation accuracy, load capacity, billed cost per request and independent usability remain unmeasured.

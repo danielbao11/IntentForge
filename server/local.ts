@@ -30,6 +30,8 @@ const mimes: Record<string, string> = {
   ".woff2": "font/woff2",
   ".png": "image/png",
   ".webm": "video/webm",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
   ".ico": "image/x-icon",
 };
 const server = createServer(async (req, res) => {
@@ -97,6 +99,33 @@ const server = createServer(async (req, res) => {
         ? "public, max-age=31536000, immutable"
         : "no-cache",
     );
+    const size = statSync(file).size;
+    if (extname(file) === ".mp4") {
+      res.setHeader("Accept-Ranges", "bytes");
+      const range =
+        req.method === "GET" && req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+      if (range && (range[1] || range[2])) {
+        const start = range[1]
+          ? Number(range[1])
+          : Math.max(0, size - Number(range[2]));
+        const end =
+          range[1] && range[2]
+            ? Math.min(size - 1, Number(range[2]))
+            : size - 1;
+        if (start > end || start >= size) {
+          res.writeHead(416, { "Content-Range": "bytes */" + size });
+          return res.end();
+        }
+        res.writeHead(206, {
+          "Content-Range": "bytes " + start + "-" + end + "/" + size,
+          "Content-Length": end - start + 1,
+        });
+        return createReadStream(file, { start, end })
+          .on("error", () => res.destroy())
+          .pipe(res);
+      }
+    }
+    res.setHeader("Content-Length", size);
     if (req.method === "HEAD") return res.end();
     createReadStream(file)
       .on("error", () => res.destroy())

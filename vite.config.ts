@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         main: resolve("web/index.html"),
         guided: resolve("web/guided.html"),
+        demo: resolve("web/demo.html"),
       },
     },
   },

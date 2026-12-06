@@ -1,5 +1,13 @@
 # Hosted workshop verification
 
+## Reviewed workshop release 1.1.0
+
+On December 5, 2026 (Pacific), the deployment account’s Workers plans page showed **Free** as the current plan. Release 1.1.0 updated the existing Worker to version `06e34c90-4940-496b-ae19-f832c041d679`. It kept the existing room and quota Durable Objects and the capped model binding. The deployment and visitor checks use static assets, deterministic previews and fictional registrations. No paid service or plan upgrade was activated.
+
+A fresh browser registered one fictional attendee at $25 immediately before the rollout. The same room loaded the revised frontend afterward and displayed exactly one record with its original $25 quote. The captioned walkthrough is served from the same Worker as the registration app. The evaluation PDF records the earlier v1.0.2 measurements. [Workshop](https://intentforge.danielb292749.workers.dev) · [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Release evaluation archive](evidence/IntentForge-Evaluation-v1.0.2.pdf)
+
+## Original launch
+
 The public workshop runs on Cloudflare Workers Free with SQLite-backed Durable Objects. On December 2, 2026, two independent editor sessions produced source-linked live proposals against the same workshop revision. The resulting $50 shortfall stayed in preview until a simulated organizer explicitly revised the ticket price and accepted the combined change. A separate browser check verified the $2 shortfall when four attendees already held $25 quotes. [Open the workshop](https://intentforge.danielb292749.workers.dev)
 
 ## Plan and deployment

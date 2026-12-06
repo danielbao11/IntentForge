@@ -34,12 +34,12 @@ A clean checkout of the deployed code passed formatting, type checks, build, all
 
 On the public service the v7 two-step clarification used two first attempts. All required workshop demonstrations passed. The first concurrent-draft run recorded and retained a background preview race. The repeat passed. The offline ZIP can be generated from the lockfile checkout with `python3 scripts/package-offline.py /tmp/IntentForge-Offline-Demo.zip`. The report has a credential-free build command. [Current verification](evidence/v1.0.2-verification.json) · [Report reproduction](../eval/publication/README.md)
 
-## Post-release verification
+## Engineering review following 1.0.2
 
-The maintained review covers the revised local source. Publishing this revision requires a new release, a current Workers Free account check, and verification of the new deployment. Existing release artifacts retain their original measurements. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)
+The first review reproduced and fixed failures in booking retries, witness attribution, restore comparisons and interrupted interpretations. The 1.0.x release artifacts retain their original measurements. [Evidence and reproduction commands](PRINCIPAL_ENGINEERING_REVIEW.md)
 
-## Follow-up release evidence
+## Release 1.1.0
 
-The revised local interface passed the four-viewport screen check, both main workflows and the difficult-state review. The independent physical-device and screen-reader checks remain open. [Current visual release evidence](design/review/README.md)
+The revised interface passed the four-viewport screen check, both main workflows and the difficult-state review. The walkthrough was captured from this release’s reviewed application in a disposable local room. Independent physical-device and screen-reader checks remain open. [Watch the walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Recording in the repository](design/review/video/IntentForge-workshop.mp4) · [Captions](design/review/video/workshop.vtt) · [Visual release evidence](design/review/README.md)
 
-The local verification now includes an automated Worker alarm, committed-selection and exported-witness checks, and interpretation protocol v8. Hosted deployment and a live v8 measurement remain separate release steps. [Findings and verification](SECOND_ENGINEERING_REVIEW.md)
+Local verification covered 94 engine and service tests, 29 Chromium workflows, 426 synthetic cases per comparison arm, and workerd checks for storage, alarms, replay, expiry and revocation. The reviewed interpreter is v8. The archived language trials and evaluation PDF retain their original versions, sample sizes and conclusions. [Findings and verification](SECOND_ENGINEERING_REVIEW.md) · [Frozen language results](../eval/LIVE.md) · [Evaluation PDF from v1.0.2](evidence/IntentForge-Evaluation-v1.0.2.pdf)
