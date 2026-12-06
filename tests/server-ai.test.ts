@@ -417,7 +417,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/8");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/9");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -888,7 +888,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/8");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/9");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -1437,5 +1437,43 @@ test("copying the expense from a cited invoice checks integer cents against its 
     } finally {
       t.store.close();
     }
+  }
+});
+
+test("a passage selection reaches the live proposal ledger with the author's exact pinned citation", async () => {
+  const request = "Rename the workshop Larch Studio.";
+  const p = mock([]);
+  p.provider.supportsReadbacks = true;
+  p.provider.run = async (_system, body) => {
+    const wire = JSON.parse(body);
+    const passage = Object.entries(wire.passages).find(
+      ([, row]) => (row as string[])[2] === request,
+    )?.[0];
+    assert.ok(passage);
+    return {
+      text: JSON.stringify({ edits: [["title", "Larch Studio", passage]] }),
+    };
+  };
+  const t = await trial(p.provider);
+  try {
+    const submitted = await t.room("interpret", { request }, t.editor);
+    assert.equal(submitted.status, 200);
+    const state = (await t.room("state")).data;
+    const proposal = state.proposals.find(
+      (item: any) => item.id === submitted.data.proposalId,
+    );
+    assert.equal(proposal.status, "pending");
+    assert.equal(proposal.author.name, "Example Editor");
+    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/9");
+    assert.deepEqual(proposal.ops, [
+      { op: "set", target: "title", value: "Larch Studio" },
+    ]);
+    assert.match(proposal.anchors[0].sourceId, /^request-/);
+    assert.equal(proposal.anchors[0].quote, request);
+    assert.equal(proposal.sourceVersions[proposal.anchors[0].sourceId], 1);
+    assert.equal(state.head, 1);
+    assert.notEqual(state.spec.title, "Larch Studio");
+  } finally {
+    t.store.close();
   }
 });

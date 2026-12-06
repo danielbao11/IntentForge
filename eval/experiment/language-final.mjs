@@ -58,7 +58,18 @@ const recordedRuns = [
   run,
 ];
 const protocolSourceSha256 = Object.fromEntries(
-  stableFiles.map((path) => [path, hash(load("../../" + path))]),
+  stableFiles.map((path) => [
+    path,
+    // The deployed interpreter evolves. Verify the byte-for-byte collection
+    // source here and exercise the current frozen revision below.
+    hash(
+      load(
+        path === "server/ai.ts"
+          ? "./archive/server-ai-v8.ts.txt"
+          : "../../" + path,
+      ),
+    ),
+  ]),
 );
 for (const record of recordedRuns) {
   for (const path of stableFiles)
