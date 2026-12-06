@@ -1,5 +1,11 @@
 # Engineering log
 
+### December 6 · Which document sets the admission price?
+
+The $22.66 handout and $154 supplies invoice exposed two different decisions. A reference to the invoice explained a cost. The request selected the handout to price future tickets. The previous server treated both references as possible instructions. The revised server follows the operative request, resolves the chosen versioned document and checks the cited monetary token. A room-level test uses opaque document IDs, approves the resulting proposal, changes the handout and verifies that applying the old approval returns HTTP 409. [Room tests](../tests/server-ai.test.ts)
+
+The first candidate recovered all twelve observed price misses. Before any fresh calls, separate synthetic checks found two inherited wrong proposals. A rate for a pair of attendees was interpreted as a single-ticket rate. A missing signed note was silently replaced with a background handout. Both are now covered by executable examples. The larger frozen study and the replay of 200 previously disclosed requests use separate denominators. [108-request pricing study](../eval/price-expansion/REPORT.md) · [Additional development checks](../eval/price-expansion/adjacent.mjs)
+
 ### December 6 · Why the interpreter asked for a price it already had
 
 The original five failures contained the correct price in the model response. The server could reject the number when a request mentioned a past quote or an invoice, or when the quoted instruction and amount came from different sources. A first repair recovered all five examples, then tied the prior decoder at 2/36 actionable prices in a new test. Both the gain and the loss from that repair are archived. [First study](../eval/pricing/REPORT.md)

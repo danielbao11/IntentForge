@@ -107,6 +107,10 @@ For a supported absolute price change, the decoder identifies the operative inst
 
 The server checks what role each quoted amount plays in the contributor's request. A proposed price must match the one applicable amount for a future paid ticket and cite its immutable passage. A background expense or a prior ticket quote can coexist with the new rate. A model's extra expense edit can be dropped only when its cited amount describes money already spent. Asking what a ticket costs, proposing a conditional rate, and authorizing a new price are distinct outcomes. A supported price proposal still passes through preview, approval and application. [Price interpretation](price-intent.ts) · [Independent confirmation](../eval/price-confirmation/REPORT.md)
 
+### Ticket prices in workshop-interpreter/14
+
+The interpreter can use a handout to set the prospective ticket price when an invoice in the same request describes supplies. The model must still cite the monetary token from the selected source. For a change from one amount to another, the stated starting price must match the current setting. A background venue cost does not authorize a change to planned expense. A price for two people cannot set the one-person rate, and an attachment supplied for background cannot replace a missing pricing document. Editing a cited handout after approval requires a new review. [Interpreter](price-intent.ts) · [Room-level regression](../tests/server-ai.test.ts) · [Pricing evaluation](../eval/price-expansion/REPORT.md)
+
 ## Local verification
 
 Run the Node room suite from the repository root.

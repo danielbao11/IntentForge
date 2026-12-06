@@ -1,0 +1,3537 @@
+{
+  "liveCalls": 0,
+  "scheduled": 200,
+  "knownPricing": {
+    "ids": [
+      "pc01",
+      "pc05",
+      "pc07",
+      "pc19",
+      "pc30",
+      "pc34",
+      "pc38",
+      "pc40",
+      "pc47",
+      "pc57",
+      "pc60",
+      "pc71"
+    ],
+    "v13": 0,
+    "v14": 12
+  },
+  "studies": [
+    {
+      "name": "fresh",
+      "count": 16,
+      "v13": {
+        "exact": 16,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "v14": {
+        "exact": 16,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "gains": [],
+      "losses": [],
+      "sourceLosses": [],
+      "rows": [
+        {
+          "id": "p01",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p02",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p03",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p04",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p05",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p06",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p07",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p08",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p09",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p10",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p11",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p12",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p13",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p14",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p15",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "p16",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer",
+      "count": 12,
+      "v13": {
+        "exact": 12,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "v14": {
+        "exact": 12,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "gains": [],
+      "losses": [],
+      "sourceLosses": [],
+      "rows": [
+        {
+          "id": "t01",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t02",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t03",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t04",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t05",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t06",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t07",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t08",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t09",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t10",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t11",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "t12",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "generalization",
+      "count": 40,
+      "v13": {
+        "exact": 29,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "v14": {
+        "exact": 29,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "gains": [],
+      "losses": [],
+      "sourceLosses": [],
+      "rows": [
+        {
+          "id": "g01",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g02",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g03",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": null,
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": null,
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g04",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g05",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g06",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g07",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g08",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g09",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g10",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g11",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g12",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g13",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g14",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g15",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g16",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g17",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g18",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g19",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g20",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g21",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g22",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g23",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g24",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g25",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g26",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g27",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g28",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g29",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g30",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g31",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g32",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g33",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g34",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g35",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g36",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g37",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g38",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g39",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "g40",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "count": 60,
+      "v13": {
+        "exact": 60,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "v14": {
+        "exact": 60,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "gains": [],
+      "losses": [],
+      "sourceLosses": [],
+      "rows": [
+        {
+          "id": "pr01",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr02",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr03",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr04",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr05",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr06",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr07",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr08",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr09",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr10",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr11",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr12",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr13",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr14",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr15",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr16",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr17",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr18",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr19",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr20",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr21",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr22",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr23",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr24",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr25",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr26",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr27",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr28",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr29",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr30",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr31",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr32",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr33",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr34",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr35",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr36",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr37",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr38",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr39",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr40",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr41",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr42",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr43",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr44",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr45",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr46",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr47",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr48",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr49",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr50",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr51",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr52",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr53",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr54",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr55",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr56",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr57",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr58",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr59",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pr60",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "price-confirmation",
+      "count": 72,
+      "v13": {
+        "exact": 53,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "v14": {
+        "exact": 66,
+        "incorrectProposals": 0,
+        "unmatched": 0
+      },
+      "gains": [
+        "pc01",
+        "pc05",
+        "pc07",
+        "pc19",
+        "pc30",
+        "pc34",
+        "pc38",
+        "pc40",
+        "pc45",
+        "pc47",
+        "pc57",
+        "pc60",
+        "pc71"
+      ],
+      "losses": [],
+      "sourceLosses": [],
+      "rows": [
+        {
+          "id": "pc01",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "The hall will cost $615. For new workshop tickets charge $11.90.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 1190
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-pc01",
+                  "quote": "For new workshop tickets charge $11.90."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc02",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc03",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc04",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc05",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the current flyer for pricing future tickets, not last season's.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 2108
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "current-flyer",
+                  "quote": "Paid entry is $21.08 per person."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc06",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc07",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Set paid registration to the approved rate in the revised circular.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3850
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "circular",
+                  "quote": "Revised rate for a paid booking: $38.50."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc08",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc09",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc10",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc11",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc12",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": null,
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": null,
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc13",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc14",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc15",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc16",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc17",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc18",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc19",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "New signups pay $33.70 for a ticket. Please update the registration form.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3370
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-pc19",
+                  "quote": "New signups pay $33.70 for a ticket."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc20",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc21",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc22",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc23",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc24",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc25",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc26",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc27",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc28",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc29",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc30",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "For new registrations, the admission charge will be $40.02 including materials.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 4002
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-pc30",
+                  "quote": "For new registrations, the admission charge will be $40.02 including materials."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc31",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc32",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc33",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc34",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "The board approved a ticket price for people signing up now. Use the number in its decision.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 2739
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "decision",
+                  "quote": "Board decision: the new ticket price is $27.39 including materials."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc35",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc36",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc37",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc38",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Please change the paid ticket price from $25 to $25.01 for any booking after this one.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 2501
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-pc38",
+                  "quote": "Please change the paid ticket price from $25 to $25.01 for any booking after this one."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc39",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc40",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Set future admissions from the handout's posted ticket price. The invoice is about supplies.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 2266
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "handout",
+                  "quote": "The posted ticket price in the handout is $22.66."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc41",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc42",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc43",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc44",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc45",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc46",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc47",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Starting now I would like to offer the paid workshop ticket for $7.10 apiece.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 710
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-pc47",
+                  "quote": "Starting now I would like to offer the paid workshop ticket for $7.10 apiece."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc48",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc49",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc50",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc51",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc52",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc53",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc54",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc55",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc56",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc57",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Registration opens in an hour. Set the ticket price from the public timetable.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 2604
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "timetable",
+                  "quote": "Enrolling in the morning workshop costs $26.04 per seat."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc58",
+          "expectedKind": "unsupported",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc59",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc60",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Keep the old confirmations on file. The price for people joining after today is $31.29.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3129
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-pc60",
+                  "quote": "The price for people joining after today is $31.29."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc61",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc62",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc63",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc64",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc65",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc66",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc67",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc68",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc69",
+          "expectedKind": "clarification",
+          "v13": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc70",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        },
+        {
+          "id": "pc71",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Take the admission figure from the operations sheet and use it for new attendees.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3695
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "operations",
+                  "quote": "Paid workshop admission $36.95 per person."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pc72",
+          "expectedKind": "proposal",
+          "v13": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          },
+          "v14": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "unmatched": false
+          }
+        }
+      ]
+    }
+  ]
+}

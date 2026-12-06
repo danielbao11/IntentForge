@@ -232,6 +232,54 @@ assert.deepEqual(
   read(file("confirmation-regression.json")),
   read(confirmation("regression.json")),
 );
+const expansion = (name) => join(repo, "eval/price-expansion/results", name);
+const expansionRun = read(expansion("run.json"));
+assert.equal(
+  sha(expansion("receipts.ndjson")),
+  "d6f9f7529647a1b78cebb9884affc2e2dc86949db6c9ae6da1da3caa45685bdf",
+  "Price expansion receipts changed",
+);
+assert.equal(
+  sha(expansion("run.json")),
+  "d77a08855a46b7c30b13f7ed5dd3e3035a712d88d340f442ab983bbe01b08c76",
+  "Price expansion schedule or budget changed",
+);
+for (const name of [
+  "DESIGN.md",
+  "inputs.json",
+  "expected.json",
+  "score.mjs",
+  "protocol.mjs",
+  "collect.mjs",
+]) {
+  const path = "eval/price-expansion/" + name;
+  assert.equal(sha(join(repo, path)), expansionRun.sourceHashes[path], path);
+}
+run(
+  "eval/price-expansion/score.mjs",
+  [expansion("receipts.ndjson"), expansion("run.json")],
+  "price-expansion.json",
+);
+const expansionScores = read(file("price-expansion.json"));
+assert.deepEqual(expansionScores, read(expansion("scores.json")));
+run(
+  "eval/pricing/diagnose.mjs",
+  ["price-expansion"],
+  "price-expansion-diagnosis.json",
+);
+assert.deepEqual(
+  read(file("price-expansion-diagnosis.json")),
+  read(expansion("diagnosis.json")),
+);
+run(
+  "eval/price-expansion/regression.mjs",
+  [],
+  "price-expansion-regression.json",
+);
+assert.deepEqual(
+  read(file("price-expansion-regression.json")),
+  read(expansion("regression.json")),
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -302,6 +350,7 @@ const provenance = {
   generalizationReceiptSha256: sha(generalization("receipts.ndjson")),
   pricingReceiptSha256: sha(pricing("receipts.ndjson")),
   priceConfirmationReceiptSha256: sha(confirmation("receipts.ndjson")),
+  priceExpansionReceiptsSha256: sha(expansion("receipts.ndjson")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -364,4 +413,11 @@ console.log(
   confirmationScores.arms.candidate.correctProposals,
   "of",
   confirmationScores.arms.candidate.requestedProposals,
+);
+console.log(
+  "Price expansion: correct sourced prices (v13, v14) on scheduled actionable requests",
+  expansionScores.arms.previous.groundedExactProposals,
+  expansionScores.arms.candidate.groundedExactProposals,
+  "of",
+  expansionScores.arms.candidate.requestedProposals,
 );

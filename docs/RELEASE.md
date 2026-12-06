@@ -1,5 +1,11 @@
 # Release checklist
 
+## Released interpreter v14
+
+Cloudflare routed 100% of the existing Workers Free service to version `30855be7-5e35-47b9-818c-5f7925d5d2e4` on 2026-12-06 at 13:25 UTC. A read of the older head-2 room confirmed its two original $25 quotes and persisted “Advanced” form answer. In a second workshop, the $22.66 handout and $154 supply invoice were present before deployment. The public inference route returned `quota_exhausted` with 0 physical attempts. A structured handout proposal then exercised preview, explicit approval and application. The next booking was quoted $22.66. The two earlier registrations kept their $25 and $32.08 quotes. [Public workshop](https://intentforge.danielb292749.workers.dev/) · [108-request pricing study](../eval/price-expansion/REPORT.md)
+
+All 108 fresh requests went through the separately capped Workers Free research runner. Public limits remained in force. Additional cost was $0. Verification passed 183 automated tests, 29 Chromium workflows and local SQLite Worker integration checks. An anonymous visitor can replay the complete published response set with `npm run experiment`. [Study receipts](../eval/price-expansion/results/receipts.ndjson)
+
 ## Released interpreter v13
 
 At 12:55 UTC on December 6, 2026, Cloudflare routed 100% of the existing public Worker to version `76119b2a-bf39-40dc-9b63-29ae387caf64`. The Workers Free deployment retained its existing SQLite objects, native AI binding and ordinary workshop budget. An existing room kept both $25 registration quotes and the optional answer “Advanced” at revision 2. [Public workshop](https://intentforge.danielb292749.workers.dev/)

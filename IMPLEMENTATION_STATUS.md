@@ -1,5 +1,9 @@
 # Implementation status
 
+## Released interpreter v14 · December 6, 2026
+
+Revision 14 recovered all twelve previously missed prices with their required quotations. In the larger fresh test, it produced 25/72 correct, cited price proposals. Revision 13 produced 17/72 on the same replies. The paired comparison records every gained and lost case. [108-request pricing study](eval/price-expansion/REPORT.md) The regression replay matched 183/200 disclosed requests, up from 170/200, with 0 previously correct tasks lost. [Release verification](docs/RELEASE.md)
+
 ## Released interpreter v13 · December 6, 2026
 
 Revision 13 produced the exact price and a supporting quotation for 36/48 new actionable pricing requests, up from 3/48 for revision 11. It still requested clarification on twelve, including one previously successful handout lookup. On 128 previously disclosed requests it retained every revision 11 success and recovered the five original pricing misses. The first repair tied the original decoder at 2/36 in its own fresh study. Both studies and the original observations replay offline. [72-request confirmation](eval/price-confirmation/REPORT.md) · [First repair](eval/pricing/REPORT.md)
