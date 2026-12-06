@@ -497,6 +497,7 @@ export function createApp(store: Store, options: Options = {}) {
     let inference:
       | {
           context: ReturnType<typeof freezeContext>;
+          sourceTitles: Map<string, string>;
           pid: string;
           parentStatus?: string;
           parentCommentId?: string;
@@ -598,6 +599,7 @@ export function createApp(store: Store, options: Options = {}) {
         emit(store, s, "interpretation.started", { proposalId: p.id });
         inference = {
           context,
+          sourceTitles: new Map(selected.map((s) => [s.id, s.title])),
           pid: p.id,
           parentStatus: parent?.status,
           parentCommentId: s.comments.findLast(
@@ -621,8 +623,16 @@ export function createApp(store: Store, options: Options = {}) {
     });
     if (seq !== undefined) options.onChange?.(room, seq);
     if (inference && provider) {
-      const { context, pid, parentStatus, parentCommentId } = inference;
-      const result = await interpret(provider, room, actor.id, context);
+      const { context, sourceTitles, pid, parentStatus, parentCommentId } =
+        inference;
+      const result = await interpret(
+        provider,
+        room,
+        actor.id,
+        context,
+        PROMPT_REVISION,
+        sourceTitles,
+      );
       store.transaction(() => {
         let s = load(store, room);
         const p = lookup(s, pid),

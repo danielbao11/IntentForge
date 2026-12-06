@@ -2,6 +2,7 @@ import type { Op } from "../packages/semantic-engine/types.ts";
 import type { Output } from "./ai.ts";
 import { citedMoney } from "./money-request.ts";
 import { demand } from "./store.ts";
+import type { PriceReading } from "./ticket-price.ts";
 import { requestsExistingControlEdit } from "./registration-request.ts";
 
 type Source = {
@@ -264,7 +265,8 @@ export function passageOutput(
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
-  protocol: 9 | 10 | 11 = 9,
+  protocol: 9 | 10 | 11 | 12 = 9,
+  priceReading?: PriceReading,
 ): Output {
   const refined = protocol >= 10;
   check(
@@ -275,7 +277,7 @@ export function passageOutput(
     "Expected one edits, ask, or outside field.",
   );
   if (
-    protocol === 11 &&
+    protocol >= 11 &&
     (("ask" in raw && typeof raw.ask === "string") ||
       ("edits" in raw &&
         Array.isArray(raw.edits) &&
@@ -300,6 +302,20 @@ export function passageOutput(
       raw.edits.length <= 4,
     "Provide one to four supported edits.",
   );
+  if (
+    protocol === 12 &&
+    priceReading &&
+    "evidence" in priceReading &&
+    (raw.edits.length !== 1 ||
+      !Array.isArray(raw.edits[0]) ||
+      raw.edits[0][0] !== "price")
+  )
+    return {
+      kind: "clarification",
+      question:
+        "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+      choices: [],
+    };
   const scope = refined ? recordScope(request) : undefined;
   if (scope) return scope;
   const explicitOutside =
@@ -316,7 +332,7 @@ export function passageOutput(
     // A field envelope may hold the entire tagged edit, including its source
     // reference. Unwrap exactly one known constructor; validate every member.
     const edit =
-      protocol === 11 &&
+      protocol >= 11 &&
       Array.isArray(item) &&
       item.length === 2 &&
       (item[0] === "fields" || item[0] === "field") &&
@@ -334,7 +350,7 @@ export function passageOutput(
     // Decode only this lossless tuple; all values still undergo normal validation.
     if (
       refined &&
-      (target === "fields" || (protocol === 11 && target === "field")) &&
+      (target === "fields" || (protocol >= 11 && target === "field")) &&
       Array.isArray(value) &&
       value.length === 2 &&
       value[0] === "dropdown" &&
@@ -344,7 +360,7 @@ export function passageOutput(
       value = value[1];
     }
     if (
-      protocol === 11 &&
+      protocol >= 11 &&
       target === "dropdown" &&
       Array.isArray(value) &&
       value.length === 2 &&
@@ -363,6 +379,46 @@ export function passageOutput(
         ),
       "Choose a supplied evidence passage.",
     );
+    if (
+      protocol === 12 &&
+      priceReading &&
+      target === "price" &&
+      raw.edits.length === 1
+    ) {
+      if ("question" in priceReading)
+        return {
+          kind: "clarification",
+          question: priceReading.question,
+          choices: [],
+        };
+      // A model may cite both the instruction and what it points at. Both are
+      // valid provenance, but only the actual price passage can bind the value.
+      const { evidence } = priceReading;
+      const cited = ids.find(
+        (id) =>
+          passages[id].sourceId === evidence.sourceId &&
+          passages[id].quote === evidence.quote,
+      );
+      const original = sources.at(-1)?.id;
+      if (
+        !cited ||
+        value !== evidence.literal ||
+        ids.some(
+          (id) =>
+            passages[id].sourceId !== evidence.sourceId &&
+            passages[id].sourceId !== original,
+        )
+      )
+        return {
+          kind: "clarification",
+          question:
+            "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          choices: [],
+        };
+      ops.push({ op: "set", target: "priceCents", value: evidence.cents });
+      refs.set(cited, { sourceId: evidence.sourceId, quote: evidence.quote });
+      continue;
+    }
     if (refined) {
       const quotes = ids.map((id) => passages[id].quote);
       if (target === "capacity" || target === "freePlaces")

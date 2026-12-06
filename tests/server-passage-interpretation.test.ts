@@ -493,3 +493,167 @@ test("existing-control instructions get a bounded supported-scope explanation, w
   ])
     assert.equal((await probe(request, bad)).result.output, null, request);
 });
+
+test("the five archived pricing failures produce exactly the requested amount with the operative citation", async () => {
+  // These cases were published before revision 12 and are development regressions.
+  const { freshContext } = await import("../eval/generalization/protocol.mjs");
+  const { readFileSync } = await import("node:fs");
+  const receipts = readFileSync(
+    new URL("../eval/generalization/results/receipts.ndjson", import.meta.url),
+    "utf8",
+  )
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  for (const [id, cents, source] of [
+    ["g14", 2425, "rates"],
+    ["g21", 3208, "request-g21"],
+    ["g28", 750, "request-g28"],
+    ["g30", 3675, "request-g30"],
+    ["g34", 1920, "request-g34"],
+  ] as const) {
+    const row = receipts.find((r) => r.id === id);
+    let calls = 0;
+    const provider: Provider = {
+      model: "archived",
+      supportsReadbacks: true,
+      checkInput: checkBindingInput,
+      async reserve() {},
+      async run() {
+        calls++;
+        return { text: row.physical[0].rawText };
+      },
+    };
+    const result = await interpret(
+      provider,
+      "generalization-evaluation",
+      "study-operator",
+      freshContext(id),
+    );
+    assert.equal(calls, 1);
+    assert.deepEqual(
+      result.output?.kind === "proposal" && result.output.ops,
+      [{ op: "set", target: "priceCents", value: cents }],
+      id,
+    );
+    assert.equal(
+      result.output?.kind === "proposal" && result.output.refs[0].sourceId,
+      source,
+    );
+    assert.equal(
+      result.output?.kind === "proposal" && result.output.refs.length,
+      1,
+    );
+  }
+});
+
+test("absolute price evidence survives historical context, currency formatting and matching start prices", async () => {
+  for (const [request, value, cents, id] of [
+    [
+      "We formerly charged $30. Going forward, use USD 29.40 as the ticket price.",
+      "USD 29.40",
+      2940,
+      "P2",
+    ],
+    [
+      "The budget is $682. Charge 16.25 dollars per paid seat on future registrations.",
+      "16.25 dollars",
+      1625,
+      "P2",
+    ],
+    [
+      "Set the ticket rate from $25 to $26.33 on new bookings.",
+      "$26.33",
+      2633,
+      "P1",
+    ],
+  ] as const) {
+    const r = await probe(request, { edits: [["price", value, id]] });
+    assert.deepEqual(
+      r.result.output?.kind === "proposal" && r.result.output.ops,
+      [{ op: "set", target: "priceCents", value: cents }],
+      request,
+    );
+  }
+});
+
+test("a request that names a price source needs a single affirmative supported rate from that document", async () => {
+  const request =
+    "Set the ticket price for new registrations to the amount on the rate card.";
+  const answer = { edits: [["price", "$32.14", ["P1", "P2"]]] };
+  for (const content of [
+    "The approved room rental is $32.14.",
+    "The paid ticket price is not $32.14.",
+    "The ticket price is $32.14 if funding fails.",
+    "Set the ticket price to $32.14.",
+    "The ticket price was $32.14.",
+    "The ticket rate is $32.14. Subject to board approval.",
+    "Example rate: $32.14.",
+  ]) {
+    const r = await probe(request, answer, [
+      { id: "opaque", version: 1, text: content },
+    ]);
+    assert.equal(r.result.output?.kind, "clarification", content);
+  }
+  const a = { id: "blue", version: 1, text: "The ticket rate is $32.14." };
+  const conditional = await probe(
+    "If the hall agrees, use the paid ticket price from the attached document.",
+    { edits: [["price", "$32.14", "P1"]] },
+    [a],
+  );
+  assert.equal(conditional.result.output?.kind, "clarification");
+  const b = { id: "red", version: 1, text: "The ticket rate is $31.14." };
+  const conflict = await probe(
+    request,
+    { edits: [["price", "$32.14", "P1"]] },
+    [a, b],
+  );
+  assert.equal(conflict.result.output?.kind, "clarification");
+  const unlisted = await probe(
+    request.replace("rate card", "silver notice"),
+    answer,
+    [a],
+  );
+  assert.equal(unlisted.result.output?.kind, "clarification");
+  const contradictory = await probe(
+    request,
+    { edits: [["price", "$32.14", "P1"]] },
+    [{ ...a, text: a.text + " The rate is $36." }],
+  );
+  assert.equal(contradictory.result.output?.kind, "clarification");
+  const wrong = await probe(request, { edits: [["price", "$32.14", "P2"]] }, [
+    a,
+  ]);
+  assert.equal(wrong.result.output?.kind, "clarification");
+});
+
+test("uncertain pricing retains the read amount in the clarification and never applies a partial setting", async () => {
+  for (const request of [
+    "Set the ticket rate for new bookings to $38.02 if the hall approves.",
+    "For new attendees, raise the ticket rate by $38.02.",
+    "For new bookings, set the ticket rate from $16 to $38.02.",
+    "For new bookings, set the ticket rate to $38.02. Cancel that instruction.",
+  ]) {
+    const reply = await probe(request, { edits: [["price", "$38.02", "P1"]] });
+    assert.equal(reply.result.output?.kind, "clarification", request);
+    if (request.includes("hall"))
+      assert.match(
+        reply.result.output?.kind === "clarification"
+          ? reply.result.output.question
+          : "",
+        /\$38\.02/,
+      );
+  }
+  for (const edits of [
+    [["expense", "$38.02", "P1"]],
+    [
+      ["price", "$38.02", "P1"],
+      ["capacity", "40", "P1"],
+    ],
+  ]) {
+    const r = await probe("Going forward, use $38.02 as the ticket price.", {
+      edits,
+    });
+    assert.equal(r.result.output?.kind, "clarification");
+  }
+});

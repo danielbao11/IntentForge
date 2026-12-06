@@ -417,7 +417,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/11");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/12");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -888,7 +888,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/11");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/12");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -1464,7 +1464,7 @@ test("a passage selection reaches the live proposal ledger with the author's exa
     );
     assert.equal(proposal.status, "pending");
     assert.equal(proposal.author.name, "Example Editor");
-    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/11");
+    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/12");
     assert.deepEqual(proposal.ops, [
       { op: "set", target: "title", value: "Larch Studio" },
     ]);
@@ -1497,9 +1497,115 @@ test("a room can explain a requested field edit outside its operation schema wit
     assert.match(draft.interpretation, /existing registration controls/i);
     assert.deepEqual(draft.ops, []);
     assert.equal(draft.author.name, "Example Editor");
-    assert.equal(draft.inference.promptRevision, "workshop-interpreter/11");
+    assert.equal(draft.inference.promptRevision, "workshop-interpreter/12");
     assert.equal(state.head, 1);
     assert.deepEqual(p.counts(), { attempts: 1, reservations: 1 });
+  } finally {
+    t.store.close();
+  }
+});
+
+test("a named price card with an opaque storage ID produces an attributed pending proposal and preserves earlier quotes on acceptance", async () => {
+  const text = "The paid ticket rate is $33.17.";
+  const provider = mock([]).provider;
+  provider.supportsReadbacks = true;
+  provider.run = async (_system, body) => {
+    const passages = Object.entries(JSON.parse(body).passages) as [
+      string,
+      string[],
+    ][];
+    const source = passages.find(([, p]) => p[0] === "doc-04" && p[2] === text);
+    const request = passages.find(([, p]) => p[0].startsWith("request-"));
+    assert.ok(source && request);
+    return {
+      text: JSON.stringify({
+        edits: [["price", "$33.17", [request[0], source[0]]]],
+      }),
+    };
+  };
+  const t = await trial(provider);
+  try {
+    assert.equal(
+      (
+        await t.room("source", {
+          id: "doc-04",
+          title: "Evening rate card",
+          version: 0,
+          text,
+        })
+      ).status,
+      200,
+    );
+    assert.equal(
+      (
+        await t.room("source", {
+          id: "doc-05",
+          title: "Afternoon rate card",
+          version: 0,
+          text: "The paid ticket rate is $30.",
+        })
+      ).status,
+      200,
+    );
+    const register = (head: number, cents: number, name: string) =>
+      t.room("register", {
+        head,
+        ticketTier: "paid",
+        quotedPriceCents: cents,
+        name,
+        answers: {},
+      });
+    assert.equal((await register(1, 2500, "Fictional First")).status, 200);
+    const r = await t.room(
+      "interpret",
+      {
+        request:
+          "Set the admission fee to the amount on the Evening rate card.",
+        sourceIds: ["doc-04", "doc-05"],
+      },
+      t.editor,
+    );
+    assert.equal(r.status, 200);
+    const state = (await t.room("state")).data;
+    const draft = state.proposals.find((p: any) => p.id === r.data.proposalId);
+    assert.equal(draft.status, "pending");
+    assert.equal(draft.author.name, "Example Editor");
+    assert.equal(draft.anchors[0].sourceId, "doc-04");
+    assert.equal(draft.sourceVersions["doc-04"], 1);
+    assert.equal(draft.anchors[0].quote, text);
+    assert.deepEqual(draft.ops, [
+      { op: "set", target: "priceCents", value: 3317 },
+    ]);
+    assert.equal(state.head, 1);
+    assert.equal(state.spec.priceCents, 2500);
+    const selection = {
+      proposalIds: [draft.id],
+      replacePrice: true,
+      rationale: "Use the approved evening rate for new bookings.",
+    };
+    const preview = (await t.room("preview", selection)).data;
+    const binding = {
+      candidateHash: preview.candidateHash,
+      evidenceHash: preview.evidenceHash,
+    };
+    const approval = await t.room("approve", { ...selection, ...binding });
+    assert.equal(approval.status, 200);
+    assert.equal(
+      (
+        await t.room("apply", {
+          ...binding,
+          approvalId: approval.data.approvalId,
+        })
+      ).status,
+      200,
+    );
+    assert.equal((await register(2, 3317, "Fictional Second")).status, 200);
+    assert.deepEqual(
+      (await t.room("state")).data.registrations.map(
+        (r: any) => r.quotedPriceCents,
+      ),
+      [2500, 3317],
+    );
   } finally {
     t.store.close();
   }
