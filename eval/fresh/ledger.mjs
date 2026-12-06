@@ -9,7 +9,7 @@ export const allowance = Object.freeze({
   maximumPhysicalCalls: 52,
   freeHeadroom: 300,
 });
-const unitCost = (usage) => {
+export const unitCost = (usage) => {
   if (
     !usage ||
     ![usage.promptTokens, usage.outputTokens].every(
@@ -22,6 +22,15 @@ const unitCost = (usage) => {
   );
 };
 export function openJournal(path, identity) {
+  const maximumPhysicalCalls =
+    identity.allowance?.maximumPhysicalCalls ?? allowance.maximumPhysicalCalls;
+  assert(
+    Number.isSafeInteger(maximumPhysicalCalls) &&
+      maximumPhysicalCalls > 0 &&
+      maximumPhysicalCalls <= allowance.maximumPhysicalCalls,
+  );
+  const priorCarry = identity.priorUsage?.estimatedUnpostedNeurons ?? 0;
+  assert(Number.isSafeInteger(priorCarry) && priorCarry >= 0);
   const db = new DatabaseSync(path);
   db.exec(`PRAGMA synchronous = FULL; PRAGMA busy_timeout = 2000;
     CREATE TABLE IF NOT EXISTS study(key TEXT PRIMARY KEY, data TEXT NOT NULL);
@@ -137,13 +146,14 @@ export function openJournal(path, identity) {
           "Slot must be claimed first.",
         );
         const total = get("SELECT count(*) n FROM debits").n;
-        assert(total < allowance.maximumPhysicalCalls, "Physical call cap.");
+        assert(total < maximumPhysicalCalls, "Physical call cap.");
         const recent = get(
           "SELECT count(*) n FROM debits WHERE id>?",
           cp.cutoff,
         ).n;
         assert(
           snap.meterUpperBound +
+            priorCarry +
             cp.carry +
             (recent + 1) * allowance.perPhysicalCall <=
             allowance.freeNeurons - allowance.freeHeadroom,

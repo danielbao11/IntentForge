@@ -9,7 +9,7 @@ import {
   realpath,
   writeFile,
 } from "node:fs/promises";
-import { dirname, join, resolve, relative } from "node:path";
+import { join, resolve, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import * as interpreter from "../../server/ai.ts";
@@ -30,15 +30,36 @@ const revisions = {
   candidate: "workshop-interpreter/9",
 };
 
-async function sourceIdentity() {
+const freshStudy = {
+  name: "fresh-workshop/1",
+  directory: "eval/fresh",
+  inputsSha256:
+    "a0b5eacc630b11baf7cfa7c632176c4b504dcf9f406dc5bb40846e3bb580fd04",
+  revisions,
+  context: freshContext,
+  primarySchedule,
+  historicalSchedule,
+  maximumPhysicalCalls: allowance.maximumPhysicalCalls,
+  checkRevisions(interpreter) {
+    assert.equal(
+      interpreter.PASSAGE_PROMPT_REVISION ?? interpreter.PROMPT_REVISION,
+      revisions.candidate,
+    );
+    assert.equal(interpreter.PREVIOUS_PROMPT_REVISION, revisions.previous);
+  },
+};
+
+async function sourceIdentity(study) {
+  const dir = study.directory;
   const names = [
-    "eval/fresh/inputs.json",
-    "eval/fresh/protocol.mjs",
+    dir + "/inputs.json",
+    dir + "/protocol.mjs",
     "eval/fresh/ledger.mjs",
     "eval/fresh/collect.mjs",
-    "eval/fresh/DESIGN.md",
-    "eval/fresh/expected.json",
-    "eval/fresh/score.mjs",
+    dir + "/DESIGN.md",
+    dir + "/expected.json",
+    dir + "/score.mjs",
+    ...(study.additionalSources ?? []),
     "eval/language-context.mjs",
     "worker/model-input.ts",
   ];
@@ -49,10 +70,7 @@ async function sourceIdentity() {
   const hashes = {};
   for (const name of names.sort())
     hashes[name] = sha(await readFile(join(repo, name)));
-  assert.equal(
-    hashes["eval/fresh/inputs.json"],
-    "a0b5eacc630b11baf7cfa7c632176c4b504dcf9f406dc5bb40846e3bb580fd04",
-  );
+  assert.equal(hashes[dir + "/inputs.json"], study.inputsSha256);
   return hashes;
 }
 function safeFailure(e) {
@@ -68,9 +86,13 @@ export async function collectPhase({
   schedule,
   invoke,
   runInterpret = interpreter.interpret,
+  study = freshStudy,
+  maximumNewSlots = Infinity,
 }) {
   let stopped = null;
+  let newSlots = 0;
   for (const { id, arm } of schedule) {
+    if (newSlots >= maximumNewSlots) break;
     const slot = id + "." + arm;
     const prior = journal.claim(slot);
     if (prior) {
@@ -80,7 +102,7 @@ export async function collectPhase({
       }
       continue;
     }
-    const context = freshContext(id);
+    const context = study.context(id);
     let physicalIndex = 0,
       reservation;
     const provider = {
@@ -133,22 +155,23 @@ export async function collectPhase({
     };
     const result = await runInterpret(
       provider,
-      "fresh-evaluation",
+      study.room ?? "fresh-evaluation",
       "study-operator",
       context,
-      revisions[arm],
+      study.revisions[arm],
     );
     const receipt = {
       id,
       arm,
       model: frozenModel,
       settings,
-      promptRevision: revisions[arm],
+      promptRevision: study.revisions[arm],
       contextSha256: sha(JSON.stringify(context)),
       ...result,
       physical: journal.physical(slot),
     };
     journal.finish(slot, receipt);
+    newSlots++;
     // No output or per-case scores are shown while a policy is being tested.
     if (["provider_error", "quota_exhausted"].includes(receipt.code)) {
       stopped = receipt.code;
@@ -157,10 +180,12 @@ export async function collectPhase({
   }
   return { complete: journal.receipts().length, stopped };
 }
-async function main() {
+export async function runCollection(study = freshStudy) {
+  const { revisions, primarySchedule, historicalSchedule } = study;
   const { values } = parseArgs({
     options: {
       phase: { type: "string" },
+      slots: { type: "string" },
       ledger: { type: "string" },
       preflight: { type: "string" },
       export: { type: "boolean" },
@@ -175,6 +200,21 @@ async function main() {
     values.export || ["primary", "historical"].includes(values.phase),
     "Choose --phase primary or --phase historical.",
   );
+  const maximumNewSlots =
+    values.slots === undefined
+      ? (study.batchSlots ?? Infinity)
+      : Number(values.slots);
+  assert(
+    maximumNewSlots === Infinity ||
+      (Number.isSafeInteger(maximumNewSlots) && maximumNewSlots > 0),
+    "Invalid segment size.",
+  );
+  if (study.batchSlots)
+    assert.equal(
+      maximumNewSlots,
+      study.batchSlots,
+      "Use the preregistered segment size.",
+    );
   const path = resolve(values.ledger);
   await mkdir(path, { recursive: true, mode: 0o700 });
   const actual = await realpath(path);
@@ -194,25 +234,37 @@ async function main() {
     Number.isSafeInteger(attested.priorAppAttempts) &&
       attested.priorAppAttempts >= 0,
   );
-  assert.equal(interpreter.PROMPT_REVISION, revisions.candidate);
-  assert.equal(interpreter.PREVIOUS_PROMPT_REVISION, revisions.previous);
+  study.checkRevisions(interpreter);
   assert.equal(interpreter.FROZEN_PROMPT_REVISION, revisions.historical);
   const day = attested.checkedAt.slice(0, 10);
   const identity = {
-    study: "fresh-workshop/1",
+    study: study.name,
     day,
     accountHash: sha(attested.account),
     priorAppAttempts: attested.priorAppAttempts,
-    sourceHashes: await sourceIdentity(),
+    ...(study.carryPrior
+      ? { priorUsage: await study.carryPrior(attested) }
+      : {}),
+    sourceHashes: await sourceIdentity(study),
     model: frozenModel,
     settings,
     schedule: [...primarySchedule, ...historicalSchedule],
-    allowance,
+    allowance: {
+      ...allowance,
+      maximumPhysicalCalls: study.maximumPhysicalCalls,
+    },
   };
   const journal = openJournal(join(actual, "trials.sqlite"), identity);
   let proxy;
   try {
     if (!values.export) {
+      if (study.batchSlots && journal.receipts().length) {
+        const last = journal.budget().checkpoints.at(-1);
+        assert(
+          last && Date.parse(attested.checkedAt) > Date.parse(last.checkedAt),
+          "Refresh the account plan and meter between segments.",
+        );
+      }
       const checkpoint = journal.checkpoint({
         plan: attested.plan,
         day,
@@ -263,6 +315,8 @@ async function main() {
       const run = await collectPhase({
         journal,
         checkpoint,
+        study,
+        maximumNewSlots,
         schedule:
           values.phase === "primary" ? primarySchedule : historicalSchedule,
         async invoke(model, payload) {
@@ -316,7 +370,7 @@ if (
   process.argv[1] &&
   pathToFileURL(resolve(process.argv[1])).href === import.meta.url
 )
-  main().catch((e) => {
+  runCollection().catch((e) => {
     console.error(e.message);
     process.exitCode = 1;
   });

@@ -91,6 +91,12 @@ For example, the source “Quote $13.48 for future paid registrations.” can su
 
 Numeric readbacks and discussion-based revisions retain the existing protocol. A long or truncated passage uses the full source context, as does a passage map that exceeds the binding budget. Every attempted model dispatch reserves quota. The frozen v2 study and the pre-change v8 comparison keep their respective messages and validation behavior. [Interpreter regression tests](../tests/server-passage-interpretation.test.ts)
 
+### Evidence decoding in workshop-interpreter/10
+
+Revision 10 uses the same first-call model instructions as revision 9. A count returned in digits can resolve to an equivalent complete English number phrase in the selected passage. A model may cite the contributor’s lookup instruction alongside a value-bearing document. The decoder can retain the document citation when one selected source supplies the value and the instruction contains none. Competing evidence from multiple documents still needs review.
+
+A projected future ticket price can coexist with an instruction to preserve earlier quotes. A request to rewrite a confirmed registration’s quote remains outside the interpreter’s scope. A well-formed but ungrounded quantity can produce a focused clarification. A field envelope is accepted only when it contains the exact optional dropdown shape, with every label and choice still subject to the usual source checks. All three public result variants still require a reserved model call.
+
 ## Local verification
 
 Run the Node room suite from the repository root.

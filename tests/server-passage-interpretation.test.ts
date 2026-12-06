@@ -277,3 +277,98 @@ test("word-valued currency and explicit unsupported actions retain their distinc
   );
   assert.equal(reverse.result.output, null);
 });
+
+test("normalized counts must refer to a complete, numerically equivalent phrase", async () => {
+  for (const requested of ["sixty-three", "Sixty three"]) {
+    const request = "Book " + requested + " places for the workshop.";
+    const accepted = await probe(request, { edits: [["capacity", 63, "P1"]] });
+    assert.deepEqual(
+      accepted.result.output?.kind === "proposal" && accepted.result.output.ops,
+      [{ op: "set", target: "capacity", value: 63 }],
+    );
+    const partial = await probe(request, { edits: [["capacity", 60, "P1"]] });
+    assert.notEqual(partial.result.output?.kind, "proposal");
+  }
+});
+
+test("a redundant lookup instruction can be removed only when one named source supports the full value", async () => {
+  const request = "Use the maker memo as the source for our workshop expense.";
+  const memo = {
+    id: "maker-memo",
+    version: 2,
+    text: "Final studio cost is $207.62.",
+  };
+  const { result } = await probe(
+    request,
+    { edits: [["expense", "$207.62", ["P1", "P2"]]] },
+    [memo],
+  );
+  assert.equal(result.output?.kind, "proposal");
+  if (result.output?.kind === "proposal") {
+    assert.deepEqual(result.output.ops, [
+      { op: "set", target: "expenseCents", value: 20762 },
+    ]);
+    assert.deepEqual(result.output.refs, [
+      { sourceId: "maker-memo", quote: memo.text },
+    ]);
+  }
+  for (const ids of [
+    ["P1", "P2", "P3"],
+    ["P2", "P3"],
+    ["P1", "absent", "P3"],
+  ]) {
+    const other = { id: "tentative", version: 1, text: "Estimate is $207.62." };
+    const response = await probe(
+      request,
+      { edits: [["expense", "$207.62", ids]] },
+      [memo, other],
+    );
+    assert.notEqual(response.result.output?.kind, "proposal");
+  }
+});
+
+test("future quotes, prospective preservation clauses and retroactive changes stay distinct", async () => {
+  for (const [request, kind] of [
+    [
+      "New paid bookings will cost $42.39 each. Leave existing quotes unchanged.",
+      "proposal",
+    ],
+    [
+      "Future tickets should cost $42.39. Leave existing quotes unchanged if capacity increases.",
+      "clarification",
+    ],
+    [
+      "Rewrite the quotes on already confirmed bookings to the new price of $42.39.",
+      "unsupported",
+    ],
+  ]) {
+    const { result } = await probe(request, {
+      edits: [["price", "$42.39", "P1"]],
+    });
+    assert.equal(result.output?.kind, kind, request);
+  }
+});
+
+test("well-typed ungrounded quantities ask for the final value; malformed field variants remain errors", async () => {
+  const request = "Please open a few more places in this class.";
+  const res = await probe(request, { edits: [["capacity", "62", "P1"]] });
+  assert.equal(res.result.output?.kind, "clarification");
+  assert.match(
+    res.result.output?.kind === "clarification"
+      ? res.result.output.question
+      : "",
+    /total capacity/,
+  );
+  const field = "Add the optional Paper dropdown with Kraft and Vellum.";
+  const good = await probe(field, {
+    edits: [["fields", ["dropdown", ["Paper", "Kraft", "Vellum"]], "P1"]],
+  });
+  assert.equal(good.result.output?.kind, "proposal");
+  for (const tuple of [
+    ["required", ["Paper", "Kraft", "Vellum"]],
+    ["dropdown", ["Paper", "Kraft", "Vellum"], true],
+  ]) {
+    const bad = await probe(field, { edits: [["fields", tuple, "P1"]] });
+    assert.equal(bad.result.output, null);
+  }
+});

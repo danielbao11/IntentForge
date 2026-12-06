@@ -152,11 +152,118 @@ export function explicitPassageMoney(request: string, ops: Op[]) {
   );
 }
 
+// Distinguish changing a future ticket setting from rewriting a stored quote.
+// Only whole, prospective assignments can use the absolute-money exception.
+const clauses = (text: string) =>
+  text
+    .trim()
+    .split(/(?<=[.!?])\s+|[;\n]+/)
+    .filter(Boolean);
+const preservedQuote =
+  /^(?:please )?(?:(?:keep|leave)\b.{0,110}\b(?:unchanged|alone|intact|as (?:originally )?quoted|at their original (?:prices?|quotes?))|(?:do not|don't|never) (?:alter|change|touch|reprice|rewrite)\b.{1,100})[.!]?$/i;
+const existingRecord =
+  /\b(?:already[- ](?:paid|booked|confirmed)|existing|prior|previous|past|confirmed|current|original)\b.{0,55}\b(?:registrations?|bookings?|reservations?|registrants?|quotes?|records?|attendees?)\b/i;
+const modify =
+  /^(?:(?:please|could you|can you)\s+)*(?:replace|update|change|modify|rewrite|reprice|reset|charge|bill|correct|overwrite|recalculate|adjust|set)\b/i;
+function recordScope(request: string): Output | undefined {
+  const instructions = clauses(request);
+  const changing = instructions.find(
+    (clause) =>
+      modify.test(clause) &&
+      existingRecord.test(clause) &&
+      /\b(?:quot(?:es?|ed)|paid|prices?|repric(?:e|ing)|charge|bill)\b/i.test(
+        clause,
+      ) &&
+      !/\b(?:future|new) (?:paid )?(?:tickets?|registrations?|bookings?)\b|\bgoing forward\b/i.test(
+        clause,
+      ) &&
+      !/^(?:(?:please|could you|can you)\s+)*(?:change|update|set) (?:the )?(?:(?:workshop|event) )?(?:title|name)\b/i.test(
+        clause,
+      ) &&
+      !/^(?:(?:please|could you|can you)\s+)*(?:set|change|update) (?:the |our )?(?:current|existing) (?:paid )?ticket price\b/i.test(
+        clause,
+      ),
+  );
+  if (changing)
+    return {
+      kind: "unsupported",
+      reason:
+        "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations.",
+    };
+}
+
+export function prospectivePrice(request: string, ops: Op[]) {
+  const active = clauses(request).filter(
+    (s) =>
+      !(
+        existingRecord.test(s) &&
+        preservedQuote.test(s) &&
+        !/\b(?:and|but|unless|provided|except|if|or|then)\b/i.test(s)
+      ),
+  );
+  if (active.length !== 1 || ops.length !== 1) return false;
+  const [statement] = active;
+  const amounts = citedMoney(statement, statement);
+  if (amounts.length !== 1) return false;
+  const [{ literal, cents }] = amounts;
+  const [op] = ops;
+  if (op.op !== "set" || op.target !== "priceCents" || op.value !== cents)
+    return false;
+  return /^(?:please )?(?:(?:future|new) (?:paid )?(?:tickets?|registrations?|bookings?) (?:should|will|must) (?:cost|be(?: priced at)?) AMOUNT(?: apiece| each| per (?:paid )?ticket)?|(?:charge|quote) AMOUNT (?:each |apiece )?for (?:new|future) (?:paid )?(?:tickets?|registrations?|bookings?))[.!]?$/i.test(
+    statement.replace(literal, "AMOUNT"),
+  );
+}
+
+function numericSpelling(value: unknown, quotes: string[]) {
+  if (
+    typeof value !== "number" &&
+    !(typeof value === "string" && /^(?:0|[1-9]\d{0,4})$/.test(value))
+  )
+    return value;
+  const n = Number(value);
+  if (!Number.isSafeInteger(n) || n < 0) return value;
+  const text = String(n);
+  if (quotes.some((quote) => countInQuote(quote, text))) return text;
+  const words =
+    n < 20
+      ? units[n]
+      : n < 100
+        ? tens[Math.floor(n / 10) - 2] + (n % 10 ? " " + units[n % 10] : "")
+        : undefined;
+  if (!words) return value;
+  for (const quote of quotes) {
+    const token = new RegExp(
+      "\\b" + words.replace(" ", "[ -]") + "\\b",
+      "i",
+    ).exec(quote)?.[0];
+    if (token && countInQuote(quote, token)) return token;
+  }
+  return value;
+}
+
+function askForValue(target: string): Output {
+  const labels: Record<string, string> = {
+    capacity: "total capacity",
+    freePlaces: "number of free places",
+    price: "future paid ticket price",
+    expense: "planned expense",
+  };
+  return {
+    kind: "clarification",
+    question:
+      "What final " +
+      labels[target] +
+      " should the workshop use? Please give a value or identify its source.",
+    choices: [],
+  };
+}
+
 export function passageOutput(
   raw: unknown,
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
+  refined = false,
 ): Output {
   check(
     raw !== null &&
@@ -176,6 +283,8 @@ export function passageOutput(
       raw.edits.length <= 4,
     "Provide one to four supported edits.",
   );
+  const scope = refined ? recordScope(request) : undefined;
+  if (scope) return scope;
   const explicitOutside =
     /^(?:(?:please|can you|could you)\s+)*(?:e-?mail\b|(?:send|schedule)\s+(?:an? |the |confirmation |automated )*(?:e-?mails?|messages?|notifications?)\b|(?:collect|process|refund)\s+(?:(?:the|card|credit[- ]card|ticket)\s+)*(?:payments?|charges?)\b|(?:approve|publish|deploy)\s+(?:this|that|my|the)\s+(?:change|proposal|revision|application)\b|reprice\s+(?:all\s+)?(?:existing|confirmed|previous)\b)/i;
   if (explicitOutside.test(request.trim()))
@@ -191,8 +300,21 @@ export function passageOutput(
       Array.isArray(edit) && edit.length === 3 && typeof edit[0] === "string",
       "An edit needs a target, copied value and passage ID.",
     );
-    const [target, value, from] = edit;
-    const ids = Array.isArray(from) ? from : [from];
+    let [target, value, from] = edit;
+    // Some providers wrap the already explicit dropdown in a field envelope.
+    // Decode only this lossless tuple; all values still undergo normal validation.
+    if (
+      refined &&
+      target === "fields" &&
+      Array.isArray(value) &&
+      value.length === 2 &&
+      value[0] === "dropdown" &&
+      Array.isArray(value[1])
+    ) {
+      target = "dropdown";
+      value = value[1];
+    }
+    let ids = Array.isArray(from) ? from : [from];
     check(
       ids.length >= 1 &&
         ids.length <= 4 &&
@@ -201,6 +323,47 @@ export function passageOutput(
         ),
       "Choose a supplied evidence passage.",
     );
+    if (refined) {
+      const quotes = ids.map((id) => passages[id].quote);
+      if (target === "capacity" || target === "freePlaces")
+        value = numericSpelling(value, quotes);
+      const scalarSetting = [
+        "capacity",
+        "freePlaces",
+        "price",
+        "expense",
+      ].includes(target);
+      const literal = typeof value === "string" ? value : "";
+      if (
+        scalarSetting &&
+        literal &&
+        !quotes.some((quote) => includesLiteral(quote, literal)) &&
+        !lookup.test(request) &&
+        !includesLiteral(request, literal)
+      )
+        return askForValue(target);
+      // When a contributor explicitly requests a lookup, a reference to that
+      // instruction can accompany the quoted fact. Remove only the redundant
+      // instruction and only when exactly one other source supplies the value.
+      const original = sources.at(-1);
+      if (
+        lookup.test(request) &&
+        original?.text === request &&
+        literal &&
+        !includesLiteral(request, literal)
+      ) {
+        const selected = ids.filter(
+          (id) => passages[id].sourceId !== original.id,
+        );
+        if (
+          selected.length &&
+          selected.length < ids.length &&
+          new Set(selected.map((id) => passages[id].sourceId)).size === 1 &&
+          selected.some((id) => includesLiteral(passages[id].quote, literal))
+        )
+          ids = selected;
+      }
+    }
     const evidence = ids.map((id) => passages[id]);
     const first = evidence[0];
     check(

@@ -417,7 +417,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/9");
+  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/10");
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -888,7 +888,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/9");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/10");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -1464,7 +1464,7 @@ test("a passage selection reaches the live proposal ledger with the author's exa
     );
     assert.equal(proposal.status, "pending");
     assert.equal(proposal.author.name, "Example Editor");
-    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/9");
+    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/10");
     assert.deepEqual(proposal.ops, [
       { op: "set", target: "title", value: "Larch Studio" },
     ]);
