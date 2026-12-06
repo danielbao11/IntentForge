@@ -162,6 +162,35 @@ assert.deepEqual(
   read(file("development-replay.json")),
   read(generalization("development-replay.json")),
 );
+const pricing = (name) => join(repo, "eval/pricing/results", name);
+assert.equal(
+  sha(pricing("receipts.ndjson")),
+  "208c84dd55800cbe714c6e32d0d8f397b037d138417cae127493732afad8e457",
+  "Pricing response archive changed",
+);
+const priceRun = read(pricing("run.json"));
+for (const name of [
+  "DESIGN.md",
+  "inputs.json",
+  "expected.json",
+  "protocol.mjs",
+  "score.mjs",
+]) {
+  const path = "eval/pricing/" + name;
+  assert.equal(sha(join(repo, path)), priceRun.sourceHashes[path], path);
+}
+run(
+  "eval/pricing/score.mjs",
+  [pricing("receipts.ndjson"), pricing("run.json")],
+  "pricing.json",
+);
+const priceScores = read(file("pricing.json"));
+assert.deepEqual(priceScores, read(pricing("scores.json")));
+run("eval/pricing/regression.mjs", [], "pricing-regression.json");
+assert.deepEqual(
+  read(file("pricing-regression.json")),
+  read(pricing("regression.json")),
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -230,6 +259,7 @@ const provenance = {
   freshReceiptSha256: sha(fresh("receipts.ndjson")),
   transferReceiptSha256: sha(transfer("receipts.ndjson")),
   generalizationReceiptSha256: sha(generalization("receipts.ndjson")),
+  pricingReceiptSha256: sha(pricing("receipts.ndjson")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -278,4 +308,11 @@ console.log(
   generalScores.modelCalls.physical,
   generalScores.arms.previous.exact,
   generalScores.arms.candidate.exact,
+);
+console.log(
+  "Pricing: exact amounts (v11, v12) on scheduled actionable requests",
+  priceScores.arms.previous.correctProposals,
+  priceScores.arms.candidate.correctProposals,
+  "of",
+  priceScores.arms.candidate.requestedProposals,
 );

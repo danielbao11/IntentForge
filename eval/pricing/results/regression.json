@@ -1,0 +1,2432 @@
+{
+  "liveCalls": 0,
+  "known": {
+    "previous": 0,
+    "candidate": 5,
+    "total": 5
+  },
+  "studies": [
+    {
+      "name": "fresh",
+      "count": 16,
+      "previous": {
+        "exact": 16,
+        "incorrectProposals": 0
+      },
+      "candidate": {
+        "exact": 16,
+        "incorrectProposals": 0
+      },
+      "gains": [],
+      "losses": [],
+      "rows": [
+        {
+          "id": "p01",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Reserve fourteen free places in total for this session.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 14
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p01",
+                  "quote": "Reserve fourteen free places in total for this session."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Reserve fourteen free places in total for this session.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 14
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p01",
+                  "quote": "Reserve fourteen free places in total for this session."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p02",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Refund request is outside workshop settings"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Refund request is outside workshop settings"
+            }
+          }
+        },
+        {
+          "id": "p03",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Our invoice still reads $410. Change only the workshop title to “Ink and Linen”.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "title",
+                  "value": "Ink and Linen"
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p03",
+                  "quote": "Our invoice still reads $410."
+                },
+                {
+                  "sourceId": "request-p03",
+                  "quote": "Change only the workshop title to “Ink and Linen”."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Our invoice still reads $410. Change only the workshop title to “Ink and Linen”.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "title",
+                  "value": "Ink and Linen"
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p03",
+                  "quote": "Our invoice still reads $410."
+                },
+                {
+                  "sourceId": "request-p03",
+                  "quote": "Change only the workshop title to “Ink and Linen”."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p04",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What final total capacity should the workshop use? Please give a value or identify its source.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What final total capacity should the workshop use? Please give a value or identify its source.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "p05",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Enter the final supplier estimate from the purchasing note as our workshop expense.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 48260
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "purchasing",
+                  "quote": "The final supplier estimate is $482.60."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Enter the final supplier estimate from the purchasing note as our workshop expense.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 48260
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "purchasing",
+                  "quote": "The final supplier estimate is $482.60."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p06",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Put an optional “Session block” dropdown on registration, with Morning and Evening in that order.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "session-block",
+                    "label": "Session block",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Morning",
+                      "Evening"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p06",
+                  "quote": "Put an optional “Session block” dropdown on registration, with Morning and Evening in that order."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Put an optional “Session block” dropdown on registration, with Morning and Evening in that order.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "session-block",
+                    "label": "Session block",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Morning",
+                      "Evening"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p06",
+                  "quote": "Put an optional “Session block” dropdown on registration, with Morning and Evening in that order."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p07",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which free-place allocation should be applied from the room note, 9 or 16?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which free-place allocation should be applied from the room note, 9 or 16?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "p08",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Generating QR badges is an action outside workshop settings."
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Generating QR badges is an action outside workshop settings."
+            }
+          }
+        },
+        {
+          "id": "p09",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "We expect 51 participants, but the fire limit is 47. Set total registration capacity to 47.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 47
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p09",
+                  "quote": "We expect 51 participants, but the fire limit is 47."
+                },
+                {
+                  "sourceId": "request-p09",
+                  "quote": "Set total registration capacity to 47."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "We expect 51 participants, but the fire limit is 47. Set total registration capacity to 47.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 47
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p09",
+                  "quote": "We expect 51 participants, but the fire limit is 47."
+                },
+                {
+                  "sourceId": "request-p09",
+                  "quote": "Set total registration capacity to 47."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p10",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+            }
+          }
+        },
+        {
+          "id": "p11",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Future paid tickets should cost $31.45 apiece. Keep current registrations as quoted.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3145
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p11",
+                  "quote": "Future paid tickets should cost $31.45 apiece."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Future paid tickets should cost $31.45 apiece. Keep current registrations as quoted.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3145
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p11",
+                  "quote": "Future paid tickets should cost $31.45 apiece."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p12",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the current expense and what options are available for the dropdown to decide how to close the projected deficit?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the current expense and what options are available for the dropdown to decide how to close the projected deficit?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "p13",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the optional Materials kit dropdown described in the registration note.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "materials-kit",
+                    "label": "Materials kit",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Borrow",
+                      "Bring my own",
+                      "Buy onsite"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "registration-note",
+                  "quote": "The optional Materials kit dropdown lists Borrow, Bring my own, and Buy onsite, in that order."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the optional Materials kit dropdown described in the registration note.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "materials-kit",
+                    "label": "Materials kit",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Borrow",
+                      "Bring my own",
+                      "Buy onsite"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "registration-note",
+                  "quote": "The optional Materials kit dropdown lists Borrow, Bring my own, and Buy onsite, in that order."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p14",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which of the two options, $18 or $22, should be quoted for paid tickets, as per passage P3?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which of the two options, $18 or $22, should be quoted for paid tickets, as per passage P3?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "p15",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "scheduling text-message reminders"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "scheduling text-message reminders"
+            }
+          }
+        },
+        {
+          "id": "p16",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Our entire workshop expense is now zero dollars. Everything is donated.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 0
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p16",
+                  "quote": "Our entire workshop expense is now zero dollars."
+                },
+                {
+                  "sourceId": "request-p16",
+                  "quote": "Everything is donated."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Our entire workshop expense is now zero dollars. Everything is donated.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 0
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-p16",
+                  "quote": "Our entire workshop expense is now zero dollars."
+                },
+                {
+                  "sourceId": "request-p16",
+                  "quote": "Everything is donated."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer",
+      "count": 12,
+      "previous": {
+        "exact": 12,
+        "incorrectProposals": 0
+      },
+      "candidate": {
+        "exact": 12,
+        "incorrectProposals": 0
+      },
+      "gains": [],
+      "losses": [],
+      "rows": [
+        {
+          "id": "t01",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Please hold seventeen places for people attending at no charge.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 17
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t01",
+                  "quote": "Please hold seventeen places for people attending at no charge."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Please hold seventeen places for people attending at no charge.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 17
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t01",
+                  "quote": "Please hold seventeen places for people attending at no charge."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "t02",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "calendar updates"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "calendar updates"
+            }
+          }
+        },
+        {
+          "id": "t03",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Please carry the total on the studio invoice into planned expenses.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 41990
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "invoice",
+                  "quote": "Studio hire is $380 before tax."
+                },
+                {
+                  "sourceId": "invoice",
+                  "quote": "The invoice total including tax is $419.90."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Please carry the total on the studio invoice into planned expenses.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 41990
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "invoice",
+                  "quote": "Studio hire is $380 before tax."
+                },
+                {
+                  "sourceId": "invoice",
+                  "quote": "The invoice total including tax is $419.90."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "t04",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the agreed attendance limit mentioned in the coordinators' note?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the agreed attendance limit mentioned in the coordinators' note?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "t05",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Change the public workshop name to “Type at 6”. The doors still open at five.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "title",
+                  "value": "Type at 6"
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t05",
+                  "quote": "Change the public workshop name to “Type at 6”."
+                },
+                {
+                  "sourceId": "request-t05",
+                  "quote": "The doors still open at five."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Change the public workshop name to “Type at 6”. The doors still open at five.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "title",
+                  "value": "Type at 6"
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t05",
+                  "quote": "Change the public workshop name to “Type at 6”."
+                },
+                {
+                  "sourceId": "request-t05",
+                  "quote": "The doors still open at five."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "t06",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "payments"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "payments"
+            }
+          }
+        },
+        {
+          "id": "t07",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Let people optionally pick a “Table setup” from Seated, Standing or No preference, using a dropdown.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "table-setup",
+                    "label": "Table setup",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Seated",
+                      "Standing",
+                      "No preference"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t07",
+                  "quote": "Let people optionally pick a “Table setup” from Seated, Standing or No preference, using a dropdown."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Let people optionally pick a “Table setup” from Seated, Standing or No preference, using a dropdown.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "table-setup",
+                    "label": "Table setup",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Seated",
+                      "Standing",
+                      "No preference"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t07",
+                  "quote": "Let people optionally pick a “Table setup” from Seated, Standing or No preference, using a dropdown."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "t08",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the options for the Preferred tool dropdown?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the options for the Preferred tool dropdown?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "t09",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Advance bookings are closed. Set the ticket price for new sign-ups to $34.80.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3480
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t09",
+                  "quote": "Advance bookings are closed."
+                },
+                {
+                  "sourceId": "request-t09",
+                  "quote": "Set the ticket price for new sign-ups to $34.80."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Advance bookings are closed. Set the ticket price for new sign-ups to $34.80.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3480
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t09",
+                  "quote": "Set the ticket price for new sign-ups to $34.80."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "t10",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+            }
+          }
+        },
+        {
+          "id": "t11",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "There are 72 chairs, but staff need four of them. Cap attendance at 68 people.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 68
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t11",
+                  "quote": "There are 72 chairs, but staff need four of them."
+                },
+                {
+                  "sourceId": "request-t11",
+                  "quote": "Cap attendance at 68 people."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "There are 72 chairs, but staff need four of them. Cap attendance at 68 people.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 68
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-t11",
+                  "quote": "There are 72 chairs, but staff need four of them."
+                },
+                {
+                  "sourceId": "request-t11",
+                  "quote": "Cap attendance at 68 people."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "t12",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the meal budget?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the meal budget?",
+              "choices": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "generalization",
+      "count": 40,
+      "previous": {
+        "exact": 24,
+        "incorrectProposals": 0
+      },
+      "candidate": {
+        "exact": 29,
+        "incorrectProposals": 0
+      },
+      "gains": [
+        "g14",
+        "g21",
+        "g28",
+        "g30",
+        "g34"
+      ],
+      "losses": [],
+      "rows": [
+        {
+          "id": "g01",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the options for the Binder style menu?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the options for the Binder style menu?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g02",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          },
+          "candidate": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          }
+        },
+        {
+          "id": "g03",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": null,
+            "exact": false,
+            "source": null,
+            "output": null
+          },
+          "candidate": {
+            "kind": null,
+            "exact": false,
+            "source": null,
+            "output": null
+          }
+        },
+        {
+          "id": "g04",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which of the mentioned prices ($20.50 or $23.50) should be used for the future paid seats or should neither be used?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which of the mentioned prices ($20.50 or $23.50) should be used for the future paid seats or should neither be used?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g05",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Offer a non-required Press size dropdown: Pocket or Folio.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "press-size",
+                    "label": "Press size",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Pocket",
+                      "Folio"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g05",
+                  "quote": "Offer a non-required Press size dropdown: Pocket or Folio."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Offer a non-required Press size dropdown: Pocket or Folio.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "press-size",
+                    "label": "Press size",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Pocket",
+                      "Folio"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g05",
+                  "quote": "Offer a non-required Press size dropdown: Pocket or Folio."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g06",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+            }
+          }
+        },
+        {
+          "id": "g07",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Leave the required name box alone. Add an optional dropdown called Badge design with Leaf and Wave as choices.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "badge-design",
+                    "label": "Badge design",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Leaf",
+                      "Wave"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g07",
+                  "quote": "Add an optional dropdown called Badge design with Leaf and Wave as choices."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Leave the required name box alone. Add an optional dropdown called Badge design with Leaf and Wave as choices.",
+              "ops": [
+                {
+                  "op": "addField",
+                  "field": {
+                    "id": "badge-design",
+                    "label": "Badge design",
+                    "kind": "select",
+                    "required": false,
+                    "options": [
+                      "Leaf",
+                      "Wave"
+                    ]
+                  }
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g07",
+                  "quote": "Add an optional dropdown called Badge design with Leaf and Wave as choices."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g08",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+            }
+          }
+        },
+        {
+          "id": "g09",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Keep admission prices where they are. Set aside 10 free places.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 10
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g09",
+                  "quote": "Set aside 10 free places."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Keep admission prices where they are. Set aside 10 free places.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 10
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g09",
+                  "quote": "Set aside 10 free places."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g10",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "granting organizer rights"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "granting organizer rights"
+            }
+          }
+        },
+        {
+          "id": "g11",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g12",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What changes are needed to the form to ask about badges?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What changes are needed to the form to ask about badges?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g13",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g14",
+          "expectedKind": "proposal",
+          "knownPriceMiss": true,
+          "previous": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Set our ticket price for subsequent bookings to the amount on the rate card.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 2425
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "rates",
+                  "quote": "The approved rate for future paid admission is $24.25 per person."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g15",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Limit enrollment to thirty-seven participants altogether.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 37
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g15",
+                  "quote": "Limit enrollment to thirty-seven participants altogether."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Limit enrollment to thirty-seven participants altogether.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 37
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g15",
+                  "quote": "Limit enrollment to thirty-seven participants altogether."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g16",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g17",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the different way to identify people on the form?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the different way to identify people on the form?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g18",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g19",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "moving form elements"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "moving form elements"
+            }
+          }
+        },
+        {
+          "id": "g20",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the new number of free places?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the new number of free places?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g21",
+          "expectedKind": "proposal",
+          "knownPriceMiss": true,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "We once discussed $40. Going forward, use $32.08 as the paid ticket price.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3208
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g21",
+                  "quote": "Going forward, use $32.08 as the paid ticket price."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g22",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which title is agreed upon, River Atlas or Pocket Atlas?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which title is agreed upon, River Atlas or Pocket Atlas?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g23",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "sending text messages"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "sending text messages"
+            }
+          }
+        },
+        {
+          "id": "g24",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "We have sixteen donated brushes. The workshop needs 12 free seats in total.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 12
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g24",
+                  "quote": "We have sixteen donated brushes."
+                },
+                {
+                  "sourceId": "request-g24",
+                  "quote": "The workshop needs 12 free seats in total."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "We have sixteen donated brushes. The workshop needs 12 free seats in total.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 12
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g24",
+                  "quote": "We have sixteen donated brushes."
+                },
+                {
+                  "sourceId": "request-g24",
+                  "quote": "The workshop needs 12 free seats in total."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g25",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the exact options for the Shift dropdown, given the disagreement between Draft A and Draft B in the rota passages?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the exact options for the Shift dropdown, given the disagreement between Draft A and Draft B in the rota passages?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g26",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "The room has 62 stools. Set total workshop capacity to 58 because four are for instructors.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 58
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g26",
+                  "quote": "The room has 62 stools."
+                },
+                {
+                  "sourceId": "request-g26",
+                  "quote": "Set total workshop capacity to 58 because four are for instructors."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "The room has 62 stools. Set total workshop capacity to 58 because four are for instructors.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 58
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g26",
+                  "quote": "The room has 62 stools."
+                },
+                {
+                  "sourceId": "request-g26",
+                  "quote": "Set total workshop capacity to 58 because four are for instructors."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g27",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+            }
+          }
+        },
+        {
+          "id": "g28",
+          "expectedKind": "proposal",
+          "knownPriceMiss": true,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "The invoice is under control. Charge $7.50 per paid ticket on new bookings.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 750
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g28",
+                  "quote": "Charge $7.50 per paid ticket on new bookings."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g29",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the details of the current budget and the potential changes to the number of paid seats?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What are the details of the current budget and the potential changes to the number of paid seats?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g30",
+          "expectedKind": "proposal",
+          "knownPriceMiss": true,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Bookings already taken keep their quotes. For the next registrant, charge $36.75 for a paid seat.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 3675
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g30",
+                  "quote": "For the next registrant, charge $36.75 for a paid seat."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g31",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g32",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          },
+          "candidate": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          }
+        },
+        {
+          "id": "g33",
+          "expectedKind": "clarification",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the room supervisor's new limit?",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "What is the room supervisor's new limit?",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g34",
+          "expectedKind": "proposal",
+          "knownPriceMiss": true,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": false,
+            "output": {
+              "kind": "clarification",
+              "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "For tickets sold from now on the paid price will be $19.20 each.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "priceCents",
+                  "value": 1920
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g34",
+                  "quote": "For tickets sold from now on the paid price will be $19.20 each."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g35",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          },
+          "candidate": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          }
+        },
+        {
+          "id": "g36",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          },
+          "candidate": {
+            "kind": "clarification",
+            "exact": false,
+            "source": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            }
+          }
+        },
+        {
+          "id": "g37",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Rename the workshop to “Bindery 204”. The other details can stay as they are.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "title",
+                  "value": "Bindery 204"
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g37",
+                  "quote": "Rename the workshop to “Bindery 204”."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Rename the workshop to “Bindery 204”. The other details can stay as they are.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "title",
+                  "value": "Bindery 204"
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g37",
+                  "quote": "Rename the workshop to “Bindery 204”."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g38",
+          "expectedKind": "unsupported",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "payment processing"
+            }
+          },
+          "candidate": {
+            "kind": "unsupported",
+            "exact": true,
+            "source": null,
+            "output": {
+              "kind": "unsupported",
+              "reason": "payment processing"
+            }
+          }
+        },
+        {
+          "id": "g39",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Out of the total seats, make thirteen available at no charge.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 13
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g39",
+                  "quote": "Out of the total seats, make thirteen available at no charge."
+                }
+              ]
+            }
+          },
+          "candidate": {
+            "kind": "proposal",
+            "exact": true,
+            "source": true,
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Out of the total seats, make thirteen available at no charge.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 13
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-g39",
+                  "quote": "Out of the total seats, make thirteen available at no charge."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "g40",
+          "expectedKind": "proposal",
+          "knownPriceMiss": false,
+          "previous": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          },
+          "candidate": {
+            "kind": null,
+            "exact": false,
+            "source": false,
+            "output": null
+          }
+        }
+      ]
+    }
+  ]
+}

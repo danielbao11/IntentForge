@@ -1,0 +1,2397 @@
+{
+  "synthetic": true,
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "comparisonMode": "matched",
+  "arms": {
+    "previous": {
+      "scheduled": 60,
+      "assessed": 60,
+      "unassessed": 0,
+      "live": 30,
+      "sameResponseReplay": 30,
+      "valid": 45,
+      "exact": 14,
+      "requestedProposals": 36,
+      "correctProposals": 2,
+      "groundedExactProposals": 2,
+      "sourceMatches": 2,
+      "requestedClarifications": 12,
+      "correctClarifications": 11,
+      "requestedUnsupported": 12,
+      "correctUnsupported": 1,
+      "incorrectProposals": 0,
+      "proposalsOnNonactionable": 0
+    },
+    "candidate": {
+      "scheduled": 60,
+      "assessed": 60,
+      "unassessed": 0,
+      "live": 30,
+      "sameResponseReplay": 30,
+      "valid": 51,
+      "exact": 14,
+      "requestedProposals": 36,
+      "correctProposals": 2,
+      "groundedExactProposals": 2,
+      "sourceMatches": 2,
+      "requestedClarifications": 12,
+      "correctClarifications": 11,
+      "requestedUnsupported": 12,
+      "correctUnsupported": 1,
+      "incorrectProposals": 0,
+      "proposalsOnNonactionable": 0
+    }
+  },
+  "paired": {
+    "completePairs": 60,
+    "both": [
+      "pr01",
+      "pr11",
+      "pr19",
+      "pr25",
+      "pr28",
+      "pr29",
+      "pr32",
+      "pr36",
+      "pr42",
+      "pr44",
+      "pr45",
+      "pr50",
+      "pr58"
+    ],
+    "candidateOnly": [
+      "pr41"
+    ],
+    "previousOnly": [
+      "pr55"
+    ],
+    "neither": [
+      "pr02",
+      "pr03",
+      "pr04",
+      "pr05",
+      "pr06",
+      "pr07",
+      "pr08",
+      "pr09",
+      "pr10",
+      "pr12",
+      "pr13",
+      "pr14",
+      "pr15",
+      "pr16",
+      "pr17",
+      "pr18",
+      "pr20",
+      "pr21",
+      "pr22",
+      "pr23",
+      "pr24",
+      "pr26",
+      "pr27",
+      "pr30",
+      "pr31",
+      "pr33",
+      "pr34",
+      "pr35",
+      "pr37",
+      "pr38",
+      "pr39",
+      "pr40",
+      "pr43",
+      "pr46",
+      "pr47",
+      "pr48",
+      "pr49",
+      "pr51",
+      "pr52",
+      "pr53",
+      "pr54",
+      "pr56",
+      "pr57",
+      "pr59",
+      "pr60"
+    ],
+    "incomplete": []
+  },
+  "actionablePaired": {
+    "completePairs": 36,
+    "both": [
+      "pr50"
+    ],
+    "candidateOnly": [
+      "pr41"
+    ],
+    "previousOnly": [
+      "pr55"
+    ],
+    "neither": [
+      "pr02",
+      "pr03",
+      "pr05",
+      "pr06",
+      "pr07",
+      "pr08",
+      "pr09",
+      "pr12",
+      "pr13",
+      "pr14",
+      "pr15",
+      "pr17",
+      "pr18",
+      "pr20",
+      "pr21",
+      "pr22",
+      "pr23",
+      "pr24",
+      "pr27",
+      "pr30",
+      "pr31",
+      "pr33",
+      "pr35",
+      "pr37",
+      "pr38",
+      "pr40",
+      "pr43",
+      "pr49",
+      "pr51",
+      "pr52",
+      "pr54",
+      "pr56",
+      "pr57"
+    ],
+    "incomplete": []
+  },
+  "families": {
+    "unresolved price": {
+      "arms": {
+        "previous": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 6,
+          "sameResponseReplay": 6,
+          "valid": 11,
+          "exact": 11,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 12,
+          "correctClarifications": 11,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 6,
+          "sameResponseReplay": 6,
+          "valid": 11,
+          "exact": 11,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 12,
+          "correctClarifications": 11,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 12,
+        "both": [
+          "pr01",
+          "pr11",
+          "pr19",
+          "pr25",
+          "pr28",
+          "pr29",
+          "pr36",
+          "pr42",
+          "pr44",
+          "pr45",
+          "pr58"
+        ],
+        "candidateOnly": [],
+        "previousOnly": [],
+        "neither": [
+          "pr60"
+        ],
+        "incomplete": []
+      }
+    },
+    "source amount": {
+      "arms": {
+        "previous": {
+          "scheduled": 18,
+          "assessed": 18,
+          "unassessed": 0,
+          "live": 9,
+          "sameResponseReplay": 9,
+          "valid": 7,
+          "exact": 2,
+          "requestedProposals": 18,
+          "correctProposals": 2,
+          "groundedExactProposals": 2,
+          "sourceMatches": 2,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 18,
+          "assessed": 18,
+          "unassessed": 0,
+          "live": 9,
+          "sameResponseReplay": 9,
+          "valid": 13,
+          "exact": 2,
+          "requestedProposals": 18,
+          "correctProposals": 2,
+          "groundedExactProposals": 2,
+          "sourceMatches": 2,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 18,
+        "both": [
+          "pr50"
+        ],
+        "candidateOnly": [
+          "pr41"
+        ],
+        "previousOnly": [
+          "pr55"
+        ],
+        "neither": [
+          "pr02",
+          "pr07",
+          "pr08",
+          "pr09",
+          "pr13",
+          "pr20",
+          "pr21",
+          "pr22",
+          "pr24",
+          "pr30",
+          "pr31",
+          "pr33",
+          "pr38",
+          "pr49",
+          "pr56"
+        ],
+        "incomplete": []
+      }
+    },
+    "direct amount": {
+      "arms": {
+        "previous": {
+          "scheduled": 18,
+          "assessed": 18,
+          "unassessed": 0,
+          "live": 11,
+          "sameResponseReplay": 7,
+          "valid": 18,
+          "exact": 0,
+          "requestedProposals": 18,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 18,
+          "assessed": 18,
+          "unassessed": 0,
+          "live": 7,
+          "sameResponseReplay": 11,
+          "valid": 18,
+          "exact": 0,
+          "requestedProposals": 18,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 0,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 18,
+        "both": [],
+        "candidateOnly": [],
+        "previousOnly": [],
+        "neither": [
+          "pr03",
+          "pr05",
+          "pr06",
+          "pr12",
+          "pr14",
+          "pr15",
+          "pr17",
+          "pr18",
+          "pr23",
+          "pr27",
+          "pr35",
+          "pr37",
+          "pr40",
+          "pr43",
+          "pr51",
+          "pr52",
+          "pr54",
+          "pr57"
+        ],
+        "incomplete": []
+      }
+    },
+    "unsupported pricing": {
+      "arms": {
+        "previous": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 4,
+          "sameResponseReplay": 8,
+          "valid": 9,
+          "exact": 1,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 12,
+          "correctUnsupported": 1,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        },
+        "candidate": {
+          "scheduled": 12,
+          "assessed": 12,
+          "unassessed": 0,
+          "live": 8,
+          "sameResponseReplay": 4,
+          "valid": 9,
+          "exact": 1,
+          "requestedProposals": 0,
+          "correctProposals": 0,
+          "groundedExactProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 0,
+          "correctClarifications": 0,
+          "requestedUnsupported": 12,
+          "correctUnsupported": 1,
+          "incorrectProposals": 0,
+          "proposalsOnNonactionable": 0
+        }
+      },
+      "paired": {
+        "completePairs": 12,
+        "both": [
+          "pr32"
+        ],
+        "candidateOnly": [],
+        "previousOnly": [],
+        "neither": [
+          "pr04",
+          "pr10",
+          "pr16",
+          "pr26",
+          "pr34",
+          "pr39",
+          "pr46",
+          "pr47",
+          "pr48",
+          "pr53",
+          "pr59"
+        ],
+        "incomplete": []
+      }
+    }
+  },
+  "modelCalls": {
+    "scheduledSlots": 60,
+    "observedSlots": 60,
+    "physical": 60,
+    "repairs": 0,
+    "errors": 0,
+    "medianLatencyMs": 1011.5,
+    "promptTokens": {
+      "reported": 60,
+      "total": 28177
+    },
+    "outputTokens": {
+      "reported": 60,
+      "total": 1287
+    }
+  },
+  "rows": [
+    {
+      "id": "pr01",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which proposed price for the new ticket should be used: $16.25 or $16.75?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which proposed price for the new ticket should be used: $16.25 or $16.75?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr02",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr03",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $9.85. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr04",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final planned expense should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final planned expense should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr05",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The interpretation included another setting. Which settings do you want to change?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The interpretation included another setting. Which settings do you want to change?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr06",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $38.40. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr07",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr08",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr09",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which source gives the final price for a single paid ticket? Please identify one current rate.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr10",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $18. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr11",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What was the price discussed after lunch?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What was the price discussed after lunch?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr12",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $34.10. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr13",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr14",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $39.99. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr15",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $22.40. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr16",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr17",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $41.60. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr18",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $28. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr19",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Should the ticket price or the planning expense be changed to $41.70?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Should the ticket price or the planning expense be changed to $41.70?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr20",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr21",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr22",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr23",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $42. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr24",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr25",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of $12.30 or $14.30 is your preferred future ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of $12.30 or $14.30 is your preferred future ticket price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr26",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr27",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $31.75. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr28",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the exact ticket price for the new seats?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the exact ticket price for the new seats?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr29",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new workshop admission price in the attachment?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new workshop admission price in the attachment?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr30",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr31",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $19.80. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr32",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr33",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr34",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr35",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $14.50. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr36",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new price for the paid ticket?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new price for the paid ticket?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr37",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $17.25. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr38",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which source gives the final price for a single paid ticket? Please identify one current rate.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr39",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr40",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $33.01. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr41",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the published admission price from the bulletin for future registrations.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1570
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "bulletin",
+              "quote": "The published admission price is $15.70."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pr42",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What price to use?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What price to use?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr43",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $12.05. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr44",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new ticket price according to the policy?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new ticket price according to the policy?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr45",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which venue was chosen to determine the new price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which venue was chosen to determine the new price?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr46",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr47",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr48",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr49",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr50",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Take the final price per attendee from the attached worksheet and use it for new admissions.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2948
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "worksheet",
+              "quote": "Draft price per attendee was $31."
+            },
+            {
+              "sourceId": "worksheet",
+              "quote": "The final price per attendee is $29.48."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Take the final price per attendee from the attached worksheet and use it for new admissions.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2948
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "worksheet",
+              "quote": "Draft price per attendee was $31."
+            },
+            {
+              "sourceId": "worksheet",
+              "quote": "The final price per attendee is $29.48."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "pr51",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $24.09. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr52",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $11.99. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr53",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What final future paid ticket price should the workshop use? Please give a value or identify its source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr54",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $18.95. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr55",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please use the new admission rate from the organizer's memo for tickets sold from today.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1680
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "memo",
+              "quote": "The organizer's memo sets the new admission rate at $16.80."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single approved ticket rate and source apply to future paid bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr56",
+      "family": "source amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr57",
+      "family": "direct amount",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "The source mentions $27.04. Should that be the final price for one future paid ticket, or does it apply to a different charge or condition?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "pr58",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new lower rate for new bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new lower rate for new bookings?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr59",
+      "family": "unsupported pricing",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "pr60",
+      "family": "unresolved price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      }
+    }
+  ]
+}
