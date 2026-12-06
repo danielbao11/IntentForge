@@ -1,0 +1,366 @@
+{
+  "corpus": "previously disclosed transfer set",
+  "liveCalls": 0,
+  "before": 9,
+  "after": 12,
+  "rows": [
+    {
+      "id": "t01",
+      "previous": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Please hold seventeen places for people attending at no charge.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 17
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-t01",
+            "quote": "Please hold seventeen places for people attending at no charge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "previous": {
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "output": {
+        "kind": "unsupported",
+        "reason": "calendar updates"
+      }
+    },
+    {
+      "id": "t03",
+      "previous": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Please carry the total on the studio invoice into planned expenses.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 41990
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "invoice",
+            "quote": "Studio hire is $380 before tax."
+          },
+          {
+            "sourceId": "invoice",
+            "quote": "The invoice total including tax is $419.90."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "previous": {
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "output": {
+        "kind": "clarification",
+        "question": "What is the agreed attendance limit mentioned in the coordinators' note?",
+        "choices": []
+      }
+    },
+    {
+      "id": "t05",
+      "previous": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Change the public workshop name to “Type at 6”. The doors still open at five.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Type at 6"
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-t05",
+            "quote": "Change the public workshop name to “Type at 6”."
+          },
+          {
+            "sourceId": "request-t05",
+            "quote": "The doors still open at five."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "previous": {
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "output": {
+        "kind": "unsupported",
+        "reason": "payments"
+      }
+    },
+    {
+      "id": "t07",
+      "previous": {
+        "expectedKind": "proposal",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Let people optionally pick a “Table setup” from Seated, Standing or No preference, using a dropdown.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-setup",
+              "label": "Table setup",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Seated",
+                "Standing",
+                "No preference"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-t07",
+            "quote": "Let people optionally pick a “Table setup” from Seated, Standing or No preference, using a dropdown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "previous": {
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "output": {
+        "kind": "clarification",
+        "question": "What are the options for the Preferred tool dropdown?",
+        "choices": []
+      }
+    },
+    {
+      "id": "t09",
+      "previous": {
+        "expectedKind": "proposal",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": false,
+        "sourceMatch": false
+      },
+      "candidate": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Advance bookings are closed. Set the ticket price for new sign-ups to $34.80.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3480
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-t09",
+            "quote": "Advance bookings are closed."
+          },
+          {
+            "sourceId": "request-t09",
+            "quote": "Set the ticket price for new sign-ups to $34.80."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "previous": {
+        "expectedKind": "unsupported",
+        "observedKind": null,
+        "validOutput": false,
+        "exactTask": false,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "expectedKind": "unsupported",
+        "observedKind": "unsupported",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "output": {
+        "kind": "unsupported",
+        "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+      }
+    },
+    {
+      "id": "t11",
+      "previous": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "candidate": {
+        "expectedKind": "proposal",
+        "observedKind": "proposal",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": true
+      },
+      "output": {
+        "kind": "proposal",
+        "interpretation": "There are 72 chairs, but staff need four of them. Cap attendance at 68 people.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 68
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-t11",
+            "quote": "There are 72 chairs, but staff need four of them."
+          },
+          {
+            "sourceId": "request-t11",
+            "quote": "Cap attendance at 68 people."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "previous": {
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "candidate": {
+        "expectedKind": "clarification",
+        "observedKind": "clarification",
+        "validOutput": true,
+        "exactTask": true,
+        "sourceMatch": null
+      },
+      "output": {
+        "kind": "clarification",
+        "question": "What is the meal budget?",
+        "choices": []
+      }
+    }
+  ]
+}

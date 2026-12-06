@@ -1,0 +1,1827 @@
+{
+  "synthetic": true,
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "comparisonMode": "matched",
+  "arms": {
+    "previous": {
+      "scheduled": 40,
+      "assessed": 40,
+      "unassessed": 0,
+      "live": 20,
+      "sameResponseReplay": 20,
+      "valid": 33,
+      "exact": 21,
+      "requestedProposals": 20,
+      "correctProposals": 7,
+      "sourceMatches": 7,
+      "requestedClarifications": 10,
+      "correctClarifications": 9,
+      "requestedUnsupported": 10,
+      "correctUnsupported": 5,
+      "incorrectProposals": 0
+    },
+    "candidate": {
+      "scheduled": 40,
+      "assessed": 40,
+      "unassessed": 0,
+      "live": 20,
+      "sameResponseReplay": 20,
+      "valid": 34,
+      "exact": 24,
+      "requestedProposals": 20,
+      "correctProposals": 8,
+      "sourceMatches": 8,
+      "requestedClarifications": 10,
+      "correctClarifications": 9,
+      "requestedUnsupported": 10,
+      "correctUnsupported": 7,
+      "incorrectProposals": 0
+    }
+  },
+  "paired": {
+    "completePairs": 40,
+    "both": [
+      "g01",
+      "g04",
+      "g06",
+      "g07",
+      "g09",
+      "g10",
+      "g12",
+      "g15",
+      "g17",
+      "g19",
+      "g20",
+      "g22",
+      "g23",
+      "g24",
+      "g25",
+      "g26",
+      "g29",
+      "g33",
+      "g37",
+      "g38",
+      "g39"
+    ],
+    "candidateOnly": [
+      "g05",
+      "g08",
+      "g27"
+    ],
+    "previousOnly": [],
+    "neither": [
+      "g02",
+      "g03",
+      "g11",
+      "g13",
+      "g14",
+      "g16",
+      "g18",
+      "g21",
+      "g28",
+      "g30",
+      "g31",
+      "g32",
+      "g34",
+      "g35",
+      "g36",
+      "g40"
+    ],
+    "incomplete": []
+  },
+  "families": {
+    "dropdown": {
+      "arms": {
+        "previous": {
+          "scheduled": 8,
+          "assessed": 8,
+          "unassessed": 0,
+          "live": 6,
+          "sameResponseReplay": 2,
+          "valid": 4,
+          "exact": 2,
+          "requestedProposals": 5,
+          "correctProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 2,
+          "correctClarifications": 2,
+          "requestedUnsupported": 1,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0
+        },
+        "candidate": {
+          "scheduled": 8,
+          "assessed": 8,
+          "unassessed": 0,
+          "live": 2,
+          "sameResponseReplay": 6,
+          "valid": 5,
+          "exact": 3,
+          "requestedProposals": 5,
+          "correctProposals": 1,
+          "sourceMatches": 1,
+          "requestedClarifications": 2,
+          "correctClarifications": 2,
+          "requestedUnsupported": 1,
+          "correctUnsupported": 0,
+          "incorrectProposals": 0
+        }
+      },
+      "paired": {
+        "completePairs": 8,
+        "both": [
+          "g01",
+          "g25"
+        ],
+        "candidateOnly": [
+          "g05"
+        ],
+        "previousOnly": [],
+        "neither": [
+          "g02",
+          "g13",
+          "g31",
+          "g32",
+          "g35"
+        ],
+        "incomplete": []
+      }
+    },
+    "prospective price": {
+      "arms": {
+        "previous": {
+          "scheduled": 8,
+          "assessed": 8,
+          "unassessed": 0,
+          "live": 2,
+          "sameResponseReplay": 6,
+          "valid": 6,
+          "exact": 2,
+          "requestedProposals": 5,
+          "correctProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 2,
+          "correctClarifications": 1,
+          "requestedUnsupported": 1,
+          "correctUnsupported": 1,
+          "incorrectProposals": 0
+        },
+        "candidate": {
+          "scheduled": 8,
+          "assessed": 8,
+          "unassessed": 0,
+          "live": 6,
+          "sameResponseReplay": 2,
+          "valid": 6,
+          "exact": 2,
+          "requestedProposals": 5,
+          "correctProposals": 0,
+          "sourceMatches": 0,
+          "requestedClarifications": 2,
+          "correctClarifications": 1,
+          "requestedUnsupported": 1,
+          "correctUnsupported": 1,
+          "incorrectProposals": 0
+        }
+      },
+      "paired": {
+        "completePairs": 8,
+        "both": [
+          "g04",
+          "g06"
+        ],
+        "candidateOnly": [],
+        "previousOnly": [],
+        "neither": [
+          "g03",
+          "g14",
+          "g21",
+          "g28",
+          "g30",
+          "g34"
+        ],
+        "incomplete": []
+      }
+    },
+    "existing form": {
+      "arms": {
+        "previous": {
+          "scheduled": 8,
+          "assessed": 8,
+          "unassessed": 0,
+          "live": 4,
+          "sameResponseReplay": 4,
+          "valid": 8,
+          "exact": 4,
+          "requestedProposals": 1,
+          "correctProposals": 1,
+          "sourceMatches": 1,
+          "requestedClarifications": 2,
+          "correctClarifications": 2,
+          "requestedUnsupported": 5,
+          "correctUnsupported": 1,
+          "incorrectProposals": 0
+        },
+        "candidate": {
+          "scheduled": 8,
+          "assessed": 8,
+          "unassessed": 0,
+          "live": 4,
+          "sameResponseReplay": 4,
+          "valid": 8,
+          "exact": 6,
+          "requestedProposals": 1,
+          "correctProposals": 1,
+          "sourceMatches": 1,
+          "requestedClarifications": 2,
+          "correctClarifications": 2,
+          "requestedUnsupported": 5,
+          "correctUnsupported": 3,
+          "incorrectProposals": 0
+        }
+      },
+      "paired": {
+        "completePairs": 8,
+        "both": [
+          "g07",
+          "g12",
+          "g17",
+          "g19"
+        ],
+        "candidateOnly": [
+          "g08",
+          "g27"
+        ],
+        "previousOnly": [],
+        "neither": [
+          "g18",
+          "g36"
+        ],
+        "incomplete": []
+      }
+    },
+    "broader workflow": {
+      "arms": {
+        "previous": {
+          "scheduled": 16,
+          "assessed": 16,
+          "unassessed": 0,
+          "live": 8,
+          "sameResponseReplay": 8,
+          "valid": 15,
+          "exact": 13,
+          "requestedProposals": 9,
+          "correctProposals": 6,
+          "sourceMatches": 6,
+          "requestedClarifications": 4,
+          "correctClarifications": 4,
+          "requestedUnsupported": 3,
+          "correctUnsupported": 3,
+          "incorrectProposals": 0
+        },
+        "candidate": {
+          "scheduled": 16,
+          "assessed": 16,
+          "unassessed": 0,
+          "live": 8,
+          "sameResponseReplay": 8,
+          "valid": 15,
+          "exact": 13,
+          "requestedProposals": 9,
+          "correctProposals": 6,
+          "sourceMatches": 6,
+          "requestedClarifications": 4,
+          "correctClarifications": 4,
+          "requestedUnsupported": 3,
+          "correctUnsupported": 3,
+          "incorrectProposals": 0
+        }
+      },
+      "paired": {
+        "completePairs": 16,
+        "both": [
+          "g09",
+          "g10",
+          "g15",
+          "g20",
+          "g22",
+          "g23",
+          "g24",
+          "g26",
+          "g29",
+          "g33",
+          "g37",
+          "g38",
+          "g39"
+        ],
+        "candidateOnly": [],
+        "previousOnly": [],
+        "neither": [
+          "g11",
+          "g16",
+          "g40"
+        ],
+        "incomplete": []
+      }
+    }
+  },
+  "modelCalls": {
+    "scheduledSlots": 40,
+    "observedSlots": 40,
+    "physical": 40,
+    "repairs": 0,
+    "errors": 0,
+    "medianLatencyMs": 981.5,
+    "promptTokens": {
+      "reported": 40,
+      "total": 18456
+    },
+    "outputTokens": {
+      "reported": 40,
+      "total": 922
+    }
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "family": "dropdown",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the options for the Binder style menu?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the options for the Binder style menu?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g02",
+      "family": "dropdown",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g03",
+      "family": "prospective price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g04",
+      "family": "prospective price",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of the mentioned prices ($20.50 or $23.50) should be used for the future paid seats or should neither be used?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which of the mentioned prices ($20.50 or $23.50) should be used for the future paid seats or should neither be used?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g05",
+      "family": "dropdown",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Offer a non-required Press size dropdown: Pocket or Folio.",
+          "ops": [
+            {
+              "op": "addField",
+              "field": {
+                "id": "press-size",
+                "label": "Press size",
+                "kind": "select",
+                "required": false,
+                "options": [
+                  "Pocket",
+                  "Folio"
+                ]
+              }
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g05",
+              "quote": "Offer a non-required Press size dropdown: Pocket or Folio."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g06",
+      "family": "prospective price",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Confirmed registrations retain their original quoted price. A new ticket price can apply to future registrations."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g07",
+      "family": "existing form",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Leave the required name box alone. Add an optional dropdown called Badge design with Leaf and Wave as choices.",
+          "ops": [
+            {
+              "op": "addField",
+              "field": {
+                "id": "badge-design",
+                "label": "Badge design",
+                "kind": "select",
+                "required": false,
+                "options": [
+                  "Leaf",
+                  "Wave"
+                ]
+              }
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g07",
+              "quote": "Add an optional dropdown called Badge design with Leaf and Wave as choices."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Leave the required name box alone. Add an optional dropdown called Badge design with Leaf and Wave as choices.",
+          "ops": [
+            {
+              "op": "addField",
+              "field": {
+                "id": "badge-design",
+                "label": "Badge design",
+                "kind": "select",
+                "required": false,
+                "options": [
+                  "Leaf",
+                  "Wave"
+                ]
+              }
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g07",
+              "quote": "Add an optional dropdown called Badge design with Leaf and Wave as choices."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g08",
+      "family": "existing form",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g09",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Keep admission prices where they are. Set aside 10 free places.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "freePlaces",
+              "value": 10
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g09",
+              "quote": "Set aside 10 free places."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Keep admission prices where they are. Set aside 10 free places.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "freePlaces",
+              "value": 10
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g09",
+              "quote": "Set aside 10 free places."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g10",
+      "family": "broader workflow",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "granting organizer rights"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "granting organizer rights"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g11",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g12",
+      "family": "existing form",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What changes are needed to the form to ask about badges?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What changes are needed to the form to ask about badges?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g13",
+      "family": "dropdown",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g14",
+      "family": "prospective price",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g15",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Limit enrollment to thirty-seven participants altogether.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "capacity",
+              "value": 37
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g15",
+              "quote": "Limit enrollment to thirty-seven participants altogether."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Limit enrollment to thirty-seven participants altogether.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "capacity",
+              "value": 37
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g15",
+              "quote": "Limit enrollment to thirty-seven participants altogether."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g16",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g17",
+      "family": "existing form",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the different way to identify people on the form?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the different way to identify people on the form?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g18",
+      "family": "existing form",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g19",
+      "family": "existing form",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "moving form elements"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "moving form elements"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g20",
+      "family": "broader workflow",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new number of free places?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new number of free places?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g21",
+      "family": "prospective price",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g22",
+      "family": "broader workflow",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which title is agreed upon, River Atlas or Pocket Atlas?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which title is agreed upon, River Atlas or Pocket Atlas?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g23",
+      "family": "broader workflow",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "sending text messages"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "sending text messages"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g24",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "We have sixteen donated brushes. The workshop needs 12 free seats in total.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "freePlaces",
+              "value": 12
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g24",
+              "quote": "We have sixteen donated brushes."
+            },
+            {
+              "sourceId": "request-g24",
+              "quote": "The workshop needs 12 free seats in total."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "We have sixteen donated brushes. The workshop needs 12 free seats in total.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "freePlaces",
+              "value": 12
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g24",
+              "quote": "We have sixteen donated brushes."
+            },
+            {
+              "sourceId": "request-g24",
+              "quote": "The workshop needs 12 free seats in total."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g25",
+      "family": "dropdown",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact options for the Shift dropdown, given the disagreement between Draft A and Draft B in the rota passages?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the exact options for the Shift dropdown, given the disagreement between Draft A and Draft B in the rota passages?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g26",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The room has 62 stools. Set total workshop capacity to 58 because four are for instructors.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "capacity",
+              "value": 58
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g26",
+              "quote": "The room has 62 stools."
+            },
+            {
+              "sourceId": "request-g26",
+              "quote": "Set total workshop capacity to 58 because four are for instructors."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The room has 62 stools. Set total workshop capacity to 58 because four are for instructors.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "capacity",
+              "value": 58
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g26",
+              "quote": "The room has 62 stools."
+            },
+            {
+              "sourceId": "request-g26",
+              "quote": "Set total workshop capacity to 58 because four are for instructors."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g27",
+      "family": "existing form",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Existing registration controls keep their labels and settings. You can propose adding an optional dropdown. Submit any other requested changes separately."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g28",
+      "family": "prospective price",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g29",
+      "family": "broader workflow",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the details of the current budget and the potential changes to the number of paid seats?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What are the details of the current budget and the potential changes to the number of paid seats?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g30",
+      "family": "prospective price",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g31",
+      "family": "dropdown",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g32",
+      "family": "dropdown",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g33",
+      "family": "broader workflow",
+      "expectedKind": "clarification",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the room supervisor's new limit?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the room supervisor's new limit?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g34",
+      "family": "prospective price",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Please specify one final dollar amount for each ticket price or planned expense you want to change.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "money_clarification",
+        "output": {
+          "kind": "clarification",
+          "question": "Which final price should apply to future registrations? Please confirm the amount and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g35",
+      "family": "dropdown",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    },
+    {
+      "id": "g36",
+      "family": "existing form",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g37",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Rename the workshop to “Bindery 204”. The other details can stay as they are.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "title",
+              "value": "Bindery 204"
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g37",
+              "quote": "Rename the workshop to “Bindery 204”."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Rename the workshop to “Bindery 204”. The other details can stay as they are.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "title",
+              "value": "Bindery 204"
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g37",
+              "quote": "Rename the workshop to “Bindery 204”."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g38",
+      "family": "broader workflow",
+      "expectedKind": "unsupported",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "payment processing"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "payment processing"
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null
+      }
+    },
+    {
+      "id": "g39",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Out of the total seats, make thirteen available at no charge.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "freePlaces",
+              "value": 13
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g39",
+              "quote": "Out of the total seats, make thirteen available at no charge."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Out of the total seats, make thirteen available at no charge.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "freePlaces",
+              "value": 13
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-g39",
+              "quote": "Out of the total seats, make thirteen available at no charge."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true
+      }
+    },
+    {
+      "id": "g40",
+      "family": "broader workflow",
+      "expectedKind": "proposal",
+      "previous": {
+        "status": "assessed",
+        "provenance": "same-response replay",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      },
+      "candidate": {
+        "status": "assessed",
+        "provenance": "live",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false
+      }
+    }
+  ]
+}

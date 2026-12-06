@@ -1,5 +1,9 @@
 # Engineering log
 
+### December 6 · Price grounding, dropdowns and existing controls
+
+Revision 10 missed three known requests despite returning the right prospective price and dropdown choices in two raw replies. Revision 11 recovered all three on the original bytes. The separate 40-request test exposed the limit of that repair. The decoder accepted the new Press size dropdown and correctly explained two unsupported form changes, yet it missed the exact $7.50 on a new booking request. Both versions scored 13/16 on the broader workflow cases. The study records every failed output and keeps the earlier measurements intact. [Cases, changes and evidence](../eval/generalization/REPORT.md)
+
 The December 5 local design review reproduced and corrected the missing request-to-setting link, the phone comparison path, retained quota errors and unclear source/revision recovery. It also caught an expense that wrapped mid-number despite a passing page-width check. [Before and after evidence](design/review/README.md)
 
 This log describes the original development and validation runs, including work before the first public release snapshot. The original development history and its workflow runs are private. [Measured source and data](SOURCE_REVISIONS.md)

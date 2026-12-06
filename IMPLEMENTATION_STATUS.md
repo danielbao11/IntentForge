@@ -1,5 +1,9 @@
 # Implementation status
 
+## Released interpreter v11 · December 6, 2026
+
+All three disclosed misses are fixed on replay of their original replies. On 40 new requests v11 matched 24, up from 21 for v10 using the same real responses. Both missed 16, including every actionable prospective-price request. All prior observations still reproduce. The public Worker serves revision 11 and retained the existing test room's quoted prices and saved form answer. [Study and reproduction](eval/generalization/REPORT.md) · [Release record](docs/RELEASE.md)
+
 ## Released interpreter v10 · December 6, 2026
 
 All 36 live confirmation slots completed on Workers Free. Revision 10 matched 9/12 unseen tasks. Its predecessor matched 7/12 and the original research interpreter matched 6/12 on the same cases. The released implementation still misses an explicit dropdown, one prospective price phrasing and an unsupported field rename. Offline reproduction checks all three studies and the matched-response analysis. [Final report](eval/transfer/REPORT.md) · [Release record](docs/RELEASE.md)

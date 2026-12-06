@@ -128,6 +128,40 @@ assert.equal(
   transferReplay.physicalPromptsAndResponsesReplayed,
   transferRun.budget.physicalDebits,
 );
+const generalization = (name) =>
+  join(repo, "eval/generalization/results", name);
+assert.equal(
+  sha(generalization("receipts.ndjson")),
+  "e3aca62fa141f266028a990d8635f22df7ea5a872aecc4e53b8def785eb0c893",
+  "Published response bytes changed",
+);
+const generalRun = read(generalization("run.json"));
+for (const name of [
+  "DESIGN.md",
+  "inputs.json",
+  "expected.json",
+  "protocol.mjs",
+  "score.mjs",
+]) {
+  const path = "eval/generalization/" + name;
+  assert.equal(sha(join(repo, path)), generalRun.sourceHashes[path], path);
+}
+run(
+  "eval/generalization/score.mjs",
+  [generalization("receipts.ndjson"), generalization("run.json")],
+  "generalization.json",
+);
+const generalScores = read(file("generalization.json"));
+assert.deepEqual(generalScores, read(generalization("scores.json")));
+run(
+  "eval/generalization/development-replay.mjs",
+  [],
+  "development-replay.json",
+);
+assert.deepEqual(
+  read(file("development-replay.json")),
+  read(generalization("development-replay.json")),
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -195,6 +229,7 @@ const provenance = {
   languageReceiptSha256: completion.inputSha256,
   freshReceiptSha256: sha(fresh("receipts.ndjson")),
   transferReceiptSha256: sha(transfer("receipts.ndjson")),
+  generalizationReceiptSha256: sha(generalization("receipts.ndjson")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -237,4 +272,10 @@ console.log(
 console.log(
   "Transfer comparison: replayed physical responses",
   transferReplay.physicalPromptsAndResponsesReplayed,
+);
+console.log(
+  "Generalization comparison: verified physical calls and exact task matches (v10, v11)",
+  generalScores.modelCalls.physical,
+  generalScores.arms.previous.exact,
+  generalScores.arms.candidate.exact,
 );

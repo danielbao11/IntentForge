@@ -1,5 +1,11 @@
 # Release checklist
 
+## Released interpreter v11
+
+At 11:31 UTC on December 6, 2026, Cloudflare routed 100% of the public Worker to version `3a8a7290-b2dc-47d6-8bb8-6b94a201c2a5`. A read of an existing room confirmed interpreter revision 11, head 2, two original $25 quotes, and the saved optional answer “Advanced”. The release used the ordinary public AI limits and the existing SQLite Durable Objects. A separate private study used 40 calls on the verified Workers Free account. The deployment and checks incurred zero additional cost. [Public workshop](https://intentforge.danielb292749.workers.dev) · [Research results](../eval/generalization/REPORT.md)
+
+Type checks, formatting, production build, 148 automated tests and 29 Chromium workflows passed locally. The emulated Worker rejected an approval whose $6 surplus became a $2 gap after four registrations and returned HTTP 409. The offline experiment replays all four language studies with no model access. [Traceability](TRACEABILITY.md)
+
 ## Released interpreter v10
 
 On December 6 at 10:55 UTC, the existing Workers Free endpoint served version `ca717826-8025-4590-af56-7d96bd35bb76` at 100%. The deployed bundle used the ordinary public AI limits and existing SQLite Durable Objects. The continuity read returned the same two $25 registration quotes and the optional experience answer at revision 2. Local verification passed 136 tests and 29 Chromium workflows. The Worker integration suite also reproduced the $50 shortfall and invalidation of a $6 surplus after four earlier bookings. The private study invoked the real model through an operator binding. The post-deployment room read consumed no inference. [Evidence and limitations](../eval/transfer/REPORT.md)

@@ -34,7 +34,9 @@ The server saves room state to SQLite. Open **Share room** to invite an editor o
 
 ## Reproduce the evaluation
 
-The released interpreter matched **9/12** previously unseen requests, compared with **7/12** for its predecessor and **6/12** for the original research version on the same cases. Replaying the identical model replies isolated two improvements in how the server grounds values. Three requests still failed. [Final transfer study and remaining failures](eval/transfer/REPORT.md) · [Raw responses](eval/transfer/results/receipts.ndjson)
+The current interpreter matched **24/40** fresh workshop requests. The previous version matched **21/40** on the same replies. Revision 11 gained one dropdown and two explanations for unsupported form edits. Both versions missed all five actionable future-price requests. All 40 cases, including the 16 both missed, can be replayed locally. [Generalization study](eval/generalization/REPORT.md) · [Per-case results](eval/generalization/results/scores.json)
+
+Revision 10 matched **9/12** previously unseen requests, compared with **7/12** for its predecessor and **6/12** for the original research version on the same cases. Replaying identical model replies isolated two improvements in how the server grounds values. Three requests still failed in that release. [Revision 10 transfer study](eval/transfer/REPORT.md) · [Raw responses](eval/transfer/results/receipts.ndjson)
 
 The interpreter follow-up retained all 56 original observations and tested three versions on the same 16 fresh workshop requests. Revision 9 matched 10/16, the previous production revision matched 0/16, and the original study revision matched 9/16. The report shows all six missed tasks and their raw responses. [Fresh comparison](eval/fresh/REPORT.md) · [Diagnosis of the original failures](eval/experiment/INTERPRETER-DIAGNOSIS.md)
 

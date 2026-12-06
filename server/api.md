@@ -33,6 +33,8 @@ The browser pins the accepted revision and relevant document versions when the c
 
 Clarification, objection and rejection preserve the thread. They never advance the accepted head. Guided seed actors are fictional. Participants in independently exchanged sessions have distinct server-assigned identities.
 
+The room advertises its live interpreter revision in `state.ai.promptRevision`. Revision 11 accepts a nested optional-dropdown response only when its label and ordered choices pass the existing checks. It can ground an explicit price for future registrations in the contributor's cited amount. A recognized instruction to modify an existing form control returns an explanation of that operation's limit. A proposal still needs review and authorization before it changes the workshop. [Regression cases](../tests/server-ai.test.ts)
+
 ## Review and use a revision
 
 | POST | JSON fields and effect |
