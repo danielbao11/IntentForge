@@ -286,10 +286,11 @@ async function checkCase(test, revision) {
     "workshop-interpreter/16.2",
     "workshop-interpreter/17",
     "workshop-interpreter/17.1",
+    "workshop-interpreter/17.2",
   ].includes(revision);
   const scopedBeforeModel =
     (hasPrecheck && test.id === "unit-mismatch") ||
-    (revision === "workshop-interpreter/17.1" && test.id === "per-pair");
+    (["workshop-interpreter/17.1", "workshop-interpreter/17.2"].includes(revision) && test.id === "per-pair");
   const requiredCalls = scopedBeforeModel ? 0 : 1;
   assert.equal(
     calls,
@@ -337,6 +338,7 @@ const versions = {
   "--v16.2": ["16.2"],
   "--v17": ["17"],
   "--v17.1": ["17.1"],
+  "--v17.2": ["17.2"],
 }[process.argv[2]] ?? [13, 14];
 for (const version of versions) {
   const revision = "workshop-interpreter/" + version;

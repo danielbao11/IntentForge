@@ -1,0 +1,190 @@
+{
+  "revision": "workshop-interpreter/17.2",
+  "comparisonTo": "workshop-interpreter/17.1",
+  "freshCases": 0,
+  "liveCalls": 0,
+  "studies": [
+    {
+      "study": "fresh",
+      "count": 16,
+      "exact": 16,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "transfer",
+      "count": 12,
+      "exact": 12,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "generalization",
+      "count": 40,
+      "exact": 40,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "pricing",
+      "count": 60,
+      "exact": 60,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-confirmation",
+      "count": 72,
+      "exact": 72,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-expansion",
+      "count": 108,
+      "exact": 108,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-grounding",
+      "count": 120,
+      "exact": 120,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-grounding-reserve",
+      "count": 48,
+      "exact": 48,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    }
+  ],
+  "preModelOutcomes": [
+    {
+      "study": "pricing",
+      "id": "pr26",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-expansion",
+      "id": "px030",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-expansion",
+      "id": "px058",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding",
+      "id": "pg040",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr004",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr016",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr028",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr031",
+      "observed": "clarification",
+      "code": "ticket_unit_unclear",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr036",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr040",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    }
+  ],
+  "syntheticControls": {
+    "adjacent": 30,
+    "transformations": 156,
+    "adjacentWithoutModel": [
+      "per-pair",
+      "unit-mismatch"
+    ]
+  }
+}

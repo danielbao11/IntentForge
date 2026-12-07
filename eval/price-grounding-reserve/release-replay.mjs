@@ -15,14 +15,15 @@ const revisions = {
   "--v16.2": ["16.1", "16.2"],
   "--v17": ["16.2", "17"],
   "--v17.1": ["17", "17.1"],
+  "--v17.2": ["17.1", "17.2"],
 };
 assert(
   args.length === 0 || (args.length === 1 && Object.hasOwn(revisions, args[0])),
-  "Usage: release-replay.mjs [--v16.2|--v17|--v17.1]",
+  "Usage: release-replay.mjs [--v16.2|--v17|--v17.1|--v17.2]",
 );
 const [controlVersion, version] = revisions[args[0]] ?? ["16", "16.1"];
 const preModel = args.length === 1;
-const bothPrecheck = ["17", "17.1"].includes(version);
+const bothPrecheck = ["17", "17.1", "17.2"].includes(version);
 const revision = "workshop-interpreter/" + version;
 const controlRevision = "workshop-interpreter/" + controlVersion;
 const preModelOutcomes = [];
@@ -89,7 +90,7 @@ for (const { name, rows } of studies) {
       await replayRecorded(receipt, ctx, name + "-evaluation", revision);
     assert.equal(unmatched, false, id);
     const unitUnclearBeforeModel =
-      version === "17.1" && code === "ticket_unit_unclear";
+      ["17.1", "17.2"].includes(version) && code === "ticket_unit_unclear";
     if (bothPrecheck && code !== "unsupported_scope" && !unitUnclearBeforeModel)
       assert.equal(
         recordedRepliesRead,
