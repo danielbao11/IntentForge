@@ -36,6 +36,7 @@ import {
   Problem,
 } from "../server/store.ts";
 import { type Provider } from "../server/ai.ts";
+import { readBindingReply } from "./model-reply.ts";
 
 interface Env {
   ROOMS: DurableObjectNamespace;
@@ -161,8 +162,10 @@ function modelProvider(env: Env, localGate?: Store): Provider | undefined {
       const payload = bindingInput(system, context);
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        const call = ai.run(model, payload);
-        const result = await Promise.race([
+        const call = ai
+          .run(model, payload, { returnRawResponse: true })
+          .then(readBindingReply);
+        const raw = await Promise.race([
           call,
           new Promise<never>((_, reject) => {
             timer = setTimeout(
@@ -172,10 +175,6 @@ function modelProvider(env: Env, localGate?: Store): Provider | undefined {
             );
           }),
         ]);
-        const raw = result as {
-          response?: unknown;
-          usage?: { prompt_tokens?: number; completion_tokens?: number };
-        };
         const usage: Record<string, number> = {};
         if (Number.isSafeInteger(raw.usage?.prompt_tokens))
           usage.promptTokens = raw.usage!.prompt_tokens!;
