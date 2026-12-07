@@ -30,7 +30,7 @@ export type Proposal = {
   ops: Op[];
   request: string;
   interpretation: string;
-  mode: "curated" | "structured" | "live";
+  mode: "curated" | "structured" | "live" | "scope check";
   status: string;
   supersededBy?: string;
   createdAt: number;

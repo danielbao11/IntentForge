@@ -97,13 +97,19 @@ test("a selected amount retains the unit in its own source sentence, even if the
 
 test("production declines a group ticket while keeping the accepted price, seats and paid registration", async () => {
   const store = createLocalStore();
+  let reservations = 0,
+    dispatches = 0;
   const app = createApp(store, {
     provider: {
-      model: "fixture:group",
+      model: "fixture:unavailable",
       supportsReadbacks: true,
-      async reserve() {},
+      async reserve() {
+        reservations++;
+        throw Error("The inference budget is unavailable.");
+      },
       async run() {
-        return { text: JSON.stringify({ edits: [["price", "$66.83", "P1"]] }) };
+        dispatches++;
+        throw Error("The provider is unavailable.");
       },
     },
   });
@@ -134,10 +140,16 @@ test("production declines a group ticket while keeping the accepted price, seats
       draft = after.proposals.find(
         (p: any) => p.id === interpretation.body.proposalId,
       );
-    assert.equal(after.ai.promptRevision, "workshop-interpreter/16.1");
+    assert.equal(after.ai.promptRevision, "workshop-interpreter/16.2");
     assert.equal(draft.inference.promptRevision, after.ai.promptRevision);
     assert.equal(draft.status, "unsupported");
     assert.deepEqual(draft.ops, []);
+    assert.equal(draft.mode, "scope check");
+    assert.equal(draft.inference.model, undefined);
+    assert.equal(draft.inference.code, "unsupported_scope");
+    assert.deepEqual(draft.inference.attempts, []);
+    assert.match(draft.interpretation, /one place/i);
+    assert.deepEqual([reservations, dispatches], [0, 0]);
     assert.deepEqual(after.registrations, before.registrations);
     assert.deepEqual(after.spec, before.spec);
     assert.deepEqual(after.rules, before.rules);
@@ -188,4 +200,107 @@ test("per-person group bookings still produce an individual USD proposal through
     ]);
     assert.ok(response.output.refs.some((ref) => ref.quote.includes("$36.25")));
   }
+});
+
+test("a room without a model binding stores and replays one attributed scope refusal", async () => {
+  const store = createLocalStore(),
+    api = createApi(createApp(store));
+  try {
+    const owner = (await api("/api/rooms", {})).body;
+    const command = (
+      action: string,
+      body?: Record<string, unknown>,
+      key?: string,
+    ) => api("/api/rooms/" + owner.roomId + "/" + action, body, owner, key);
+    const before = (await command("state")).body;
+    assert.equal(before.ai.available, false);
+    const body = {
+      request: "Sell one shared admission to the whole team for $93.",
+      sourceIds: ["brief"],
+      baseHead: before.head,
+    };
+    assert.equal(
+      (await command("interpret", { ...body, baseHead: 0 })).status,
+      409,
+    );
+    const key = crypto.randomUUID();
+    const result = await command("interpret", body, key);
+    assert.equal(result.status, 200);
+    assert.deepEqual((await command("interpret", body, key)).body, result.body);
+    assert.equal(
+      (
+        await command(
+          "interpret",
+          { ...body, request: "Charge $99 for the entire party." },
+          key,
+        )
+      ).status,
+      409,
+    );
+    const after = (await command("state")).body,
+      draft = after.proposals.find((p: any) => p.id === result.body.proposalId);
+    assert.equal(after.proposals.length, before.proposals.length + 1);
+    assert.equal(draft.author.id, after.actor.id);
+    assert.equal(draft.request, body.request);
+    assert.equal(draft.mode, "scope check");
+    assert.equal(draft.status, "unsupported");
+    assert.equal(draft.inference.promptRevision, "workshop-interpreter/16.2");
+    assert.deepEqual(draft.inference.attempts, []);
+    assert.equal(draft.inference.model, undefined);
+    assert.ok(
+      draft.sourceIds.some((id: string) =>
+        after.sourceHistory.some(
+          (source: any) =>
+            source.id === id &&
+            source.text === body.request &&
+            source.version === draft.sourceVersions[id],
+        ),
+      ),
+    );
+    const replay = (await command("events?after=" + before.seq)).body;
+    assert.equal(replay.events.length, 1);
+    assert.equal(replay.events[0].type, "interpretation.completed");
+    assert.equal(replay.events[0].proposalId, draft.id);
+    assert.equal(
+      (await command("interpret", { request: "Set the ticket price to $43." }))
+        .status,
+      503,
+    );
+  } finally {
+    store.close();
+  }
+});
+
+test("the default interpreter refuses an explicit group admission before touching the provider, while 16.1 retains its recorded dispatch order", async () => {
+  const context = publicContext("pg001");
+  context.request = "Offer a group pass for $38.";
+  context.sources.at(-1).text = context.request;
+  let reserves = 0,
+    dispatches = 0;
+  const provider = {
+    model: "fixture:offline",
+    supportsReadbacks: true,
+    async reserve() {
+      reserves++;
+      throw Error("No inference allowance.");
+    },
+    async run() {
+      dispatches++;
+      throw Error("No inference provider.");
+    },
+  };
+  const current = await interpret(provider, "example", "editor", context);
+  assert.equal(current.output?.kind, "unsupported");
+  assert.deepEqual(current.attempts, []);
+  assert.equal(current.code, "unsupported_scope");
+  assert.deepEqual([reserves, dispatches], [0, 0]);
+  const before = await interpret(
+    provider,
+    "example",
+    "editor",
+    context,
+    "workshop-interpreter/16.1",
+  );
+  assert.equal(before.code, "quota_exhausted");
+  assert.deepEqual([reserves, dispatches], [1, 0]);
 });

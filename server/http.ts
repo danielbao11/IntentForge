@@ -49,6 +49,7 @@ import { prepare } from "./review.ts";
 import {
   freezeContext,
   interpret,
+  requestScopeRefusal,
   PROMPT_REVISION,
   type Provider,
 } from "./ai.ts";
@@ -537,12 +538,6 @@ export function createApp(store: Store, options: Options = {}) {
       charge(store, "writes/" + room + "/" + minute, 100, (minute + 1) * 60000);
       let out;
       if (route === "interpret") {
-        demand(
-          provider,
-          503,
-          "ai_unavailable",
-          "Live inference is unavailable. Use a curated or structured proposal.",
-        );
         keys(b, [
           "request",
           "sourceIds",
@@ -557,6 +552,13 @@ export function createApp(store: Store, options: Options = {}) {
           422,
           "invalid_input",
           "Choose at least one source in a room with space for a request.",
+        );
+        const scopeRefusal = requestScopeRefusal(request);
+        demand(
+          scopeRefusal || provider,
+          503,
+          "ai_unavailable",
+          "Live inference is unavailable. Use a curated or structured proposal.",
         );
         checkDraftContext(s, b, src);
         const parent =
@@ -584,28 +586,40 @@ export function createApp(store: Store, options: Options = {}) {
           sourceVersions,
           ops: [],
           request,
-          interpretation: "Awaiting the provider response.",
-          mode: "live",
-          status: "interpreting",
+          interpretation:
+            scopeRefusal?.reason ?? "Awaiting the provider response.",
+          mode: scopeRefusal ? "scope check" : "live",
+          status: scopeRefusal ? "unsupported" : "interpreting",
           createdAt: now(),
           ...(parent ? { parentId: parent.id } : {}),
           inference: {
             context,
-            model: provider.model,
+            ...(scopeRefusal
+              ? { code: "unsupported_scope", attempts: [] }
+              : { model: provider?.model }),
             promptRevision: PROMPT_REVISION,
           },
         };
         s.proposals.push(p);
-        emit(store, s, "interpretation.started", { proposalId: p.id });
-        inference = {
-          context,
-          sourceTitles: new Map(selected.map((s) => [s.id, s.title])),
-          pid: p.id,
-          parentStatus: parent?.status,
-          parentCommentId: s.comments.findLast(
-            (c) => c.proposalId === parent?.id,
-          )?.id,
-        };
+        if (scopeRefusal) {
+          activateRevision(s, p);
+          emit(store, s, "interpretation.completed", {
+            proposalId: p.id,
+            status: p.status,
+            code: "unsupported_scope",
+          });
+        } else {
+          emit(store, s, "interpretation.started", { proposalId: p.id });
+          inference = {
+            context,
+            sourceTitles: new Map(selected.map((s) => [s.id, s.title])),
+            pid: p.id,
+            parentStatus: parent?.status,
+            parentCommentId: s.comments.findLast(
+              (c) => c.proposalId === parent?.id,
+            )?.id,
+          };
+        }
         out = { proposalId: p.id };
       } else out = command(store, s, actor, route, b, key, token);
       save(store, s);
