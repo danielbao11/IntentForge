@@ -1,0 +1,63 @@
+{
+  "plan": "Workers Free",
+  "checkedAt": "2026-12-07T07:28:17.569Z",
+  "deployedAt": "2026-12-07T07:25:47.796762Z",
+  "versionId": "ea9f2d51-476f-4a10-a0ed-aeb2f66f6f2f",
+  "trafficPercent": 100,
+  "sourceCommit": "ac6213e4991325652be204022ce84fb6380e31b4",
+  "interpreter": "workshop-interpreter/17.2",
+  "checkoutScope": {
+    "disclosedRequest": "gr016",
+    "status": "unsupported",
+    "mode": "scope check",
+    "operations": [],
+    "physicalModelAttempts": 0
+  },
+  "humanSourceConfirmation": {
+    "disclosedRequest": "gr030",
+    "sourceId": "listing",
+    "quote": "Paid place $39.06.",
+    "distractorCents": 6900,
+    "previousHead": 5,
+    "appliedHead": 6,
+    "oldQuotesCents": [
+      2500,
+      3208,
+      2266,
+      3274,
+      2418
+    ],
+    "registeredQuotesCents": [
+      2500,
+      3208,
+      2266,
+      3274,
+      2418,
+      3906
+    ],
+    "sourceVersion": 2,
+    "previousSourceVersionRetained": true,
+    "sourceLimitCheck": {
+      "route": "source",
+      "newDocumentStatus": 429,
+      "applicationCode": "room_full",
+      "existingDocumentCount": 8,
+      "modelCalls": 0
+    }
+  },
+  "newHostedModelCalls": 0,
+  "reviewedSharedAdmissionChecks": [
+    {
+      "disclosedRequest": "t17-024",
+      "mode": "scope check",
+      "status": "unsupported",
+      "physicalModelAttempts": 0
+    },
+    {
+      "disclosedRequest": "t17-052",
+      "mode": "scope check",
+      "status": "unsupported",
+      "physicalModelAttempts": 0
+    }
+  ]
+}
