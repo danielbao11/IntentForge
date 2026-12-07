@@ -1,6 +1,10 @@
 # Review a workshop with a first-time organizer
 
-Allow ten minutes in a fresh fictional workshop. Use the curated requests so the session uses zero model calls. Give the participant one task at a time. Let them choose the controls. Record their first action, where they hesitate, what they think has changed, and how they recover. The observations below are prompts for a future session.
+Start with an organizer who has recently coordinated a change with another person. Allow ten minutes for the workshop tasks and a few minutes on either side for conversation. Use a fresh fictional room and the curated requests so the session uses zero model calls. Give the participant one task at a time and let them choose the controls. The observations below are prompts for a future session.
+
+## Before showing the workshop
+
+Ask for the last time two people changed a shared plan after others had already relied on it. What changed, who noticed, and what happened next? Where could a teammate find the decision afterward? Record how they handled it and the consequence they actually remember. A recent example that went smoothly is equally informative. If they cannot recall one, mark that explicitly. Avoid collecting names, customer information or private documents.
 
 ## Compare two requests
 
@@ -25,3 +29,15 @@ Allow ten minutes in a fresh fictional workshop. Use the curated requests so the
 ## Record the session
 
 For each task, record **completed independently**, **completed with a hint**, or **unfinished**, one concrete observation, and the control or phrase involved. Keep actual observations distinct from planned checks. A reviewer can complete the tasks in the public workshop or a local checkout. [Open the workshop](https://intentforge.danielb292749.workers.dev)
+
+## Return to their own workflow
+
+Ask where, if anywhere, this review would have changed the outcome of the real incident. What would the extra approval have cost? Who would have had authority to make that decision? Write down the participant's reason for keeping their current approach or for trying this one. Distinguish a suggested future trial from an actual second use.
+
+| What to record per session | Evidence to retain |
+| --- | --- |
+| Prior workflow | A recent incident, the existing workaround and its observed consequence, or no example recalled |
+| Task behavior | First action, exact misunderstanding or recovery, help supplied and outcome |
+| Decision after the session | One product change supported by that observation, or the reason to keep the current behavior |
+
+A participant can explain the arithmetic and still prefer a spreadsheet or chat. That outcome matters when deciding whether to pursue the workflow. A faster next run with the same participant can also reflect practice. Report observations with their actual participant count and prior exposure.

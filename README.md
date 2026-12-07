@@ -10,7 +10,7 @@ IntentForge lets an organizer inspect the two requests, see which accepted decis
 
 The v1.1.1 walkthrough follows the two requests from discussion to a stored $27 registration. The visual review also shows what happens when four attendees book at $25 before the decision is accepted. [Download the MP4](https://github.com/danielbao11/IntentForge/releases/download/v1.1.1/IntentForge-workshop-v1.1.1.mp4) · [Recording in the repository](docs/design/review/video/IntentForge-workshop.mp4) · [Captions](docs/design/review/video/workshop.vtt) · [Screenshots and verification](docs/design/review/README.md) · [Evaluation PDF in the repository](docs/evidence/IntentForge-Evaluation-v1.0.2.pdf)
 
-Two engineering reviews reproduced and fixed failures involving request selection, stale downloads, source interpretation and Worker expiry. The reviewed build passed 94 engine and service tests and 29 browser workflows locally. [Latest engineering review](docs/SECOND_ENGINEERING_REVIEW.md) · [First review](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
+**Check the decision yourself.** From a checkout with Node 24, run `npm run replay` for the original shortfall. Run `npm run replay -- eval/counterexamples/four-older-quotes.json` for the same revised price after four people book at $25. The checker recomputes what each contributor changed, the ticket revenue, and the resulting balance. [Witness inputs](eval/counterexamples) · [Release verification](docs/RELEASE.md)
 
 ## Try the decision
 
@@ -42,7 +42,7 @@ npm run experiment
 
 Across 506 synthetic inputs, 138 pairs changed distinct fields and passed individually. Of those, 65 violated an accepted decision together. The structural baseline committed all 65. The full checker blocked all 65, and both arms committed all 73 valid combinations. The experiment includes a one-cent boundary case, eight changed-quote cases, independent SQLite writers and isolated browser sessions. [Engineering report](eval/experiment/REPORT.md) · [Downloadable PDF](docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Case ledger](eval/results/interaction-cases.ndjson) · [Archived release evaluation](eval/REPORT.md)
 
-**On 64 new synthetic requests answered by a locally run Qwen model, revision 17.2 matched 16 expected outcomes, up from 12 with revision 17.1.** Three of 40 actionable ticket prices had the right amount and citation, up from zero. All three came from documents. Both revisions missed the 20 prices stated directly. One additional ambiguous request received the right clarification. Neither revision proposed an incorrect change. The public Cloudflare model's accuracy on this set remains unmeasured. [Fresh study and complete results](eval/price-transport-17-2/REPORT.md) · [Earlier 120-request study and recorded responses](eval/price-transfer-17/REPORT.md)
+**On 64 new synthetic requests answered by a locally run Qwen model, revision 17.2 matched 16 expected outcomes, up from 12 with revision 17.1.** Three of 40 actionable ticket prices had the right amount and citation, up from zero. All three came from documents. Both revisions missed the 20 prices stated directly. One more ambiguous request was classified as needing clarification. The scorer checks that response category. Whether its question would resolve the ambiguity requires separate review. Neither revision proposed an incorrect change. The public Cloudflare model's accuracy on this set remains unmeasured. [Fresh study and complete results](eval/price-transport-17-2/REPORT.md) · [Earlier 120-request study and recorded responses](eval/price-transfer-17/REPORT.md)
 
 <details>
 <summary>Earlier interpreter studies, model comparisons and regression results</summary>
@@ -120,7 +120,7 @@ Prior work on invariants under composition and reviewable collaborative artifact
 
 ## Authorship and license
 
-Daniel Bao set the product direction and constraints. Independent user validation remains pending. [Engineering log](docs/ENGINEERING_LOG.md) · [Design review](docs/design/audit.md)
+Daniel Bao set the product direction and constraints. Independent user validation remains pending. [Experiment methods and contributions](eval/experiment/REPORT.md) · [Engineering log](docs/ENGINEERING_LOG.md) · [Design review](docs/design/audit.md)
 
 The public commits record release snapshots under the project owner’s publishing account. The original development history and its workflow runs are private. The source packages contain the program and evaluation inputs from the recorded revisions. [Measured source and data](docs/SOURCE_REVISIONS.md)
 
