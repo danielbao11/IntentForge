@@ -1,0 +1,131 @@
+{
+  "product": "Workers AI on the existing Workers Free account",
+  "timeZone": "UTC",
+  "scope": "Account-level read-only analytics. These records do not identify a workshop or a request by a contributor.",
+  "utcDay": {
+    "from": "2026-12-07T00:00:00Z",
+    "through": "2026-12-07T06:57:43Z",
+    "path": "viewer.accounts.aiInferenceAdaptiveGroups",
+    "fields": [
+      "count",
+      "dimensions.errorCode",
+      "sum.totalNeurons"
+    ],
+    "byProviderCode": [
+      {
+        "code": 0,
+        "requests": 169,
+        "reportedNeurons": 2911.75528049469
+      },
+      {
+        "code": 4006,
+        "requests": 3,
+        "reportedNeurons": 0
+      }
+    ]
+  },
+  "widerHourlySample": {
+    "from": "2026-12-06T06:00:00Z",
+    "through": "2026-12-07T06:57:43Z",
+    "path": "viewer.accounts.aiInferenceAdaptiveGroups",
+    "fields": [
+      "count",
+      "dimensions.datetimeHour",
+      "dimensions.errorCode",
+      "sum.totalNeurons"
+    ],
+    "rows": [
+      {
+        "hour": "2026-12-06T09:00:00Z",
+        "code": 0,
+        "requests": 30,
+        "reportedNeurons": 663.0455379486084
+      },
+      {
+        "hour": "2026-12-06T10:00:00Z",
+        "code": 0,
+        "requests": 102,
+        "reportedNeurons": 2566.890700340271
+      },
+      {
+        "hour": "2026-12-06T11:00:00Z",
+        "code": 0,
+        "requests": 40,
+        "reportedNeurons": 681.0090188980103
+      },
+      {
+        "hour": "2026-12-06T12:00:00Z",
+        "code": 0,
+        "requests": 132,
+        "reportedNeurons": 2252.3060970306396
+      },
+      {
+        "hour": "2026-12-06T13:00:00Z",
+        "code": 0,
+        "requests": 108,
+        "reportedNeurons": 1903.6433563232422
+      },
+      {
+        "hour": "2026-12-07T02:00:00Z",
+        "code": 0,
+        "requests": 121,
+        "reportedNeurons": 2089.845187187195
+      },
+      {
+        "hour": "2026-12-07T04:00:00Z",
+        "code": 0,
+        "requests": 48,
+        "reportedNeurons": 821.9100933074951
+      },
+      {
+        "hour": "2026-12-07T05:00:00Z",
+        "code": 4006,
+        "requests": 3,
+        "reportedNeurons": 0
+      }
+    ]
+  },
+  "eventsAroundTheRefusal": {
+    "from": "2026-12-07T04:59:49Z",
+    "through": "2026-12-07T05:05:15Z",
+    "path": "viewer.accounts.aiInferenceAdaptive",
+    "fields": [
+      "datetime",
+      "errorCode",
+      "modelId",
+      "neurons",
+      "requestSource",
+      "sampleInterval"
+    ],
+    "rows": [
+      {
+        "datetime": "2026-12-07T05:00:12Z",
+        "errorCode": 4006,
+        "modelId": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "neurons": 0,
+        "requestSource": "unknown",
+        "sampleInterval": 1
+      },
+      {
+        "datetime": "2026-12-07T05:00:13Z",
+        "errorCode": 4006,
+        "modelId": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "neurons": 0,
+        "requestSource": "unknown",
+        "sampleInterval": 1
+      },
+      {
+        "datetime": "2026-12-07T05:05:10Z",
+        "errorCode": 4006,
+        "modelId": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "neurons": 0,
+        "requestSource": "unknown",
+        "sampleInterval": 1
+      }
+    ]
+  },
+  "separateDashboardReading": {
+    "rangeLabel": "Last 24 hours",
+    "displayedNeurons": "10.98k"
+  }
+}
