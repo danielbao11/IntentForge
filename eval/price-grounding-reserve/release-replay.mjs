@@ -12,15 +12,19 @@ import { grade as reserve } from "./score.mjs";
 
 const args = process.argv.slice(2);
 assert(
-  args.length === 0 || (args.length === 1 && args[0] === "--v16.2"),
-  "Usage: release-replay.mjs [--v16.2]",
+  args.length === 0 ||
+    (args.length === 1 && ["--v16.2", "--v17"].includes(args[0])),
+  "Usage: release-replay.mjs [--v16.2|--v17]",
 );
-const preModel = args[0] === "--v16.2";
-const version = preModel ? "16.2" : "16.1";
+const v17 = args[0] === "--v17";
+const preModel = v17 || args[0] === "--v16.2";
+const version = v17 ? "17" : preModel ? "16.2" : "16.1";
 const revision = "workshop-interpreter/" + version;
-const controlRevision = preModel
-  ? "workshop-interpreter/16.1"
-  : "workshop-interpreter/16";
+const controlRevision = v17
+  ? "workshop-interpreter/16.2"
+  : preModel
+    ? "workshop-interpreter/16.1"
+    : "workshop-interpreter/16";
 const preModelOutcomes = [];
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -84,6 +88,12 @@ for (const { name, rows } of studies) {
     const { output, unmatched, reservations, recordedRepliesRead, code } =
       await replayRecorded(receipt, ctx, name + "-evaluation", revision);
     assert.equal(unmatched, false, id);
+    if (v17 && code !== "unsupported_scope")
+      assert.equal(
+        recordedRepliesRead,
+        control.recordedRepliesRead,
+        id + " unexpectedly changed the number of attempts",
+      );
     const graded = grade(output);
     if (preModel && recordedRepliesRead === 0) {
       assert.equal(reservations, 0, id);
@@ -126,8 +136,11 @@ if (preModel) {
   );
   assert(
     group &&
-      group.previousReservations > 0 &&
-      group.previousRecordedResponsesRead > 0,
+      (v17
+        ? group.previousReservations === 0 &&
+          group.previousRecordedResponsesRead === 0
+        : group.previousReservations > 0 &&
+          group.previousRecordedResponsesRead > 0),
     "The shared-ticket case must bypass the provider reservation and reply.",
   );
 } else {

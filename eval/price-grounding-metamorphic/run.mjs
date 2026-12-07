@@ -13,7 +13,8 @@ import { interpret, validateOutput } from "../../server/ai.ts";
 const args = process.argv.slice(2);
 assert(
   args.length === 0 ||
-    (args.length === 1 && ["--v16", "--v16.1", "--v16.2"].includes(args[0])) ||
+    (args.length === 1 &&
+      ["--v16", "--v16.1", "--v16.2", "--v17"].includes(args[0])) ||
     (args.length === 2 && args[0] === "--control-checkout"),
 );
 const control =
@@ -25,6 +26,7 @@ const comparison = {
   "--v16": [15, 16],
   "--v16.1": [16, "16.1"],
   "--v16.2": ["16.1", "16.2"],
+  "--v17": ["16.2", "17"],
 }[args[0]] ?? [14, 15];
 const { room, freshContext, revisions } = defineProtocol(
   manifest,

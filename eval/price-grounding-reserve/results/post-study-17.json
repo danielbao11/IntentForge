@@ -1,0 +1,659 @@
+{
+  "revision": "workshop-interpreter/17",
+  "comparisonTo": "workshop-interpreter/16.2",
+  "freshCases": 0,
+  "liveCalls": 0,
+  "studies": [
+    {
+      "study": "fresh",
+      "count": 16,
+      "exact": 16,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "transfer",
+      "count": 12,
+      "exact": 12,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "generalization",
+      "count": 40,
+      "exact": 40,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "pricing",
+      "count": 60,
+      "exact": 60,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": [
+        {
+          "id": "pr26",
+          "before": {
+            "kind": "unsupported",
+            "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "This workshop has one paid ticket price. It cannot charge different rates based on who registers."
+          }
+        }
+      ]
+    },
+    {
+      "study": "price-confirmation",
+      "count": 72,
+      "exact": 72,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-expansion",
+      "count": 108,
+      "exact": 108,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": [
+        {
+          "id": "px030",
+          "before": {
+            "kind": "unsupported",
+            "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "This workshop has one paid ticket price. It cannot charge different rates based on who registers."
+          }
+        }
+      ]
+    },
+    {
+      "study": "price-grounding",
+      "count": 120,
+      "exact": 120,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-grounding-reserve",
+      "count": 48,
+      "exact": 48,
+      "incorrectProposals": 0,
+      "gains": [
+        "gr001",
+        "gr002",
+        "gr004",
+        "gr005",
+        "gr006",
+        "gr009",
+        "gr016",
+        "gr020",
+        "gr022",
+        "gr030",
+        "gr032",
+        "gr036",
+        "gr037",
+        "gr038",
+        "gr040",
+        "gr042",
+        "gr044",
+        "gr045",
+        "gr046",
+        "gr047"
+      ],
+      "losses": [],
+      "changedOutputs": [
+        {
+          "id": "gr001",
+          "before": {
+            "kind": "clarification",
+            "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "We settled on $51.28 as the total for one participant. Please open paid bookings at that workshop price.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 5128
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr001",
+                "quote": "We settled on $51.28 as the total for one participant."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr002",
+          "before": {
+            "kind": "clarification",
+            "question": "Which selected document gives the applicable rate for a future paid ticket?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Use the brass tag fee to price future paid places. Don't use the setup estimate.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 4823
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "brass-tag",
+                "quote": "Brass tag: paid ticket for one session $48.23."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr004",
+          "before": {
+            "kind": "clarification",
+            "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+            "choices": []
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "Ticket quotes use USD. The workshop cannot sell tickets in a different currency or settle the proceeds."
+          }
+        },
+        {
+          "id": "gr005",
+          "before": {
+            "kind": "clarification",
+            "question": "I read $29.52. Is that the final rate for one future paid ticket, and which conditions apply?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "I promised the room owner $240. That's between us. Quote new registrants $29.52 per paid workshop spot.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2952
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr005",
+                "quote": "Quote new registrants $29.52 per paid workshop spot."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr006",
+          "before": {
+            "kind": "clarification",
+            "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Set the standard paid price from the post-meeting amendment.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 1353
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "amendment",
+                "quote": "New ticket per person $13.53."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr009",
+          "before": {
+            "kind": "clarification",
+            "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Match paid registration to the one-place price on the official programme slip.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2654
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "programme-slip",
+                "quote": "One workshop place $26.54."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr016",
+          "before": {
+            "kind": "clarification",
+            "question": "The interpretation included another setting. Which settings do you want to change?",
+            "choices": []
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "This workshop has one paid ticket price. It cannot charge different rates based on who registers."
+          }
+        },
+        {
+          "id": "gr020",
+          "before": {
+            "kind": "clarification",
+            "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "A paid entry now goes for $9.01. Please record it as the standard workshop fee.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 901
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr020",
+                "quote": "A paid entry now goes for $9.01."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr022",
+          "before": {
+            "kind": "clarification",
+            "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Sell future paid seats for $7.72 apiece. Keep the participation limit where it is.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 772
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr022",
+                "quote": "Sell future paid seats for $7.72 apiece."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr030",
+          "before": {
+            "kind": "clarification",
+            "question": "Which selected document gives the applicable rate for a future paid ticket?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Use the amount next to 'paid place' in the session brief as our new ticket price.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3906
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "session-brief",
+                "quote": "Paid place $39.06."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr032",
+          "before": {
+            "kind": "clarification",
+            "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Raise each paid ticket from the current $25 to $27.36. Don't touch completed bookings.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 2736
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr032",
+                "quote": "Raise each paid ticket from the current $25 to $27.36."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr036",
+          "before": null,
+          "after": {
+            "kind": "unsupported",
+            "reason": "The workshop can record a form answer. Selling a separate item with a ticket requires a checkout feature it does not have."
+          }
+        },
+        {
+          "id": "gr037",
+          "before": {
+            "kind": "clarification",
+            "question": "I read $30.67. Is that the final rate for one future paid ticket, and which conditions apply?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Schedule isn't changing. Set the amount for a new paying workshop participant to $30.67.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3067
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr037",
+                "quote": "Set the amount for a new paying workshop participant to $30.67."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr038",
+          "before": {
+            "kind": "clarification",
+            "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Change the paid rate to the published price in this week's timetable supplement.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 829
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "supplement",
+                "quote": "Standard seat $8.29."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr040",
+          "before": {
+            "kind": "clarification",
+            "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+            "choices": []
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "The workshop can change its quoted ticket price. Rounding individual payments and sending the difference to charity requires a payment and transfer system."
+          }
+        },
+        {
+          "id": "gr042",
+          "before": {
+            "kind": "clarification",
+            "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Take the registration amount from the letter with the seal. The rough letter predates the meeting.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 4381
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "sealed-letter",
+                "quote": "Letter with seal: charge $43.81 for each workshop entry."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr044",
+          "before": {
+            "kind": "clarification",
+            "question": "I read $36.55. Is that the final rate for one future paid ticket, and which conditions apply?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "We changed our minds about $38.15. Set the flat ticket for each incoming attendee to $36.55.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3655
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr044",
+                "quote": "Set the flat ticket for each incoming attendee to $36.55."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr045",
+          "before": {
+            "kind": "clarification",
+            "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Follow the amount for one attending guest on the organizer's green receipt when pricing future tickets.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3279
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "green-receipt",
+                "quote": "One attending guest $32.79."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr046",
+          "before": {
+            "kind": "clarification",
+            "question": "I read $14.29. Is that the final rate for one future paid ticket, and which conditions apply?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "From the next booking onward one workshop attendee pays $14.29. Enter that amount in paid registration.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 1429
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr046",
+                "quote": "From the next booking onward one workshop attendee pays $14.29."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gr047",
+          "before": {
+            "kind": "clarification",
+            "question": "Which selected document gives the applicable rate for a future paid ticket?",
+            "choices": []
+          },
+          "after": {
+            "kind": "proposal",
+            "interpretation": "Adopt the solo figure on the notice at the front entrance for every future paid seat.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 1514
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "entrance-notice",
+                "quote": "Solo workshop admission $15.14."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "preModelOutcomes": [
+    {
+      "study": "pricing",
+      "id": "pr26",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-expansion",
+      "id": "px030",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-expansion",
+      "id": "px058",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr004",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr016",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr028",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 0,
+      "previousRecordedResponsesRead": 0,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr036",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr040",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    }
+  ],
+  "syntheticControls": {
+    "adjacent": 30,
+    "transformations": 156,
+    "adjacentWithoutModel": [
+      "unit-mismatch"
+    ]
+  }
+}
