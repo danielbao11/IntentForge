@@ -1,0 +1,27 @@
+{
+  "condition": "controlled synthetic responses",
+  "scheduled": 120,
+  "exact": {
+    "previous": 53,
+    "candidate": 55
+  },
+  "correctSourceAndPrice": {
+    "previous": 28,
+    "candidate": 30
+  },
+  "wrongProposals": {
+    "previous": [
+      "t17-024",
+      "t17-052"
+    ],
+    "candidate": [
+      "t17-024",
+      "t17-052"
+    ]
+  },
+  "paired": {
+    "neither": 65,
+    "both": 53,
+    "candidateOnly": 2
+  }
+}

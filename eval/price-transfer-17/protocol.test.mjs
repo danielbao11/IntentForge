@@ -103,3 +103,75 @@ test("the public synthetic provider follows only visible passages in their origi
     edits: [["price", "$16.42", "P3"]],
   });
 });
+
+test("collection can close a zero-reservation slot and use the one arm that requires a response", async () => {
+  const { collectPhase } = await import("../fresh/collect.mjs");
+  const { digest } = await import("./protocol.mjs");
+  const { bindingInput } = await import("../../worker/model-input.ts");
+  const noModel = {
+    kind: "unsupported",
+    reason: "This operation cannot change a single ticket.",
+  };
+  const ctx = (id) => ({ requestId: id });
+  const payload = digest(bindingInput("synthetic policy", "synthetic text"));
+  const schedule = [
+    { id: "both-local", arm: "previous" },
+    { id: "candidate-needs", arm: "candidate" },
+  ];
+  const dir = mkdtempSync(join(tmpdir(), "intentforge-conditional-matching-"));
+  const journal = localJournal(join(dir, "study.sqlite"), { synthetic: true });
+  let calls = 0;
+  try {
+    const study = {
+      room: "fixture",
+      context: ctx,
+      revisions: { previous: "fixture/1", candidate: "fixture/2" },
+      providerModel: "synthetic",
+      inputAudit: [
+        { id: "both-local", previous: null, candidate: null },
+        { id: "candidate-needs", previous: null, candidate: payload },
+      ],
+    };
+    const result = await collectPhase({
+      journal,
+      study,
+      schedule,
+      checkpoint: null,
+      async invoke() {
+        calls++;
+        return { response: { ask: "Which amount?" }, usage: {} };
+      },
+      async runInterpret(provider, _room, _actor, context, version) {
+        if (context.requestId === "both-local")
+          return { output: noModel, attempts: [], code: "unsupported_scope" };
+        assert.equal(version, "fixture/2");
+        provider.checkInput("synthetic policy", "synthetic text");
+        await provider.reserve();
+        const r = await provider.run("synthetic policy", "synthetic text");
+        return {
+          output: {
+            kind: "clarification",
+            question: "Which amount?",
+            choices: [],
+          },
+          attempts: [
+            { time: 1, latencyMs: 0, outcome: "valid", usage: r.usage },
+          ],
+        };
+      },
+    });
+    assert.equal(result.complete, 2);
+    assert.deepEqual(
+      journal.receipts().map((r) => r.physical.length),
+      [0, 1],
+    );
+    assert.equal(calls, 1);
+    assert.deepEqual(journal.budget(), {
+      unresolvedSlots: 0,
+      physicalDebits: 1,
+    });
+  } finally {
+    journal.close();
+    rmSync(dir, { recursive: true });
+  }
+});

@@ -1,0 +1,40 @@
+{
+  "provider": "Cloudflare Workers AI",
+  "condition": "independent fresh native model",
+  "utcDay": "2026-12-07",
+  "assessedPairs": 0,
+  "scheduledRequests": 120,
+  "physicalAttempts": 0,
+  "completedRequests": 0,
+  "status": "unrun: provider free allocation refusal",
+  "accuracy": null,
+  "latencyMs": null,
+  "evidence": {
+    "observedAccountTotals": [
+      {
+        "count": 3,
+        "dimensions": {
+          "errorCode": 4006
+        },
+        "sum": {
+          "totalNeurons": 0
+        }
+      },
+      {
+        "count": 169,
+        "dimensions": {
+          "errorCode": 0
+        },
+        "sum": {
+          "totalNeurons": 2911.75528049469
+        }
+      }
+    ],
+    "priorAttempts": 172,
+    "priorConservativeNeuronProjection": 3774,
+    "lastRefusal": "2026-12-07T05:05:11.053Z",
+    "providerErrorCode": 4006,
+    "laterHostedErrorsChargedAt200": 3,
+    "source": "docs/evidence/2026-12-07-workers-ai-allocation.json"
+  }
+}

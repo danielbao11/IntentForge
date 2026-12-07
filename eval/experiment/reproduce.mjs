@@ -525,6 +525,11 @@ assert.deepEqual(
   read(metamorphs("results/measured.json")),
 );
 
+run(
+  "eval/price-transfer-17/reproduce.mjs",
+  [],
+  "price-transfer-17-summary.json",
+);
 const trial = read(file("approval-systems.json"));
 const comparison = read(file("comparison.json"));
 const git = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {

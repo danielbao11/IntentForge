@@ -29,7 +29,12 @@ export function fixtureReply(body) {
     ? { edits: [["price", ...item]] }
     : { ask: "Which amount and source should be used for the paid ticket?" };
 }
-export async function controlled(id, arm, implementation = interpret) {
+export async function controlled(
+  id,
+  arm,
+  implementation = interpret,
+  revision = revisions[arm],
+) {
   let reservations = 0,
     first = null,
     initial = null;
@@ -57,7 +62,7 @@ export async function controlled(id, arm, implementation = interpret) {
     room,
     "study-operator",
     freshContext(id),
-    revisions[arm],
+    revision,
   );
   assert.equal(messages.length, reservations);
   assert.equal(reservations, result.attempts.length);
