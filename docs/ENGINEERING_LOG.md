@@ -1,5 +1,9 @@
 # Engineering log
 
+### December 7 · Final reviewer release
+
+The public PDF entry point and the demo download led to earlier releases. The production build now serves the release evaluation, and the film, caption track, evidence link and fallback download all name the same release. A fourth seek in the playback test checks the final evidence cue. The dependency audit identified seven affected development tools or transitive packages. After updating the build tool and Cloudflare CLI, the Worker integration harness needed the emulator’s official v4-options adapter. Its transaction, replay and lifecycle assertions still run. [Release checklist](RELEASE.md#reviewer-release-v112)
+
 ### December 7 · Verifying the witness a reviewer actually selected
 
 The npm script passed the flagship path before the caller’s arguments. A request for the four-booking fixture printed the flagship’s −$50, even when the caller supplied a nonexistent file. Moving the default into the CLI and validating its arguments made the same command compute −$2 and made missing or inconsistent files fail. The original Node entry point already handled a supplied path. Two npm-level tests exercise the handoff an engineer actually uses. [Implementation](../eval/replay.mjs) · [Tests](../eval/replay.test.mjs)

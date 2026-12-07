@@ -1,0 +1,115 @@
+{
+  "checkedUTC": [
+    "2026-12-07T18:58:07.718Z",
+    "2026-12-07T18:59:47.314Z"
+  ],
+  "context": "Ordinary reviewer flows on Workers Free, run in separate signed-out browser profiles by automation, using fictional data. Measured before the v1.1.2 toolchain and presentation rollout. The rollout retained the interpreter and room implementation.",
+  "deployedWorker": "2ea9db70-5168-4e71-a602-0679b8cf13ba",
+  "starting": {
+    "head": 1,
+    "free": 8,
+    "capacity": 40,
+    "priceCents": 2500,
+    "expenseCents": 65000,
+    "curatedContributors": [
+      "Maya",
+      "Leo"
+    ],
+    "bindingAvailable": true
+  },
+  "independentSessions": {
+    "ownerRole": "owner",
+    "editorRole": "editor",
+    "distinctActors": true,
+    "sharedRoom": true
+  },
+  "comparison": {
+    "individualBalancesCents": [
+      5000,
+      5000
+    ],
+    "combinedBalanceCents": -5000,
+    "ruleQuote": "The workshop has 40 places, including 8 free places. Set paid tickets at $25. Modeled ticket revenue at full capacity must cover planned costs.",
+    "visibleCandidateAndEvidence": true
+  },
+  "accepted": {
+    "head": 2,
+    "priceCents": 2700,
+    "freePlaces": 12,
+    "expenseCents": 75000,
+    "balanceCents": 600,
+    "editorSawRevisionWithoutReload": true
+  },
+  "field": {
+    "author": "Fictional release editor",
+    "baseHead": 2,
+    "acceptingRole": "owner"
+  },
+  "storedAfterReload": [
+    {
+      "name": "Fictional Avery",
+      "priceCents": 2700,
+      "head": 2,
+      "answers": {}
+    },
+    {
+      "name": "Fictional Rowan",
+      "priceCents": 2700,
+      "head": 3,
+      "answers": {
+        "experience": "Advanced"
+      }
+    }
+  ],
+  "changedEvidence": {
+    "originalSurplusCents": 600,
+    "confirmedQuotesCents": [
+      2500,
+      2500,
+      2500,
+      2500
+    ],
+    "remainingPaidAt27": 24,
+    "recheckedBalanceCents": -200,
+    "previousApprovalDisabled": true,
+    "actualHead": 1
+  },
+  "model": {
+    "revision": "workshop-interpreter/17.2",
+    "name": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "physicalAttempts": 2,
+    "validProposals": 0,
+    "operations": 0,
+    "requests": [
+      {
+        "request": "Increase free places to the twelve already accepted",
+        "status": "invalid_model_output",
+        "outcome": "invalid",
+        "latencyMs": 1307,
+        "usage": {
+          "promptTokens": 617,
+          "outputTokens": 37
+        }
+      },
+      {
+        "request": "The updated workshop expense is $750. Please revise the planned workshop cost.",
+        "status": "invalid_model_output",
+        "outcome": "invalid",
+        "reason": "Multiple passages for one edit must be adjacent and in source order.",
+        "latencyMs": 1339,
+        "usage": {
+          "promptTokens": 568,
+          "outputTokens": 25
+        }
+      }
+    ],
+    "scope": "Two operational checks, outside the frozen evaluation."
+  },
+  "cost": {
+    "plan": "Workers Free",
+    "dashboardCurrentPlanUSD": 0,
+    "accountRoundedNeuronsBefore": "2.91k/10k",
+    "accountRoundedNeuronsAfter": "2.94k/10k",
+    "scope": "Account-wide daily meter, rounded. No changes to billing, plan or quota."
+  }
+}

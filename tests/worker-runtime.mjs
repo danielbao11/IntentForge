@@ -6,12 +6,13 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
-import { Miniflare } from "miniflare";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
 const build = resolve(".wrangler/check");
 const release = await readFile(resolve(build, "index.js"), "utf8");
 const config = JSON.parse(await readFile("wrangler.jsonc", "utf8"));
-const mf = new Miniflare({
+// Use the emulator's adapter to preserve this isolated worker's SQLite fixture.
+const options = convertV4MiniflareOptions({
   modulesRoot: build,
   modules: [
     {
@@ -47,6 +48,7 @@ const mf = new Miniflare({
   host: "127.0.0.1",
   port: 0,
 });
+const mf = new Miniflare(options);
 try {
   const url = await mf.ready;
   const { stdout } = await promisify(execFile)(

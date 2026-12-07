@@ -6,7 +6,7 @@ const asset = new URL(
 );
 
 async function prepareWalkthrough() {
-  status.textContent = "Loading the 3 MB walkthrough…";
+  status.textContent = "Loading the walkthrough…";
   const response = await fetch(asset);
   if (!response.ok) throw Error("Walkthrough download failed.");
 

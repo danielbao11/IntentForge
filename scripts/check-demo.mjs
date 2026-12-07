@@ -80,6 +80,7 @@ try {
       [34, "$700"],
       [48, "reduce the expense"],
       [86, "Field lineage"],
+      [91, "npm run replay"],
     ]) {
       await video.evaluate((el, time) => {
         el.currentTime = time;
@@ -114,7 +115,7 @@ try {
     );
     assert.equal(
       await experiment.getAttribute("href"),
-      "https://github.com/danielbao11/IntentForge/blob/main/eval/experiment/REPORT.md",
+      "https://github.com/danielbao11/IntentForge/blob/v1.1.2/eval/RELEASE.md",
     );
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Enter");
@@ -132,10 +133,10 @@ try {
     .waitFor();
   assert.match(
     await page.getByRole("link", { name: "Download MP4" }).getAttribute("href"),
-    /^https:\/\/github\.com\/danielbao11\/IntentForge\/releases\/download\/.+\.mp4$/,
+    /^https:\/\/github\.com\/danielbao11\/IntentForge\/releases\/download\/v1\.1\.2\/IntentForge-workshop-v1\.1\.2\.mp4$/,
   );
   console.log(
-    "Full-response playback, three seeks and matching captions passed at 1440px and 390px. The download fallback remained available after a 503.",
+    "Full-response playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",
   );
 } finally {
   await browser?.close();

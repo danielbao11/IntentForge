@@ -5,14 +5,14 @@ export default defineConfig({
   root: "web",
   plugins: [
     {
-      name: "publish-archived-evaluation",
+      name: "publish-release-evaluation",
       apply: "build",
       generateBundle() {
         this.emitFile({
           type: "asset",
           fileName: "evaluation.pdf",
           source: readFileSync(
-            resolve("docs/evidence/IntentForge-Evaluation-v1.0.2.pdf"),
+            resolve("docs/evidence/IntentForge-Evaluation-v1.1.2.pdf"),
           ),
         });
       },

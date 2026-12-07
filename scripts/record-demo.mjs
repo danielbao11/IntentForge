@@ -160,13 +160,15 @@ try {
     "Field lineage preserves the original decision, both source requests, and the organizer’s rationale.",
   );
   await tab.getByText("Lineage for Paid ticket", { exact: true }).waitFor();
-  await at(89);
-  await tab
-    .getByRole("button", { name: "Read ticket decision source" })
-    .first()
-    .click();
+  await at(88);
+  await tab.goto("http://127.0.0.1:" + port + "/demo.html");
+  const evidence = tab.getByRole("link", {
+    name: "Read the engineering experiment",
+  });
+  await evidence.focus();
+  await evidence.scrollIntoViewIfNeeded();
   caption(
-    "The accepted ticket decision links back to the source version used in review.",
+    "Open the engineering experiment below the film. Run npm run replay to check the witness yourself.",
   );
   await at(duration);
   await ctx.close();

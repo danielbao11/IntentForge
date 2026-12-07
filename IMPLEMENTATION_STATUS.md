@@ -1,5 +1,9 @@
 # Implementation status
 
+## Reviewer release v1.1.2 · December 7, 2026
+
+The release packages the workshop, its newly recorded 93-second walkthrough, the portable proof sheet and a release-specific evaluation. The public demo links directly to the experiment and the reviewer can rerun both the original and changed-booking witnesses. The shipping interpreter is 17.2. Two operational calls to the native provider returned unusable replies and zero edits. Guided examples and human-authored proposals remain available. [Release verification](docs/RELEASE.md#reviewer-release-v112) · [Evaluation](eval/RELEASE.md) · [Hosted observations](docs/evidence/v1.1.2-reviewer-check.json)
+
 ## Reviewer walkthrough and witness replay · December 7, 2026
 
 The deployed walkthrough links to a four-booking challenge and the engineering report. The npm replay entry point verifies a supplied witness, including its expected balance, and fails on a missing or inconsistent file. The current price study documents which response categories received credit and gives examples of unhelpful questions and refusals. [Release record](docs/RELEASE.md) · [Holdout report](eval/price-transport-17-2/REPORT.md)

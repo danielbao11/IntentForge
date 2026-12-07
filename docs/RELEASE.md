@@ -1,5 +1,13 @@
 # Release checklist
 
+## Reviewer release v1.1.2
+
+The signed-out workshop opens a fictional example with two attributed requests. Two isolated browser profiles exercised approval, live collaboration, a new form field, and persisted registrations. On a separate run four registrations at the old price invalidated the organizer’s approval and moved the candidate from +$6 to −$2. These checks used the same room and interpreter code as this package. The recording used a disposable local SQLite room and the real application. Captions identify the curated requests. The 93-second film ends on the link to the reproducible experiment. [Observed behavior](evidence/v1.1.2-reviewer-check.json) · [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Release evaluation](../eval/RELEASE.md)
+
+The account dashboard showed Workers Free as the current $0 plan. Its rounded account-wide AI meter moved from 2.91k to 2.94k of 10k during the checks. Two separate requests reached the live provider and both replies failed schema or evidence validation. Neither created an edit. The guided workshop, source selection, human proposals and offline benchmark can all run without inference. [Cost and attempt evidence](evidence/v1.1.2-reviewer-check.json) · [Provider pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+The clean-checkout review found seven advisories in the previous development dependency tree. Updating the locked build and Worker test tools cleared the full audit. The deterministic suite passed 242 tests and the browser suite passed 30 workflows. The repository CI runs the type, formatting, build, SQLite Worker, browser and independent evaluation checks. The downloadable film, caption file, PDF and self-contained proof sheet are attached to the tagged release. [Release and artifact checksums](https://github.com/danielbao11/IntentForge/releases/tag/v1.1.2) · [CI for the tag](https://github.com/danielbao11/IntentForge/actions?query=branch%3Av1.1.2)
+
 ## Walkthrough and replay update · December 7, 2026
 
 At 08:43 UTC Workers Free routed all traffic to version `2ea9db70-5168-4e71-a602-0679b8cf13ba` from source `73ce97c`. The captioned film now links to an interactive four-booking challenge and its engineering evidence. The workshop uses interpreter 17.2. The repository's replay command now checks the file supplied by the caller. Two new regression tests cover routing and error handling. The local suite passed 242/242. [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Witness CLI regressions](../eval/replay.test.mjs) · [Clarification scoring limits](../eval/price-transport-17-2/REPORT.md)
