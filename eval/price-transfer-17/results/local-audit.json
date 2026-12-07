@@ -1,0 +1,20 @@
+{
+  "condition": "local Qwen native or pre-model",
+  "scheduled": 120,
+  "exact": {
+    "previous": 21,
+    "candidate": 21
+  },
+  "correctSourceAndPrice": {
+    "previous": 0,
+    "candidate": 0
+  },
+  "wrongProposals": {
+    "previous": [],
+    "candidate": []
+  },
+  "paired": {
+    "neither": 99,
+    "both": 21
+  }
+}

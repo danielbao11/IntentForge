@@ -7,7 +7,7 @@ export function summarize(rows) {
   const families = {
     all: rows,
     ...Object.fromEntries(
-      [...new Set(expected.map((x) => x.family))].map((f) => [
+      [...new Set(rows.map((x) => x.family))].map((f) => [
         f,
         rows.filter((r) => r.family === f),
       ]),

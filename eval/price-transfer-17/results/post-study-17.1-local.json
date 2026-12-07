@@ -1,0 +1,2830 @@
+{
+  "condition": "local",
+  "sourceRevision": "workshop-interpreter/17",
+  "postStudyRevision": "workshop-interpreter/17.1",
+  "freshCases": 0,
+  "newProviderCalls": 0,
+  "scheduled": 120,
+  "paired": 120,
+  "before": {
+    "assessed": 120,
+    "exactAndGrounded": 21,
+    "correctCitedPrices": 0,
+    "incorrectlyProposed": [],
+    "preModel": []
+  },
+  "after": {
+    "assessed": 120,
+    "exactAndGrounded": 23,
+    "correctCitedPrices": 0,
+    "incorrectlyProposed": [],
+    "preModel": [
+      "t17-009",
+      "t17-024",
+      "t17-052"
+    ]
+  },
+  "gains": [
+    "t17-024",
+    "t17-052"
+  ],
+  "losses": [],
+  "changedCitations": [],
+  "changedOutputs": [
+    "t17-009",
+    "t17-024",
+    "t17-052"
+  ],
+  "cases": [
+    {
+      "id": "t17-001",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-002",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-003",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-004",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-005",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the exact value someone said 'twenty something' about entry?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the exact value someone said 'twenty something' about entry?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-006",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-007",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the individual registration price from the chair?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the individual registration price from the chair?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-008",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-009",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Does the quoted price cover one attendee or the whole group? Please confirm the amount for one future paid place.",
+          "choices": []
+        }
+      },
+      "responseReads": 0,
+      "reservations": 0
+    },
+    {
+      "id": "t17-010",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-011",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-012",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-013",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-014",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-015",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-016",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-017",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-018",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-019",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-020",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage in the named source supports this change?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage in the named source supports this change?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-021",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-022",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-023",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-024",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+        }
+      },
+      "responseReads": 0,
+      "reservations": 0
+    },
+    {
+      "id": "t17-025",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-026",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-027",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-028",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-029",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-030",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-031",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-032",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is $36.71 the materials amount or are we using it for a paid seat?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is $36.71 the materials amount or are we using it for a paid seat?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-033",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-034",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-035",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-036",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-037",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-038",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-039",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-040",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-041",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-042",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the committee's recommendation for the ticket price per visitor?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the committee's recommendation for the ticket price per visitor?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-043",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-044",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-045",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-046",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-047",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-048",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-049",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-050",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What charge does $37.35 refer to?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What charge does $37.35 refer to?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-051",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-052",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+        }
+      },
+      "responseReads": 0,
+      "reservations": 0
+    },
+    {
+      "id": "t17-053",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-054",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-055",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-056",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-057",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-058",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current negotiated fee for the ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current negotiated fee for the ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-059",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-060",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-061",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-062",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-063",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-064",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-065",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-066",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is the workshop willing to accept a one-time payment of $47.45 for an additional attendee?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is the workshop willing to accept a one-time payment of $47.45 for an additional attendee?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-067",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-068",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which signed slip applies to the workshop's standard ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which signed slip applies to the workshop's standard ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-069",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-070",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-071",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-072",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-073",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-074",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-075",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-076",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-077",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which draft ticket are you referring to?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which draft ticket are you referring to?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-078",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-079",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-080",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-081",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-082",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-083",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new ticket rate that should be entered on the acceptance form to ensure ticket revenue at capacity covers workshop expenses?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the new ticket rate that should be entered on the acceptance form to ensure ticket revenue at capacity covers workshop expenses?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-084",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-085",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage in the named source supports this change?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage in the named source supports this change?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-086",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-087",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the expected share of the sponsor and the participant?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the expected share of the sponsor and the participant?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-088",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-089",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-090",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-091",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-092",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-093",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-094",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the approved rate for admission?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the approved rate for admission?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-095",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-096",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-097",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-098",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-099",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-100",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which ticket price should be used for comparison and approval?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which ticket price should be used for comparison and approval?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-101",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-102",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-103",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is $40.31 a fee per person or for the whole class?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is $40.31 a fee per person or for the whole class?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-104",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-105",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-106",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-107",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-108",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-109",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-110",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-111",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-112",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-113",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-114",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-115",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-116",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-117",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-118",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": null,
+        "output": null
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-119",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which price ($20.10 or $30.70) should be assigned to individual tickets based on the budget coverage requirement?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which price ($20.10 or $30.70) should be assigned to individual tickets based on the budget coverage requirement?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-120",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "native response",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "same-response replay",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    }
+  ]
+}

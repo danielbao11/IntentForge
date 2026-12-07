@@ -530,6 +530,16 @@ run(
   [],
   "price-transfer-17-summary.json",
 );
+run(
+  "eval/price-grounding-reserve/release-replay.mjs",
+  ["--v17.1"],
+  "post-study-price-replay-17.1.json",
+);
+assert.deepEqual(
+  read(file("post-study-price-replay-17.1.json")),
+  read(reservePricing("post-study-17.1.json")),
+  "The 17.1 archived 476-request release replay changed",
+);
 const trial = read(file("approval-systems.json"));
 const comparison = read(file("comparison.json"));
 const git = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {

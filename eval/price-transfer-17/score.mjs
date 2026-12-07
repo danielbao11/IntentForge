@@ -2,18 +2,30 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { frozenModel, settings } from "../language-context.mjs";
-import { decode, labels, summarize } from "./grading.mjs";
 import {
-  digest,
-  freshIds,
-  freshContext,
-  revisions,
-  plan,
-} from "./protocol.mjs";
-
-export async function scoreNative(receipts, run) {
-  const local = run.study === "workshop-price-transfer-17-local/1";
-  assert(local || run.study === "workshop-price-transfer-17/1");
+  decode as transferDecode,
+  labels as transferLabels,
+  summarize,
+} from "./grading.mjs";
+import { digest } from "./protocol.mjs";
+import * as transferProtocol from "./protocol.mjs";
+const standard = {
+  protocol: transferProtocol,
+  labels: transferLabels,
+  decode: transferDecode,
+  localStudy: "workshop-price-transfer-17-local/1",
+  hostedStudy: "workshop-price-transfer-17/1",
+  limit: 128,
+};
+export async function scoreNative(receipts, run, config = standard) {
+  const { freshIds, freshContext, revisions, plan } = config.protocol;
+  const { labels, decode, limit } = config;
+  const local = run.study === config.localStudy;
+  assert(
+    local ||
+      (typeof config.hostedStudy === "string" &&
+        run.study === config.hostedStudy),
+  );
   const model = local ? run.runtime.modelAlias : frozenModel;
   if (local) {
     assert.equal(run.runtime.modelFamily, "Qwen2.5-7B-Instruct");
@@ -27,7 +39,7 @@ export async function scoreNative(receipts, run) {
   assert.equal(run.budget.unresolvedSlots, 0);
   assert.equal(receipts.length, run.receiptCount);
   assert(receipts.length <= schedule.length);
-  assert.equal(run.allowance.maximumPhysicalCalls, 128);
+  assert.equal(run.allowance.maximumPhysicalCalls, limit);
   if (!local) {
     assert.equal(run.allowance.freeHeadroom, 300);
     assert.equal(run.allowance.perPhysicalCall, 200);
@@ -94,15 +106,18 @@ export async function scoreNative(receipts, run) {
         ...value,
         origin: deterministic
           ? "pre-model"
-          : r.arm === arm
-            ? "native response"
-            : "same-response replay",
+          : value.status === "unmatched_initial_input" ||
+              value.status === "unobserved_repair"
+            ? "unavailable response"
+            : r.arm === arm
+              ? "native response"
+              : "same-response replay",
       };
     }
     rows.push(row);
   }
   assert.equal(debits, run.budget.physicalDebits);
-  assert(debits <= 128);
+  assert(debits <= limit);
   const lat = attempts.map((a) => a.latencyMs).sort((a, b) => a - b);
   const mid = Math.floor(lat.length / 2);
   const usage = (field) => {

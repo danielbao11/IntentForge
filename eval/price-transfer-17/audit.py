@@ -24,9 +24,9 @@ def covers(text, quote, cents):
             pos=text.find(quote,pos+1)
     return False
 
-def audit(result_path):
-    results=load(result_path); inputs=load(HERE/'inputs.json'); expected=load(HERE/'expected.json')
-    assert len(inputs)==len(expected)==len(results['rows'])==120
+def audit(result_path, study=HERE, scheduled=120):
+    results=load(result_path); inputs=load(study/'inputs.json'); expected=load(study/'expected.json')
+    assert len(inputs)==len(expected)==len(results['rows'])==scheduled
     totals={arm:Counter() for arm in ('previous','candidate')}
     paired=Counter();wrong={arm:[] for arm in totals}
     for source, oracle, row in zip(inputs,expected,results['rows']):
