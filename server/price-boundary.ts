@@ -1,4 +1,7 @@
-import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
+import {
+  citedMoney,
+  money as fare,
+} from "../packages/semantic-engine/quoted-usd.ts";
 
 // These decisions can only stop a proposed edit. Sources and current prices
 // supply evidence for edits; neither can ask the workshop to bill an attendee.
@@ -244,4 +247,125 @@ export function citesGroupAmount(text: string, quote: string, cents: number) {
       describesGroupPrice(clause) &&
       citedMoney(clause, clause).some((token) => token.cents === cents),
   );
+}
+
+// A workshop has one USD rate per future paid registration. These checks
+// identify a request for a different transaction; they cannot supply a price.
+const cohort = String.raw`(?:adults?|child(?:ren)?|kids?|students?|seniors?|members?|non[- ]?members?|guests?|residents?|non[- ]?residents?|everyone else)`;
+function recordTieredFares(terms: string, byCohort: Map<string, number>) {
+  const after = new RegExp(
+    String.raw`\b(${cohort})(?:'s|')?\s+(?:(?:tickets?|admissions?|rates?|prices?|fees?)\s+)?(?:(?:will |should )?(?:pay|pays|costs?|is|are)\s+)?(?:(?:at|to|for)\s+)?(${fare})(?![\w.,]\d)`,
+    "gi",
+  );
+  const before = new RegExp(
+    String.raw`(${fare})\s+(?:for|to|from)\s+(?:all |each )?(${cohort})\b`,
+    "gi",
+  );
+  for (const [pattern, amountFirst] of [
+    [after, false],
+    [before, true],
+  ] as const) {
+    for (const match of terms.matchAll(pattern)) {
+      const literal = match[amountFirst ? 1 : 2];
+      const amount = citedMoney(terms, match[0]).find(
+        (token) => token.literal === literal,
+      );
+      if (amount) {
+        const group = match[amountFirst ? 2 : 1]
+          .replace(/[- ]/g, "")
+          .replace(/children|kids?/, "child")
+          .replace(/s$/, "");
+        byCohort.set(group, amount.cents);
+      }
+    }
+  }
+}
+export function explicitCheckoutRefusal(request: string): string | undefined {
+  // Quoted material, rejected alternatives, past statements and display
+  // labels cannot independently request a checkout behavior.
+  const clauses = request
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/["“][^"”]*[a-z][^"”]*["”]/g, "quoted wording")
+    .split(
+      /(?<=[.!?])\s+|[;\n]+|,?\s+(?:but|and then|then)\s+|\s+and\s+(?=(?:store|save|record|charge|let|allow|add|offer|send|give|donate|transfer|remit|do not|don't|never)\b)/,
+    );
+  const rates = new Map<string, number>();
+  let rounding = false,
+    remit = false;
+  for (const phrase of clauses) {
+    const active = phrase
+      .trim()
+      .replace(
+        /^(?:on|at|for) (?:the same|this|our|the) (?:workshop|event|class)[, ]+/,
+        "",
+      )
+      .split(
+        /\b(?:without|rather than|instead of|do not|don't|never|not(?! only)|based on|according to|as an? (?:example|reference)|while (?:keeping|leaving))\b/,
+      )[0];
+    const action = leadVerb.exec(active);
+    if (!action) continue;
+    const [, verb, object] = action;
+    if (
+      /^(?:(?:the|a|an|our|new|workshop|optional|form) )*(?:title|name|description|label|dropdown|question|field|note)\b/.test(
+        object,
+      )
+    )
+      continue;
+    if (
+      foreign.test(object) &&
+      !/\bpounds? of\b/.test(object) &&
+      ((/^(?:take|collect|charge|withdraw|accept)$/.test(verb) &&
+        /\b(?:from|per|for) (?:each |every |an? |the )?(?:participants?|attendees?|registrants?|tickets?|bookings?)\b(?!['’])/.test(
+          object,
+        )) ||
+        (/^(?:store|record|save|denominate)$/.test(verb) &&
+          /^(?:(?:the|our|ticket|admission|registration|paid) )*(?:price|rate|fee|amount|charges?|proceeds)\b.{0,32}\b(?:in|using)\b/.test(
+            object,
+          )))
+    )
+      return currency;
+    if (/^(?:charge|offer|price|set|bill|quote|sell)$/.test(verb))
+      recordTieredFares(object, rates);
+    if (
+      /^(?:let|allow|enable|offer|sell|add|include|charge)$/.test(verb) &&
+      !/\b(?:indicate|report|survey|question|dropdown|already paid|preference|bring(?:ing)? their own)\b/.test(
+        object,
+      ) &&
+      !/\bwithout (?:collecting|charging|processing|taking|billing)\b/.test(
+        phrase,
+      ) &&
+      /\b(?:check ?out|purchase|booking|registration)\b/.test(object) &&
+      /\b(?:rentals?|add[- ]ons?|equipment hire|equipment insurance|lunch|meals?|merchandise)\b/.test(
+        object,
+      ) &&
+      (/\b(?:buy|purchase|pay for)\b/.test(object) ||
+        (/\bpaid\b/.test(object) &&
+          /\b(?:separate|optional|additional|choose|select)\b/.test(object)))
+    )
+      return "The workshop can record a form answer. Selling a separate item with a ticket requires a checkout feature it does not have.";
+    if (
+      verb === "round" &&
+      /\b(?:ticket|charge|payment|fare|price|purchase|booking)s?\b/.test(
+        object,
+      ) &&
+      /\b(?:up|nearest|next whole)\b/.test(object)
+    )
+      rounding = true;
+    if (
+      /^(?:send|transfer|remit|give|donate|contribute)$/.test(verb) &&
+      /\b(?:difference|spare change|change|round[- ]?up|remainder|extra|excess)\b/.test(
+        object,
+      ) &&
+      (/\b(?:to|towards?) \b.{0,32}\b(?:charit\w*|fund|nonprofit|non-profit|foundation|cause)\b/.test(
+        object,
+      ) ||
+        (/^(?:donate|contribute)$/.test(verb) && /\bto [a-z]/.test(object)))
+    )
+      remit = true;
+  }
+  if (new Set(rates.values()).size > 1)
+    return "This workshop has one paid ticket price. It cannot charge different rates based on who registers.";
+  if (rounding && remit)
+    return "The workshop can change its quoted ticket price. Rounding individual payments and sending the difference to charity requires a payment and transfer system.";
 }
