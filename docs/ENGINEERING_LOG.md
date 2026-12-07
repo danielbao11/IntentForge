@@ -1,5 +1,9 @@
 # Engineering log
 
+### December 7 · Verifying the witness a reviewer actually selected
+
+The npm script passed the flagship path before the caller’s arguments. A request for the four-booking fixture printed the flagship’s −$50, even when the caller supplied a nonexistent file. Moving the default into the CLI and validating its arguments made the same command compute −$2 and made missing or inconsistent files fail. The original Node entry point already handled a supplied path. Two npm-level tests exercise the handoff an engineer actually uses. [Implementation](../eval/replay.mjs) · [Tests](../eval/replay.test.mjs)
+
 ### December 7 UTC · When the model has the right number
 
 All 16 actionable misses from the previous 48-request reserve had the expected individual price in the saved model reply. The application still asked the contributor to supply a price. The common failure was deciding whether the quoted amount really governed a future registration. A general heading, an earlier rate or money paid for supplies could obscure the instruction and the named document. Revision 17 checks which request clause changes a future registration, resolves the designated source, and requires a matching amount and individual-admission unit. Tests cover a continuing registration price next to an old price, a competing amount, a wrong authority, ambiguous sources and a whole-party tariff. [Pricing tests](../tests/server-price-language.test.ts) · [Scope tests](../tests/server-price-scope.test.ts)

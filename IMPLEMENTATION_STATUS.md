@@ -1,5 +1,9 @@
 # Implementation status
 
+## Reviewer walkthrough and witness replay · December 7, 2026
+
+The deployed walkthrough links to a four-booking challenge and the engineering report. The npm replay entry point verifies a supplied witness, including its expected balance, and fails on a missing or inconsistent file. The current price study documents which response categories received credit and gives examples of unhelpful questions and refusals. [Release record](docs/RELEASE.md) · [Holdout report](eval/price-transport-17-2/REPORT.md)
+
 ## Released interpreter v17.2 · December 6, 2026 (Pacific)
 
 Cloudflare routed 100% of the existing Workers Free service to source `ac6213e` at 07:25:47 UTC on December 7. The hosted room applied a human-confirmed $39.06 price at configuration revision 6 and retained all five preceding quotes. It declined two shared-ticket requests and a tiered rate before dispatch. The release checks made zero hosted model calls. Revisions 17 and 17.1 were evaluated locally. [Hosted receipt](docs/evidence/v17-2-hosted.json)

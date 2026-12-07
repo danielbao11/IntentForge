@@ -1,5 +1,9 @@
 # Release checklist
 
+## Walkthrough and replay update · December 7, 2026
+
+At 08:43 UTC Workers Free routed all traffic to version `2ea9db70-5168-4e71-a602-0679b8cf13ba` from source `73ce97c`. The captioned film now links to an interactive four-booking challenge and its engineering evidence. The workshop uses interpreter 17.2. The repository's replay command now checks the file supplied by the caller. Two new regression tests cover routing and error handling. The local suite passed 242/242. [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Witness CLI regressions](../eval/replay.test.mjs) · [Clarification scoring limits](../eval/price-transport-17-2/REPORT.md)
+
 ## Released interpreter v17.2
 
 Cloudflare routed the existing Workers Free service to version `ea9f2d51-476f-4a10-a0ed-aeb2f66f6f2f` at 07:25:47 UTC on December 7, 2026. Source `ac6213e` passed 240 automated tests, 30 browser workflows, the emulated Worker and SQLite checks, demo playback, formatting, strict TypeScript and the production build. Revisions 17 and 17.1 were evaluated locally. The public deployment moved from 16.2 directly to 17.2. [Public workshop](https://intentforge.danielb292749.workers.dev/) · [Production receipt](evidence/v17-2-hosted.json) · [Signed-out app, proof sheet and demo](evidence/v17-2-signed-out.json)
