@@ -1,5 +1,11 @@
 # Release checklist
 
+## Revision 15 release candidate
+
+Source revision `12f70a9` passed type checks, formatting, the production build, 198 automated tests, 30 Chromium workflows, local SQLite Worker tests and a dry run of the configured hosted bundle. On the 308 archived requests the decoder changed 71 incorrect outcomes to correct ones. The independent synthetic test changed two outcomes and recorded zero incorrect proposals across 156 trials. [Case-by-case replay](../eval/price-grounding/results/regression.json) · [Synthetic study](../eval/price-grounding-metamorphic/REPORT.md)
+
+The public app, demo, repository and evaluation opened without authentication. The demo MP4 matched the repository recording byte for byte. An existing fictional room still reported revision 14 at head 3 with paid quotes of $25.00, $32.08 and $22.66. Publishing the new Worker and running the frozen live study await dashboard sign-in and confirmation of the current Free plan and usage. The release checks made zero model calls. [Live study status](../eval/price-grounding/REPORT.md)
+
 ## Released interpreter v14
 
 Cloudflare routed 100% of the existing Workers Free service to version `30855be7-5e35-47b9-818c-5f7925d5d2e4` on 2026-12-06 at 13:25 UTC. A read of the older head-2 room confirmed its two original $25 quotes and persisted “Advanced” form answer. In a second workshop, the $22.66 handout and $154 supply invoice were present before deployment. The public inference route returned `quota_exhausted` with 0 physical attempts. A structured handout proposal then exercised preview, explicit approval and application. The next booking was quoted $22.66. The two earlier registrations kept their $25 and $32.08 quotes. [Public workshop](https://intentforge.danielb292749.workers.dev/) · [108-request pricing study](../eval/price-expansion/REPORT.md)

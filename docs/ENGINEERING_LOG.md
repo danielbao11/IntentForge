@@ -1,5 +1,11 @@
 # Engineering log
 
+### December 6 · Charging the rate from the sign
+
+The last price study often returned the requested amount from the model, then lost it during server validation. The $22.66 ticket handout and the supply invoice are a reproducible example. Revision 15 checks which source the instruction designates, what the figure buys and whether it applies to one new registration. It also handles provider encodings of a complete optional dropdown and an approved expense from a named receipt. Historical references remain pinned to their original versions. [Archived comparisons](../eval/price-grounding/REPORT.md) · [Field and expense regressions](../tests/server-workshop-fields.test.ts)
+
+When a request hit the quota, the server saved its proposal but the client discarded its ID. The contributor can now pick an exact quoted USD amount and passage, revisit a source changed during review, and create a linked human proposal. In Chromium the new workflow retried a lost reply, accepted the new price and registered a $32.74 ticket alongside the original $25 quote. [Mobile review](design/screens/manual-price-confirmation-mobile.png) · [Browser test](../tests/browser-price-confirmation.mjs)
+
 ### December 6 · Which document sets the admission price?
 
 The $22.66 handout and $154 supplies invoice exposed two different decisions. A reference to the invoice explained a cost. The request selected the handout to price future tickets. The previous server treated both references as possible instructions. The revised server follows the operative request, resolves the chosen versioned document and checks the cited monetary token. A room-level test uses opaque document IDs, approves the resulting proposal, changes the handout and verifies that applying the old approval returns HTTP 409. [Room tests](../tests/server-ai.test.ts)

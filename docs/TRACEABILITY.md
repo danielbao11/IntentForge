@@ -1,5 +1,7 @@
 # Requirement-to-test traceability
 
+Revision 15 binds the proposed price to one future place, its source version and its exact quoted token. The explicit human path retains the original request and actor, requires fresh evidence, uses an idempotent command and follows ordinary organizer approval. [Interpreter regressions](../tests/server-price-grounding.test.ts) · [SQLite command tests](../tests/server-human-price.test.ts) · [Browser recovery](../tests/browser-price-confirmation.mjs) · [Independent measurements](../eval/price-grounding-metamorphic/REPORT.md)
+
 Sections 23–24 of the final specification are traced to the four-viewport comparison, source-linked witness, selection and focus tests, and the measured failure-state review. [Visual QA log](design/review/README.md) · [Capture and accessibility check](../scripts/review-design.mjs) · [Phone and individual-preview regressions](../tests/browser-design.mjs)
 
 Run `npm test` for deterministic engine and room tests. Run `npm run eval` for the synthetic benchmark. After building the client, run `npm run test:browser` for the browser workflows. These commands use no provider inference. The linked hosted observations identify the model protocol and deployment that produced each measurement.

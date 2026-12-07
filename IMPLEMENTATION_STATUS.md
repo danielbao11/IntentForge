@@ -1,5 +1,11 @@
 # Implementation status
 
+## Revision 15 release candidate · December 6, 2026
+
+The local release candidate supports passage-linked human confirmation and recovers all 47 missed prices in the last published study. Verification passed 198 automated tests and 30 Chromium workflows. The SQLite Worker integration reproduced the joint $50 shortfall and rejected the obsolete approval after four discounted bookings changed the candidate surplus from $6 to a $2 shortfall. [Release evidence](docs/RELEASE.md) · [Historical replay and fresh study status](eval/price-grounding/REPORT.md)
+
+The public Worker still reported revision 14 during the signed-out release check. The public demo bytes matched the archived recording, and the evaluation PDF opened. Workers CLI access was valid for the deployed service. Reading account subscriptions returned HTTP 403, and the dashboard required sign-in. Deployment and the first of the 120 new live requests await current verification of the Workers Free plan and account-wide usage. [Production workshop](https://intentforge.danielb292749.workers.dev/)
+
 ## Released interpreter v14 · December 6, 2026
 
 Revision 14 recovered all twelve previously missed prices with their required quotations. In the larger fresh test, it produced 25/72 correct, cited price proposals. Revision 13 produced 17/72 on the same replies. The paired comparison records every gained and lost case. [108-request pricing study](eval/price-expansion/REPORT.md) The regression replay matched 183/200 disclosed requests, up from 170/200, with 0 previously correct tasks lost. [Release verification](docs/RELEASE.md)
