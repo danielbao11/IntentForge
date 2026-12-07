@@ -23,7 +23,7 @@ function showPlaybackError() {
   status.textContent = "The walkthrough could not play. Use Download MP4.";
 }
 player.addEventListener("loadedmetadata", () => {
-  status.textContent = "1 min 33 sec · Captioned";
+  status.textContent = "1 min 33 sec · Captioned · Recorded in v1.1.2";
 });
 player.addEventListener("error", showPlaybackError);
 void prepareWalkthrough().catch(showPlaybackError);

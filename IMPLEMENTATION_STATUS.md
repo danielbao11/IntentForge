@@ -1,8 +1,12 @@
 # Implementation status
 
+## Reviewer release v1.1.3 · December 7, 2026
+
+The working app and source-confirmation UI retain human approval and preserve prior quotes. Version 17.2.1 adds deterministic scope checks for payment collection, multiple-person admission and a standalone request for an already accepted free-place count. The v17.3 and v17.4 candidate prompts were withheld after the local confirmation studies. Their receipts and failed cases remain reproducible. The captioned film was captured in v1.1.2. Public release links point to the v1.1.3 package. [Release verification](docs/RELEASE.md#reviewer-release-v113) · [Current evaluation](eval/RELEASE.md) · [Frozen follow-up studies](eval/citation-followup/REPORT.md)
+
 ## Reviewer release v1.1.2 · December 7, 2026
 
-The release packages the workshop, its newly recorded 93-second walkthrough, the portable proof sheet and a release-specific evaluation. The public demo links directly to the experiment and the reviewer can rerun both the original and changed-booking witnesses. The shipping interpreter is 17.2. Two operational calls to the native provider returned unusable replies and zero edits. Guided examples and human-authored proposals remain available. [Release verification](docs/RELEASE.md#reviewer-release-v112) · [Evaluation](eval/RELEASE.md) · [Hosted observations](docs/evidence/v1.1.2-reviewer-check.json)
+The release packages the workshop, its newly recorded 93-second walkthrough, the portable proof sheet and a release-specific evaluation. The public demo links directly to the experiment and the reviewer can rerun both the original and changed-booking witnesses. The shipping interpreter is 17.2. Two operational calls to the native provider returned unusable replies and zero edits. Guided examples and human-authored proposals remain available. [Release verification](docs/RELEASE.md#reviewer-release-v112) · [v1.1.2 evaluation](https://github.com/danielbao11/IntentForge/blob/v1.1.2/eval/RELEASE.md) · [Hosted observations](docs/evidence/v1.1.2-reviewer-check.json)
 
 ## Reviewer walkthrough and witness replay · December 7, 2026
 

@@ -2,11 +2,17 @@
 
 Reviewed December 5, 2026 against sections 23–24 of the final build specification. The comparison starts with commit `72465ac`. The revised screens show the production frontend bundle running against disposable local SQLite rooms. Names, requests and registrations in these captures are fictional.
 
-The 93-second recording follows the two attributed requests through discussion, the budget conflict, a replacement price, acceptance, registration and field history. [Watch the local build](video/IntentForge-workshop.mp4) · [WebVTT captions](video/workshop.vtt)
+The 93-second recording was captured in v1.1.2 and is mirrored unchanged for v1.1.3. It follows the two attributed requests through discussion, the budget conflict, a replacement price, acceptance, registration and field history. [Watch the local build](video/IntentForge-workshop.mp4) · [WebVTT captions](video/workshop.vtt)
 
 The recording preserves the full 1440 × 900 browser view and puts the captions in a separate strip below it. The final H.264 file has 2,325 frames at 25 fps. Fifteen caption cues cover the sequence.
 
 ![Original and revised desktop witnesses at the same scale](comparison.webp)
+
+## Release reviewer checks
+
+At 390 × 844 the direct price chooser shows the original request, both quoted amounts, their source text and the disabled submit control. Neither amount is preselected. The local browser regression excluded expense-only, refund, household and foreign-currency examples, preserved an edited request on Back and persisted only the contributor-selected passage. [Browser regression](../../../tests/browser-price-confirmation.mjs)
+
+A targeted recheck of the v1.1.2 release revisited all 11 text targets across five of 14 views where axe reported incomplete contrast results. Chromium rendered each element with and without its text. Comparing the foreground to the background pixels beneath its glyphs gave minimum ratios from 6.38:1 to 15.78:1 across the 11 targets. These measurements cover those sampled text runs. [Per-target contrast receipts and method](measurements/reviewer-text-contrast.json)
 
 ## Four native viewports
 

@@ -63,6 +63,10 @@ try {
     await page.waitForFunction(
       () => document.querySelector("video").duration === 93,
     );
+    assert.match(
+      await page.getByRole("status").innerText(),
+      /Recorded in v1\.1\.2/,
+    );
     const video = page.locator("video");
     await video.focus();
     await page.keyboard.press("Space");
@@ -115,7 +119,7 @@ try {
     );
     assert.equal(
       await experiment.getAttribute("href"),
-      "https://github.com/danielbao11/IntentForge/blob/v1.1.2/eval/RELEASE.md",
+      "https://github.com/danielbao11/IntentForge/blob/v1.1.3/eval/RELEASE.md",
     );
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Enter");
@@ -133,7 +137,7 @@ try {
     .waitFor();
   assert.match(
     await page.getByRole("link", { name: "Download MP4" }).getAttribute("href"),
-    /^https:\/\/github\.com\/danielbao11\/IntentForge\/releases\/download\/v1\.1\.2\/IntentForge-workshop-v1\.1\.2\.mp4$/,
+    /^https:\/\/github\.com\/danielbao11\/IntentForge\/releases\/download\/v1\.1\.3\/IntentForge-workshop-v1\.1\.3\.mp4$/,
   );
   console.log(
     "Full-response playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",

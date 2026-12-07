@@ -93,7 +93,7 @@ The first comparison used 78 physical model calls and two deterministic decision
 
 ### What shipped
 
-v1.1.3 retains the 17.2 model prompt and transport. The 17.2.1 guard rejects recognized payment-collection and companion-ticket requests before model dispatch. A contributor selecting a group amount as a new individual rate must confirm that choice. The native model’s accuracy on a fresh hosted set remains unmeasured.
+v1.1.3 retains the 17.2 model prompt and transport. The 17.2.1 guard rejects recognized payment-collection and companion-ticket requests before model dispatch. A contributor selecting a group amount as a new individual rate must confirm that choice. A standalone request for the already accepted free-place count receives an attributed clarification without a model attempt. The native model’s accuracy on a fresh hosted set remains unmeasured.
 
 A contributor can now choose a directly quoted ticket price before using the model. The chooser shows the original passages with every amount unselected. A local browser check used two amounts, edited the draft and confirmed one passage. It produced a pending human proposal with that exact source. The accepted price stayed unchanged and the action consumed zero model calls. The studies score the interpreter responses alone. [Browser regression](https://github.com/danielbao11/IntentForge/blob/v1.1.3/tests/browser-price-confirmation.mjs) · [Release record](https://github.com/danielbao11/IntentForge/blob/v1.1.3/docs/RELEASE.md)
 

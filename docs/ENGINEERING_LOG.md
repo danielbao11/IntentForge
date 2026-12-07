@@ -1,5 +1,11 @@
 # Engineering log
 
+### December 7 · Guarding the unit of admission
+
+On separately frozen sets, two candidate interpreters returned more correctly grounded changes and also introduced wrong proposals. Their patches and local Qwen replies are retained for replay. A synthetic, well-formed legacy reply also exposed an existing scope-check defect. The 17.2.1 guard checks recognized payment-collection and companion-ticket requests before inference. A separate preflight preserves one already-accepted allocation request with its author and rule context, returning the current count with no proposed edit. [Both comparisons](../eval/citation-followup/REPORT.md) · [Guard regressions](../tests/server-cent-transport.test.ts)
+
+A contributor entering a new request in the available live composer previously needed a model attempt or a switch to the structured editor to reach the manual price chooser. The composer now exposes the original currency passages before inference for a directly quoted ticket request. A fresh browser regression tried two amounts, verified neither was selected, amended the draft, returned to the request and submitted one pending human proposal. The accepted state and reservations stayed unchanged. The published recording retains its v1.1.2 capture, while the fallback download, evaluation, PDF and offline package use v1.1.3 release URLs. [Browser checks](../tests/browser-price-confirmation.mjs) · [Release package](RELEASE.md#reviewer-release-v113)
+
 ### December 7 · Final reviewer release
 
 The public PDF entry point and the demo download led to earlier releases. The production build now serves the release evaluation, and the film, caption track, evidence link and fallback download all name the same release. A fourth seek in the playback test checks the final evidence cue. The dependency audit identified seven affected development tools or transitive packages. After updating the build tool and Cloudflare CLI, the Worker integration harness needed the emulator’s official v4-options adapter. Its transaction, replay and lifecycle assertions still run. [Release checklist](RELEASE.md#reviewer-release-v112)

@@ -1,0 +1,460 @@
+{
+  "releaseEvaluated": "v1.1.2",
+  "viewCount": 14,
+  "viewsWithUnresolvedContrast": 5,
+  "testedElements": 11,
+  "method": "For every incomplete axe color-contrast target, rendered the element in Chromium, then made glyph fill and text decoration transparent without changing layout. For every text run, compared its computed foreground with the background pixels underneath the removed glyphs using WCAG relative luminance. The minimum across those pixels is reported. This covers these rendered text samples only.",
+  "observations": [
+    {
+      "view": "witness-1440x900.png",
+      "target": ".ledger-link:nth-child(2) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 205,
+      "runs": [
+        {
+          "text": "8",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "12",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "witness-1440x900.png",
+      "target": ".ledger-link:nth-child(3) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 512,
+      "runs": [
+        {
+          "text": "$650",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "$750",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "source-1440x900.png",
+      "target": "blockquote",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 6316,
+      "runs": [
+        {
+          "text": "The workshop has 40 places, including 8 free places. Set paid tickets at $25. Modeled ticket revenue at full capacity must cover planned costs.",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "decision-1440x900.png",
+      "target": ".ledger-link:nth-child(2) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 205,
+      "runs": [
+        {
+          "text": "8",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "12",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "decision-1440x900.png",
+      "target": ".ledger-link:nth-child(3) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 381,
+      "runs": [
+        {
+          "text": "$25",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "$27",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "decision-1440x900.png",
+      "target": ".ledger-link:nth-child(4) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 512,
+      "runs": [
+        {
+          "text": "$650",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "$750",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "witness-1280x800.png",
+      "target": ".ledger-link:nth-child(2) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 201,
+      "runs": [
+        {
+          "text": "8",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "12",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "witness-1280x800.png",
+      "target": ".ledger-link:nth-child(3) > span:nth-child(2)",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 509,
+      "runs": [
+        {
+          "text": "$650",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "→",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "$750",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    },
+    {
+      "view": "witness-768x1024.png",
+      "target": ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > .proof-allocation > dt",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 571,
+      "runs": [
+        {
+          "text": "40",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "total −",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "12",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "free",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        }
+      ]
+    },
+    {
+      "view": "witness-768x1024.png",
+      "target": ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > div:nth-child(2) > dt",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 813,
+      "runs": [
+        {
+          "text": "28",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "paid",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "places",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "×",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        },
+        {
+          "text": "$25",
+          "color": [
+            82,
+            97,
+            109
+          ],
+          "minimum": 6.38
+        }
+      ]
+    },
+    {
+      "view": "witness-768x1024.png",
+      "target": ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-contributors > .proof-row:nth-child(2) > .proof-attribution > strong",
+      "canvas": [
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "changedPixels": 497,
+      "runs": [
+        {
+          "text": "Maya",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        },
+        {
+          "text": "alone",
+          "color": [
+            24,
+            36,
+            46
+          ],
+          "minimum": 15.78
+        }
+      ]
+    }
+  ]
+}
