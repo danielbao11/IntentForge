@@ -1,0 +1,203 @@
+import assert from "node:assert/strict";
+import { createApp } from "../server/http.ts";
+import { createLocalStore } from "../server/local-store.ts";
+import { createApi } from "./authority-client.ts";
+
+export async function humanPriceUI(tab, base) {
+  const store = createLocalStore();
+  let reservations = 0,
+    calls = 0,
+    owner;
+  const app = createApp(store, {
+    provider: {
+      model: "fixture:denied-reservation",
+      supportsReadbacks: true,
+      async reserve() {
+        reservations++;
+        throw Error("Daily allowance exhausted.");
+      },
+      async run() {
+        calls++;
+        throw Error("Unexpected provider call");
+      },
+    },
+  });
+  const api = createApi(app);
+  const quote = "One future paid ticket costs $32.74.";
+  const request =
+    "The counter slip is for supplies. For paid workshop seats use the amount on the blue sign.";
+  const responses = [];
+  const room = (route, payload) =>
+    api("/api/rooms/" + owner.roomId + "/" + route, payload, owner);
+  const btn = (name) => tab.getByRole("button", { name, exact: true });
+  const dialog = tab.getByRole("dialog");
+  try {
+    await tab.route("**/api/**", async (route) => {
+      const req = route.request(),
+        path = new URL(req.url()).pathname,
+        headers = await req.allHeaders();
+      const response = await app.fetch(
+        new Request(req.url(), {
+          method: req.method(),
+          headers,
+          ...(req.postData() ? { body: req.postData() } : {}),
+        }),
+      );
+      const body = await response.text();
+      if (path === "/api/rooms" && req.method() === "POST" && response.ok) {
+        owner = JSON.parse(body);
+        assert.equal(
+          (
+            await room("source", {
+              id: "blue-sign",
+              title: "Blue admission sign",
+              text: "One future paid ticket costs $31.45.",
+              version: 0,
+            })
+          ).status,
+          200,
+        );
+        assert.equal(
+          (
+            await room("register", {
+              name: "Example Early Attendee",
+              ticketTier: "paid",
+              head: 1,
+              quotedPriceCents: 2500,
+              answers: {},
+            })
+          ).status,
+          200,
+        );
+      }
+      if (path.endsWith("/confirmprice")) {
+        assert.equal(response.status, 200, body);
+        responses.push({
+          key: headers["idempotency-key"],
+          proposalId: JSON.parse(body).proposalId,
+        });
+        if (responses.length === 1) {
+          await route.fulfill({
+            status: 503,
+            json: {
+              error: {
+                code: "reply_interrupted",
+                message: "The saved reply was interrupted.",
+              },
+            },
+          });
+          return;
+        }
+      }
+      await route.fulfill({
+        status: response.status,
+        headers: Object.fromEntries(response.headers),
+        body,
+      });
+    });
+    await tab.goto(base);
+    await btn("Propose change").click();
+    await btn("Live AI").click();
+    await dialog.getByLabel("Request", { exact: true }).fill(request);
+    await dialog
+      .getByLabel("Source", { exact: true })
+      .selectOption("blue-sign");
+    await dialog
+      .getByRole("button", { name: "Propose change", exact: true })
+      .click();
+    await btn("Choose a quoted ticket price").click();
+    assert.equal(await dialog.locator("blockquote").innerText(), request);
+    const propose = btn("Propose selected price");
+    const source = dialog.getByLabel("Price source");
+    await source.selectOption("@request");
+    await dialog.getByText(/no quoted USD amount/).waitFor();
+    assert.ok(await propose.isDisabled());
+    await source.selectOption("blue-sign");
+    assert.ok(await propose.isDisabled());
+    await dialog.getByRole("radio", { name: /\$31\.45/ }).check();
+    assert.equal(
+      (
+        await room("source", {
+          id: "blue-sign",
+          title: "Blue admission sign",
+          text: quote,
+          version: 1,
+        })
+      ).status,
+      200,
+    );
+    await dialog
+      .getByRole("heading", { name: "Review changed context" })
+      .waitFor();
+    assert.ok(await propose.isDisabled());
+    await btn("Use current wording").click();
+    assert.ok(await propose.isDisabled());
+    await tab.setViewportSize({ width: 390, height: 844 });
+    const radio = dialog.getByRole("radio", { name: /\$32\.74/ });
+    await radio.focus();
+    await tab.keyboard.press("Space");
+    assert.ok(await radio.isChecked());
+    assert.match(
+      await dialog.locator(".field-sample").innerText(),
+      /\$25 → proposed \$32.74/,
+    );
+    if (process.env.INTENTFORGE_CONFIRMATION_SCREEN)
+      await tab.screenshot({
+        path: process.env.INTENTFORGE_CONFIRMATION_SCREEN,
+        animations: "disabled",
+      });
+    await propose.click();
+    await dialog.getByText("The saved reply was interrupted.").waitFor();
+    assert.ok(await radio.isChecked());
+    await propose.click();
+    await dialog.getByRole("heading", { name: "Cited passages" }).waitFor();
+    assert.deepEqual(responses.length, 2);
+    assert.deepEqual(responses[1], responses[0]);
+    assert.equal(
+      await dialog.locator(".citation-list blockquote").innerText(),
+      quote,
+    );
+    const snapshot = (await room("state")).body;
+    const child = snapshot.proposals.find(
+      (p) => p.id === responses[1].proposalId,
+    );
+    assert.equal(child.mode, "structured");
+    assert.equal(
+      snapshot.proposals.find((p) => p.id === child.parentId).status,
+      "superseded",
+    );
+    assert.equal(child.request, request);
+    assert.equal(snapshot.spec.priceCents, 2500);
+    assert.equal(child.inference, undefined);
+    await tab.setViewportSize({ width: 1440, height: 900 });
+    await btn("Preview this request").click();
+    await btn("Review ticket decision replacement").click();
+    await tab
+      .getByLabel("Reason for the decision")
+      .fill("Adopt the future paid ticket quote on the blue admission sign.");
+    await btn("Review updated terms").click();
+    await btn("Approve these terms").click();
+    const accepted = tab.waitForResponse(
+      (r) =>
+        new URL(r.url()).pathname.endsWith("/apply") &&
+        r.request().method() === "POST",
+    );
+    await btn("Accept revision").click();
+    assert.equal((await accepted).status(), 200);
+    await tab.reload();
+    await tab.getByLabel("Attendee name").fill("Example Later Attendee");
+    await btn("Reserve place").click();
+    await tab.getByText(/Registered · Example Later Attendee/).waitFor();
+    const state = (await room("state")).body;
+    assert.equal(state.spec.priceCents, 3274);
+    assert.deepEqual(
+      state.registrations.map((row) => row.quotedPriceCents),
+      [2500, 3274],
+    );
+    assert.equal(reservations, 1);
+    assert.equal(calls, 0);
+  } finally {
+    await tab.context().close();
+    store.close();
+  }
+}

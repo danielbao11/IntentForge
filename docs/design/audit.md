@@ -87,3 +87,9 @@ A local Chrome 151 browser run used injected synthetic provider outputs with the
 ## Reviewing an edit that changed in another session
 
 The revised form keeps the contributor’s typed request visible when its source changes. The dialog shows the new version and quoted wording, and the editor explicitly adopts it before resubmitting. An organizer with an unsaved source edit can inspect a later version in the same dialog while retaining the draft. The final hosted check exercised both behaviors in separate browser sessions. [Proposal draft](screens/v102-proposal-conflict.png) · [Concurrent source edit](screens/v102-source-conflict.png) · [Hosted observation](../evidence/v1.0.2-room-drafts-hosted.json)
+
+## Source-linked ticket confirmation
+
+At 390 × 844, the first keyboard pass showed a tall focus outline around the small radio control. The revised outline encloses the full price and passage. The label keeps a touch target at least 44 pixels tall. The source version, quoted amount, earlier ticket price and proposal action fit within the dialog. [Reviewed mobile screenshot](screens/manual-price-confirmation-mobile.png)
+
+The browser test injects a quota refusal before any provider call. It changes the selected source during review, checks that the old selection is disabled, and selects the new price with the keyboard. It then drops the successful proposal reply, retries, accepts the decision and registers a later attendee. The SQLite authority retains both ticket quotes and one human-authored proposal for the retry. To capture the same view, set `INTENTFORGE_CONFIRMATION_SCREEN` to a PNG output path when running `npm run test:browser` after `npm run build`. [Reproduction](../../tests/browser-price-confirmation.mjs)

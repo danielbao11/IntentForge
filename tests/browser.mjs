@@ -18,6 +18,7 @@ import {
   staleFieldDiff,
 } from "./browser-review-integrity.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
+import { humanPriceUI } from "./browser-price-confirmation.mjs";
 import { interpretationUI } from "./browser-interpretation.mjs";
 import { reviewFromPhone, reviewFromRequest } from "./browser-design.mjs";
 
@@ -494,6 +495,10 @@ try {
   await interpretationUI(await page(), base);
   ok(
     "Pinned citations, read-only request sources and an editable keyboard clarification reply with zero provider calls",
+  );
+  await humanPriceUI(await page(), base);
+  ok(
+    "A quota refusal becomes a cited human proposal, survives a lost reply, and changes future tickets after explicit approval",
   );
   assert.deepEqual(errors, []);
   console.log(
