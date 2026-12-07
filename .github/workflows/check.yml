@@ -25,6 +25,12 @@ jobs:
           python3 -B eval/price-grounding/evidence.py > "$RUNNER_TEMP/price-grounding-budget.json"
           diff -u eval/price-grounding/results/audit.json "$RUNNER_TEMP/price-grounding-audit.json"
           diff -u eval/price-grounding/results/budget-audit.json "$RUNNER_TEMP/price-grounding-budget.json"
+      - name: Reproduce the reserve score, prior usage and physical reservations
+        run: |
+          python3 -B eval/price-grounding-reserve/audit.py > "$RUNNER_TEMP/reserve-grades.json"
+          python3 -B eval/price-grounding-reserve/audit-budget.py > "$RUNNER_TEMP/reserve-budget.json"
+          diff -u eval/price-grounding-reserve/results/audit.json "$RUNNER_TEMP/reserve-grades.json"
+          diff -u eval/price-grounding-reserve/results/budget-audit.json "$RUNNER_TEMP/reserve-budget.json"
       - run: python3 -B eval/price-grounding-metamorphic/audit.py
       - run: npm run test:worker
         env:

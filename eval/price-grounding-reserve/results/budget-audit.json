@@ -1,0 +1,45 @@
+{
+  "requestsScheduled": 48,
+  "receipts": 48,
+  "physicalDebits": 48,
+  "separateReservations": 48,
+  "unresolvedSlots": 0,
+  "receiptsSha256": "68c288ed490999449a4628a0ddfb2e8614b685e8e82b4e4b964ccb0538673ea1",
+  "estimatedNeuronsForStudy": 849,
+  "highestReservedProjection": 5360,
+  "accountBudgetCeiling": 9700,
+  "endingEstimatedAccountProjection": 3174,
+  "checkpoints": [
+    {
+      "checkpoint": 1,
+      "physicalDebits": 12,
+      "worstCaseReserved": 4725,
+      "endingEstimatedNeurons": 2536
+    },
+    {
+      "checkpoint": 2,
+      "physicalDebits": 12,
+      "worstCaseReserved": 4936,
+      "endingEstimatedNeurons": 2743
+    },
+    {
+      "checkpoint": 3,
+      "physicalDebits": 12,
+      "worstCaseReserved": 5143,
+      "endingEstimatedNeurons": 2960
+    },
+    {
+      "checkpoint": 4,
+      "physicalDebits": 12,
+      "worstCaseReserved": 5360,
+      "endingEstimatedNeurons": 3174
+    }
+  ],
+  "priorAccounting": {
+    "knownResearchAttempts": 120,
+    "knownPublicAttempts": 1,
+    "priorTokenEstimate": 2125,
+    "priorWorstCaseAllowance": 200,
+    "startingAccountProjection": 2325
+  }
+}

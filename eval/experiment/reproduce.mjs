@@ -343,6 +343,97 @@ assert.deepEqual(
   read(grounding("diagnosis.json")),
 );
 
+const reservePricing = (name) =>
+  join(repo, "eval/price-grounding-reserve/results", name);
+const reservePricingRun = read(reservePricing("run.json"));
+assert.equal(
+  sha(reservePricing("receipts.ndjson")),
+  "68c288ed490999449a4628a0ddfb2e8614b685e8e82b4e4b964ccb0538673ea1",
+  "price-grounding-reserve receipts changed",
+);
+assert.equal(
+  sha(reservePricing("run.json")),
+  "0a23c3ed7f42c5c7cf9a03a0c341f203a5c4daa65e94a36ee666fe3b08e6c79c",
+  "price-grounding-reserve metadata changed",
+);
+for (const path of Object.keys(reservePricingRun.sourceHashes).filter(
+  (p) =>
+    p.startsWith("eval/price-grounding-reserve/") ||
+    p.startsWith("eval/matched-pricing/"),
+)) {
+  assert.equal(
+    sha(join(repo, path)),
+    reservePricingRun.sourceHashes[path],
+    path,
+  );
+}
+run(
+  "eval/price-grounding-reserve/score.mjs",
+  [reservePricing("receipts.ndjson"), reservePricing("run.json")],
+  "price-grounding-reserve-score.json",
+);
+const reservePricingScores = read(file("price-grounding-reserve-score.json"));
+
+const reserveControlStatus = read(reservePricing("collection-status.json"));
+assert.equal(
+  reserveControlStatus.scheduledRequests,
+  reservePricingRun.schedule.length,
+);
+assert.equal(
+  reserveControlStatus.physicalCalls,
+  reservePricingScores.modelCalls.physical,
+);
+assert.equal(
+  reserveControlStatus.assessedPairs,
+  reservePricingScores.paired.completePairs,
+);
+assert.equal(
+  reserveControlStatus.exactScore,
+  reservePricingScores.arms.candidate.exact,
+);
+assert.equal(
+  reserveControlStatus.sourceScore,
+  reservePricingScores.arms.candidate.groundedExactProposals,
+);
+run("eval/price-expansion/adjacent.mjs", ["--v16"], "v16-adjacent.json");
+assert.deepEqual(
+  read(file("v16-adjacent.json")),
+  read(reservePricing("adjacent.json")),
+);
+run(
+  "eval/price-grounding-metamorphic/run.mjs",
+  ["--v16"],
+  "v16-metamorphic.json",
+);
+const { cases: reserveMetamorphCases, ...reserveMetamorphicSummary } = read(
+  file("v16-metamorphic.json"),
+);
+assert.equal(reserveMetamorphCases.length, 156);
+assert.deepEqual(
+  reserveMetamorphicSummary,
+  read(reservePricing("metamorphic-summary.json")),
+);
+
+assert.deepEqual(reservePricingScores, read(reservePricing("scores.json")));
+run(
+  "eval/pricing/diagnose.mjs",
+  ["price-grounding-reserve"],
+  "price-grounding-reserve-diagnosis.json",
+);
+assert.deepEqual(
+  read(file("price-grounding-reserve-diagnosis.json")),
+  read(reservePricing("diagnosis.json")),
+);
+run(
+  "eval/price-grounding-reserve/regression.mjs",
+  [],
+  "price-grounding-reserve-regression.json",
+);
+assert.deepEqual(
+  read(file("price-grounding-reserve-regression.json")),
+  read(reservePricing("regression.json")),
+);
+
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -429,6 +520,7 @@ const provenance = {
   pricingReceiptSha256: sha(pricing("receipts.ndjson")),
   priceConfirmationReceiptSha256: sha(confirmation("receipts.ndjson")),
   priceExpansionReceiptsSha256: sha(expansion("receipts.ndjson")),
+  reservePricingReceiptsSha256: sha(reservePricing("receipts.ndjson")),
   groundingReceiptsSha256: sha(grounding("receipts.ndjson")),
   priceMetamorphsManifestSha256: sha(metamorphs("manifest.json")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
@@ -515,4 +607,11 @@ console.log(
   groundingScores.arms.candidate.groundedExactProposals,
   "of",
   groundingScores.arms.candidate.requestedProposals,
+);
+console.log(
+  "price-grounding-reserve exact, cited prices (previous, candidate):",
+  reservePricingScores.arms.previous.groundedExactProposals,
+  reservePricingScores.arms.candidate.groundedExactProposals,
+  "of",
+  reservePricingScores.arms.candidate.requestedProposals,
 );
