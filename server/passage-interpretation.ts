@@ -276,7 +276,7 @@ export function passageOutput(
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
-  protocol: 9 | 10 | 11 | 12 | 13 | 14 | 15 = 9,
+  protocol: 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 = 9,
   priceReading?: TicketIntent,
   sourceTitles?: ReadonlyMap<string, string>,
 ): Output {

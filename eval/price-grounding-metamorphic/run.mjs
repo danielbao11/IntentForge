@@ -12,17 +12,20 @@ import { interpret, validateOutput } from "../../server/ai.ts";
 
 const args = process.argv.slice(2);
 assert(
-  args.length === 0 || (args.length === 2 && args[0] === "--control-checkout"),
+  args.length === 0 ||
+    (args.length === 1 && args[0] === "--v16") ||
+    (args.length === 2 && args[0] === "--control-checkout"),
 );
-const control = args.length
-  ? (await import(pathToFileURL(resolve(args[1], "server/ai.ts")).href))
-      .interpret
-  : interpret;
+const control =
+  args[0] === "--control-checkout"
+    ? (await import(pathToFileURL(resolve(args[1], "server/ai.ts")).href))
+        .interpret
+    : interpret;
 const { room, freshContext, revisions } = defineProtocol(
   manifest,
   "price-metamorphs",
-  14,
-  15,
+  args[0] === "--v16" ? 15 : 14,
+  args[0] === "--v16" ? 16 : 15,
 );
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 

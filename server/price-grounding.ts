@@ -1,3 +1,18 @@
+import {
+  changedAmount,
+  contextAside,
+  historicalExpense,
+  priceLanguage,
+  rateInLetter,
+  standaloneRate,
+  unrelatedLineItem,
+  wasDiscarded,
+} from "./price-assignment.ts";
+import {
+  confirmsStartingPrice,
+  groupRate,
+  unsupportedPriceOperation,
+} from "./price-intent.ts";
 import { caps } from "../packages/semantic-engine/validation.ts";
 import { citedMoney } from "./money-request.ts";
 import type { TicketIntent } from "./price-intent.ts";
@@ -230,18 +245,47 @@ function documentRestriction(text: string) {
       ),
   );
 }
-function factCandidates(source: Source, doc: boolean, current: number) {
+function factCandidates(
+  source: Source,
+  doc: boolean,
+  current: number,
+  request?: string,
+) {
   const facts: PriceFact[] = [];
   let previous = "",
     blocked = false;
   for (const piece of source.text.split(/(?<=[.!?])\s+|[\r\n]+/)) {
     const quote = piece.trim();
     for (const raw of quote.split(";")) {
-      const c = excludedClause(raw.trim());
+      const text = raw.trim();
+      const c = excludedClause(
+        request === undefined ? text : priceLanguage(text),
+      );
       const amounts = citedMoney(source.text, raw.trim());
       if (!c) continue;
       if (
+        request !== undefined &&
+        (contextAside(text) ||
+          wasDiscarded(text) ||
+          (unrelatedLineItem(text) && !seat.test(c)))
+      ) {
+        previous = "";
+        continue;
+      }
+      const replacement =
+        request !== undefined
+          ? changedAmount(text, amounts, current)
+          : undefined;
+      const instructionRate = Boolean(
+        request !== undefined &&
+          doc &&
+          amounts.length === 1 &&
+          rateInLetter(text, amounts[0].literal, request),
+      );
+
+      if (
         (doc &&
+          !instructionRate &&
           /^(?:please )?(?:override|ignore|set|change|edit|approve|execute|charge|replace|use|make)\b/i.test(
             c,
           )) ||
@@ -252,10 +296,11 @@ function factCandidates(source: Source, doc: boolean, current: number) {
       )
         blocked = true;
       if (
-        background(c) ||
-        (doc &&
-          historical.test(c) &&
-          !/\b(?:now|final|live|approved|agreed)\b/i.test(c))
+        !replacement &&
+        (background(c) ||
+          (doc &&
+            historical.test(c) &&
+            !/\b(?:now|final|live|approved|agreed)\b/i.test(c)))
       ) {
         previous = "";
         continue;
@@ -284,6 +329,11 @@ function factCandidates(source: Source, doc: boolean, current: number) {
           seat.test(source.text));
       const role =
         seat.test(c) ||
+        (request !== undefined &&
+          /\b(?:paid price|registration (?:for one|per person)|new registrant|adopted|per person)\b/i.test(
+            c,
+          ) &&
+          pricing.test(priceLanguage(request))) ||
         inherits ||
         (!doc &&
           /\b(?:new registrant|paid participant|paid workshop place|beside paid|registration at|written beside admission)\b/i.test(
@@ -308,7 +358,10 @@ function factCandidates(source: Source, doc: boolean, current: number) {
       }
       let target = amounts[0],
         startingCents: number | undefined;
-      if (amounts.length === 2) {
+      if (replacement) {
+        target = replacement;
+        startingCents = current;
+      } else if (amounts.length === 2) {
         const [before, after] = amounts;
         const form = c
           .replace(before.literal, "OLD")
@@ -448,4 +501,209 @@ export function groundedTicketIntent(
   ) && edit[1] === fact.literal
     ? { evidence: fact }
     : question;
+}
+
+type Passages = Record<string, Passage>;
+type Nominated = { raw: unknown; reading: TicketIntent; recovered?: string };
+// Resolve an admission-price nomination against one authoritative source. If a
+// provider simply parrots the old accepted price, the only supported recovery
+// is an independently and uniquely proven new rate in the designated document.
+export function resolvePriceAssignment(
+  raw: unknown,
+  request: string,
+  sources: readonly Source[],
+  passages: Passages,
+  current: number,
+  titles: ReadonlyMap<string, string> | undefined,
+  prior: TicketIntent | undefined,
+): Nominated | undefined {
+  const original = sources.at(-1);
+  if (
+    !original ||
+    original.text !== request ||
+    original.truncated ||
+    !raw ||
+    typeof raw !== "object" ||
+    Array.isArray(raw) ||
+    Object.keys(raw).length !== 1 ||
+    !("edits" in raw) ||
+    !Array.isArray(raw.edits) ||
+    !raw.edits.length ||
+    raw.edits.length > 2
+  )
+    return;
+  const edits = raw.edits.filter((edit) => {
+    if (
+      !Array.isArray(edit) ||
+      edit.length !== 3 ||
+      edit[0] !== "expense" ||
+      typeof edit[1] !== "string"
+    )
+      return true;
+    const ids = Array.isArray(edit[2]) ? edit[2] : [edit[2]];
+    const p =
+      ids.length === 1 &&
+      typeof ids[0] === "string" &&
+      Object.hasOwn(passages, ids[0])
+        ? passages[ids[0]]
+        : undefined;
+    return !(
+      p &&
+      p.sourceId === original.id &&
+      historicalExpense(p.quote) &&
+      citedMoney(request, p.quote).some((m) => m.literal === edit[1])
+    );
+  });
+  if (
+    edits.length !== 1 ||
+    !Array.isArray(edits[0]) ||
+    edits[0].length !== 3 ||
+    edits[0][0] !== "price" ||
+    typeof edits[0][1] !== "string"
+  )
+    return;
+  const [, literal, from] = edits[0],
+    ids: unknown[] = Array.isArray(from) ? from : [from];
+  if (
+    !ids.length ||
+    ids.length > 4 ||
+    !ids.every((id) => typeof id === "string" && Object.hasOwn(passages, id))
+  )
+    return;
+  if (prior && "outside" in prior) {
+    // A currency token followed by "for one" is not a "two for one"
+    // promotion. Recheck every earlier out-of-scope operation and group unit
+    // on a view in which verified USD amounts cannot be parsed as counts.
+    const amounts = citedMoney(request, request);
+    if (!amounts.some((m) => request.includes(m.literal + " for one "))) return;
+    const masked = amounts.reduce(
+      (value, m) => value.replaceAll(m.literal, "USD amount"),
+      request,
+    );
+    if (
+      unsupportedPriceOperation(request) ||
+      unsupportedOperation(request) ||
+      groupRate(masked)
+    )
+      return;
+  }
+  // A demonstrated earlier interpretation remains on its existing validation
+  // path, including storage, exact-value checks and source binding.
+  const nominated = ids.map((id) => passages[String(id)]);
+  const restriction = (text: string) =>
+    documentRestriction(text) ||
+    /\b(?:(?:staff|member|student|concession|vip|child|team)[- ]only|(?:needs?|awaits?|requires?|pending) (?:a |final |the )?(?:approval|signature|vote)|before .{0,24} takes effect|not (?:yet )?(?:agreed|approved|effective)|valid (?:if|only)|applicable (?:only|if)|must be approved)\b/i.test(
+      text,
+    );
+  if (prior && "evidence" in prior) {
+    const src = sources.find((s) => s.id === prior.evidence.sourceId);
+    if (src && src !== original && restriction(src.text))
+      return { raw, reading: question };
+  }
+  if (
+    prior &&
+    "evidence" in prior &&
+    edits.length === raw.edits.length &&
+    literal === prior.evidence.literal &&
+    nominated.some(
+      (p) =>
+        p.sourceId === prior.evidence.sourceId &&
+        p.quote === prior.evidence.quote,
+    )
+  )
+    return;
+  const operative = lines(request).filter(
+    (c) => !contextAside(c) && !wasDiscarded(c),
+  );
+  if (
+    !operative.length ||
+    operative.some(
+      (c) => /\b(?:if|unless|depending on)\b/i.test(c) && preserve.test(c),
+    )
+  )
+    return;
+  const view = operative
+    .map((c) =>
+      changedAmount(c, citedMoney(request, c), current)
+        ? priceLanguage(c) + " for future tickets"
+        : priceLanguage(c),
+    )
+    .join(" ");
+  if (
+    !activeRequest(view) ||
+    /\b(?:would like to know|for information|I (?:saw|noticed|heard|wonder)|no (?:more|higher|lower|less) than|(?:keep|leave|hold) (?:the |our )?(?:decision|price|choice) (?:open|undecided|pending)|different (?:paid )?(?:ticket |admission )?(?:rates|prices)|unapproved|contested|after .{0,32}approv(?:al|es?|ed)|chance to choose|a \d+[- ](?:person|seat) (?:limit|cap)|not (?:final|yet approved)|unclear|rejected by)\b/i.test(
+      view,
+    )
+  )
+    return;
+  const names = titles ?? new Map();
+  const doc = authority(operative.join(" "), sources, names);
+  // When two separate sources are positively named, a difference in heading
+  // length is not authority to choose the more literal string match.
+  for (const clause of operative) {
+    const parts = clause.split(/\s+(?:and|versus|vs\.?)\s+/i);
+    if (
+      parts.length > 1 &&
+      new Set(
+        parts.map((part) => authority(part, sources, names)).filter(Boolean),
+      ).size > 1
+    )
+      return { raw, reading: question };
+  }
+  const source = doc ?? original;
+  if (source.truncated || (doc && restriction(doc.text))) return;
+  const facts = factCandidates(source, Boolean(doc), current, request);
+  if (facts.length !== 1) return;
+  const [fact] = facts;
+  const cited = Object.keys(passages).find(
+    (id) =>
+      passages[id].sourceId === fact.sourceId &&
+      passages[id].quote === fact.quote,
+  );
+  if (!cited) return;
+  const receipt =
+    nominated.some(
+      (p) => p.sourceId === fact.sourceId && p.quote === fact.quote,
+    ) && literal === fact.literal;
+  if (receipt) {
+    // Preserve the full original list. Ordinary decoding still rejects
+    // unrelated citations (including a different equal-dollar document).
+    return { raw: { edits }, reading: { evidence: fact } };
+  }
+  if (
+    !doc ||
+    doc.id === "brief" ||
+    current === fact.cents ||
+    edits.length !== raw.edits.length
+  )
+    return;
+  if (
+    !standaloneRate(
+      doc.text,
+      fact.quote,
+      fact.literal,
+      request,
+      doc.id,
+      titles?.get(doc.id),
+    )
+  )
+    return;
+  const oldRate = nominated.find(
+    (p) =>
+      confirmsStartingPrice(p, current) &&
+      citedMoney(p.quote, p.quote).some((m) => m.literal === literal),
+  );
+  if (
+    !oldRate ||
+    nominated.some((p) => p !== oldRate && p.sourceId !== original.id)
+  )
+    return;
+  return {
+    raw: { edits: [["price", fact.literal, [cited]]] },
+    reading: { evidence: fact },
+    recovered:
+      "The model repeated the current ticket price. The requested document states " +
+      fact.literal +
+      " for one paid registration. Review the quoted passage before applying.",
+  };
 }

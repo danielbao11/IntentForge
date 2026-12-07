@@ -164,7 +164,7 @@ function requestsChange(text: string) {
     )
   );
 }
-function unsupported(text: string) {
+export function unsupportedPriceOperation(text: string) {
   const financial =
     /\b(?:refund\w*|reimburse\w*|debit\w*|subscription|subscriptions|installments?|deposits?|coupon\w*|promo(?:tional)? codes?|discount codes?|payment cards?|credit cards?|auction|bids?|bidding|automati(?:c|cally)|recurr(?:ing|ence)|sliding scale|pay.what.you.want)\b/i;
   const billing =
@@ -198,7 +198,7 @@ function unsupported(text: string) {
 }
 // A group price cannot be applied as the absolute per-registration rate. This
 // unit can be stated in a separate sentence or in the cited rate sheet.
-function groupRate(text: string) {
+export function groupRate(text: string) {
   return /\b(?:per|for (?:a|each|one)|a|each) (?:pair|couple|family|group|bundle|package)\b|\b(?:pair|family|group|bundle|package) (?:rate|price|ticket|fee)s?\b|\b(?:price|rate|fee|admission|ticket|charge|amount|total)\b[^.!?;]{0,65}\bfor (?:both|two|three|four|five|six|ten|[2-9]\d*|[1-9]\d+) (?:people|persons?|attendees?|guests?|seats?|tickets?|registrations?|participants?|adults?|children)\b|\b(?:two|three|four|\d+)[ -]for[ -](?:one|two|\d+)\b/i.test(
     text,
   );
@@ -518,7 +518,7 @@ export function reviewPriceIntent(
   )
     return;
   if (
-    unsupported(request) ||
+    unsupportedPriceOperation(request) ||
     (expanded && parts(request).some((c) => !past(c.text) && groupRate(c.text)))
   )
     return {
