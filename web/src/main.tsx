@@ -38,6 +38,7 @@ type Sheet = {
   id?: string;
   version?: number;
   reply?: string;
+  priceRecovery?: boolean;
 } | null;
 type Surface = "app" | "requests" | "review";
 type Props = {
@@ -676,6 +677,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               done={done}
               parent={chosen}
               reply={sheet.reply}
+              priceRecovery={sheet.priceRecovery}
             />
           )}
           {sheet.kind === "thread" && chosen && (
@@ -695,7 +697,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 p={chosen}
                 preview={(id) => preview({ proposalIds: [id] })}
                 source={(id) => source(id, chosen.sourceVersions[id])}
-                revise={(reply) => open({ kind: "new", id: chosen.id, reply })}
+                revise={(reply, priceRecovery) =>
+                  open({ kind: "new", id: chosen.id, reply, priceRecovery })
+                }
                 done={done}
               />
             </>

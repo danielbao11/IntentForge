@@ -14,6 +14,8 @@ import {
 } from "./model.ts";
 import { prepare, type ReviewSelection } from "./review.ts";
 
+import { quotedPriceChoices } from "../packages/semantic-engine/quoted-usd.ts";
+
 export type Body = Record<string, unknown>;
 export function keys(b: Body, allowed: string[]) {
   demand(
@@ -270,6 +272,106 @@ export function command(
       });
       return { registration: row };
     }
+    case "confirmprice": {
+      keys(b, [
+        "request",
+        "parentId",
+        "sourceIds",
+        "sourceId",
+        "quote",
+        "literal",
+        "baseHead",
+        "sourceVersions",
+      ]);
+      const parent =
+        b.parentId === undefined ? undefined : lookup(s, b.parentId);
+      if (parent) mayRevise(s, actor, parent);
+      const request = txt(b.request, "Original request", 800);
+      demand(
+        !parent || request === parent.request,
+        409,
+        "original_request_changed",
+        "This confirmation must preserve the original request.",
+      );
+      const linked = strings(b.sourceIds, 6);
+      demand(
+        linked.length &&
+          linked.every((id) => !id.startsWith("request-")) &&
+          (!parent ||
+            parent.sourceIds.every(
+              (id) => id.startsWith("request-") || linked.includes(id),
+            )),
+        422,
+        "source_missing",
+        "Keep the documents linked to the original request.",
+      );
+      demand(
+        Number.isSafeInteger(b.baseHead) &&
+          b.sourceVersions &&
+          typeof b.sourceVersions === "object",
+        422,
+        "missing_context",
+        "Choose a price from the reviewed workshop and source versions.",
+      );
+      checkDraftContext(s, b, linked);
+      const evidence =
+        b.sourceId === "@request"
+          ? { text: request }
+          : s.sources.find(
+              (doc) => doc.id === b.sourceId && linked.includes(doc.id),
+            );
+      const selected =
+        evidence &&
+        quotedPriceChoices(evidence.text).find(
+          (option) => option.quote === b.quote && option.literal === b.literal,
+        );
+      demand(
+        selected,
+        422,
+        "unquoted_price",
+        "Select a complete USD amount and passage from the reviewed source.",
+      );
+      const pinned = parent?.sourceIds
+        .map((id) => s.sources.find((doc) => doc.id === id))
+        .find((doc) => doc?.id.startsWith("request-") && doc.text === request);
+      const original =
+        pinned ?? source("request-" + id(), 1, "Original request", request);
+      if (!pinned) {
+        s.sources.push(original);
+        s.sourceHistory.push(original);
+      }
+      const p = newProposal(s, actor, {
+        request,
+        ops: [{ op: "set", target: "priceCents", value: selected.cents }],
+        sourceIds: [...linked, original.id],
+        ...(parent ? { parentId: parent.id } : {}),
+        anchors: [
+          {
+            sourceId:
+              b.sourceId === "@request" ? original.id : String(b.sourceId),
+            quote: selected.quote,
+          },
+        ],
+        priceConfirmation: {
+          literal: selected.literal,
+          previousCents: s.spec.priceCents,
+        },
+        interpretation:
+          actor.name +
+          " selected " +
+          selected.literal +
+          " from the cited passage for one future paid ticket.",
+      });
+      prepare(s, { proposalIds: [p.id] });
+      activateRevision(s, p);
+      emit(store, s, "proposal.created", {
+        proposalId: p.id,
+        author: actor,
+        mode: p.mode,
+        parentId: parent?.id ?? null,
+      });
+      return { proposalId: p.id };
+    }
     case "propose": {
       keys(b, [
         "request",
@@ -357,6 +459,12 @@ export function command(
         422,
         "clarification_needed",
         "Submit a clarified proposal with specific changes.",
+      );
+      demand(
+        !old.priceConfirmation,
+        409,
+        "price_review_required",
+        "Choose the cited price again against the current workshop and sources.",
       );
       if (old.mode === "live")
         demand(

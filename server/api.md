@@ -21,6 +21,7 @@ A browser generates a 32-byte random, unpadded base64url `bootstrapKey` and save
 | POST | JSON fields and effect |
 | --- | --- |
 | propose | request, ops, optional sourceIds, parentId, baseHead and sourceVersions. The server assigns authorship. Presets experience, clarify and unsupported provide labeled curated requests. |
+| confirmprice | An editor or organizer selects a USD literal and complete passage from an immutable original request or versioned source. Creates one structured price proposal for review. |
 | interpret | request, optional sourceIds, parentId, baseHead and sourceVersions. Freezes the current context and stores an attributed draft. A verified provider binding is required. |
 | refresh | proposalId. The requester or organizer carries existing operations forward as a new structured version bound to current evidence. Changed live source versions require an explicitly revised request. |
 | comment | proposalId, kind and text. Kinds are comment, question, objection and resolution. |
@@ -55,6 +56,8 @@ A snapshot contains the current accepted spec and every revision. The ordered ro
 Local clients read ordered events over HTTP. The Worker additionally supports a receive-only hibernating WebSocket on the socket endpoint. The requested protocols are intentforge-v1 and a session-prefixed bearer capability, sent through a protocol header. Only intentforge-v1 is echoed. Notifications carry the latest sequence, and reconnect uses the durable event route. Revoking a connected session sends a terminal session.ended notification without room data and closes the socket. The client clears the cached workshop on the notification. Expired sockets also close. The token never enters a query string.
 
 ## Errors and recovery
+
+A manual price selection works even when inference is unavailable or out of quota. Send the original `request`, linked `sourceIds`, selected `sourceId`, verbatim `quote` and `literal`, and the reviewed `baseHead` and `sourceVersions`. Use `@request` to select the original request. When revising a request, include its `parentId`. The room checks the full quote and USD amount against its own source text and records the actor, original request, source versions, prior accepted price, and typed edit. The action neither reserves inference nor changes ticket terms. The organizer reviews the proposal and explicitly replaces the prior ticket decision to accept it. If a cited source or workshop revision changes, open the current evidence and choose the amount again.
 
 Errors return an object with error.code and error.message. A stale_evidence conflict means the exact reviewed state changed. Reopen the preview. A stale_proposal or stale_source conflict requires an explicit refresh. A terms_changed conflict requires reviewing the attendee's form and quote again. A disconnected client retries its original request key. A 410 room_expired response offers a fresh example. Expect permission_denied for read-only sessions and a 422 validation error for malformed operations and incompatible allocations.
 

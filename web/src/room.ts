@@ -113,10 +113,12 @@ function readSession(): Session | null {
 export class RoomError extends Error {
   readonly code: string;
   readonly status: number;
-  constructor(message: string, code: string, status = 0) {
+  readonly proposalId?: string;
+  constructor(message: string, code: string, status = 0, proposalId?: string) {
     super(message);
     this.code = code;
     this.status = status;
+    this.proposalId = proposalId;
   }
 }
 async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
@@ -133,11 +135,13 @@ async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
   if (!response.ok || body === null) {
     const problem = body as {
       error?: { message?: string; code?: string };
+      proposalId?: string;
     } | null;
     throw new RoomError(
       problem?.error?.message || "The room service is unavailable.",
       problem?.error?.code || "disconnected",
       response.status,
+      typeof problem?.proposalId === "string" ? problem.proposalId : undefined,
     );
   }
   return body as T;
@@ -495,6 +499,13 @@ export function useRoom() {
           e.status < 500
         )
           finishAttempt();
+        if (e instanceof RoomError && e.proposalId) {
+          try {
+            await read(current);
+          } catch (r) {
+            if (current === sessionRef.current) setIssue(r as RoomError);
+          }
+        }
         throw e;
       }
       finishAttempt();

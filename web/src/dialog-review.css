@@ -100,3 +100,45 @@
   color: var(--muted);
   font-weight: 400;
 }
+.price-options {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.price-options legend {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.price-options label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+  min-block-size: 44px;
+  padding: 0.65rem 0.4rem;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.price-options label > span {
+  display: grid;
+  gap: 0.2rem;
+}
+.price-options strong {
+  font-variant-numeric: tabular-nums;
+}
+.citation-confirmation blockquote {
+  margin-inline: 0;
+}
+.dialog .price-options input[type="radio"] {
+  min-block-size: 0;
+  margin: 0.22rem 0 0;
+  accent-color: var(--primary);
+}
+.price-options label:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.price-options input:focus-visible {
+  outline: none;
+}

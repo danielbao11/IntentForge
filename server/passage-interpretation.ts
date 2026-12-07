@@ -1,3 +1,9 @@
+import {
+  unsupportedFormChange,
+  fieldEnvelope,
+  listedOptionsMatch,
+  lookupSource,
+} from "./workshop-fields.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
 import type { Output } from "./ai.ts";
 import { citedMoney } from "./money-request.ts";
@@ -270,8 +276,9 @@ export function passageOutput(
   passages: Record<string, Passage>,
   request: string,
   sources: readonly Source[],
-  protocol: 9 | 10 | 11 | 12 | 13 | 14 = 9,
+  protocol: 9 | 10 | 11 | 12 | 13 | 14 | 15 = 9,
   priceReading?: TicketIntent,
+  sourceTitles?: ReadonlyMap<string, string>,
 ): Output {
   const refined = protocol >= 10;
   check(
@@ -288,7 +295,8 @@ export function passageOutput(
         Array.isArray(raw.edits) &&
         raw.edits.length >= 1 &&
         raw.edits.length <= 4)) &&
-    requestsExistingControlEdit(request)
+    (requestsExistingControlEdit(request) ||
+      (protocol >= 15 && unsupportedFormChange(request)))
   ) {
     return {
       kind: "unsupported",
@@ -376,6 +384,9 @@ export function passageOutput(
     };
   const ops: Op[] = [];
   const refs = new Map<string, { sourceId: string; quote: string }>();
+  const doc =
+    protocol >= 15 ? lookupSource(request, sources, sourceTitles) : undefined;
+  const establishedLookup = lookup.test(request);
   for (const item of edits) {
     // A field envelope may hold the entire tagged edit, including its source
     // reference. Unwrap exactly one known constructor; validate every member.
@@ -394,6 +405,24 @@ export function passageOutput(
       "An edit needs a target, copied value and passage ID.",
     );
     let [target, value, from] = edit;
+    const envelope =
+      protocol >= 15 && (target === "fields" || target === "field")
+        ? fieldEnvelope(value, request)
+        : undefined;
+    if (
+      protocol >= 15 &&
+      (target === "fields" || target === "field") &&
+      typeof value === "string"
+    ) {
+      check(
+        envelope,
+        "Provide one optional dropdown with a label and its complete list of choices.",
+      );
+    }
+    if (envelope) {
+      target = "dropdown";
+      value = envelope;
+    }
     // Some providers wrap the already explicit dropdown in a field envelope.
     // Decode only this lossless tuple; all values still undergo normal validation.
     if (
@@ -473,6 +502,9 @@ export function passageOutput(
       refs.set(cited, { sourceId: evidence.sourceId, quote: evidence.quote });
       continue;
     }
+    const mayLookup =
+      establishedLookup ||
+      (Boolean(doc) && ["expense", "title", "dropdown"].includes(target));
     if (refined) {
       const quotes = ids.map((id) => passages[id].quote);
       if (target === "capacity" || target === "freePlaces")
@@ -488,7 +520,7 @@ export function passageOutput(
         scalarSetting &&
         literal &&
         !quotes.some((quote) => includesLiteral(quote, literal)) &&
-        !lookup.test(request) &&
+        !mayLookup &&
         !includesLiteral(request, literal)
       )
         return askForValue(target);
@@ -497,7 +529,25 @@ export function passageOutput(
       // instruction and only when exactly one other source supplies the value.
       const original = sources.at(-1);
       if (
-        lookup.test(request) &&
+        doc &&
+        target === "dropdown" &&
+        Array.isArray(value) &&
+        original &&
+        ids.every((id) => [original.id, doc.id].includes(passages[id].sourceId))
+      ) {
+        const selected = ids.filter((id) => passages[id].sourceId === doc.id);
+        if (
+          selected.length &&
+          value.every(
+            (v) =>
+              typeof v === "string" &&
+              selected.some((id) => includesLiteral(passages[id].quote, v)),
+          )
+        )
+          ids = selected;
+      }
+      if (
+        mayLookup &&
         original?.text === request &&
         literal &&
         !includesLiteral(request, literal)
@@ -516,6 +566,26 @@ export function passageOutput(
     }
     const evidence = ids.map((id) => passages[id]);
     const first = evidence[0];
+    if (doc && !establishedLookup && target === "title") {
+      const titles = doc.text.split(/(?<=[.!?])\s+|[;\n]+/).flatMap((piece) => {
+        const match = /^(?:public|workshop|event) title:\s*(.+?)[.!]?$/i.exec(
+          piece.trim(),
+        );
+        return match ? [match[1]] : [];
+      });
+      if (
+        titles.length !== 1 ||
+        titles[0] !== value ||
+        !/^(?:please )?use the (?:public|workshop|event) title (?:printed |listed )?(?:in|on|from) (?:the |our )?[\w -]+ as (?:the |our )?(?:workshop|event) (?:name|title)[.!]?$/i.test(
+          request,
+        )
+      )
+        return {
+          kind: "clarification",
+          question: "Which published title should the workshop use?",
+          choices: [],
+        };
+    }
     check(
       evidence.every(
         (p, i) =>
@@ -535,9 +605,8 @@ export function passageOutput(
           )),
     );
     if (
-      named.length &&
-      lookup.test(request) &&
-      !named.some((s) => s.id === first.sourceId)
+      (doc && first.sourceId !== doc.id) ||
+      (named.length && mayLookup && !named.some((s) => s.id === first.sourceId))
     )
       return {
         kind: "clarification",
@@ -553,7 +622,7 @@ export function passageOutput(
       "Copy complete text values from the source.",
     );
     if (
-      !lookup.test(request) &&
+      !mayLookup &&
       !literals.every((part) => includesLiteral(request, part))
     ) {
       return {
@@ -575,6 +644,11 @@ export function passageOutput(
       );
       const [label, ...options] = literals;
       const quoted = evidence.map((p) => p.quote).join(" ");
+      if (envelope || (doc && protocol >= 15))
+        check(
+          listedOptionsMatch(quoted, options),
+          "Copy every listed option in its original order.",
+        );
       let offset = 0;
       for (const option of options) {
         const position = quoted.indexOf(option, offset);

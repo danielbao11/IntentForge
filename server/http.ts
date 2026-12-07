@@ -788,6 +788,7 @@ export function createApp(store: Store, options: Options = {}) {
           "interpret",
           "register",
           "propose",
+          "confirmprice",
           "refresh",
           "comment",
           "reject",

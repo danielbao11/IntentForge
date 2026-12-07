@@ -10,6 +10,7 @@ import {
   term,
 } from "./types";
 import { Icon, Notice, Status } from "./ui";
+import { PriceConfirmation } from "./PriceConfirmation";
 import { RoomError } from "./room";
 import "./dialog-review.css";
 export type Send = <T>(path: string, data: object) => Promise<T>;
@@ -31,6 +32,7 @@ function useFormAction() {
   return {
     error: failure?.message || "",
     code: failure instanceof RoomError ? failure.code : "",
+    proposalId: failure instanceof RoomError ? failure.proposalId : undefined,
     working,
     run,
     clearError: () => setFailure(null),
@@ -49,13 +51,17 @@ export function Propose({
   done,
   parent,
   reply,
+  priceRecovery,
 }: {
   room: Room;
   send: Send;
   done: (id: string) => void;
   parent?: Proposal;
   reply?: string;
+  priceRecovery?: boolean;
 }) {
+  const [choosingPrice, setChoosingPrice] = useState(!!priceRecovery);
+  const [recoveryId, setRecoveryId] = useState<string>();
   const [reviewed, setReviewed] = useState(() => draftContext(room));
   const sourceLabel = useId();
   const valueHint = useId();
@@ -106,7 +112,14 @@ export function Propose({
   const changed = relevant.filter((s) => reviewed.versions[s.id] !== s.version);
   const headChanged = room.head !== reviewed.head;
   const needsReview = headChanged || changed.length > 0;
-  const { error, code, run, working, clearError } = useFormAction();
+  const {
+    error,
+    code,
+    proposalId: failedId,
+    run,
+    working,
+    clearError,
+  } = useFormAction();
   const outOfQuota = mode === "live" && code === "quota_exhausted";
   const switchMode = (next: string) => {
     if (working || next === mode) return;
@@ -178,10 +191,41 @@ export function Propose({
               ".",
         };
       }
-      const result = await send<{ proposalId: string }>(route, payload);
-      done(result.proposalId);
+      if (mode !== "live" && recoveryId) payload.parentId = recoveryId;
+      try {
+        const result = await send<{ proposalId: string }>(route, payload);
+        done(result.proposalId);
+      } catch (e) {
+        if (e instanceof RoomError && e.proposalId) setRecoveryId(e.proposalId);
+        throw e;
+      }
     });
   };
+  if (choosingPrice) {
+    const parentId = failedId ?? recoveryId ?? parent?.id;
+    return (
+      <PriceConfirmation
+        room={room}
+        parent={room.proposals.find((p) => p.id === parentId)}
+        parentId={parentId}
+        request={request || parent?.request || ""}
+        linked={sourceIds}
+        send={send}
+        done={done}
+        back={() => setChoosingPrice(false)}
+      />
+    );
+  }
+  const choosePrice = (
+    <button
+      type="button"
+      className="link"
+      disabled={working}
+      onClick={() => setChoosingPrice(true)}
+    >
+      Choose a quoted ticket price
+    </button>
+  );
   return (
     <form onSubmit={submit} className="stack proposal-editor">
       <div className="segmented" role="group" aria-label="Request method">
@@ -268,6 +312,7 @@ export function Propose({
               </span>
             </label>
           ) : null}
+          {target === "priceCents" && choosePrice}
         </>
       ) : mode === "guided" ? (
         <label className="field">
@@ -283,6 +328,7 @@ export function Propose({
         <Notice bad>
           {room.ai.reason || "Live AI is unavailable in this room."} Use a
           structured edit or the guided question.
+          {choosePrice}
         </Notice>
       ) : (
         <p>
@@ -380,6 +426,7 @@ export function Propose({
       {error && (
         <div className="request-error">
           <Notice bad>{error}</Notice>
+          {mode === "live" && choosePrice}
           {mode === "live" && (
             <button
               type="button"
@@ -432,7 +479,7 @@ export function Thread({
   p: Proposal;
   preview: (id: string) => void;
   source: (s: string) => void;
-  revise: (reply?: string) => void;
+  revise: (reply?: string, priceRecovery?: boolean) => void;
   done: (id: string) => void;
 }) {
   const { run, working, error } = useFormAction(),
@@ -452,7 +499,8 @@ export function Thread({
   const stale = needsRefresh && ["pending", "stale"].includes(p.status);
   const canCarryForward =
     (p.ops.length > 0 || p.restoreHead !== undefined) &&
-    !needsNewInterpretation;
+    !needsNewInterpretation &&
+    !p.priceConfirmation;
   return (
     <div className="stack request-thread">
       <div className="spread thread-byline">
@@ -471,6 +519,12 @@ export function Thread({
           <p className="request-reading">{p.interpretation}</p>
         )}
       </div>
+      {p.priceConfirmation && (
+        <p className="fine">
+          Ticket price selected by {p.author.name}. The accepted price at
+          revision {p.baseHead} was {money(p.priceConfirmation.previousCents)}.
+        </p>
+      )}
       {p.ops.length > 0 &&
         p.inference?.attempts?.some((attempt) => attempt.readback) && (
           <p className="fine">
@@ -595,6 +649,18 @@ export function Thread({
               ? "Answer clarification"
               : "Propose a revision"}
           </button>
+          {((p.mode === "live" &&
+            ["clarification", "unsupported", "error", "stale"].includes(
+              p.status,
+            )) ||
+            p.priceConfirmation) && (
+            <button
+              className="btn secondary"
+              onClick={() => revise(undefined, true)}
+            >
+              Choose a quoted ticket price
+            </button>
+          )}
           {needsRefresh && canCarryForward && (
             <button
               className="link"
