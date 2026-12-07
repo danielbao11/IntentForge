@@ -13,7 +13,7 @@ import { interpret, validateOutput } from "../../server/ai.ts";
 const args = process.argv.slice(2);
 assert(
   args.length === 0 ||
-    (args.length === 1 && args[0] === "--v16") ||
+    (args.length === 1 && ["--v16", "--v16.1"].includes(args[0])) ||
     (args.length === 2 && args[0] === "--control-checkout"),
 );
 const control =
@@ -24,8 +24,8 @@ const control =
 const { room, freshContext, revisions } = defineProtocol(
   manifest,
   "price-metamorphs",
-  args[0] === "--v16" ? 15 : 14,
-  args[0] === "--v16" ? 16 : 15,
+  args[0] === "--v16.1" ? 16 : args[0] === "--v16" ? 15 : 14,
+  args[0] === "--v16.1" ? "16.1" : args[0] === "--v16" ? 16 : 15,
 );
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 

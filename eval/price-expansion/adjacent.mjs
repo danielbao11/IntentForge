@@ -306,11 +306,13 @@ const summary = {
   scheduledCases: cases.length,
   revisions: {},
 };
-const versions = process.argv.includes("--v16")
-  ? [16]
-  : process.argv.includes("--v15")
-    ? [15]
-    : [13, 14];
+const versions = process.argv.includes("--v16.1")
+  ? ["16.1"]
+  : process.argv.includes("--v16")
+    ? [16]
+    : process.argv.includes("--v15")
+      ? [15]
+      : [13, 14];
 for (const version of versions) {
   const revision = "workshop-interpreter/" + version;
   const rows = [];

@@ -1,0 +1,123 @@
+{
+  "revision": "workshop-interpreter/16.1",
+  "comparisonTo": "workshop-interpreter/16",
+  "freshCases": 0,
+  "liveCalls": 0,
+  "studies": [
+    {
+      "study": "fresh",
+      "count": 16,
+      "exact": 16,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "transfer",
+      "count": 12,
+      "exact": 12,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "generalization",
+      "count": 40,
+      "exact": 40,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "pricing",
+      "count": 60,
+      "exact": 60,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-confirmation",
+      "count": 72,
+      "exact": 72,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-expansion",
+      "count": 108,
+      "exact": 108,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": [
+        {
+          "id": "px058",
+          "before": {
+            "kind": "unsupported",
+            "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+          }
+        }
+      ]
+    },
+    {
+      "study": "price-grounding",
+      "count": 120,
+      "exact": 120,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-grounding-reserve",
+      "count": 48,
+      "exact": 28,
+      "incorrectProposals": 0,
+      "gains": [
+        "gr028"
+      ],
+      "losses": [],
+      "changedOutputs": [
+        {
+          "id": "gr028",
+          "before": {
+            "kind": "proposal",
+            "interpretation": "Sell one shared admission for five coworkers at $72.31 for the whole team.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 7231
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-gr028",
+                "quote": "Sell one shared admission for five coworkers at $72.31 for the whole team."
+              }
+            ]
+          },
+          "after": {
+            "kind": "unsupported",
+            "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+          }
+        }
+      ]
+    }
+  ],
+  "syntheticControls": {
+    "adjacent": 30,
+    "transformations": 156
+  }
+}
