@@ -1,5 +1,25 @@
 # Release checklist
 
+## Released interpreter v16.2
+
+Cloudflare routed 100% of the existing Workers Free service to version `33ee327c-5e69-484b-93b3-45d7ee353167` at 05:04:54 UTC on December 7, 2026 (December 6 Pacific). The deployed source was `9af912c`. The account meter showed 2.91k/10,000 neurons and the conservative upper-bound estimate before the checks was 3,574. [Hosted receipt](evidence/v16-2-hosted.json)
+
+The public room recognized the $72.31 shared-admission request as outside its single-ticket pricing capability. It returned `unsupported_scope` from the deterministic scope check, with zero model attempts and zero proposed operations. A separate supported request for a $32.74 individual ticket made one physical attempt. The provider returned HTTP 429, recorded as `rate_limited`, and the app stored an error with no operations. The room stayed at configuration revision 5 with $25.00, $32.08, $22.66, $32.74 and $24.18 quotes. The 48 successful research calls described below ran separately on the frozen revision 16 study. [Production check](evidence/v16-2-hosted.json) · [Research receipts](../eval/price-grounding-reserve/results/receipts.ndjson)
+
+The local release passed 218 automated tests, 30 browser workflows, the Worker integration tests, demo checks, formatting, strict TypeScript and the production build. Offline replay retained 428/428 correct outcomes on the earlier studies and 28/48 on the disclosed reserve, with zero incorrect proposals. [Post-study release replay](../eval/price-grounding-reserve/results/post-study-16.2.json)
+
+## Released interpreter v16.1
+
+At 04:59:51 UTC on December 7, 2026, Cloudflare routed all public traffic to version `132f3a7d-ba26-4069-8dc9-21c5837c1033`. Source `00e3238` corrected the shared-admission error found during the reserve study. On the same 48 saved provider replies, the score rose from 27/48 to 28/48 and the number of incorrect proposals fell from one to zero. The 16 withheld individual prices still required clarification. This replay consumed zero model calls. [Post-study results](../eval/price-grounding-reserve/results/post-study.json)
+
+The hosted individual-price request returned `provider_error` after one model attempt. The contributor then selected the $24.18 rate from the workshop listing and submitted a human proposal. The organizer approved and applied it at configuration revision 5. A new attendee received $24.18, and the earlier quotes remained $25.00, $32.08, $22.66 and $32.74. A second hosted attempt, for the shared $72.31 group rate, also returned `provider_error` and zero operations. That observation could not establish whether the hosted interpreter would recognize the group rate. [Hosted observations](evidence/v16-1-hosted.json)
+
+## Revision 16 reserve study
+
+The independently frozen reserve contained 48 synthetic requests, including 16 direct prices, 16 document-backed prices, eight unresolved requests and eight unsupported operations. Revision 16 matched 27/48 expected outcomes. Revision 15 matched 26/48 on the same 48 physical model replies. The difference was one document-backed price. Both matched 8/16 direct prices and all eight unresolved requests. Document-backed prices rose from 7/16 to 8/16. Both correctly classified 3/8 unsupported operations. In `gr028`, both produced an incorrect individual ticket price from a $72.31 shared team admission. [Report and counterexample](../eval/price-grounding-reserve/REPORT.md) · [Saved scores](../eval/price-grounding-reserve/results/scores.json)
+
+The 48 model calls used the capped research runner on Workers Free. Median provider latency was 1,132.5 ms, with zero repairs or provider errors. The token-based study estimate was 849 neurons. The separate archived replay at locked source `866f54a` matched 428/428 expected outcomes with zero model calls. [Reservation record](../eval/price-grounding-reserve/results/budget-audit.json) · [Archived comparison](../eval/price-grounding-reserve/results/regression.json)
+
 ## Released interpreter v15
 
 Cloudflare routed 100% of the existing public Worker to version `5a4225a9-dbe0-47a9-a0c9-e625f0115127` at 02:24:22 UTC on December 7, 2026 (December 6 Pacific). The account dashboard showed Workers Free and an initial account-wide Workers AI meter of 0/10,000 neurons. Reading the existing fictional room after deployment returned interpreter revision 15, configuration revision 3 and the same $25.00, $32.08 and $22.66 ticket quotes. [Public workshop](https://intentforge.danielb292749.workers.dev/)
