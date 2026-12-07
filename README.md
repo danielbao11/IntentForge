@@ -34,6 +34,25 @@ The server saves room state to SQLite. Open **Share room** to invite an editor o
 
 ## Reproduce the evaluation
 
+Use Node 24. The experiment runs from a clean checkout without credentials or installed packages.
+
+```sh
+npm run experiment
+```
+
+Across 506 synthetic inputs, 138 pairs changed distinct fields and passed individually. Of those, 65 violated an accepted decision together. The structural baseline committed all 65. The full checker blocked all 65, and both arms committed all 73 valid combinations. The experiment includes a one-cent boundary case, eight changed-quote cases, independent SQLite writers and isolated browser sessions. [Engineering report](eval/experiment/REPORT.md) · [Downloadable PDF](docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Case ledger](eval/results/interaction-cases.ndjson) · [Archived release evaluation](eval/REPORT.md)
+
+**On 64 new synthetic requests answered by a locally run Qwen model, revision 17.2 matched 16 expected outcomes, up from 12 with revision 17.1.** Three of 40 actionable ticket prices had the right amount and citation, up from zero. All three came from documents. Both revisions missed the 20 prices stated directly. One additional ambiguous request received the right clarification. Neither revision proposed an incorrect change. The public Cloudflare model's accuracy on this set remains unmeasured. [Fresh study and complete results](eval/price-transport-17-2/REPORT.md)
+
+<details>
+<summary>Earlier interpreter studies, model comparisons and regression results</summary>
+
+**On 120 new synthetic requests, revision 17 and revision 16.2 each scored 21/120 on responses from a locally run Qwen model.** Neither produced a correctly sourced ticket price on the 80 actionable requests. Under a separate deterministic fixture, revision 17 scored 55/120, up from 53/120. Correctly sourced prices rose from 28/80 to 30/80. Both versions proposed the $14.91 household price and $20.60 whole-team total as individual tickets. The experiment applied neither draft. [Transfer study, model configuration and failures](eval/price-transfer-17/REPORT.md)
+
+Revision 17.1 fixes those two unit errors. Replaying the same cases after diagnosis gave 57/120 with the fixture and 23/120 on the saved Qwen replies, with zero incorrect proposals in each condition. The fresh Cloudflare condition made zero of 120 planned calls after the account recorded free-allocation refusals. [Controlled replay](eval/price-transfer-17/results/post-study-17.1-controlled.json) · [Local-model replay](eval/price-transfer-17/results/post-study-17.1-local.json) · [Account observations](docs/WORKERS_AI_429.md)
+
+On the 476 previously published requests, revision 17 recovered the 16 individual prices that revision 16.2 had withheld, including their supporting quotations. It also correctly identified four unsupported checkout changes. The comparison went from 456 to 476 exact outcomes, with zero incorrect proposals on these saved replies. These requests had already been used to diagnose the failures. [Archived comparison](eval/price-grounding-reserve/results/post-study-17.json)
+
 **On 48 fresh synthetic requests, revision 16 matched 27 expected outcomes. Revision 15 matched 26 on the same model replies.** The count of correct prices with the required citation rose from 15/32 to 16/32. Both versions made one incorrect proposal. They treated a $72.31 price for a whole team as the price for one registration. The study ran against isolated inputs and applied no changes to a workshop. [Fresh reserve results and failures](eval/price-grounding-reserve/REPORT.md)
 
 Revision 16 had matched 428/428 on previously published replies before the reserve test. The 16.1 follow-up rejected the team-price request and matched 28/48 on a replay of the reserve responses, with zero incorrect proposals. Sixteen actionable prices still received clarification requests. [Post-study replay](eval/price-grounding-reserve/results/post-study.json) · [Archived comparisons](eval/price-grounding-reserve/results/regression.json)
@@ -54,15 +73,9 @@ Revision 10 matched **9/12** previously unseen requests, compared with **7/12** 
 
 The interpreter follow-up retained all 56 original observations and tested three versions on the same 16 fresh workshop requests. Revision 9 matched 10/16, the previous production revision matched 0/16, and the original study revision matched 9/16. The report shows all six missed tasks and their raw responses. [Fresh comparison](eval/fresh/REPORT.md) · [Diagnosis of the original failures](eval/experiment/INTERPRETER-DIAGNOSIS.md)
 
-Use Node 24. The experiment runs from a clean checkout without credentials or installed packages.
-
-```sh
-npm run experiment
-```
-
-Across 506 synthetic inputs, 138 pairs changed distinct fields and passed individually. Of those, 65 violated an accepted decision together. The structural baseline committed all 65. The full checker blocked all 65, and both arms committed all 73 valid combinations. The experiment includes a one-cent boundary case, eight changed-quote cases, independent SQLite writers and isolated browser sessions. [Engineering report](eval/experiment/REPORT.md) · [Downloadable PDF](docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Case ledger](eval/results/interaction-cases.ndjson) · [Archived release evaluation](eval/REPORT.md)
-
 All 56 frozen language trials ran on Workers Free. Of 28 requests observed under both conditions, the model matched the task on 7 with the shared brief and 8 with only the request. Both matched on 4, and both missed on 17. On one held-out request, the model quoted “eleven seats” and proposed 19. The offline experiment checks every trial against the frozen answer and reproduces the failure analysis. [Final language results](eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Receipt audit](eval/results/language-audit-2026-12-06.json) · [Live collection record](eval/LIVE.md)
+
+</details>
 
 The Markdown report and PDF are generated from the saved measurements. On the current main branch, run `npm ci`, `npx playwright install chromium` and `npm run experiment:report` to regenerate both.
 
@@ -93,7 +106,7 @@ Approval binds the exact proposed configuration and replacement decision to thei
 
 ## Release and operating limits
 
-The public workshop serves revision 16.2 on Cloudflare Workers Free. The hosted app rejected the $72.31 team admission before contacting the model. A separate request for an individual $32.74 price reached the provider and received HTTP 429. The room kept its five existing quotes. In the preceding release, the same human confirmation workflow available today carried a $24.18 price from its source passage through approval and registration while the provider was unavailable. [Current release checks](docs/RELEASE.md#released-interpreter-v162) · [Human confirmation in production](docs/evidence/v16-1-hosted.json)
+The public workshop serves revision 17.2 on Cloudflare Workers Free. In an existing room, a contributor selected the $39.06 paid-place rate from the workshop listing alongside an unrelated $69 amount. An organizer approved and applied the new price. The next registration received $39.06 and the five earlier quotes survived. Two shared-ticket requests and a request for multiple price tiers were declined before inference. These checks made zero hosted model calls. [Current release](docs/RELEASE.md#released-interpreter-v172) · [Hosted observations](docs/evidence/v17-2-hosted.json)
 
 In the revision 15 hosted check, a contributor asked for the admission price on a blue sign. The sign quoted $32.74 and a separate supplies slip quoted $43.25. The live interpreter proposed $32.74 and cited the sign. The organizer reviewed and applied it, the next attendee received $32.74, and three earlier registrations kept their quoted prices. [Hosted release evidence](docs/RELEASE.md#released-interpreter-v15)
 

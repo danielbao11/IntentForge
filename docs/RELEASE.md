@@ -1,5 +1,17 @@
 # Release checklist
 
+## Released interpreter v17.2
+
+Cloudflare routed the existing Workers Free service to version `ea9f2d51-476f-4a10-a0ed-aeb2f66f6f2f` at 07:25:47 UTC on December 7, 2026. Source `ac6213e` passed 240 automated tests, 30 browser workflows, the emulated Worker and SQLite checks, demo playback, formatting, strict TypeScript and the production build. Revisions 17 and 17.1 were evaluated locally. The public deployment moved from 16.2 directly to 17.2. [Public workshop](https://intentforge.danielb292749.workers.dev/) · [Production receipt](evidence/v17-2-hosted.json)
+
+The hosted room had reached its eight-document limit. A ninth source returned the application's HTTP 429 `room_full` without contacting the model. Updating the existing listing produced source version 2 and preserved version 1. The contributor selected “Paid place $39.06.” beside an unrelated $69 amount, and the organizer approved and applied the replacement price at configuration revision 6. The five preceding quotes remained $25, $32.08, $22.66, $32.74 and $24.18. The next registration received $39.06. Two previously disclosed shared-admission requests and a tiered-price request were rejected before inference. The binding remained configured and these hosted checks made zero model calls. [Hosted observations](evidence/v17-2-hosted.json)
+
+A signed-out Chromium session reproduced the two individual $50 surpluses and the combined $50 gap. The captioned 93-second demo played and the standalone proof sheet changed a $6 surplus to a $2 shortfall after four earlier $25 bookings. [Public workshop](https://intentforge.danielb292749.workers.dev/) · [Walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Proof sheet](https://intentforge.danielb292749.workers.dev/guided.html)
+
+A preregistered study of 64 new synthetic requests used 64 Qwen calls on the local machine. Revision 17.2 matched 16/64 expected outcomes and 3/40 actionable prices with the required quotation. Revision 17.1 matched 12/64 and 0/40 on the same responses. Neither generated an incorrect proposal. The 17.2 interpreter missed all 20 direct prices. On the earlier, already-disclosed 120 Qwen replies, the corresponding scores were 32/120 and 23/120, with nine and zero exact, cited prices among 80. The separate simulated-reply condition rose from 57/120 to 59/120 on that same historical set. [New 64-request comparison](../eval/price-transport-17-2/REPORT.md) · [Original 120-request results and follow-ups](../eval/price-transfer-17/REPORT.md)
+
+All 476 archived requests returned identical interpretations under 17.1 and 17.2. The release also passed all 30 neighboring cases and 156 generated transformations. The 120-request Cloudflare condition made zero of 120 planned calls after read-only analytics showed earlier account-level allocation refusals. The account evidence does not establish a reset time. [Historical verification](../eval/price-grounding-reserve/results/post-study-17.2.json) · [429 investigation](WORKERS_AI_429.md)
+
 ## Released interpreter v16.2
 
 Cloudflare routed 100% of the existing Workers Free service to version `33ee327c-5e69-484b-93b3-45d7ee353167` at 05:04:54 UTC on December 7, 2026 (December 6 Pacific). The deployed source was `9af912c`. The account meter showed 2.91k/10,000 neurons and the conservative upper-bound estimate before the checks was 3,574. [Hosted receipt](evidence/v16-2-hosted.json)
