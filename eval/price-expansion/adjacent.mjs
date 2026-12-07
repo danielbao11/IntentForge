@@ -306,7 +306,8 @@ const summary = {
   scheduledCases: cases.length,
   revisions: {},
 };
-for (const version of [13, 14]) {
+const versions = process.argv.includes("--v15") ? [15] : [13, 14];
+for (const version of versions) {
   const revision = "workshop-interpreter/" + version;
   const rows = [];
   for (const test of cases) rows.push(await checkCase(test, revision));

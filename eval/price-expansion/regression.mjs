@@ -2,12 +2,8 @@
 // A different prompt or an unobserved repair has no matched response.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { isDeepStrictEqual } from "node:util";
-import { interpret, validateOutput } from "../../server/ai.ts";
-import { bindingInput, checkBindingInput } from "../../worker/model-input.ts";
-import { sha, readReceipts } from "../transfer/score.mjs";
-import { grade as gradePricing } from "../pricing/score.mjs";
-import { grade as gradeConfirmation } from "../price-confirmation/score.mjs";
+import { replayRecorded, score } from "../recorded-proposal.mjs";
+import { readReceipts } from "../transfer/score.mjs";
 import { freshContext as first } from "../fresh/protocol.mjs";
 import { freshContext as transfer } from "../transfer/protocol.mjs";
 import { freshContext as general } from "../generalization/protocol.mjs";
@@ -48,33 +44,12 @@ for (const [name, context, sampleSize] of [
     const published = archived.find((r) => r.id === id).candidate;
     const arms = {};
     for (const version of [13, 14]) {
-      let attempts = 0,
-        unmatched = false;
-      const replay = await interpret(
-        {
-          model: receipt.model,
-          supportsReadbacks: true,
-          checkInput: checkBindingInput,
-          async reserve() {},
-          async run(system, body) {
-            const observed = receipt.physical[attempts++];
-            if (
-              !observed ||
-              sha(bindingInput(system, body)) !== observed.inputSha256
-            ) {
-              unmatched = true;
-              throw Error("No archived response to this prompt.");
-            }
-            assert.equal(typeof observed.rawText, "string");
-            return { text: observed.rawText, usage: observed.usage };
-          },
-        },
-        name + "-evaluation",
-        "study-operator",
+      const { output, unmatched } = await replayRecorded(
+        receipt,
         ctx,
+        name + "-evaluation",
         "workshop-interpreter/" + version,
       );
-      const output = unmatched ? null : replay.output;
       const arm = score(name, ctx, expected, output);
       if (version === 13) {
         assert(!unmatched, id);
@@ -119,49 +94,6 @@ for (const [name, context, sampleSize] of [
   });
 }
 
-function score(name, ctx, gold, output) {
-  if (name === "pricing" || name === "price-confirmation") {
-    const grade = name === "pricing" ? gradePricing : gradeConfirmation;
-    const r = grade(gold.id, output);
-    return { kind: r.observedKind, exact: r.exact, source: r.correctSource };
-  }
-  const checked = output && validateOutput(output, ctx.sources);
-  let op =
-    checked?.kind === "proposal" && checked.ops.length === 1
-      ? checked.ops[0]
-      : null;
-  if (op?.op === "addField") {
-    const { id, label, options, ...field } = op.field;
-    op = {
-      op: "addField",
-      field: {
-        ...field,
-        label: label.trim(),
-        options: options.map((v) => v.trim()),
-      },
-    };
-  }
-  const evidence = gold.evidence;
-  const expectedId =
-    evidence?.sourceId === "request"
-      ? "request-" + gold.id
-      : evidence?.sourceId;
-  return {
-    kind: checked?.kind ?? null,
-    exact:
-      checked?.kind === gold.kind &&
-      (gold.kind !== "proposal" || isDeepStrictEqual(op, gold.op)),
-    source: evidence
-      ? (checked?.refs ?? []).some(
-          (r) =>
-            r.sourceId === expectedId &&
-            evidence.terms.every((t) =>
-              r.quote.toLowerCase().includes(t.toLowerCase()),
-            ),
-        )
-      : null,
-  };
-}
 const known = studies.at(-1).rows.filter((r) => knownIds.includes(r.id));
 assert.deepEqual(known.map((r) => r.id).sort(), knownIds);
 console.log(
