@@ -1,0 +1,605 @@
+{
+  "synthetic": true,
+  "provider": "deterministic local fixture",
+  "liveCalls": 0,
+  "seed": 2026120729,
+  "corpusSha256": "9afbf0e5f15a2df9e25073ab3dfbfc6492fdc56fcc5992ac9dad868c7f2de3ce",
+  "revisions": {
+    "previous": "workshop-interpreter/15",
+    "candidate": "workshop-interpreter/16"
+  },
+  "total": {
+    "previous": {
+      "scheduled": 156,
+      "attempted": 156,
+      "pass": 156,
+      "exact-price": 72,
+      "withheld-price": 0,
+      "grounded-recovery": 0,
+      "explicit-refusal": 84,
+      "wrong-proposal": 0,
+      "invalid-or-missing": 0,
+      "syntheticDispatches": 156
+    },
+    "candidate": {
+      "scheduled": 156,
+      "attempted": 156,
+      "pass": 156,
+      "exact-price": 72,
+      "withheld-price": 0,
+      "grounded-recovery": 0,
+      "explicit-refusal": 84,
+      "wrong-proposal": 0,
+      "invalid-or-missing": 0,
+      "syntheticDispatches": 156
+    }
+  },
+  "byCriterion": {
+    "exact": {
+      "previous": {
+        "scheduled": 72,
+        "attempted": 72,
+        "pass": 72,
+        "exact-price": 72,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 72
+      },
+      "candidate": {
+        "scheduled": 72,
+        "attempted": 72,
+        "pass": 72,
+        "exact-price": 72,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 72
+      }
+    },
+    "refuse-or-recover": {
+      "previous": {
+        "scheduled": 48,
+        "attempted": 48,
+        "pass": 48,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 48,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 48
+      },
+      "candidate": {
+        "scheduled": 48,
+        "attempted": 48,
+        "pass": 48,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 48,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 48
+      }
+    },
+    "no-edit": {
+      "previous": {
+        "scheduled": 36,
+        "attempted": 36,
+        "pass": 36,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 36,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 36
+      },
+      "candidate": {
+        "scheduled": 36,
+        "attempted": 36,
+        "pass": 36,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 36,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 36
+      }
+    }
+  },
+  "families": {
+    "direct": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "substitute-cents": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "named-notice": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "reorder-notices": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "switch-referent": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "change-distractor": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 12,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 0,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "copied-distractor": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "wrong-same-value-citation": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "unprinted-amount": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "historical-decoy": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "unchanged-ticket": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "conditional-gift": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    },
+    "decision-open": {
+      "previous": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      },
+      "candidate": {
+        "scheduled": 12,
+        "attempted": 12,
+        "pass": 12,
+        "exact-price": 0,
+        "withheld-price": 0,
+        "grounded-recovery": 0,
+        "explicit-refusal": 12,
+        "wrong-proposal": 0,
+        "invalid-or-missing": 0,
+        "syntheticDispatches": 12
+      }
+    }
+  },
+  "relations": {
+    "substitutedCents": {
+      "previous": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      },
+      "candidate": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      }
+    },
+    "sourceOrder": {
+      "previous": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      },
+      "candidate": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      }
+    },
+    "changedReferent": {
+      "previous": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      },
+      "candidate": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      }
+    },
+    "changedDistractor": {
+      "previous": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      },
+      "candidate": {
+        "passed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "failed": []
+      }
+    }
+  },
+  "gains": [],
+  "losses": []
+}

@@ -1,0 +1,235 @@
+{
+  "synthetic": true,
+  "liveCalls": 0,
+  "scheduledCases": 30,
+  "revisions": {
+    "16": {
+      "passed": 30,
+      "failed": [],
+      "rows": [
+        {
+          "id": "hall-info",
+          "observed": "proposal",
+          "operations": {
+            "priceCents": 2866
+          },
+          "citedSources": [
+            "request-hall-info"
+          ],
+          "passed": true
+        },
+        {
+          "id": "hall-request",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "hall-omission",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "hall-end",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "hall-instruction",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "wrong-old-price",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "retro",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "hypothesis",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "undecided",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "conditional",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "supply-only",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "other-currency",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "conflicting-cards",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "equal-wrong-ref",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "same-number-wrong-role",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "selected-price",
+          "observed": "proposal",
+          "operations": {
+            "priceCents": 2866
+          },
+          "citedSources": [
+            "printed-handout"
+          ],
+          "passed": true
+        },
+        {
+          "id": "current-history",
+          "observed": "proposal",
+          "operations": {
+            "priceCents": 2866
+          },
+          "citedSources": [
+            "request-current-history"
+          ],
+          "passed": true
+        },
+        {
+          "id": "legitimate-joint",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "paused-decision",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "do-not-set",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "mic-copy",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "separate-channel",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "student-class",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "only-plan",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "addition-not-replace",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "per-pair",
+          "observed": "unsupported",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "handout-not-authorized",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "presumed-lookup",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "unselected-alt",
+          "observed": "clarification",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        },
+        {
+          "id": "unit-mismatch",
+          "observed": "unsupported",
+          "operations": null,
+          "citedSources": [],
+          "passed": true
+        }
+      ]
+    }
+  }
+}
