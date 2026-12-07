@@ -1,4 +1,14 @@
 import {
+  designatedDocuments,
+  personalExpense,
+  preservesCapacity,
+  privateContext,
+  registrationLanguage,
+  retiredRate,
+  rateNotFinal,
+  unrelatedExpense,
+} from "./price-language.ts";
+import {
   changedAmount,
   contextAside,
   historicalExpense,
@@ -250,6 +260,7 @@ function factCandidates(
   doc: boolean,
   current: number,
   request?: string,
+  registrationRoles = false,
 ) {
   const facts: PriceFact[] = [];
   let previous = "",
@@ -259,13 +270,21 @@ function factCandidates(
     for (const raw of quote.split(";")) {
       const text = raw.trim();
       const c = excludedClause(
-        request === undefined ? text : priceLanguage(text),
+        request === undefined
+          ? text
+          : priceLanguage(
+              registrationRoles ? registrationLanguage(text) : text,
+            ),
       );
       const amounts = citedMoney(source.text, raw.trim());
       if (!c) continue;
       if (
         request !== undefined &&
-        (contextAside(text) ||
+        ((registrationRoles &&
+          (retiredRate(text) ||
+            privateContext(text) ||
+            (unrelatedExpense(text) && !seat.test(c)))) ||
+          contextAside(text) ||
           wasDiscarded(text) ||
           (unrelatedLineItem(text) && !seat.test(c)))
       ) {
@@ -516,6 +535,7 @@ export function resolvePriceAssignment(
   current: number,
   titles: ReadonlyMap<string, string> | undefined,
   prior: TicketIntent | undefined,
+  currentSettings?: { capacity: number },
 ): Nominated | undefined {
   const original = sources.at(-1);
   if (
@@ -536,7 +556,7 @@ export function resolvePriceAssignment(
     if (
       !Array.isArray(edit) ||
       edit.length !== 3 ||
-      edit[0] !== "expense" ||
+      (edit[0] !== "expense" && !(currentSettings && edit[0] === "capacity")) ||
       typeof edit[1] !== "string"
     )
       return true;
@@ -547,10 +567,19 @@ export function resolvePriceAssignment(
       Object.hasOwn(passages, ids[0])
         ? passages[ids[0]]
         : undefined;
+    if (edit[0] === "capacity")
+      return !(
+        p &&
+        p.sourceId === original.id &&
+        currentSettings &&
+        preservesCapacity(p.quote) &&
+        String(currentSettings.capacity) === edit[1]
+      );
     return !(
       p &&
       p.sourceId === original.id &&
-      historicalExpense(p.quote) &&
+      (historicalExpense(p.quote) ||
+        (currentSettings && personalExpense(p.quote))) &&
       citedMoney(request, p.quote).some((m) => m.literal === edit[1])
     );
   });
@@ -612,8 +641,14 @@ export function resolvePriceAssignment(
     )
   )
     return;
-  const operative = lines(request).filter(
-    (c) => !contextAside(c) && !wasDiscarded(c),
+  const selection = currentSettings
+    ? designatedDocuments(lines(request), sources, titles ?? new Map())
+    : undefined;
+  const operative = (selection?.positive ?? lines(request)).filter(
+    (c) =>
+      !contextAside(c) &&
+      !wasDiscarded(c) &&
+      !(currentSettings && (retiredRate(c) || privateContext(c))),
   );
   if (
     !operative.length ||
@@ -622,11 +657,13 @@ export function resolvePriceAssignment(
     )
   )
     return;
+  if (currentSettings && operative.some(rateNotFinal))
+    return { raw, reading: question };
   const view = operative
     .map((c) =>
       changedAmount(c, citedMoney(request, c), current)
         ? priceLanguage(c) + " for future tickets"
-        : priceLanguage(c),
+        : priceLanguage(currentSettings ? registrationLanguage(c) : c),
     )
     .join(" ");
   if (
@@ -637,7 +674,11 @@ export function resolvePriceAssignment(
   )
     return;
   const names = titles ?? new Map();
-  const doc = authority(operative.join(" "), sources, names);
+  const selectable = sources.filter(
+    (source) => !selection || selection.sources.some((s) => s.id === source.id),
+  );
+  const doc = authority(operative.join(" "), selectable, names);
+  if (selection?.excluded.size && !doc) return;
   // When two separate sources are positively named, a difference in heading
   // length is not authority to choose the more literal string match.
   for (const clause of operative) {
@@ -645,14 +686,34 @@ export function resolvePriceAssignment(
     if (
       parts.length > 1 &&
       new Set(
-        parts.map((part) => authority(part, sources, names)).filter(Boolean),
+        parts.map((part) => authority(part, selectable, names)).filter(Boolean),
       ).size > 1
     )
       return { raw, reading: question };
   }
+  if (
+    currentSettings &&
+    doc &&
+    /\b(?:copy|use|restore|adopt|match|take|choose|reinstate|select|set)\b[^.;!?]{0,48}\b(?:original|former|retired|superseded|previous|older|old) (?:price|fee|tariff|rate|admission|ticket)\b/i.test(
+      view,
+    ) &&
+    lines(doc.text).some(retiredRate)
+  )
+    return { raw, reading: question };
   const source = doc ?? original;
-  if (source.truncated || (doc && restriction(doc.text))) return;
-  const facts = factCandidates(source, Boolean(doc), current, request);
+  if (
+    source.truncated ||
+    (doc &&
+      (restriction(doc.text) || (currentSettings && rateNotFinal(doc.text))))
+  )
+    return;
+  const facts = factCandidates(
+    source,
+    Boolean(doc),
+    current,
+    request,
+    Boolean(currentSettings),
+  );
   if (facts.length !== 1) return;
   const [fact] = facts;
   const cited = Object.keys(passages).find(

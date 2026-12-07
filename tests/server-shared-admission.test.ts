@@ -140,7 +140,7 @@ test("production declines a group ticket while keeping the accepted price, seats
       draft = after.proposals.find(
         (p: any) => p.id === interpretation.body.proposalId,
       );
-    assert.equal(after.ai.promptRevision, "workshop-interpreter/16.2");
+    assert.equal(after.ai.promptRevision, "workshop-interpreter/17");
     assert.equal(draft.inference.promptRevision, after.ai.promptRevision);
     assert.equal(draft.status, "unsupported");
     assert.deepEqual(draft.ops, []);
@@ -244,7 +244,7 @@ test("a room without a model binding stores and replays one attributed scope ref
     assert.equal(draft.request, body.request);
     assert.equal(draft.mode, "scope check");
     assert.equal(draft.status, "unsupported");
-    assert.equal(draft.inference.promptRevision, "workshop-interpreter/16.2");
+    assert.equal(draft.inference.promptRevision, "workshop-interpreter/17");
     assert.deepEqual(draft.inference.attempts, []);
     assert.equal(draft.inference.model, undefined);
     assert.ok(
