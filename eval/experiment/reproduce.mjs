@@ -280,6 +280,16 @@ assert.deepEqual(
   read(file("price-expansion-regression.json")),
   read(expansion("regression.json")),
 );
+run(
+  "eval/price-grounding/regression.mjs",
+  [],
+  "price-grounding-regression.json",
+);
+assert.deepEqual(
+  read(file("price-grounding-regression.json")),
+  read(join(repo, "eval/price-grounding/results/regression.json")),
+  "The 308 archived interpretations or citations changed",
+);
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -325,6 +335,21 @@ assert.equal(
   sha(join(repo, "eval/experiment/LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   "The published language supplement differs from the current evidence",
 );
+
+const metamorphs = (name) =>
+  join(repo, "eval/price-grounding-metamorphic", name);
+assert.equal(
+  sha(metamorphs("manifest.json")),
+  "9afbf0e5f15a2df9e25073ab3dfbfc6492fdc56fcc5992ac9dad868c7f2de3ce",
+  "Offline metamorphic cases changed",
+);
+run("eval/price-grounding-metamorphic/run.mjs", [], "price-metamorphs.json");
+const controlledPriceResults = read(file("price-metamorphs.json"));
+assert.deepEqual(
+  controlledPriceResults,
+  read(metamorphs("results/measured.json")),
+);
+
 const trial = read(file("approval-systems.json"));
 const comparison = read(file("comparison.json"));
 const git = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {
@@ -351,6 +376,7 @@ const provenance = {
   pricingReceiptSha256: sha(pricing("receipts.ndjson")),
   priceConfirmationReceiptSha256: sha(confirmation("receipts.ndjson")),
   priceExpansionReceiptsSha256: sha(expansion("receipts.ndjson")),
+  priceMetamorphsManifestSha256: sha(metamorphs("manifest.json")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
   driverSha256: sha(fileURLToPath(import.meta.url)),
@@ -420,4 +446,12 @@ console.log(
   expansionScores.arms.candidate.groundedExactProposals,
   "of",
   expansionScores.arms.candidate.requestedProposals,
+);
+
+console.log(
+  "Synthetic price transformations (v14, v15):",
+  controlledPriceResults.total.previous.pass,
+  controlledPriceResults.total.candidate.pass,
+  "of",
+  controlledPriceResults.total.candidate.scheduled,
 );
