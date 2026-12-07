@@ -11,6 +11,7 @@ export function PriceConfirmation({
   parent,
   parentId,
   request,
+  showRequestQuotes,
   linked,
   send,
   done,
@@ -20,13 +21,14 @@ export function PriceConfirmation({
   parent?: Proposal;
   parentId?: string;
   request: string;
+  showRequestQuotes: boolean;
   linked: string[];
   send: Send;
   done: (id: string) => void;
-  back: () => void;
+  back: (note: string) => void;
 }) {
   const [note, setNote] = useState(parent?.request ?? request);
-  const [source, setSource] = useState("");
+  const [source, setSource] = useState(showRequestQuotes ? "@request" : "");
   const [picked, setPicked] = useState("");
   const [assigned, setAssigned] = useState(false);
   const [working, setWorking] = useState(false);
@@ -249,7 +251,7 @@ export function PriceConfirmation({
           type="button"
           className="link"
           disabled={working}
-          onClick={back}
+          onClick={() => back(note)}
         >
           Back to request
         </button>

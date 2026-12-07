@@ -11,6 +11,12 @@ import {
 } from "./types";
 import { Icon, Notice, Status } from "./ui";
 import { PriceConfirmation } from "./PriceConfirmation";
+import { requestedTicketUnit } from "../../packages/semantic-engine/ticket-unit";
+import { quotedPriceChoices } from "../../packages/semantic-engine/quoted-usd";
+import {
+  groupRate,
+  unsupportedPriceOperation,
+} from "../../server/price-intent";
 import { RoomError } from "./room";
 import "./dialog-review.css";
 export type Send = <T>(path: string, data: object) => Promise<T>;
@@ -45,6 +51,21 @@ function draftContext(room: Room) {
   };
 }
 
+// This shortcut is for an explicitly labeled prospective ticket quote. The
+// ordinary source chooser remains available for less explicit requests.
+function canChooseRequestPrice(request: string) {
+  const labelsTicketPrice =
+    /\b(?:new|future|next|updated|proposed|individual|single) (?:paid )?(?:tickets?|admission|registration|seat)\b|\b(?:set|change|raise|lower|update) (?:the |our )?(?:ticket|admission|entry|registration) (?:price|rate|fee)\b|\bper (?:paid )?(?:ticket|attendee|registrant)\b/i;
+  return (
+    quotedPriceChoices(request).some(({ quote }) =>
+      labelsTicketPrice.test(quote),
+    ) &&
+    !unsupportedPriceOperation(request) &&
+    !requestedTicketUnit(request) &&
+    !groupRate(request)
+  );
+}
+
 export function Propose({
   room,
   send,
@@ -60,7 +81,9 @@ export function Propose({
   reply?: string;
   priceRecovery?: boolean;
 }) {
-  const [choosingPrice, setChoosingPrice] = useState(!!priceRecovery);
+  const [priceSource, setPriceSource] = useState<"choose" | "request" | null>(
+    priceRecovery ? "choose" : null,
+  );
   const [recoveryId, setRecoveryId] = useState<string>();
   const [reviewed, setReviewed] = useState(() => draftContext(room));
   const sourceLabel = useId();
@@ -201,7 +224,7 @@ export function Propose({
       }
     });
   };
-  if (choosingPrice) {
+  if (priceSource) {
     const parentId = failedId ?? recoveryId ?? parent?.id;
     return (
       <PriceConfirmation
@@ -209,10 +232,14 @@ export function Propose({
         parent={room.proposals.find((p) => p.id === parentId)}
         parentId={parentId}
         request={request || parent?.request || ""}
+        showRequestQuotes={priceSource === "request"}
         linked={sourceIds}
         send={send}
         done={done}
-        back={() => setChoosingPrice(false)}
+        back={(note) => {
+          if (!parentId) setRequest(note);
+          setPriceSource(null);
+        }}
       />
     );
   }
@@ -221,7 +248,7 @@ export function Propose({
       type="button"
       className="link"
       disabled={working}
-      onClick={() => setChoosingPrice(true)}
+      onClick={() => setPriceSource("choose")}
     >
       Choose a quoted ticket price
     </button>
@@ -462,6 +489,22 @@ export function Propose({
           <Icon name="arrow" />
         </button>
       )}
+      {mode === "live" &&
+        room.ai.available &&
+        !error &&
+        !parent &&
+        !recoveryId &&
+        !needsReview &&
+        canChooseRequestPrice(request) && (
+          <button
+            type="button"
+            className="link"
+            disabled={working}
+            onClick={() => setPriceSource("request")}
+          >
+            Choose a ticket price from this request
+          </button>
+        )}
     </form>
   );
 }

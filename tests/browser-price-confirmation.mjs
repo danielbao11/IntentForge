@@ -216,6 +216,10 @@ export async function humanPriceUI(tab, base) {
     const groupRequest =
       "Let family members share the same ticket at the household price of $80.31.";
     await dialog.getByLabel("Request", { exact: true }).fill(groupRequest);
+    assert.equal(
+      await btn("Choose a ticket price from this request").count(),
+      0,
+    );
     await dialog
       .getByLabel("Source", { exact: true })
       .selectOption("family-rate");
@@ -252,6 +256,72 @@ export async function humanPriceUI(tab, base) {
       "scope check",
     );
     assert.equal(settled.spec.priceCents, 3274);
+    // Both quotes are present before dispatch. Only the contributor can choose one.
+    await btn("Close dialog").click();
+    await btn("Propose change").click();
+    await btn("Live AI").click();
+    const note = dialog.getByPlaceholder("Describe the change you want.");
+    const direct = btn("Choose a ticket price from this request");
+    for (const request of [
+      "The gallery has not decided the price yet.",
+      "The printed sign quotes CAD 58.17.",
+      "The new room rental is $731.48. Please revise the expense.",
+      "Use $634.57 as the expense for printing the admission tickets.",
+      "Refund the new ticket price of $28.51 to everyone already booked.",
+      "Set the new ticket price to $91.67 for a group of four attendees.",
+    ]) {
+      await note.fill(request);
+      assert.equal(await direct.count(), 0, request);
+    }
+    const initial = "The draft lists $44.18. My new ticket quote is $36.53.";
+    await note.fill(initial);
+    await tab.setViewportSize({ width: 390, height: 844 });
+    await direct.click({ timeout: 2000 });
+    assert.equal(
+      await dialog.getByLabel("Price source").inputValue(),
+      "@request",
+    );
+    assert.equal(await dialog.getByRole("radio").count(), 2);
+    assert.equal(await dialog.getByRole("radio", { checked: true }).count(), 0);
+    assert.ok(await propose.isDisabled());
+    assert.ok(
+      await tab.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    const amended = "The draft lists $44.18. My new ticket quote is $37.52.";
+    await dialog
+      .getByRole("textbox", { name: "Original request", exact: true })
+      .fill(amended);
+    await btn("Back to request").click();
+    assert.equal(await note.inputValue(), amended);
+    await direct.click();
+    await dialog.getByRole("radio", { name: /\$37\.52/ }).check();
+    await propose.click();
+    await dialog.getByText(/Ticket price selected by/).waitFor();
+    const final = (await room("state")).body;
+    const directProposal = final.proposals.find(
+      (p) => p.id === responses.at(-1).proposalId,
+    );
+    assert.equal(directProposal.request, amended);
+    assert.deepEqual(directProposal.ops, [
+      { op: "set", target: "priceCents", value: 3752 },
+    ]);
+    assert.equal(directProposal.anchors.length, 1);
+    assert.equal(
+      directProposal.anchors[0].quote,
+      "My new ticket quote is $37.52.",
+    );
+    assert.equal(
+      final.sources.find((s) => s.id === directProposal.anchors[0].sourceId)
+        .text,
+      amended,
+    );
+    assert.equal(directProposal.mode, "structured");
+    assert.equal(directProposal.inference, undefined);
+    assert.equal(directProposal.status, "pending");
+    assert.equal(final.head, settled.head);
+    assert.equal(final.spec.priceCents, 3274);
     assert.equal(reservations, 1);
     assert.equal(calls, 0);
   } finally {
