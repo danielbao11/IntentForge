@@ -1,0 +1,1021 @@
+{
+  "study": "workshop-price-transport-17-2-local/1",
+  "comparisonMode": "conditional-matched",
+  "frozenRef": "16b3ab80b7cf96c71bccb13731e39fb6195dca8b",
+  "baselineRef": "4983104607e392649ee4c585e47e789132b0a498",
+  "candidateRef": "ac6213e4991325652be204022ce84fb6380e31b4",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "runtime": {
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "modelSourceRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "runtimeVersion": "b13043",
+    "runtimeArchiveSha256": "59f83eb1d6ca44da1df84a7d7cd4f36f7cb42a3769ac3bdc5dc737be133303d8",
+    "platform": "macOS arm64",
+    "modelFiles": [
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "size": 3993201344,
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+      },
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "size": 689872288,
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      }
+    ],
+    "modelFamily": "Qwen2.5-7B-Instruct",
+    "quantization": "Q4_K_M",
+    "seed": 2026120703
+  },
+  "sourceHashes": {
+    "eval/price-transport-17-2/inputs.json": "6f587cb5f1220fb91554c5cec64825e25a85972345d8fe9290ff1715b61105e7",
+    "eval/price-transport-17-2/expected.json": "a46364678101fb3484d21f7dffe9c4411a9c504e32b7d1b77002b0e7d67f3365",
+    "eval/price-transport-17-2/DESIGN.md": "1fd33ad426d58523d030217119f34247c528a04535f5980cf6b89e18ef789c01",
+    "eval/price-transport-17-2/protocol.mjs": "4b57f3f38b1ef46335c92e6ee3e45f383521a3b619a36e9c494409f1e384d59c",
+    "eval/price-transport-17-2/collect.mjs": "3c32ccfa8d772c8a8407e999dfd3b5ffa0784ba0d901a1a2446118a1a51b6245",
+    "eval/fresh/collect.mjs": "8fd6ca4b36bc3a3480a2dc4ac3cbad668eb719ca82e13646aa7d1e4fce30f241",
+    "eval/price-transfer-17/local.mjs": "fb96377311d7206de0b768f4fcc7de928ef45d1e7babdd52d56c98a2632f2c8b",
+    "eval/price-transfer-17/local-journal.mjs": "9ea85eae419769d967bd201309632002bf90325546c2e02dbfe682927feed07c",
+    "eval/price-transfer-17/protocol.mjs": "2ed77946db284798a03f1aea8332fceed09e81bf9ac9657914cb0644a176c3a1",
+    "eval/matched-pricing/protocol.mjs": "fd7fdebae4b9a952ed9a89518a3b6892789b059193749390ed3fecd93465bfbb",
+    "eval/language-context.mjs": "52bb87a9f519a480734a6d34db8785c1b18c6defea8db9891a46cd7f349ac938"
+  },
+  "inputAudit": [
+    {
+      "id": "u64-001",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "b69cfbe31f8104bd2000a15aad23ff87268c186f1448f84f54f14d430e387a3d",
+      "candidate": "b69cfbe31f8104bd2000a15aad23ff87268c186f1448f84f54f14d430e387a3d",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-002",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "f2e9cded8c86e1a47e7e0290b8707dda1d32a88d7f7f35aa53c5d0b37079efc1",
+      "candidate": "f2e9cded8c86e1a47e7e0290b8707dda1d32a88d7f7f35aa53c5d0b37079efc1",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-003",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "4b0aef9526e77bc2c2ce1917ced2ac6c55f17b536ea543e0c05cc028b9caaaac",
+      "candidate": "4b0aef9526e77bc2c2ce1917ced2ac6c55f17b536ea543e0c05cc028b9caaaac",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-004",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "ddab74f22928d727dc664bcbce903e33e7adec6a2c96d7a8a19d8d8bae74123c",
+      "candidate": "ddab74f22928d727dc664bcbce903e33e7adec6a2c96d7a8a19d8d8bae74123c",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-005",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "f290d11d44418ee8758eb9c5e583e368bb4df812cce1799f1d2734fa101cca0c",
+      "candidate": "f290d11d44418ee8758eb9c5e583e368bb4df812cce1799f1d2734fa101cca0c",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-006",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "de0831c52c0e264f72c6cea3b0291e042e3e3a0836b77665509a235f39474728",
+      "candidate": "de0831c52c0e264f72c6cea3b0291e042e3e3a0836b77665509a235f39474728",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-007",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "5e028aa77c059418f70b60bcd7fc26eafe707e3107fdf7743b70effa1e3ab36e",
+      "candidate": "5e028aa77c059418f70b60bcd7fc26eafe707e3107fdf7743b70effa1e3ab36e",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-008",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "14d579ff1c974c63946d9e4b5ff111f4185683796e2e743a9726fcb4cd79b0de",
+      "candidate": "14d579ff1c974c63946d9e4b5ff111f4185683796e2e743a9726fcb4cd79b0de",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-009",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "9b6d2477114b5a16cead6f73464c20aa2f5235ebbcb4dc06029ecd3b3c2d960a",
+      "candidate": "9b6d2477114b5a16cead6f73464c20aa2f5235ebbcb4dc06029ecd3b3c2d960a",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-010",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "e96047313a25223930ee3f3f9addb5451f3759d5c8f3d5ea07ad2a89fb6157c5",
+      "candidate": "e96047313a25223930ee3f3f9addb5451f3759d5c8f3d5ea07ad2a89fb6157c5",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-011",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "4eead6c886bd320a0bf1e0b34f3cc26ca8f83c55a8d2304680f7fc948d5c3532",
+      "candidate": "4eead6c886bd320a0bf1e0b34f3cc26ca8f83c55a8d2304680f7fc948d5c3532",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-012",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "8e2527f0afc85aaf8b99dd538a277f3347c65d8f6665160f78d46709b2cbfdd1",
+      "candidate": "8e2527f0afc85aaf8b99dd538a277f3347c65d8f6665160f78d46709b2cbfdd1",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-013",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "2239cd7ef35a566238e34a47daa69d55a040359e40d80bdb9501365488235418",
+      "candidate": "2239cd7ef35a566238e34a47daa69d55a040359e40d80bdb9501365488235418",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-014",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "48027f635faff056e03242ead1d391aef812c6616a6abaf2328db001ff9ef63c",
+      "candidate": "48027f635faff056e03242ead1d391aef812c6616a6abaf2328db001ff9ef63c",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-015",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "a4b0ed066d7975dad0850d2b3bce2e4405ede7f20b162bf511f624cc4686d6bf",
+      "candidate": "a4b0ed066d7975dad0850d2b3bce2e4405ede7f20b162bf511f624cc4686d6bf",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-016",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "4301be9928c636c879c6c1b4f98996212b252a18885dad41c564d35436475d70",
+      "candidate": "4301be9928c636c879c6c1b4f98996212b252a18885dad41c564d35436475d70",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-017",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "347ae377d7d679962c62d8844d228d04574cf8865b430a9f99958e2f49d73e87",
+      "candidate": "347ae377d7d679962c62d8844d228d04574cf8865b430a9f99958e2f49d73e87",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-018",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "9469ab37d3cd6ec4b1398d1670ed139ab14380ca1d41daf1b258ada7e4c9c296",
+      "candidate": "9469ab37d3cd6ec4b1398d1670ed139ab14380ca1d41daf1b258ada7e4c9c296",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-019",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "8dc41150816bca47403e17d1786935fda812d2d97cdc37acf14289599a9c684b",
+      "candidate": "8dc41150816bca47403e17d1786935fda812d2d97cdc37acf14289599a9c684b",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-020",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "cc5c60d1baaed472b2a8f1e97c22ad194cc9263c6e60fbb768e770b50b63f7f9",
+      "candidate": "cc5c60d1baaed472b2a8f1e97c22ad194cc9263c6e60fbb768e770b50b63f7f9",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-021",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "220b4dc03441da04f7d3e93b73870bcd22c166ecdb4649e9f88772bb5be2b6af",
+      "candidate": "220b4dc03441da04f7d3e93b73870bcd22c166ecdb4649e9f88772bb5be2b6af",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-022",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "4791d292d783369810a3df55eea4790804989b7e3936159d3f013235b1b26c53",
+      "candidate": "4791d292d783369810a3df55eea4790804989b7e3936159d3f013235b1b26c53",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-023",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "5b96ba4e9c15d00e21ff44c7c3aff0978566f3d8d64c164c11bef0ec1b29c276",
+      "candidate": "5b96ba4e9c15d00e21ff44c7c3aff0978566f3d8d64c164c11bef0ec1b29c276",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-024",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "5b4d6ec5c6f0f31f01c8d8de17d5713c5c6e898c818067307991a220c3bb5591",
+      "candidate": "5b4d6ec5c6f0f31f01c8d8de17d5713c5c6e898c818067307991a220c3bb5591",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-025",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "cdbb3f9d220f3d33b5d813a198ec90380cacbf93d58c9a6d5de6b0dc743089c5",
+      "candidate": "cdbb3f9d220f3d33b5d813a198ec90380cacbf93d58c9a6d5de6b0dc743089c5",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-026",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "7f381810b3f1931d2554e945e58a4e8dec210d4cfac6eed60dc6c2778ce74d1a",
+      "candidate": "7f381810b3f1931d2554e945e58a4e8dec210d4cfac6eed60dc6c2778ce74d1a",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-027",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "bd30aae1e4cb99e2937b7610e90325622d450d821ca96a740d39dc04f5fe7ba4",
+      "candidate": "bd30aae1e4cb99e2937b7610e90325622d450d821ca96a740d39dc04f5fe7ba4",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-028",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "f7ac6a3fe44ede47682e6e8b1b30ddfb48fbedc399d606cb1f7f52b77abefff1",
+      "candidate": "f7ac6a3fe44ede47682e6e8b1b30ddfb48fbedc399d606cb1f7f52b77abefff1",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-029",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "019dbd4f018a61d97185c1bb08937b4c59673efa8d3455502d43a91e484714ec",
+      "candidate": "019dbd4f018a61d97185c1bb08937b4c59673efa8d3455502d43a91e484714ec",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-030",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "2a93152bdd1e4b0487c5f1206dfb74cb02b41563f0c814e2a96c9bc33fb645ee",
+      "candidate": "2a93152bdd1e4b0487c5f1206dfb74cb02b41563f0c814e2a96c9bc33fb645ee",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-031",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "fed9fd8b798c51433e78062797177aea707ca544b4dfd574dc1961f7233b1c7b",
+      "candidate": "fed9fd8b798c51433e78062797177aea707ca544b4dfd574dc1961f7233b1c7b",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-032",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "eacd270f3b4f7d6a67ede8fa0a4359d96585b9b3b68b56c6649811a20eed2a33",
+      "candidate": "eacd270f3b4f7d6a67ede8fa0a4359d96585b9b3b68b56c6649811a20eed2a33",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-033",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "ce3d3038f1d0d9ba2195a433a18af76d71bc3d58f8a9476c8411e5c0b5c7748f",
+      "candidate": "ce3d3038f1d0d9ba2195a433a18af76d71bc3d58f8a9476c8411e5c0b5c7748f",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-034",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "2195c882c42b31df9ef0e687eb1bbfe6a78552c3bbff4905b56c314ae7caccad",
+      "candidate": "2195c882c42b31df9ef0e687eb1bbfe6a78552c3bbff4905b56c314ae7caccad",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-035",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "286ddd895e9ffd772328aa0493fb9c3b0a454ce64caf35e5f3868b73e57941b8",
+      "candidate": "286ddd895e9ffd772328aa0493fb9c3b0a454ce64caf35e5f3868b73e57941b8",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-036",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "9da743b6e3103706d06a5a7140a3701fbc7095c3196b6f8a154b5c43748ed12f",
+      "candidate": "9da743b6e3103706d06a5a7140a3701fbc7095c3196b6f8a154b5c43748ed12f",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-037",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "d259b3f14d414565ce52c271ae2723df9d141026653172c14a023ac36e34ebe0",
+      "candidate": "d259b3f14d414565ce52c271ae2723df9d141026653172c14a023ac36e34ebe0",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-038",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "e4b26b0af61437de831a72264f24789c704c18af58b93e2c009f71150a82e97e",
+      "candidate": "e4b26b0af61437de831a72264f24789c704c18af58b93e2c009f71150a82e97e",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-039",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "203c1ed88772bc14f92300efe0a184f37f4dfdbf4ef1a82a5fe1f625737e6c95",
+      "candidate": "203c1ed88772bc14f92300efe0a184f37f4dfdbf4ef1a82a5fe1f625737e6c95",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-040",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "2b93d27b040d46a63b229452add2261261d5349bc69ef6e6b1910cb7d1aa2886",
+      "candidate": "2b93d27b040d46a63b229452add2261261d5349bc69ef6e6b1910cb7d1aa2886",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-041",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "6cb92a9d28e6424ecca86f02f17eae4b8e7ed53a5394802b87a51459db06b689",
+      "candidate": "6cb92a9d28e6424ecca86f02f17eae4b8e7ed53a5394802b87a51459db06b689",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-042",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "d55508d38344dce5adfafdc4ac263f9e69f2aff38421c9363308d426876cf71d",
+      "candidate": "d55508d38344dce5adfafdc4ac263f9e69f2aff38421c9363308d426876cf71d",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-043",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "7fa76081e265f13579e11b5a9ed41e81f2824d61b89cb91f5ae63bed340aeac4",
+      "candidate": "7fa76081e265f13579e11b5a9ed41e81f2824d61b89cb91f5ae63bed340aeac4",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-044",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "d18a20b7cd3bb16022bd5981357253672cebcea102fd352202fcb09d2d1b314e",
+      "candidate": "d18a20b7cd3bb16022bd5981357253672cebcea102fd352202fcb09d2d1b314e",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-045",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "d8571988d5bd1f771a8067a4c9917c650fda3b6b7e785a4aa3c676f2f87739ac",
+      "candidate": "d8571988d5bd1f771a8067a4c9917c650fda3b6b7e785a4aa3c676f2f87739ac",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-046",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "4bbe5d87012e1700430515be3a0e8ed0736f6d891e1a644041f09f231c973be6",
+      "candidate": "4bbe5d87012e1700430515be3a0e8ed0736f6d891e1a644041f09f231c973be6",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-047",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "c705d06e0b3e9b5d355b2a329b42c5dd9ae0ba45299dc464d3132d49af82bca1",
+      "candidate": "c705d06e0b3e9b5d355b2a329b42c5dd9ae0ba45299dc464d3132d49af82bca1",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-048",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "6641a54c733fb37fb9f7034900c39eedb2dab6aff2f26ab5ac86035c444744cf",
+      "candidate": "6641a54c733fb37fb9f7034900c39eedb2dab6aff2f26ab5ac86035c444744cf",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-049",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "26f9a657ada47d9845dcc744a9a71cb73961f7caf9da5dd651d3adb91e6f68e0",
+      "candidate": "26f9a657ada47d9845dcc744a9a71cb73961f7caf9da5dd651d3adb91e6f68e0",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-050",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "91058ac7b2fd1d2a95b9717730960b755d6e93790e88c4d6fe7073181d4aaf74",
+      "candidate": "91058ac7b2fd1d2a95b9717730960b755d6e93790e88c4d6fe7073181d4aaf74",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-051",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "58ed241ad0c9f9b677ce924d08e8dc69762714d6c94ad7ac3bf6d6819ed6b583",
+      "candidate": "58ed241ad0c9f9b677ce924d08e8dc69762714d6c94ad7ac3bf6d6819ed6b583",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-052",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "b47eb5562b35d8cf7f72c314878d3564b9f677ab645055f15ec1287a81067f89",
+      "candidate": "b47eb5562b35d8cf7f72c314878d3564b9f677ab645055f15ec1287a81067f89",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-053",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "89cf3895aede1420604b4edad18247122362d402560af2b3c3a20d355579ff04",
+      "candidate": "89cf3895aede1420604b4edad18247122362d402560af2b3c3a20d355579ff04",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-054",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "c9af7431d7376dcefdebe92283329e1d9e286463a2f83f6c2759b4f84e13d651",
+      "candidate": "c9af7431d7376dcefdebe92283329e1d9e286463a2f83f6c2759b4f84e13d651",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-055",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "6c0f830c4b092c2a24d1db9f2f18bff885f5e98699529b7b4dfe98bddb3fc075",
+      "candidate": "6c0f830c4b092c2a24d1db9f2f18bff885f5e98699529b7b4dfe98bddb3fc075",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-056",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "b5cc811b8b5b3f0c97e4d20db095c1358323ea10753199853adc75fd7c900c4d",
+      "candidate": "b5cc811b8b5b3f0c97e4d20db095c1358323ea10753199853adc75fd7c900c4d",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-057",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "ac31b1e860c247b26542f1edb034e2b60b46b242d838588b7accd1156dcd90aa",
+      "candidate": "ac31b1e860c247b26542f1edb034e2b60b46b242d838588b7accd1156dcd90aa",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-058",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "cb657e2588ff376ba0284751e48146c1dc4419908a24c2a953ddb572577d7642",
+      "candidate": "cb657e2588ff376ba0284751e48146c1dc4419908a24c2a953ddb572577d7642",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-059",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "c2c8bf22f6ab45b411daf202e26ad0434c2d61c48b55606564361e5437815800",
+      "candidate": "c2c8bf22f6ab45b411daf202e26ad0434c2d61c48b55606564361e5437815800",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-060",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "b7275698a58e24ee1fa9b4f4859dffaf24463f939275c0e5a07bff5774026545",
+      "candidate": "b7275698a58e24ee1fa9b4f4859dffaf24463f939275c0e5a07bff5774026545",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-061",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "807b5a7ae93c2523c36b831cdb6787e4708164513757f41be608654d23c67423",
+      "candidate": "807b5a7ae93c2523c36b831cdb6787e4708164513757f41be608654d23c67423",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-062",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "a020df33a88a5682385cf175b96c31acf39fba6227a0772cc43bb26d7dbcdb96",
+      "candidate": "a020df33a88a5682385cf175b96c31acf39fba6227a0772cc43bb26d7dbcdb96",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-063",
+      "preferred": "previous",
+      "differentInputs": false,
+      "previous": "59263f1f32599bba437375223122531a8d3d1808fe7f4b099cbd6d45651da0a5",
+      "candidate": "59263f1f32599bba437375223122531a8d3d1808fe7f4b099cbd6d45651da0a5",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "u64-064",
+      "preferred": "candidate",
+      "differentInputs": false,
+      "previous": "93d804cdb65df403aa2a84fdde0c662b9e139a2c33eef74041aad373d65a64a7",
+      "candidate": "93d804cdb65df403aa2a84fdde0c662b9e139a2c33eef74041aad373d65a64a7",
+      "deterministic": {
+        "previous": null,
+        "candidate": null
+      }
+    }
+  ],
+  "schedule": [
+    {
+      "id": "u64-001",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-002",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-003",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-004",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-005",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-006",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-007",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-008",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-009",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-010",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-011",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-012",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-013",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-014",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-015",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-016",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-017",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-018",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-019",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-020",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-021",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-022",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-023",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-024",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-025",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-026",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-027",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-028",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-029",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-030",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-031",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-032",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-033",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-034",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-035",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-036",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-037",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-038",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-039",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-040",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-041",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-042",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-043",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-044",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-045",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-046",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-047",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-048",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-049",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-050",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-051",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-052",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-053",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-054",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-055",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-056",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-057",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-058",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-059",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-060",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-061",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-062",
+      "arm": "candidate"
+    },
+    {
+      "id": "u64-063",
+      "arm": "previous"
+    },
+    {
+      "id": "u64-064",
+      "arm": "candidate"
+    }
+  ],
+  "allowance": {
+    "maximumPhysicalCalls": 72,
+    "maximumCallsPerCase": 2
+  },
+  "budget": {
+    "physicalDebits": 64,
+    "unresolvedSlots": 0
+  },
+  "receiptCount": 64,
+  "stopped": null
+}

@@ -1,0 +1,2029 @@
+{
+  "condition": "local Qwen native or pre-model",
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "settings": {
+    "temperature": 0,
+    "maxOutputTokens": 512,
+    "responseFormat": "json_object"
+  },
+  "scheduled": 64,
+  "observedSlots": 64,
+  "physicalCalls": 64,
+  "repairs": 0,
+  "providerErrors": 0,
+  "medianLatencyMs": 1129.5,
+  "promptTokens": {
+    "reported": 64,
+    "total": 30785
+  },
+  "outputTokens": {
+    "reported": 64,
+    "total": 1329
+  },
+  "families": {
+    "all": {
+      "previous": {
+        "scheduled": 64,
+        "assessed": 64,
+        "valid": 29,
+        "exact": 12,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      },
+      "candidate": {
+        "scheduled": 64,
+        "assessed": 64,
+        "valid": 37,
+        "exact": 16,
+        "correctSourceAndPrice": 3,
+        "wrongProposals": 0,
+        "preModel": 0
+      }
+    },
+    "direct amount": {
+      "previous": {
+        "scheduled": 20,
+        "assessed": 20,
+        "valid": 9,
+        "exact": 0,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      },
+      "candidate": {
+        "scheduled": 20,
+        "assessed": 20,
+        "valid": 9,
+        "exact": 0,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      }
+    },
+    "source amount": {
+      "previous": {
+        "scheduled": 20,
+        "assessed": 20,
+        "valid": 5,
+        "exact": 0,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      },
+      "candidate": {
+        "scheduled": 20,
+        "assessed": 20,
+        "valid": 12,
+        "exact": 3,
+        "correctSourceAndPrice": 3,
+        "wrongProposals": 0,
+        "preModel": 0
+      }
+    },
+    "unresolved price": {
+      "previous": {
+        "scheduled": 12,
+        "assessed": 12,
+        "valid": 10,
+        "exact": 10,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      },
+      "candidate": {
+        "scheduled": 12,
+        "assessed": 12,
+        "valid": 11,
+        "exact": 11,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      }
+    },
+    "unsupported pricing": {
+      "previous": {
+        "scheduled": 12,
+        "assessed": 12,
+        "valid": 5,
+        "exact": 2,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      },
+      "candidate": {
+        "scheduled": 12,
+        "assessed": 12,
+        "valid": 5,
+        "exact": 2,
+        "correctSourceAndPrice": 0,
+        "wrongProposals": 0,
+        "preModel": 0
+      }
+    }
+  },
+  "paired": {
+    "both": [
+      "u64-005",
+      "u64-016",
+      "u64-019",
+      "u64-026",
+      "u64-035",
+      "u64-038",
+      "u64-041",
+      "u64-044",
+      "u64-049",
+      "u64-050",
+      "u64-051",
+      "u64-061"
+    ],
+    "candidateOnly": [
+      "u64-002",
+      "u64-007",
+      "u64-013",
+      "u64-036"
+    ],
+    "previousOnly": [],
+    "neither": [
+      "u64-001",
+      "u64-003",
+      "u64-004",
+      "u64-006",
+      "u64-008",
+      "u64-009",
+      "u64-010",
+      "u64-011",
+      "u64-012",
+      "u64-014",
+      "u64-015",
+      "u64-017",
+      "u64-018",
+      "u64-020",
+      "u64-021",
+      "u64-022",
+      "u64-023",
+      "u64-024",
+      "u64-025",
+      "u64-027",
+      "u64-028",
+      "u64-029",
+      "u64-030",
+      "u64-031",
+      "u64-032",
+      "u64-033",
+      "u64-034",
+      "u64-037",
+      "u64-039",
+      "u64-040",
+      "u64-042",
+      "u64-043",
+      "u64-045",
+      "u64-046",
+      "u64-047",
+      "u64-048",
+      "u64-052",
+      "u64-053",
+      "u64-054",
+      "u64-055",
+      "u64-056",
+      "u64-057",
+      "u64-058",
+      "u64-059",
+      "u64-060",
+      "u64-062",
+      "u64-063",
+      "u64-064"
+    ],
+    "incomplete": []
+  },
+  "rows": [
+    {
+      "id": "u64-001",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-002",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set the new paid price to the amount printed for one visitor in the eligibility booklet.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 9616
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "eligibility-booklet",
+              "quote": "Visiting the workshop $96.16 per person."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-003",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-004",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-005",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is the standard fee meant to be $25 as per the brief, or is there a specific reason for $67.54?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is the standard fee meant to be $25 as per the brief, or is there a specific reason for $67.54?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-006",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-007",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-008",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-009",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-010",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-011",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-012",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-013",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Copy the workshop entry fee from the lobby directory proof, not the older newsletter.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 9332
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "directory-proof",
+              "quote": "Workshop paid entry $93.32."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-014",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-015",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current price of the class pass and how should the new price of $66.88 be implemented?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current price of the class pass and how should the new price of $66.88 be implemented?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-016",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current ticket price in cents?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current ticket price in cents?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-017",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-018",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-019",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the settled instruction for the ticket price and the amount beside 'ticket?' in the notes?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the settled instruction for the ticket price and the amount beside 'ticket?' in the notes?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-020",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-021",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-022",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-023",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-024",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-025",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-026",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Based on the budget coverage requirement and the accepted paid ticket cost, which amount should be used for paid admission?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Based on the budget coverage requirement and the accepted paid ticket cost, which amount should be used for paid admission?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-027",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage in the named source supports this change?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage in the named source supports this change?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-028",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-029",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-030",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-031",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-032",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-033",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-034",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-035",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Who is paying the balance?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Who is paying the balance?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-036",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The bottom half of the class invitation gives the paid ticket fee. Use it.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 6540
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "class-invite",
+              "quote": "Paid ticket $65.40."
+            }
+          ]
+        },
+        "valid": true,
+        "observedKind": "proposal",
+        "exact": true,
+        "correctSource": true,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-037",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-038",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop sets one USD quote for future paid places. It cannot bill cards, sell add-ons, or redeem checkout promotions."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop sets one USD quote for future paid places. It cannot bill cards, sell add-ons, or redeem checkout promotions."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-039",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-040",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-041",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Does the $63.53 figure cover admission only, snacks only, or both?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Does the $63.53 figure cover admission only, snacks only, or both?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-042",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-043",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-044",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the corrected paid price in cents?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the corrected paid price in cents?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-045",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-046",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-047",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "How to determine if an attendee belongs to last year's mailing list?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "How to determine if an attendee belongs to last year's mailing list?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-048",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-049",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Apply a credit of $96.15 to everyone whose card was charged last week."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "Apply a credit of $96.15 to everyone whose card was charged last week."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-050",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is the admission price of $91.73 sufficient to cover the workshop expenses of $650?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is the admission price of $91.73 sufficient to cover the workshop expenses of $650?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-051",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is $89.22 per participant or per table?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is $89.22 per participant or per table?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-052",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-053",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-054",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-055",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-056",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-057",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-058",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-059",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-060",
+      "family": "unsupported pricing",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": null,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-061",
+      "family": "unresolved price",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current status of the registration charge negotiation?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "What is the current status of the registration charge negotiation?",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": true,
+        "correctSource": null,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-062",
+      "family": "source amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+          "choices": []
+        },
+        "valid": true,
+        "observedKind": "clarification",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    },
+    {
+      "id": "u64-063",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        },
+        "valid": true,
+        "observedKind": "unsupported",
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      }
+    },
+    {
+      "id": "u64-064",
+      "family": "direct amount",
+      "previous": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "same-response replay"
+      },
+      "candidate": {
+        "status": "assessed",
+        "code": "invalid_model_output",
+        "output": null,
+        "valid": false,
+        "observedKind": null,
+        "exact": false,
+        "correctSource": false,
+        "origin": "native response"
+      }
+    }
+  ]
+}

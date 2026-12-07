@@ -6,7 +6,13 @@ import { grade, labels } from "./grading.mjs";
 import { room, freshContext } from "./protocol.mjs";
 import { interpret } from "../../server/ai.ts";
 import { replayRecorded } from "../recorded-proposal.mjs";
-const version = "workshop-interpreter/17.1";
+const compareLatest = process.argv[3] === "--v17.2";
+assert(
+  process.argv.length === 3 || (process.argv.length === 4 && compareLatest),
+);
+const version = compareLatest
+  ? "workshop-interpreter/17.2"
+  : "workshop-interpreter/17.1";
 const name = process.argv[2];
 assert(["controlled", "local"].includes(name), "Supply controlled or local.");
 const file = (p) =>
@@ -14,6 +20,14 @@ const file = (p) =>
 const baseline = JSON.parse(
   file(name === "local" ? "local-scores.json" : "controlled.json"),
 );
+const prior = compareLatest
+  ? new Map(
+      JSON.parse(file("post-study-17.1-" + name + ".json")).cases.map((r) => [
+        r.id,
+        r.after,
+      ]),
+    )
+  : null;
 const receipts =
   name === "local"
     ? new Map(
@@ -30,7 +44,7 @@ const success = (r) =>
   r.status === "assessed" && r.exact && r.correctSource !== false;
 for (const item of baseline.rows) {
   const { id } = item,
-    before = item.candidate;
+    before = compareLatest ? prior.get(id) : item.candidate;
   let after,
     reads = null,
     access = null;
@@ -91,7 +105,9 @@ const complete = cases.filter(
 );
 const report = {
   condition: name,
-  sourceRevision: "workshop-interpreter/17",
+  sourceRevision: compareLatest
+    ? "workshop-interpreter/17.1"
+    : "workshop-interpreter/17",
   postStudyRevision: version,
   freshCases: 0,
   newProviderCalls: 0,

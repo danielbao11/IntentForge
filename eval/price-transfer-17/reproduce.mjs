@@ -30,20 +30,23 @@ export async function reproduce() {
   const local = await scoreNative(receipts, run);
   assert.deepEqual(local, parsed("results/local-scores.json"));
   for (const condition of ["controlled", "local"]) {
-    const actual = JSON.parse(
-      execFileSync(
-        process.execPath,
-        [
-          fileURLToPath(new URL("./post-study.mjs", import.meta.url)),
-          condition,
-        ],
-        { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
-      ),
-    );
-    assert.deepEqual(
-      actual,
-      parsed("results/post-study-17.1-" + condition + ".json"),
-    );
+    for (const release of ["17.1", "17.2"]) {
+      const actual = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            fileURLToPath(new URL("./post-study.mjs", import.meta.url)),
+            condition,
+            ...(release === "17.2" ? ["--v17.2"] : []),
+          ],
+          { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
+        ),
+      );
+      assert.deepEqual(
+        actual,
+        parsed("results/post-study-" + release + "-" + condition + ".json"),
+      );
+    }
   }
   return {
     local: local.families.all,

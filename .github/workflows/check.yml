@@ -41,6 +41,13 @@ jobs:
           python3 -B eval/price-transfer-17/diagnose.py > "$RUNNER_TEMP/transfer17-local-diagnosis.json"
           diff -u eval/price-transfer-17/results/local-diagnosis.json "$RUNNER_TEMP/transfer17-local-diagnosis.json"
 
+      - name: Verify 64 frozen local cases and independently grade their results
+        run: |
+          python3 -B eval/price-transport-17-2/freeze.py --verify
+          python3 -B eval/price-transport-17-2/audit.py > "$RUNNER_TEMP/transport172-audit.json"
+          diff -u eval/price-transport-17-2/results/local-audit.json "$RUNNER_TEMP/transport172-audit.json"
+          python3 -B eval/price-transport-17-2/diagnose.py > "$RUNNER_TEMP/transport172-diagnosis.json"
+          diff -u eval/price-transport-17-2/results/local-diagnosis.json "$RUNNER_TEMP/transport172-diagnosis.json"
       - run: npm run test:worker
         env:
           WRANGLER_SEND_METRICS: "false"

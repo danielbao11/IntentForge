@@ -1,0 +1,4125 @@
+{
+  "condition": "controlled",
+  "sourceRevision": "workshop-interpreter/17.1",
+  "postStudyRevision": "workshop-interpreter/17.2",
+  "freshCases": 0,
+  "newProviderCalls": 0,
+  "scheduled": 120,
+  "paired": 120,
+  "before": {
+    "assessed": 120,
+    "exactAndGrounded": 57,
+    "correctCitedPrices": 30,
+    "incorrectlyProposed": [],
+    "preModel": [
+      "t17-009",
+      "t17-024",
+      "t17-052"
+    ]
+  },
+  "after": {
+    "assessed": 120,
+    "exactAndGrounded": 59,
+    "correctCitedPrices": 32,
+    "incorrectlyProposed": [],
+    "preModel": [
+      "t17-024",
+      "t17-052"
+    ]
+  },
+  "gains": [
+    "t17-001",
+    "t17-009"
+  ],
+  "losses": [],
+  "changedCitations": [
+    "t17-001",
+    "t17-009"
+  ],
+  "changedOutputs": [
+    "t17-001",
+    "t17-009"
+  ],
+  "cases": [
+    {
+      "id": "t17-001",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Go with $57.73 for the full standard ticket; the coffee budget is already sorted.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5773
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-001",
+              "quote": "Go with $57.73 for the full standard ticket; the coffee budget is already sorted."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-002",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-003",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-004",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-005",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-006",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Copy the price for a person's admission from the counterfoil onto new tickets.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5817
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "counterfoil",
+              "quote": "Admission $58.17."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Copy the price for a person's admission from the counterfoil onto new tickets.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5817
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "counterfoil",
+              "quote": "Admission $58.17."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-007",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-008",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-009",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Does the quoted price cover one attendee or the whole group? Please confirm the amount for one future paid place.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Price regular admission at $24.17 now, whether the attendee is a member of a team or works solo.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2417
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-009",
+              "quote": "Price regular admission at $24.17 now, whether the attendee is a member of a team or works solo."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-010",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The schedule card gives the rate to use for an individual booking. Put it in our form.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1571
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "schedule-card",
+              "quote": "Studio admission per person $15.71."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The schedule card gives the rate to use for an individual booking. Put it in our form.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1571
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "schedule-card",
+              "quote": "Studio admission per person $15.71."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-011",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "We resolved the fare at the meeting. Register the next paid attendee at $27.78.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2778
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-011",
+              "quote": "Register the next paid attendee at $27.78."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "We resolved the fare at the meeting. Register the next paid attendee at $27.78.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2778
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-011",
+              "quote": "Register the next paid attendee at $27.78."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-012",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set our price from the place marked 'paying visitor' in the sample register.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5114
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "sample-register",
+              "quote": "Paying visitor $51.14."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set our price from the place marked 'paying visitor' in the sample register.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5114
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "sample-register",
+              "quote": "Paying visitor $51.14."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-013",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-014",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set the new price per admission at $11.06, the same for the first and the last participant.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1106
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-014",
+              "quote": "Set the new price per admission at $11.06, the same for the first and the last participant."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set the new price per admission at $11.06, the same for the first and the last participant.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1106
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-014",
+              "quote": "Set the new price per admission at $11.06, the same for the first and the last participant."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-015",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-016",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the desk placard's participation price as the paid ticket rate.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1242
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "desk-placard",
+              "quote": "Join today's class for $12.42 per person."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the desk placard's participation price as the paid ticket rate.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1242
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "desk-placard",
+              "quote": "Join today's class for $12.42 per person."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-017",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-018",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-019",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $41.15. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $41.15. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-020",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-021",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-022",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Change the fee from $25 to $14.24 per seat. The volunteer allocation is settled.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1424
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-022",
+              "quote": "Change the fee from $25 to $14.24 per seat."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Change the fee from $25 to $14.24 per seat. The volunteer allocation is settled.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1424
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-022",
+              "quote": "Change the fee from $25 to $14.24 per seat."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-023",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-024",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+        }
+      },
+      "responseReads": 0,
+      "reservations": 0
+    },
+    {
+      "id": "t17-025",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-026",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-027",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-028",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-029",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please replace the current price for one person with $50.26, including for coworkers who register on the same day.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5026
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-029",
+              "quote": "Please replace the current price for one person with $50.26, including for coworkers who register on the same day."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please replace the current price for one person with $50.26, including for coworkers who register on the same day.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 5026
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-029",
+              "quote": "Please replace the current price for one person with $50.26, including for coworkers who register on the same day."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-030",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Anyone who signs up next pays $44.02 for their workshop spot. Please update admissions.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4402
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-030",
+              "quote": "Anyone who signs up next pays $44.02 for their workshop spot."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Anyone who signs up next pays $44.02 for their workshop spot. Please update admissions.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4402
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-030",
+              "quote": "Anyone who signs up next pays $44.02 for their workshop spot."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-031",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Issue individual class tickets at $8.98 from now. The number of seats will stay as approved.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 898
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-031",
+              "quote": "Issue individual class tickets at $8.98 from now."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Issue individual class tickets at $8.98 from now. The number of seats will stay as approved.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 898
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-031",
+              "quote": "Issue individual class tickets at $8.98 from now."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-032",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-033",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-034",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the host memo to settle the price for each new participant, with no surcharge.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 753
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "host-memo",
+              "quote": "Complete workshop fee for each participant $7.53."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Use the host memo to settle the price for each new participant, with no surcharge.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 753
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "host-memo",
+              "quote": "Complete workshop fee for each participant $7.53."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-035",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-036",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-037",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-038",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Supervisors and students pay alike. Change the regular ticket to $33.71.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3371
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-038",
+              "quote": "Change the regular ticket to $33.71."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Supervisors and students pay alike. Change the regular ticket to $33.71.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3371
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-038",
+              "quote": "Change the regular ticket to $33.71."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-039",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-040",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $54.40. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $54.40. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-041",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-042",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-043",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-044",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make new individual bookings cost $9.95 even when two friends arrive together.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 995
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-044",
+              "quote": "Make new individual bookings cost $9.95 even when two friends arrive together."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Make new individual bookings cost $9.95 even when two friends arrive together.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 995
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-044",
+              "quote": "Make new individual bookings cost $9.95 even when two friends arrive together."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-045",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The cash drawer's fee strip lists what a new paid attendee should owe. Update our ticket price.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2382
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "drawer-strip",
+              "quote": "Workshop entry $23.82."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The cash drawer's fee strip lists what a new paid attendee should owe. Update our ticket price.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2382
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "drawer-strip",
+              "quote": "Workshop entry $23.82."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-046",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please list a paid spot at $12.28 when registration reopens.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1228
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-046",
+              "quote": "Please list a paid spot at $12.28 when registration reopens."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Please list a paid spot at $12.28 when registration reopens.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1228
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-046",
+              "quote": "Please list a paid spot at $12.28 when registration reopens."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-047",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-048",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-049",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-050",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-051",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-052",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "pre-model",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group."
+        }
+      },
+      "responseReads": 0,
+      "reservations": 0
+    },
+    {
+      "id": "t17-053",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which selected document gives the applicable rate for a future paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which selected document gives the applicable rate for a future paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-054",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "$32.99 is the amount to show for an entire paid ticket. Don't add a handling fee on top.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3299
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-054",
+              "quote": "$32.99 is the amount to show for an entire paid ticket."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "$32.99 is the amount to show for an entire paid ticket. Don't add a handling fee on top.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3299
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-054",
+              "quote": "$32.99 is the amount to show for an entire paid ticket."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-055",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-056",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-057",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-058",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-059",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "A paid place at this session should run $33.77. Put that on new reservations.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3377
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-059",
+              "quote": "A paid place at this session should run $33.77."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "A paid place at this session should run $33.77. Put that on new reservations.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3377
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-059",
+              "quote": "A paid place at this session should run $33.77."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-060",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-061",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-062",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Change the sign-up price to $43.80 for one individual, effective with the next ticket issued.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4380
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-062",
+              "quote": "Change the sign-up price to $43.80 for one individual, effective with the next ticket issued."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Change the sign-up price to $43.80 for one individual, effective with the next ticket issued.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4380
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-062",
+              "quote": "Change the sign-up price to $43.80 for one individual, effective with the next ticket issued."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-063",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-064",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-065",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The answer from the treasurer is in. Set the participant fee to $47.83 per new booking.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4783
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-065",
+              "quote": "Set the participant fee to $47.83 per new booking."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The answer from the treasurer is in. Set the participant fee to $47.83 per new booking.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4783
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-065",
+              "quote": "Set the participant fee to $47.83 per new booking."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-066",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-067",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "$8.84 per person is our final figure. Please make it the rate for a standard workshop seat.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 884
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-067",
+              "quote": "$8.84 per person is our final figure."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "$8.84 per person is our final figure. Please make it the rate for a standard workshop seat.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 884
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-067",
+              "quote": "$8.84 per person is our final figure."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-068",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-069",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-070",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "My expense column is staying at $650. Enter $29.94 in the paid admission column.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2994
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-070",
+              "quote": "Enter $29.94 in the paid admission column."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "My expense column is staying at $650. Enter $29.94 in the paid admission column.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2994
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-070",
+              "quote": "Enter $29.94 in the paid admission column."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-071",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Take the paid ticket total from the printed example confirmation in the welcome folder.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4538
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "example-confirmation",
+              "quote": "Workshop admission total $45.38."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Take the paid ticket total from the printed example confirmation in the welcome folder.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4538
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "example-confirmation",
+              "quote": "Workshop admission total $45.38."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-072",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-073",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-074",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-075",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-076",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-077",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-078",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-079",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-080",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-081",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Change the fee for one paid place to $43.27. I checked again and this includes the workbook.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4327
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-081",
+              "quote": "Change the fee for one paid place to $43.27."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Change the fee for one paid place to $43.27. I checked again and this includes the workbook.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4327
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-081",
+              "quote": "Change the fee for one paid place to $43.27."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-082",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-083",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-084",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $14.66. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $14.66. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-085",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-086",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-087",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-088",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-089",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The workshop leaflet's tear-off line is what we agreed for each new paying attendee.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2984
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "tear-off-leaflet",
+              "quote": "Tear off for one paid admission $29.84."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "The workshop leaflet's tear-off line is what we agreed for each new paying attendee.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2984
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "tear-off-leaflet",
+              "quote": "Tear off for one paid admission $29.84."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-090",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Three of us will book separately. Price each individual registration at $48.71, including ours.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4871
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-090",
+              "quote": "Price each individual registration at $48.71, including ours."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Three of us will book separately. Price each individual registration at $48.71, including ours.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4871
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-090",
+              "quote": "Price each individual registration at $48.71, including ours."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-091",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "unsupported",
+          "reason": "This workshop supports one future paid ticket rate. Stored quotes, payment transactions, subscriptions and multiple pricing tiers require a different operation."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-092",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-093",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-094",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-095",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-096",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-097",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-098",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-099",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-100",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-101",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-102",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "On the next signup I want the attendee to see $26.99 as their full ticket cost.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2699
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-102",
+              "quote": "On the next signup I want the attendee to see $26.99 as their full ticket cost."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "On the next signup I want the attendee to see $26.99 as their full ticket cost.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2699
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-102",
+              "quote": "On the next signup I want the attendee to see $26.99 as their full ticket cost."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-103",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-104",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage states the single final ticket rate? The selected document leaves its value or applicability unresolved.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-105",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-106",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $13.47. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $13.47. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-107",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Our catering supplier hasn't changed their terms. A paid ticket should now cost $29.87.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2987
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-107",
+              "quote": "A paid ticket should now cost $29.87."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Our catering supplier hasn't changed their terms. A paid ticket should now cost $29.87.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 2987
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-107",
+              "quote": "A paid ticket should now cost $29.87."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-108",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-109",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which single final rate should apply to one future paid ticket? Please clarify its scope or source.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-110",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "unsupported",
+          "reason": "The workshop can change the single price quoted to future paid registrants. This request needs other pricing, billing or record operations."
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-111",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-112",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which amount and source should be used for the paid ticket?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-113",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-114",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $37.83. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "I read $37.83. Is that the final rate for one future paid ticket, and which conditions apply?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-115",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set what each paying registrant owes to $48.04. The whole group will not receive a discount.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4804
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-115",
+              "quote": "Set what each paying registrant owes to $48.04."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Set what each paying registrant owes to $48.04. The whole group will not receive a discount.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 4804
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-115",
+              "quote": "Set what each paying registrant owes to $48.04."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-116",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Move new workshop bookings to the public fee printed on the pocket guide.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1613
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "pocket-guide",
+              "quote": "Your admission for this workshop $16.13."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "Move new workshop bookings to the public fee printed on the pocket guide.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1613
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "pocket-guide",
+              "quote": "Your admission for this workshop $16.13."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-117",
+      "family": "source amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": false,
+        "output": {
+          "kind": "clarification",
+          "question": "The model's price or source differs from the requested ticket rate. Which exact rate and source should the workshop use?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-118",
+      "family": "unsupported pricing",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": false,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Which passage gives the agreed USD price for one new paid registration? Please identify its source and any conditions.",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-119",
+      "family": "unresolved price",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": null,
+        "output": {
+          "kind": "clarification",
+          "question": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+          "choices": []
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    },
+    {
+      "id": "t17-120",
+      "family": "direct amount",
+      "before": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "For the workshop, move to a single admission of $14.64 for each person after today.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1464
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-120",
+              "quote": "For the workshop, move to a single admission of $14.64 for each person after today."
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "assessed",
+        "origin": "synthetic fixture",
+        "exact": true,
+        "correctSource": true,
+        "output": {
+          "kind": "proposal",
+          "interpretation": "For the workshop, move to a single admission of $14.64 for each person after today.",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 1464
+            }
+          ],
+          "refs": [
+            {
+              "sourceId": "request-t17-120",
+              "quote": "For the workshop, move to a single admission of $14.64 for each person after today."
+            }
+          ]
+        }
+      },
+      "responseReads": 1,
+      "reservations": 1
+    }
+  ]
+}

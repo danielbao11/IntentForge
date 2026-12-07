@@ -540,6 +540,21 @@ assert.deepEqual(
   read(reservePricing("post-study-17.1.json")),
   "The 17.1 archived 476-request release replay changed",
 );
+run(
+  "eval/price-transport-17-2/reproduce.mjs",
+  [],
+  "price-transport-17.2-summary.json",
+);
+run(
+  "eval/price-grounding-reserve/release-replay.mjs",
+  ["--v17.2"],
+  "post-study-price-replay-17.2.json",
+);
+assert.deepEqual(
+  read(file("post-study-price-replay-17.2.json")),
+  read(reservePricing("post-study-17.2.json")),
+  "The 17.2 archived 476-request release replay changed",
+);
 const trial = read(file("approval-systems.json"));
 const comparison = read(file("comparison.json"));
 const git = spawnSync("git", ["rev-parse", "--verify", "HEAD"], {
@@ -568,6 +583,12 @@ const provenance = {
   priceExpansionReceiptsSha256: sha(expansion("receipts.ndjson")),
   reservePricingReceiptsSha256: sha(reservePricing("receipts.ndjson")),
   groundingReceiptsSha256: sha(grounding("receipts.ndjson")),
+  localTransfer17ReceiptsSha256: sha(
+    join(repo, "eval/price-transfer-17/results/local-receipts.ndjson"),
+  ),
+  localTransport172ReceiptsSha256: sha(
+    join(repo, "eval/price-transport-17-2/results/local-receipts.ndjson"),
+  ),
   priceMetamorphsManifestSha256: sha(metamorphs("manifest.json")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
@@ -661,3 +682,18 @@ console.log(
   "of",
   reservePricingScores.arms.candidate.requestedProposals,
 );
+
+const localTransfer = read(file("price-transfer-17-summary.json")).local;
+const localTransport = read(file("price-transport-17.2-summary.json")).families
+  .all;
+for (const [name, result] of [
+  ["Local Qwen 16.2 and 17, exact decisions", localTransfer],
+  ["Local Qwen 17.1 and 17.2, fresh exact decisions", localTransport],
+])
+  console.log(
+    name,
+    result.previous.exact,
+    result.candidate.exact,
+    "of",
+    result.candidate.scheduled,
+  );
