@@ -22,10 +22,9 @@ let downloads = 0;
 let failVideo = false;
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
-  const file =
-    url.pathname === "/demo.html"
-      ? "dist/demo.html"
-      : join("dist/assets", basename(url.pathname));
+  const file = ["/demo.html", "/guided.html"].includes(url.pathname)
+    ? join("dist", basename(url.pathname))
+    : join("dist/assets", basename(url.pathname));
   try {
     const bytes = await readFile(file);
     if (extname(file) === ".mp4") {
@@ -102,6 +101,26 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
     );
+    const bookings = page.getByRole("link", {
+      name: "Test the earlier bookings",
+    });
+    const experiment = page.getByRole("link", {
+      name: "Read the engineering experiment",
+    });
+    await bookings.focus();
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await experiment.evaluate((link) => link === document.activeElement),
+    );
+    assert.equal(
+      await experiment.getAttribute("href"),
+      "https://github.com/danielbao11/IntentForge/blob/main/eval/experiment/REPORT.md",
+    );
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Enter");
+    await page.getByLabel("Preview a replacement price").check();
+    await page.getByLabel("Paid places already quoted at $25").fill("4");
+    assert.equal(await page.locator(".verdict strong").innerText(), "−$2");
     await context.close();
   }
   failVideo = true;
