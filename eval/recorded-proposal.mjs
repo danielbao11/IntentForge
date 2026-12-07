@@ -8,13 +8,16 @@ import { grade as gradePricing } from "./pricing/score.mjs";
 import { grade as gradeConfirmation } from "./price-confirmation/score.mjs";
 export async function replayRecorded(receipt, ctx, room, revision) {
   let attempts = 0,
+    reservations = 0,
     unmatched = false;
   const replay = await interpret(
     {
       model: receipt.model,
       supportsReadbacks: true,
       checkInput: checkBindingInput,
-      async reserve() {},
+      async reserve() {
+        reservations++;
+      },
       async run(system, body) {
         const observed = receipt.physical[attempts++];
         if (
@@ -33,7 +36,13 @@ export async function replayRecorded(receipt, ctx, room, revision) {
     ctx,
     revision,
   );
-  return { output: unmatched ? null : replay.output, unmatched };
+  return {
+    output: unmatched ? null : replay.output,
+    unmatched,
+    reservations,
+    code: replay.code ?? null,
+    recordedRepliesRead: attempts,
+  };
 }
 
 export function score(name, ctx, gold, output) {

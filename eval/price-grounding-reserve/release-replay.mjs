@@ -10,7 +10,19 @@ import { grade as expansion } from "../price-expansion/score.mjs";
 import { grade as grounding } from "../price-grounding/score.mjs";
 import { grade as reserve } from "./score.mjs";
 
-const revision = "workshop-interpreter/16.1";
+const args = process.argv.slice(2);
+assert(
+  args.length === 0 || (args.length === 1 && args[0] === "--v16.2"),
+  "Usage: release-replay.mjs [--v16.2]",
+);
+const preModel = args[0] === "--v16.2";
+const version = preModel ? "16.2" : "16.1";
+const revision = "workshop-interpreter/" + version;
+const controlRevision = preModel
+  ? "workshop-interpreter/16.1"
+  : "workshop-interpreter/16";
+const preModelOutcomes = [];
+
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const archives = read("./results/regression.json").studies;
 const reserveStudy = "price-grounding-reserve";
@@ -46,19 +58,48 @@ for (const { name, rows } of studies) {
   for (const receipt of receipts) {
     const { id } = receipt;
     const row = rows.find((r) => r.id === id);
-    const baseline = row.v16 ?? row.candidate;
+    let baseline = row.v16 ?? row.candidate;
     const gold = expected.find((r) => r.id === id);
     const ctx = freshContext(id);
-    const { output, unmatched } = await replayRecorded(
-      receipt,
-      ctx,
-      name + "-evaluation",
-      revision,
-    );
+    const grade = (out) =>
+      graders[name]
+        ? graders[name](id, out ?? null)
+        : score(name, ctx, gold, out);
+    let control;
+    if (preModel) {
+      control = await replayRecorded(
+        receipt,
+        ctx,
+        name + "-evaluation",
+        controlRevision,
+      );
+      assert.equal(control.unmatched, false, id);
+      const scored = grade(control.output);
+      baseline = {
+        output: control.output,
+        exact: scored.exact,
+        source: scored.source ?? scored.correctSource,
+      };
+    }
+    const { output, unmatched, reservations, recordedRepliesRead, code } =
+      await replayRecorded(receipt, ctx, name + "-evaluation", revision);
     assert.equal(unmatched, false, id);
-    const graded = graders[name]
-      ? graders[name](id, output ?? null)
-      : score(name, ctx, gold, output);
+    const graded = grade(output);
+    if (preModel && recordedRepliesRead === 0) {
+      assert.equal(reservations, 0, id);
+      assert.equal(code, "unsupported_scope", id);
+      assert.equal(output?.kind, "unsupported", id);
+      preModelOutcomes.push({
+        study: name,
+        id,
+        observed: output.kind,
+        code,
+        previousReservations: control.reservations,
+        previousRecordedResponsesRead: control.recordedRepliesRead,
+        candidateReservations: reservations,
+        candidateRecordedResponsesRead: recordedRepliesRead,
+      });
+    }
     const source = graded.source ?? graded.correctSource;
     const exact = graded.exact && source !== false;
     const previouslyExact =
@@ -79,33 +120,56 @@ for (const { name, rows } of studies) {
   assert.equal(result.incorrectProposals, 0, name);
   comparison.push(result);
 }
-const group = comparison.at(-1).changedOutputs.find((r) => r.id === "gr028");
-assert.equal(group?.before?.kind, "proposal");
-assert.equal(group.after.kind, "unsupported");
+if (preModel) {
+  const group = preModelOutcomes.find(
+    (r) => r.study === reserveStudy && r.id === "gr028",
+  );
+  assert(
+    group &&
+      group.previousReservations > 0 &&
+      group.previousRecordedResponsesRead > 0,
+    "The shared-ticket case must bypass the provider reservation and reply.",
+  );
+} else {
+  const group = comparison.at(-1).changedOutputs.find((r) => r.id === "gr028");
+  assert.equal(group?.before?.kind, "proposal");
+  assert.equal(group.after.kind, "unsupported");
+}
 const runFixture = (path) =>
   JSON.parse(
     execFileSync(
       process.execPath,
-      [fileURLToPath(new URL(path, import.meta.url)), "--v16.1"],
+      [fileURLToPath(new URL(path, import.meta.url)), "--v" + version],
       { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
     ),
   );
 const adjacent = runFixture("../price-expansion/adjacent.mjs");
 const transformations = runFixture("../price-grounding-metamorphic/run.mjs")
   .total.candidate;
-assert.equal(adjacent.revisions["16.1"].passed, adjacent.scheduledCases);
+assert.equal(adjacent.revisions[version].passed, adjacent.scheduledCases);
 assert.equal(transformations.pass, transformations.scheduled);
 console.log(
   JSON.stringify(
     {
       revision,
-      comparisonTo: "workshop-interpreter/16",
+      comparisonTo: controlRevision,
       freshCases: 0,
       liveCalls: 0,
       studies: comparison,
+      ...(preModel ? { preModelOutcomes } : {}),
       syntheticControls: {
         adjacent: adjacent.scheduledCases,
         transformations: transformations.pass,
+        ...(preModel
+          ? {
+              adjacentWithoutModel: adjacent.revisions[version].rows
+                .filter(
+                  (r) =>
+                    r.simulatedReservations === 0 && r.simulatedReplies === 0,
+                )
+                .map((r) => r.id),
+            }
+          : {}),
       },
     },
     null,

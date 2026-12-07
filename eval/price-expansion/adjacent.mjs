@@ -252,11 +252,14 @@ async function checkCase(test, revision) {
   // The simulated service points to real passage IDs from the current input.
   // Some replies purposely cite the wrong passage or omit an explicit expense.
   let calls = 0;
+  let reservations = 0;
   const provider = {
     model: "synthetic-decoder-review",
     supportsReadbacks: true,
     checkInput: checkBindingInput,
-    async reserve() {},
+    async reserve() {
+      reservations++;
+    },
     async run(_system, body) {
       calls++;
       const { passages } = JSON.parse(body);
@@ -279,7 +282,19 @@ async function checkCase(test, revision) {
     context,
     revision,
   );
-  assert.equal(calls, 1, test.id + " must use exactly one simulated reply.");
+  const scopedBeforeModel =
+    revision === "workshop-interpreter/16.2" && test.id === "unit-mismatch";
+  const requiredCalls = scopedBeforeModel ? 0 : 1;
+  assert.equal(
+    calls,
+    requiredCalls,
+    test.id + " used an unexpected number of simulated replies.",
+  );
+  assert.equal(reservations, requiredCalls);
+  if (scopedBeforeModel) {
+    assert.equal(result.code, "unsupported_scope");
+    assert.equal(result.output?.kind, "unsupported");
+  }
   const output = result.output;
   const observed =
     output?.kind === "proposal"
@@ -291,6 +306,9 @@ async function checkCase(test, revision) {
       Object.keys(observed).length === output.ops.length);
   return {
     id: test.id,
+    ...(revision === "workshop-interpreter/16.2"
+      ? { simulatedReservations: reservations, simulatedReplies: calls }
+      : {}),
     observed: output?.kind ?? "invalid",
     operations: observed,
     citedSources: output?.refs?.map((ref) => ref.sourceId) ?? [],
@@ -306,13 +324,15 @@ const summary = {
   scheduledCases: cases.length,
   revisions: {},
 };
-const versions = process.argv.includes("--v16.1")
-  ? ["16.1"]
-  : process.argv.includes("--v16")
-    ? [16]
-    : process.argv.includes("--v15")
-      ? [15]
-      : [13, 14];
+const versions = process.argv.includes("--v16.2")
+  ? ["16.2"]
+  : process.argv.includes("--v16.1")
+    ? ["16.1"]
+    : process.argv.includes("--v16")
+      ? [16]
+      : process.argv.includes("--v15")
+        ? [15]
+        : [13, 14];
 for (const version of versions) {
   const revision = "workshop-interpreter/" + version;
   const rows = [];

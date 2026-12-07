@@ -423,6 +423,16 @@ assert.deepEqual(
   read(reservePricing("post-study.json")),
   "The separately labeled 16.1 post-study release replay changed",
 );
+run(
+  "eval/price-grounding-reserve/release-replay.mjs",
+  ["--v16.2"],
+  "post-study-price-replay-16.2.json",
+);
+assert.deepEqual(
+  read(file("post-study-price-replay-16.2.json")),
+  read(reservePricing("post-study-16.2.json")),
+  "The 16.2 pre-model release replay changed",
+);
 
 assert.deepEqual(reservePricingScores, read(reservePricing("scores.json")));
 run(

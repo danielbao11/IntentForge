@@ -1,0 +1,109 @@
+{
+  "revision": "workshop-interpreter/16.2",
+  "comparisonTo": "workshop-interpreter/16.1",
+  "freshCases": 0,
+  "liveCalls": 0,
+  "studies": [
+    {
+      "study": "fresh",
+      "count": 16,
+      "exact": 16,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "transfer",
+      "count": 12,
+      "exact": 12,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "generalization",
+      "count": 40,
+      "exact": 40,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "pricing",
+      "count": 60,
+      "exact": 60,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-confirmation",
+      "count": 72,
+      "exact": 72,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-expansion",
+      "count": 108,
+      "exact": 108,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-grounding",
+      "count": 120,
+      "exact": 120,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    },
+    {
+      "study": "price-grounding-reserve",
+      "count": 48,
+      "exact": 28,
+      "incorrectProposals": 0,
+      "gains": [],
+      "losses": [],
+      "changedOutputs": []
+    }
+  ],
+  "preModelOutcomes": [
+    {
+      "study": "price-expansion",
+      "id": "px058",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    },
+    {
+      "study": "price-grounding-reserve",
+      "id": "gr028",
+      "observed": "unsupported",
+      "code": "unsupported_scope",
+      "previousReservations": 1,
+      "previousRecordedResponsesRead": 1,
+      "candidateReservations": 0,
+      "candidateRecordedResponsesRead": 0
+    }
+  ],
+  "syntheticControls": {
+    "adjacent": 30,
+    "transformations": 156,
+    "adjacentWithoutModel": [
+      "unit-mismatch"
+    ]
+  }
+}
