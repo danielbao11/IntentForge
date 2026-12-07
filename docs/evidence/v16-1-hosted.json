@@ -1,0 +1,44 @@
+{
+  "environment": "Workers Free",
+  "sourceCommit": "00e3238c8513b6d9cbdedc9024f5ff5fa654ba4c",
+  "reserveStudySource": "866f54af3a41d097c4977d7a1284a6dee5b8dfb8",
+  "deployedAt": "2026-12-07T04:59:51.246818Z",
+  "versionId": "132f3a7d-ba26-4069-8dc9-21c5837c1033",
+  "trafficPercent": 100,
+  "liveSharedAdmissionCheck": {
+    "checkedAt": "2026-12-07T05:01:05.938Z",
+    "revision": "workshop-interpreter/16.1",
+    "case": "gr028",
+    "status": "error",
+    "ops": [],
+    "code": "provider_error",
+    "attempts": [
+      {
+        "outcome": "provider_error",
+        "reason": "unclassified",
+        "latencyMs": 26
+      }
+    ],
+    "configurationRevision": 5
+  },
+  "livePriceReview": {
+    "checkedAt": "2026-12-07T05:00:13.382Z",
+    "interpreter": "workshop-interpreter/16.1",
+    "requestFromDisclosedCase": "pg042",
+    "document": "listing",
+    "reviewedCents": 2418,
+    "draftRoute": "human",
+    "initialDraftStatus": "error",
+    "inferenceCode": "provider_error",
+    "physicalModelAttempts": 1,
+    "configurationRevisionBeforeApply": 4,
+    "configurationRevisionAfterApply": 5,
+    "registrationQuotesCentsAfterApply": [
+      2500,
+      3208,
+      2266,
+      3274,
+      2418
+    ]
+  }
+}
