@@ -1,0 +1,55 @@
+{
+  "environment": "Workers Free",
+  "deployedAt": "2026-12-07T05:04:54.885442Z",
+  "versionId": "33ee327c-5e69-484b-93b3-45d7ee353167",
+  "trafficPercent": 100,
+  "sourceCommit": "9af912cb965b7004efcae45b3352741c73ba383d",
+  "priorStudySource": "866f54af3a41d097c4977d7a1284a6dee5b8dfb8",
+  "freeCheck": {
+    "checkedAt": "2026-12-07T05:04:50.421Z",
+    "accountUpperBoundBeforeChecks": 3574,
+    "worstCasePerAttempt": 200
+  },
+  "groupRefusal": {
+    "checkedAt": "2026-12-07T05:05:10.338Z",
+    "revision": "workshop-interpreter/16.2",
+    "kind": "group",
+    "mode": "scope check",
+    "status": "unsupported",
+    "code": "unsupported_scope",
+    "ops": [],
+    "attempts": [],
+    "configurationRevision": 5,
+    "quotes": [
+      2500,
+      3208,
+      2266,
+      3274,
+      2418
+    ]
+  },
+  "liveIndividualPriceAttempt": {
+    "checkedAt": "2026-12-07T05:05:11.053Z",
+    "revision": "workshop-interpreter/16.2",
+    "kind": "individual",
+    "mode": "live",
+    "status": "error",
+    "code": "provider_error",
+    "ops": [],
+    "attempts": [
+      {
+        "outcome": "provider_error",
+        "reason": "rate_limited",
+        "latencyMs": 50
+      }
+    ],
+    "configurationRevision": 5,
+    "quotes": [
+      2500,
+      3208,
+      2266,
+      3274,
+      2418
+    ]
+  }
+}
