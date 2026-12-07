@@ -653,6 +653,7 @@ export function Thread({
             ["clarification", "unsupported", "error", "stale"].includes(
               p.status,
             )) ||
+            p.mode === "scope check" ||
             p.priceConfirmation) && (
             <button
               className="btn secondary"

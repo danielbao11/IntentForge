@@ -1,3 +1,7 @@
+import {
+  citedTicketUnit,
+  requestedTicketUnit,
+} from "../packages/semantic-engine/ticket-unit.ts";
 import { confirmedExpense } from "./workshop-fields.ts";
 import { canonical } from "../packages/semantic-engine/index.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
@@ -58,19 +62,31 @@ export const PRICE_GROUNDING_REVISION = "workshop-interpreter/15";
 export const PRICE_ASSIGNMENT_REVISION = "workshop-interpreter/16";
 export const SHARED_ADMISSION_REVISION = "workshop-interpreter/16.1";
 export const SCOPE_REVISION = "workshop-interpreter/16.2";
-export const PROMPT_REVISION = "workshop-interpreter/17";
+export const UNIT_TRANSFER_REVISION = "workshop-interpreter/17";
+export const PROMPT_REVISION = "workshop-interpreter/17.1";
 
 export function requestScopeRefusal(
   request: string,
-  checkCheckout = true,
-): Extract<Output, { kind: "unsupported" }> | undefined {
-  if (asksForSharedAdmission(request))
+  revision: string = PROMPT_REVISION,
+): Exclude<Output, { kind: "proposal" }> | undefined {
+  const unit =
+    revision === PROMPT_REVISION ? requestedTicketUnit(request) : undefined;
+  if (unit === "unclear")
+    return {
+      kind: "clarification",
+      question:
+        "Does the quoted price cover one attendee or the whole group? Please confirm the amount for one future paid place.",
+      choices: [],
+    };
+  if (unit === "group" || asksForSharedAdmission(request))
     return {
       kind: "unsupported",
       reason:
         "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group.",
     };
-  const reason = checkCheckout && explicitCheckoutRefusal(request);
+  const reason =
+    (revision === PROMPT_REVISION || revision === UNIT_TRANSFER_REVISION) &&
+    explicitCheckoutRefusal(request);
   if (reason) return { kind: "unsupported", reason };
 }
 const frozenPolicy =
@@ -417,6 +433,7 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | typeof PROMPT_REVISION
+    | typeof UNIT_TRANSFER_REVISION
     | typeof SCOPE_REVISION
     | typeof SHARED_ADMISSION_REVISION
     | typeof PRICE_ASSIGNMENT_REVISION
@@ -442,15 +459,20 @@ export async function interpret(
     refs?: { sourceId: string; quote: string }[];
     readback?: string;
   }[] = [];
-  const preModelScope =
-    revision === PROMPT_REVISION || revision === SCOPE_REVISION;
+  const transfer =
+    revision === PROMPT_REVISION || revision === UNIT_TRANSFER_REVISION;
+  const preModelScope = transfer || revision === SCOPE_REVISION;
   if (preModelScope) {
-    const refusal = requestScopeRefusal(
-      context.request,
-      revision === PROMPT_REVISION,
-    );
+    const refusal = requestScopeRefusal(context.request, revision);
     if (refusal)
-      return { output: refusal, attempts, code: "unsupported_scope" };
+      return {
+        output: refusal,
+        attempts,
+        code:
+          refusal.kind === "unsupported"
+            ? "unsupported_scope"
+            : "ticket_unit_unclear",
+      };
   }
   const checksSharedAdmission =
     preModelScope || revision === SHARED_ADMISSION_REVISION;
@@ -533,7 +555,10 @@ export async function interpret(
             );
       // Revision 16.1 checked only after a model response arrived.
       if (recognized && revision === SHARED_ADMISSION_REVISION) {
-        const refusal = requestScopeRefusal(context.request, false);
+        const refusal = requestScopeRefusal(
+          context.request,
+          SHARED_ADMISSION_REVISION,
+        );
         if (refusal) return refusal;
       }
       const boundary =
@@ -566,7 +591,7 @@ export async function interpret(
         context.spec.priceCents,
         sourceTitles,
         priceReading,
-        revision === PROMPT_REVISION ? context.spec : undefined,
+        transfer ? context.spec : undefined,
       );
       if (assignment) {
         priceReading = assignment.reading;
@@ -612,7 +637,12 @@ export async function interpret(
         typeof cents === "number" &&
         output.refs.some((ref) => {
           const source = context.sources.find((doc) => doc.id === ref.sourceId);
-          return source && citesGroupAmount(source.text, ref.quote, cents);
+          return (
+            source &&
+            (citesGroupAmount(source.text, ref.quote, cents) ||
+              (revision === PROMPT_REVISION &&
+                citedTicketUnit(source.text, ref.quote, cents)))
+          );
         })
       )
         return {
@@ -719,7 +749,7 @@ export async function interpret(
     } catch (error) {
       const reason = providerFailure(error);
       const detail =
-        revision === PROMPT_REVISION &&
+        transfer &&
         reason === "rate_limited" &&
         error &&
         typeof error === "object" &&

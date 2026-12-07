@@ -14,6 +14,7 @@ import {
 } from "./model.ts";
 import { prepare, type ReviewSelection } from "./review.ts";
 
+import { citedTicketUnit } from "../packages/semantic-engine/ticket-unit.ts";
 import { quotedPriceChoices } from "../packages/semantic-engine/quoted-usd.ts";
 
 export type Body = Record<string, unknown>;
@@ -282,6 +283,7 @@ export function command(
         "literal",
         "baseHead",
         "sourceVersions",
+        "assignIndividualRate",
       ]);
       const parent =
         b.parentId === undefined ? undefined : lookup(s, b.parentId);
@@ -331,6 +333,19 @@ export function command(
         "unquoted_price",
         "Select a complete USD amount and passage from the reviewed source.",
       );
+      const sourceUnit = citedTicketUnit(
+        evidence.text,
+        selected.quote,
+        selected.cents,
+      );
+      demand(
+        sourceUnit
+          ? b.assignIndividualRate === true
+          : b.assignIndividualRate === undefined,
+        422,
+        "review_ticket_unit",
+        "Confirm that you are proposing a new rate for one attendee using the amount from this passage.",
+      );
       const pinned = parent?.sourceIds
         .map((id) => s.sources.find((doc) => doc.id === id))
         .find((doc) => doc?.id.startsWith("request-") && doc.text === request);
@@ -355,12 +370,20 @@ export function command(
         priceConfirmation: {
           literal: selected.literal,
           previousCents: s.spec.priceCents,
+          ...(sourceUnit ? { assignedIndividualRateFrom: sourceUnit } : {}),
         },
-        interpretation:
-          actor.name +
-          " selected " +
-          selected.literal +
-          " from the cited passage for one future paid ticket.",
+        interpretation: sourceUnit
+          ? actor.name +
+            " proposed " +
+            selected.literal +
+            " as a new individual rate. The source passage " +
+            (sourceUnit === "group"
+              ? "quotes a group price."
+              : "leaves the ticket unit open.")
+          : actor.name +
+            " selected " +
+            selected.literal +
+            " from the cited passage for one future paid ticket.",
       });
       prepare(s, { proposalIds: [p.id] });
       activateRevision(s, p);

@@ -554,6 +554,10 @@ export function createApp(store: Store, options: Options = {}) {
           "Choose at least one source in a room with space for a request.",
         );
         const scopeRefusal = requestScopeRefusal(request);
+        const scopeCode =
+          scopeRefusal?.kind === "clarification"
+            ? "ticket_unit_unclear"
+            : "unsupported_scope";
         demand(
           scopeRefusal || provider,
           503,
@@ -587,15 +591,17 @@ export function createApp(store: Store, options: Options = {}) {
           ops: [],
           request,
           interpretation:
-            scopeRefusal?.reason ?? "Awaiting the provider response.",
+            scopeRefusal?.kind === "clarification"
+              ? scopeRefusal.question
+              : (scopeRefusal?.reason ?? "Awaiting the provider response."),
           mode: scopeRefusal ? "scope check" : "live",
-          status: scopeRefusal ? "unsupported" : "interpreting",
+          status: scopeRefusal?.kind ?? "interpreting",
           createdAt: now(),
           ...(parent ? { parentId: parent.id } : {}),
           inference: {
             context,
             ...(scopeRefusal
-              ? { code: "unsupported_scope", attempts: [] }
+              ? { code: scopeCode, attempts: [] }
               : { model: provider?.model }),
             promptRevision: PROMPT_REVISION,
           },
@@ -606,7 +612,7 @@ export function createApp(store: Store, options: Options = {}) {
           emit(store, s, "interpretation.completed", {
             proposalId: p.id,
             status: p.status,
-            code: "unsupported_scope",
+            code: scopeCode,
           });
         } else {
           emit(store, s, "interpretation.started", { proposalId: p.id });

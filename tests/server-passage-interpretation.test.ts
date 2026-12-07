@@ -41,6 +41,7 @@ async function probe(
     | typeof PREVIOUS_PROMPT_REVISION
     | typeof GROUNDED_PROMPT_REVISION
     | typeof PROMPT_REVISION = PROMPT_REVISION,
+  expectedCalls = 1,
 ) {
   let reserved = 0,
     calls = 0;
@@ -65,8 +66,8 @@ async function probe(
     context(request, sources),
     revision,
   );
-  assert.equal(reserved, 1);
-  assert.equal(calls, 1);
+  assert.equal(reserved, expectedCalls);
+  assert.equal(calls, expectedCalls);
   return { result, payload };
 }
 test("v8 captures retain their original wire messages and validated behavior", async () => {
@@ -915,13 +916,26 @@ test("repairs for old and inclusive figures preserve scope, current-price precon
 
 test("a group rate in either the request or its selected source cannot be applied per person", async () => {
   const group = [
-    "Make the ticket price $28.66 per pair. That price is for two people together.",
-    "Set the admission price to $28.66. The amount is for three participants together.",
-    "Make the new ticket a family rate of $28.66.",
-  ];
-  for (const request of group) {
-    const r = await probe(request, { edits: [["price", "$28.66", "P1"]] });
+    [
+      "Make the ticket price $28.66 per pair. That price is for two people together.",
+      0,
+    ],
+    [
+      "Set the admission price to $28.66. The amount is for three participants together.",
+      1,
+    ],
+    ["Make the new ticket a family rate of $28.66.", 0],
+  ] as const;
+  for (const [request, calls] of group) {
+    const r = await probe(
+      request,
+      { edits: [["price", "$28.66", "P1"]] },
+      [],
+      PROMPT_REVISION,
+      calls,
+    );
     assert.notEqual(r.result.output?.kind, "proposal", request);
+    if (calls === 0) assert.equal(r.result.code, "unsupported_scope", request);
   }
   const source = {
     id: "handout",

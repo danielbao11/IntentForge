@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { citedTicketUnit } from "../../packages/semantic-engine/ticket-unit";
 import { quotedPriceChoices } from "../../packages/semantic-engine/quoted-usd";
 import type { Proposal, Room } from "./types";
 import { money } from "./types";
@@ -27,6 +28,7 @@ export function PriceConfirmation({
   const [note, setNote] = useState(parent?.request ?? request);
   const [source, setSource] = useState("");
   const [picked, setPicked] = useState("");
+  const [assigned, setAssigned] = useState(false);
   const [working, setWorking] = useState(false);
   const [failure, setFailure] = useState("");
   const radioName = useId();
@@ -57,15 +59,23 @@ export function PriceConfirmation({
         room.sources.find((s) => s.id === id)?.version === seen.versions[id],
     );
   const chosenDoc = docs.find((s) => s.id === source);
-  const choices = quotedPriceChoices(
-    source === "@request" ? note : (chosenDoc?.text ?? ""),
-  );
+  const evidenceText = source === "@request" ? note : (chosenDoc?.text ?? "");
+  const choices = quotedPriceChoices(evidenceText);
   const chosen = choices.find(
     (c) => JSON.stringify([c.quote, c.literal]) === picked,
   );
+  const sourceUnit =
+    chosen && citedTicketUnit(evidenceText, chosen.quote, chosen.cents);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (working || !chosen || !fresh || !note.trim()) return;
+    if (
+      working ||
+      !chosen ||
+      !fresh ||
+      !note.trim() ||
+      (sourceUnit && !assigned)
+    )
+      return;
     setWorking(true);
     setFailure("");
     try {
@@ -78,6 +88,7 @@ export function PriceConfirmation({
         sourceId: source,
         quote: chosen.quote,
         literal: chosen.literal,
+        ...(sourceUnit && assigned ? { assignIndividualRate: true } : {}),
       });
       done(result.proposalId);
     } catch (err) {
@@ -113,6 +124,7 @@ export function PriceConfirmation({
             onChange={(e) => {
               setNote(e.target.value);
               if (source === "@request") setPicked("");
+              setAssigned(false);
             }}
           />
         </label>
@@ -126,6 +138,7 @@ export function PriceConfirmation({
           onChange={(e) => {
             setSource(e.target.value);
             setPicked("");
+            setAssigned(false);
             setFailure("");
           }}
         >
@@ -150,7 +163,10 @@ export function PriceConfirmation({
                     type="radio"
                     name={radioName}
                     checked={picked === value}
-                    onChange={() => setPicked(value)}
+                    onChange={() => {
+                      setPicked(value);
+                      setAssigned(false);
+                    }}
                     required
                   />
                   <span>
@@ -167,6 +183,27 @@ export function PriceConfirmation({
             source, or enter a price in a structured edit.
           </p>
         ))}
+      {chosen && sourceUnit && (
+        <div className="revision-context">
+          <h3>
+            {sourceUnit === "group"
+              ? "This passage quotes a group price"
+              : "This passage leaves the price unit open"}
+          </h3>
+          <p>
+            Choose a passage for one attendee, or explicitly propose a new
+            individual rate.
+          </p>
+          <label className="check-hit">
+            <input
+              type="checkbox"
+              checked={assigned}
+              onChange={(e) => setAssigned(e.target.checked)}
+            />
+            Propose {money(chosen.cents)} as a new price for one paid place
+          </label>
+        </div>
+      )}
       {chosen && (
         <p className="field-sample">
           Current ticket {money(room.spec.priceCents)} → proposed{" "}
@@ -186,6 +223,7 @@ export function PriceConfirmation({
             onClick={() => {
               setSeen(view());
               setPicked("");
+              setAssigned(false);
               setFailure("");
             }}
           >
@@ -197,7 +235,13 @@ export function PriceConfirmation({
       <div className="thread-actions">
         <button
           className="btn primary"
-          disabled={working || !fresh || !chosen || !note.trim()}
+          disabled={
+            working ||
+            !fresh ||
+            !chosen ||
+            !note.trim() ||
+            Boolean(sourceUnit && !assigned)
+          }
         >
           {working ? "Saving proposal…" : "Propose selected price"}
         </button>

@@ -38,7 +38,11 @@ export type Proposal = {
   restoreHead?: number;
   rationale?: string;
   anchors?: { sourceId: string; quote: string }[];
-  priceConfirmation?: { literal: string; previousCents: number };
+  priceConfirmation?: {
+    literal: string;
+    previousCents: number;
+    assignedIndividualRateFrom?: "group" | "unclear";
+  };
   inference?: Record<string, unknown>;
 };
 export type Registration = {

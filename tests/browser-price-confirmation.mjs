@@ -59,6 +59,17 @@ export async function humanPriceUI(tab, base) {
         );
         assert.equal(
           (
+            await room("source", {
+              id: "family-rate",
+              title: "Family admission board",
+              text: "Household price $80.31.",
+              version: 0,
+            })
+          ).status,
+          200,
+        );
+        assert.equal(
+          (
             await room("register", {
               name: "Example Early Attendee",
               ticketTier: "paid",
@@ -134,6 +145,12 @@ export async function humanPriceUI(tab, base) {
     assert.ok(await propose.isDisabled());
     await tab.setViewportSize({ width: 390, height: 844 });
     const radio = dialog.getByRole("radio", { name: /\$32\.74/ });
+    assert.equal(
+      await dialog
+        .getByRole("checkbox", { name: /as a new price for one paid place/ })
+        .count(),
+      0,
+    );
     await radio.focus();
     await tab.keyboard.press("Space");
     assert.ok(await radio.isChecked());
@@ -194,6 +211,47 @@ export async function humanPriceUI(tab, base) {
       state.registrations.map((row) => row.quotedPriceCents),
       [2500, 3274],
     );
+    await btn("Propose change").click();
+    await btn("Live AI").click();
+    const groupRequest =
+      "Let family members share the same ticket at the household price of $80.31.";
+    await dialog.getByLabel("Request", { exact: true }).fill(groupRequest);
+    await dialog
+      .getByLabel("Source", { exact: true })
+      .selectOption("family-rate");
+    await dialog
+      .getByRole("button", { name: "Propose change", exact: true })
+      .click();
+    await dialog
+      .getByText(/This workshop cannot sell a shared admission/)
+      .waitFor();
+    await btn("Choose a quoted ticket price").click();
+    await dialog.getByLabel("Price source").selectOption("family-rate");
+    await dialog.getByRole("radio", { name: /\$80.31/ }).check();
+    const individual = dialog.getByRole("checkbox", {
+      name: "Propose $80.31 as a new price for one paid place",
+    });
+    assert.ok(await individual.isVisible());
+    assert.ok(await propose.isDisabled());
+    await individual.check();
+    assert.ok(await propose.isEnabled());
+    await propose.click();
+    await dialog
+      .getByText(/proposed \$80.31 as a new individual rate/)
+      .waitFor();
+    const settled = (await room("state")).body;
+    const newRate = settled.proposals.find(
+      (p) => p.id === responses.at(-1).proposalId,
+    );
+    assert.equal(newRate.request, groupRequest);
+    assert.equal(newRate.priceConfirmation.assignedIndividualRateFrom, "group");
+    assert.equal(newRate.mode, "structured");
+    assert.equal(newRate.inference, undefined);
+    assert.equal(
+      settled.proposals.find((p) => p.id === newRate.parentId).mode,
+      "scope check",
+    );
+    assert.equal(settled.spec.priceCents, 3274);
     assert.equal(reservations, 1);
     assert.equal(calls, 0);
   } finally {

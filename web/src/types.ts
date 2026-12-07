@@ -61,7 +61,11 @@ export type Proposal = {
   restoreHead?: number;
   sourceVersions: Record<string, number>;
   anchors?: { sourceId: string; quote: string }[];
-  priceConfirmation?: { literal: string; previousCents: number };
+  priceConfirmation?: {
+    literal: string;
+    previousCents: number;
+    assignedIndividualRateFrom?: "group" | "unclear";
+  };
   inference?: { choices?: string[]; attempts?: { readback?: string }[] };
   rationale?: string;
   createdAt: number;

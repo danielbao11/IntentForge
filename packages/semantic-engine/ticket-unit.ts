@@ -1,0 +1,101 @@
+import { citedMoney } from "./quoted-usd.ts";
+
+// A household can book separate seats at one rate each. The unit changes only
+// when the amount or entitlement covers the people collectively.
+export type NonIndividualUnit = "group" | "unclear";
+const personal =
+  /\b(?:per (?:person|attendee|guest|member|participant|seat|ticket|head)|(?:for |to |from |charge )?(?:each|every) (?:individual|person|attendee|team member|participant|seat)|(?:ticket|seat|dollars?|\d+) (?:apiece|each)|individually priced)\b/;
+const groupPrice =
+  /\b(?:per (?:household|family|team|group|party|crew|couple|pair)|(?:household|family|team|group|party|crew)(?: wide)? (?:price|fare|rate|total|package|pass|ticket)|(?:whole|entire) (?:household|family|team|group|party|crew) (?:entry|admission|ticket|pass)|for (?:the |our |their )?(?:whole|entire) (?:household|family|team|group|party|crew)|for (?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9]\d+) (?:people|persons|participants|guests|attendees|seats) together)\b/;
+const sharesTicket =
+  /\b(?:shared|joint) (?:paid )?(?:admission|entry|pass|ticket)\b(?! (?:price|rate|details|information|link|url|notice|sheet))|\bshar(?:e|es|ing)\s+(?:(?:the|a|an|one|single|same|paid|workshop)\s+){1,4}(?:ticket|admission|pass|entry)\b(?!\s+(?:price|rate|details|information|link|url|notice|sheet))|\b(?:one|the same|single|joint|shared) (?:paid )?(?:admission|ticket|pass|booking)\s+(?:shared|for (?:the )?(?:entire|whole)|covering|admitting)\b/;
+const multipleOnOne =
+  /\b(?:cover(?:ing|s)?|admit(?:ting|s)?|for)\s+(?:both|all|two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9]\d+)\b.{0,50}\b(?:on|with|under|using)\s+(?:a |the )?(?:one|same|single|shared) (?:booking|registration|admission|ticket|pass)\b/;
+function segments(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[-‐‑–—]/g, " ")
+    .split(
+      /(?<=[.!?])\s+|[;\n]+|\s+(?:but|whereas|instead,)\s+|(?:,\s*|\s+and\s+)(?=(?:(?:an?|one|the) )?(?:individual|family|household|single|per person)\b)/,
+    )
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+function unit(text: string): NonIndividualUnit | undefined {
+  if (
+    /^(?:please )?(?:do not|don't|no|never|ignore|omit|instead of|rather than)\b/.test(
+      text,
+    )
+  )
+    return;
+  const scope = text.split(
+    /\b(?:rather than|instead of|without|do not|don't|not (?:a|as|per|the|for))\b/,
+  )[0];
+  const sharing = sharesTicket.test(scope) || multipleOnOne.test(scope);
+  const collective = groupPrice.test(scope) || sharing;
+  const alternative = /\b(?:or|whether|unsure|unclear)\b/.test(scope);
+  if (
+    alternative &&
+    /\b(?:person|individual|attendee|seat|per head)\b/.test(scope) &&
+    /\b(?:household|family|team|crew|group|party)\b/.test(scope)
+  )
+    return "unclear";
+  if (!collective) return;
+  if (
+    personal.test(scope) &&
+    /\b(?:or|either|unsure|unclear|whether)\b/.test(scope)
+  )
+    return "unclear";
+  if (
+    /\b(?:not sure|undecided|uncertain|unconfirmed|not clear|might)\b/.test(
+      scope,
+    )
+  )
+    return "unclear";
+  return sharing || !personal.test(scope) ? "group" : undefined;
+}
+export function requestedTicketUnit(
+  request: string,
+): NonIndividualUnit | undefined {
+  const wording = request.replace(
+    /["“][^"”]*[a-z][^"”]*["”]/gi,
+    "quoted wording",
+  );
+  const clauses = segments(wording);
+  for (const clause of clauses) {
+    if (
+      /^(?:please )?(?:change|set|make|rename|add|update)\s+(?:(?:the|our|event|workshop|new|an?|optional)\s+)*(?:title|name|question|field|dropdown|capacity|expense|budget|cost)\b/.test(
+        clause,
+      )
+    )
+      continue;
+    if (
+      !/^(?:(?:please|can you|could you|i want to|we want to|we need to) )*(?:sell|offer|charge|price|quote|give|let|allow|set|make|use|issue|create|admit|i want|we want|we need|i'd like|we'd like|should we|could the|could this|is this|is the|is \$|would \$)\b/.test(
+        clause,
+      )
+    )
+      continue;
+    const invalid = unit(clause);
+    if (invalid) return invalid;
+  }
+}
+export function citedTicketUnit(
+  text: string,
+  quote: string,
+  cents: number,
+): NonIndividualUnit | undefined {
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[-‐‑–—]/g, " ");
+  const cited = norm(quote);
+  for (const clause of segments(text)) {
+    if (!(clause.includes(cited) || cited.includes(clause))) continue;
+    if (!citedMoney(clause, clause).some((token) => token.cents === cents))
+      continue;
+    const invalid = unit(clause);
+    if (invalid) return invalid;
+  }
+}
