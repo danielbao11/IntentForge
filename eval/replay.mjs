@@ -5,6 +5,12 @@ import {
   checkerVersion,
   canonical,
 } from "../packages/semantic-engine/index.ts";
+if (process.argv.length > 3) {
+  console.error(
+    "Pass a single witness file. Usage: npm run replay -- [file.json]",
+  );
+  process.exit(1);
+}
 const file =
   process.argv[2] ??
   new URL("./counterexamples/flagship.json", import.meta.url);

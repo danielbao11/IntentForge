@@ -2,6 +2,8 @@
 
 Use Node 24 and npm. Start with `npm ci`, then `npm run build`, `npm test`, `npm run eval`, and `npm start`. Use a disposable room for browser checks.
 
+To verify a downloaded consequence witness, run `npm run replay -- "./path/to/witness.json"` from the repository root. The command recalculates the witness offline and exits nonzero if the expected result differs. Without a file argument it checks the bundled flagship example.
+
 * The TypeScript engine owns typed operation validation, integer-cent arithmetic, comparison and witness generation. Keep UI and services on the same evaluator.
 * The authoritative room authenticates each mutation and independently checks the complete candidate, evidence, and accepted decisions in the commit transaction. Never trust displayed prices, client roles, model references or model consent.
 * Preserve original requests, versions, quoted ticket prices and historical records. Preview is isolated. Restoration appends a revision. An idempotency key is scoped and bound to its payload.
