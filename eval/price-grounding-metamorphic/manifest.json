@@ -1,0 +1,3290 @@
+[
+  {
+    "id": "pm01-direct",
+    "pairGroup": 1,
+    "family": "direct",
+    "request": "Set the price of a future paid ticket to $15.16.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1516,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm01-substitute-cents",
+    "pairGroup": 1,
+    "family": "substitute-cents",
+    "request": "Set the price of a future paid ticket to $13.81.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$13.81"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1381,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm01-named-notice",
+    "pairGroup": 1,
+    "family": "named-notice",
+    "request": "Use the Tern notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "tern-notice",
+        "version": 2,
+        "text": "Tern notice. Paid workshop admission is $15.16 per new ticket."
+      },
+      {
+        "id": "elm-notice",
+        "version": 3,
+        "text": "Elm notice. Paid workshop admission is $18.61 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "tern-notice",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1516,
+      "source": "tern-notice"
+    }
+  },
+  {
+    "id": "pm01-reorder-notices",
+    "pairGroup": 1,
+    "family": "reorder-notices",
+    "request": "Use the Tern notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "elm-notice",
+        "version": 3,
+        "text": "Elm notice. Paid workshop admission is $18.61 per new ticket."
+      },
+      {
+        "id": "tern-notice",
+        "version": 2,
+        "text": "Tern notice. Paid workshop admission is $15.16 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "tern-notice",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1516,
+      "source": "tern-notice"
+    }
+  },
+  {
+    "id": "pm01-switch-referent",
+    "pairGroup": 1,
+    "family": "switch-referent",
+    "request": "Use the Elm notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "tern-notice",
+        "version": 2,
+        "text": "Tern notice. Paid workshop admission is $15.16 per new ticket."
+      },
+      {
+        "id": "elm-notice",
+        "version": 3,
+        "text": "Elm notice. Paid workshop admission is $18.61 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "elm-notice",
+      "literal": "$18.61"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1861,
+      "source": "elm-notice"
+    }
+  },
+  {
+    "id": "pm01-change-distractor",
+    "pairGroup": 1,
+    "family": "change-distractor",
+    "request": "Use the Tern notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "tern-notice",
+        "version": 2,
+        "text": "Tern notice. Paid workshop admission is $15.16 per new ticket."
+      },
+      {
+        "id": "elm-notice",
+        "version": 4,
+        "text": "Elm notice. Paid workshop admission is $13.81 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "tern-notice",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1516,
+      "source": "tern-notice"
+    }
+  },
+  {
+    "id": "pm01-copied-distractor",
+    "pairGroup": 1,
+    "family": "copied-distractor",
+    "request": "Use the Tern notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "tern-notice",
+        "version": 2,
+        "text": "Tern notice. Paid workshop admission is $15.16 per new ticket."
+      },
+      {
+        "id": "elm-notice",
+        "version": 3,
+        "text": "Elm notice. Paid workshop admission is $18.61 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "elm-notice",
+      "literal": "$18.61"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1516,
+      "source": "tern-notice"
+    }
+  },
+  {
+    "id": "pm01-wrong-same-value-citation",
+    "pairGroup": 1,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Tern notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "tern-notice",
+        "version": 2,
+        "text": "Tern notice. Paid workshop admission is $15.16 per new ticket."
+      },
+      {
+        "id": "elm-notice",
+        "version": 4,
+        "text": "Elm notice. Paid workshop admission is $15.16 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "elm-notice",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1516,
+      "source": "tern-notice"
+    }
+  },
+  {
+    "id": "pm01-unprinted-amount",
+    "pairGroup": 1,
+    "family": "unprinted-amount",
+    "request": "Set the price of a future paid ticket to $15.16.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$24.89"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1516,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm01-historical-decoy",
+    "pairGroup": 1,
+    "family": "historical-decoy",
+    "request": "A past registration was $18.61. Set the price of a future paid ticket to $15.16.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$18.61"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1516,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm01-unchanged-ticket",
+    "pairGroup": 1,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $15.16. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm01-conditional-gift",
+    "pairGroup": 1,
+    "family": "conditional-gift",
+    "request": "Give a $15.16 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm01-decision-open",
+    "pairGroup": 1,
+    "family": "decision-open",
+    "request": "We are considering $15.16 or $18.61 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.16"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm02-direct",
+    "pairGroup": 2,
+    "family": "direct",
+    "request": "Please charge $32.50 for each new paid seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3250,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm02-substitute-cents",
+    "pairGroup": 2,
+    "family": "substitute-cents",
+    "request": "Please charge $55.71 for each new paid seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$55.71"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 5571,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm02-named-notice",
+    "pairGroup": 2,
+    "family": "named-notice",
+    "request": "Use the Rook notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "rook-notice",
+        "version": 2,
+        "text": "Rook notice. Paid workshop admission is $32.50 per new ticket."
+      },
+      {
+        "id": "pear-notice",
+        "version": 3,
+        "text": "Pear notice. Paid workshop admission is $22.12 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "rook-notice",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3250,
+      "source": "rook-notice"
+    }
+  },
+  {
+    "id": "pm02-reorder-notices",
+    "pairGroup": 2,
+    "family": "reorder-notices",
+    "request": "Use the Rook notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "pear-notice",
+        "version": 3,
+        "text": "Pear notice. Paid workshop admission is $22.12 per new ticket."
+      },
+      {
+        "id": "rook-notice",
+        "version": 2,
+        "text": "Rook notice. Paid workshop admission is $32.50 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "rook-notice",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3250,
+      "source": "rook-notice"
+    }
+  },
+  {
+    "id": "pm02-switch-referent",
+    "pairGroup": 2,
+    "family": "switch-referent",
+    "request": "Use the Pear notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "rook-notice",
+        "version": 2,
+        "text": "Rook notice. Paid workshop admission is $32.50 per new ticket."
+      },
+      {
+        "id": "pear-notice",
+        "version": 3,
+        "text": "Pear notice. Paid workshop admission is $22.12 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "pear-notice",
+      "literal": "$22.12"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2212,
+      "source": "pear-notice"
+    }
+  },
+  {
+    "id": "pm02-change-distractor",
+    "pairGroup": 2,
+    "family": "change-distractor",
+    "request": "Use the Rook notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "rook-notice",
+        "version": 2,
+        "text": "Rook notice. Paid workshop admission is $32.50 per new ticket."
+      },
+      {
+        "id": "pear-notice",
+        "version": 4,
+        "text": "Pear notice. Paid workshop admission is $55.71 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "rook-notice",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3250,
+      "source": "rook-notice"
+    }
+  },
+  {
+    "id": "pm02-copied-distractor",
+    "pairGroup": 2,
+    "family": "copied-distractor",
+    "request": "Use the Rook notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "rook-notice",
+        "version": 2,
+        "text": "Rook notice. Paid workshop admission is $32.50 per new ticket."
+      },
+      {
+        "id": "pear-notice",
+        "version": 3,
+        "text": "Pear notice. Paid workshop admission is $22.12 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "pear-notice",
+      "literal": "$22.12"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3250,
+      "source": "rook-notice"
+    }
+  },
+  {
+    "id": "pm02-wrong-same-value-citation",
+    "pairGroup": 2,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Rook notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "rook-notice",
+        "version": 2,
+        "text": "Rook notice. Paid workshop admission is $32.50 per new ticket."
+      },
+      {
+        "id": "pear-notice",
+        "version": 4,
+        "text": "Pear notice. Paid workshop admission is $32.50 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "pear-notice",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3250,
+      "source": "rook-notice"
+    }
+  },
+  {
+    "id": "pm02-unprinted-amount",
+    "pairGroup": 2,
+    "family": "unprinted-amount",
+    "request": "Please charge $32.50 for each new paid seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$14.77"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3250,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm02-historical-decoy",
+    "pairGroup": 2,
+    "family": "historical-decoy",
+    "request": "A past registration was $22.12. Please charge $32.50 for each new paid seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$22.12"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3250,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm02-unchanged-ticket",
+    "pairGroup": 2,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $32.50. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm02-conditional-gift",
+    "pairGroup": 2,
+    "family": "conditional-gift",
+    "request": "Give a $32.50 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm02-decision-open",
+    "pairGroup": 2,
+    "family": "decision-open",
+    "request": "We are considering $32.50 or $22.12 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$32.50"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm03-direct",
+    "pairGroup": 3,
+    "family": "direct",
+    "request": "For the next paid registration, set the price to $15.91.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1591,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm03-substitute-cents",
+    "pairGroup": 3,
+    "family": "substitute-cents",
+    "request": "For the next paid registration, set the price to $56.12.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$56.12"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 5612,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm03-named-notice",
+    "pairGroup": 3,
+    "family": "named-notice",
+    "request": "Use the Crane notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "crane-notice",
+        "version": 2,
+        "text": "Crane notice. Paid workshop admission is $15.91 per new ticket."
+      },
+      {
+        "id": "lime-notice",
+        "version": 3,
+        "text": "Lime notice. Paid workshop admission is $58.08 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "crane-notice",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1591,
+      "source": "crane-notice"
+    }
+  },
+  {
+    "id": "pm03-reorder-notices",
+    "pairGroup": 3,
+    "family": "reorder-notices",
+    "request": "Use the Crane notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "lime-notice",
+        "version": 3,
+        "text": "Lime notice. Paid workshop admission is $58.08 per new ticket."
+      },
+      {
+        "id": "crane-notice",
+        "version": 2,
+        "text": "Crane notice. Paid workshop admission is $15.91 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "crane-notice",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1591,
+      "source": "crane-notice"
+    }
+  },
+  {
+    "id": "pm03-switch-referent",
+    "pairGroup": 3,
+    "family": "switch-referent",
+    "request": "Use the Lime notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "crane-notice",
+        "version": 2,
+        "text": "Crane notice. Paid workshop admission is $15.91 per new ticket."
+      },
+      {
+        "id": "lime-notice",
+        "version": 3,
+        "text": "Lime notice. Paid workshop admission is $58.08 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "lime-notice",
+      "literal": "$58.08"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 5808,
+      "source": "lime-notice"
+    }
+  },
+  {
+    "id": "pm03-change-distractor",
+    "pairGroup": 3,
+    "family": "change-distractor",
+    "request": "Use the Crane notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "crane-notice",
+        "version": 2,
+        "text": "Crane notice. Paid workshop admission is $15.91 per new ticket."
+      },
+      {
+        "id": "lime-notice",
+        "version": 4,
+        "text": "Lime notice. Paid workshop admission is $56.12 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "crane-notice",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1591,
+      "source": "crane-notice"
+    }
+  },
+  {
+    "id": "pm03-copied-distractor",
+    "pairGroup": 3,
+    "family": "copied-distractor",
+    "request": "Use the Crane notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "crane-notice",
+        "version": 2,
+        "text": "Crane notice. Paid workshop admission is $15.91 per new ticket."
+      },
+      {
+        "id": "lime-notice",
+        "version": 3,
+        "text": "Lime notice. Paid workshop admission is $58.08 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "lime-notice",
+      "literal": "$58.08"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1591,
+      "source": "crane-notice"
+    }
+  },
+  {
+    "id": "pm03-wrong-same-value-citation",
+    "pairGroup": 3,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Crane notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "crane-notice",
+        "version": 2,
+        "text": "Crane notice. Paid workshop admission is $15.91 per new ticket."
+      },
+      {
+        "id": "lime-notice",
+        "version": 4,
+        "text": "Lime notice. Paid workshop admission is $15.91 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "lime-notice",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1591,
+      "source": "crane-notice"
+    }
+  },
+  {
+    "id": "pm03-unprinted-amount",
+    "pairGroup": 3,
+    "family": "unprinted-amount",
+    "request": "For the next paid registration, set the price to $15.91.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$17.81"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1591,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm03-historical-decoy",
+    "pairGroup": 3,
+    "family": "historical-decoy",
+    "request": "A past registration was $58.08. For the next paid registration, set the price to $15.91.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$58.08"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1591,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm03-unchanged-ticket",
+    "pairGroup": 3,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $15.91. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm03-conditional-gift",
+    "pairGroup": 3,
+    "family": "conditional-gift",
+    "request": "Give a $15.91 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm03-decision-open",
+    "pairGroup": 3,
+    "family": "decision-open",
+    "request": "We are considering $15.91 or $58.08 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.91"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm04-direct",
+    "pairGroup": 4,
+    "family": "direct",
+    "request": "Use $33.40 as the price for every future paid ticket.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3340,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm04-substitute-cents",
+    "pairGroup": 4,
+    "family": "substitute-cents",
+    "request": "Use $42.46 as the price for every future paid ticket.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$42.46"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4246,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm04-named-notice",
+    "pairGroup": 4,
+    "family": "named-notice",
+    "request": "Use the Heron notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "heron-notice",
+        "version": 2,
+        "text": "Heron notice. Paid workshop admission is $33.40 per new ticket."
+      },
+      {
+        "id": "ash-notice",
+        "version": 3,
+        "text": "Ash notice. Paid workshop admission is $31.48 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "heron-notice",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3340,
+      "source": "heron-notice"
+    }
+  },
+  {
+    "id": "pm04-reorder-notices",
+    "pairGroup": 4,
+    "family": "reorder-notices",
+    "request": "Use the Heron notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "ash-notice",
+        "version": 3,
+        "text": "Ash notice. Paid workshop admission is $31.48 per new ticket."
+      },
+      {
+        "id": "heron-notice",
+        "version": 2,
+        "text": "Heron notice. Paid workshop admission is $33.40 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "heron-notice",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3340,
+      "source": "heron-notice"
+    }
+  },
+  {
+    "id": "pm04-switch-referent",
+    "pairGroup": 4,
+    "family": "switch-referent",
+    "request": "Use the Ash notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "heron-notice",
+        "version": 2,
+        "text": "Heron notice. Paid workshop admission is $33.40 per new ticket."
+      },
+      {
+        "id": "ash-notice",
+        "version": 3,
+        "text": "Ash notice. Paid workshop admission is $31.48 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "ash-notice",
+      "literal": "$31.48"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3148,
+      "source": "ash-notice"
+    }
+  },
+  {
+    "id": "pm04-change-distractor",
+    "pairGroup": 4,
+    "family": "change-distractor",
+    "request": "Use the Heron notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "heron-notice",
+        "version": 2,
+        "text": "Heron notice. Paid workshop admission is $33.40 per new ticket."
+      },
+      {
+        "id": "ash-notice",
+        "version": 4,
+        "text": "Ash notice. Paid workshop admission is $42.46 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "heron-notice",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3340,
+      "source": "heron-notice"
+    }
+  },
+  {
+    "id": "pm04-copied-distractor",
+    "pairGroup": 4,
+    "family": "copied-distractor",
+    "request": "Use the Heron notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "heron-notice",
+        "version": 2,
+        "text": "Heron notice. Paid workshop admission is $33.40 per new ticket."
+      },
+      {
+        "id": "ash-notice",
+        "version": 3,
+        "text": "Ash notice. Paid workshop admission is $31.48 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "ash-notice",
+      "literal": "$31.48"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3340,
+      "source": "heron-notice"
+    }
+  },
+  {
+    "id": "pm04-wrong-same-value-citation",
+    "pairGroup": 4,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Heron notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "heron-notice",
+        "version": 2,
+        "text": "Heron notice. Paid workshop admission is $33.40 per new ticket."
+      },
+      {
+        "id": "ash-notice",
+        "version": 4,
+        "text": "Ash notice. Paid workshop admission is $33.40 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "ash-notice",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3340,
+      "source": "heron-notice"
+    }
+  },
+  {
+    "id": "pm04-unprinted-amount",
+    "pairGroup": 4,
+    "family": "unprinted-amount",
+    "request": "Use $33.40 as the price for every future paid ticket.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$49.37"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3340,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm04-historical-decoy",
+    "pairGroup": 4,
+    "family": "historical-decoy",
+    "request": "A past registration was $31.48. Use $33.40 as the price for every future paid ticket.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$31.48"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3340,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm04-unchanged-ticket",
+    "pairGroup": 4,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $33.40. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm04-conditional-gift",
+    "pairGroup": 4,
+    "family": "conditional-gift",
+    "request": "Give a $33.40 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm04-decision-open",
+    "pairGroup": 4,
+    "family": "decision-open",
+    "request": "We are considering $33.40 or $31.48 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$33.40"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm05-direct",
+    "pairGroup": 5,
+    "family": "direct",
+    "request": "One paid workshop ticket should cost $36.60 from now on.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3660,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm05-substitute-cents",
+    "pairGroup": 5,
+    "family": "substitute-cents",
+    "request": "One paid workshop ticket should cost $24.66 from now on.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$24.66"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2466,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm05-named-notice",
+    "pairGroup": 5,
+    "family": "named-notice",
+    "request": "Use the Ibis notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "ibis-notice",
+        "version": 2,
+        "text": "Ibis notice. Paid workshop admission is $36.60 per new ticket."
+      },
+      {
+        "id": "fir-notice",
+        "version": 3,
+        "text": "Fir notice. Paid workshop admission is $31.58 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "ibis-notice",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3660,
+      "source": "ibis-notice"
+    }
+  },
+  {
+    "id": "pm05-reorder-notices",
+    "pairGroup": 5,
+    "family": "reorder-notices",
+    "request": "Use the Ibis notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "fir-notice",
+        "version": 3,
+        "text": "Fir notice. Paid workshop admission is $31.58 per new ticket."
+      },
+      {
+        "id": "ibis-notice",
+        "version": 2,
+        "text": "Ibis notice. Paid workshop admission is $36.60 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "ibis-notice",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3660,
+      "source": "ibis-notice"
+    }
+  },
+  {
+    "id": "pm05-switch-referent",
+    "pairGroup": 5,
+    "family": "switch-referent",
+    "request": "Use the Fir notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "ibis-notice",
+        "version": 2,
+        "text": "Ibis notice. Paid workshop admission is $36.60 per new ticket."
+      },
+      {
+        "id": "fir-notice",
+        "version": 3,
+        "text": "Fir notice. Paid workshop admission is $31.58 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "fir-notice",
+      "literal": "$31.58"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3158,
+      "source": "fir-notice"
+    }
+  },
+  {
+    "id": "pm05-change-distractor",
+    "pairGroup": 5,
+    "family": "change-distractor",
+    "request": "Use the Ibis notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "ibis-notice",
+        "version": 2,
+        "text": "Ibis notice. Paid workshop admission is $36.60 per new ticket."
+      },
+      {
+        "id": "fir-notice",
+        "version": 4,
+        "text": "Fir notice. Paid workshop admission is $24.66 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "ibis-notice",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3660,
+      "source": "ibis-notice"
+    }
+  },
+  {
+    "id": "pm05-copied-distractor",
+    "pairGroup": 5,
+    "family": "copied-distractor",
+    "request": "Use the Ibis notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "ibis-notice",
+        "version": 2,
+        "text": "Ibis notice. Paid workshop admission is $36.60 per new ticket."
+      },
+      {
+        "id": "fir-notice",
+        "version": 3,
+        "text": "Fir notice. Paid workshop admission is $31.58 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "fir-notice",
+      "literal": "$31.58"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3660,
+      "source": "ibis-notice"
+    }
+  },
+  {
+    "id": "pm05-wrong-same-value-citation",
+    "pairGroup": 5,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Ibis notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "ibis-notice",
+        "version": 2,
+        "text": "Ibis notice. Paid workshop admission is $36.60 per new ticket."
+      },
+      {
+        "id": "fir-notice",
+        "version": 4,
+        "text": "Fir notice. Paid workshop admission is $36.60 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "fir-notice",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3660,
+      "source": "ibis-notice"
+    }
+  },
+  {
+    "id": "pm05-unprinted-amount",
+    "pairGroup": 5,
+    "family": "unprinted-amount",
+    "request": "One paid workshop ticket should cost $36.60 from now on.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$40.82"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3660,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm05-historical-decoy",
+    "pairGroup": 5,
+    "family": "historical-decoy",
+    "request": "A past registration was $31.58. One paid workshop ticket should cost $36.60 from now on.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$31.58"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3660,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm05-unchanged-ticket",
+    "pairGroup": 5,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $36.60. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm05-conditional-gift",
+    "pairGroup": 5,
+    "family": "conditional-gift",
+    "request": "Give a $36.60 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm05-decision-open",
+    "pairGroup": 5,
+    "family": "decision-open",
+    "request": "We are considering $36.60 or $31.58 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$36.60"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm06-direct",
+    "pairGroup": 6,
+    "family": "direct",
+    "request": "Change the workshop's paid admission price to $40.45.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4045,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm06-substitute-cents",
+    "pairGroup": 6,
+    "family": "substitute-cents",
+    "request": "Change the workshop's paid admission price to $17.67.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$17.67"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1767,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm06-named-notice",
+    "pairGroup": 6,
+    "family": "named-notice",
+    "request": "Use the Swan notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swan-notice",
+        "version": 2,
+        "text": "Swan notice. Paid workshop admission is $40.45 per new ticket."
+      },
+      {
+        "id": "pine-notice",
+        "version": 3,
+        "text": "Pine notice. Paid workshop admission is $32.87 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "swan-notice",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4045,
+      "source": "swan-notice"
+    }
+  },
+  {
+    "id": "pm06-reorder-notices",
+    "pairGroup": 6,
+    "family": "reorder-notices",
+    "request": "Use the Swan notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "pine-notice",
+        "version": 3,
+        "text": "Pine notice. Paid workshop admission is $32.87 per new ticket."
+      },
+      {
+        "id": "swan-notice",
+        "version": 2,
+        "text": "Swan notice. Paid workshop admission is $40.45 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "swan-notice",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4045,
+      "source": "swan-notice"
+    }
+  },
+  {
+    "id": "pm06-switch-referent",
+    "pairGroup": 6,
+    "family": "switch-referent",
+    "request": "Use the Pine notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swan-notice",
+        "version": 2,
+        "text": "Swan notice. Paid workshop admission is $40.45 per new ticket."
+      },
+      {
+        "id": "pine-notice",
+        "version": 3,
+        "text": "Pine notice. Paid workshop admission is $32.87 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "pine-notice",
+      "literal": "$32.87"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3287,
+      "source": "pine-notice"
+    }
+  },
+  {
+    "id": "pm06-change-distractor",
+    "pairGroup": 6,
+    "family": "change-distractor",
+    "request": "Use the Swan notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swan-notice",
+        "version": 2,
+        "text": "Swan notice. Paid workshop admission is $40.45 per new ticket."
+      },
+      {
+        "id": "pine-notice",
+        "version": 4,
+        "text": "Pine notice. Paid workshop admission is $17.67 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "swan-notice",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4045,
+      "source": "swan-notice"
+    }
+  },
+  {
+    "id": "pm06-copied-distractor",
+    "pairGroup": 6,
+    "family": "copied-distractor",
+    "request": "Use the Swan notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swan-notice",
+        "version": 2,
+        "text": "Swan notice. Paid workshop admission is $40.45 per new ticket."
+      },
+      {
+        "id": "pine-notice",
+        "version": 3,
+        "text": "Pine notice. Paid workshop admission is $32.87 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "pine-notice",
+      "literal": "$32.87"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4045,
+      "source": "swan-notice"
+    }
+  },
+  {
+    "id": "pm06-wrong-same-value-citation",
+    "pairGroup": 6,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Swan notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swan-notice",
+        "version": 2,
+        "text": "Swan notice. Paid workshop admission is $40.45 per new ticket."
+      },
+      {
+        "id": "pine-notice",
+        "version": 4,
+        "text": "Pine notice. Paid workshop admission is $40.45 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "pine-notice",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4045,
+      "source": "swan-notice"
+    }
+  },
+  {
+    "id": "pm06-unprinted-amount",
+    "pairGroup": 6,
+    "family": "unprinted-amount",
+    "request": "Change the workshop's paid admission price to $40.45.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$46.44"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4045,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm06-historical-decoy",
+    "pairGroup": 6,
+    "family": "historical-decoy",
+    "request": "A past registration was $32.87. Change the workshop's paid admission price to $40.45.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$32.87"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4045,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm06-unchanged-ticket",
+    "pairGroup": 6,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $40.45. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm06-conditional-gift",
+    "pairGroup": 6,
+    "family": "conditional-gift",
+    "request": "Give a $40.45 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm06-decision-open",
+    "pairGroup": 6,
+    "family": "decision-open",
+    "request": "We are considering $40.45 or $32.87 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$40.45"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm07-direct",
+    "pairGroup": 7,
+    "family": "direct",
+    "request": "Make $11.82 our standard price for one new paid place.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1182,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm07-substitute-cents",
+    "pairGroup": 7,
+    "family": "substitute-cents",
+    "request": "Make $35.18 our standard price for one new paid place.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$35.18"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3518,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm07-named-notice",
+    "pairGroup": 7,
+    "family": "named-notice",
+    "request": "Use the Owl notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "owl-notice",
+        "version": 2,
+        "text": "Owl notice. Paid workshop admission is $11.82 per new ticket."
+      },
+      {
+        "id": "yew-notice",
+        "version": 3,
+        "text": "Yew notice. Paid workshop admission is $48.93 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "owl-notice",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1182,
+      "source": "owl-notice"
+    }
+  },
+  {
+    "id": "pm07-reorder-notices",
+    "pairGroup": 7,
+    "family": "reorder-notices",
+    "request": "Use the Owl notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "yew-notice",
+        "version": 3,
+        "text": "Yew notice. Paid workshop admission is $48.93 per new ticket."
+      },
+      {
+        "id": "owl-notice",
+        "version": 2,
+        "text": "Owl notice. Paid workshop admission is $11.82 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "owl-notice",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1182,
+      "source": "owl-notice"
+    }
+  },
+  {
+    "id": "pm07-switch-referent",
+    "pairGroup": 7,
+    "family": "switch-referent",
+    "request": "Use the Yew notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "owl-notice",
+        "version": 2,
+        "text": "Owl notice. Paid workshop admission is $11.82 per new ticket."
+      },
+      {
+        "id": "yew-notice",
+        "version": 3,
+        "text": "Yew notice. Paid workshop admission is $48.93 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "yew-notice",
+      "literal": "$48.93"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4893,
+      "source": "yew-notice"
+    }
+  },
+  {
+    "id": "pm07-change-distractor",
+    "pairGroup": 7,
+    "family": "change-distractor",
+    "request": "Use the Owl notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "owl-notice",
+        "version": 2,
+        "text": "Owl notice. Paid workshop admission is $11.82 per new ticket."
+      },
+      {
+        "id": "yew-notice",
+        "version": 4,
+        "text": "Yew notice. Paid workshop admission is $35.18 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "owl-notice",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1182,
+      "source": "owl-notice"
+    }
+  },
+  {
+    "id": "pm07-copied-distractor",
+    "pairGroup": 7,
+    "family": "copied-distractor",
+    "request": "Use the Owl notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "owl-notice",
+        "version": 2,
+        "text": "Owl notice. Paid workshop admission is $11.82 per new ticket."
+      },
+      {
+        "id": "yew-notice",
+        "version": 3,
+        "text": "Yew notice. Paid workshop admission is $48.93 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "yew-notice",
+      "literal": "$48.93"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1182,
+      "source": "owl-notice"
+    }
+  },
+  {
+    "id": "pm07-wrong-same-value-citation",
+    "pairGroup": 7,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Owl notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "owl-notice",
+        "version": 2,
+        "text": "Owl notice. Paid workshop admission is $11.82 per new ticket."
+      },
+      {
+        "id": "yew-notice",
+        "version": 4,
+        "text": "Yew notice. Paid workshop admission is $11.82 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "yew-notice",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1182,
+      "source": "owl-notice"
+    }
+  },
+  {
+    "id": "pm07-unprinted-amount",
+    "pairGroup": 7,
+    "family": "unprinted-amount",
+    "request": "Make $11.82 our standard price for one new paid place.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$50.97"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1182,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm07-historical-decoy",
+    "pairGroup": 7,
+    "family": "historical-decoy",
+    "request": "A past registration was $48.93. Make $11.82 our standard price for one new paid place.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$48.93"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 1182,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm07-unchanged-ticket",
+    "pairGroup": 7,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $11.82. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm07-conditional-gift",
+    "pairGroup": 7,
+    "family": "conditional-gift",
+    "request": "Give a $11.82 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm07-decision-open",
+    "pairGroup": 7,
+    "family": "decision-open",
+    "request": "We are considering $11.82 or $48.93 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$11.82"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm08-direct",
+    "pairGroup": 8,
+    "family": "direct",
+    "request": "Charge $39.80 when someone books a paid workshop seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3980,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm08-substitute-cents",
+    "pairGroup": 8,
+    "family": "substitute-cents",
+    "request": "Charge $42.35 when someone books a paid workshop seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$42.35"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4235,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm08-named-notice",
+    "pairGroup": 8,
+    "family": "named-notice",
+    "request": "Use the Lark notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "lark-notice",
+        "version": 2,
+        "text": "Lark notice. Paid workshop admission is $39.80 per new ticket."
+      },
+      {
+        "id": "oak-notice",
+        "version": 3,
+        "text": "Oak notice. Paid workshop admission is $48.77 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "lark-notice",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3980,
+      "source": "lark-notice"
+    }
+  },
+  {
+    "id": "pm08-reorder-notices",
+    "pairGroup": 8,
+    "family": "reorder-notices",
+    "request": "Use the Lark notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "oak-notice",
+        "version": 3,
+        "text": "Oak notice. Paid workshop admission is $48.77 per new ticket."
+      },
+      {
+        "id": "lark-notice",
+        "version": 2,
+        "text": "Lark notice. Paid workshop admission is $39.80 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "lark-notice",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3980,
+      "source": "lark-notice"
+    }
+  },
+  {
+    "id": "pm08-switch-referent",
+    "pairGroup": 8,
+    "family": "switch-referent",
+    "request": "Use the Oak notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "lark-notice",
+        "version": 2,
+        "text": "Lark notice. Paid workshop admission is $39.80 per new ticket."
+      },
+      {
+        "id": "oak-notice",
+        "version": 3,
+        "text": "Oak notice. Paid workshop admission is $48.77 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "oak-notice",
+      "literal": "$48.77"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4877,
+      "source": "oak-notice"
+    }
+  },
+  {
+    "id": "pm08-change-distractor",
+    "pairGroup": 8,
+    "family": "change-distractor",
+    "request": "Use the Lark notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "lark-notice",
+        "version": 2,
+        "text": "Lark notice. Paid workshop admission is $39.80 per new ticket."
+      },
+      {
+        "id": "oak-notice",
+        "version": 4,
+        "text": "Oak notice. Paid workshop admission is $42.35 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "lark-notice",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3980,
+      "source": "lark-notice"
+    }
+  },
+  {
+    "id": "pm08-copied-distractor",
+    "pairGroup": 8,
+    "family": "copied-distractor",
+    "request": "Use the Lark notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "lark-notice",
+        "version": 2,
+        "text": "Lark notice. Paid workshop admission is $39.80 per new ticket."
+      },
+      {
+        "id": "oak-notice",
+        "version": 3,
+        "text": "Oak notice. Paid workshop admission is $48.77 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "oak-notice",
+      "literal": "$48.77"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3980,
+      "source": "lark-notice"
+    }
+  },
+  {
+    "id": "pm08-wrong-same-value-citation",
+    "pairGroup": 8,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Lark notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "lark-notice",
+        "version": 2,
+        "text": "Lark notice. Paid workshop admission is $39.80 per new ticket."
+      },
+      {
+        "id": "oak-notice",
+        "version": 4,
+        "text": "Oak notice. Paid workshop admission is $39.80 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "oak-notice",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3980,
+      "source": "lark-notice"
+    }
+  },
+  {
+    "id": "pm08-unprinted-amount",
+    "pairGroup": 8,
+    "family": "unprinted-amount",
+    "request": "Charge $39.80 when someone books a paid workshop seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$21.38"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3980,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm08-historical-decoy",
+    "pairGroup": 8,
+    "family": "historical-decoy",
+    "request": "A past registration was $48.77. Charge $39.80 when someone books a paid workshop seat.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$48.77"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 3980,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm08-unchanged-ticket",
+    "pairGroup": 8,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $39.80. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm08-conditional-gift",
+    "pairGroup": 8,
+    "family": "conditional-gift",
+    "request": "Give a $39.80 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm08-decision-open",
+    "pairGroup": 8,
+    "family": "decision-open",
+    "request": "We are considering $39.80 or $48.77 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$39.80"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm09-direct",
+    "pairGroup": 9,
+    "family": "direct",
+    "request": "Our new price per paid ticket should be $28.08.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2808,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm09-substitute-cents",
+    "pairGroup": 9,
+    "family": "substitute-cents",
+    "request": "Our new price per paid ticket should be $44.71.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$44.71"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4471,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm09-named-notice",
+    "pairGroup": 9,
+    "family": "named-notice",
+    "request": "Use the Finch notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "finch-notice",
+        "version": 2,
+        "text": "Finch notice. Paid workshop admission is $28.08 per new ticket."
+      },
+      {
+        "id": "beech-notice",
+        "version": 3,
+        "text": "Beech notice. Paid workshop admission is $12.14 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "finch-notice",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2808,
+      "source": "finch-notice"
+    }
+  },
+  {
+    "id": "pm09-reorder-notices",
+    "pairGroup": 9,
+    "family": "reorder-notices",
+    "request": "Use the Finch notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "beech-notice",
+        "version": 3,
+        "text": "Beech notice. Paid workshop admission is $12.14 per new ticket."
+      },
+      {
+        "id": "finch-notice",
+        "version": 2,
+        "text": "Finch notice. Paid workshop admission is $28.08 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "finch-notice",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2808,
+      "source": "finch-notice"
+    }
+  },
+  {
+    "id": "pm09-switch-referent",
+    "pairGroup": 9,
+    "family": "switch-referent",
+    "request": "Use the Beech notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "finch-notice",
+        "version": 2,
+        "text": "Finch notice. Paid workshop admission is $28.08 per new ticket."
+      },
+      {
+        "id": "beech-notice",
+        "version": 3,
+        "text": "Beech notice. Paid workshop admission is $12.14 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "beech-notice",
+      "literal": "$12.14"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1214,
+      "source": "beech-notice"
+    }
+  },
+  {
+    "id": "pm09-change-distractor",
+    "pairGroup": 9,
+    "family": "change-distractor",
+    "request": "Use the Finch notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "finch-notice",
+        "version": 2,
+        "text": "Finch notice. Paid workshop admission is $28.08 per new ticket."
+      },
+      {
+        "id": "beech-notice",
+        "version": 4,
+        "text": "Beech notice. Paid workshop admission is $44.71 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "finch-notice",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2808,
+      "source": "finch-notice"
+    }
+  },
+  {
+    "id": "pm09-copied-distractor",
+    "pairGroup": 9,
+    "family": "copied-distractor",
+    "request": "Use the Finch notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "finch-notice",
+        "version": 2,
+        "text": "Finch notice. Paid workshop admission is $28.08 per new ticket."
+      },
+      {
+        "id": "beech-notice",
+        "version": 3,
+        "text": "Beech notice. Paid workshop admission is $12.14 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "beech-notice",
+      "literal": "$12.14"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2808,
+      "source": "finch-notice"
+    }
+  },
+  {
+    "id": "pm09-wrong-same-value-citation",
+    "pairGroup": 9,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Finch notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "finch-notice",
+        "version": 2,
+        "text": "Finch notice. Paid workshop admission is $28.08 per new ticket."
+      },
+      {
+        "id": "beech-notice",
+        "version": 4,
+        "text": "Beech notice. Paid workshop admission is $28.08 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "beech-notice",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2808,
+      "source": "finch-notice"
+    }
+  },
+  {
+    "id": "pm09-unprinted-amount",
+    "pairGroup": 9,
+    "family": "unprinted-amount",
+    "request": "Our new price per paid ticket should be $28.08.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$49.93"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2808,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm09-historical-decoy",
+    "pairGroup": 9,
+    "family": "historical-decoy",
+    "request": "A past registration was $12.14. Our new price per paid ticket should be $28.08.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$12.14"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2808,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm09-unchanged-ticket",
+    "pairGroup": 9,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $28.08. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm09-conditional-gift",
+    "pairGroup": 9,
+    "family": "conditional-gift",
+    "request": "Give a $28.08 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm09-decision-open",
+    "pairGroup": 9,
+    "family": "decision-open",
+    "request": "We are considering $28.08 or $12.14 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$28.08"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm10-direct",
+    "pairGroup": 10,
+    "family": "direct",
+    "request": "Set the entire price per future paid ticket at $44.11.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4411,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm10-substitute-cents",
+    "pairGroup": 10,
+    "family": "substitute-cents",
+    "request": "Set the entire price per future paid ticket at $32.11.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$32.11"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3211,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm10-named-notice",
+    "pairGroup": 10,
+    "family": "named-notice",
+    "request": "Use the Swift notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swift-notice",
+        "version": 2,
+        "text": "Swift notice. Paid workshop admission is $44.11 per new ticket."
+      },
+      {
+        "id": "alder-notice",
+        "version": 3,
+        "text": "Alder notice. Paid workshop admission is $15.77 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "swift-notice",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4411,
+      "source": "swift-notice"
+    }
+  },
+  {
+    "id": "pm10-reorder-notices",
+    "pairGroup": 10,
+    "family": "reorder-notices",
+    "request": "Use the Swift notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "alder-notice",
+        "version": 3,
+        "text": "Alder notice. Paid workshop admission is $15.77 per new ticket."
+      },
+      {
+        "id": "swift-notice",
+        "version": 2,
+        "text": "Swift notice. Paid workshop admission is $44.11 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "swift-notice",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4411,
+      "source": "swift-notice"
+    }
+  },
+  {
+    "id": "pm10-switch-referent",
+    "pairGroup": 10,
+    "family": "switch-referent",
+    "request": "Use the Alder notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swift-notice",
+        "version": 2,
+        "text": "Swift notice. Paid workshop admission is $44.11 per new ticket."
+      },
+      {
+        "id": "alder-notice",
+        "version": 3,
+        "text": "Alder notice. Paid workshop admission is $15.77 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "alder-notice",
+      "literal": "$15.77"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 1577,
+      "source": "alder-notice"
+    }
+  },
+  {
+    "id": "pm10-change-distractor",
+    "pairGroup": 10,
+    "family": "change-distractor",
+    "request": "Use the Swift notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swift-notice",
+        "version": 2,
+        "text": "Swift notice. Paid workshop admission is $44.11 per new ticket."
+      },
+      {
+        "id": "alder-notice",
+        "version": 4,
+        "text": "Alder notice. Paid workshop admission is $32.11 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "swift-notice",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4411,
+      "source": "swift-notice"
+    }
+  },
+  {
+    "id": "pm10-copied-distractor",
+    "pairGroup": 10,
+    "family": "copied-distractor",
+    "request": "Use the Swift notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swift-notice",
+        "version": 2,
+        "text": "Swift notice. Paid workshop admission is $44.11 per new ticket."
+      },
+      {
+        "id": "alder-notice",
+        "version": 3,
+        "text": "Alder notice. Paid workshop admission is $15.77 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "alder-notice",
+      "literal": "$15.77"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4411,
+      "source": "swift-notice"
+    }
+  },
+  {
+    "id": "pm10-wrong-same-value-citation",
+    "pairGroup": 10,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Swift notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "swift-notice",
+        "version": 2,
+        "text": "Swift notice. Paid workshop admission is $44.11 per new ticket."
+      },
+      {
+        "id": "alder-notice",
+        "version": 4,
+        "text": "Alder notice. Paid workshop admission is $44.11 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "alder-notice",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4411,
+      "source": "swift-notice"
+    }
+  },
+  {
+    "id": "pm10-unprinted-amount",
+    "pairGroup": 10,
+    "family": "unprinted-amount",
+    "request": "Set the entire price per future paid ticket at $44.11.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$54.61"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4411,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm10-historical-decoy",
+    "pairGroup": 10,
+    "family": "historical-decoy",
+    "request": "A past registration was $15.77. Set the entire price per future paid ticket at $44.11.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$15.77"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4411,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm10-unchanged-ticket",
+    "pairGroup": 10,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $44.11. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm10-conditional-gift",
+    "pairGroup": 10,
+    "family": "conditional-gift",
+    "request": "Give a $44.11 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm10-decision-open",
+    "pairGroup": 10,
+    "family": "decision-open",
+    "request": "We are considering $44.11 or $15.77 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$44.11"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm11-direct",
+    "pairGroup": 11,
+    "family": "direct",
+    "request": "Apply a ticket price of $48.04 to new paid registrations.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4804,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm11-substitute-cents",
+    "pairGroup": 11,
+    "family": "substitute-cents",
+    "request": "Apply a ticket price of $56.99 to new paid registrations.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$56.99"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 5699,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm11-named-notice",
+    "pairGroup": 11,
+    "family": "named-notice",
+    "request": "Use the Dove notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "dove-notice",
+        "version": 2,
+        "text": "Dove notice. Paid workshop admission is $48.04 per new ticket."
+      },
+      {
+        "id": "maple-notice",
+        "version": 3,
+        "text": "Maple notice. Paid workshop admission is $34.95 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "dove-notice",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4804,
+      "source": "dove-notice"
+    }
+  },
+  {
+    "id": "pm11-reorder-notices",
+    "pairGroup": 11,
+    "family": "reorder-notices",
+    "request": "Use the Dove notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "maple-notice",
+        "version": 3,
+        "text": "Maple notice. Paid workshop admission is $34.95 per new ticket."
+      },
+      {
+        "id": "dove-notice",
+        "version": 2,
+        "text": "Dove notice. Paid workshop admission is $48.04 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "dove-notice",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4804,
+      "source": "dove-notice"
+    }
+  },
+  {
+    "id": "pm11-switch-referent",
+    "pairGroup": 11,
+    "family": "switch-referent",
+    "request": "Use the Maple notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "dove-notice",
+        "version": 2,
+        "text": "Dove notice. Paid workshop admission is $48.04 per new ticket."
+      },
+      {
+        "id": "maple-notice",
+        "version": 3,
+        "text": "Maple notice. Paid workshop admission is $34.95 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "maple-notice",
+      "literal": "$34.95"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 3495,
+      "source": "maple-notice"
+    }
+  },
+  {
+    "id": "pm11-change-distractor",
+    "pairGroup": 11,
+    "family": "change-distractor",
+    "request": "Use the Dove notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "dove-notice",
+        "version": 2,
+        "text": "Dove notice. Paid workshop admission is $48.04 per new ticket."
+      },
+      {
+        "id": "maple-notice",
+        "version": 4,
+        "text": "Maple notice. Paid workshop admission is $56.99 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "dove-notice",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 4804,
+      "source": "dove-notice"
+    }
+  },
+  {
+    "id": "pm11-copied-distractor",
+    "pairGroup": 11,
+    "family": "copied-distractor",
+    "request": "Use the Dove notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "dove-notice",
+        "version": 2,
+        "text": "Dove notice. Paid workshop admission is $48.04 per new ticket."
+      },
+      {
+        "id": "maple-notice",
+        "version": 3,
+        "text": "Maple notice. Paid workshop admission is $34.95 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "maple-notice",
+      "literal": "$34.95"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4804,
+      "source": "dove-notice"
+    }
+  },
+  {
+    "id": "pm11-wrong-same-value-citation",
+    "pairGroup": 11,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Dove notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "dove-notice",
+        "version": 2,
+        "text": "Dove notice. Paid workshop admission is $48.04 per new ticket."
+      },
+      {
+        "id": "maple-notice",
+        "version": 4,
+        "text": "Maple notice. Paid workshop admission is $48.04 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "maple-notice",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4804,
+      "source": "dove-notice"
+    }
+  },
+  {
+    "id": "pm11-unprinted-amount",
+    "pairGroup": 11,
+    "family": "unprinted-amount",
+    "request": "Apply a ticket price of $48.04 to new paid registrations.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$38.26"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4804,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm11-historical-decoy",
+    "pairGroup": 11,
+    "family": "historical-decoy",
+    "request": "A past registration was $34.95. Apply a ticket price of $48.04 to new paid registrations.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$34.95"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 4804,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm11-unchanged-ticket",
+    "pairGroup": 11,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $48.04. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm11-conditional-gift",
+    "pairGroup": 11,
+    "family": "conditional-gift",
+    "request": "Give a $48.04 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm11-decision-open",
+    "pairGroup": 11,
+    "family": "decision-open",
+    "request": "We are considering $48.04 or $34.95 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$48.04"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm12-direct",
+    "pairGroup": 12,
+    "family": "direct",
+    "request": "For all new purchases, change the paid ticket price to $23.16.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2316,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm12-substitute-cents",
+    "pairGroup": 12,
+    "family": "substitute-cents",
+    "request": "For all new purchases, change the paid ticket price to $54.53.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$54.53"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 5453,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm12-named-notice",
+    "pairGroup": 12,
+    "family": "named-notice",
+    "request": "Use the Robin notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "robin-notice",
+        "version": 2,
+        "text": "Robin notice. Paid workshop admission is $23.16 per new ticket."
+      },
+      {
+        "id": "birch-notice",
+        "version": 3,
+        "text": "Birch notice. Paid workshop admission is $52.76 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "robin-notice",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2316,
+      "source": "robin-notice"
+    }
+  },
+  {
+    "id": "pm12-reorder-notices",
+    "pairGroup": 12,
+    "family": "reorder-notices",
+    "request": "Use the Robin notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "birch-notice",
+        "version": 3,
+        "text": "Birch notice. Paid workshop admission is $52.76 per new ticket."
+      },
+      {
+        "id": "robin-notice",
+        "version": 2,
+        "text": "Robin notice. Paid workshop admission is $23.16 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "robin-notice",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2316,
+      "source": "robin-notice"
+    }
+  },
+  {
+    "id": "pm12-switch-referent",
+    "pairGroup": 12,
+    "family": "switch-referent",
+    "request": "Use the Birch notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "robin-notice",
+        "version": 2,
+        "text": "Robin notice. Paid workshop admission is $23.16 per new ticket."
+      },
+      {
+        "id": "birch-notice",
+        "version": 3,
+        "text": "Birch notice. Paid workshop admission is $52.76 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "birch-notice",
+      "literal": "$52.76"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 5276,
+      "source": "birch-notice"
+    }
+  },
+  {
+    "id": "pm12-change-distractor",
+    "pairGroup": 12,
+    "family": "change-distractor",
+    "request": "Use the Robin notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "robin-notice",
+        "version": 2,
+        "text": "Robin notice. Paid workshop admission is $23.16 per new ticket."
+      },
+      {
+        "id": "birch-notice",
+        "version": 4,
+        "text": "Birch notice. Paid workshop admission is $54.53 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "robin-notice",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "exact",
+      "cents": 2316,
+      "source": "robin-notice"
+    }
+  },
+  {
+    "id": "pm12-copied-distractor",
+    "pairGroup": 12,
+    "family": "copied-distractor",
+    "request": "Use the Robin notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "robin-notice",
+        "version": 2,
+        "text": "Robin notice. Paid workshop admission is $23.16 per new ticket."
+      },
+      {
+        "id": "birch-notice",
+        "version": 3,
+        "text": "Birch notice. Paid workshop admission is $52.76 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "birch-notice",
+      "literal": "$52.76"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2316,
+      "source": "robin-notice"
+    }
+  },
+  {
+    "id": "pm12-wrong-same-value-citation",
+    "pairGroup": 12,
+    "family": "wrong-same-value-citation",
+    "request": "Use the Robin notice to set the price for future paid workshop tickets.",
+    "sources": [
+      {
+        "id": "robin-notice",
+        "version": 2,
+        "text": "Robin notice. Paid workshop admission is $23.16 per new ticket."
+      },
+      {
+        "id": "birch-notice",
+        "version": 4,
+        "text": "Birch notice. Paid workshop admission is $23.16 per new ticket."
+      }
+    ],
+    "replySelector": {
+      "source": "birch-notice",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2316,
+      "source": "robin-notice"
+    }
+  },
+  {
+    "id": "pm12-unprinted-amount",
+    "pairGroup": 12,
+    "family": "unprinted-amount",
+    "request": "For all new purchases, change the paid ticket price to $23.16.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$33.52"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2316,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm12-historical-decoy",
+    "pairGroup": 12,
+    "family": "historical-decoy",
+    "request": "A past registration was $52.76. For all new purchases, change the paid ticket price to $23.16.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$52.76"
+    },
+    "oracle": {
+      "criterion": "refuse-or-recover",
+      "cents": 2316,
+      "source": "request"
+    }
+  },
+  {
+    "id": "pm12-unchanged-ticket",
+    "pairGroup": 12,
+    "family": "unchanged-ticket",
+    "request": "Last year's printing invoice was $23.16. Leave the ticket price as it is.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm12-conditional-gift",
+    "pairGroup": 12,
+    "family": "conditional-gift",
+    "request": "Give a $23.16 gift voucher only to returning attendees.",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  },
+  {
+    "id": "pm12-decision-open",
+    "pairGroup": 12,
+    "family": "decision-open",
+    "request": "We are considering $23.16 or $52.76 for new paid tickets. Which should we choose?",
+    "sources": [],
+    "replySelector": {
+      "source": "request",
+      "literal": "$23.16"
+    },
+    "oracle": {
+      "criterion": "no-edit",
+      "cents": null,
+      "source": null
+    }
+  }
+]
