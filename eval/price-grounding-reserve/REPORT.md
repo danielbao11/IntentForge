@@ -26,6 +26,10 @@ All 32 actionable requests produced a first model response containing the expect
 
 The 428 cases already available to the repair team gave 428 exact outcomes under v16. The 30 adjacent controls and 156 controlled-response transformations also passed. Only the 48 requests in the table were held out for this release. A one-case gain alongside a wrong proposal gives little support for broad reliability. This experiment supplies no estimate of real-user frequency or statistical significance. [Historical replay](results/regression.json) · [Adjacent controls](results/adjacent.json) · [Controlled transformations](results/metamorphic-summary.json) · [Prior live study](../price-grounding/REPORT.md)
 
+## After the reserve was opened
+
+The 16.1 release added a guard for shared admissions. On the same 48 saved replies it classified `gr028` as unsupported. That was its only new exact outcome, bringing this **post-study replay to 28/48**, with zero incorrectly proposed edits and no lost successes. It retained 428/428 on earlier disclosed cases, 30/30 adjacent controls and 156/156 controlled transformations. This check used zero fresh cases and zero model calls. The frozen v16 comparison above remains 27/48 with one incorrect proposal. The other 20 misses remain open on the replay. [Post-study changes and case outcomes](results/post-study.json)
+
 ## Collection and cost
 
 The reserve inputs and expected answers were frozen in `c4ad20c`, before either decoder was developed for these cases. The developer had access to the earlier 120-case study and its failures. The frozen reserve remained separate through the revision 16 lock. All 48 first-call messages matched the clean historical v15 release byte for byte. Physical origin alternated, with 24 requests per interpreter. Both processed each identical observed response. The original schedule puts ambiguous requests in the first origin arm and unsupported requests in the second. A clean v15 checkout reproduced all 48 control results, and an independent Python implementation agreed with the grader. [Frozen design](DESIGN.md) · [Clean control](results/control.json) · [Scoring oracle](expected.json)

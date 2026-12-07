@@ -413,6 +413,16 @@ assert.deepEqual(
   reserveMetamorphicSummary,
   read(reservePricing("metamorphic-summary.json")),
 );
+run(
+  "eval/price-grounding-reserve/release-replay.mjs",
+  [],
+  "post-study-price-replay.json",
+);
+assert.deepEqual(
+  read(file("post-study-price-replay.json")),
+  read(reservePricing("post-study.json")),
+  "The separately labeled 16.1 post-study release replay changed",
+);
 
 assert.deepEqual(reservePricingScores, read(reservePricing("scores.json")));
 run(
