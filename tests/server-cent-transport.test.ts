@@ -201,3 +201,58 @@ test("an explicit rate election can coexist with a settled budget, while a condi
     );
   }
 });
+
+test("payment collection and companion admissions cannot be interpreted as individual price changes", async () => {
+  const cases = [
+    [
+      "Start collecting card payments on the form and capture $31.22 from every new attendee.",
+      "$31.22",
+    ],
+    [
+      "One $95.03 buddy ticket should cover the bearer and their guest together. No separate bookings for either one.",
+      "$95.03",
+    ],
+  ];
+  for (const [request, literal] of cases) {
+    const syntheticReply = (id: (source: string, text: string) => string) => ({
+      edits: [["price", literal, id("request", literal)]],
+    });
+    const before = await decode(
+      request,
+      syntheticReply,
+      [],
+      "workshop-interpreter/17.2",
+    );
+    assert.equal(before.output?.kind, "proposal");
+    const after = await decode(request, () =>
+      assert.fail("scope must be checked before inference"),
+    );
+    assert.equal(after.output?.kind, "unsupported");
+    assert.deepEqual(after.attempts, []);
+    assert.equal(after.code, "unsupported_scope");
+  }
+});
+
+test("a different capacity, linked-source instruction or discussion cannot be dismissed as an already accepted allocation", async () => {
+  const { requestPreflight } = await import("../server/ai.ts");
+  const spec = { ...defaultSpec(), freePlaces: 12, capacity: 40 };
+  const same =
+    "Reserve 12 free places for this workshop, keeping total capacity at 40.";
+  assert.equal(
+    requestPreflight(same, spec)?.code,
+    "allocation_already_accepted",
+  );
+  for (const note of [
+    "Reserve 14 free places for this workshop, keeping total capacity at 40.",
+    "Reserve 12 free places for this workshop, keeping total capacity at 45.",
+    "Reserve 12 free places. Cite the supporting passage from the invoice source.",
+    "Reserve 12 or 14 free places.",
+    "Reserve 12 free places and add a dropdown.",
+  ])
+    assert.equal(requestPreflight(note, spec), undefined, note);
+  assert.equal(requestPreflight(same, undefined), undefined);
+  assert.equal(
+    requestPreflight(same, spec, "workshop-interpreter/17.2"),
+    undefined,
+  );
+});

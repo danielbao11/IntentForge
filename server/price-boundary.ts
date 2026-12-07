@@ -280,7 +280,10 @@ function recordTieredFares(terms: string, byCohort: Map<string, number>) {
     }
   }
 }
-export function explicitCheckoutRefusal(request: string): string | undefined {
+export function explicitCheckoutRefusal(
+  request: string,
+  recognizeCardCollection = true,
+): string | undefined {
   // Quoted material, rejected alternatives, past statements and display
   // labels cannot independently request a checkout behavior.
   const clauses = request
@@ -303,6 +306,14 @@ export function explicitCheckoutRefusal(request: string): string | undefined {
       .split(
         /\b(?:without|rather than|instead of|do not|don't|never|not(?! only)|based on|according to|as an? (?:example|reference)|while (?:keeping|leaving))\b/,
       )[0];
+    if (
+      recognizeCardCollection &&
+      /^(?:(?:please|can you|could you|we need to|we want to) )*(?:(?:start|begin) (?:collecting|accepting|taking|processing)|collect|accept|take|process) (?:credit |debit |credit and debit )?card payments?(?= (?:on|in|through|from|at|for|and|using|during)\b|[.!?,;]|$)/.test(
+        active,
+      )
+    ) {
+      return "The workshop can quote tickets and record registrations. Collecting card payments requires a payment service.";
+    }
     const action = leadVerb.exec(active);
     if (!action) continue;
     const [, verb, object] = action;

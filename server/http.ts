@@ -49,7 +49,7 @@ import { prepare } from "./review.ts";
 import {
   freezeContext,
   interpret,
-  requestScopeRefusal,
+  requestPreflight,
   PROMPT_REVISION,
   type Provider,
 } from "./ai.ts";
@@ -553,11 +553,12 @@ export function createApp(store: Store, options: Options = {}) {
           "invalid_input",
           "Choose at least one source in a room with space for a request.",
         );
-        const scopeRefusal = requestScopeRefusal(request);
-        const scopeCode =
-          scopeRefusal?.kind === "clarification"
-            ? "ticket_unit_unclear"
-            : "unsupported_scope";
+        const preflight = requestPreflight(
+          request,
+          b.parentId === undefined ? s.spec : undefined,
+        );
+        const scopeRefusal = preflight?.output;
+        const scopeCode = preflight?.code;
         demand(
           scopeRefusal || provider,
           503,

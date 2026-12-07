@@ -162,7 +162,7 @@ test("source text cannot trigger the request-only veto; refusals preserve actor,
     assert.equal(p.mode, "scope check");
     assert.equal(p.status, "unsupported");
     assert.equal(p.inference.model, undefined);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/17.2");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/17.2.1");
     assert.deepEqual(p.inference.attempts, []);
     assert.deepEqual(p.ops, []);
     assert.equal(p.sourceVersions["rental-list"], 1);
@@ -171,4 +171,19 @@ test("source text cannot trigger the request-only veto; refusals preserve actor,
   } finally {
     store.close();
   }
+});
+
+test("a request to process card payments is distinct from an optional question or a rejected checkout action", () => {
+  for (const request of [
+    "Begin accepting debit card payments during registration.",
+    "Please process credit card payments from each registrant.",
+  ])
+    assert.match(explicitCheckoutRefusal(request) ?? "", /payment service/);
+  for (const request of [
+    "Do not accept credit card payments. Set each ticket to $24.",
+    "Add a question about card payment preferences.",
+    "Start collecting card payment preferences on the form.",
+    'Set the title to "Collect credit card payments".',
+  ])
+    assert.equal(explicitCheckoutRefusal(request), undefined, request);
 });

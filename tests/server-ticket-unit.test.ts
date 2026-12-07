@@ -166,3 +166,21 @@ test("a human may expressly propose a group amount as a new individual rate; its
     store.close();
   }
 });
+
+test("a price covers the holder and a companion only with an affirmative entitlement", () => {
+  const quote = "One $44.92 ticket admits the holder plus one companion.";
+  const listing = quote + " Individual seats cost $27.50.";
+  assert.equal(requestedTicketUnit(quote), "group");
+  assert.equal(citedTicketUnit(listing, quote, 4492), "group");
+  assert.equal(
+    citedTicketUnit(listing, "Individual seats cost $27.50.", 2750),
+    undefined,
+  );
+  for (const request of [
+    "Each attendee and their guest needs an individual $27.50 ticket.",
+    "Do not issue a ticket that covers the holder plus one companion.",
+    'Rename the workshop to "The ticket admits the holder plus one companion."',
+    "The old ticket covered the bearer and a guest. Set one seat to $27.50.",
+  ])
+    assert.equal(requestedTicketUnit(request), undefined, request);
+});

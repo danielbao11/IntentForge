@@ -11,6 +11,10 @@ const sharesTicket =
   /\b(?:shared|joint) (?:paid )?(?:admission|entry|pass|ticket)\b(?! (?:price|rate|details|information|link|url|notice|sheet))|\bshar(?:e|es|ing)\s+(?:(?:the|a|an|one|single|same|paid|workshop)\s+){1,4}(?:ticket|admission|pass|entry)\b(?!\s+(?:price|rate|details|information|link|url|notice|sheet))|\b(?:one|the same|single|joint|shared) (?:paid )?(?:admission|ticket|pass|booking)\s+(?:shared|for (?:the )?(?:entire|whole)|covering|admitting)\b/;
 const multipleOnOne =
   /\b(?:cover(?:ing|s)?|admit(?:ting|s)?|for)\s+(?:both|all|two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9]\d+)\b.{0,50}\b(?:on|with|under|using)\s+(?:a |the )?(?:one|same|single|shared) (?:booking|registration|admission|ticket|pass)\b/;
+// A ticket admitting its holder and a companion grants two entitlements,
+// even if its author never uses the words "shared" or "group".
+const holderAndGuest =
+  /^(?:(?:please )?(?:sell|issue|offer|use|create|give) )?(?:(?:a|an|one|the|each|our|every) )?(?:(?:buddy|companion|paid|workshop|event|single|general|admission|\$[\d,.]+|usd [\d,.]+) ){0,4}(?:ticket|pass|booking|admission|registration) (?:(?:that|which|should|must|will|to) )?(?:admits?|covers?|includes?|is valid for) (?:both )?(?:(?:the|its|an?|each|one) )?(?:bearer|(?:ticket ?)?holder|purchaser|registrant|attendee) (?:and|plus|along with) (?:(?:an?|one|their|his|her|the|additional|invited|accompanying|named) ){0,3}(?:guest|companion|friend|partner|child)(?: together| at entry| on (?:one|the same) (?:ticket|pass|booking))?[.!]?$/;
 function segments(text: string) {
   return text
     .toLowerCase()
@@ -71,6 +75,7 @@ function unit(
 export function requestedTicketUnit(
   request: string,
   recognizeAudience = true,
+  recognizeGuestEntitlement = true,
 ): NonIndividualUnit | undefined {
   const wording = request.replace(
     /["“][^"”]*[a-z][^"”]*["”]/gi,
@@ -78,6 +83,8 @@ export function requestedTicketUnit(
   );
   const clauses = segments(wording);
   for (const clause of clauses) {
+    if (recognizeGuestEntitlement && holderAndGuest.test(clause))
+      return "group";
     if (
       /^(?:please )?(?:change|set|make|rename|add|update)\s+(?:(?:the|our|event|workshop|new|an?|optional)\s+)*(?:title|name|question|field|dropdown|capacity|expense|budget|cost)\b/.test(
         clause,
@@ -99,6 +106,7 @@ export function citedTicketUnit(
   quote: string,
   cents: number,
   recognizeAudience = true,
+  recognizeGuestEntitlement = true,
 ): NonIndividualUnit | undefined {
   const norm = (s: string) =>
     s
@@ -110,6 +118,8 @@ export function citedTicketUnit(
     if (!(clause.includes(cited) || cited.includes(clause))) continue;
     if (!citedMoney(clause, clause).some((token) => token.cents === cents))
       continue;
+    if (recognizeGuestEntitlement && holderAndGuest.test(clause))
+      return "group";
     const invalid = unit(clause, recognizeAudience);
     if (invalid) return invalid;
   }

@@ -18,6 +18,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run lint && npm run check && npm run build
       - run: npm test && npm run experiment
+      - name: Replay both citation studies against their frozen release
+        run: |
+          git fetch --no-tags --depth=1 origin refs/tags/v1.1.2:refs/tags/v1.1.2
+          node eval/citation-followup/replay.mjs
       - run: python3 eval/generalization/audit.py && python3 eval/pricing/audit.py && python3 eval/price-confirmation/audit.py && python3 eval/price-expansion/audit.py
       - name: Independently reproduce price outcomes and Free reservations
         run: |

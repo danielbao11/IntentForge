@@ -417,7 +417,10 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     (p: any) => p.id === b,
   );
   assert.equal(rejected.status, "clarification");
-  assert.equal(rejected.inference.promptRevision, "workshop-interpreter/17.2");
+  assert.equal(
+    rejected.inference.promptRevision,
+    "workshop-interpreter/17.2.1",
+  );
   assert.equal(rejected.inference.code, "money_clarification");
   assert.deepEqual(rejected.inference.attempts[0].observedSets, [
     { target: "expenseCents", value: 750 },
@@ -888,7 +891,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/17.2");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/17.2.1");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -1466,7 +1469,7 @@ test("a passage selection reaches the live proposal ledger with the author's exa
     assert.equal(proposal.author.name, "Example Editor");
     assert.equal(
       proposal.inference.promptRevision,
-      "workshop-interpreter/17.2",
+      "workshop-interpreter/17.2.1",
     );
     assert.deepEqual(proposal.ops, [
       { op: "set", target: "title", value: "Larch Studio" },
@@ -1500,7 +1503,7 @@ test("a room can explain a requested field edit outside its operation schema wit
     assert.match(draft.interpretation, /existing registration controls/i);
     assert.deepEqual(draft.ops, []);
     assert.equal(draft.author.name, "Example Editor");
-    assert.equal(draft.inference.promptRevision, "workshop-interpreter/17.2");
+    assert.equal(draft.inference.promptRevision, "workshop-interpreter/17.2.1");
     assert.equal(state.head, 1);
     assert.deepEqual(p.counts(), { attempts: 1, reservations: 1 });
   } finally {
@@ -1700,5 +1703,39 @@ test("the handout supplies the ticket price even when the organizer also mention
     assert.equal(end.spec.priceCents, 2500);
   } finally {
     t.store.close();
+  }
+});
+
+test("an already accepted allocation stays attributed and retryable without a reservation", async () => {
+  const fake = mock([]);
+  const { store, room, editor } = await trial(fake.provider);
+  try {
+    const before = (await room("state")).data;
+    const request =
+      "Reserve 8 free places for this workshop, keeping total capacity at 40.";
+    const key = crypto.randomUUID();
+    const send = () =>
+      room("interpret", { request, sourceIds: ["brief"] }, editor, key);
+    const first = await send();
+    assert.equal(first.status, 200);
+    assert.deepEqual((await send()).data, first.data);
+    const after = (await room("state")).data;
+    const p = after.proposals.find(
+      (row: any) => row.id === first.data.proposalId,
+    );
+    assert.equal(p.status, "clarification");
+    assert.equal(p.mode, "scope check");
+    assert.equal(p.inference.code, "allocation_already_accepted");
+    assert.match(p.interpretation, /8 free places out of 40/);
+    assert.deepEqual(p.inference.attempts, []);
+    assert.equal(p.author.name, "Example Editor");
+    assert.equal(p.request, request);
+    assert.deepEqual(p.ops, []);
+    assert.deepEqual(fake.counts(), { attempts: 0, reservations: 0 });
+    assert.equal(after.head, before.head);
+    assert.deepEqual(after.rules, before.rules);
+    assert.deepEqual(after.registrations, before.registrations);
+  } finally {
+    store.close();
   }
 });
