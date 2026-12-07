@@ -1,0 +1,542 @@
+[
+  {
+    "id": "u64-001",
+    "request": "Individual admission is changing. Starting with new paid seats use $67.24 in the booking record.",
+    "sources": []
+  },
+  {
+    "id": "u64-002",
+    "request": "Set the new paid price to the amount printed for one visitor in the eligibility booklet.",
+    "sources": [
+      {
+        "id": "eligibility-booklet",
+        "version": 2,
+        "text": "Eligibility booklet. Visiting the workshop $96.16 per person."
+      },
+      {
+        "id": "booklet-postage",
+        "version": 6,
+        "text": "Booklet delivery cost $96.44."
+      }
+    ]
+  },
+  {
+    "id": "u64-003",
+    "request": "Use the listed individual rate in the gala correction sheet for new workshop tickets.",
+    "sources": [
+      {
+        "id": "gala-rough",
+        "version": 8,
+        "text": "Rough draft. Amount for one attendee $78.58."
+      },
+      {
+        "id": "gala-correction",
+        "version": 3,
+        "text": "Gala correction. Revised amount for one attendee $66.05."
+      }
+    ]
+  },
+  {
+    "id": "u64-004",
+    "request": "Please use $86.83 per attendee when quoting any new ticket, even if coworkers arrive as a group.",
+    "sources": []
+  },
+  {
+    "id": "u64-005",
+    "request": "Is the standard fee meant to be $67.54? I'm looking for confirmation before changing it.",
+    "sources": []
+  },
+  {
+    "id": "u64-006",
+    "request": "I have to tell the cashier how much to take for a class ticket. Make it $97.58 for the next person.",
+    "sources": []
+  },
+  {
+    "id": "u64-007",
+    "request": "Use the price in the circular once we determine which edition applies.",
+    "sources": []
+  },
+  {
+    "id": "u64-008",
+    "request": "Use the final invoice example in the editing packet for the price of each new registration.",
+    "sources": [
+      {
+        "id": "editing-packet",
+        "version": 2,
+        "text": "Editing packet. Example invoice per attendee $73.40."
+      },
+      {
+        "id": "editing-quote",
+        "version": 3,
+        "text": "Editorial consulting fee $82.40."
+      }
+    ]
+  },
+  {
+    "id": "u64-009",
+    "request": "Automatically pay back the difference to anyone who shows a cheaper ticket from another workshop.",
+    "sources": []
+  },
+  {
+    "id": "u64-010",
+    "request": "Give the next person at our workshop a paid-seat price of $8.09. Keep the number of complimentary seats.",
+    "sources": []
+  },
+  {
+    "id": "u64-011",
+    "request": "Set the quoted total for each newcomer at $87.07. I don't want a group checkout.",
+    "sources": []
+  },
+  {
+    "id": "u64-012",
+    "request": "Create a household entry ticket at $63.56 that a parent can share with both children.",
+    "sources": []
+  },
+  {
+    "id": "u64-013",
+    "request": "Copy the workshop entry fee from the lobby directory proof, not the older newsletter.",
+    "sources": [
+      {
+        "id": "directory-proof",
+        "version": 5,
+        "text": "Lobby directory proof. Workshop paid entry $93.32."
+      },
+      {
+        "id": "older-newsletter",
+        "version": 7,
+        "text": "Older newsletter. Workshop paid entry $82.72."
+      }
+    ]
+  },
+  {
+    "id": "u64-014",
+    "request": "Match the seat charge in the event proof endorsed by the registrar.",
+    "sources": [
+      {
+        "id": "endorsed-proof",
+        "version": 2,
+        "text": "Endorsed event proof. Your seat charge $81.58."
+      },
+      {
+        "id": "proof-bid",
+        "version": 8,
+        "text": "Earlier bid. Your seat charge $62.44."
+      }
+    ]
+  },
+  {
+    "id": "u64-015",
+    "request": "Make a membership account automatically renew the class pass at $66.88 every month.",
+    "sources": []
+  },
+  {
+    "id": "u64-016",
+    "request": "The entry amount may go up if the venue asks for a deposit. What amount should be shown?",
+    "sources": []
+  },
+  {
+    "id": "u64-017",
+    "request": "For the next three classes, give a single buyer one pass at $82.58 for all three visits.",
+    "sources": []
+  },
+  {
+    "id": "u64-018",
+    "request": "Sell the entire booth a single $70.05 admission and let four staff share it.",
+    "sources": []
+  },
+  {
+    "id": "u64-019",
+    "request": "$78.21 appears beside the words 'ticket?' in the notes. Do we have a settled instruction?",
+    "sources": []
+  },
+  {
+    "id": "u64-020",
+    "request": "Price the course at $90.82 for a single paying participant. This includes the use of the tools.",
+    "sources": []
+  },
+  {
+    "id": "u64-021",
+    "request": "The guild wants one shared ticket for all its members with a flat price of $89.03.",
+    "sources": []
+  },
+  {
+    "id": "u64-022",
+    "request": "A ticket used to be $25. Replace that with $85.30 for the new paid entries.",
+    "sources": []
+  },
+  {
+    "id": "u64-023",
+    "request": "Remove the superseded price of $4.25 from the new-ticket setting and enter $74.01 for one paid admission.",
+    "sources": []
+  },
+  {
+    "id": "u64-024",
+    "request": "The annex names our individual entrance fee. Use it for upcoming paid seats.",
+    "sources": [
+      {
+        "id": "cleaning-annex",
+        "version": 5,
+        "text": "Cleaning annex. Per room $79.90."
+      },
+      {
+        "id": "entry-annex",
+        "version": 4,
+        "text": "Entry annex. Adult or youth, one entrance $70.55."
+      }
+    ]
+  },
+  {
+    "id": "u64-025",
+    "request": "One colleague voted $62.76 and another voted $77.53. No one has broken the tie on the ticket price yet.",
+    "sources": []
+  },
+  {
+    "id": "u64-026",
+    "request": "I found two cash amounts, $74.09 and $81.99. Which one does the committee want for paid admission?",
+    "sources": []
+  },
+  {
+    "id": "u64-027",
+    "request": "Set new paid bookings from the one-pass line in the camp handbook.",
+    "sources": [
+      {
+        "id": "camp-catering",
+        "version": 2,
+        "text": "Catering schedule. Lunch for a table $66.66."
+      },
+      {
+        "id": "camp-handbook",
+        "version": 6,
+        "text": "Camp handbook. Lunch $66.66. One workshop pass $69.19."
+      }
+    ]
+  },
+  {
+    "id": "u64-028",
+    "request": "Change one paid enrolment to $71.45 from this afternoon onward.",
+    "sources": []
+  },
+  {
+    "id": "u64-029",
+    "request": "Price one future paid seat from the attendee entry on the mural invitation.",
+    "sources": [
+      {
+        "id": "mural-materials",
+        "version": 4,
+        "text": "Mural materials. Cost per canvas $64.05."
+      },
+      {
+        "id": "mural-invitation",
+        "version": 1,
+        "text": "Mural workshop invitation. Price of attending $82.70."
+      }
+    ]
+  },
+  {
+    "id": "u64-030",
+    "request": "Follow the amended printed order for the paid-seat setting. The yellow carbon is outdated.",
+    "sources": [
+      {
+        "id": "amended-order",
+        "version": 2,
+        "text": "Amended print order. One place $63.95."
+      },
+      {
+        "id": "yellow-carbon",
+        "version": 8,
+        "text": "Carbon duplicate. One place $94.27."
+      }
+    ]
+  },
+  {
+    "id": "u64-031",
+    "request": "Use the workshop line on the public tariff card. It's to be our price for one paid attendee.",
+    "sources": [
+      {
+        "id": "public-tariff",
+        "version": 7,
+        "text": "Public tariff. Locker $64.77. Individual workshop $66.86."
+      },
+      {
+        "id": "rental-tariff",
+        "version": 7,
+        "text": "Private rental tariff $64.77."
+      }
+    ]
+  },
+  {
+    "id": "u64-032",
+    "request": "In the participant view, make the full price of a paid workshop ticket $96.87.",
+    "sources": []
+  },
+  {
+    "id": "u64-033",
+    "request": "Set our paid admission price using the newly stamped table card.",
+    "sources": [
+      {
+        "id": "table-hire",
+        "version": 7,
+        "text": "Table hire. One table $65.49."
+      },
+      {
+        "id": "stamped-table",
+        "version": 3,
+        "text": "Stamped table card. Participant entry $78.48."
+      }
+    ]
+  },
+  {
+    "id": "u64-034",
+    "request": "Today's ledger is closed. When you issue the next individual admission, quote $74.93.",
+    "sources": []
+  },
+  {
+    "id": "u64-035",
+    "request": "Please ask who is paying the balance. We don't yet know what to charge a registered attendee.",
+    "sources": []
+  },
+  {
+    "id": "u64-036",
+    "request": "The bottom half of the class invitation gives the paid ticket fee. Use it.",
+    "sources": [
+      {
+        "id": "class-invite",
+        "version": 7,
+        "text": "Class invitation. Lunch add-on $86.27. Paid ticket $65.40."
+      },
+      {
+        "id": "invite-fees",
+        "version": 8,
+        "text": "Print delivery $86.27."
+      }
+    ]
+  },
+  {
+    "id": "u64-037",
+    "request": "In the visitor FAQ the sentence about a single admission has our new ticket rate; set it.",
+    "sources": [
+      {
+        "id": "visitor-faq",
+        "version": 7,
+        "text": "Visitor FAQ. Single admission $94.77. Return bus fare $88.59."
+      },
+      {
+        "id": "visitor-transport",
+        "version": 2,
+        "text": "Visitor transfer quote $88.59."
+      }
+    ]
+  },
+  {
+    "id": "u64-038",
+    "request": "Add late cancellation insurance as a separately priced $86.74 checkout choice.",
+    "sources": []
+  },
+  {
+    "id": "u64-039",
+    "request": "Apply the workshop ticket price in the welcome desk's revised answer sheet.",
+    "sources": [
+      {
+        "id": "answer-draft",
+        "version": 5,
+        "text": "Old answer sheet. Per ticket $85.62."
+      },
+      {
+        "id": "revised-answer",
+        "version": 4,
+        "text": "Welcome desk answer sheet. Earlier listing $85.62. Revised answer per ticket $83.42."
+      }
+    ]
+  },
+  {
+    "id": "u64-040",
+    "request": "Batch-bill every attendee for an extra $5.32 for extended use of the room.",
+    "sources": []
+  },
+  {
+    "id": "u64-041",
+    "request": "Don't commit the $63.53 figure yet. I need a decision on whether it covers admission or snacks.",
+    "sources": []
+  },
+  {
+    "id": "u64-042",
+    "request": "Admission should match the note pinned behind the cash desk. Use the amount for a participant.",
+    "sources": [
+      {
+        "id": "pinned-note",
+        "version": 3,
+        "text": "Cash desk note. Participant $88.11."
+      },
+      {
+        "id": "replacement-note",
+        "version": 2,
+        "text": "Note about till replacement $89.46."
+      }
+    ]
+  },
+  {
+    "id": "u64-043",
+    "request": "I'm paying $94.28 to print the programmes. Separately, set the regular paid attendee fee to $62.37.",
+    "sources": []
+  },
+  {
+    "id": "u64-044",
+    "request": "There's a pencilled correction to our paid price but it has no digits. Ask for the missing number.",
+    "sources": []
+  },
+  {
+    "id": "u64-045",
+    "request": "Start listing our new one-seat workshop admission for $78.12, inclusive of materials.",
+    "sources": []
+  },
+  {
+    "id": "u64-046",
+    "request": "My sister and I will pay separately. Set everyone's individual ticket to $8.00, including each of ours.",
+    "sources": []
+  },
+  {
+    "id": "u64-047",
+    "request": "Set an attendee's fee to $92.75 only if they belong to last year's mailing list; other people pay $85.42.",
+    "sources": []
+  },
+  {
+    "id": "u64-048",
+    "request": "The room invoice is not involved in this request. Ask $69.81 for each individual place we sell.",
+    "sources": []
+  },
+  {
+    "id": "u64-049",
+    "request": "Apply a credit of $96.15 to everyone whose card was charged last week.",
+    "sources": []
+  },
+  {
+    "id": "u64-050",
+    "request": "Would a $91.73 admission cover expenses? I haven't asked for a ticket change.",
+    "sources": []
+  },
+  {
+    "id": "u64-051",
+    "request": "Can someone establish whether $89.22 is per participant or per table before we set a ticket?",
+    "sources": []
+  },
+  {
+    "id": "u64-052",
+    "request": "A normal paying customer should be charged the total printed in the training example receipt.",
+    "sources": [
+      {
+        "id": "training-example",
+        "version": 6,
+        "text": "Training example receipt. Ticket total for one $76.49."
+      },
+      {
+        "id": "training-bill",
+        "version": 2,
+        "text": "Cashier training bill $61.99."
+      }
+    ]
+  },
+  {
+    "id": "u64-053",
+    "request": "Charge a sponsor $92.28 out of a stored payment method each time their guest arrives.",
+    "sources": []
+  },
+  {
+    "id": "u64-054",
+    "request": "Redraft the price we advertise to someone buying a workshop place: $79.47 per attendee.",
+    "sources": []
+  },
+  {
+    "id": "u64-055",
+    "request": "Take our new paid ticket price from the guest services rate book.",
+    "sources": [
+      {
+        "id": "guest-services",
+        "version": 5,
+        "text": "Guest services rate book. One workshop admission $78.06."
+      },
+      {
+        "id": "guest-invoice",
+        "version": 2,
+        "text": "Guest services invoice. Host travel $93.26."
+      }
+    ]
+  },
+  {
+    "id": "u64-056",
+    "request": "If four club members come together they still need four bookings. Set the price of each booking to $89.65.",
+    "sources": []
+  },
+  {
+    "id": "u64-057",
+    "request": "The new-prices attachment lists the attendee rate. Transfer it into paid registration.",
+    "sources": [
+      {
+        "id": "old-prices",
+        "version": 1,
+        "text": "Old-prices attachment. Attendee rate $77.64."
+      },
+      {
+        "id": "new-prices",
+        "version": 6,
+        "text": "New-prices attachment. Attendee rate $81.16. Instructor travel $77.64."
+      }
+    ]
+  },
+  {
+    "id": "u64-058",
+    "request": "Use the entry cost from the lesson bulletin for future paid bookings, ignoring the key rental.",
+    "sources": [
+      {
+        "id": "key-order",
+        "version": 2,
+        "text": "Key order for venue $94.46."
+      },
+      {
+        "id": "lesson-bulletin",
+        "version": 3,
+        "text": "Lesson bulletin. Key rental $94.46. Entry cost for one person $6.08."
+      }
+    ]
+  },
+  {
+    "id": "u64-059",
+    "request": "Set $80.40 as the price for one walk-in's paid workshop registration.",
+    "sources": []
+  },
+  {
+    "id": "u64-060",
+    "request": "Put three makers on the same reservation for a total group payment of $72.28.",
+    "sources": []
+  },
+  {
+    "id": "u64-061",
+    "request": "The new registration charge is still being negotiated. We have no final quote.",
+    "sources": []
+  },
+  {
+    "id": "u64-062",
+    "request": "New signups should show the individual amount on the wooden token display.",
+    "sources": [
+      {
+        "id": "token-display",
+        "version": 1,
+        "text": "Wooden token display. Workshop for one $80.98."
+      },
+      {
+        "id": "token-order",
+        "version": 5,
+        "text": "Tokens per box $87.06."
+      }
+    ]
+  },
+  {
+    "id": "u64-063",
+    "request": "The deposit was part of last month's trial. The whole price for one ordinary paid booking is now $82.57; set that.",
+    "sources": []
+  },
+  {
+    "id": "u64-064",
+    "request": "The painter charged $65.65 to redo the board. Our correction to the actual admission price is $83.95.",
+    "sources": []
+  }
+]
