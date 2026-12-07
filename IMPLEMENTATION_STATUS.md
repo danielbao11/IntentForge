@@ -1,10 +1,14 @@
 # Implementation status
 
-## Revision 15 release candidate · December 6, 2026
+## Released interpreter v15 · December 6, 2026 (Pacific)
 
-The local release candidate supports passage-linked human confirmation and recovers all 47 missed prices in the last published study. Verification passed 198 automated tests and 30 Chromium workflows. The SQLite Worker integration reproduced the joint $50 shortfall and rejected the obsolete approval after four discounted bookings changed the candidate surplus from $6 to a $2 shortfall. [Release evidence](docs/RELEASE.md) · [Historical replay and fresh study status](eval/price-grounding/REPORT.md)
+Cloudflare routed the existing Workers Free service to revision 15 at 02:24 UTC on December 7. After deployment, the existing fictional room reported interpreter 15 and configuration revision 3. Its three stored ticket quotes still read $25.00, $32.08 and $22.66. [Public workshop](https://intentforge.danielb292749.workers.dev/) · [Release record](docs/RELEASE.md)
 
-The public Worker still reported revision 14 during the signed-out release check. The public demo bytes matched the archived recording, and the evaluation PDF opened. Workers CLI access was valid for the deployed service. Reading account subscriptions returned HTTP 403, and the dashboard required sign-in. Deployment and the first of the 120 new live requests await current verification of the Workers Free plan and account-wide usage. [Production workshop](https://intentforge.danielb292749.workers.dev/)
+The hosted interpreter produced a pending $32.74 price proposal in one live attempt. After review and approval, configuration revision 4 quoted $32.74 to a new attendee. The three earlier quotes survived. The signed-out workshop, demo, repository and evaluation returned HTTP 200. [Hosted observations](docs/evidence/v15-hosted.json)
+
+All 120 frozen pricing requests received a fresh Workers Free model response. On the same replies, revision 15 matched 78/120 expected outcomes, up from 55/120 for revision 14. The count of correct, cited ticket prices rose from 27/80 to 47/80. The 42 misses include 33 actionable prices, two ambiguities and seven unsupported operations. Neither revision produced an incorrect proposal on these cases. [Fresh results](eval/price-grounding/REPORT.md) · [Independent scoring check](eval/price-grounding/results/audit.json)
+
+Local verification passed 198 automated tests and 30 Chromium workflows. The SQLite Worker test reproduced the $50 shortfall and rejected the obsolete approval after four $25 bookings changed the candidate surplus from $6 to a $2 shortfall. Replaying 308 archived replies recovered all 71 earlier misses, including all 47 actionable price misses from the previous study. [Case-level replay](eval/price-grounding/results/regression.json) · [Independent synthetic study](eval/price-grounding-metamorphic/REPORT.md)
 
 ## Released interpreter v14 · December 6, 2026
 
@@ -14,15 +18,15 @@ Revision 14 recovered all twelve previously missed prices with their required qu
 
 Revision 13 produced the exact price and a supporting quotation for 36/48 new actionable pricing requests, up from 3/48 for revision 11. It still requested clarification on twelve, including one previously successful handout lookup. On 128 previously disclosed requests it retained every revision 11 success and recovered the five original pricing misses. The first repair tied the original decoder at 2/36 in its own fresh study. Both studies and the original observations replay offline. [72-request confirmation](eval/price-confirmation/REPORT.md) · [First repair](eval/pricing/REPORT.md)
 
-Cloudflare serves revision 13 on the existing Workers Free deployment. A fictional attendee kept a $25 quote through the rollout and a subsequent booking received the approved $32.08 price. The public inference guard refused the post-deployment request before dispatch. The 132 real study responses came through the separate free research path. [Release checks](docs/RELEASE.md)
+Cloudflare served revision 13 on the existing Workers Free deployment. A fictional attendee kept a $25 quote through the rollout and a subsequent booking received the approved $32.08 price. The public inference guard refused the post-deployment request before dispatch. The 132 real study responses came through the separate free research path. [Release checks](docs/RELEASE.md)
 
 ## Released interpreter v11 · December 6, 2026
 
-All three disclosed misses are fixed on replay of their original replies. On 40 new requests v11 matched 24, up from 21 for v10 using the same real responses. Both missed 16, including every actionable prospective-price request. All prior observations still reproduce. The public Worker serves revision 11 and retained the existing test room's quoted prices and saved form answer. [Study and reproduction](eval/generalization/REPORT.md) · [Release record](docs/RELEASE.md)
+All three disclosed misses are fixed on replay of their original replies. On 40 new requests v11 matched 24, up from 21 for v10 using the same real responses. Both missed 16, including every actionable prospective-price request. All prior observations still reproduce. The public Worker served revision 11 and retained the existing test room's quoted prices and saved form answer. [Study and reproduction](eval/generalization/REPORT.md) · [Release record](docs/RELEASE.md)
 
 ## Released interpreter v10 · December 6, 2026
 
-All 36 live confirmation slots completed on Workers Free. Revision 10 matched 9/12 unseen tasks. Its predecessor matched 7/12 and the original research interpreter matched 6/12 on the same cases. The released implementation still misses an explicit dropdown, one prospective price phrasing and an unsupported field rename. Offline reproduction checks all three studies and the matched-response analysis. [Final report](eval/transfer/REPORT.md) · [Release record](docs/RELEASE.md)
+All 36 live confirmation slots completed on Workers Free. Revision 10 matched 9/12 unseen tasks. Its predecessor matched 7/12 and the original research interpreter matched 6/12 on the same cases. That release missed an explicit dropdown, one prospective price phrasing and an unsupported field rename. Offline reproduction checks all three studies and the matched-response analysis. [Final report](eval/transfer/REPORT.md) · [Release record](docs/RELEASE.md)
 
 ## Interpreter repair and fresh comparison · December 6, 2026
 
@@ -50,7 +54,7 @@ The working form, request rail, consequence witness and recovery dialogs now sha
 
 ## Engineering reviews included in 1.1.0
 
-The second review corrected selection and export races, price-decision provenance, monetary interpretation, concurrent startup, event paging and Worker expiry. The reviewed interpreter is v8. Its validation and error handling were exercised with synthetic inputs. [Second review and reproduction](docs/SECOND_ENGINEERING_REVIEW.md)
+The second review corrected selection and export races, price-decision provenance, monetary interpretation, concurrent startup, event paging and Worker expiry. That review covered interpreter v8. Its validation and error handling were exercised with synthetic inputs. [Second review and reproduction](docs/SECOND_ENGINEERING_REVIEW.md)
 
 The first review fixed booking retries across price changes, evidence attribution, restore comparisons and interrupted interpretations. The published v1.0.2 artifacts describe the earlier implementation. [Evidence and reproduction commands](docs/PRINCIPAL_ENGINEERING_REVIEW.md)
 
@@ -83,4 +87,4 @@ A clean checkout of deployed source `ecdcb98aab3a524f891d112ee102e75e1df43df5` p
 
 ## Current boundaries
 
-The app assembles one supported fictional workshop from seeded knowledge. Generic application synthesis, arbitrary business rules and enterprise identity are outside the implemented scope. A room snapshot preserves discussions and sources. Event projection reconstructs accepted configuration, decisions and registration quotes. The current browser recovers lost room creation and invitation responses using the pending tab’s random bootstrap key. Older API clients can opt into that behavior. Authenticated room commands retain scoped, payload-bound retries. The local default omits the AI binding. The hosted configuration supports a fixed-model binding after account verification. The live comparison covers four synthetic requests in two input conditions. Overall interpretation accuracy, load capacity, billed cost per request and independent usability remain unmeasured.
+The app assembles one supported fictional workshop from seeded knowledge. Generic application synthesis, arbitrary business rules and enterprise identity are outside the implemented scope. A room snapshot preserves discussions and sources. Event projection reconstructs accepted configuration, decisions and registration quotes. The current browser recovers lost room creation and invitation responses using the pending tab’s random bootstrap key. Older API clients can opt into that behavior. Authenticated room commands retain scoped, payload-bound retries. The local default omits the AI binding. The hosted configuration supports a fixed-model binding after account verification. The completed context comparison covers 28 synthetic requests in two input conditions. Later studies separately measure how the released interpreter handles pricing and other workshop requests. Accuracy on naturally occurring team requests, sustained load and independent human usability remain unmeasured. [Language study](eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Latest pricing evidence](eval/price-grounding/REPORT.md)

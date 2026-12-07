@@ -1,10 +1,16 @@
 # Release checklist
 
-## Revision 15 release candidate
+## Released interpreter v15
 
-Source revision `12f70a9` passed type checks, formatting, the production build, 198 automated tests, 30 Chromium workflows, local SQLite Worker tests and a dry run of the configured hosted bundle. On the 308 archived requests the decoder changed 71 incorrect outcomes to correct ones. The independent synthetic test changed two outcomes and recorded zero incorrect proposals across 156 trials. [Case-by-case replay](../eval/price-grounding/results/regression.json) · [Synthetic study](../eval/price-grounding-metamorphic/REPORT.md)
+Cloudflare routed 100% of the existing public Worker to version `5a4225a9-dbe0-47a9-a0c9-e625f0115127` at 02:24:22 UTC on December 7, 2026 (December 6 Pacific). The account dashboard showed Workers Free and an initial account-wide Workers AI meter of 0/10,000 neurons. Reading the existing fictional room after deployment returned interpreter revision 15, configuration revision 3 and the same $25.00, $32.08 and $22.66 ticket quotes. [Public workshop](https://intentforge.danielb292749.workers.dev/)
 
-The public app, demo, repository and evaluation opened without authentication. The demo MP4 matched the repository recording byte for byte. An existing fictional room still reported revision 14 at head 3 with paid quotes of $25.00, $32.08 and $22.66. Publishing the new Worker and running the frozen live study await dashboard sign-in and confirmation of the current Free plan and usage. The release checks made zero model calls. [Live study status](../eval/price-grounding/REPORT.md)
+At 02:29:43 UTC, the hosted interpreter returned a pending $32.74 admission-price proposal with the blue sign as its source. A separate supplies slip quoted $43.25. One physical model call produced the draft. The organizer approved the replacement ticket-price decision and applied it at configuration revision 4. A new registration received the $32.74 quote alongside the three preserved earlier prices. [Redacted hosted observations](evidence/v15-hosted.json)
+
+The public workshop, demo, repository and evaluation each returned HTTP 200 without authentication. The anonymous Chromium check played and sought through the 93-second demo, checked captions and verified the linked evaluation PDF. The proof sheet reproduced the combined $50 shortfall, the $6 surplus at $27 and the $2 shortfall after four bookings at $25. [Watch the demo](https://intentforge.danielb292749.workers.dev/demo.html) · [Open the evaluation PDF](https://intentforge.danielb292749.workers.dev/evaluation.pdf)
+
+The separately capped research runner completed 120 fresh requests with 120 reserved physical calls, zero retries and zero provider errors. Revision 14 initiated 60 calls and revision 15 initiated 60. Both versions processed the same response for every request. Revision 15 matched 78/120 expected outcomes, including 47/80 correct prices with their required source quotation. Revision 14 matched 55/120, including 27/80 correct, cited prices. The run estimated 2,125 neurons from the reported tokens. All six pre-batch account checks showed Workers Free. After the 120 study calls and one separate hosted smoke call, the authenticated dashboard still displayed 0/10,000 neurons. The meter had yet to post the observed usage. [Study and limitations](../eval/price-grounding/REPORT.md) · [Reservation audit](../eval/price-grounding/results/budget-audit.json)
+
+Source revision `12f70a9` passed type and formatting checks, the production build, 198 automated tests, 30 Chromium workflows, the local SQLite Worker tests and a hosted-bundle dry run. The served demo MP4 also matched the repository recording byte for byte in preflight. [Historical replay](../eval/price-grounding/results/regression.json) · [Synthetic study](../eval/price-grounding-metamorphic/REPORT.md)
 
 ## Released interpreter v14
 
