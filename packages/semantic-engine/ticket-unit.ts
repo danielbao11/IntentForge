@@ -22,7 +22,20 @@ function segments(text: string) {
     .map((s) => s.trim())
     .filter(Boolean);
 }
-function unit(text: string): NonIndividualUnit | undefined {
+// A price invariant across attendee affiliations can still apply per person.
+// Retain the complete original wording for citations and human confirmation.
+export function withoutUniformAudience(text: string) {
+  return text.replace(
+    /,?\s+(?:regardless of )?whether (?:the |an? |each )?(?:attendee|participant|person|registrant|guest) (?:is (?:a member of|on|part of) (?:a |the )?(?:team|group)|attends with (?:a |their )?(?:team|group)) or (?:works|attends|registers|comes|signs up) (?:solo|alone|individually)[.!]?$/i,
+    "",
+  );
+}
+
+function unit(
+  text: string,
+  recognizeAudience: boolean,
+): NonIndividualUnit | undefined {
+  if (recognizeAudience) text = withoutUniformAudience(text);
   if (
     /^(?:please )?(?:do not|don't|no|never|ignore|omit|instead of|rather than)\b/.test(
       text,
@@ -57,6 +70,7 @@ function unit(text: string): NonIndividualUnit | undefined {
 }
 export function requestedTicketUnit(
   request: string,
+  recognizeAudience = true,
 ): NonIndividualUnit | undefined {
   const wording = request.replace(
     /["“][^"”]*[a-z][^"”]*["”]/gi,
@@ -76,7 +90,7 @@ export function requestedTicketUnit(
       )
     )
       continue;
-    const invalid = unit(clause);
+    const invalid = unit(clause, recognizeAudience);
     if (invalid) return invalid;
   }
 }
@@ -84,6 +98,7 @@ export function citedTicketUnit(
   text: string,
   quote: string,
   cents: number,
+  recognizeAudience = true,
 ): NonIndividualUnit | undefined {
   const norm = (s: string) =>
     s
@@ -95,7 +110,7 @@ export function citedTicketUnit(
     if (!(clause.includes(cited) || cited.includes(clause))) continue;
     if (!citedMoney(clause, clause).some((token) => token.cents === cents))
       continue;
-    const invalid = unit(clause);
+    const invalid = unit(clause, recognizeAudience);
     if (invalid) return invalid;
   }
 }

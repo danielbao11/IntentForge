@@ -167,3 +167,14 @@ export function rateNotFinal(text: string) {
     text,
   );
 }
+
+// "Go with $N for a ticket" is an election. A settled, unpriced budget
+// remark has no requested operation; a changed budget still participates.
+export function affirmativeTicketElection(clause: string) {
+  return clause.replace(/^(?:please )?go with (?=(?:\$|USD )\s*\d)/i, "set ");
+}
+export function settledBackgroundSetting(clause: string) {
+  return /^(?:the |our )?(?:[a-z]+ )?(?:budget|expense|cost|capacity|limit) (?:is|was) already (?:settled|sorted|agreed|approved|fixed)[.!]?$/i.test(
+    clause.trim(),
+  );
+}

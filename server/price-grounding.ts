@@ -1,4 +1,6 @@
 import {
+  affirmativeTicketElection,
+  settledBackgroundSetting,
   designatedDocuments,
   personalExpense,
   preservesCapacity,
@@ -23,6 +25,7 @@ import {
   groupRate,
   unsupportedPriceOperation,
 } from "./price-intent.ts";
+import { withoutUniformAudience } from "../packages/semantic-engine/ticket-unit.ts";
 import { caps } from "../packages/semantic-engine/validation.ts";
 import { citedMoney } from "./money-request.ts";
 import type { TicketIntent } from "./price-intent.ts";
@@ -261,6 +264,7 @@ function factCandidates(
   current: number,
   request?: string,
   registrationRoles = false,
+  reviewTicketLanguage = false,
 ) {
   const facts: PriceFact[] = [];
   let previous = "",
@@ -268,7 +272,9 @@ function factCandidates(
   for (const piece of source.text.split(/(?<=[.!?])\s+|[\r\n]+/)) {
     const quote = piece.trim();
     for (const raw of quote.split(";")) {
-      const text = raw.trim();
+      const text = reviewTicketLanguage
+        ? withoutUniformAudience(raw.trim())
+        : raw.trim();
       const c = excludedClause(
         request === undefined
           ? text
@@ -536,6 +542,7 @@ export function resolvePriceAssignment(
   titles: ReadonlyMap<string, string> | undefined,
   prior: TicketIntent | undefined,
   currentSettings?: { capacity: number },
+  reviewTicketLanguage = false,
 ): Nominated | undefined {
   const original = sources.at(-1);
   if (
@@ -644,7 +651,14 @@ export function resolvePriceAssignment(
   const selection = currentSettings
     ? designatedDocuments(lines(request), sources, titles ?? new Map())
     : undefined;
-  const operative = (selection?.positive ?? lines(request)).filter(
+  const clauses = selection?.positive ?? lines(request);
+  const operative = (
+    reviewTicketLanguage
+      ? clauses
+          .filter((c) => !settledBackgroundSetting(c))
+          .map((c) => affirmativeTicketElection(withoutUniformAudience(c)))
+      : clauses
+  ).filter(
     (c) =>
       !contextAside(c) &&
       !wasDiscarded(c) &&
@@ -713,6 +727,7 @@ export function resolvePriceAssignment(
     current,
     request,
     Boolean(currentSettings),
+    reviewTicketLanguage,
   );
   if (facts.length !== 1) return;
   const [fact] = facts;

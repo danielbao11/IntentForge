@@ -2,6 +2,7 @@ import {
   citedTicketUnit,
   requestedTicketUnit,
 } from "../packages/semantic-engine/ticket-unit.ts";
+import { citedCentEdit } from "./cited-cent-edit.ts";
 import { confirmedExpense } from "./workshop-fields.ts";
 import { canonical } from "../packages/semantic-engine/index.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
@@ -63,14 +64,17 @@ export const PRICE_ASSIGNMENT_REVISION = "workshop-interpreter/16";
 export const SHARED_ADMISSION_REVISION = "workshop-interpreter/16.1";
 export const SCOPE_REVISION = "workshop-interpreter/16.2";
 export const UNIT_TRANSFER_REVISION = "workshop-interpreter/17";
-export const PROMPT_REVISION = "workshop-interpreter/17.1";
+export const TICKET_UNIT_REVISION = "workshop-interpreter/17.1";
+export const PROMPT_REVISION = "workshop-interpreter/17.2";
 
 export function requestScopeRefusal(
   request: string,
   revision: string = PROMPT_REVISION,
 ): Exclude<Output, { kind: "proposal" }> | undefined {
   const unit =
-    revision === PROMPT_REVISION ? requestedTicketUnit(request) : undefined;
+    revision === PROMPT_REVISION || revision === TICKET_UNIT_REVISION
+      ? requestedTicketUnit(request, revision === PROMPT_REVISION)
+      : undefined;
   if (unit === "unclear")
     return {
       kind: "clarification",
@@ -85,7 +89,9 @@ export function requestScopeRefusal(
         "One registration reserves one place. This workshop cannot sell a shared admission or set a total price for a group.",
     };
   const reason =
-    (revision === PROMPT_REVISION || revision === UNIT_TRANSFER_REVISION) &&
+    (revision === PROMPT_REVISION ||
+      revision === TICKET_UNIT_REVISION ||
+      revision === UNIT_TRANSFER_REVISION) &&
     explicitCheckoutRefusal(request);
   if (reason) return { kind: "unsupported", reason };
 }
@@ -433,6 +439,7 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | typeof PROMPT_REVISION
+    | typeof TICKET_UNIT_REVISION
     | typeof UNIT_TRANSFER_REVISION
     | typeof SCOPE_REVISION
     | typeof SHARED_ADMISSION_REVISION
@@ -459,8 +466,9 @@ export async function interpret(
     refs?: { sourceId: string; quote: string }[];
     readback?: string;
   }[] = [];
-  const transfer =
-    revision === PROMPT_REVISION || revision === UNIT_TRANSFER_REVISION;
+  const checkTicketUnit =
+    revision === PROMPT_REVISION || revision === TICKET_UNIT_REVISION;
+  const transfer = checkTicketUnit || revision === UNIT_TRANSFER_REVISION;
   const preModelScope = transfer || revision === SCOPE_REVISION;
   if (preModelScope) {
     const refusal = requestScopeRefusal(context.request, revision);
@@ -570,6 +578,11 @@ export async function interpret(
           ? { kind: "unsupported", reason: boundary.outside }
           : { kind: "clarification", question: boundary.question, choices: [] };
     }
+    const centEdit =
+      revision === PROMPT_REVISION && passages
+        ? citedCentEdit(raw, passages, context.sources)
+        : undefined;
+    if (centEdit) raw = centEdit.raw;
     if (priceGrounding && passages)
       priceReading = groundedTicketIntent(
         raw,
@@ -592,6 +605,7 @@ export async function interpret(
         sourceTitles,
         priceReading,
         transfer ? context.spec : undefined,
+        revision === PROMPT_REVISION,
       );
       if (assignment) {
         priceReading = assignment.reading;
@@ -640,8 +654,13 @@ export async function interpret(
           return (
             source &&
             (citesGroupAmount(source.text, ref.quote, cents) ||
-              (revision === PROMPT_REVISION &&
-                citedTicketUnit(source.text, ref.quote, cents)))
+              (checkTicketUnit &&
+                citedTicketUnit(
+                  source.text,
+                  ref.quote,
+                  cents,
+                  revision === PROMPT_REVISION,
+                )))
           );
         })
       )
@@ -649,6 +668,32 @@ export async function interpret(
           kind: "clarification",
           question:
             "That amount covers a group. What is the price for one new paid registration?",
+          choices: [],
+        };
+    }
+    if (centEdit && output.kind === "proposal") {
+      const fact =
+        priceReading && "evidence" in priceReading
+          ? priceReading.evidence
+          : undefined;
+      const [op] = output.ops;
+      if (
+        !fact ||
+        fact.cents !== centEdit.cents ||
+        fact.sourceId !== centEdit.passage.sourceId ||
+        fact.quote !== centEdit.passage.quote ||
+        output.ops.length !== 1 ||
+        op.op !== "set" ||
+        op.target !== "priceCents" ||
+        op.value !== centEdit.cents ||
+        output.refs.length !== 1 ||
+        output.refs[0].sourceId !== fact.sourceId ||
+        output.refs[0].quote !== fact.quote
+      )
+        return {
+          kind: "clarification",
+          question:
+            "Which passage sets the price for one future paid registration?",
           choices: [],
         };
     }
