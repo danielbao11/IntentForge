@@ -1,3 +1,5 @@
+import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
+
 // These decisions can only stop a proposed edit. Sources and current prices
 // supply evidence for edits; neither can ask the workshop to bill an attendee.
 type Boundary = { outside: string } | { question: string };
@@ -163,4 +165,83 @@ export function pricingBoundary(request: string): Boundary | undefined {
       pending = true;
   }
   if (pending) return { question };
+}
+
+// A group can attend at an ordinary per-person rate. The unsupported operation
+// is selling one admission or quoting one combined price for several people.
+const individualRate =
+  /\b(?:per (?:person|attendee|participant|seat|head|ticket)|(?:each|every) (?:person|coworker|attendee|participant|team member|paid seat) (?:pays?|owes?|gets|is charged)|(?:dollars?|ticket|pass|admission|place|seat|\d+(?:\.\d{1,2})?) (?:each|apiece)|for each (?:person|coworker|attendee|participant|member|paid seat))\b/i;
+const sharedTicket =
+  /\b(?:shared|joint) (?:paid )?(?:admission|entry|pass|ticket)\b/i;
+const explicitGroupCharge =
+  /\b(?:for|covers?|covering|admits?) (?:the |our |their |an? )?(?:whole|entire) (?:team|group|party|family|crew|household)\b|\bper (?:team|group|party|family|household)\b|\b(?:team|family|group|party|household) (?:pass|package|total|ticket)\b/i;
+const oneAdmission =
+  /\b(?:one|single) (?:paid )?(?:ticket|pass|admission|entry|price|fee)\b/i;
+const severalPeople =
+  /\b(?:(?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9]\d+) (?:people|attendees|participants|coworkers|colleagues|members|adults|children)|(?:all|both) (?:of (?:us|them)|attendees|coworkers|participants)|(?:a|our|the) (?:team|party|crew|family|household|group) of)\b/i;
+
+function groupClauses(text: string, maskQuotes = true) {
+  return text
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/["“][^"”]*[a-z][^"”]*["”]/g, (phrase) =>
+      maskQuotes ? "quoted wording" : phrase,
+    )
+    .split(
+      /(?<=[.!?])\s+|[;\n]+|,?\s+(?:but|and then|then|versus|whereas)\s+|(?:,\s+|\s+(?:and|or|while)\s+)(?=(?:(?:a|the|one|an) )?(?:individual |single |per |family |group |party |\$\d|usd ))|\s+and\s+(?=(?:sell|set|charge|offer|give|keep)\b)/,
+    )
+    .map(
+      (clause) =>
+        clause
+          .trim()
+          .split(
+            /\b(?:without|instead of|rather than|not (?:a|the|per|for)|while (?:keeping|leaving))\b/,
+          )[0],
+    );
+}
+function describesGroupPrice(clause: string) {
+  if (/^(?:please )?(?:no |never |do not |don't )/.test(clause)) return false;
+  if (sharedTicket.test(clause)) return true;
+  if (individualRate.test(clause)) return false;
+  return (
+    explicitGroupCharge.test(clause) ||
+    (oneAdmission.test(clause) && severalPeople.test(clause))
+  );
+}
+export function asksForSharedAdmission(request: string) {
+  return groupClauses(request).some((clause) => {
+    const action = leadVerb.exec(clause);
+    if (
+      !action ||
+      !/^(?:sell|charge|price|offer|quote|make|give|set|add|use|create|issue|allow|admit)$/.test(
+        action[1],
+      )
+    )
+      return false;
+    if (
+      /^(?:(?:a|an|the|our|workshop|event|new|optional|total|planned) )*(?:title|name|capacity|headcount|cost|expense|budget|description|question|dropdown|(?:form|registration) field)\b/.test(
+        action[2],
+      )
+    )
+      return false;
+    return (
+      (/\b(?:tickets?|admissions?|entry|passes|pass|pricing|fees?|rate|price)\b/.test(
+        action[2],
+      ) ||
+        money.test(action[2])) &&
+      describesGroupPrice(action[2])
+    );
+  });
+}
+
+// Bind the group scope to the actual quoted number, so that a paragraph can
+// still quote a separate individual rate for the same event.
+export function citesGroupAmount(text: string, quote: string, cents: number) {
+  const cited = quote.toLowerCase().replace(/[’‘]/g, "'");
+  return groupClauses(text, false).some(
+    (clause) =>
+      (clause.includes(cited) || cited.includes(clause)) &&
+      describesGroupPrice(clause) &&
+      citedMoney(clause, clause).some((token) => token.cents === cents),
+  );
 }
