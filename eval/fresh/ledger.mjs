@@ -29,6 +29,8 @@ export function openJournal(path, identity) {
       "workshop-generalization/1": 88,
       "workshop-pricing/1":
         { matched: 68, independent: 128 }[identity.comparisonMode] ?? 0,
+      "workshop-price-transfer-17/1":
+        identity.comparisonMode === "conditional-matched" ? 128 : 0,
       "workshop-price-grounding/1":
         identity.comparisonMode === "matched" ? 128 : 0,
       "workshop-price-grounding-reserve/1":

@@ -89,6 +89,7 @@ export async function collectPhase({
   study = freshStudy,
   maximumNewSlots = Infinity,
 }) {
+  const model = study.providerModel ?? frozenModel;
   let stopped = null;
   let newSlots = 0;
   for (const { id, arm } of schedule) {
@@ -107,7 +108,7 @@ export async function collectPhase({
       reservation;
     let inputMismatch = false;
     const provider = {
-      model: frozenModel,
+      model,
       supportsReadbacks: true,
       checkInput(system, body) {
         if (study.inputAudit && physicalIndex === 0) {
@@ -135,7 +136,7 @@ export async function collectPhase({
         const inputSha256 = sha(JSON.stringify(payload));
         let response;
         try {
-          response = await invoke(frozenModel, payload);
+          response = await invoke(model, payload);
         } catch (e) {
           journal.observe(debit, {
             inputSha256,
@@ -178,7 +179,7 @@ export async function collectPhase({
     const receipt = {
       id,
       arm,
-      model: frozenModel,
+      model,
       settings,
       promptRevision: study.revisions[arm],
       contextSha256: sha(JSON.stringify(context)),
