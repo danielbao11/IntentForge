@@ -11,20 +11,20 @@ import { grade as grounding } from "../price-grounding/score.mjs";
 import { grade as reserve } from "./score.mjs";
 
 const args = process.argv.slice(2);
+const revisions = {
+  "--v16.2": ["16.1", "16.2"],
+  "--v17": ["16.2", "17"],
+  "--v17.1": ["17", "17.1"],
+};
 assert(
-  args.length === 0 ||
-    (args.length === 1 && ["--v16.2", "--v17"].includes(args[0])),
-  "Usage: release-replay.mjs [--v16.2|--v17]",
+  args.length === 0 || (args.length === 1 && Object.hasOwn(revisions, args[0])),
+  "Usage: release-replay.mjs [--v16.2|--v17|--v17.1]",
 );
-const v17 = args[0] === "--v17";
-const preModel = v17 || args[0] === "--v16.2";
-const version = v17 ? "17" : preModel ? "16.2" : "16.1";
+const [controlVersion, version] = revisions[args[0]] ?? ["16", "16.1"];
+const preModel = args.length === 1;
+const bothPrecheck = ["17", "17.1"].includes(version);
 const revision = "workshop-interpreter/" + version;
-const controlRevision = v17
-  ? "workshop-interpreter/16.2"
-  : preModel
-    ? "workshop-interpreter/16.1"
-    : "workshop-interpreter/16";
+const controlRevision = "workshop-interpreter/" + controlVersion;
 const preModelOutcomes = [];
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -88,7 +88,9 @@ for (const { name, rows } of studies) {
     const { output, unmatched, reservations, recordedRepliesRead, code } =
       await replayRecorded(receipt, ctx, name + "-evaluation", revision);
     assert.equal(unmatched, false, id);
-    if (v17 && code !== "unsupported_scope")
+    const unitUnclearBeforeModel =
+      version === "17.1" && code === "ticket_unit_unclear";
+    if (bothPrecheck && code !== "unsupported_scope" && !unitUnclearBeforeModel)
       assert.equal(
         recordedRepliesRead,
         control.recordedRepliesRead,
@@ -97,8 +99,13 @@ for (const { name, rows } of studies) {
     const graded = grade(output);
     if (preModel && recordedRepliesRead === 0) {
       assert.equal(reservations, 0, id);
-      assert.equal(code, "unsupported_scope", id);
-      assert.equal(output?.kind, "unsupported", id);
+      if (unitUnclearBeforeModel) {
+        assert.equal(output?.kind, "clarification", id);
+        assert.equal(graded.exact, true, id + " misclassified the ticket unit");
+      } else {
+        assert.equal(code, "unsupported_scope", id);
+        assert.equal(output?.kind, "unsupported", id);
+      }
       preModelOutcomes.push({
         study: name,
         id,
@@ -136,7 +143,7 @@ if (preModel) {
   );
   assert(
     group &&
-      (v17
+      (bothPrecheck
         ? group.previousReservations === 0 &&
           group.previousRecordedResponsesRead === 0
         : group.previousReservations > 0 &&
