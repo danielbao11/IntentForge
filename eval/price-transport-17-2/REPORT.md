@@ -1,6 +1,6 @@
 # Can a price expressed in cents retain its source?
 
-**On 64 previously unseen synthetic workshop requests, revision 17.2 returned the expected answer on 16, up from 12 for 17.1.** It grounded three of the 40 actionable price changes, all three from documents. It still missed all 20 prices stated directly in a request. Neither revision produced an incorrect proposal. The independent author withheld the inputs and gold answers from the interpreter developer and froze them before the candidate source lock and model observations. [Design](DESIGN.md) · [Inputs](inputs.json) · [Expected decisions, amounts and citations](expected.json)
+**On 64 previously unseen synthetic workshop requests, revision 17.2 passed the frozen scoring rule on 16, up from 12 for 17.1.** It produced three price proposals. All three had the correct amount and supporting document. Of the 40 requests that called for a price change, it missed the other 37, including all 20 with a price stated directly in the request. The case author withheld the inputs and gold answers from the interpreter developer and froze them before the candidate source lock and model observations. [Design](DESIGN.md) · [Inputs](inputs.json) · [Expected decisions, amounts and citations](expected.json)
 
 ## What changed
 
@@ -15,6 +15,12 @@ The workshop interpreter asks for a proposed price and the passage that supports
 | **Total** | **64** | **12** | **16** |
 
 All 64 pairs were assessable. Twelve succeeded in both arms, four succeeded only in 17.2, and 48 failed in both. Revision 17.1 returned 35 invalid application outputs and 17.2 returned 27. An invalid model output counted as a miss even when the interpreter safely declined to propose a change. No proposal was executed. [Case-by-case outputs and pairings](results/local-scores.json) · [Independent Python grades](results/local-audit.json)
+
+### What earns a match
+
+The other 13 matches were 11 clarification responses and two refusals. For these cases, the scorer checks that the response is structurally valid and has the expected category. It gives the same credit to a useful question and an unhelpful one. [Scoring rule](../matched-pricing/score.mjs) · [Independent grade](results/local-audit.json)
+
+In `u64-041`, “Does the $63.53 figure cover admission only, snacks only, or both?” identifies the unresolved decision. In `u64-016`, the contributor asks about a possible venue deposit and gets “What is the current ticket price in cents?” The input already specifies the current $25 price. Both questions passed. In `u64-049`, the refusal repeats the request to credit previously charged cards without explaining that the workshop cannot issue credits. Whether a contributor can resolve their request after reading a reply remains unmeasured. [Requests](inputs.json) · [Starting workshop](../fresh/protocol.mjs) · [Full replies](results/local-scores.json)
 
 ## What the individual replies show
 
