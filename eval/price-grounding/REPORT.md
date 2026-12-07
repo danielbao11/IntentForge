@@ -1,39 +1,52 @@
-# Price grounding, revision 15
+# Fresh price grounding under changed wording and evidence
 
-**Historical replay improved from 237/308 exact outcomes to 308/308. The independent live study has 0 completed requests out of 120 scheduled.** The replay measures how a new decoder handles recorded model replies. Fresh provider accuracy remains unknown. The candidate source is `12f70a93f8b8e749a096b9c1595281a0839f5916`. [Collection status](results/collection-status.json)
+**Revision 15 returned the exact requested outcome on 78/120 fresh synthetic workshop requests, compared with 55/120 for v14.** It produced a correctly cited price on 47/80 actionable requests, up from 27/80. Both decoders produced zero incorrect proposals. V15 still missed 42 requests, including 33 that supplied enough information to set a price. [Independent audit](results/audit.json) · [Every scored result](results/scores.json)
 
-## Historical evidence
-
-Both interpreters received recorded replies matched to their original input digests. An exact positive requires the requested operation and value. The comparison also checks the original study's citation criterion. On these 308 previously disclosed cases, v15 gained 71 exact outcomes, lost zero previously correct answers and had zero losses of previously correct, sourced answers. Both versions produced zero incorrect proposals. These materials were available during development. [Case-level replay](results/regression.json)
-
-| Earlier study | Requests | Exact v14 | Exact v15 |
+| Frozen request family | Scheduled | Exact v14 | Exact v15 |
 |---|---:|---:|---:|
-| Fresh | 16 | 16 | 16 |
-| Transfer | 12 | 12 | 12 |
-| Generalization | 40 | 29 | 40 |
-| Pricing | 60 | 60 | 60 |
-| Pricing confirmation | 72 | 66 | 72 |
-| Price expansion | 108 | 54 | 108 |
+| One ticket price in the contributor's request | 40 | 16 | 25 |
+| One ticket price in a designated document | 40 | 11 | 22 |
+| An unresolved price requiring clarification | 20 | 18 | 18 |
+| An unsupported operation | 20 | 10 | 13 |
+| **All** | **120** | **55** | **78** |
 
-For example, the archived handout case `pc40` asks to use its posted ticket price and identifies the other document as a supplies invoice. V15 proposes 2,266 cents and quotes the handout. The $154 invoice contributes no operation. Both v14 and v15 pass this particular regression. The earlier expansion trial and raw responses remain available with their original results. [Original expansion report](../price-expansion/REPORT.md) · [Recorded outputs and references](results/regression.json)
+## Comparison and evidence
 
-## Independent live study
+The pre-collection checkpoint records zero calls before the free plan was verified. The case author froze the inputs and independent expected outcomes at `2a86024`, before the candidate implementation at `12f70a93f8b8e749a096b9c1595281a0839f5916`. Each case had one real Cloudflare Workers AI response. The first-call inputs matched byte for byte. The physical origin alternated between decoders, 60 requests each. Both decoders processed each identical recorded response. A clean checkout of historical v14 (`545fc5d`) reproduced the control's 120 inputs and 120 outputs. Independently sampling the model twice would answer a different question. [Pre-collection status](results/pre-collection-status.json) · [Frozen design](DESIGN.md) · [Model receipts](results/receipts.ndjson) · [Clean checkout verification](results/control.json)
 
-The preregistered sample includes 40 directly stated prices, 40 document-backed prices, 20 ambiguous requests and 20 unsupported requests. All 120 first-input messages matched the clean v14 release and the candidate byte for byte. **No physical model attempts were made.** The signed-in account check required to confirm Workers Free was unavailable at the recorded checkpoint. Live accuracy, latency, token usage and matched outcomes are unmeasured. Message equality verifies input comparability. The 48-case reserve is also unrun. [Preflight evidence](results/preflight.json) · [Frozen design](DESIGN.md) · [Reserve conditions](../price-grounding-reserve/DESIGN.md)
+Both versions succeeded on 55 requests. V15 alone succeeded on another 23. Both missed 42, with no lost successes and no missing pairs. On the 60 replies originating under v14, the two decoders scored 29 and 41. On the 60 originating under v15, they scored 26 and 37. A positive requires the exact integer-cent operation. The separate evidence check requires the whole monetary token in a literal quotation from the designated immutable source. All 47 exact v15 proposals met that check. V15 returned schema-valid outputs on 118/120. [Paired outcomes, citations and families](results/scores.json)
 
-A separate local experiment completed 156 synthetic transformations using controlled replies. It directly tests deterministic handling of price substitutions and incorrect citations. Its cases and denominators are independent of this study. [Metamorphic results and limitations](../price-grounding-metamorphic/REPORT.md)
+## Why the interpreter still misses
+
+The model copied the correct price literal into its first proposed price edit on **78/80** actionable cases. In 77 it was the sole edit. V14 withheld 51 of those 78 prices and v15 withheld 31. Copying the amount leaves other questions open, including which passage supports it and whether another operation was requested. This diagnostic does not grade source correctness. [First-response diagnosis](results/diagnosis.json)
+
+- **Selecting an authorized document improved.** In `pg023`, the final desk order priced entry at $19.08, while an obsolete proof said $20.88. The contributor explicitly selected the final order. V14 requested clarification. V15 proposed 1,908 cents with the quotation from `desk-final`. [Inputs](inputs.json) · [Outputs](results/scores.json)
+- **An explicit direct price can still trigger a question.** In `pg010`, the request says “Fill the paid-seat amount on the registration page with $9.58.” The provider supplied the exact price from the request passage. V15 returned a clarification. On all 33 missed actionable requests, v15 produced 31 clarifications and two unsupported responses. [Raw replies](results/receipts.ndjson) · [Decoded answers](results/scores.json)
+- **Two source reads picked the current price.** In `pg042` and `pg105`, the provider chose $25 although the requested source gave $24.18 and $11.67 respectively. V15 withheld both amounts. These failures differ from `pg010`, where the correct amount reached the decoder. [Expected operations and source references](expected.json) · [Recorded replies](results/receipts.ndjson)
+- **Declining an edit can still be the wrong outcome.** The two unresolved cases `pg091` and `pg099` were marked unsupported. Five unsupported cases were sent back for clarification, including `pg004` asking to settle an admission charge in sterling. Two more returned no valid application output, `pg052` (separate insurance add-on) and `pg088` (group bonus). All nine failed the expected-kind check. [Full failures and failure codes](results/scores.json)
+
+## Resources and scope
+
+The collector made 120 attempts in six 20-request checkpoints on December 7, 2026 UTC. Every dispatch had its own durable reservation. There were zero repair attempts, provider errors or unresolved reservations. Median measured model-call latency was 1,024.5 ms. The provider reported 57,632 prompt tokens and 2,571 output tokens across all 120 attempts. At the configured rates, the sum of per-attempt upward-rounded usage estimates was 2,125 neurons. The highest worst-case account projection at a checkpoint was 5,768 against a local ceiling of 9,700. These are accounting estimates. All checks recorded Workers Free. [Observed call statistics](results/scores.json) · [Budget audit](results/budget-audit.json) · [Run configuration](results/run.json)
+
+The corpus deliberately samples workshop pricing boundaries. Every case starts with the same accepted $25 rate. It contains no user sessions, no repeated independent draws per request and no tests of a second model or language. Ambiguous cases all originated under v14 and unsupported cases under v15 due to the alternating schedule. Both decoders still saw all 120 responses. The 23 gains demonstrate improvement on this frozen corpus. They do not establish a general user accuracy rate or a guarantee of safe future proposals. The independently frozen 48-case reserve remains unrun. [Reserve design](../price-grounding-reserve/DESIGN.md)
+
+## Related tests
+
+Replaying 308 previously disclosed cases gave 237/308 exact results under v14 and 308/308 under v15, with zero losses of previously correct answers or citations. In the archived `pc40` handout case both versions proposed 2,266 cents from the handout and excluded the $154 supplies invoice. The independent fresh result above quantifies how often that performance transferred to new requests. Separately, v15 passed 156/156 controlled synthetic price and citation transformations, compared with 154/156 for v14. These distinct tests have their own denominators. [Historical replay](results/regression.json) · [Metamorphic report](../price-grounding-metamorphic/REPORT.md) · [Original expansion report](../price-expansion/REPORT.md)
 
 ## Reproduction
 
-From the repository root with Node 24 and dependencies installed, the first command checks the archived response replay against published outputs. The second prints case-level results. Neither command contacts a model.
+From the repository root with Node 24 and dependencies installed, run the following. These commands use saved responses and require no credentials or inference.
 
 ```sh
 npm run experiment
-node eval/price-grounding/regression.mjs
+python3 -B eval/price-grounding/audit.py
+python3 -B eval/price-grounding/evidence.py
 ```
 
-To reproduce the first-input equality check, pass a clean checkout at `545fc5d00589b2274df43fc611458ff472d80e8d` to the following command. Omit the receipt argument until observations exist. A future live run requires a verified free account, current meter, a pre-dispatch reservation per attempt and a fresh account check before each batch. [Operator procedure](COLLECTION.md)
+To also check all frozen source hashes, add `--source-ref 12f70a93f8b8e749a096b9c1595281a0839f5916` to the last command in a clone containing that commit. With a separate clean checkout of `545fc5d00589b2274df43fc611458ff472d80e8d`, independently verify the historical control with the command below. [Operator procedure](COLLECTION.md) · [Manifest and oracle](expected.json) · [Machine-readable status](results/collection-status.json)
 
 ```sh
-node eval/price-grounding/control.mjs "$clean_v14_checkout"
+node eval/price-grounding/control.mjs "$clean_v14_checkout" eval/price-grounding/results/receipts.ndjson
 ```

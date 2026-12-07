@@ -290,6 +290,59 @@ assert.deepEqual(
   read(join(repo, "eval/price-grounding/results/regression.json")),
   "The 308 archived interpretations or citations changed",
 );
+
+const grounding = (name) => join(repo, "eval/price-grounding/results", name);
+const groundingRun = read(grounding("run.json"));
+assert.equal(
+  sha(grounding("receipts.ndjson")),
+  "8ebc6bfec00367b87b788130f46f95f96fbf2dd71f50cbb50b581041979d2b50",
+  "price-grounding receipts changed",
+);
+assert.equal(
+  sha(grounding("run.json")),
+  "05488642ff7ee2675fa122b04dda485a6d3193baaa078794adb88b94e3fec614",
+  "price-grounding metadata changed",
+);
+for (const path of Object.keys(groundingRun.sourceHashes).filter(
+  (p) =>
+    p.startsWith("eval/price-grounding/") ||
+    p.startsWith("eval/matched-pricing/"),
+)) {
+  assert.equal(sha(join(repo, path)), groundingRun.sourceHashes[path], path);
+}
+run(
+  "eval/price-grounding/score.mjs",
+  [grounding("receipts.ndjson"), grounding("run.json")],
+  "price-grounding-score.json",
+);
+const groundingScores = read(file("price-grounding-score.json"));
+assert.deepEqual(groundingScores, read(grounding("scores.json")));
+const groundingStatus = read(grounding("collection-status.json"));
+assert.equal(groundingStatus.scheduledRequests, groundingRun.schedule.length);
+assert.equal(
+  groundingStatus.physicalCalls,
+  groundingScores.modelCalls.physical,
+);
+assert.equal(
+  groundingStatus.assessedPairs,
+  groundingScores.paired.completePairs,
+);
+assert.equal(groundingStatus.exactScore, groundingScores.arms.candidate.exact);
+assert.equal(
+  groundingStatus.sourceScore,
+  groundingScores.arms.candidate.groundedExactProposals,
+);
+
+run(
+  "eval/pricing/diagnose.mjs",
+  ["price-grounding"],
+  "price-grounding-diagnosis.json",
+);
+assert.deepEqual(
+  read(file("price-grounding-diagnosis.json")),
+  read(grounding("diagnosis.json")),
+);
+
 assert.deepEqual(
   completion,
   read(archive("language-summary-2026-12-06-completion.json")),
@@ -376,6 +429,7 @@ const provenance = {
   pricingReceiptSha256: sha(pricing("receipts.ndjson")),
   priceConfirmationReceiptSha256: sha(confirmation("receipts.ndjson")),
   priceExpansionReceiptsSha256: sha(expansion("receipts.ndjson")),
+  groundingReceiptsSha256: sha(grounding("receipts.ndjson")),
   priceMetamorphsManifestSha256: sha(metamorphs("manifest.json")),
   languageFinalReportSha256: sha(file("LANGUAGE-RESULTS-2026-12-06.md")),
   languageSupplementSha256: sha(file("LANGUAGE-SUPPLEMENT-2026-12-06.md")),
@@ -454,4 +508,11 @@ console.log(
   controlledPriceResults.total.candidate.pass,
   "of",
   controlledPriceResults.total.candidate.scheduled,
+);
+console.log(
+  "price-grounding exact, cited prices (previous, candidate):",
+  groundingScores.arms.previous.groundedExactProposals,
+  groundingScores.arms.candidate.groundedExactProposals,
+  "of",
+  groundingScores.arms.candidate.requestedProposals,
 );

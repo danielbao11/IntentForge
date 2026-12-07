@@ -19,6 +19,12 @@ jobs:
       - run: npm run lint && npm run check && npm run build
       - run: npm test && npm run experiment
       - run: python3 eval/generalization/audit.py && python3 eval/pricing/audit.py && python3 eval/price-confirmation/audit.py && python3 eval/price-expansion/audit.py
+      - name: Independently reproduce price outcomes and Free reservations
+        run: |
+          python3 -B eval/price-grounding/audit.py > "$RUNNER_TEMP/price-grounding-audit.json"
+          python3 -B eval/price-grounding/evidence.py > "$RUNNER_TEMP/price-grounding-budget.json"
+          diff -u eval/price-grounding/results/audit.json "$RUNNER_TEMP/price-grounding-audit.json"
+          diff -u eval/price-grounding/results/budget-audit.json "$RUNNER_TEMP/price-grounding-budget.json"
       - run: python3 -B eval/price-grounding-metamorphic/audit.py
       - run: npm run test:worker
         env:
