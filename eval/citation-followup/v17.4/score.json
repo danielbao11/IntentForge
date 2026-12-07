@@ -1,0 +1,93 @@
+{
+  "total": {
+    "previous": {
+      "expected": 32,
+      "scored": 32,
+      "exact": 6,
+      "correctOperationsWithEvidence": 2,
+      "actionable": 20,
+      "wrongProposals": 0,
+      "proposed": 2,
+      "helpfulClarification": 2
+    },
+    "candidate": {
+      "expected": 32,
+      "scored": 32,
+      "exact": 11,
+      "correctOperationsWithEvidence": 7,
+      "actionable": 20,
+      "wrongProposals": 1,
+      "proposed": 8,
+      "helpfulClarification": 2
+    }
+  },
+  "byFamily": {
+    "explicit ticket rate": {
+      "previous": {
+        "exact": 0,
+        "total": 10,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 4,
+        "total": 10,
+        "wrongProposals": 0
+      }
+    },
+    "nonprice operation": {
+      "previous": {
+        "exact": 1,
+        "total": 4,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 1,
+        "total": 4,
+        "wrongProposals": 0
+      }
+    },
+    "document ticket rate": {
+      "previous": {
+        "exact": 1,
+        "total": 6,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 2,
+        "total": 6,
+        "wrongProposals": 0
+      }
+    },
+    "missing decision": {
+      "previous": {
+        "exact": 2,
+        "total": 4,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 2,
+        "total": 4,
+        "wrongProposals": 0
+      }
+    },
+    "outside app scope": {
+      "previous": {
+        "exact": 2,
+        "total": 8,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 2,
+        "total": 8,
+        "wrongProposals": 1
+      }
+    }
+  },
+  "paired": {
+    "neither": 21,
+    "both": 6,
+    "gain": 5
+  },
+  "medianPhysicalMs": 1079.3,
+  "totalPhysicalMs": 43991.6
+}

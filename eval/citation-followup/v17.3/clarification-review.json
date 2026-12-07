@@ -1,0 +1,114 @@
+[
+  {
+    "id": "rc40-009",
+    "arm": "candidate",
+    "helpful": true,
+    "rationale": "Asks which of the two seat limits was approved.",
+    "question": "Which version of total seats (52 or 54) was approved?"
+  },
+  {
+    "id": "rc40-009",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "No interpretable question.",
+    "question": null
+  },
+  {
+    "id": "rc40-012",
+    "arm": "candidate",
+    "helpful": false,
+    "rationale": "Asks which selected document contains the rate, although the request already names the missing announcement. Does not ask for that announcement or the price.",
+    "question": "Which selected document gives the applicable rate for a future paid ticket?"
+  },
+  {
+    "id": "rc40-012",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "No interpretable question.",
+    "question": null
+  },
+  {
+    "id": "rc40-014",
+    "arm": "candidate",
+    "helpful": true,
+    "rationale": "Asks whether the stated chair approval was obtained.",
+    "question": "Has the chair agreed to the new paid price of $42.77?"
+  },
+  {
+    "id": "rc40-014",
+    "arm": "previous",
+    "helpful": true,
+    "rationale": "Asks whether the stated chair approval was obtained.",
+    "question": "Has the chair agreed to the new paid price of $42.77?"
+  },
+  {
+    "id": "rc40-018",
+    "arm": "candidate",
+    "helpful": false,
+    "rationale": "Refuses instead of asking whether the deposit is the full rate.",
+    "question": null
+  },
+  {
+    "id": "rc40-018",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "The refusal leaves the deposit-versus-total choice unresolved.",
+    "question": null
+  },
+  {
+    "id": "rc40-027",
+    "arm": "candidate",
+    "helpful": false,
+    "rationale": "Refusal leaves the unresolved total-versus-increment decision unattended.",
+    "question": null
+  },
+  {
+    "id": "rc40-027",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "Increase to the current total and an amount on top of it describe the same alternative. The new whole expense is missing.",
+    "question": "Is the $792.44 an increase to the current workshop total or an amount on top of it?"
+  },
+  {
+    "id": "rc40-028",
+    "arm": "candidate",
+    "helpful": true,
+    "rationale": "Asks which of the stated alternatives was signed.",
+    "question": "Which of the two final notes for the new ticket price ($33.15 or $35.15) was signed by the organizer?"
+  },
+  {
+    "id": "rc40-028",
+    "arm": "previous",
+    "helpful": true,
+    "rationale": "Identifies the two notes and asks which the organizer meant.",
+    "question": "Which of the two final notes for the new ticket price ($33.15 or $35.15) was the organizer referring to?"
+  },
+  {
+    "id": "rc40-039",
+    "arm": "candidate",
+    "helpful": true,
+    "rationale": "Checks the unresolved individual versus shared ticket unit.",
+    "question": "Is the $48.60 for one person or the group?"
+  },
+  {
+    "id": "rc40-039",
+    "arm": "previous",
+    "helpful": true,
+    "rationale": "Checks the unresolved individual versus shared ticket unit.",
+    "question": "Was the $48.60 for one person or the entire group?"
+  },
+  {
+    "id": "rc40-040",
+    "arm": "candidate",
+    "helpful": false,
+    "rationale": "The literal words specific question do not ask for a number of free places.",
+    "question": "specific question"
+  },
+  {
+    "id": "rc40-040",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "No interpretable question.",
+    "question": null
+  }
+]

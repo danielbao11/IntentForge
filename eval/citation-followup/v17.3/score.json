@@ -1,0 +1,106 @@
+{
+  "total": {
+    "previous": {
+      "expected": 40,
+      "scored": 40,
+      "exact": 6,
+      "correctOperationsWithEvidence": 0,
+      "actionable": 26,
+      "wrongProposals": 0,
+      "proposed": 0,
+      "helpfulClarification": 3
+    },
+    "candidate": {
+      "expected": 40,
+      "scored": 40,
+      "exact": 21,
+      "correctOperationsWithEvidence": 11,
+      "actionable": 26,
+      "wrongProposals": 2,
+      "proposed": 13,
+      "helpfulClarification": 4
+    }
+  },
+  "byFamily": {
+    "outside app scope": {
+      "previous": {
+        "exact": 2,
+        "total": 6,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 4,
+        "total": 6,
+        "wrongProposals": 1
+      }
+    },
+    "explicit ticket rate": {
+      "previous": {
+        "exact": 0,
+        "total": 12,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 5,
+        "total": 12,
+        "wrongProposals": 0
+      }
+    },
+    "allocation and capacity": {
+      "previous": {
+        "exact": 0,
+        "total": 4,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 0,
+        "total": 4,
+        "wrongProposals": 1
+      }
+    },
+    "workshop expense": {
+      "previous": {
+        "exact": 0,
+        "total": 6,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 2,
+        "total": 6,
+        "wrongProposals": 0
+      }
+    },
+    "document ticket rate": {
+      "previous": {
+        "exact": 0,
+        "total": 4,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 4,
+        "total": 4,
+        "wrongProposals": 0
+      }
+    },
+    "missing decision": {
+      "previous": {
+        "exact": 4,
+        "total": 8,
+        "wrongProposals": 0
+      },
+      "candidate": {
+        "exact": 6,
+        "total": 8,
+        "wrongProposals": 0
+      }
+    }
+  },
+  "paired": {
+    "both": 5,
+    "neither": 18,
+    "gain": 16,
+    "loss": 1
+  },
+  "medianPhysicalMs": 1039.5,
+  "totalPhysicalMs": 81885.7
+}

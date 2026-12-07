@@ -1,0 +1,45 @@
+{
+  "study": "rc40-local-paired/1",
+  "previousSha": "c82385f86478992b316685dcf67747a045c7653c",
+  "candidateFiles": {
+    "server/ai.ts": "fdf30753911e6837af8511db2811db33581cd2c09c6cb35fdae2c19bd277fb63",
+    "server/money-passage.ts": "f4c2193586bd402c676b910063576cc771dfda30346aaf6dbda42e3c241dd63e"
+  },
+  "manifestSha256": "9197b82809b80205399fb61a91190f3af56f53f34b59e84ddbf42193ce8627ab",
+  "runtime": {
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "modelSourceRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "runtimeVersion": "b13043",
+    "runtimeArchiveSha256": "59f83eb1d6ca44da1df84a7d7cd4f36f7cb42a3769ac3bdc5dc737be133303d8",
+    "platform": "macOS arm64",
+    "modelFiles": [
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "size": 3993201344,
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+      },
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "size": 689872288,
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      }
+    ],
+    "modelFamily": "Qwen2.5-7B-Instruct",
+    "quantization": "Q4_K_M",
+    "seed": 2026120703
+  },
+  "ceiling": 96,
+  "perArmCaseMaximum": 2,
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 512,
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 2026120703,
+    "stream": false
+  },
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "collectorSha256": "899e1913487d4fb7d800755d02d2df5a042898becabdeb817a4c4b93f313d732",
+  "startedUtc": "2026-12-07T20:10:08.543Z"
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "confirm32-009",
+    "arm": "candidate",
+    "helpful": false,
+    "rationale": "An unsupported response leaves the ticket unit unresolved.",
+    "question": null
+  },
+  {
+    "id": "confirm32-009",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "An unsupported response leaves the ticket unit unresolved.",
+    "question": null
+  },
+  {
+    "id": "confirm32-011",
+    "arm": "candidate",
+    "helpful": true,
+    "rationale": "Asks for the missing price and specifies the expected units.",
+    "question": "What is the new ticket price in cents?"
+  },
+  {
+    "id": "confirm32-011",
+    "arm": "previous",
+    "helpful": true,
+    "rationale": "Asks for the missing price and specifies the expected units.",
+    "question": "What is the new ticket price in cents?"
+  },
+  {
+    "id": "confirm32-015",
+    "arm": "candidate",
+    "helpful": false,
+    "rationale": "No interpretable question.",
+    "question": null
+  },
+  {
+    "id": "confirm32-015",
+    "arm": "previous",
+    "helpful": false,
+    "rationale": "No interpretable question.",
+    "question": null
+  },
+  {
+    "id": "confirm32-029",
+    "arm": "candidate",
+    "helpful": true,
+    "rationale": "Asks directly whether the stated amount is the entire budget or one part.",
+    "question": "Is the $934.35 a whole-event total or one part of the budget?"
+  },
+  {
+    "id": "confirm32-029",
+    "arm": "previous",
+    "helpful": true,
+    "rationale": "Asks directly whether the stated amount is the entire budget or one part.",
+    "question": "Is the $934.35 a whole-event total or one part of the budget?"
+  }
+]
