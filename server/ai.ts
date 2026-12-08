@@ -1,3 +1,4 @@
+import { reviewSettingApplicability } from "./setting-applicability.ts";
 import { corroboratedReplacement, reviewedSetting } from "./setting-proof.ts";
 import { reviewProposalDestination } from "./proposal-destination.ts";
 import { approvedFieldIdentity, titleBoundary } from "./requested-identity.ts";
@@ -112,9 +113,12 @@ export const STANDING_RATE_REVISION = "workshop-interpreter/21";
 export const DESTINATION_REVISION = "workshop-interpreter/21.1";
 export const TARGET_SCOPE_REVISION = "workshop-interpreter/21.2";
 export const CORRECTIVE_SCOPE_REVISION = "workshop-interpreter/21.3";
-export const PROMPT_REVISION = "workshop-interpreter/22";
+export const SETTING_PROOF_REVISION = "workshop-interpreter/22";
+export const PROMPT_REVISION = "workshop-interpreter/22.1";
+const usesSettingProof = (revision: string) =>
+  revision === SETTING_PROOF_REVISION || revision === PROMPT_REVISION;
 const usesIssuedDecision = (revision: string) =>
-  revision === CORRECTIVE_SCOPE_REVISION || revision === PROMPT_REVISION;
+  revision === CORRECTIVE_SCOPE_REVISION || usesSettingProof(revision);
 const usesTargetScope = (revision: string) =>
   revision === TARGET_SCOPE_REVISION || usesIssuedDecision(revision);
 const usesDestination = (revision: string) =>
@@ -671,7 +675,7 @@ export function readExplicitDirective(
           sourceTitles,
         )
       : undefined) ??
-    (revision === PROMPT_REVISION
+    (usesSettingProof(revision)
       ? reviewedSetting(
           context.request,
           context.sources,
@@ -729,15 +733,45 @@ export function readExplicitDirective(
   }
 }
 
-export function readExplicitDecision(
+function reviewProposal(
+  context: ReturnType<typeof freezeContext>,
+  output: Output,
+  revision: string,
+) {
+  const destination = reviewProposalDestination(context.request, output);
+  if (destination !== output)
+    return { output: destination, code: "destination_mismatch" };
+  const applicable =
+    revision === PROMPT_REVISION
+      ? reviewSettingApplicability(context.request, output, context.sources)
+      : output;
+  return {
+    output: applicable,
+    code:
+      applicable === output
+        ? "explicit_directive"
+        : "setting_period_unsupported",
+  };
+}
+
+export function readExplicitOutcome(
   context: ReturnType<typeof freezeContext>,
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
   const proposal = readExplicitDirective(context, revision, sourceTitles);
-  return proposal && usesIssuedDecision(revision)
-    ? reviewProposalDestination(context.request, proposal)
-    : proposal;
+  if (!proposal) return;
+  return usesIssuedDecision(revision)
+    ? reviewProposal(context, proposal, revision)
+    : { output: proposal, code: "explicit_directive" };
+}
+
+export function readExplicitDecision(
+  context: ReturnType<typeof freezeContext>,
+  revision = PROMPT_REVISION as string,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  return readExplicitOutcome(context, revision, sourceTitles)?.output;
 }
 
 export async function interpret(
@@ -749,6 +783,7 @@ export async function interpret(
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
     | typeof CORRECTIVE_SCOPE_REVISION
+    | typeof SETTING_PROOF_REVISION
     | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
@@ -798,16 +833,8 @@ export async function interpret(
     );
     if (decision) return { ...decision, attempts };
     if (usesDirectives(revision)) {
-      const output = readExplicitDecision(context, revision, sourceTitles);
-      if (output)
-        return {
-          output,
-          code:
-            output.kind === "proposal"
-              ? "explicit_directive"
-              : "destination_mismatch",
-          attempts,
-        };
+      const result = readExplicitOutcome(context, revision, sourceTitles);
+      if (result) return { ...result, attempts };
     }
   }
   const checksSharedAdmission =
@@ -1225,7 +1252,7 @@ export async function interpret(
       let verifiedReplacementExpense: number | undefined;
       const validateReplacement = () => {
         if (
-          revision !== PROMPT_REVISION ||
+          !usesSettingProof(revision) ||
           repair ||
           !passages ||
           context.previousRequest ||
@@ -1633,7 +1660,11 @@ export async function interpret(
         }
       }
       if (usesIssuedDecision(revision) && output.kind === "proposal") {
-        const evaluated = reviewProposalDestination(context.request, output);
+        const { output: evaluated, code } = reviewProposal(
+          context,
+          output,
+          revision,
+        );
         if (evaluated.kind !== "proposal") {
           attempts.push({
             time,
@@ -1645,7 +1676,7 @@ export async function interpret(
                 : evaluated.reason,
             usage: reply.usage,
           });
-          return { output: evaluated, attempts, code: "destination_mismatch" };
+          return { output: evaluated, attempts, code };
         }
       }
       attempts.push({

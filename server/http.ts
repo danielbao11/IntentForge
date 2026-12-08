@@ -50,9 +50,10 @@ import {
   freezeContext,
   interpret,
   requestPreflight,
-  readExplicitDecision,
+  readExplicitOutcome,
   TARGET_SCOPE_REVISION,
   CORRECTIVE_SCOPE_REVISION,
+  SETTING_PROOF_REVISION,
   PROMPT_REVISION,
   DECISION_APPLICABILITY_REVISION,
   STANDING_RATE_REVISION,
@@ -70,6 +71,7 @@ export interface Options {
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
     | typeof CORRECTIVE_SCOPE_REVISION
+    | typeof SETTING_PROOF_REVISION
     | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
@@ -605,18 +607,19 @@ export function createApp(store: Store, options: Options = {}) {
         const sourceTitles = new Map(
           selected.map((item) => [item.id, item.title]),
         );
-        const reading =
+        const candidateReading =
           scopeRefusal || options.interpreterRevision === SCOPE_PATCH_REVISION
             ? undefined
-            : readExplicitDecision(
+            : readExplicitOutcome(
                 context,
                 options.interpreterRevision,
                 sourceTitles,
               );
+        const reading = candidateReading?.output;
         const direct = reading?.kind === "proposal" ? reading : undefined;
         if (reading && reading.kind !== "proposal") {
           scopeRefusal = reading;
-          scopeCode = "destination_mismatch";
+          scopeCode = candidateReading!.code;
         }
         demand(
           scopeRefusal || direct || provider,
