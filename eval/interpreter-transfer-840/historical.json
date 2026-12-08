@@ -1,0 +1,81 @@
+{
+  "description": "Post-study correction on already-disclosed inputs. No fresh validation and no deployment.",
+  "runtimeCommit": "0660b06647dc6d8158cab8e64f96760ebfddec2a",
+  "runtimeBase": "7070d923f7283efddef9756eb6c08bdb3b4cf4d3",
+  "humanChooserCommit": "bff17beb845c818b3b5bc0ab47f496ea4308fd0d",
+  "revision": "workshop-interpreter/22.2",
+  "historicalPreservationPassed": true,
+  "controlledPreservationPassed": true,
+  "calendarScopePassed": true,
+  "original720Passed": true,
+  "retrospective720": {
+    "18.1": {
+      "total": 720,
+      "actionable": 432,
+      "exact": 160,
+      "valid": 58,
+      "wrong": 48
+    },
+    "22.1": {
+      "total": 720,
+      "actionable": 432,
+      "exact": 170,
+      "valid": 54,
+      "wrong": 34
+    },
+    "22.2": {
+      "total": 720,
+      "actionable": 432,
+      "exact": 207,
+      "valid": 65,
+      "wrong": 0
+    }
+  },
+  "originalLostCapacityRecoveries": [
+    "handoff720-113",
+    "handoff720-374",
+    "handoff720-492",
+    "handoff720-561"
+  ],
+  "protected720": {
+    "cases": 183,
+    "candidateProposals": 0
+  },
+  "specificPriceQuestions720": 9,
+  "historicalCases": 3480,
+  "otherPricingArchiveCases": 732,
+  "unitTests": 338,
+  "localWorkersEmulationPassed": true,
+  "hostedCalls": 0,
+  "newInferenceCalls": 0,
+  "comparatorRevisions": [
+    "workshop-interpreter/18.1",
+    "workshop-interpreter/22.1"
+  ],
+  "receipts": {
+    "archive-660.mjs": "8c7a0c28dc6308d8e903084d82692b63417b145a0e7c093fe38d0d4c8a6cb84a",
+    "archive-72.mjs": "4c6bd1c7b37da1cbc7c914390a8110eb0b04a920c53145159c6120419a20b7cc",
+    "casewise-720.ndjson": "a33898ac3f7c670a624fb837c37d18e728064d0edc57791ca0d5fa620efebf53",
+    "controlled/141.json": "ebdb1ef40604f7cdc53a0d79dbffd3824f6054d91bfc3a8cca82150a64b24ec5",
+    "controlled/24.json": "a4ab2f28122003dfc3205d3381ef1fedcc0d464738285a7e11da4009acea2f86",
+    "controlled/26.json": "2bdc99e0fe391dabcebd1c023bf6a433d93afa8cbc9fd9408d3e3accf7ef9be5",
+    "controlled/292.json": "b974e109fa2eb6e6cd0cde1acac0fd06b783824145577e71722b78d913131ac5",
+    "controlled/86.json": "975415a605c95717928a68e10bab532fe5dcc81b4a05b5ef8285b4c0c5f8b20c",
+    "controlled/calendar-review.json": "ba905d806d5cd0f7b0df1ca22346eaca6bb21d9f841801e0868f768badf9df72",
+    "controlled/sqlite.json": "3179e10528eff24a72090ad10a156b9810f65081305e97272d98653592a04f63",
+    "replay.mjs": "cd35cca3fc3340df246698b70c079cd1b1d2f480efde84006a97829ce745d9fe",
+    "score.py": "1128bc979911f17bda8ae77cc019083c9b7f8398684a617a5ce5ac18940e561a",
+    "summary.json": "bd4fb54cc8799a4585b76e7a20a3da848fe9e9def562fa99e920fdaa0f45b2e5",
+    "verify.py": "be4021bd2a87bff6cd41bcae31feecb647a3789b045a441cb813f2be679195aa"
+  },
+  "runtimeFileHashes": {
+    "server/ai.ts": "cf3dbd164efb58886f0d6120ca81a6e28b8932aba0a8881ef939427d901264ca",
+    "server/http.ts": "f0b61e2be0b366f515ed5fa2f5aadb53a2420afab511c9566d12b6fcf19366e5",
+    "server/delegated-decision.ts": "8e5276f856d2431e06163d2427b5cdb1e0c0ac4c0b6d4dfab9b34f2a7c9fee30",
+    "server/review-external-destination.ts": "95545a9fa9e59fa8a9d2102dc9aa2f3a6c51847c2a75b6d3090d25181a026175",
+    "server/cited-price-question.ts": "8543463719645e497e18c062add882596f56140cbe57f20cb57308e3a3e0d7ae",
+    "server/commands.ts": "b1839e7cfcb62708addd6b4398940e09be2dcb3ffb66e395fcd8670cda85ed0b",
+    "packages/semantic-engine/human-price.ts": "49b649d0f8b4f611cda847f6995ba63cf42f14f49815eafafe40ad533af12d50",
+    "packages/semantic-engine/human-spelled-price.ts": "8d2ce3c69e8367441168c5ee4fea68362954b7fd01caf3d2730c87b8e1136b83"
+  }
+}
