@@ -8,6 +8,8 @@ The two independent scorers agreed on all reported counts and the release decisi
 
 When the contributor supplied the correct field, value and source, all 468 missed cases were saved as pending changes with the complete source sentence. Of 153 price requests, the specific price picker supplied the complete literal on 152. The one miss preserved the amount but shortened “76 dollars even” to “76 dollars.” Every measured change remained pending and every earlier quote and answer survived reopening the database. [Contributor selection results](structured-recovery-840/README.md)
 
+A separate signed-out production check sent one request to the capped Cloudflare model. It returned a pending edit to hold ten free places in 887 ms, cited the contributor’s words and left the accepted eight places intact. This single request verifies availability. It is outside the local-model comparison. [Hosted request, plan check and usage](../docs/evidence/2026-12-08-production-inference.json)
+
 ## The 720-request transfer study
 
 On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](interpreter-transfer-720/RESULTS.md) · [Research PDF](../docs/evidence/IntentForge-Research-22-1-720.pdf) · [Miss diagnosis](interpreter-transfer-720/DIAGNOSIS.md) · [Structured recovery](structured-recovery-314)

@@ -1,0 +1,92 @@
+{
+  "startedUtc": "2026-12-08T08:58:03.860Z",
+  "origin": "https://intentforge.danielb292749.workers.dev",
+  "costPreflight": {
+    "checkedAtUtcMinute": "2026-12-08T08:56Z",
+    "dashboardPlan": "Free, $0, Current plan",
+    "dashboardUsageBefore": "Neurons used today: 0/10k",
+    "globalAttemptsPerDay": 30,
+    "globalEstimatedNeuronsPerDay": 6000,
+    "roomAttemptsPerDay": 8,
+    "sessionAttemptsPerDay": 4,
+    "estimatedNeuronsReservedPerAttempt": 200,
+    "maxTokens": 512,
+    "maxPromptBytes": 2700,
+    "paidFallback": false,
+    "documentation": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "expectedModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "method": "Fresh signed-out Chrome context, ordinary Interpret request form, one fictional workshop.",
+  "prompt": "Some attendees cannot afford a ticket. Could we hold 10 free places for them?",
+  "roomCreations": 1,
+  "logicalInterpretationRequests": 1,
+  "humanApprovalsSubmitted": 0,
+  "mutationsApplied": 0,
+  "mode": "hosted",
+  "interpreter": "workshop-interpreter/18.1",
+  "acceptedBefore": {
+    "head": 1,
+    "capacity": 40,
+    "freePlaces": 8,
+    "priceCents": 2500,
+    "expenseCents": 65000,
+    "registrations": 0,
+    "dataVersion": 0
+  },
+  "sourceSelected": "Workshop brief · v1",
+  "interpretHttpStatus": 200,
+  "error": null,
+  "acceptedAfter": {
+    "head": 1,
+    "capacity": 40,
+    "freePlaces": 8,
+    "priceCents": 2500,
+    "expenseCents": 65000,
+    "registrations": 0,
+    "dataVersion": 0
+  },
+  "addedDraftCount": 1,
+  "draft": {
+    "status": "pending",
+    "mode": "live",
+    "proposedOps": [
+      {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 10
+      }
+    ],
+    "interpretation": "Some attendees cannot afford a ticket. Could we hold 10 free places for them?",
+    "citedText": [
+      {
+        "source": "Original request",
+        "quote": "Some attendees cannot afford a ticket."
+      },
+      {
+        "source": "Original request",
+        "quote": "Could we hold 10 free places for them?"
+      }
+    ],
+    "requestedSourceRetained": true,
+    "authorMatchesSession": null,
+    "authorCheckNote": "The capture initially compared with a nonexistent viewer property. The actual actor identifier was not retained, so this optional attribution comparison was not measured."
+  },
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "completionCode": null,
+  "physicalAttempts": [
+    {
+      "outcome": "valid",
+      "latencyMs": 887,
+      "reason": null,
+      "providerCode": null,
+      "usage": {
+        "promptTokens": 542,
+        "outputTokens": 22
+      }
+    }
+  ],
+  "physicalAttemptCount": 1,
+  "validatedExactPendingEdit": true,
+  "acceptedStateUnchanged": true,
+  "finishedUtc": "2026-12-08T08:58:06.270Z"
+}

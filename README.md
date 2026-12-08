@@ -44,7 +44,7 @@ The first two commands recompute the −$50 and −$2 witnesses. The experiment 
 | Does the original approval survive later bookings? | The candidate stayed identical in eight paid-booking cases. The room rejected all eight old approvals. Three of the eight still met the funding rule, illustrating the cost of asking for review again. [Approval comparison](eval/experiment/REPORT.md#the-candidate-stayed-the-same-the-evidence-changed) |
 | How often does ordinary language produce an exact, sourced proposal? | Baseline 36/504 and candidate 36/504 valid edits on the 840-request replication. [Case ledger](eval/interpreter-transfer-840/RESULTS.md) |
 
-The two independent scorers agreed on all reported counts and the release decision. All 1,680 scheduled results replay from the saved local model replies. The 840 inputs represent 140 authored situations with six related variants each. From a full Git clone with Node 24, run `node eval/interpreter-transfer-840/replay.mjs`. [Method and scope](eval/interpreter-transfer-840/REPRODUCE.md)
+The two independent scorers agreed on all reported counts and the release decision. All 1,680 scheduled results replay from the saved local model replies. The 840 inputs represent 140 authored situations with six related variants each. From a full Git clone with Node 24 and Python 3, run `python3 -B eval/publication/verify-840.py` to reproduce the archived comparison and report. [Method and scope](eval/interpreter-transfer-840/REPRODUCE.md)
 
 <details>
 <summary>Earlier interpreter studies and the original systems evaluation</summary>
