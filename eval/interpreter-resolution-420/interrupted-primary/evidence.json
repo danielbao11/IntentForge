@@ -1,0 +1,30 @@
+{
+  "condition": "Original primary collection stopped on transport abort. No outcomes were scored when the interruption was diagnosed.",
+  "sourceLock": "0f94f322cacaa1dd149b72aec306d66156215f9d",
+  "transportTimeoutMs": 240000,
+  "nativeCallsReserved": 8,
+  "nativeRepliesReceived": 7,
+  "primarySlotsWithOutput": 15,
+  "distinctInputsEntered": 8,
+  "unobservedLaterInputs": 412,
+  "unresolved": {
+    "id": 8,
+    "caseId": "loom420-008",
+    "arm": "candidate",
+    "idx": 1,
+    "inputHash": "0953e5e55c6529aa5e61e9cdde38a46c8f9139dc3a764b4eb3801411244e30f5",
+    "startedUtc": "2026-12-08T04:01:47.678Z",
+    "nativeResponse": null
+  },
+  "serverEvidence": [
+    "At elapsed 00:12.686512, local llama.cpp began task 168.",
+    "At elapsed 50:06.022770, the server logged cancellation for task 168. There was no final response for this call."
+  ],
+  "allScheduledComplete": false,
+  "eligible": false,
+  "sha256": {
+    "run.json": "f2d993f67421cf7bc7272acdbc49f388f28f33e3ee27b2a5e1210efbf037facd",
+    "outcomes.ndjson": "d8f04b75e7cd5528c9514ad9b9e80544474c79b8f33c7ed79c27b6cafda3626f",
+    "physical-responses.ndjson": "a4c2694232b9257f8bacfe8e91d3effc3b7254dabcedbb38966f42529f34ec5d"
+  }
+}
