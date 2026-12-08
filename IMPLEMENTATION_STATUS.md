@@ -1,5 +1,7 @@
 # Implementation status
 
+The [README](README.md) opens with the working example. The [engineering notes](docs/ENGINEERING_NOTES.md) lead from the offline replay to the room transaction and browser tests. The [evaluation](eval/RELEASE.md) presents the deterministic comparison and stale approvals before the language studies.
+
 ## Visual review of the decision workflow
 
 The opening now links the two proposed edits to the combined outcome. The guide lets a reviewer trace each forecast to an attributed request, inspect the calculation, choose a resolution and compare the approval with the working form. [Rendered screens, before-and-after observations and checks](docs/design/review/decision-sheet/)

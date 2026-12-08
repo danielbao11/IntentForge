@@ -1,5 +1,10 @@
 # Release checklist
 
+## Repository presentation
+
+- [x] Recompute both workshop examples and check the structural and accepted-rule counts against the independent oracle. [Reproduction](../README.md#reproduce-the-result)
+- [x] Link from the example to its implementation, operating limits, archived responses and unsuccessful release decisions. [Engineering notes](ENGINEERING_NOTES.md)
+
 ## Decision workflow design
 
 - [x] Compare two opening compositions using the same workshop and engine output.

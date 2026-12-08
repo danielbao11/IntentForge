@@ -1,16 +1,6 @@
 # Workshop engineering and research notes
 
-Try the guided decision, run the app locally, or reproduce the published results. [Interactive walkthrough](https://intentforge.danielb292749.workers.dev/tour) · [Local setup](#run-the-full-application) · [Reproduction and measured results](#reproduce-the-result) · [Operation and recovery](OPERATIONS.md)
-
-## Try the decision in the full workspace
-
-1. Start in a fresh workspace. The original plan has 40 places, eight free tickets, $25 paid tickets and $650 in costs. It leaves an estimated $150 to spare if every place fills. Select **Compare 2 changes** to preview Maya’s and Leo’s prepared requests together. **Read agreement** opens the workshop brief that sets the funding rule. [Open the full workspace](https://intentforge.danielb292749.workers.dev/workspace)
-2. Choose **Set ticket to $27**. Record a reason for changing the $25 ticket price. Select **Review updated terms**, **Approve these terms** and finally **Apply these changes**. Selling all 28 paid places at $27 would cover the $750 cost with $6 to spare. Register a fictional attendee and open **Records** to see the saved quote.
-3. Open the budget calculator and select **Preview a replacement price**. Try three earlier bookings at $25, then four. Keeping four older quotes leaves $748 in projected revenue and a $2 shortfall. In the shared workshop, a change to the booking evidence requires fresh approval. [Open the calculator](https://intentforge.danielb292749.workers.dev/guided.html) · [Offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-Offline-Demo.zip)
-
-To propose your own number, select **Propose change**, then **Choose a field** and **Planned cost**. In a new workshop, enter $683.42 and a reason. The estimate leaves $116.58 to spare if every place fills. The organizer can review the draft while the accepted cost stays at $650.
-
-To try independent sessions, use **Share room** and open an editor invitation in a second browser profile. To try a compatible change, propose an optional experience-level dropdown, accept it, and submit an answer. Older registrations keep their original quotes and answers. The 93-second film was captured on v1.1.2 and is mirrored unchanged in v1.1.4. [Download the demo MP4](https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4) · [English captions](../docs/design/review/video/workshop.vtt) · [Design decisions and screenshots](../docs/design/review/README.md)
+The guided workshop follows one decision from two teammates’ requests to a changed application. These notes follow the same path through the calculation, the server transaction and the tests. [Interactive walkthrough](https://intentforge.danielb292749.workers.dev/tour) · [Local setup](#run-the-full-application) · [Architecture](#how-a-request-becomes-a-revision) · [Limits](#operating-limits-and-prior-work) · [Research archive](#research-archive)
 
 ## Reproduce the result
 
@@ -22,13 +12,78 @@ npm run replay -- eval/counterexamples/four-older-quotes.json
 npm run experiment
 ```
 
-The first two commands recompute the −$50 and −$2 witnesses. The experiment repeats the comparison against an independent oracle and checks archived observations. To inspect a witness exported from the app, pass its file path to the same replay command. Its unsigned JSON records the inputs needed to reproduce the calculation. [Engine entry point](../packages/semantic-engine/index.ts) · [Benchmark and reproduction harness](../eval/experiment/reproduce.mjs) · [Portable counterexamples](../eval/counterexamples) · [Independent oracle](../eval/oracle.mjs)
+The first two commands recompute the −$50 and −$2 witnesses. The experiment repeats the comparison against an independent oracle and checks archived observations. To inspect a witness exported from the app, pass its file path to the same replay command. Its unsigned JSON records the inputs needed to reproduce the calculation. [Flagship fixture](../eval/counterexamples/flagship.json) · [Four-booking fixture](../eval/counterexamples/four-older-quotes.json) · [Reproduction harness](../eval/experiment/reproduce.mjs) · [Independent oracle](../eval/oracle.mjs)
 
 | Question | Measured result |
 | --- | --- |
-| Can a structurally compatible pair break an accepted decision? | Of 506 synthetic inputs, 138 distinct-field pairs passed individually. Both arms accepted all 73 valid combinations. The structural baseline accepted all 65 violating combinations. The full checker blocked all 65. [Case ledger and exclusions](../eval/results/interaction-cases.ndjson) |
+| Can a structurally compatible pair break an accepted decision? | Of 506 synthetic inputs, 138 pairs contained two effective, individually valid changes to different fields that passed the structural checks together. Both arms accepted all 73 valid combinations. The structural baseline accepted all 65 violating combinations. The full checker blocked all 65. [Case ledger and exclusions](../eval/results/interaction-cases.ndjson) |
 | Does the original approval survive later bookings? | The candidate stayed identical in eight paid-booking cases. The room rejected all eight old approvals. Three of the eight still met the funding rule, illustrating the cost of asking for review again. [Approval comparison](../eval/experiment/REPORT.md#the-candidate-stayed-the-same-the-evidence-changed) |
-| How often does ordinary language produce an exact, sourced proposal? | In 300 synthetic requests, released 18.1 produced 11/180 correct, sourced edits on valid requests. Research 23.2 produced 12/180. [Full results](https://github.com/danielbao11/IntentForge/blob/5e68db583fd28d18ff54216f3033a81c822ffc72/eval/source-intent-300/RESULTS.md) |
+| How often does ordinary language produce an exact, sourced proposal? | In a 300-request synthetic study with a local model, the released interpreter produced 11/180 correct, sourced edits on valid requests. The research candidate produced 12/180 and proposed five changes on requests that called for clarification or refusal. [Full results](https://github.com/danielbao11/IntentForge/blob/5e68db583fd28d18ff54216f3033a81c822ffc72/eval/source-intent-300/RESULTS.md) |
+
+## How a request becomes a revision
+
+| Component | Responsibility |
+| --- | --- |
+| [Workshop review pane](../web/src/ReviewPane.tsx) | Shows attributed requests, original sources and changed fields beside the working form. The preview leaves the accepted application usable. |
+| [Interpreter boundary](../docs/adr/003-provider-boundary.md) | Takes one bounded request and its source context. The server validates proposed operations and citations. A clarification leaves the decision with the contributor. |
+| [TypeScript consistency engine](../packages/semantic-engine/index.ts) | Composes typed edits and checks the accepted decisions using integer cents and existing quoted prices. Produces alternatives and a replayable witness. |
+| [Room authority](../server/http.ts) | Verifies role and session, then binds approval to the exact candidate and evidence. It rechecks both inside the transaction that writes the decision, application revision and ordered event. Retries bind to their original payload. |
+| [Cloudflare Worker](../worker/index.ts) | Routes each room to its SQLite Durable Object, handles WebSocket sessions and reserves each physical inference attempt against the shared budget. |
+
+The standalone calculator and the room authority call the same checker. The server prepares the proposed revision and its evidence, then checks both again before applying the change. [Candidate preparation](../server/review.ts) · [Approval and apply commands](../server/commands.ts)
+
+Only the organizer can approve changes to the accepted application. Treat invite links as credentials and documents as untrusted text. [Room transaction design](../docs/adr/001-room-authority.md) · [Approval and evidence binding](../docs/adr/002-exact-review.md) · [HTTP contracts](../server/api.md)
+
+## Run the full application
+
+Use Node 24 and npm from the repository root.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Open the full workspace on the local service. Room state persists in SQLite. During development, `npm run dev` starts both the local authority and Vite. [Local workshop](http://127.0.0.1:8787/workspace) · [Setup, storage and recovery](../docs/OPERATIONS.md)
+
+To run the application, Worker and browser checks, use the following commands after installing dependencies and building the client. The video playback check also uses desktop Chrome’s H.264 decoder. CI includes independent Python audits of the saved model results.
+
+```sh
+npm run lint
+npm run check
+npm test
+npm run eval
+npm run test:worker
+npx playwright install chromium
+npm run test:browser
+npm run test:demo
+```
+
+[Guided browser workflow](../tests/browser-first-use.mjs) · [Rights, retries and competing writers](../tests/server-authority.test.ts) · [Independent SQLite connection harness](../tests/sqlite-race.ts) · [CI commands](../.github/workflows/check.yml) · [Requirements and tests](TRACEABILITY.md) · [Release verification](RELEASE.md)
+
+## Try the decision in the full workspace
+
+1. Start in a fresh workspace. The original plan has 40 places, eight free tickets, $25 paid tickets and $650 in costs. It leaves an estimated $150 to spare if every place fills. Select **Compare 2 changes** to preview Maya’s and Leo’s prepared requests together. **Read agreement** opens the workshop brief that sets the funding rule. [Open the full workspace](https://intentforge.danielb292749.workers.dev/workspace)
+2. Choose **Set ticket to $27**. Record a reason for changing the $25 ticket price. Select **Review updated terms**, **Approve these terms** and finally **Apply these changes**. Selling all 28 paid places at $27 would cover the $750 cost with $6 to spare. Register a fictional attendee and open **Records** to see the saved quote.
+3. Open the budget calculator and select **Preview a replacement price**. Try three earlier bookings at $25, then four. Keeping four older quotes leaves $748 in projected revenue and a $2 shortfall. In the shared workshop, a change to the booking evidence requires fresh approval. [Open the calculator](https://intentforge.danielb292749.workers.dev/guided.html) · [Offline proof sheet](https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-Offline-Demo.zip)
+
+To propose your own number, select **Propose change**, then **Choose a field** and **Planned cost**. In a new workshop, enter $683.42 and a reason. The estimate leaves $116.58 to spare if every place fills. The organizer can review the draft while the accepted cost stays at $650.
+
+To try independent sessions, use **Share room** and open an editor invitation in a second browser profile. To try a compatible change, propose an optional experience-level dropdown, accept it, and submit an answer. Older registrations keep their original quotes and answers. The 93-second film was captured on v1.1.2 and is mirrored unchanged in v1.1.4. [Download the demo MP4](https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4) · [English captions](../docs/design/review/video/workshop.vtt) · [Current walkthrough screenshots](design/review/decision-sheet/README.md)
+
+## Operating limits and prior work
+
+- The workshop models ticket revenue at full capacity. It assumes the remaining paid seats sell at the candidate price. It excludes waitlisted seats, fees, taxes and refunds. Use fictional attendees. Rooms expire after 24 hours.
+- Hosted interpretation requires available Workers Free quota. In the v1.1.2 operational check, two hosted replies produced zero usable proposals. v1.1.4 reads bounded explicit instructions from the original request before using the existing model fallback. The 17.2.1 deterministic guards refuse recognized payment-collection and companion-ticket requests before inference. A standalone request for the already accepted number of free places returns an attributed clarification with the current counts. It consumes zero attempts. [Earlier live check](../docs/evidence/v1.1.2-reviewer-check.json) · [API contract](../server/api.md) · [Provider limits](../docs/WORKERS_AI_429.md)
+- Under **Write a request**, enter a request with a directly quoted future ticket price. **Choose a ticket price from this request** opens the original passages before any model call. In v1.1.4, write decimal USD amounts such as **$36.14** and check the displayed amount. The chooser can truncate a compound expression such as “36 dollars and 14 cents” to $36.00. Every amount starts unselected. The contributor chooses the amount and passage, then selects **Propose selected price**. This produces a human-authored pending proposal that the organizer can review. [Browser regression](../tests/browser-price-confirmation.mjs)
+- The evaluations use synthetic scenarios. Customer demand, production-scale reliability and independent user validation remain open. [Organizer study protocol](../docs/design/usability.md)
+- Bailis and colleagues formalize when independently valid states can merge while preserving invariants. Fu and Simons describe collaborative artifacts with typed, reviewable edits. This workshop connects a bounded proposal to its business consequence and the records a human reviewed. [Coordination Avoidance in Database Systems](https://www.vldb.org/pvldb/vol8/p185-bailis.pdf) · [Fluid Framework position paper](https://github.com/microsoft/FluidFramework/blob/main/docs/content/whitepapers/collaborative-human-ai-artifacts.mdx)
+
+## Research archive
+
+The consistency checks above start with typed edits. The language studies below start with a request in ordinary English and ask whether an interpreter can recover the intended edit and its source. Historical results are pinned to the code and model configuration used at the time.
+
+For the deterministic comparison, inspect the eligibility protocol, case-by-case output and the documented defect in the original harness. For the hosted language experiment, open the completed paired study for all 56 scheduled observations. For the later local-model studies, the records below include failed candidates, prior responses and repairs tested after the answers became known. [Eligibility protocol](../eval/cases/interaction-protocol.json) · [Case ledger](../eval/results/interaction-cases.ndjson) · [Harness defect and regression](../eval/experiment/harness-regression.md) · [Hosted language study](../eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Final 18 hosted trial receipts](../eval/results/hosted-language-2026-12-06-completion.ndjson) · [Release evaluation](../eval/RELEASE.md)
 
 On 180 valid requests in a fresh 300-case local-model study, released 18.1 produced 11 exact drafts with the right source. Research revisions 23.1 and 23.2 each produced 12. Revision 23.2 drafted five changes on requests that needed clarification or were outside scope. The public app continues to use 18.1. [Full results](https://github.com/danielbao11/IntentForge/blob/5e68db583fd28d18ff54216f3033a81c822ffc72/eval/source-intent-300/RESULTS.md) · [Reproduce the comparison](https://github.com/danielbao11/IntentForge/blob/5e68db583fd28d18ff54216f3033a81c822ffc72/eval/source-intent-300/REPRODUCTION.md)
 
@@ -78,50 +133,3 @@ On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 1
 The current release evaluation distinguishes fresh verification from historical model runs. The original study describes the matched structural baseline, frozen cases, failures and prior work. Its PDF captures the measurements available at the time. [Release evaluation](../eval/RELEASE.md) · [Original experiment](../eval/experiment/REPORT.md) · [Original experiment PDF](../docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Completed hosted language comparison](../eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Earlier 120-request transfer study](../eval/price-transfer-17/REPORT.md)
 
 </details>
-
-## Run the full application
-
-Use Node 24 and npm from the repository root.
-
-```sh
-npm ci
-npm run build
-npm start
-```
-
-Open the full workspace on the local service. Room state persists in SQLite. During development, `npm run dev` starts both the local authority and Vite. [Local workshop](http://127.0.0.1:8787/workspace) · [Setup, storage and recovery](../docs/OPERATIONS.md)
-
-To run the application, Worker and browser checks, use the following commands after installing dependencies and building the client. The video playback check also uses desktop Chrome’s H.264 decoder. CI includes independent Python audits of the saved model results.
-
-```sh
-npm run lint
-npm run check
-npm test
-npm run eval
-npm run test:worker
-npx playwright install chromium
-npm run test:browser
-npm run test:demo
-```
-
-[CI commands](../.github/workflows/check.yml) · [Requirements and tests](../docs/TRACEABILITY.md) · [Release verification](../docs/RELEASE.md)
-
-## How a request becomes a revision
-
-| Component | Responsibility |
-| --- | --- |
-| [Workshop client](../web/) | Shows attributed requests, original sources and changed fields beside the working form. The preview leaves the accepted application usable. |
-| [Interpreter boundary](../docs/adr/003-provider-boundary.md) | Takes one bounded request and its source context. The server validates proposed operations and citations. A clarification leaves the decision with the contributor. |
-| [TypeScript consistency engine](../packages/semantic-engine/) | Composes typed edits and checks the accepted decisions using integer cents and existing quoted prices. Produces alternatives and a replayable witness. |
-| [Room authority](../server/) | Verifies role and session, then binds approval to the exact candidate and evidence. It rechecks both inside the transaction that writes the decision, application revision and ordered event. Retries bind to their original payload. |
-| [Cloudflare Worker](../worker/) | Routes each room to its SQLite Durable Object, handles WebSocket sessions and reserves each physical inference attempt against the shared budget. |
-
-The checker runs in the browser for the standalone proof sheet and on the authority for changes to a shared room. The model cannot authorize or apply an edit. Treat invite links as credentials and documents as untrusted text. [Room transaction design](../docs/adr/001-room-authority.md) · [Approval and evidence binding](../docs/adr/002-exact-review.md) · [HTTP contracts](../server/api.md)
-
-## Operating limits and prior work
-
-- The workshop models ticket revenue at full capacity. It assumes the remaining paid seats sell at the candidate price. It excludes waitlisted seats, fees, taxes and refunds. Use fictional attendees. Rooms expire after 24 hours.
-- Hosted interpretation requires available Workers Free quota. In the v1.1.2 operational check, two hosted replies produced zero usable proposals. v1.1.4 reads bounded explicit instructions from the original request before using the existing model fallback. The 17.2.1 deterministic guards refuse recognized payment-collection and companion-ticket requests before inference. A standalone request for the already accepted number of free places returns an attributed clarification with the current counts. It consumes zero attempts. [Earlier live check](../docs/evidence/v1.1.2-reviewer-check.json) · [API contract](../server/api.md) · [Provider limits](../docs/WORKERS_AI_429.md)
-- Under **Write a request**, enter a request with a directly quoted future ticket price. **Choose a ticket price from this request** opens the original passages before any model call. In v1.1.4, write decimal USD amounts such as **$36.14** and check the displayed amount. The chooser can truncate a compound expression such as “36 dollars and 14 cents” to $36.00. Every amount starts unselected. The contributor chooses the amount and passage, then selects **Propose selected price**. This produces a human-authored pending proposal that the organizer can review. [Browser regression](../tests/browser-price-confirmation.mjs)
-- The evaluations use synthetic scenarios. Customer demand, production-scale reliability and independent user validation remain open. [Organizer study protocol](../docs/design/usability.md)
-- Bailis and colleagues formalize when independently valid states can merge while preserving invariants. Fu and Simons describe collaborative artifacts with typed, reviewable edits. This workshop connects a bounded proposal to its business consequence and the records a human reviewed. [Coordination Avoidance in Database Systems](https://www.vldb.org/pvldb/vol8/p185-bailis.pdf) · [Fluid Framework position paper](https://github.com/microsoft/FluidFramework/blob/main/docs/content/whitepapers/collaborative-human-ai-artifacts.mdx)

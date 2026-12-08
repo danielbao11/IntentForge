@@ -1,36 +1,29 @@
 # IntentForge
 
-Two people ask AI to change the same app. Each change makes sense on its own. Together, they can break a decision the team already made.
+IntentForge is an independent prototype for teams changing an AI-assisted app together. Two people can ask for edits to different fields, and each edit can work on its own. IntentForge shows when the combination breaks an earlier team decision, explains why, and lets a person choose what goes live.
 
-IntentForge lets the team see that conflict before either change goes live. It shows whose requests are involved, explains the consequence, and lets a person choose what to change.
+**[Try the interactive demo](https://intentforge.danielb292749.workers.dev/tour)** · No account needed · [Open the full workspace](https://intentforge.danielb292749.workers.dev/workspace)
 
-**[Try the interactive demo](https://intentforge.danielb292749.workers.dev/tour)** · No account needed.
+In the workshop example, the team agreed that ticket sales should cover costs if every place fills. Maya asks for four more free places. Leo adds $100 to the expected cost. **Each request leaves $50 to spare. Together they leave the workshop $50 short.** Play the organizer, choose a tradeoff, and try the updated registration form.
 
-## A decision you can try
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/design/review/decision-sheet/guide/readme-comparison-mobile.png">
+  <img src="docs/design/review/decision-sheet/guide/readme-comparison.png" alt="Workshop forecast at full capacity. The original plan has $150 to spare. Either request leaves $50. Together, $700 in ticket sales against $750 in costs leaves a $50 shortfall.">
+</picture>
 
-A workshop team agreed that ticket sales should cover costs if every place fills. The original plan has 40 places, eight free, and $25 paid tickets. Selling all 32 paid tickets would bring in $800 against $650 in costs, leaving **$150 to spare**.
-
-Maya wants 12 free places. Leo expects costs to rise to $750. Each request alone leaves **$50 to spare**. Together they leave the workshop **$50 short**. Each figure is an estimate if every place fills.
-
-You play the organizer. Choose whether to change the ticket price, costs, or number of free places, then approve your choice. Try the updated registration form and check that Jo Park’s earlier free booking keeps its original price. The two requests are prepared examples. The walkthrough saves your decision in a working workshop room.
-
-![Two requests traced through ticket sales, planned costs and the combined $50 shortfall.](docs/design/review/decision-sheet/guide/trace-1280.png)
-
-## Explore on your own
-
-- **Work with another person.** Open the full workspace and use **Share** to invite an editor. Submit your own proposals, discuss them, and review them together. [Open the workspace](https://intentforge.danielb292749.workers.dev/workspace)
-- **Change the numbers.** Try a $27 ticket with four places already booked at $25. The original quotes still count, so a projected $6 surplus becomes a $2 shortfall. [Try the calculator](https://intentforge.danielb292749.workers.dev/guided.html)
-- **Watch the earlier workspace.** The captioned 93-second recording shows the full review and registration workflow in v1.1.2. [Watch the earlier recording](https://intentforge.danielb292749.workers.dev/demo.html#recording)
+Maya’s and Leo’s requests are prepared examples. The app calculates the forecasts and saves your approved choice. [Watch the earlier 93-second workspace recording](https://intentforge.danielb292749.workers.dev/demo.html#recording)
 
 ## How it works
 
-Each proposal keeps its author, request, source, and starting version. A TypeScript checker applies the proposed edits together in a preview and evaluates the team’s accepted rules. Approval covers the exact edits and the records used to check them. If a booking changes the calculation, the room asks for review again. Acceptance writes the revised app and its decision in one SQLite transaction. [Consistency engine](packages/semantic-engine/) · [Room authority](server/) · [Design decisions](docs/adr/)
+1. **Keep the request.** Each contributor’s proposal retains the original words, author, starting revision and cited source version. The team can question or revise a proposal before accepting it. [How the server records a proposal](server/commands.ts#L132-L157)
+2. **Check the combination.** The TypeScript checker previews each edit alone and both together against the team’s accepted rules. The explanation shows the changed fields, governing decision and calculation. [Consistency engine](packages/semantic-engine/index.ts) · [Portable example](eval/counterexamples/flagship.json)
+3. **Apply the reviewed decision.** The organizer approves the exact edits and evidence. The server checks permissions and current records again, then writes the application and decision together in one SQLite transaction. Earlier quotes and answers stay with their registrations. [Room commands](server/commands.ts) · [Approval design](docs/adr/002-exact-review.md)
 
-The prototype supports one workshop application and a bounded set of edits. Open-ended interpretation is experimental. On 180 valid requests from one synthetic study, the released interpreter produced 11 exact proposals with the required source. The guided demo requires no model calls. [Language results and limitations](docs/ENGINEERING_NOTES.md#reproduce-the-result)
+**What if someone books during review?** Keeping both requests and raising future tickets from $25 to $27 would leave $6 to spare. If four people book at $25 first, their quotes stand. Projected sales fall to $748 against $750 in costs, and the room refuses the old approval. [Try the numbers](https://intentforge.danielb292749.workers.dev/guided.html) · [Four-booking fixture](eval/counterexamples/four-older-quotes.json)
 
 ## Reproduce the result
 
-From a checkout with Node 24, the following commands require no credentials or package installation.
+From a checkout with Node 24, these commands run without installing dependencies, adding credentials or calling a model.
 
 ```sh
 npm run replay
@@ -38,20 +31,16 @@ npm run replay -- eval/counterexamples/four-older-quotes.json
 npm run experiment
 ```
 
-Across 506 synthetic inputs, 138 pairs of changes worked individually and touched different fields. Of those pairs, 65 broke a shared rule when combined. The structural baseline accepted all 65. The full checker blocked all 65, and both accepted the other 73. These cases test the mechanism. The frequency of such conflicts on real teams is unmeasured. [Experiment and independent oracle](eval/experiment/REPORT.md) · [Release evaluation](eval/RELEASE.md) · [Evaluation PDF](https://intentforge.danielb292749.workers.dev/evaluation.pdf)
+Of 506 synthetic inputs, **138 pairs** changed different fields and passed individually. Both checkers enforced the same structural safeguards. The structural baseline accepted all 138 pairs. Adding the accepted-rule check **blocked all 65 joint violations and accepted all 73 valid combinations**, as judged by an independent oracle. This measures rule enforcement in the workshop domain. Conflict frequency on real teams remains unmeasured. [Methods and exclusions](eval/experiment/REPORT.md) · [Reproduction harness](eval/experiment/reproduce.mjs) · [Oracle](eval/oracle.mjs)
 
-To run the whole app locally, use Node 24, run the following, then open the [local introduction](http://127.0.0.1:8787/).
+The prototype supports one workshop app with bounded edits to places, prices, costs and registration fields. Its natural-language interpreter is experimental. In a separate local-model study, the released interpreter produced an exact edit with the correct source for 11 of 180 valid synthetic requests. The guided example runs without inference. [Language results, missed requests and archived replies](docs/ENGINEERING_NOTES.md#research-archive)
 
-```sh
-npm ci
-npm run build
-npm start
-```
+## Run and inspect the app
 
-[Tests and setup](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Engineering and research notes](docs/ENGINEERING_NOTES.md) · [Earlier research and related work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Requirements and test coverage](docs/TRACEABILITY.md) · [First-visit audit](docs/design/review/comprehension/) · [Visual review and screenshots](docs/design/review/decision-sheet/)
+- [Local setup and test commands](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Architecture and design decisions](docs/ENGINEERING_NOTES.md#how-a-request-becomes-a-revision)
+- [Guided browser tests](tests/browser-first-use.mjs) · [Room permissions, retries and concurrency tests](tests/server-authority.test.ts) · [Worker replay and recovery tests](tests/worker-runtime.mjs)
+- [Evaluation report](https://intentforge.danielb292749.workers.dev/evaluation.pdf) · [Research results and release decisions](eval/RELEASE.md) · [Operating limits and prior work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Visual review and screenshots](docs/design/review/decision-sheet/README.md)
 
 ## Contributions and license
 
-Daniel Bao set the product direction and constraints. AI assistance contributed substantially to implementation, tests, evaluation, documentation, and release preparation. [Engineering log](docs/ENGINEERING_LOG.md) · [Experiment methods](eval/experiment/REPORT.md)
-
-Original project code is available under the [MIT license](LICENSE). Bundled fonts retain their [own licenses](web/public/licenses/).
+Daniel Bao set the product direction and constraints. AI assistance contributed substantially to implementation, tests, evaluation, documentation, and release preparation. [Engineering log](docs/ENGINEERING_LOG.md) · [MIT license](LICENSE) · [Font licenses](web/public/licenses/)
