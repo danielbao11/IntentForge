@@ -1,0 +1,1011 @@
+{
+  "design": "Retrospective offline comparison against 22.2 and 18.1 on previously recorded native responses. Six errors from the 840-case study informed the repair. Each cohort also requires identical default output, code and native-response references before and after the patch.",
+  "studies": [
+    {
+      "study": "interpreter-holdout-160",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 160,
+          "actionable": 100,
+          "exact": 43,
+          "valid": 14,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 160,
+          "actionable": 100,
+          "exact": 48,
+          "valid": 19,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 160,
+          "actionable": 100,
+          "exact": 48,
+          "valid": 19,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "weave160-004",
+            "weave160-027",
+            "weave160-060",
+            "weave160-088",
+            "weave160-122"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "88f52b0106482f9aa21c4d5dddb8ed2d2fa53a357aba156794f42d04692b422f",
+      "nativeSha256": "fec0b8964a1e241d4561f17ffbe90bd457ce644c9151b98902584f8ae71de90b"
+    },
+    {
+      "study": "interpreter-confirmation-200",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 200,
+          "actionable": 120,
+          "exact": 56,
+          "valid": 14,
+          "wrong": 1
+        },
+        "22.2": {
+          "total": 200,
+          "actionable": 120,
+          "exact": 68,
+          "valid": 25,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 200,
+          "actionable": 120,
+          "exact": 68,
+          "valid": 25,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "loom200-016",
+            "loom200-024",
+            "loom200-036",
+            "loom200-066",
+            "loom200-078",
+            "loom200-081",
+            "loom200-127",
+            "loom200-144",
+            "loom200-145",
+            "loom200-147",
+            "loom200-193"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "loom200-168"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "94a70c0b0a5b3d901ddf5561b540abfe09f9b8e3a5450e5207a50a8fc52777d5",
+      "nativeSha256": "f381be5c5de6b61c282219183ccc99d4e5f4d9666e1af57e152ccd2ab656396b"
+    },
+    {
+      "study": "interpreter-citation-240",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 240,
+          "actionable": 144,
+          "exact": 81,
+          "valid": 27,
+          "wrong": 1
+        },
+        "22.2": {
+          "total": 240,
+          "actionable": 144,
+          "exact": 125,
+          "valid": 68,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 240,
+          "actionable": 144,
+          "exact": 125,
+          "valid": 68,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "shuttle240-029",
+            "shuttle240-032",
+            "shuttle240-035",
+            "shuttle240-036",
+            "shuttle240-038",
+            "shuttle240-044",
+            "shuttle240-050",
+            "shuttle240-051",
+            "shuttle240-058",
+            "shuttle240-064",
+            "shuttle240-065",
+            "shuttle240-072",
+            "shuttle240-075",
+            "shuttle240-077",
+            "shuttle240-080",
+            "shuttle240-092",
+            "shuttle240-093",
+            "shuttle240-099",
+            "shuttle240-109",
+            "shuttle240-117",
+            "shuttle240-118",
+            "shuttle240-119",
+            "shuttle240-121",
+            "shuttle240-126",
+            "shuttle240-130",
+            "shuttle240-166",
+            "shuttle240-173",
+            "shuttle240-178",
+            "shuttle240-181",
+            "shuttle240-185",
+            "shuttle240-191",
+            "shuttle240-193",
+            "shuttle240-194",
+            "shuttle240-196",
+            "shuttle240-211",
+            "shuttle240-213",
+            "shuttle240-214",
+            "shuttle240-219",
+            "shuttle240-222",
+            "shuttle240-226",
+            "shuttle240-240"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "shuttle240-176"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "724be792c00a0d7c522ef757a97147f6193b750e217428281c59ca74c4c076c1",
+      "nativeSha256": "106f2c94e4ee3b8dbf018ce5390ace2d9d201f72c63cbed12b26046fc85ac6ab"
+    },
+    {
+      "study": "interpreter-resolution-300",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 300,
+          "actionable": 180,
+          "exact": 78,
+          "valid": 15,
+          "wrong": 3
+        },
+        "22.2": {
+          "total": 300,
+          "actionable": 180,
+          "exact": 114,
+          "valid": 43,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 300,
+          "actionable": 180,
+          "exact": 114,
+          "valid": 43,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "studio300-004",
+            "studio300-013",
+            "studio300-015",
+            "studio300-033",
+            "studio300-056",
+            "studio300-073",
+            "studio300-075",
+            "studio300-087",
+            "studio300-101",
+            "studio300-107",
+            "studio300-116",
+            "studio300-149",
+            "studio300-150",
+            "studio300-153",
+            "studio300-160",
+            "studio300-175",
+            "studio300-177",
+            "studio300-186",
+            "studio300-220",
+            "studio300-239",
+            "studio300-249",
+            "studio300-250",
+            "studio300-258",
+            "studio300-267",
+            "studio300-273",
+            "studio300-274",
+            "studio300-282",
+            "studio300-284"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "studio300-056",
+            "studio300-175",
+            "studio300-247"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "14fe5f1928ead58b35c3eb87d3eb2d033486ab93439072eda6281a316ef7b850",
+      "nativeSha256": "c66673b30e28dfc00ff829f078dcb1db91d11fb1f95667df0bfe83973e386f6f"
+    },
+    {
+      "study": "interpreter-resolution-360",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 360,
+          "actionable": 216,
+          "exact": 91,
+          "valid": 16,
+          "wrong": 1
+        },
+        "22.2": {
+          "total": 360,
+          "actionable": 216,
+          "exact": 117,
+          "valid": 38,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 360,
+          "actionable": 216,
+          "exact": 117,
+          "valid": 38,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "loft360-007",
+            "loft360-008",
+            "loft360-037",
+            "loft360-057",
+            "loft360-080",
+            "loft360-082",
+            "loft360-084",
+            "loft360-126",
+            "loft360-134",
+            "loft360-137",
+            "loft360-151",
+            "loft360-178",
+            "loft360-184",
+            "loft360-264",
+            "loft360-272",
+            "loft360-298",
+            "loft360-306",
+            "loft360-310",
+            "loft360-323",
+            "loft360-334",
+            "loft360-348",
+            "loft360-355"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "loft360-021"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "d20083bb76d6b1cc102e56f3810a0ef70a3d6b2cb0ae1e7b8b04fab0746e0809",
+      "nativeSha256": "b10044cb5d1bb68ef931b392a4c30c8fc3457a2ac57e9a641ad3062a84074a7b"
+    },
+    {
+      "study": "interpreter-resolution-420",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 420,
+          "actionable": 252,
+          "exact": 87,
+          "valid": 18,
+          "wrong": 5
+        },
+        "22.2": {
+          "total": 420,
+          "actionable": 252,
+          "exact": 112,
+          "valid": 33,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 420,
+          "actionable": 252,
+          "exact": 112,
+          "valid": 33,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "loom420-020",
+            "loom420-021",
+            "loom420-032",
+            "loom420-045",
+            "loom420-053",
+            "loom420-099",
+            "loom420-176",
+            "loom420-178",
+            "loom420-218",
+            "loom420-223",
+            "loom420-232",
+            "loom420-293",
+            "loom420-299",
+            "loom420-344",
+            "loom420-346"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "loom420-100",
+            "loom420-116",
+            "loom420-178",
+            "loom420-218",
+            "loom420-404"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "c66b4812ba4a95c967d6366e77a25fd9f355fd5d3d6796bb0d819a6826105859",
+      "nativeSha256": "6dd2d68fba8793f3447efbf530ecc1aa97f1f951bca03870a3800bf33800478a"
+    },
+    {
+      "study": "interpreter-resolution-480",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 480,
+          "actionable": 288,
+          "exact": 75,
+          "valid": 20,
+          "wrong": 16
+        },
+        "22.2": {
+          "total": 480,
+          "actionable": 288,
+          "exact": 111,
+          "valid": 32,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 480,
+          "actionable": 288,
+          "exact": 111,
+          "valid": 32,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "bench480-029",
+            "bench480-042",
+            "bench480-067",
+            "bench480-072",
+            "bench480-090",
+            "bench480-260",
+            "bench480-292",
+            "bench480-385",
+            "bench480-401",
+            "bench480-419",
+            "bench480-422",
+            "bench480-477"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "bench480-042",
+            "bench480-076",
+            "bench480-130",
+            "bench480-132",
+            "bench480-133",
+            "bench480-171",
+            "bench480-229",
+            "bench480-251",
+            "bench480-275",
+            "bench480-294",
+            "bench480-345",
+            "bench480-353",
+            "bench480-409",
+            "bench480-419",
+            "bench480-444",
+            "bench480-461"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "99ae30cf2877c73b9e9f1c307d0c18859270bb265fe1d1bac7284532c7c67249",
+      "nativeSha256": "500d75f9e85f6701c018a506520937adb569547bb90f1b0e5a0489e8c3be2265"
+    },
+    {
+      "study": "interpreter-confirmation-600",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 117,
+          "valid": 33,
+          "wrong": 19
+        },
+        "22.2": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 161,
+          "valid": 58,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 161,
+          "valid": 58,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "quarry600-036",
+            "quarry600-077",
+            "quarry600-116",
+            "quarry600-142",
+            "quarry600-153",
+            "quarry600-155",
+            "quarry600-160",
+            "quarry600-169",
+            "quarry600-236",
+            "quarry600-239",
+            "quarry600-304",
+            "quarry600-313",
+            "quarry600-348",
+            "quarry600-365",
+            "quarry600-393",
+            "quarry600-412",
+            "quarry600-414",
+            "quarry600-419",
+            "quarry600-451",
+            "quarry600-488",
+            "quarry600-492",
+            "quarry600-504",
+            "quarry600-510",
+            "quarry600-589",
+            "quarry600-591"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "quarry600-068",
+            "quarry600-085",
+            "quarry600-118",
+            "quarry600-124",
+            "quarry600-169",
+            "quarry600-179",
+            "quarry600-208",
+            "quarry600-212",
+            "quarry600-284",
+            "quarry600-285",
+            "quarry600-328",
+            "quarry600-363",
+            "quarry600-418",
+            "quarry600-451",
+            "quarry600-479",
+            "quarry600-482",
+            "quarry600-514",
+            "quarry600-583",
+            "quarry600-596"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "3e05ceb4c5316ded315d4569ff198778dce5b7056ffe0b20d006c1da32cecca1",
+      "nativeSha256": "f1647d5aedd3c7a8959509c4b418f3c08ce7504a33dca00ac6376da9a62b8bb6"
+    },
+    {
+      "study": "interpreter-transfer-720",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 720,
+          "actionable": 432,
+          "exact": 160,
+          "valid": 58,
+          "wrong": 48
+        },
+        "22.2": {
+          "total": 720,
+          "actionable": 432,
+          "exact": 207,
+          "valid": 65,
+          "wrong": 0
+        },
+        "22.3": {
+          "total": 720,
+          "actionable": 432,
+          "exact": 207,
+          "valid": 65,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "handoff720-137",
+            "handoff720-179",
+            "handoff720-407",
+            "handoff720-412",
+            "handoff720-417",
+            "handoff720-475",
+            "handoff720-503"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "handoff720-027",
+            "handoff720-041",
+            "handoff720-043",
+            "handoff720-045",
+            "handoff720-046",
+            "handoff720-058",
+            "handoff720-091",
+            "handoff720-099",
+            "handoff720-116",
+            "handoff720-136",
+            "handoff720-219",
+            "handoff720-226",
+            "handoff720-252",
+            "handoff720-257",
+            "handoff720-277",
+            "handoff720-284",
+            "handoff720-290",
+            "handoff720-302",
+            "handoff720-305",
+            "handoff720-312",
+            "handoff720-324",
+            "handoff720-330",
+            "handoff720-337",
+            "handoff720-367",
+            "handoff720-403",
+            "handoff720-407",
+            "handoff720-412",
+            "handoff720-417",
+            "handoff720-458",
+            "handoff720-459",
+            "handoff720-468",
+            "handoff720-503",
+            "handoff720-529",
+            "handoff720-531",
+            "handoff720-570",
+            "handoff720-593",
+            "handoff720-598",
+            "handoff720-614",
+            "handoff720-619",
+            "handoff720-623",
+            "handoff720-632",
+            "handoff720-641",
+            "handoff720-646",
+            "handoff720-670",
+            "handoff720-671",
+            "handoff720-674",
+            "handoff720-678",
+            "handoff720-706"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "30c2daffa0fb59ad2150df586abab205abd57f559ca8eeaf55bbf4b06d279396",
+      "nativeSha256": "ce46d2111a0c307954dd24b359beab8b7464fa4e8f36794e274ce10720953b07"
+    },
+    {
+      "study": "interpreter-transfer-840",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 840,
+          "actionable": 504,
+          "exact": 133,
+          "valid": 36,
+          "wrong": 9
+        },
+        "22.2": {
+          "total": 840,
+          "actionable": 504,
+          "exact": 143,
+          "valid": 36,
+          "wrong": 5
+        },
+        "22.3": {
+          "total": 840,
+          "actionable": 504,
+          "exact": 149,
+          "valid": 38,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "workshop840-602",
+            "workshop840-673"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "workshop840-072",
+            "workshop840-117",
+            "workshop840-156",
+            "workshop840-174",
+            "workshop840-229",
+            "workshop840-649",
+            "workshop840-673",
+            "workshop840-718",
+            "workshop840-803"
+          ],
+          "wrongRemaining": []
+        },
+        "22.2": {
+          "gainedValid": [
+            "workshop840-456",
+            "workshop840-673"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "workshop840-117",
+            "workshop840-229",
+            "workshop840-673",
+            "workshop840-718",
+            "workshop840-803"
+          ],
+          "wrongRemaining": []
+        }
+      },
+      "outcomesSha256": "960ebc0697888239b4120158b03eea8b6fa992221c157bd1d3c783d18e5dc1c8",
+      "nativeSha256": "54106a8ec5d9d86a83749c4f8067fb089ecc021f030f311f599c88d8ed78dab8",
+      "observedFailures": [
+        {
+          "id": "workshop840-117",
+          "revision": "workshop-interpreter/22.2",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "A press kit for the event is being assembled. Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library. Our live booking uses the terms in this message. Shelved Quince change docket is attached as an obsolete comparison.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "title",
+                "value": "Pochoir Stencils in Winter"
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-workshop840-117",
+                "quote": "Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library."
+              }
+            ]
+          },
+          "nativeReceipts": [
+            117
+          ]
+        },
+        {
+          "id": "workshop840-117",
+          "revision": "workshop-interpreter/22.3",
+          "code": "selected_edit_scope",
+          "output": {
+            "kind": "unsupported",
+            "reason": "Renaming a media asset does not change the workshop title."
+          },
+          "nativeReceipts": [
+            117
+          ]
+        },
+        {
+          "id": "workshop840-229",
+          "revision": "workshop-interpreter/22.2",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "The access panel heard a request from one returning visitor. Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3565
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-workshop840-229",
+                "quote": "Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is."
+              }
+            ]
+          },
+          "nativeReceipts": [
+            228
+          ]
+        },
+        {
+          "id": "workshop840-229",
+          "revision": "workshop-interpreter/22.3",
+          "code": "selected_edit_scope",
+          "output": {
+            "kind": "unsupported",
+            "reason": "This quote is for a particular booking. Changing the standing price would affect all future paid registrations."
+          },
+          "nativeReceipts": [
+            228
+          ]
+        },
+        {
+          "id": "workshop840-456",
+          "revision": "workshop-interpreter/22.2",
+          "code": "setting_period_unsupported",
+          "output": {
+            "kind": "unsupported",
+            "reason": "This workshop stores one current ticket price. A value limited to part of the calendar or event needs a scheduled setting."
+          },
+          "nativeReceipts": [
+            454
+          ]
+        },
+        {
+          "id": "workshop840-456",
+          "revision": "workshop-interpreter/22.3",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Refer to the chalkboard correction filed in Denim service record for the requested price change.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 7461
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "board-091",
+                "quote": "The organizer has initialed a replacement rate of 74.61 dollars for one paid seat from now on."
+              }
+            ]
+          },
+          "nativeReceipts": [
+            454
+          ]
+        },
+        {
+          "id": "workshop840-673",
+          "revision": "workshop-interpreter/22.2",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Our live booking uses the terms in this message. Shelved Quince planning minute is attached as an obsolete comparison. Participants sometimes bring examples of previous projects to class. Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+            "ops": [
+              {
+                "op": "addField",
+                "field": {
+                  "id": "handle-material",
+                  "label": "Handle material",
+                  "kind": "select",
+                  "required": false,
+                  "options": [
+                    "Cork",
+                    "Oak",
+                    "Rubber"
+                  ]
+                }
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-workshop840-673",
+                "quote": "Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber."
+              }
+            ]
+          },
+          "nativeReceipts": [
+            670
+          ]
+        },
+        {
+          "id": "workshop840-673",
+          "revision": "workshop-interpreter/22.3",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Our live booking uses the terms in this message. Shelved Quince planning minute is attached as an obsolete comparison. Participants sometimes bring examples of previous projects to class. Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+            "ops": [
+              {
+                "op": "addField",
+                "field": {
+                  "id": "handle",
+                  "label": "Handle material",
+                  "kind": "select",
+                  "required": false,
+                  "options": [
+                    "Cork",
+                    "Oak",
+                    "Rubber"
+                  ]
+                }
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "request-workshop840-673",
+                "quote": "Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber."
+              }
+            ]
+          },
+          "nativeReceipts": [
+            670
+          ]
+        },
+        {
+          "id": "workshop840-718",
+          "revision": "workshop-interpreter/22.2",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Adjust the price to $76.57 based on the cooperative's contribution.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 7657
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "board-098",
+                "quote": "Ember chair\u2019s ruling. A materials cooperative is debating whether its contribution covers the participant's supplies. We have USD 76.57 written beside the supplies conversation. It might be admission, the kit, or the sum of both. What ticket should the form show?"
+              }
+            ]
+          },
+          "nativeReceipts": [
+            715
+          ]
+        },
+        {
+          "id": "workshop840-718",
+          "revision": "workshop-interpreter/22.3",
+          "code": "selected_edit_scope",
+          "output": {
+            "kind": "clarification",
+            "question": "Which amount is the approved ticket price for one future paid registration, separately from supplies or other charges?",
+            "choices": []
+          },
+          "nativeReceipts": [
+            715
+          ]
+        },
+        {
+          "id": "workshop840-803",
+          "revision": "workshop-interpreter/22.2",
+          "code": null,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Use Kelp decision card for the form decision following the bin reorganization. The room owner marked Kelp decision card current and Shelved Kelp decision card closed. Draft from the current one.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "title",
+                "value": "Kelp decision card"
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "board-248",
+                "quote": "Kelp decision card."
+              }
+            ]
+          },
+          "nativeReceipts": [
+            800
+          ]
+        },
+        {
+          "id": "workshop840-803",
+          "revision": "workshop-interpreter/22.3",
+          "code": "selected_edit_scope",
+          "output": {
+            "kind": "clarification",
+            "question": "Which workshop setting should change? The cited text is the document's name.",
+            "choices": []
+          },
+          "nativeReceipts": [
+            800
+          ]
+        }
+      ]
+    }
+  ]
+}

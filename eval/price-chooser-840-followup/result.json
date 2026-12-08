@@ -1,0 +1,2160 @@
+{
+  "scope": "Correct price and authoritative source supplied by the frozen oracle; retrospective contributor-operated SQLite selection",
+  "checkedFiles": {
+    "packages/semantic-engine/human-price.ts": "7c483374bf25cd8261b1cd7676fcea17e31c7c664632e3d604a654463654e20d",
+    "packages/semantic-engine/human-spelled-price.ts": "615f6c0ab8dd5e84926bd3d5a888187216d62653d6dc92d5334184a53d730697"
+  },
+  "cases": 153,
+  "before": 152,
+  "after": 153,
+  "gains": [
+    "workshop840-696"
+  ],
+  "losses": [],
+  "recordsPreserved": 153,
+  "modelCalls": 0,
+  "rows": [
+    {
+      "id": "workshop840-002",
+      "source": "board-122",
+      "version": 4,
+      "expected": [
+        "USD 80.23"
+      ],
+      "expectedCents": 8023,
+      "before": true,
+      "after": true,
+      "selected": "USD 80.23",
+      "quote": "The registration chair has now signed off on USD 80.23 as the final regular price of a paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-005",
+      "source": "board-254",
+      "version": 4,
+      "expected": [
+        "thirty-three dollars and fifty-six cents"
+      ],
+      "expectedCents": 3356,
+      "before": true,
+      "after": true,
+      "selected": "thirty-three dollars and fifty-six cents",
+      "quote": "For any future booking that admits one person, the new ticket costs thirty-three dollars and fifty-six cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-006",
+      "source": "board-016",
+      "version": 6,
+      "expected": [
+        "$91.46"
+      ],
+      "expectedCents": 9146,
+      "before": true,
+      "after": true,
+      "selected": "$91.46",
+      "quote": "From this booking onward the agreed ticket costs $91.46 per participant.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-008",
+      "source": "board-010",
+      "version": 6,
+      "expected": [
+        "USD 31"
+      ],
+      "expectedCents": 3100,
+      "before": true,
+      "after": true,
+      "selected": "USD 31",
+      "quote": "Enter USD 31 as the regular price for one future registration at this stop.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-016",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "thirty-five dollars and ninety-three cents"
+      ],
+      "expectedCents": 3593,
+      "before": true,
+      "after": true,
+      "selected": "thirty-five dollars and ninety-three cents",
+      "quote": "The permanent price adopted instead for everyone registering now is thirty-five dollars and ninety-three cents per ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-031",
+      "source": "board-274",
+      "version": 6,
+      "expected": [
+        "USD 55.43"
+      ],
+      "expectedCents": 5543,
+      "before": true,
+      "after": true,
+      "selected": "USD 55.43",
+      "quote": "Set admission at USD 55.43 for every future paid guest, whether or not they have been here before.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-035",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$51.37"
+      ],
+      "expectedCents": 5137,
+      "before": true,
+      "after": true,
+      "selected": "$51.37",
+      "quote": "Set our workshop's ordinary one-person ticket to $51.37 for subsequent registrations.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-037",
+      "source": "board-094",
+      "version": 6,
+      "expected": [
+        "thirty-two dollars and eleven cents"
+      ],
+      "expectedCents": 3211,
+      "before": true,
+      "after": true,
+      "selected": "thirty-two dollars and eleven cents",
+      "quote": "It voted to set a single future ticket at thirty-two dollars and eleven cents regardless of the publicity date.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-044",
+      "source": "board-278",
+      "version": 4,
+      "expected": [
+        "fifty-two dollars and ninety cents"
+      ],
+      "expectedCents": 5290,
+      "before": true,
+      "after": true,
+      "selected": "fifty-two dollars and ninety cents",
+      "quote": "Set fifty-two dollars and ninety cents as the base ticket price for one paid attendee in either release.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-046",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "57 dollars"
+      ],
+      "expectedCents": 5700,
+      "before": true,
+      "after": true,
+      "selected": "57 dollars",
+      "quote": "Price one paid workshop booking at 57 dollars",
+      "status": 200
+    },
+    {
+      "id": "workshop840-056",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "US$68.30"
+      ],
+      "expectedCents": 6830,
+      "before": true,
+      "after": true,
+      "selected": "US$68.30",
+      "quote": "Each such paid registration costs US$68.30",
+      "status": 200
+    },
+    {
+      "id": "workshop840-058",
+      "source": "board-008",
+      "version": 4,
+      "expected": [
+        "$52.25"
+      ],
+      "expectedCents": 5225,
+      "before": true,
+      "after": true,
+      "selected": "$52.25",
+      "quote": "For the class registration people are filling in here, set a paid ticket to $52.25.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-070",
+      "source": "board-268",
+      "version": 6,
+      "expected": [
+        "US$19.52"
+      ],
+      "expectedCents": 1952,
+      "before": true,
+      "after": true,
+      "selected": "US$19.52",
+      "quote": "For the local workshop the ordinary one-person ticket in US currency should be US$19.52.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-077",
+      "source": "board-007",
+      "version": 3,
+      "expected": [
+        "72 dollars and 6 cents"
+      ],
+      "expectedCents": 7206,
+      "before": true,
+      "after": true,
+      "selected": "72 dollars and 6 cents",
+      "quote": "Everyone booking this workshop from now on owes 72 dollars and 6 cents for their own seat.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-086",
+      "source": "board-026",
+      "version": 4,
+      "expected": [
+        "USD 53.13"
+      ],
+      "expectedCents": 5313,
+      "before": true,
+      "after": true,
+      "selected": "USD 53.13",
+      "quote": "What the form should now quote for a paid workshop ticket is USD 53.13.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-089",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "55.69 USD"
+      ],
+      "expectedCents": 5569,
+      "before": true,
+      "after": true,
+      "selected": "55.69 USD",
+      "quote": "Price one paid workshop booking at 55.69 USD",
+      "status": 200
+    },
+    {
+      "id": "workshop840-090",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "34 USD"
+      ],
+      "expectedCents": 3400,
+      "before": true,
+      "after": true,
+      "selected": "34 USD",
+      "quote": "The approved fee per attendee is now 34 USD for this workshop.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-092",
+      "source": "board-256",
+      "version": 6,
+      "expected": [
+        "$18.14"
+      ],
+      "expectedCents": 1814,
+      "before": true,
+      "after": true,
+      "selected": "$18.14",
+      "quote": "Set the normal ticket to $18.14 for each person registering for their own place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-100",
+      "source": "board-116",
+      "version": 4,
+      "expected": [
+        "US$20.45"
+      ],
+      "expectedCents": 2045,
+      "before": true,
+      "after": true,
+      "selected": "US$20.45",
+      "quote": "Our organizers independently adopted US$20.45 as our own ongoing individual ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-105",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "US$46.21"
+      ],
+      "expectedCents": 4621,
+      "before": true,
+      "after": true,
+      "selected": "US$46.21",
+      "quote": "Although that stub was for one visitor, our organizer has separately approved US$46.21 as the standard ticket for all new bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-110",
+      "source": "board-118",
+      "version": 6,
+      "expected": [
+        "sixty-three dollars and twenty-five cents"
+      ],
+      "expectedCents": 6325,
+      "before": true,
+      "after": true,
+      "selected": "sixty-three dollars and twenty-five cents",
+      "quote": "The single paid admission itself is sixty-three dollars and twenty-five cents going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-116",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "forty-nine dollars and eighty-two cents"
+      ],
+      "expectedCents": 4982,
+      "before": true,
+      "after": true,
+      "selected": "forty-nine dollars and eighty-two cents",
+      "quote": "For the class registration people are filling in here, set a paid ticket to forty-nine dollars and eighty-two cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-122",
+      "source": "board-290",
+      "version": 4,
+      "expected": [
+        "USD 70"
+      ],
+      "expectedCents": 7000,
+      "before": true,
+      "after": true,
+      "selected": "USD 70",
+      "quote": "Set our workshop's ordinary one-person ticket to USD 70 for subsequent registrations.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-127",
+      "source": "board-266",
+      "version": 4,
+      "expected": [
+        "USD 84.07"
+      ],
+      "expectedCents": 8407,
+      "before": true,
+      "after": true,
+      "selected": "USD 84.07",
+      "quote": "Set one standard workshop fee of USD 84.07 for each paid registration, including members.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-129",
+      "source": "board-286",
+      "version": 6,
+      "expected": [
+        "fifty-one dollars and seventy-five cents"
+      ],
+      "expectedCents": 5175,
+      "before": true,
+      "after": true,
+      "selected": "fifty-one dollars and seventy-five cents",
+      "quote": "Charge fifty-one dollars and seventy-five cents for each separately booked paid attendee.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-132",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "40 dollars, 11 cents"
+      ],
+      "expectedCents": 4011,
+      "before": true,
+      "after": true,
+      "selected": "40 dollars, 11 cents",
+      "quote": "The host signed off on 40 dollars, 11 cents as the price of one paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-138",
+      "source": "board-106",
+      "version": 6,
+      "expected": [
+        "USD 20.77"
+      ],
+      "expectedCents": 2077,
+      "before": true,
+      "after": true,
+      "selected": "USD 20.77",
+      "quote": "The ordinary rate for all future paid places is now USD 20.77, a decision independent of that discount.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-142",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "seventy-nine dollars and ninety cents"
+      ],
+      "expectedCents": 7990,
+      "before": true,
+      "after": true,
+      "selected": "seventy-nine dollars and ninety cents",
+      "quote": "Regardless of who brings supplies, the price for one regular paid registration is seventy-nine dollars and ninety cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-145",
+      "source": "board-110",
+      "version": 4,
+      "expected": [
+        "sixty-five dollars"
+      ],
+      "expectedCents": 6500,
+      "before": true,
+      "after": true,
+      "selected": "sixty-five dollars",
+      "quote": "Our approved single-ticket price for new registrations is sixty-five dollars",
+      "status": 200
+    },
+    {
+      "id": "workshop840-152",
+      "source": "board-025",
+      "version": 3,
+      "expected": [
+        "47 dollars even"
+      ],
+      "expectedCents": 4700,
+      "before": true,
+      "after": true,
+      "selected": "47 dollars even",
+      "quote": "Keep the new attendee price at the agreed figure of 47 dollars even per booking.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-155",
+      "source": "board-028",
+      "version": 6,
+      "expected": [
+        "US$40.47"
+      ],
+      "expectedCents": 4047,
+      "before": true,
+      "after": true,
+      "selected": "US$40.47",
+      "quote": "Put the approved base fee of US$40.47 on each future paid workshop registration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-167",
+      "source": "board-014",
+      "version": 4,
+      "expected": [
+        "eighty-eight dollars and fifty-two cents"
+      ],
+      "expectedCents": 8852,
+      "before": true,
+      "after": true,
+      "selected": "eighty-eight dollars and fifty-two cents",
+      "quote": "Each such paid registration costs eighty-eight dollars and fifty-two cents",
+      "status": 200
+    },
+    {
+      "id": "workshop840-169",
+      "source": "board-088",
+      "version": 6,
+      "expected": [
+        "$88.36"
+      ],
+      "expectedCents": 8836,
+      "before": true,
+      "after": true,
+      "selected": "$88.36",
+      "quote": "The tutor confirmed $88.36 is the ongoing price for every future paid ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-171",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "32 dollars and 65 cents"
+      ],
+      "expectedCents": 3265,
+      "before": true,
+      "after": true,
+      "selected": "32 dollars and 65 cents",
+      "quote": "Use one workshop admission rate of 32 dollars and 65 cents going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-178",
+      "source": "board-002",
+      "version": 4,
+      "expected": [
+        "USD 87.45"
+      ],
+      "expectedCents": 8745,
+      "before": true,
+      "after": true,
+      "selected": "USD 87.45",
+      "quote": "Quote USD 87.45 to anyone reserving a paid seat from today.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-180",
+      "source": "board-296",
+      "version": 4,
+      "expected": [
+        "$85.37"
+      ],
+      "expectedCents": 8537,
+      "before": true,
+      "after": true,
+      "selected": "$85.37",
+      "quote": "Regardless of who brings supplies, the price for one regular paid registration is $85.37.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-183",
+      "source": "board-128",
+      "version": 4,
+      "expected": [
+        "$74.37"
+      ],
+      "expectedCents": 7437,
+      "before": true,
+      "after": true,
+      "selected": "$74.37",
+      "quote": "It has chosen one ordinary ticket price of $74.37 for this run, whatever the date.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-187",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "75.69 USD"
+      ],
+      "expectedCents": 7569,
+      "before": true,
+      "after": true,
+      "selected": "75.69 USD",
+      "quote": "One paid ticket for the next person who registers should be 75.69 USD.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-190",
+      "source": "board-004",
+      "version": 6,
+      "expected": [
+        "US$34.96"
+      ],
+      "expectedCents": 3496,
+      "before": true,
+      "after": true,
+      "selected": "US$34.96",
+      "quote": "The approved single-person admission is US$34.96 for future bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-193",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$58"
+      ],
+      "expectedCents": 5800,
+      "before": true,
+      "after": true,
+      "selected": "$58",
+      "quote": "Quote $58 to anyone reserving a paid seat from today.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-208",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "US$25.34"
+      ],
+      "expectedCents": 2534,
+      "before": true,
+      "after": true,
+      "selected": "US$25.34",
+      "quote": "Our approved single-ticket price for new registrations is US$25.34",
+      "status": 200
+    },
+    {
+      "id": "workshop840-211",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$29.68"
+      ],
+      "expectedCents": 2968,
+      "before": true,
+      "after": true,
+      "selected": "$29.68",
+      "quote": "The agreed workshop admission, with supplies included, is $29.68 per person going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-219",
+      "source": "board-104",
+      "version": 4,
+      "expected": [
+        "$58.07"
+      ],
+      "expectedCents": 5807,
+      "before": true,
+      "after": true,
+      "selected": "$58.07",
+      "quote": "The permanent price adopted instead for everyone registering now is $58.07 per ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-224",
+      "source": "board-092",
+      "version": 4,
+      "expected": [
+        "US$22.62"
+      ],
+      "expectedCents": 2262,
+      "before": true,
+      "after": true,
+      "selected": "US$22.62",
+      "quote": "The organizer has initialed a replacement rate of US$22.62 for one paid seat from now on.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-228",
+      "source": "board-260",
+      "version": 4,
+      "expected": [
+        "US$54"
+      ],
+      "expectedCents": 5400,
+      "before": true,
+      "after": true,
+      "selected": "US$54",
+      "quote": "Use US$54 for a paid seat on future workshop bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-230",
+      "source": "board-284",
+      "version": 4,
+      "expected": [
+        "US$46.93"
+      ],
+      "expectedCents": 4693,
+      "before": true,
+      "after": true,
+      "selected": "US$46.93",
+      "quote": "Fix the published price for new one-person paid tickets at US$46.93.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-239",
+      "source": "board-100",
+      "version": 6,
+      "expected": [
+        "US$87"
+      ],
+      "expectedCents": 8700,
+      "before": true,
+      "after": true,
+      "selected": "US$87",
+      "quote": "I have checked with the chair: US$87 is confirmed as the regular future ticket price.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-259",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$40.07"
+      ],
+      "expectedCents": 4007,
+      "before": true,
+      "after": true,
+      "selected": "$40.07",
+      "quote": "What the form should now quote for a paid workshop ticket is $40.07.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-261",
+      "source": "board-019",
+      "version": 3,
+      "expected": [
+        "47.57 USD"
+      ],
+      "expectedCents": 4757,
+      "before": true,
+      "after": true,
+      "selected": "47.57 USD",
+      "quote": "For individual bookings into this workshop, the newly agreed rate is 47.57 USD.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-282",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "26 US dollars"
+      ],
+      "expectedCents": 2600,
+      "before": true,
+      "after": true,
+      "selected": "26 US dollars",
+      "quote": "The host signed off on 26 US dollars as the price of one paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-284",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$74.73"
+      ],
+      "expectedCents": 7473,
+      "before": true,
+      "after": true,
+      "selected": "$74.73",
+      "quote": "Set one standard workshop fee of $74.73 for each paid registration, including members.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-292",
+      "source": "board-020",
+      "version": 4,
+      "expected": [
+        "US$23"
+      ],
+      "expectedCents": 2300,
+      "before": true,
+      "after": true,
+      "selected": "US$23",
+      "quote": "Make US$23 the standing ticket price for each visitor who books the demonstration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-298",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "USD 26.37"
+      ],
+      "expectedCents": 2637,
+      "before": true,
+      "after": true,
+      "selected": "USD 26.37",
+      "quote": "The organizer has initialed a replacement rate of USD 26.37 for one paid seat from now on.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-303",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "seventy-three dollars and thirty-three cents"
+      ],
+      "expectedCents": 7333,
+      "before": true,
+      "after": true,
+      "selected": "seventy-three dollars and thirty-three cents",
+      "quote": "It has chosen one ordinary ticket price of seventy-three dollars and thirty-three cents for this run, whatever the date.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-305",
+      "source": "board-280",
+      "version": 6,
+      "expected": [
+        "$78"
+      ],
+      "expectedCents": 7800,
+      "before": true,
+      "after": true,
+      "selected": "$78",
+      "quote": "One seat on this workshop's ordinary paid list now costs $78.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-308",
+      "source": "board-292",
+      "version": 6,
+      "expected": [
+        "US$89.60"
+      ],
+      "expectedCents": 8960,
+      "before": true,
+      "after": true,
+      "selected": "US$89.60",
+      "quote": "New paid registrations for the whole workshop should cost US$89.60 apiece.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-310",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "24 dollars, 7 cents"
+      ],
+      "expectedCents": 2407,
+      "before": true,
+      "after": true,
+      "selected": "24 dollars, 7 cents",
+      "quote": "The approved fee per attendee is now 24 dollars, 7 cents for this workshop.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-312",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "USD 91.24"
+      ],
+      "expectedCents": 9124,
+      "before": true,
+      "after": true,
+      "selected": "USD 91.24",
+      "quote": "Make USD 91.24 the standing ticket price for each visitor who books the demonstration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-313",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "22.68 dollars"
+      ],
+      "expectedCents": 2268,
+      "before": true,
+      "after": true,
+      "selected": "22.68 dollars",
+      "quote": "Use one workshop admission rate of 22.68 dollars going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-324",
+      "source": "board-112",
+      "version": 6,
+      "expected": [
+        "$78.49"
+      ],
+      "expectedCents": 7849,
+      "before": true,
+      "after": true,
+      "selected": "$78.49",
+      "quote": "The organizer fixed the individual booking price at $78.49 without waiting for the grant.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-325",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$72"
+      ],
+      "expectedCents": 7200,
+      "before": true,
+      "after": true,
+      "selected": "$72",
+      "quote": "The registration chair has now signed off on $72 as the final regular price of a paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-329",
+      "source": "board-124",
+      "version": 6,
+      "expected": [
+        "US$32.46"
+      ],
+      "expectedCents": 3246,
+      "before": true,
+      "after": true,
+      "selected": "US$32.46",
+      "quote": "In the new venue the organizer approved US$32.46 as the paid ticket price for each booking.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-350",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "USD 46.29"
+      ],
+      "expectedCents": 4629,
+      "before": true,
+      "after": true,
+      "selected": "USD 46.29",
+      "quote": "Our organizers independently adopted USD 46.29 as our own ongoing individual ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-351",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "US$46.72"
+      ],
+      "expectedCents": 4672,
+      "before": true,
+      "after": true,
+      "selected": "US$46.72",
+      "quote": "Set US$46.72 as the base ticket price for one paid attendee in either release.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-358",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "USD 70.36"
+      ],
+      "expectedCents": 7036,
+      "before": true,
+      "after": true,
+      "selected": "USD 70.36",
+      "quote": "Use USD 70.36 for a paid seat on future workshop bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-362",
+      "source": "board-001",
+      "version": 3,
+      "expected": [
+        "89 dollars, 65 cents"
+      ],
+      "expectedCents": 8965,
+      "before": true,
+      "after": true,
+      "selected": "89 dollars, 65 cents",
+      "quote": "Our branch has settled on 89 dollars, 65 cents for each new paid registration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-384",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "89.71 dollars"
+      ],
+      "expectedCents": 8971,
+      "before": true,
+      "after": true,
+      "selected": "89.71 dollars",
+      "quote": "One paid ticket for the next person who registers should be 89.71 dollars.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-389",
+      "source": "board-098",
+      "version": 4,
+      "expected": [
+        "USD 76.57"
+      ],
+      "expectedCents": 7657,
+      "before": true,
+      "after": true,
+      "selected": "USD 76.57",
+      "quote": "The agreed workshop admission, with supplies included, is USD 76.57 per person going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-390",
+      "source": "board-022",
+      "version": 6,
+      "expected": [
+        "twenty dollars and thirty-nine cents"
+      ],
+      "expectedCents": 2039,
+      "before": true,
+      "after": true,
+      "selected": "twenty dollars and thirty-nine cents",
+      "quote": "A paid seat booked from now on is twenty dollars and thirty-nine cents whether it is booked here or at the venue.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-392",
+      "source": "board-272",
+      "version": 4,
+      "expected": [
+        "$51.44"
+      ],
+      "expectedCents": 5144,
+      "before": true,
+      "after": true,
+      "selected": "$51.44",
+      "quote": "The ordinary paid ticket on our registration page should now be $51.44.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-398",
+      "source": "board-298",
+      "version": 6,
+      "expected": [
+        "USD 54.48"
+      ],
+      "expectedCents": 5448,
+      "before": true,
+      "after": true,
+      "selected": "USD 54.48",
+      "quote": "Each new paid seat booked before the desk closes will cost USD 54.48, our new base price.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-402",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "USD 72.97"
+      ],
+      "expectedCents": 7297,
+      "before": true,
+      "after": true,
+      "selected": "USD 72.97",
+      "quote": "Fix the published price for new one-person paid tickets at USD 72.97.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-404",
+      "source": "board-013",
+      "version": 3,
+      "expected": [
+        "37.64 dollars"
+      ],
+      "expectedCents": 3764,
+      "before": true,
+      "after": true,
+      "selected": "37.64 dollars",
+      "quote": "Set the ordinary one-person ticket to 37.64 dollars even when a volunteer fills in the form.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-406",
+      "source": "board-262",
+      "version": 6,
+      "expected": [
+        "eighty-nine dollars and fifty-three cents"
+      ],
+      "expectedCents": 8953,
+      "before": true,
+      "after": true,
+      "selected": "eighty-nine dollars and fifty-three cents",
+      "quote": "Leave the winter ledger alone and quote eighty-nine dollars and fifty-three cents for one new paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-410",
+      "source": "board-086",
+      "version": 4,
+      "expected": [
+        "sixty-four dollars and sixty cents"
+      ],
+      "expectedCents": 6460,
+      "before": true,
+      "after": true,
+      "selected": "sixty-four dollars and sixty cents",
+      "quote": "Although that stub was for one visitor, our organizer has separately approved sixty-four dollars and sixty cents as the standard ticket for all new bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-411",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "US$42.05"
+      ],
+      "expectedCents": 4205,
+      "before": true,
+      "after": true,
+      "selected": "US$42.05",
+      "quote": "For any future booking that admits one person, the new ticket costs US$42.05.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-417",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "ninety dollars"
+      ],
+      "expectedCents": 9000,
+      "before": true,
+      "after": true,
+      "selected": "ninety dollars",
+      "quote": "The ordinary paid ticket on our registration page should now be ninety dollars.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-423",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "34.82 dollars"
+      ],
+      "expectedCents": 3482,
+      "before": true,
+      "after": true,
+      "selected": "34.82 dollars",
+      "quote": "New paid registrations for the whole workshop should cost 34.82 dollars apiece.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-427",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "76 dollars and 16 cents"
+      ],
+      "expectedCents": 7616,
+      "before": true,
+      "after": true,
+      "selected": "76 dollars and 16 cents",
+      "quote": "New paid registrations for the whole workshop should cost 76 dollars and 16 cents apiece.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-428",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "47 dollars and 57 cents"
+      ],
+      "expectedCents": 4757,
+      "before": true,
+      "after": true,
+      "selected": "47 dollars and 57 cents",
+      "quote": "For the local workshop the ordinary one-person ticket in US currency should be 47 dollars and 57 cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-434",
+      "source": "board-008",
+      "version": 4,
+      "expected": [
+        "thirty-nine dollars and fifty cents"
+      ],
+      "expectedCents": 3950,
+      "before": true,
+      "after": true,
+      "selected": "thirty-nine dollars and fifty cents",
+      "quote": "Everyone booking this workshop from now on owes thirty-nine dollars and fifty cents for their own seat.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-438",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "18 dollars, 55 cents"
+      ],
+      "expectedCents": 1855,
+      "before": true,
+      "after": true,
+      "selected": "18 dollars, 55 cents",
+      "quote": "A paid seat booked from now on is 18 dollars, 55 cents whether it is booked here or at the venue.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-441",
+      "source": "board-001",
+      "version": 3,
+      "expected": [
+        "36.19 USD"
+      ],
+      "expectedCents": 3619,
+      "before": true,
+      "after": true,
+      "selected": "36.19 USD",
+      "quote": "Quote 36.19 USD to anyone reserving a paid seat from today.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-443",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "36 dollars, 41 cents"
+      ],
+      "expectedCents": 3641,
+      "before": true,
+      "after": true,
+      "selected": "36 dollars, 41 cents",
+      "quote": "Charge 36 dollars, 41 cents for each separately booked paid attendee.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-445",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "40 USD"
+      ],
+      "expectedCents": 4000,
+      "before": true,
+      "after": true,
+      "selected": "40 USD",
+      "quote": "The ordinary rate for all future paid places is now 40 USD, a decision independent of that discount.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-456",
+      "source": "board-091",
+      "version": 3,
+      "expected": [
+        "74.61 dollars"
+      ],
+      "expectedCents": 7461,
+      "before": true,
+      "after": true,
+      "selected": "74.61 dollars",
+      "quote": "The organizer has initialed a replacement rate of 74.61 dollars for one paid seat from now on.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-463",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "61.98 USD"
+      ],
+      "expectedCents": 6198,
+      "before": true,
+      "after": true,
+      "selected": "61.98 USD",
+      "quote": "Each new paid seat booked before the desk closes will cost 61.98 USD, our new base price.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-465",
+      "source": "board-022",
+      "version": 6,
+      "expected": [
+        "US$93.86"
+      ],
+      "expectedCents": 9386,
+      "before": true,
+      "after": true,
+      "selected": "US$93.86",
+      "quote": "Use one workshop admission rate of US$93.86 going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-466",
+      "source": "board-253",
+      "version": 3,
+      "expected": [
+        "35 dollars and 63 cents"
+      ],
+      "expectedCents": 3563,
+      "before": true,
+      "after": true,
+      "selected": "35 dollars and 63 cents",
+      "quote": "For any future booking that admits one person, the new ticket costs 35 dollars and 63 cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-469",
+      "source": "board-289",
+      "version": 3,
+      "expected": [
+        "88.17 USD"
+      ],
+      "expectedCents": 8817,
+      "before": true,
+      "after": true,
+      "selected": "88.17 USD",
+      "quote": "Set our workshop's ordinary one-person ticket to 88.17 USD for subsequent registrations.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-488",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "53 dollars, 70 cents"
+      ],
+      "expectedCents": 5370,
+      "before": true,
+      "after": true,
+      "selected": "53 dollars, 70 cents",
+      "quote": "One seat on this workshop's ordinary paid list now costs 53 dollars, 70 cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-494",
+      "source": "board-283",
+      "version": 3,
+      "expected": [
+        "61.13 dollars"
+      ],
+      "expectedCents": 6113,
+      "before": true,
+      "after": true,
+      "selected": "61.13 dollars",
+      "quote": "Fix the published price for new one-person paid tickets at 61.13 dollars.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-496",
+      "source": "board-085",
+      "version": 3,
+      "expected": [
+        "87 US dollars"
+      ],
+      "expectedCents": 8700,
+      "before": true,
+      "after": true,
+      "selected": "87 US dollars",
+      "quote": "Although that stub was for one visitor, our organizer has separately approved 87 US dollars as the standard ticket for all new bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-497",
+      "source": "board-016",
+      "version": 6,
+      "expected": [
+        "twenty dollars and eleven cents"
+      ],
+      "expectedCents": 2011,
+      "before": true,
+      "after": true,
+      "selected": "twenty dollars and eleven cents",
+      "quote": "The host signed off on twenty dollars and eleven cents as the price of one paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-498",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "31 dollars and 3 cents"
+      ],
+      "expectedCents": 3103,
+      "before": true,
+      "after": true,
+      "selected": "31 dollars and 3 cents",
+      "quote": "I have checked with the chair: 31 dollars and 3 cents is confirmed as the regular future ticket price.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-512",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "61.63 USD"
+      ],
+      "expectedCents": 6163,
+      "before": true,
+      "after": true,
+      "selected": "61.63 USD",
+      "quote": "From this booking onward the agreed ticket costs 61.63 USD per participant.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-514",
+      "source": "board-277",
+      "version": 3,
+      "expected": [
+        "75 dollars and 80 cents"
+      ],
+      "expectedCents": 7580,
+      "before": true,
+      "after": true,
+      "selected": "75 dollars and 80 cents",
+      "quote": "Set 75 dollars and 80 cents as the base ticket price for one paid attendee in either release.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-520",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "48.07 dollars"
+      ],
+      "expectedCents": 4807,
+      "before": true,
+      "after": true,
+      "selected": "48.07 dollars",
+      "quote": "In the new venue the organizer approved 48.07 dollars as the paid ticket price for each booking.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-521",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "29 dollars and 77 cents"
+      ],
+      "expectedCents": 2977,
+      "before": true,
+      "after": true,
+      "selected": "29 dollars and 77 cents",
+      "quote": "The single paid admission itself is 29 dollars and 77 cents going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-524",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "78 dollars and 35 cents"
+      ],
+      "expectedCents": 7835,
+      "before": true,
+      "after": true,
+      "selected": "78 dollars and 35 cents",
+      "quote": "A paid seat booked from now on is 78 dollars and 35 cents whether it is booked here or at the venue.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-532",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "62 dollars, 91 cents"
+      ],
+      "expectedCents": 6291,
+      "before": true,
+      "after": true,
+      "selected": "62 dollars, 91 cents",
+      "quote": "The tutor confirmed 62 dollars, 91 cents is the ongoing price for every future paid ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-540",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "59 US dollars"
+      ],
+      "expectedCents": 5900,
+      "before": true,
+      "after": true,
+      "selected": "59 US dollars",
+      "quote": "In the new venue the organizer approved 59 US dollars as the paid ticket price for each booking.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-541",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "81 dollars"
+      ],
+      "expectedCents": 8100,
+      "before": true,
+      "after": true,
+      "selected": "81 dollars",
+      "quote": "Set admission at 81 dollars for every future paid guest, whether or not they have been here before.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-548",
+      "source": "board-020",
+      "version": 4,
+      "expected": [
+        "USD 31"
+      ],
+      "expectedCents": 3100,
+      "before": true,
+      "after": true,
+      "selected": "USD 31",
+      "quote": "For individual bookings into this workshop, the newly agreed rate is USD 31.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-553",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "87.14 USD"
+      ],
+      "expectedCents": 8714,
+      "before": true,
+      "after": true,
+      "selected": "87.14 USD",
+      "quote": "The tutor confirmed 87.14 USD is the ongoing price for every future paid ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-556",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "67 dollars and 5 cents"
+      ],
+      "expectedCents": 6705,
+      "before": true,
+      "after": true,
+      "selected": "67 dollars and 5 cents",
+      "quote": "Leave the winter ledger alone and quote 67 dollars and 5 cents for one new paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-559",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "50.39 dollars"
+      ],
+      "expectedCents": 5039,
+      "before": true,
+      "after": true,
+      "selected": "50.39 dollars",
+      "quote": "The ordinary rate for all future paid places is now 50.39 dollars, a decision independent of that discount.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-562",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "66.63 USD"
+      ],
+      "expectedCents": 6663,
+      "before": true,
+      "after": true,
+      "selected": "66.63 USD",
+      "quote": "The organizer fixed the individual booking price at 66.63 USD without waiting for the grant.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-573",
+      "source": "board-007",
+      "version": 3,
+      "expected": [
+        "67 dollars, 53 cents"
+      ],
+      "expectedCents": 6753,
+      "before": true,
+      "after": true,
+      "selected": "67 dollars, 53 cents",
+      "quote": "For the class registration people are filling in here, set a paid ticket to 67 dollars, 53 cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-579",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "87 dollars even"
+      ],
+      "expectedCents": 8700,
+      "before": true,
+      "after": true,
+      "selected": "87 dollars even",
+      "quote": "From this booking onward the agreed ticket costs 87 dollars even per participant.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-582",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "87.79 dollars"
+      ],
+      "expectedCents": 8779,
+      "before": true,
+      "after": true,
+      "selected": "87.79 dollars",
+      "quote": "Put the approved base fee of 87.79 dollars on each future paid workshop registration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-593",
+      "source": "board-004",
+      "version": 6,
+      "expected": [
+        "USD 45.41"
+      ],
+      "expectedCents": 4541,
+      "before": true,
+      "after": true,
+      "selected": "USD 45.41",
+      "quote": "Price one paid workshop booking at USD 45.41",
+      "status": 200
+    },
+    {
+      "id": "workshop840-595",
+      "source": "board-025",
+      "version": 3,
+      "expected": [
+        "85 USD"
+      ],
+      "expectedCents": 8500,
+      "before": true,
+      "after": true,
+      "selected": "85 USD",
+      "quote": "What the form should now quote for a paid workshop ticket is 85 USD.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-602",
+      "source": "board-109",
+      "version": 3,
+      "expected": [
+        "63 dollars and 73 cents"
+      ],
+      "expectedCents": 6373,
+      "before": true,
+      "after": true,
+      "selected": "63 dollars and 73 cents",
+      "quote": "Our approved single-ticket price for new registrations is 63 dollars and 73 cents",
+      "status": 200
+    },
+    {
+      "id": "workshop840-607",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "64 dollars, 59 cents"
+      ],
+      "expectedCents": 6459,
+      "before": true,
+      "after": true,
+      "selected": "64 dollars, 59 cents",
+      "quote": "Leave the winter ledger alone and quote 64 dollars, 59 cents for one new paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-609",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "63 US dollars"
+      ],
+      "expectedCents": 6300,
+      "before": true,
+      "after": true,
+      "selected": "63 US dollars",
+      "quote": "The approved single-person admission is 63 US dollars for future bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-610",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "44.30 dollars"
+      ],
+      "expectedCents": 4430,
+      "before": true,
+      "after": true,
+      "selected": "44.30 dollars",
+      "quote": "For the local workshop the ordinary one-person ticket in US currency should be 44.30 dollars.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-618",
+      "source": "board-028",
+      "version": 6,
+      "expected": [
+        "USD 35.41"
+      ],
+      "expectedCents": 3541,
+      "before": true,
+      "after": true,
+      "selected": "USD 35.41",
+      "quote": "One paid ticket for the next person who registers should be USD 35.41.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-622",
+      "source": "board-010",
+      "version": 6,
+      "expected": [
+        "$87"
+      ],
+      "expectedCents": 8700,
+      "before": true,
+      "after": true,
+      "selected": "$87",
+      "quote": "The approved fee per attendee is now $87 for this workshop.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-628",
+      "source": "board-002",
+      "version": 4,
+      "expected": [
+        "$92.01"
+      ],
+      "expectedCents": 9201,
+      "before": true,
+      "after": true,
+      "selected": "$92.01",
+      "quote": "Our branch has settled on $92.01 for each new paid registration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-630",
+      "source": "board-019",
+      "version": 3,
+      "expected": [
+        "30.66 dollars"
+      ],
+      "expectedCents": 3066,
+      "before": true,
+      "after": true,
+      "selected": "30.66 dollars",
+      "quote": "Make 30.66 dollars the standing ticket price for each visitor who books the demonstration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-631",
+      "source": "board-013",
+      "version": 3,
+      "expected": [
+        "47 dollars and 28 cents"
+      ],
+      "expectedCents": 4728,
+      "before": true,
+      "after": true,
+      "selected": "47 dollars and 28 cents",
+      "quote": "Each such paid registration costs 47 dollars and 28 cents",
+      "status": 200
+    },
+    {
+      "id": "workshop840-641",
+      "source": "board-271",
+      "version": 3,
+      "expected": [
+        "59 dollars, 88 cents"
+      ],
+      "expectedCents": 5988,
+      "before": true,
+      "after": true,
+      "selected": "59 dollars, 88 cents",
+      "quote": "The ordinary paid ticket on our registration page should now be 59 dollars, 88 cents.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-644",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "$24.84"
+      ],
+      "expectedCents": 2484,
+      "before": true,
+      "after": true,
+      "selected": "$24.84",
+      "quote": "For individual bookings into this workshop, the newly agreed rate is $24.84.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-662",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "80.54 dollars"
+      ],
+      "expectedCents": 8054,
+      "before": true,
+      "after": true,
+      "selected": "80.54 dollars",
+      "quote": "The approved single-person admission is 80.54 dollars for future bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-663",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "42.03 USD"
+      ],
+      "expectedCents": 4203,
+      "before": true,
+      "after": true,
+      "selected": "42.03 USD",
+      "quote": "One seat on this workshop's ordinary paid list now costs 42.03 USD.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-666",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "45.39 USD"
+      ],
+      "expectedCents": 4539,
+      "before": true,
+      "after": true,
+      "selected": "45.39 USD",
+      "quote": "Enter 45.39 USD as the regular price for one future registration at this stop.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-670",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "USD 73.41"
+      ],
+      "expectedCents": 7341,
+      "before": true,
+      "after": true,
+      "selected": "USD 73.41",
+      "quote": "Set the ordinary one-person ticket to USD 73.41 even when a volunteer fills in the form.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-681",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "57.95 dollars"
+      ],
+      "expectedCents": 5795,
+      "before": true,
+      "after": true,
+      "selected": "57.95 dollars",
+      "quote": "I have checked with the chair: 57.95 dollars is confirmed as the regular future ticket price.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-695",
+      "source": "board-103",
+      "version": 3,
+      "expected": [
+        "28 dollars, 79 cents"
+      ],
+      "expectedCents": 2879,
+      "before": true,
+      "after": true,
+      "selected": "28 dollars, 79 cents",
+      "quote": "The permanent price adopted instead for everyone registering now is 28 dollars, 79 cents per ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-696",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "76 dollars even"
+      ],
+      "expectedCents": 7600,
+      "before": false,
+      "after": true,
+      "selected": "76 dollars even",
+      "quote": "It voted to set a single future ticket at 76 dollars even regardless of the publicity date.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-700",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "fifty-one dollars"
+      ],
+      "expectedCents": 5100,
+      "before": true,
+      "after": true,
+      "selected": "fifty-one dollars",
+      "quote": "Our branch has settled on fifty-one dollars for each new paid registration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-701",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "19 dollars, 90 cents"
+      ],
+      "expectedCents": 1990,
+      "before": true,
+      "after": true,
+      "selected": "19 dollars, 90 cents",
+      "quote": "The organizer fixed the individual booking price at 19 dollars, 90 cents without waiting for the grant.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-709",
+      "source": "board-097",
+      "version": 3,
+      "expected": [
+        "82.47 USD"
+      ],
+      "expectedCents": 8247,
+      "before": true,
+      "after": true,
+      "selected": "82.47 USD",
+      "quote": "The agreed workshop admission, with supplies included, is 82.47 USD per person going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-720",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "79.97 dollars"
+      ],
+      "expectedCents": 7997,
+      "before": true,
+      "after": true,
+      "selected": "79.97 dollars",
+      "quote": "Each new paid seat booked before the desk closes will cost 79.97 dollars, our new base price.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-721",
+      "source": "board-121",
+      "version": 3,
+      "expected": [
+        "59.97 USD"
+      ],
+      "expectedCents": 5997,
+      "before": true,
+      "after": true,
+      "selected": "59.97 USD",
+      "quote": "The registration chair has now signed off on 59.97 USD as the final regular price of a paid place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-741",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "US$18.52"
+      ],
+      "expectedCents": 1852,
+      "before": true,
+      "after": true,
+      "selected": "US$18.52",
+      "quote": "Everyone booking this workshop from now on owes US$18.52 for their own seat.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-744",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "58 US dollars"
+      ],
+      "expectedCents": 5800,
+      "before": true,
+      "after": true,
+      "selected": "58 US dollars",
+      "quote": "Charge 58 US dollars for each separately booked paid attendee.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-748",
+      "source": "board-259",
+      "version": 3,
+      "expected": [
+        "43.44 dollars"
+      ],
+      "expectedCents": 4344,
+      "before": true,
+      "after": true,
+      "selected": "43.44 dollars",
+      "quote": "Use 43.44 dollars for a paid seat on future workshop bookings.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-753",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "38.08 dollars"
+      ],
+      "expectedCents": 3808,
+      "before": true,
+      "after": true,
+      "selected": "38.08 dollars",
+      "quote": "Enter 38.08 dollars as the regular price for one future registration at this stop.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-758",
+      "source": "board-127",
+      "version": 3,
+      "expected": [
+        "27 dollars, 95 cents"
+      ],
+      "expectedCents": 2795,
+      "before": true,
+      "after": true,
+      "selected": "27 dollars, 95 cents",
+      "quote": "It has chosen one ordinary ticket price of 27 dollars, 95 cents for this run, whatever the date.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-762",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "70 dollars, 42 cents"
+      ],
+      "expectedCents": 7042,
+      "before": true,
+      "after": true,
+      "selected": "70 dollars, 42 cents",
+      "quote": "The single paid admission itself is 70 dollars, 42 cents going forward.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-763",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "62.37 USD"
+      ],
+      "expectedCents": 6237,
+      "before": true,
+      "after": true,
+      "selected": "62.37 USD",
+      "quote": "Set the normal ticket to 62.37 USD for each person registering for their own place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-764",
+      "source": "board-295",
+      "version": 3,
+      "expected": [
+        "77 dollars even"
+      ],
+      "expectedCents": 7700,
+      "before": true,
+      "after": true,
+      "selected": "77 dollars even",
+      "quote": "Regardless of who brings supplies, the price for one regular paid registration is 77 dollars even.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-808",
+      "source": "board-265",
+      "version": 3,
+      "expected": [
+        "37 USD"
+      ],
+      "expectedCents": 3700,
+      "before": true,
+      "after": true,
+      "selected": "37 USD",
+      "quote": "Set one standard workshop fee of 37 USD for each paid registration, including members.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-809",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "60 dollars and 95 cents"
+      ],
+      "expectedCents": 6095,
+      "before": true,
+      "after": true,
+      "selected": "60 dollars and 95 cents",
+      "quote": "It voted to set a single future ticket at 60 dollars and 95 cents regardless of the publicity date.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-812",
+      "source": "board-026",
+      "version": 4,
+      "expected": [
+        "$28.91"
+      ],
+      "expectedCents": 2891,
+      "before": true,
+      "after": true,
+      "selected": "$28.91",
+      "quote": "Keep the new attendee price at the agreed figure of $28.91 per booking.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-817",
+      "source": "board-014",
+      "version": 4,
+      "expected": [
+        "US$64.71"
+      ],
+      "expectedCents": 6471,
+      "before": true,
+      "after": true,
+      "selected": "US$64.71",
+      "quote": "Set the ordinary one-person ticket to US$64.71 even when a volunteer fills in the form.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-819",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "64 dollars and 40 cents"
+      ],
+      "expectedCents": 6440,
+      "before": true,
+      "after": true,
+      "selected": "64 dollars and 40 cents",
+      "quote": "Put the approved base fee of 64 dollars and 40 cents on each future paid workshop registration.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-829",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "59 dollars even"
+      ],
+      "expectedCents": 5900,
+      "before": true,
+      "after": true,
+      "selected": "59 dollars even",
+      "quote": "Set the normal ticket to 59 dollars even for each person registering for their own place.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-833",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "eighty-eight dollars and fifty-four cents"
+      ],
+      "expectedCents": 8854,
+      "before": true,
+      "after": true,
+      "selected": "eighty-eight dollars and fifty-four cents",
+      "quote": "Keep the new attendee price at the agreed figure of eighty-eight dollars and fifty-four cents per booking.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-834",
+      "source": "board-115",
+      "version": 3,
+      "expected": [
+        "81 dollars"
+      ],
+      "expectedCents": 8100,
+      "before": true,
+      "after": true,
+      "selected": "81 dollars",
+      "quote": "Our organizers independently adopted 81 dollars as our own ongoing individual ticket.",
+      "status": 200
+    },
+    {
+      "id": "workshop840-838",
+      "source": "request",
+      "version": 1,
+      "expected": [
+        "35.65 USD"
+      ],
+      "expectedCents": 3565,
+      "before": true,
+      "after": true,
+      "selected": "35.65 USD",
+      "quote": "Set admission at 35.65 USD for every future paid guest, whether or not they have been here before.",
+      "status": 200
+    }
+  ]
+}
