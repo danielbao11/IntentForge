@@ -69,7 +69,7 @@ npm run test:demo
 
 To propose your own number, select **Propose change**, then **Choose a field** and **Planned cost**. In a new workshop, enter $683.42 and a reason. The estimate leaves $116.58 to spare if every place fills. The organizer can review the draft while the accepted cost stays at $650.
 
-To try independent sessions, use **Share room** and open an editor invitation in a second browser profile. To try a compatible change, propose an optional experience-level dropdown, accept it, and submit an answer. Older registrations keep their original quotes and answers. The 93-second film was captured on v1.1.2 and is mirrored unchanged in v1.1.4. [Download the demo MP4](https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4) · [English captions](../docs/design/review/video/workshop.vtt) · [Current walkthrough screenshots](design/review/decision-sheet/README.md)
+To try independent sessions, use **Share room** and open an editor invitation in a second browser profile. To try a compatible change, propose an optional experience-level dropdown, accept it, and submit an answer. Older registrations keep their original quotes and answers. The narrated film shows the current guide and the new booking beside its predecessor. The earlier v1.1.2 recording shows the workspace discussion in more detail. [Watch the 63-second film](https://intentforge.danielb292749.workers.dev/demo.html) · [English captions](demo/intentforge-review.en.vtt) · [Earlier workspace film](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Current walkthrough screenshots](design/review/decision-sheet/README.md)
 
 ## Operating limits and prior work
 

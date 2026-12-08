@@ -124,7 +124,8 @@ function WorkshopExample() {
         </div>
       </div>
       <p className="sheet-note">
-        Prepared example. All figures assume every place fills.
+        Prepared example. All figures assume every place fills.{" "}
+        <a href="/demo.html">Watch the 63-second film</a>
       </p>
     </figure>
   );

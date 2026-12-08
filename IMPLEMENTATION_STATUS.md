@@ -2,6 +2,10 @@
 
 The [README](README.md) opens with the working example. The [engineering notes](docs/ENGINEERING_NOTES.md) lead from the offline replay to the room transaction and browser tests. The [evaluation](eval/RELEASE.md) presents the deterministic comparison and stale approvals before the language studies.
 
+## Demonstration film
+
+The narrated 63-second film follows the guided example from two prepared requests through a $50 shortfall, the organizer’s approval and a new $27 booking. The room retains its earlier free booking. The film uses the workshop UI from revision `1206c8f` and a disposable local SQLite room. Its stock English voice was generated locally with Kokoro. [Watch with captions or read the transcript](https://intentforge.danielb292749.workers.dev/demo.html) · [Narration model and license](https://huggingface.co/hexgrad/Kokoro-82M)
+
 ## Visual review of the decision workflow
 
 The opening now links the two proposed edits to the combined outcome. The guide lets a reviewer trace each forecast to an attributed request, inspect the calculation, choose a resolution and compare the approval with the working form. [Rendered screens, before-and-after observations and checks](docs/design/review/decision-sheet/)
@@ -150,7 +154,7 @@ The signed-out review found that the hosted film restarted when a visitor sought
 
 The reviewed workshop was deployed to the existing Workers Free service on December 5. An existing room kept its original $25 registration through the rollout. [Deployment record](docs/HOSTED_VERIFICATION.md#reviewed-workshop-release-110)
 
-The working form, request rail, consequence witness and recovery dialogs now share the actual proposal fields and quoted amounts. The reviewed build passed 94 engine and service tests and 29 Chromium workflows locally. Four viewport sizes, both main workflows, real stale registrations and synthetic provider failures were checked. The 93-second recording uses the reviewed frontend and a disposable SQLite room. [Watch the release walkthrough](https://intentforge.danielb292749.workers.dev/demo.html) · [Screenshots, measurements and reproduction](docs/design/review/README.md)
+The working form, request rail, consequence witness and recovery dialogs now share the actual proposal fields and quoted amounts. The reviewed build passed 94 engine and service tests and 29 Chromium workflows locally. Four viewport sizes, both main workflows, real stale registrations and synthetic provider failures were checked. The 93-second recording uses the reviewed frontend and a disposable SQLite room. [Watch the release walkthrough](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Screenshots, measurements and reproduction](docs/design/review/README.md)
 
 ## Engineering reviews included in 1.1.0
 

@@ -22,11 +22,8 @@ export default defineConfig({
       apply: "serve",
       transformIndexHtml(html, context) {
         if (context.path === "/demo.html") {
-          const review = normalizePath(resolve("docs/design/review"));
-          return html.replaceAll(
-            "../docs/design/review/",
-            "/@fs/" + review + "/",
-          );
+          const docs = normalizePath(resolve("docs"));
+          return html.replaceAll("../docs/", "/@fs/" + docs + "/");
         }
       },
     },

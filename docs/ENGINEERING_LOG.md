@@ -1,5 +1,9 @@
 # Engineering log
 
+## December 8 · Film the decision and its effect
+
+The earlier walkthrough opened on the registration form and reached the combined shortfall at 32 seconds. The new film starts with the team's problem and reveals the shortfall at 22.8 seconds. The organizer then approves the $27 ticket in the working room. A phone-size review led to a tighter final shot so viewers can read the new and earlier quotes side by side. The demo page offers English captions, the transcript and a captioned download. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Player regression](../scripts/check-demo.mjs)
+
 ## December 8 · Follow a proposed change through the figures
 
 A phone render exposed a CSS rule that displayed both source rows while their controls reported them closed. The regression now verifies the closed rows, the exact active proposal and its pinned source text, and the highlighted financial cells after opening and closing the disclosure. The old header also extended to 565 pixels in a 390-pixel viewport with doubled text. Its navigation now wraps according to the available space. [Renders and interaction checks](design/review/decision-sheet/)

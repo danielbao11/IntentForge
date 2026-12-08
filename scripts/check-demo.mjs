@@ -1,43 +1,70 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { basename, extname, join } from "node:path";
 import { chromium } from "playwright";
 
-// Run from the repository root after npm run build. Use Chrome's H.264 decoder.
-const { version } = JSON.parse(await readFile("package.json", "utf8"));
-const tag = `v${version}`;
-const repository = "https://github.com/danielbao11/IntentForge";
+const repo = "https://github.com/danielbao11/IntentForge";
+const fallback =
+  "https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-review.mp4";
 const policy = (await readFile("dist/_headers", "utf8")).match(
   /Content-Security-Policy: (.+)/,
 )[1];
+const standalone = await readFile("docs/demo/intentforge-review.mp4");
+const captions = await readFile("docs/demo/intentforge-review.en.vtt", "utf8");
+const digest = (data) => createHash("sha256").update(data).digest("hex");
 const mime = {
   ".html": "text/html",
   ".js": "text/javascript",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
   ".css": "text/css",
   ".woff2": "font/woff2",
   ".mp4": "video/mp4",
   ".vtt": "text/vtt",
 };
-let downloads = 0;
 let failVideo = false;
+let serveRanges = false;
+let archiveDownloads = 0;
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url, "http://localhost");
-  const file = ["/demo.html", "/guided.html"].includes(url.pathname)
-    ? join("dist", basename(url.pathname))
-    : join("dist/assets", basename(url.pathname));
+  const path = new URL(req.url, "http://localhost").pathname;
+  const file = path.startsWith("/assets/")
+    ? join("dist/assets", basename(path))
+    : join("dist", basename(path));
   try {
     const bytes = await readFile(file);
     if (extname(file) === ".mp4") {
-      downloads++;
+      if (basename(file).startsWith("IntentForge-workshop")) archiveDownloads++;
       if (failVideo) {
         res.writeHead(503);
         return res.end();
       }
     }
-    // This host deliberately ignores Range, as observed on the public endpoint.
+    const range =
+      serveRanges &&
+      extname(file) === ".mp4" &&
+      /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+    if (range) {
+      const start = Number(range[1]);
+      const end = Math.min(
+        range[2] ? Number(range[2]) : bytes.length - 1,
+        bytes.length - 1,
+      );
+      if (start > end) {
+        res.writeHead(416, { "Content-Range": "bytes */" + bytes.length });
+        return res.end();
+      }
+      res.writeHead(206, {
+        "Content-Type": "video/mp4",
+        "Accept-Ranges": "bytes",
+        "Content-Range": `bytes ${start}-${end}/${bytes.length}`,
+        "Content-Length": end - start + 1,
+      });
+      return res.end(bytes.subarray(start, end + 1));
+    }
+    // Some static hosts return the whole MP4 even when the browser asks for a range.
     res.writeHead(200, {
       "Content-Type": mime[extname(file)],
       "Content-Length": bytes.length,
@@ -56,135 +83,261 @@ let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" });
   for (const width of [1440, 390]) {
+    serveRanges = width === 390;
     const context = await browser.newContext({
       viewport: { width, height: 844 },
+      hasTouch: width === 390,
     });
     const page = await context.newPage();
-    const count = downloads;
-    const allowDownload = Promise.withResolvers();
-    await page.route("**/*.mp4", async (route) => {
-      await allowDownload.promise;
-      await route.continue();
-    });
+    page.setDefaultTimeout(12000);
+    const priorArchives = archiveDownloads;
     await page.goto(url);
-    page.setDefaultTimeout(8000);
-    const primary = page.getByRole("link", {
-      name: "Try the interactive demo",
-    });
-    assert.equal(await primary.getAttribute("href"), "/tour");
-    const actionBox = await primary.boundingBox();
+    const tour = page.getByRole("link", { name: "Try the interactive demo" });
+    assert.equal(await tour.getAttribute("href"), "/tour");
+    const film = page.locator("#product-film");
+    const bounds = await film.boundingBox();
     assert.ok(
-      actionBox && actionBox.y + actionBox.height <= 844,
-      "The tour action is visible before scrolling",
-    );
-    const summary = page.locator("#recording > summary");
-    assert.equal(await page.locator("video").isVisible(), false);
-    assert.equal(
-      downloads,
-      count,
-      "Opening the tour invitation does not download a film",
-    );
-    await summary.focus();
-    await page.keyboard.press("Enter");
-    await page
-      .getByRole("status")
-      .filter({ hasText: "Loading the recording" })
-      .waitFor();
-    allowDownload.resolve();
-    await page.waitForFunction(
-      () => document.querySelector("video").duration === 93,
+      bounds && bounds.y < 430 && bounds.width > Math.min(width * 0.6, 700),
+      "The film is prominent in the initial viewport",
     );
     assert.equal(
-      await page.getByRole("status").innerText(),
-      "English captions available",
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
     );
-    const video = page.locator("video");
-    await video.focus();
-    await page.keyboard.press("Space");
+    assert.equal(await page.locator("#recording").getAttribute("open"), null);
+    assert.equal(
+      archiveDownloads,
+      priorArchives,
+      "The archival MP4 remains on demand",
+    );
+    await page.waitForFunction(() => {
+      const el = document.querySelector("#product-film");
+      return (
+        el.duration >= 60 &&
+        el.duration <= 75 &&
+        el.textTracks[0].cues?.length >= 8
+      );
+    });
+    const mediaSource = await film.evaluate((el) => el.currentSrc);
+    assert.equal(
+      new URL(mediaSource).protocol,
+      serveRanges ? "http:" : "blob:",
+    );
+    assert.equal(await film.evaluate((el) => el.textTracks[0].mode), "showing");
+    assert.equal(await film.evaluate((el) => el.textTracks[0].language), "en");
+    const trackUrl = await page.locator("#narration").evaluate((el) => el.src);
+    const cueResponse = await context.request.get(trackUrl);
+    assert.equal(cueResponse.ok(), true);
+    assert.equal(await cueResponse.text(), captions);
+
+    // Measure decoded speech during playback, separately from track metadata.
+    await film.evaluate((el) => {
+      const context = new AudioContext();
+      const analyser = context.createAnalyser();
+      context.createMediaElementSource(el).connect(analyser);
+      analyser.connect(context.destination);
+      el.addEventListener("play", () => void context.resume(), { once: true });
+      const samples = new Float32Array(analyser.fftSize);
+      window.detectFilmAudio = () => {
+        analyser.getFloatTimeDomainData(samples);
+        return samples.some((sample) => Math.abs(sample) > 0.005);
+      };
+    });
+    const play = page.getByRole("button", { name: "Play film" });
+    assert.ok(
+      await play.isVisible(),
+      "The stopped film has an explicit play action",
+    );
+    if (width === 390) await play.tap();
+    else {
+      await play.focus();
+      await page.keyboard.press("Enter");
+    }
+    assert.equal(await film.evaluate((el) => el.controls), true);
+    assert.equal(await play.isVisible(), false);
     await page.waitForFunction(
-      () => document.querySelector("video").currentTime > 0,
+      () =>
+        document.querySelector("#product-film").currentTime > 0 &&
+        window.detectFilmAudio(),
     );
-    await video.evaluate((el) => {
-      el.pause();
+    await film.evaluate((el) => el.pause());
+    const cues = await film.evaluate((el) =>
+      Array.from(el.textTracks[0].cues, (c) => ({
+        start: c.startTime,
+        end: c.endTime,
+        text: c.text,
+      })),
+    );
+    const duration = await film.evaluate((el) => el.duration);
+    assert.ok(
+      cues[0].start < 3 &&
+        cues.at(-1).end <= duration + 0.15 &&
+        cues.at(-1).end > duration - 12,
+      "Narration captions span the film",
+    );
+    for (const index of [
+      0,
+      Math.floor(cues.length / 3),
+      Math.floor((2 * cues.length) / 3),
+      cues.length - 1,
+    ]) {
+      const cue = cues[index];
+      const seconds = (cue.start + cue.end) / 2;
+      await film.evaluate((el, t) => {
+        el.currentTime = t;
+      }, seconds);
+      await page.waitForFunction(
+        ({ seconds, text }) => {
+          const el = document.querySelector("#product-film");
+          return (
+            !el.seeking &&
+            Math.abs(el.currentTime - seconds) < 0.12 &&
+            document.querySelector("#inline-caption").textContent === text &&
+            Array.from(el.textTracks[0].activeCues || []).some(
+              (c) => c.text === text,
+            )
+          );
+        },
+        { seconds, text: cue.text },
+      );
+    }
+    const pictureBounds = await film.boundingBox();
+    const captionBounds = await page.locator("#inline-caption").boundingBox();
+    assert.ok(
+      captionBounds.y >= pictureBounds.y + pictureBounds.height - 1,
+      "Inline captions stay out of the recorded application and its controls",
+    );
+    await film.evaluate((el) => {
+      el.textTracks[0].mode = "disabled";
+    });
+    await page.waitForFunction(
+      () => !document.querySelector("#inline-caption").textContent,
+    );
+    await page.locator("#transcript > summary").click();
+    const expectedTranscript = cues
+      .map((c) => c.text.replace(/<[^>]+>/g, ""))
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#transcript-text").textContent.trim().length >
+        0,
+    );
+    assert.equal(
+      (await page.locator("#transcript-text").innerText())
+        .replace(/\s+/g, " ")
+        .trim(),
+      expectedTranscript,
+    );
+    assert.notEqual(
+      await film.evaluate((el) => el.textTracks[0].mode),
+      "showing",
+      "Reading the transcript respects the viewer's closed-caption preference",
+    );
+    const signedDownload = await page
+      .locator("#film-download")
+      .getAttribute("href");
+    const separateCopy = await context.request.get(
+      new URL(signedDownload, url).href,
+    );
+    assert.ok(separateCopy.ok());
+    assert.equal(
+      digest(await separateCopy.body()),
+      digest(standalone),
+      "The download is the standalone captioned film",
+    );
+    assert.equal(
+      await page
+        .getByRole("link", { name: "How it works" })
+        .getAttribute("href"),
+      repo + "#how-it-works",
+    );
+    assert.equal(
+      await page
+        .getByRole("link", { name: "Read the evaluation" })
+        .getAttribute("href"),
+      "/evaluation.pdf",
+    );
+    await page.goto(url + "#recording");
+    const archive = page.locator("#archive-film");
+    await page.waitForFunction(
+      () => document.querySelector("#archive-film").duration === 93,
+    );
+    assert.ok(
+      await archive.isVisible(),
+      "The historical link opens the archived player",
+    );
+    await archive.evaluate((el) => {
       el.textTracks[0].mode = "hidden";
     });
     await page.waitForFunction(
-      () => document.querySelector("video").textTracks[0].cues?.length === 15,
+      () =>
+        document.querySelector("#archive-film").textTracks[0].cues?.length ===
+        15,
     );
-    for (const [seconds, phrase] of [
+    for (const [t, phrase] of [
       [34, "$700"],
       [48, "reduce the expense"],
       [86, "Field lineage"],
       [91, "npm run replay"],
     ]) {
-      await video.evaluate((el, time) => {
-        el.currentTime = time;
-      }, seconds);
+      await archive.evaluate((el, t) => {
+        el.currentTime = t;
+      }, t);
       await page.waitForFunction(
-        ({ seconds, phrase }) => {
-          const film = document.querySelector("video");
+        ({ t, phrase }) => {
+          const el = document.querySelector("#archive-film");
           return (
-            !film.seeking &&
-            film.currentTime === seconds &&
-            film.textTracks[0].activeCues?.[0]?.text.includes(phrase)
+            !el.seeking &&
+            el.currentTime === t &&
+            el.textTracks[0].activeCues?.[0]?.text.includes(phrase)
           );
         },
-        { seconds, phrase },
+        { t, phrase },
       );
     }
-    assert.equal(downloads - count, 1, "One full MP4 download per visit");
-    assert.equal(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-      width,
-    );
+    const summary = page.locator("#recording > summary");
     await summary.click();
-    assert.equal(await page.locator("video").isVisible(), false);
     await summary.click();
     assert.equal(
-      downloads - count,
+      archiveDownloads - priorArchives,
       1,
-      "Reopening the recording reuses the loaded film",
+      "Archive reopening reuses the same download",
     );
-    const bookings = page.getByRole("link", {
-      name: "Calculate the effect of earlier $25 bookings",
-    });
-    const experiment = page.getByRole("link", {
-      name: "Read the engineering experiment results",
-    });
-    await bookings.focus();
-    await page.keyboard.press("Tab");
-    assert.ok(
-      await experiment.evaluate((link) => link === document.activeElement),
-    );
-    assert.equal(
-      await experiment.getAttribute("href"),
-      `${repository}/blob/${tag}/eval/RELEASE.md`,
-    );
-    await page.keyboard.press("Shift+Tab");
-    await page.keyboard.press("Enter");
+    await page
+      .getByRole("link", {
+        name: "Calculate the effect of earlier $25 bookings",
+      })
+      .click();
     await page.getByLabel("Preview a replacement price").check();
     await page.getByLabel("Paid places already booked at $25").fill("4");
     assert.equal(await page.locator(".verdict strong").innerText(), "$2 short");
     await context.close();
   }
   failVideo = true;
-  for (const width of [1440, 390]) {
-    const page = await browser.newPage({ viewport: { width, height: 844 } });
-    await page.goto(url + "#recording");
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(url + "#earlier-workspace");
+  await page
+    .locator("#film-status")
+    .getByText(/GitHub copy/)
+    .waitFor();
+  assert.equal(
+    await page.locator("#film-download").getAttribute("href"),
+    fallback,
+  );
+  await page
+    .locator("#archive-status")
+    .getByText(/release copy/)
+    .waitFor();
+  assert.equal(
     await page
-      .getByRole("status")
-      .filter({ hasText: "Playback is unavailable here. Use Download MP4" })
-      .waitFor();
-    const download = page.getByRole("link", { name: "Download MP4" });
-    assert.ok(await download.isVisible());
-    assert.equal(
-      await download.getAttribute("href"),
-      `${repository}/releases/download/${tag}/IntentForge-workshop-${tag}.mp4`,
-    );
-    await page.close();
-  }
+      .getByRole("link", { name: "Download earlier MP4" })
+      .getAttribute("href"),
+    repo + "/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4",
+  );
   console.log(
-    "Tour entry, deferred playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",
+    "Primary speech, caption toggle and full transcript, four synchronized seeks, standalone download, archived playback and source links passed at 1440px and 390px. Both download fallbacks remained available after a 503.",
   );
 } finally {
   await browser?.close();
