@@ -25,7 +25,7 @@ export async function eraseExpiredRegistration(tab, base, ok, cause) {
     return route.continue();
   });
   await tab.route("**/register", (route) => route.abort("connectionreset"));
-  await tab.goto(base);
+  await tab.goto(base + "/workspace");
   await tab.getByLabel("Attendee name").fill(firstName);
   await tab.getByRole("button", { name: "Reserve place", exact: true }).click();
   await tab
@@ -81,7 +81,7 @@ export async function eraseExpiredRegistration(tab, base, ok, cause) {
 }
 
 export async function acknowledgedRegistration(tab, base, ok) {
-  await tab.goto(base);
+  await tab.goto(base + "/workspace");
   const field = tab.getByLabel("Attendee name");
   await field.waitFor();
   let acknowledgements = 0;
@@ -303,7 +303,7 @@ export async function idleHostedRecovery(tab, base, ok) {
     });
   });
   const initial = tab.waitForResponse((r) => r.url().includes("/events?"));
-  await tab.goto(base);
+  await tab.goto(base + "/workspace");
   await initial;
   const maya = tab.locator("article.request").filter({ hasText: "Maya" });
   await maya.getByText("interpreting", { exact: true }).waitFor();

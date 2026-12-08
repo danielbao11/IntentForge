@@ -1,17 +1,22 @@
 const player = document.querySelector<HTMLVideoElement>("video")!;
 const status = document.querySelector<HTMLElement>("#film-status")!;
+const recording = document.querySelector<HTMLDetailsElement>("#recording")!;
 const asset = new URL(
   "../../docs/design/review/video/IntentForge-workshop.mp4",
   import.meta.url,
 );
+let requested = false;
 
 async function prepareWalkthrough() {
-  status.textContent = "Loading the walkthrough…";
+  status.textContent = "Loading the earlier recording…";
+  player.poster = new URL(
+    "../../docs/design/review/workflows/witness-1440x900.png",
+    import.meta.url,
+  ).href;
   const response = await fetch(asset);
-  if (!response.ok) throw Error("Walkthrough download failed.");
+  if (!response.ok) throw Error("Recording download failed.");
 
-  // The static host can return the whole film to a byte-range request.
-  // A local media URL lets native controls seek within this single download.
+  // A local media URL keeps native seeking usable even when the host ignores Range.
   const source = URL.createObjectURL(await response.blob());
   player.src = source;
   window.addEventListener("pagehide", (event) => {
@@ -20,10 +25,25 @@ async function prepareWalkthrough() {
 }
 
 function showPlaybackError() {
-  status.textContent = "The walkthrough could not play. Use Download MP4.";
+  status.textContent = "The recording could not play. Use Download MP4.";
+}
+function updateRecording() {
+  if (!recording.open) {
+    player.pause();
+    return;
+  }
+  if (requested) return;
+  requested = true;
+  void prepareWalkthrough().catch(showPlaybackError);
+}
+function openLinkedRecording() {
+  if (location.hash === "#recording") recording.open = true;
 }
 player.addEventListener("loadedmetadata", () => {
   status.textContent = "1 min 33 sec · Captioned · Recorded in v1.1.2";
 });
 player.addEventListener("error", showPlaybackError);
-void prepareWalkthrough().catch(showPlaybackError);
+recording.addEventListener("toggle", updateRecording);
+window.addEventListener("hashchange", openLinkedRecording);
+openLinkedRecording();
+updateRecording();

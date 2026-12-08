@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { GuidedTour } from "./GuidedTour";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
@@ -302,7 +302,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       </a>
       <header className="top">
         <div className="brand-row">
-          <Brand />
+          <a className="workspace-home" href="/" aria-label="IntentForge home">
+            <Brand />
+          </a>
           <h1>Workshop planning</h1>
         </div>
         <div className="top-actions">
@@ -867,7 +869,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 {new Date(room.expiresAt).toLocaleString()}.
               </p>
               <a className="link" href="/guided.html">
-                Open the static guided example
+                Explore the numbers offline
               </a>
               <hr />
               <p>
@@ -885,8 +887,23 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     </>
   );
 }
-function App() {
-  const state = useRoom();
+export default function RoomApp({
+  tour,
+  continueTour,
+}: {
+  tour: boolean;
+  continueTour: boolean;
+}) {
+  const state = useRoom(tour || continueTour ? "tour" : undefined);
+  if (state.room && tour)
+    return (
+      <GuidedTour
+        key={state.room.roomId}
+        {...state}
+        room={state.room}
+        workspaceHref="/workspace?from=tour"
+      />
+    );
   return state.room ? (
     <Workspace
       key={state.room.roomId + "-" + state.room.actor.id}
@@ -896,7 +913,13 @@ function App() {
   ) : (
     <main className="startup">
       <Brand />
-      <h1>{state.issue ? "Workshop unavailable" : "Opening workshop…"}</h1>
+      <h1>
+        {state.issue
+          ? "Workshop unavailable"
+          : tour
+            ? "Opening your example…"
+            : "Opening workshop…"}
+      </h1>
       {state.issue && (
         <>
           <Notice bad>{state.issue.message}</Notice>
@@ -918,11 +941,10 @@ function App() {
             Open new workshop
           </button>
           <a href="/guided.html" className="link">
-            Open the static guided example
+            Explore the numbers offline
           </a>
         </>
       )}
     </main>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);

@@ -106,7 +106,7 @@ export async function humanPriceUI(tab, base) {
         body,
       });
     });
-    await tab.goto(base);
+    await tab.goto(base + "/workspace");
     await btn("Propose change").click();
     await btn("Interpret request").click();
     await dialog.getByLabel("Request", { exact: true }).fill(request);

@@ -1,5 +1,9 @@
 # Implementation status
 
+## First visit and interactive decision
+
+The home page introduces the shared-decision problem before opening a room. The walkthrough uses two attributed example proposals, the room’s current calculations and normal approval endpoint. The full workspace continues the same accepted app, records and history. Earlier evidence remains pinned to its original release. [Guided walkthrough](https://intentforge.danielb292749.workers.dev/tour) · [First-use checks and screenshots](docs/design/review/first-use/README.md)
+
 ## Confirmation on 300 unfamiliar requests
 
 On 180 valid requests in a fresh 300-case local-model study, released 18.1 produced 11 exact drafts with the right source. Research revisions 23.1 and 23.2 each produced 12. Revision 23.2 drafted five changes on requests that needed clarification or were outside scope. The public app continues to use 18.1. [Full results](https://github.com/danielbao11/IntentForge/blob/5e68db583fd28d18ff54216f3033a81c822ffc72/eval/source-intent-300/RESULTS.md) · [Reproduce the comparison](https://github.com/danielbao11/IntentForge/blob/5e68db583fd28d18ff54216f3033a81c822ffc72/eval/source-intent-300/REPRODUCTION.md)

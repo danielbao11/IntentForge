@@ -98,7 +98,7 @@ export async function interpretationUI(tab, base) {
         animations: "disabled",
       });
   };
-  await tab.goto(base);
+  await tab.goto(base + "/workspace");
   await btn("14 free places").click();
   await dialog().getByRole("heading", { name: "Cited passages" }).waitFor();
   assert.equal(

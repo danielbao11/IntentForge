@@ -77,7 +77,7 @@ try {
       measurements.views.push({ filename, width, height, ...result });
       console.log(filename, result.violations.length, "axe violations");
     };
-    await page.goto(origin);
+    await page.goto(origin + "/workspace");
     await page.getByLabel("Attendee name").waitFor();
     const auditScript = origin + "/test-assets/axe.min.js";
     await page.route(auditScript, (route) =>

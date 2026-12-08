@@ -104,7 +104,7 @@ function Proof() {
       <header>
         <strong>IntentForge</strong>
         <span>Workshop proof sheet</span>
-        <a href="/">Open shared workshop ↗</a>
+        <a href="/workspace">Open shared workshop ↗</a>
       </header>
       <main>
         <p className="overline">Static guided example · Fictional workshop</p>

@@ -63,6 +63,24 @@ try {
     const count = downloads;
     await page.goto(url);
     page.setDefaultTimeout(8000);
+    const primary = page.getByRole("link", {
+      name: "Try the interactive demo",
+    });
+    assert.equal(await primary.getAttribute("href"), "/tour");
+    const actionBox = await primary.boundingBox();
+    assert.ok(
+      actionBox && actionBox.y + actionBox.height <= 844,
+      "The tour action is visible before scrolling",
+    );
+    const summary = page.locator("#recording > summary");
+    assert.equal(await page.locator("video").isVisible(), false);
+    assert.equal(
+      downloads,
+      count,
+      "Opening the tour invitation does not download a film",
+    );
+    await summary.focus();
+    await page.keyboard.press("Enter");
     await page.waitForFunction(
       () => document.querySelector("video").duration === 93,
     );
@@ -109,6 +127,14 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
     );
+    await summary.click();
+    assert.equal(await page.locator("video").isVisible(), false);
+    await summary.click();
+    assert.equal(
+      downloads - count,
+      1,
+      "Reopening the recording reuses the loaded film",
+    );
     const bookings = page.getByRole("link", {
       name: "Test the earlier bookings",
     });
@@ -133,7 +159,7 @@ try {
   }
   failVideo = true;
   const page = await browser.newPage();
-  await page.goto(url);
+  await page.goto(url + "#recording");
   await page
     .getByRole("status")
     .filter({ hasText: "could not play" })
@@ -143,7 +169,7 @@ try {
     `${repository}/releases/download/${tag}/IntentForge-workshop-${tag}.mp4`,
   );
   console.log(
-    "Full-response playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",
+    "Tour entry, deferred playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",
   );
 } finally {
   await browser?.close();

@@ -1,5 +1,15 @@
 # Release checklist
 
+## First-time experience
+
+- [x] Introduce the problem at the home page and link the walkthrough from the README and previous demo entry.
+- [x] Exercise all three resolutions through the real room, preserve the earlier record, and use the revised form.
+- [x] Exercise a review invalidated by four older quotes and recovery after an interrupted registration or application response.
+- [x] Inspect the opening and four stages across four viewport sizes. [Evidence and reproduction](design/review/first-use/README.md)
+- [ ] Measure time to comprehension with unfamiliar human readers. The ten-second target remains unmeasured.
+
+The previous recording is available on demand. A new final recording is deferred.
+
 ## Interpreter 21.2 release decision
 
 On 600 new synthetic workshop requests with a local model, released interpreter 18.1 completed 33/360 valid changes with the expected operation and source. Candidate 21.2 completed 39/360. Wrong drafts across all cases went from 19 to 13. The candidate introduced 0 new or changed wrong drafts and lost 5 earlier exact outcomes. It missed the registered release conditions. The public app stays on v1.1.4. [600-case results](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/interpreter-confirmation-600/RESULTS.md)

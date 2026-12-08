@@ -196,7 +196,10 @@ export type Preview = {
   baseHead: number;
   candidateHash: string;
   evidenceHash: string;
-  individual: { proposalId: string; balanceCents: number; ok: boolean }[];
+  individual: (Pick<
+    Witness,
+    "balanceCents" | "revenueCents" | "expenseCents"
+  > & { proposalId: string; ok: boolean })[];
   witness: Witness;
   alternatives: {
     target: "priceCents" | "freePlaces" | "expenseCents";

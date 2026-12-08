@@ -13,7 +13,7 @@ const profile = {
 };
 const results = [];
 try {
-  for (const pagePath of ["/guided.html", "/"]) {
+  for (const pagePath of ["/guided.html", "/workspace"]) {
     for (let run = 1; run <= 3; run++) {
       const context = await browser.newContext({
         viewport: { width: 1440, height: 900 },
@@ -32,7 +32,7 @@ try {
         });
         if (!response?.ok()) throw Error("The workshop did not load.");
         const control =
-          pagePath === "/"
+          pagePath === "/workspace"
             ? page.getByLabel("Attendee name")
             : page.getByLabel(/Requested free places/);
         await control.waitFor({ state: "visible" });

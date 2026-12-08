@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
+import { tourRecovery } from "./browser-tour-recovery.mjs";
+import { firstUse } from "./browser-first-use.mjs";
 import { chromium } from "playwright";
 import {
   acknowledgedRegistration,
@@ -67,7 +69,7 @@ try {
     return tab;
   };
   async function room(tab) {
-    await tab.goto(base);
+    await tab.goto(base + "/workspace");
     await tab.getByLabel("Attendee name").waitFor();
   }
   const button = (tab, name) => tab.getByRole("button", { name, exact: true });
@@ -131,6 +133,8 @@ try {
     await click(tab, "Reserve place");
     await tab.getByText(new RegExp("Registered · " + name)).waitFor();
   }
+  await firstUse({ page, base, ok });
+  await tourRecovery(await page(), base, ok);
   await reviewFromRequest({ page, room, ok });
   await reviewFromPhone({ page, room, ok });
   await reviewedExport({
@@ -430,7 +434,7 @@ try {
   }
   const interruptedOwner = await page();
   const recoverOwner = await loseBootstrap(interruptedOwner, "rooms");
-  await interruptedOwner.goto(base);
+  await interruptedOwner.goto(base + "/workspace");
   await recoverOwner();
   const oneUse = await command(interruptedOwner, "invite", {
     role: "editor",

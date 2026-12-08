@@ -16,12 +16,12 @@ type Props = {
   selectedTargets?: readonly string[];
   busy: boolean;
   showAccepted: () => void;
-  lineage: (target: string) => void;
+  lineage?: (target: string) => void;
   register: (
     payload: RegistrationInput,
   ) => Promise<{ registration: Registration }>;
   full: boolean;
-  toggleFull: () => void;
+  toggleFull?: () => void;
 };
 const count = new Intl.NumberFormat("en-US");
 
@@ -103,7 +103,7 @@ function WorkshopSummary({
                   aria-hidden="true"
                 />
               )}
-              {key === "paid" ? (
+              {key === "paid" || !lineage ? (
                 label
               ) : (
                 <button
@@ -207,8 +207,8 @@ function Records({
                 <div>
                   <strong className="attendee-name">{r.name}</strong>
                   <span className="record-detail">
-                    {r.ticketTier === "free" ? "Free" : "Paid"} place · Revision{" "}
-                    {r.creationRevision}
+                    {r.ticketTier === "free" ? "Free" : "Paid"} place
+                    {lineage && " · Revision " + r.creationRevision}
                   </span>
                 </div>
                 <Status tone={r.status === "confirmed" ? "good" : "warn"}>
@@ -221,14 +221,18 @@ function Records({
               </div>
               {visibleFields(r).map((f) => (
                 <div key={f.id} className="answer">
-                  <button
-                    className="link"
-                    onClick={() => lineage("field." + f.id)}
-                  >
-                    {f.label}
-                    <span className="sr-only"> history</span>
-                    <Icon name="history" size={13} />
-                  </button>
+                  {lineage ? (
+                    <button
+                      className="link"
+                      onClick={() => lineage("field." + f.id)}
+                    >
+                      {f.label}
+                      <span className="sr-only"> history</span>
+                      <Icon name="history" size={13} />
+                    </button>
+                  ) : (
+                    <span>{f.label}</span>
+                  )}
                   <span>{r.answers?.[f.id] || "Not provided"}</span>
                 </div>
               ))}
@@ -343,16 +347,18 @@ export function Workshop({
           <Status tone={review ? "warn" : "good"}>
             {review ? "Unapplied preview" : "Accepted app"}
           </Status>
-          <button
-            className="icon-btn"
-            aria-label={
-              full ? "Exit full application" : "Open full application"
-            }
-            title={full ? "Exit full application" : "Open full application"}
-            onClick={toggleFull}
-          >
-            <Icon name={full ? "close" : "expand"} />
-          </button>
+          {toggleFull && (
+            <button
+              className="icon-btn"
+              aria-label={
+                full ? "Exit full application" : "Open full application"
+              }
+              title={full ? "Exit full application" : "Open full application"}
+              onClick={toggleFull}
+            >
+              <Icon name={full ? "close" : "expand"} />
+            </button>
+          )}
         </div>
       </div>
       <WorkshopSummary
@@ -519,14 +525,16 @@ export function Workshop({
                       {f.label}{" "}
                       <small>{f.required ? "Required" : "Optional"}</small>
                     </label>
-                    <button
-                      type="button"
-                      className="link"
-                      onClick={() => lineage("field." + f.id)}
-                    >
-                      <Icon name="history" size={13} />
-                      History<span className="sr-only"> for {f.label}</span>
-                    </button>
+                    {lineage && (
+                      <button
+                        type="button"
+                        className="link"
+                        onClick={() => lineage("field." + f.id)}
+                      >
+                        <Icon name="history" size={13} />
+                        History<span className="sr-only"> for {f.label}</span>
+                      </button>
+                    )}
                   </div>
                   <select
                     id={"question-" + f.id}
@@ -603,17 +611,19 @@ export function Workshop({
           </>
         )}
       </div>
-      <footer className="app-footer">
-        <span>
-          <Icon name="branch" />
-          {review
-            ? "Preview based on revision " + review.result.baseHead
-            : "Revision " + room.head}
-        </span>
-        <button className="link" onClick={() => lineage("priceCents")}>
-          Ticket decision <Icon name="chev" size={13} />
-        </button>
-      </footer>
+      {lineage && (
+        <footer className="app-footer">
+          <span>
+            <Icon name="branch" />
+            {review
+              ? "Preview based on revision " + review.result.baseHead
+              : "Revision " + room.head}
+          </span>
+          <button className="link" onClick={() => lineage("priceCents")}>
+            Ticket decision <Icon name="chev" size={13} />
+          </button>
+        </footer>
+      )}
     </article>
   );
 }

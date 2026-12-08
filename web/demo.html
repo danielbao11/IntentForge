@@ -3,69 +3,78 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f4f5f6" />
+    <meta name="theme-color" content="#faf9f5" />
     <meta
       name="description"
-      content="Watch a workshop organizer review two requests, resolve a $50 funding gap and accept the new ticket price."
+      content="Try a shared decision in IntentForge. Compare two requests for the same app, see their combined effect, and decide which change to approve."
     />
-    <title>Workshop walkthrough · IntentForge</title>
+    <title>Try the interactive demo · IntentForge</title>
     <link rel="stylesheet" href="/src/demo.css" />
   </head>
   <body>
-    <header>
+    <header class="masthead">
       <a class="brand" href="/">IntentForge</a>
-      <a href="/">Open the workshop</a>
+      <a class="workspace" href="/workspace">Full workspace</a>
     </header>
     <main>
-      <h1>Workshop walkthrough</h1>
-      <p>
-        Maya asks for 12 free places. Leo raises the workshop cost to $750. Each
-        change leaves a $50 surplus on its own. With both changes, selling all
-        28 paid places at $25 brings in $700 and leaves a $50 gap.
+      <h1>Two good changes.<br />One unexpected conflict.</h1>
+      <p class="intro">
+        Two teammates ask AI to change the same app. Their requests can each
+        work alone and still break a decision the team made together.
       </p>
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        width="1440"
-        height="994"
-        aria-label="93-second workshop walkthrough with captions"
-        poster="../docs/design/review/workflows/witness-1440x900.png"
+      <p class="invitation">
+        One teammate wants more free workshop places. The other has a higher
+        venue bill. As organizer, see what they can afford together and choose
+        what to change.
+      </p>
+      <a class="primary" href="/tour"
+        >Try the interactive demo <span aria-hidden="true">→</span></a
       >
-        <track
-          kind="captions"
-          srclang="en"
-          label="English"
-          src="../docs/design/review/video/workshop.vtt?no-inline"
-        />
-        Your browser can download the walkthrough using the link below.
-      </video>
-      <footer>
-        <span role="status" id="film-status"
-          >1 min 33 sec · Captioned · Recorded in v1.1.2</span
-        >
-        <a
-          href="https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4"
-          >Download MP4</a
-        >
-      </footer>
-      <section aria-labelledby="earlier-quotes">
-        <h2 id="earlier-quotes">
-          Would four earlier bookings change the decision?
-        </h2>
-        <p>
-          If all 28 pay $27, the workshop has $6 to spare. Open the proof sheet,
-          preview the $27 price, and change how many people already booked at
-          $25. When does the plan fall short?
-        </p>
-        <nav aria-label="Explore the decision">
-          <a href="/guided.html">Test the earlier bookings</a>
-          <a
-            href="https://github.com/danielbao11/IntentForge/blob/v1.1.4/eval/RELEASE.md"
-            >Read the engineering experiment</a
+      <details id="recording">
+        <summary>
+          <span>Watch the earlier workspace recording</span
+          ><span class="duration">1 min 33 sec</span>
+        </summary>
+        <div class="recording-body">
+          <p>
+            This captioned recording shows the v1.1.2 workspace. Follow the
+            organizer from two requests through approval to a registration at
+            the new price.
+          </p>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            width="1440"
+            height="994"
+            aria-label="93-second workshop walkthrough with captions"
           >
-        </nav>
-      </section>
+            <track
+              kind="captions"
+              srclang="en"
+              label="English"
+              src="../docs/design/review/video/workshop.vtt?no-inline"
+            />
+            Your browser can download the recording using the link below.
+          </video>
+          <div class="playback">
+            <span role="status" id="film-status"
+              >1 min 33 sec · Captioned · Recorded in v1.1.2</span
+            >
+            <a
+              href="https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4"
+              >Download MP4</a
+            >
+          </div>
+          <nav aria-label="Explore the recorded decision">
+            <a href="/guided.html">Test the earlier bookings</a>
+            <a
+              href="https://github.com/danielbao11/IntentForge/blob/v1.1.4/eval/RELEASE.md"
+              >Read the engineering experiment</a
+            >
+          </nav>
+        </div>
+      </details>
     </main>
     <script type="module" src="/src/demo.ts"></script>
   </body>

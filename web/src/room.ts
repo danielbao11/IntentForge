@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RegistrationInput, Room, Session } from "./types";
 import { digest } from "../../packages/semantic-engine/index.ts";
-const KEY = "intentforge.active-room.v1";
-const BOOTSTRAP = "intentforge.bootstrap.v1";
+const workspaceKeys = {
+  session: "intentforge.active-room.v1",
+  bootstrap: "intentforge.bootstrap.v1",
+  pending: "intentforge.pending.v1.",
+};
+const tourKeys = {
+  session: "intentforge.tour.active-room.v1",
+  bootstrap: "intentforge.tour.bootstrap.v1",
+  pending: "intentforge.tour.pending.v1.",
+};
 type Bootstrap = { code: string; key: string; started: number };
-function readBootstrap(): Bootstrap | null {
+function readBootstrap(key: string): Bootstrap | null {
   try {
-    return JSON.parse(sessionStorage.getItem(BOOTSTRAP) || "null");
+    return JSON.parse(sessionStorage.getItem(key) || "null");
   } catch {
     return null;
   }
@@ -19,9 +27,8 @@ function newBootstrap(code: string): Bootstrap {
     .replace(/=+$/, "");
   return { code, key, started: Date.now() };
 }
-const RETRY_PREFIX = "intentforge.pending.v1.";
-const registrationSlot = (roomId: string) =>
-  RETRY_PREFIX + "registration." + roomId;
+const registrationSlot = (roomId: string, prefix: string) =>
+  prefix + "registration." + roomId;
 type RegistrationAttempt = {
   payload: RegistrationInput;
   slot: string;
@@ -30,14 +37,21 @@ type RegistrationAttempt = {
 };
 export function pendingRegistration(
   roomId: string,
+  prefix?: string,
 ): RegistrationAttempt | null {
-  const slot = registrationSlot(roomId);
+  // The embedded and full registration forms address the same room-specific receipt.
+  if (!prefix)
+    return (
+      pendingRegistration(roomId, workspaceKeys.pending) ??
+      pendingRegistration(roomId, tourKeys.pending)
+    );
+  const slot = registrationSlot(roomId, prefix);
   try {
     const attempt: RegistrationAttempt | null = JSON.parse(
       sessionStorage.getItem(slot) || "null",
     );
     if (!attempt || attempt.expiresAt > Date.now()) return attempt;
-    if (attempt.slot?.startsWith(RETRY_PREFIX))
+    if (attempt.slot?.startsWith(prefix))
       sessionStorage.removeItem(attempt.slot);
   } catch {
     // An unreadable tab-local envelope cannot authorize a retry.
@@ -45,14 +59,19 @@ export function pendingRegistration(
   sessionStorage.removeItem(slot);
   return null;
 }
-function clearPendingRequests() {
+function clearPendingRequests(prefix: string) {
   for (const k of Object.keys(sessionStorage))
-    if (k.startsWith(RETRY_PREFIX)) sessionStorage.removeItem(k);
+    if (k.startsWith(prefix)) sessionStorage.removeItem(k);
 }
 
-async function commandSlot(current: Session, route: string, payload: object) {
+async function commandSlot(
+  current: Session,
+  route: string,
+  payload: object,
+  prefix: string,
+) {
   return (
-    RETRY_PREFIX +
+    prefix +
     (await digest({
       room: current.roomId,
       session: current.token,
@@ -65,19 +84,20 @@ async function commandSlot(current: Session, route: string, payload: object) {
 async function legacyRegistrationAttempt(
   current: Session,
   room: Room,
+  prefix: string,
 ): Promise<RegistrationAttempt | undefined> {
   const expiresAt = new Date(room.expiresAt).getTime();
   if (
     expiresAt <= Date.now() ||
     !room.registrations.length ||
-    pendingRegistration(room.roomId)
+    pendingRegistration(room.roomId, prefix)
   )
     return;
   // v1.0.2 retained only the opaque command key. The immutable booking
   // recovers the body; its scoped digest must also match this tab's request.
   const keys = new Set(
     Object.keys(sessionStorage)
-      .filter((slot) => slot.startsWith(RETRY_PREFIX))
+      .filter((slot) => slot.startsWith(prefix))
       .map((slot) => sessionStorage.getItem(slot)),
   );
   if (!keys.size) return;
@@ -97,15 +117,15 @@ async function legacyRegistrationAttempt(
       quotedPriceCents,
       answers,
     };
-    const slot = await commandSlot(current, "register", payload);
+    const slot = await commandSlot(current, "register", payload, prefix);
     if (sessionStorage.getItem(slot) === requestKey)
       return { key: requestKey, slot, payload, expiresAt };
   }
 }
 
-function readSession(): Session | null {
+function readSession(key: string): Session | null {
   try {
-    return JSON.parse(sessionStorage.getItem(KEY) || "null");
+    return JSON.parse(sessionStorage.getItem(key) || "null");
   } catch {
     return null;
   }
@@ -146,7 +166,8 @@ async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
   }
   return body as T;
 }
-export function useRoom() {
+export function useRoom(scope: "workspace" | "tour" = "workspace") {
+  const keys = scope === "tour" ? tourKeys : workspaceKeys;
   const [room, setRoom] = useState<Room | null>(null),
     [issue, setIssue] = useState<RoomError | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -155,20 +176,23 @@ export function useRoom() {
     generation = useRef(0),
     synchronize = useRef<(() => Promise<void>) | null>(null);
 
-  const endSession = useCallback((current: Session, problem: RoomError) => {
-    if (
-      current !== sessionRef.current ||
-      ![401, 403, 410].includes(problem.status)
-    )
-      return false;
-    clearPendingRequests();
-    sessionStorage.removeItem(KEY);
-    sessionRef.current = null;
-    setRoom(null);
-    setSession(null);
-    setIssue(problem);
-    return true;
-  }, []);
+  const endSession = useCallback(
+    (current: Session, problem: RoomError) => {
+      if (
+        current !== sessionRef.current ||
+        ![401, 403, 410].includes(problem.status)
+      )
+        return false;
+      clearPendingRequests(keys.pending);
+      sessionStorage.removeItem(keys.session);
+      sessionRef.current = null;
+      setRoom(null);
+      setSession(null);
+      setIssue(problem);
+      return true;
+    },
+    [keys],
+  );
   const read = useCallback(
     async (current: Session) => {
       const data = await api<Room>(
@@ -179,17 +203,21 @@ export function useRoom() {
         throw e;
       });
       if (current !== sessionRef.current) return;
-      const legacy = await legacyRegistrationAttempt(current, data);
+      const legacy = await legacyRegistrationAttempt(
+        current,
+        data,
+        keys.pending,
+      );
       if (current !== sessionRef.current) return;
       if (data.seq >= seq.current) {
         if (
           legacy &&
           legacy.expiresAt > Date.now() &&
           sessionStorage.getItem(legacy.slot) === legacy.key &&
-          !pendingRegistration(data.roomId)
+          !pendingRegistration(data.roomId, keys.pending)
         )
           sessionStorage.setItem(
-            registrationSlot(data.roomId),
+            registrationSlot(data.roomId, keys.pending),
             JSON.stringify(legacy),
           );
         seq.current = data.seq;
@@ -198,7 +226,7 @@ export function useRoom() {
       setIssue(null);
       return data;
     },
-    [endSession],
+    [endSession, keys],
   );
   const boot = useCallback(
     async (reset = false, shareCode = "") => {
@@ -207,10 +235,10 @@ export function useRoom() {
       try {
         const url = new URL(location.href);
         const fragment = new URLSearchParams(url.hash.slice(1));
-        const previous = readBootstrap();
+        const previous = readBootstrap(keys.bootstrap);
         const suppliedCode = shareCode || fragment.get("join") || "";
         const code = reset ? "" : suppliedCode || previous?.code || "";
-        const saved = readSession();
+        const saved = readSession(keys.session);
         let next = saved;
         if (code || reset || !saved || previous) {
           const expired = previous && Date.now() - previous.started >= 86400000;
@@ -224,7 +252,7 @@ export function useRoom() {
             !expired && previous?.code === code ? previous : newBootstrap(code);
           // Save before the first byte leaves this tab. Neither the secret nor the
           // invite is put in a query string, a server receipt or a public snapshot.
-          sessionStorage.setItem(BOOTSTRAP, JSON.stringify(attempt));
+          sessionStorage.setItem(keys.bootstrap, JSON.stringify(attempt));
           if (url.hash) {
             url.hash = "";
             history.replaceState(null, "", url);
@@ -243,9 +271,9 @@ export function useRoom() {
         }
         if (g !== generation.current || !next) return;
         if (reset || !saved || saved.token !== next.token)
-          clearPendingRequests();
-        sessionStorage.setItem(KEY, JSON.stringify(next));
-        sessionStorage.removeItem(BOOTSTRAP);
+          clearPendingRequests(keys.pending);
+        sessionStorage.setItem(keys.session, JSON.stringify(next));
+        sessionStorage.removeItem(keys.bootstrap);
         sessionRef.current = next;
         seq.current = -1;
         setSession(next);
@@ -254,20 +282,23 @@ export function useRoom() {
         if (g === generation.current) setIssue(e as RoomError);
       }
     },
-    [read],
+    [read, keys],
   );
   useEffect(() => {
     void boot();
+    // The entry point forwards invitations into the ordinary workspace scope.
+    if (scope === "tour") return;
     const joinFromFragment = () => {
       if (new URLSearchParams(location.hash.slice(1)).has("join")) void boot();
     };
     window.addEventListener("hashchange", joinFromFragment);
     return () => window.removeEventListener("hashchange", joinFromFragment);
-  }, [boot]);
-  const retainedRoomId = session?.roomId || readSession()?.roomId;
+  }, [boot, scope]);
+  const retainedRoomId = session?.roomId || readSession(keys.session)?.roomId;
   const expiresAt = room
     ? new Date(room.expiresAt).getTime()
-    : retainedRoomId && pendingRegistration(retainedRoomId)?.expiresAt;
+    : retainedRoomId &&
+      pendingRegistration(retainedRoomId, keys.pending)?.expiresAt;
   useEffect(() => {
     if (!retainedRoomId || !expiresAt) return;
     const expire = () => {
@@ -284,7 +315,7 @@ export function useRoom() {
         );
       } else {
         // An interrupted invitation can leave the previous room resumable.
-        pendingRegistration(retainedRoomId);
+        pendingRegistration(retainedRoomId, keys.pending);
       }
     };
     const timeout = window.setTimeout(
@@ -296,7 +327,7 @@ export function useRoom() {
       clearTimeout(timeout);
       document.removeEventListener("visibilitychange", expire);
     };
-  }, [retainedRoomId, expiresAt, endSession]);
+  }, [retainedRoomId, expiresAt, endSession, keys]);
   const mode = room?.mode;
   useEffect(() => {
     if (!session || !mode) return;
@@ -439,9 +470,13 @@ export function useRoom() {
       const body = JSON.stringify(payload);
       const writes = !["preview", "export"].includes(route);
       // The key still identifies the original command when a response is lost.
-      const slot = writes ? await commandSlot(current, route, payload) : null;
+      const slot = writes
+        ? await commandSlot(current, route, payload, keys.pending)
+        : null;
       const registration =
-        route === "register" ? registrationSlot(current.roomId) : null;
+        route === "register"
+          ? registrationSlot(current.roomId, keys.pending)
+          : null;
       if (current !== sessionRef.current)
         throw new Error(
           "The active workshop changed before the request was sent.",
@@ -453,7 +488,7 @@ export function useRoom() {
           410,
         );
       const uncertain = registration
-        ? pendingRegistration(current.roomId)
+        ? pendingRegistration(current.roomId, keys.pending)
         : null;
       if (uncertain && uncertain.slot !== slot)
         throw new Error(
@@ -476,7 +511,8 @@ export function useRoom() {
           sessionStorage.removeItem(slot);
         if (
           registration &&
-          pendingRegistration(current.roomId)?.key === idempotencyKey
+          pendingRegistration(current.roomId, keys.pending)?.key ===
+            idempotencyKey
         )
           sessionStorage.removeItem(registration);
       };
@@ -520,16 +556,20 @@ export function useRoom() {
       }
       return result;
     },
-    [read, expiresAt],
+    [read, expiresAt, keys],
   );
   return {
     room,
     issue,
     post,
     boot,
-    canResumePrevious: !!issue && !room && !!readSession() && !!readBootstrap(),
+    canResumePrevious:
+      !!issue &&
+      !room &&
+      !!readSession(keys.session) &&
+      !!readBootstrap(keys.bootstrap),
     resumePrevious: () => {
-      sessionStorage.removeItem(BOOTSTRAP);
+      sessionStorage.removeItem(keys.bootstrap);
       return boot();
     },
     refresh: () => (sessionRef.current ? read(sessionRef.current) : boot()),

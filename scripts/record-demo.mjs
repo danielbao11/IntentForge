@@ -63,7 +63,7 @@ try {
     });
   const click = (name) =>
     tab.getByRole("button", { name, exact: true }).first().click();
-  await tab.goto("http://127.0.0.1:" + port);
+  await tab.goto("http://127.0.0.1:" + port + "/workspace");
   await tab.getByLabel("Attendee name").waitFor();
   caption(
     "This fictional workshop has 40 places. The team agreed that a full workshop should cover its costs.",
