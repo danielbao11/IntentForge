@@ -1,0 +1,64 @@
+{
+  "study": "workshop-local-citation-240/1",
+  "previousSha": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+  "previousEngineeringCommit": "9d94c4d98ba702e6d43b91b04ed2792129c1df73",
+  "candidateCommit": "0ab5c8f0c361418068c444895b20d724e1dff5bf",
+  "candidateTree": "bdad7478b3b826dba74747c2cd00a6ddab29bc52",
+  "fullReleaseCandidatePatchSha256": "2d0b35f8818b466e919b27c776654d2bf4fce8bfc7ad461618aaa59d53e782ef",
+  "preregistrationCommit": "3ffb5f3365925e238b42e3864264fc8373dbca93",
+  "revisions": {
+    "previous": "workshop-interpreter/18.1",
+    "candidate": "workshop-interpreter/18.2"
+  },
+  "candidateFiles": {
+    "server/ai.ts": "7bead4709c02285704caa191202c69f16266996e741224cd139f5e84ff78160b",
+    "server/http.ts": "c4fb0ac37e1a00fcb7da51c3a609d500b16b9728b2229c49fc63dee70b30dbce",
+    "server/request-price-receipt.ts": "6e6646f252f03be60d2b43fbd2fb4abeef312a206e7cb24c0edbb3dd8790bb05"
+  },
+  "frozenHashes": {
+    "candidate.patch": "18571d65263122bf0b445cdc8290b10b1821007fa64f966a156952afa65ff945",
+    "manifest.json": "1f2962d8617df12028c38eea6ef6e6982c7efe73aaf75909c53aa9d709ced508",
+    "study.mjs": "af81a69947275980b5613b06dab1d60c7e7ed43d208c72a622617b6e15193dff",
+    "collect.mjs": "c2db4f7b4b6e0f14f8b694269cb6b4d5d2729f02f61887e0207a21d9aad89b25",
+    "replay.mjs": "216c97f7814f56870b586d5b915d7b2986ddc9aa995e5355af36253b00fc3806",
+    "grade.py": "97a42ee4d7204d54ba14465622807b1bcb217371765d813f2a24efd1f92893c4"
+  },
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "runtime": {
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "modelSourceRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "runtimeVersion": "b13043",
+    "runtimeArchiveSha256": "59f83eb1d6ca44da1df84a7d7cd4f36f7cb42a3769ac3bdc5dc737be133303d8",
+    "platform": "macOS arm64",
+    "modelFiles": [
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "size": 3993201344,
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+      },
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "size": 689872288,
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      }
+    ],
+    "modelFamily": "Qwen2.5-7B-Instruct",
+    "quantization": "Q4_K_M",
+    "seed": 2026120703,
+    "serverBinarySha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "settings": {
+    "seed": 2026120703,
+    "temperature": 0,
+    "max_tokens": 512,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "context": 4096,
+    "parallel": 1
+  },
+  "perArmCaseMaximum": 2,
+  "ceiling": 960,
+  "lockedUtc": "2026-12-08T00:58:07.055142+00:00"
+}

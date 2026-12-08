@@ -1,0 +1,390 @@
+diff --git a/server/ai.ts b/server/ai.ts
+index 2c55816..bdc0690 100644
+--- a/server/ai.ts
++++ b/server/ai.ts
+@@ -3,12 +3,13 @@ import {
+   requestedTicketUnit,
+ } from "../packages/semantic-engine/ticket-unit.ts";
+ import { explicitDirective } from "./explicit-directive.ts";
++import { requestPriceReceipt } from "./request-price-receipt.ts";
+ import { citedCentEdit } from "./cited-cent-edit.ts";
+ import { confirmedExpense } from "./workshop-fields.ts";
+ import { canonical } from "../packages/semantic-engine/index.ts";
+ import type { Op } from "../packages/semantic-engine/types.ts";
+ import { validateOp } from "../packages/semantic-engine/validation.ts";
+-import { demand, id, now } from "./store.ts";
++import { demand, id, now, Problem } from "./store.ts";
+ import type { Actor, BoundSource, State } from "./model.ts";
+ import { dataSummary, reviewedRules } from "./model.ts";
+ import {
+@@ -68,9 +69,13 @@ export const UNIT_TRANSFER_REVISION = "workshop-interpreter/17";
+ export const TICKET_UNIT_REVISION = "workshop-interpreter/17.1";
+ export const CITED_CENT_REVISION = "workshop-interpreter/17.2";
+ export const SCOPE_PATCH_REVISION = "workshop-interpreter/17.2.1";
+-export const PROMPT_REVISION = "workshop-interpreter/18.1";
++export const DIRECTIVE_REVISION = "workshop-interpreter/18.1";
++export const PROMPT_REVISION = "workshop-interpreter/18.2";
++function usesDirective(revision: string) {
++  return revision === DIRECTIVE_REVISION || revision === PROMPT_REVISION;
++}
+ function usesScopePatch(revision: string) {
+-  return revision === SCOPE_PATCH_REVISION || revision === PROMPT_REVISION;
++  return revision === SCOPE_PATCH_REVISION || usesDirective(revision);
+ }
+ function usesCitedCents(revision: string) {
+   return revision === CITED_CENT_REVISION || usesScopePatch(revision);
+@@ -126,7 +131,7 @@ export function requestPreflight(
+     };
+   if (!usesScopePatch(revision) || !spec) return;
+   if (
+-    revision === PROMPT_REVISION &&
++    usesDirective(revision) &&
+     /^(?:please )?(?:rename (?:the |our )?(?:workshop|session|event)|(?:change|set|update) (?:the |our )?(?:workshop |session |event )?(?:title|name)) to one of (?:the |our )?(?:two|several) (?:options|names|titles)(?: from (?:the |our )?[\w -]{1,70})?[.!] (?:we |the organizer )(?:still (?:have|has) to (?:pick|choose|decide) between them|(?:have|has) not (?:picked|chosen|decided) (?:which|yet))[.!]?$/i.test(
+       request,
+     )
+@@ -139,6 +144,24 @@ export function requestPreflight(
+       },
+       code: "title_choice_pending",
+     };
++  // A range in a permit cannot specify the workshop's final headcount when
++  // the contributor explicitly defers the update until the result arrives.
++  if (
++    revision === PROMPT_REVISION &&
++    /\bbetween (?:[1-9]\d{0,3}) and (?:[1-9]\d{0,3})\b/i.test(request) &&
++    /[.!] (?:please )?(?:update|set|change) (?:the |our )?(?:participant limit|attendance limit|capacity|headcount) (?:after|once|when) (?:we|the organizer) (?:get|receive|gets|receives) (?:the |our )?(?:final )?(?:setup |inspection |room )?(?:approval|clearance|result)[.!]?$/i.test(
++      request,
++    )
++  )
++    return {
++      output: {
++        kind: "clarification" as const,
++        question:
++          "What final headcount did the inspection or approval establish?",
++        choices: [],
++      },
++      code: "capacity_range_pending",
++    };
+   const fixedCapacity =
+     /,\s*(?:keeping|holding|leaving) (?:the )?(?:total )?capacity (?:fixed )?at (0|[1-9]\d{0,4})[.!]?$/i.exec(
+       request,
+@@ -537,6 +560,7 @@ export async function interpret(
+   context: ReturnType<typeof freezeContext>,
+   revision:
+     | typeof PROMPT_REVISION
++    | typeof DIRECTIVE_REVISION
+     | typeof SCOPE_PATCH_REVISION
+     | typeof CITED_CENT_REVISION
+     | typeof TICKET_UNIT_REVISION
+@@ -579,7 +603,7 @@ export async function interpret(
+       revision,
+     );
+     if (decision) return { ...decision, attempts };
+-    if (revision === PROMPT_REVISION) {
++    if (usesDirective(revision)) {
+       const output = readExplicitDirective(context);
+       if (output) return { output, code: "explicit_directive", attempts };
+     }
+@@ -804,6 +828,52 @@ export async function interpret(
+       ? { ...output, interpretation: recovered }
+       : output;
+   };
++  const validateReply = (raw: unknown): { output: Output; code?: string } => {
++    const receipt =
++      revision === PROMPT_REVISION && passages
++        ? requestPriceReceipt(
++            raw,
++            context.request,
++            context.sources,
++            passages,
++            context.spec.priceCents,
++          )
++        : undefined;
++    if (receipt) {
++      try {
++        const draft = validate(receipt.raw);
++        const op = draft.kind === "proposal" ? draft.ops[0] : undefined;
++        if (
++          draft.kind === "proposal" &&
++          draft.ops.length === 1 &&
++          op?.op === "set" &&
++          op.target === "priceCents" &&
++          op.value === receipt.cents &&
++          draft.refs.length === 1 &&
++          draft.refs[0].sourceId === receipt.sourceId &&
++          draft.refs[0].quote === receipt.passage
++        ) {
++          const checked = validateFull({
++            ...draft,
++            refs: receipt.refs,
++            interpretation:
++              "Set the future ticket price to " +
++              receipt.literal +
++              ". The provider identified the value. IntentForge matched it to the contributor’s original wording.",
++          });
++          return { output: checked, code: "request_price_receipt" };
++        }
++      } catch (error) {
++        // A rejected reconstruction has no authority to change the original
++        // provider response. Its normal validation and repair policy follow.
++        if (
++          !(error instanceof Problem && error.code === "invalid_model_output")
++        )
++          throw error;
++      }
++    }
++    return { output: validate(raw) };
++  };
+   let systemPolicy =
+     revision === FROZEN_PROMPT_REVISION ? frozenPolicy : policy;
+   const summarized =
+@@ -930,7 +1000,8 @@ export async function interpret(
+     }
+     try {
+       const parsed: unknown = JSON.parse(reply.text);
+-      const output = validate(parsed);
++      const decoded = validateReply(parsed);
++      const { output } = decoded;
+       demand(
+         !repair || canonical(output) === repair.expected,
+         422,
+@@ -1088,7 +1159,7 @@ export async function interpret(
+           ? { readback: (parsed as { choice: string }).choice }
+           : {}),
+       });
+-      return { output, attempts };
++      return { ...decoded, attempts };
+     } catch (e) {
+       failure =
+         e instanceof SyntaxError
+diff --git a/server/http.ts b/server/http.ts
+index bd9423c..607470e 100644
+--- a/server/http.ts
++++ b/server/http.ts
+@@ -53,12 +53,16 @@ import {
+   readExplicitDirective,
+   PROMPT_REVISION,
+   SCOPE_PATCH_REVISION,
++  DIRECTIVE_REVISION,
+   type Provider,
+ } from "./ai.ts";
+ 
+ export interface Options {
+   /** Server-selected protocol for reproducing a previous release. */
+-  interpreterRevision?: typeof PROMPT_REVISION | typeof SCOPE_PATCH_REVISION;
++  interpreterRevision?:
++    | typeof PROMPT_REVISION
++    | typeof SCOPE_PATCH_REVISION
++    | typeof DIRECTIVE_REVISION;
+   mode?: "local" | "hosted";
+   provider?: Provider;
+   onChange?: (room: string, seq: number) => void;
+diff --git a/server/request-price-receipt.ts b/server/request-price-receipt.ts
+new file mode 100644
+index 0000000..d8defda
+--- /dev/null
++++ b/server/request-price-receipt.ts
+@@ -0,0 +1,204 @@
++import {
++  citedMoney,
++  quotedPriceChoices,
++} from "../packages/semantic-engine/quoted-usd.ts";
++
++type Source = {
++  id: string;
++  text: string;
++  version: number;
++  truncated?: boolean;
++};
++type Passage = { sourceId: string; quote: string };
++// Each alternative consumes one complete sentence. Phrases without the
++// amount distinguish a directive adopting it from factual background.
++const entire = (...alternatives: string[]) =>
++  new RegExp("^(?:" + alternatives.join("|") + ")$", "i");
++const det = "(?:(?:the|our|its|a|an|one|all|each|every|any) )?";
++const modifiers =
++  "(?:(?:new|future|single|single-person|individual|regular|standard|flat|paid|paying|workshop|incoming|newly issued|per-seat) )*";
++const unit =
++  "(?:tickets?|registrations?|bookings?|reservations?|places?|seats?|admissions?|attendees?|participants?|visitors?|guests?|entrants?|people|person)";
++const person = `${det}${modifiers}${unit}`;
++const fee = "(?:rate|quote|fee|price)";
++const ticket =
++  "(?:tickets?|paid (?:seats?|places?|bookings?|reservations?|registrations?)|admission|registration)";
++const setting = `${det}${modifiers}(?:${ticket}(?: ${fee})?|${fee} (?:of|for|per|on) ${person}|ticket price field)`;
++const per = `(?: (?:per|to|for|as|on) ${person})?`;
++const active = entire(
++  `(?:set|change|update|price|lower|raise|increase|reduce|make) ${setting} (?:to |at |now )?MONEY${per}`,
++  `(?:mark|use|treat|enter|record|put|set|quote) MONEY (?:as |in |on |at )?${setting}(?: for ${person})?`,
++  `(?:quote|charge) MONEY (?:to|for|per) ${person}`,
++  `use MONEY per ticket as ${det}${modifiers}${fee} for ${person}`,
++  `(?:label|issue) (?:each|every) ${modifiers}${unit} with (?:a |the )?MONEY ticket quote`,
++  `(?:set|use|adopt) ${setting} of MONEY${per}`,
++  "(?:have (?:the |our )?(?:registration |signup )?form (?:show|display)|show|display) MONEY for (?:each|every) (?:new )?registration that (?:reserves|takes) a paid seat",
++);
++const stated = entire(
++  `(?:we agreed on|(?:after our meeting )?(?:the |our )?(?:decision (?:was|is)|agreed rate is)|the organizer (?:chose|approved)|our approved ticket price is) MONEY(?: (?:per|for) ${person})?`,
++  `${setting}(?:, regular price,)? (?:should now be|is now|now costs|are|is|costs) MONEY${per}(?: under the new agreement)?`,
++  `(?:new|approved) ticket price: MONEY per ${person}`,
++);
++const useTheRate = entire(
++  "(?:make|apply|use|adopt) (?:that|this|it) (?:as )?(?:the |our )?(?:single|standard|paid) (?:price|rate|quote) (?:in|for) (?:this|our|the) workshop",
++  "(?:use|apply|adopt) (?:that|this|it) as (?:the |our |this )?workshop['’]s (?:single|standard) (?:rate|quote|price)",
++  `(?:update|set|apply|use|put|make) (?:that |this |the |our |its |the form's )?(?:(?:confirmed|new|standard|workshop|paid|ticket) )*${fee}(?: (?:to|for|on|in) ${person})?(?: to match)?`,
++  `(?:apply|use|put|make) (?:that|it|this|that ticket price)(?: as)? ${setting}(?: (?:for|on|in) ${person}| in our workshop)?`,
++  "(?:change|update) (?:the )?(?:ticket price|admission pricing)(?: on the form)?",
++);
++const supplementary = entire(
++  `(?:this|that|this amount|the quote|the price) is for (?:one|a single|an individual|each) ${modifiers}${unit}(?:, including (?:people|attendees) who (?:arrive|come|register) with (?:coworkers|companions|others))?`,
++  "there is no (?:group|tiered) (?:rate|option)(?: this term)?",
++  "(?:no need to|do not|don['’]t) (?:collect money|take payments?)(?: here| at (?:signup|registration))?",
++  "(?:we|the organizer) (?:already )?(?:settled|agreed) on the (?:amount|price|rate)",
++  "(?:a companion|each person|each attendee|their guests?) (?:can |will |must )?(?:reserve|book|register)(?: (?:their|a) (?:own |separate )?seat)?(?: separately| independently| for (?:exactly )?the same price)?",
++  "(?:actual|workshop|planned) (?:costs|expenses) (?:are|remain|stay) unchanged",
++  "(?:keep|leave) (?:all )?(?:previous|existing|past|earlier) (?:bookings|quotes|registrations)(?: (?:unchanged|alone|at their original amounts))?",
++  "(?:we are keeping|keep|leave) (?:the |our )?(?:free places|free seats)(?: unchanged)?",
++);
++const polite = (s: string) =>
++  s
++    .trim()
++    .replace(/[.!?]$/, "")
++    .replace(/, please$/i, "")
++    .replace(
++      /^(?:(?:could|would|can) you (?:please )?|please |let['’]s )/i,
++      "",
++    );
++const contextualPrefix =
++  /^(?:for (?:this|our) workshop|on the signup form|going forward)[,:]? /i;
++
++// A provider's missing source is not permission to search every document for
++// that number. Only the contributor's full original instruction may supply it.
++// Each clause must have a positive role; unknown qualifiers fail closed.
++export function requestPriceReceipt(
++  raw: unknown,
++  request: string,
++  sources: readonly Source[],
++  passages: Record<string, Passage>,
++  current: number,
++) {
++  if (request.length > 320 || request.includes("MONEY")) return;
++  if (
++    !raw ||
++    typeof raw !== "object" ||
++    !("edits" in raw) ||
++    Object.keys(raw).length !== 1 ||
++    !Array.isArray(raw.edits) ||
++    raw.edits.length !== 1
++  )
++    return;
++  const edit = raw.edits[0];
++  if (
++    !Array.isArray(edit) ||
++    edit.length !== 2 ||
++    !["price", "priceCents"].includes(edit[0])
++  )
++    return;
++  const original = sources.at(-1);
++  if (
++    !original ||
++    !original.id.startsWith("request-") ||
++    original.version !== 1 ||
++    original.text !== request ||
++    original.truncated ||
++    sources.length > 2 ||
++    sources
++      .slice(0, -1)
++      .some((s) => s.id !== "brief" || s.version !== 1 || s.truncated)
++  )
++    return;
++  const amounts = citedMoney(request, request);
++  if (amounts.length !== 1) return;
++  const [{ literal, cents }] = amounts;
++  if (
++    cents === current ||
++    request.indexOf(literal) !== request.lastIndexOf(literal)
++  )
++    return;
++  const matches =
++    edit[0] === "price"
++      ? edit[1] === literal
++      : edit[1] === cents ||
++        (typeof edit[1] === "string" && edit[1] === String(cents));
++  if (!matches) return;
++  const sameSource = Object.entries(passages).filter(
++    ([, p]) => p.sourceId === original.id && p.quote.includes(literal),
++  );
++  if (sameSource.length !== 1) return;
++  const [[passageId, passage]] = sameSource;
++  if (
++    !quotedPriceChoices(passage.quote).some(
++      (a) => a.literal === literal && a.cents === cents,
++    )
++  )
++    return;
++  const rawClauses = request.split(/(?<=[.!?])\s+|[;\r\n]+/);
++  if (
++    rawClauses.some(
++      (s) => /\?\s*$/.test(s) && !/^(?:could|can|would) you /i.test(s.trim()),
++    )
++  )
++    return;
++  const standing =
++    /\b(?:(?:ticket|admission) (?:price|rate|fee|quote)(?: field)?|(?:price|rate|quote) (?:of|for) (?:each|every|all|an individual)|(?:per|each|every) (?:newly issued |new |paying |paid )*(?:ticket|person|participant|attendee|seat|registration)|(?:future|incoming|new workshop) (?:paid )?(?:bookings|registrations|reservations|tickets)|standard individual fee|newly issued tickets|each new paid reservation)\b/i;
++  if (
++    !standing.test(request) ||
++    /\b(?:the next|only this|this particular|this one) (?:paid )?(?:attendee|guest|booking|reservation|registration|ticket|seat)\b/i.test(
++      request,
++    )
++  )
++    return;
++  if (
++    /\b(?:for|to|on) (?:the|this|our) (?:(?:single|new|paid|individual) )*(?:guest|attendee|person|booking|registration|reservation|seat|ticket)\b/i.test(
++      request,
++    )
++  )
++    return;
++  const clauses = rawClauses.map((s) =>
++    polite(s)
++      .replace(contextualPrefix, "")
++      .replace(
++        / regardless of (?:the |each )?attendee['’]s (?:department|employer|membership)$/i,
++        "",
++      )
++      .replace(literal, "MONEY"),
++  );
++  if (!clauses.length || clauses.length > 2) return;
++  const amount = clauses.find((s) => s.includes("MONEY"));
++  if (!amount) return;
++  // A solo unqualified seat is the only priced product in this application.
++  // The same text must explicitly refer to its ticket, admission, registration
++  // fee, or paid place. A person or dollar amount alone is insufficient.
++  if (
++    !/\b(?:tickets?|admission|individual registration fee|paid price per (?:participant|attendee)|paid (?:tickets?|seats?|places?|reservations?|registrations?)|ticket price field)\b/i.test(
++      request,
++    )
++  )
++    return;
++  if (
++    (/^(?:lower|reduce) /i.test(amount) && cents >= current) ||
++    (/^(?:raise|increase) /i.test(amount) && cents <= current)
++  )
++    return;
++  const other = clauses.filter((s) => s !== amount);
++  if (
++    !(
++      active.test(amount) &&
++      other.every((s) => supplementary.test(s) || useTheRate.test(s))
++    ) &&
++    !(stated.test(amount) && other.length === 1 && useTheRate.test(other[0]))
++  )
++    return;
++  const refs = Object.values(passages)
++    .filter((p) => p.sourceId === original.id)
++    .map(({ sourceId, quote }) => ({ sourceId, quote }));
++  return {
++    raw: { edits: [["priceCents", cents, passageId]] },
++    cents,
++    literal,
++    sourceId: original.id,
++    passage: passage.quote,
++    refs,
++  };
++}
