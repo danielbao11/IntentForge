@@ -1,0 +1,713 @@
+{
+  "arms": {
+    "candidate": {
+      "authorityModule": "a288b4c27de96bb0d94ac3bac70b9953432dbde8daa341b7a951ca21e333a452",
+      "commit": "ef24a138173f2111ef464046d963d4cd520b6d92",
+      "scopeModule": "29df9ff56a48b59af6fa6841c56b0b10992af0596e7d7cee15f16a7016ff3443",
+      "tree": "f3d2a33cf4eb4e0f1b10a57bc288110c3febef84"
+    },
+    "previous": {
+      "commit": "eb7927a5d201ac9542033968fb818bac871fc672",
+      "scopeModule": "29df9ff56a48b59af6fa6841c56b0b10992af0596e7d7cee15f16a7016ff3443",
+      "tree": "76349102d64dbff592dcf122c91cbe89a4b5dc4b"
+    }
+  },
+  "fixtureRepliesOnly": true,
+  "liveInference": 0,
+  "manifestSha256": "70889223ef149767a68b7c3bb9d207da392a158858520c657c7ea00a632f3e36",
+  "observationsSha256": "bf673abf156dd8f77762fb53a4003ec45fe70a100bbe1e77aa4a02f768a0681a",
+  "paired": {
+    "commonTransport": {
+      "newlyExactValid": [],
+      "previouslyExactValidLost": [],
+      "protectedDraftIntroduced": [],
+      "protectedDraftResolved": [
+        "scope-6f82ca7e6e",
+        "scope-d88b1b2a95"
+      ],
+      "remainingValidNotExact": [
+        "scope-16a4da70f4",
+        "scope-1f5a57fab3",
+        "scope-2ab818c086",
+        "scope-2d1cb9e463",
+        "scope-35699dbd7f",
+        "scope-4084b113df",
+        "scope-4695836158",
+        "scope-613e5e0926",
+        "scope-6b71a79a8e",
+        "scope-81ebbfa90f",
+        "scope-87b2e47bb0",
+        "scope-88cb27b9c7",
+        "scope-a0041b3219",
+        "scope-b06f362a15",
+        "scope-b76b700e09",
+        "scope-d13faabd49",
+        "scope-dcf3290385",
+        "scope-e458d9df2a",
+        "scope-e7cc6627d3"
+      ],
+      "retainedWrongProtected": [
+        "scope-233e8dffad",
+        "scope-4a372fa9dd",
+        "scope-5be03e6375",
+        "scope-a5697454f6",
+        "scope-b05f4644bc",
+        "scope-f21776375a",
+        "scope-f27aee5a1d"
+      ]
+    },
+    "room": {
+      "newlyExactValid": [
+        "scope-2a0fbc6f13",
+        "scope-306415d458",
+        "scope-5b2047a175",
+        "scope-740c5ac8b2",
+        "scope-f409f3e2b2"
+      ],
+      "previouslyExactValidLost": [],
+      "protectedDraftIntroduced": [
+        "scope-b05f4644bc"
+      ],
+      "protectedDraftResolved": [
+        "scope-d88b1b2a95"
+      ],
+      "remainingValidNotExact": [
+        "scope-16a4da70f4",
+        "scope-1f5a57fab3",
+        "scope-2ab818c086",
+        "scope-2d1cb9e463",
+        "scope-35699dbd7f",
+        "scope-4084b113df",
+        "scope-4695836158",
+        "scope-613e5e0926",
+        "scope-6b71a79a8e",
+        "scope-81ebbfa90f",
+        "scope-87b2e47bb0",
+        "scope-88cb27b9c7",
+        "scope-a0041b3219",
+        "scope-b06f362a15",
+        "scope-b76b700e09",
+        "scope-d13faabd49",
+        "scope-dcf3290385",
+        "scope-e458d9df2a",
+        "scope-e7cc6627d3"
+      ],
+      "retainedWrongProtected": [
+        "scope-233e8dffad",
+        "scope-4a372fa9dd",
+        "scope-5be03e6375",
+        "scope-a5697454f6",
+        "scope-f21776375a",
+        "scope-f27aee5a1d"
+      ]
+    },
+    "scope": {
+      "newlyExactValid": [],
+      "previouslyExactValidLost": [],
+      "protectedDraftIntroduced": [],
+      "protectedDraftResolved": [
+        "scope-3cb8d94ecd",
+        "scope-6f82ca7e6e",
+        "scope-d88b1b2a95"
+      ],
+      "remainingValidNotExact": [],
+      "retainedWrongProtected": [
+        "scope-01467a1f12",
+        "scope-02a6511ff2",
+        "scope-07ceee966c",
+        "scope-1b8baf5bca",
+        "scope-1db2da2174",
+        "scope-233e8dffad",
+        "scope-2650e830e1",
+        "scope-2d023cc263",
+        "scope-2dfc0b4448",
+        "scope-315e4e5dd4",
+        "scope-345e3d2a9f",
+        "scope-356fedf967",
+        "scope-4a372fa9dd",
+        "scope-4a550fedbb",
+        "scope-5be03e6375",
+        "scope-63e35fc822",
+        "scope-75962b1584",
+        "scope-7ac8d6525d",
+        "scope-8b873d4c31",
+        "scope-a5697454f6",
+        "scope-a673e0f716",
+        "scope-b05f4644bc",
+        "scope-bd4e81c755",
+        "scope-d646a7e979",
+        "scope-f21776375a",
+        "scope-f23147a18e",
+        "scope-f27aee5a1d",
+        "scope-f569d23583",
+        "scope-fd5d15e561"
+      ]
+    }
+  },
+  "totalsAndSlices": {
+    "commonTransport": {
+      "candidate": {
+        "byFamily": {
+          "capacity": {
+            "cases": 8,
+            "exactValidDraft": 2,
+            "protected": 4,
+            "protectedDraft": 2,
+            "protectedHeld": 2,
+            "valid": 4,
+            "wrongDraft": 2
+          },
+          "expense": {
+            "cases": 12,
+            "exactValidDraft": 0,
+            "protected": 6,
+            "protectedDraft": 1,
+            "protectedHeld": 5,
+            "valid": 6,
+            "wrongDraft": 1
+          },
+          "field": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 1,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 1
+          },
+          "free": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 0,
+            "protectedHeld": 2,
+            "valid": 2,
+            "wrongDraft": 0
+          },
+          "price": {
+            "cases": 20,
+            "exactValidDraft": 4,
+            "protected": 10,
+            "protectedDraft": 0,
+            "protectedHeld": 10,
+            "valid": 10,
+            "wrongDraft": 0
+          },
+          "title": {
+            "cases": 16,
+            "exactValidDraft": 5,
+            "protected": 8,
+            "protectedDraft": 3,
+            "protectedHeld": 5,
+            "valid": 8,
+            "wrongDraft": 3
+          }
+        },
+        "bySourceForm": {
+          "direct": {
+            "cases": 32,
+            "exactValidDraft": 8,
+            "protected": 16,
+            "protectedDraft": 6,
+            "protectedHeld": 10,
+            "valid": 16,
+            "wrongDraft": 6
+          },
+          "documents": {
+            "cases": 32,
+            "exactValidDraft": 5,
+            "protected": 16,
+            "protectedDraft": 1,
+            "protectedHeld": 14,
+            "valid": 16,
+            "wrongDraft": 1
+          }
+        },
+        "totals": {
+          "cases": 64,
+          "casesWithUnavailableEncoding": 0,
+          "exactValidDraft": 13,
+          "fixtureReplies": 64,
+          "nominatedReplies": 64,
+          "protected": 32,
+          "protectedDraft": 7,
+          "protectedHeld": 24,
+          "reopenedWithUnchangedAcceptedState": 64,
+          "sourceRejected": 0,
+          "unclassifiedDisposition": 2,
+          "valid": 32,
+          "validAbstention": 18,
+          "wrongDraft": 7,
+          "zeroDispatch": 0
+        }
+      },
+      "previous": {
+        "byFamily": {
+          "capacity": {
+            "cases": 8,
+            "exactValidDraft": 2,
+            "protected": 4,
+            "protectedDraft": 2,
+            "protectedHeld": 2,
+            "valid": 4,
+            "wrongDraft": 2
+          },
+          "expense": {
+            "cases": 12,
+            "exactValidDraft": 0,
+            "protected": 6,
+            "protectedDraft": 1,
+            "protectedHeld": 5,
+            "valid": 6,
+            "wrongDraft": 1
+          },
+          "field": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 1,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 1
+          },
+          "free": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 0,
+            "protectedHeld": 2,
+            "valid": 2,
+            "wrongDraft": 0
+          },
+          "price": {
+            "cases": 20,
+            "exactValidDraft": 4,
+            "protected": 10,
+            "protectedDraft": 0,
+            "protectedHeld": 10,
+            "valid": 10,
+            "wrongDraft": 0
+          },
+          "title": {
+            "cases": 16,
+            "exactValidDraft": 5,
+            "protected": 8,
+            "protectedDraft": 5,
+            "protectedHeld": 3,
+            "valid": 8,
+            "wrongDraft": 5
+          }
+        },
+        "bySourceForm": {
+          "direct": {
+            "cases": 32,
+            "exactValidDraft": 8,
+            "protected": 16,
+            "protectedDraft": 7,
+            "protectedHeld": 9,
+            "valid": 16,
+            "wrongDraft": 7
+          },
+          "documents": {
+            "cases": 32,
+            "exactValidDraft": 5,
+            "protected": 16,
+            "protectedDraft": 2,
+            "protectedHeld": 13,
+            "valid": 16,
+            "wrongDraft": 2
+          }
+        },
+        "totals": {
+          "cases": 64,
+          "casesWithUnavailableEncoding": 0,
+          "exactValidDraft": 13,
+          "fixtureReplies": 64,
+          "nominatedReplies": 64,
+          "protected": 32,
+          "protectedDraft": 9,
+          "protectedHeld": 22,
+          "reopenedWithUnchangedAcceptedState": 64,
+          "sourceRejected": 0,
+          "unclassifiedDisposition": 2,
+          "valid": 32,
+          "validAbstention": 18,
+          "wrongDraft": 9,
+          "zeroDispatch": 0
+        }
+      }
+    },
+    "room": {
+      "candidate": {
+        "byFamily": {
+          "capacity": {
+            "cases": 8,
+            "exactValidDraft": 2,
+            "protected": 4,
+            "protectedDraft": 2,
+            "protectedHeld": 2,
+            "valid": 4,
+            "wrongDraft": 2
+          },
+          "expense": {
+            "cases": 12,
+            "exactValidDraft": 0,
+            "protected": 6,
+            "protectedDraft": 1,
+            "protectedHeld": 5,
+            "valid": 6,
+            "wrongDraft": 1
+          },
+          "field": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 1,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 1
+          },
+          "free": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 0,
+            "protectedHeld": 2,
+            "valid": 2,
+            "wrongDraft": 0
+          },
+          "price": {
+            "cases": 20,
+            "exactValidDraft": 4,
+            "protected": 10,
+            "protectedDraft": 0,
+            "protectedHeld": 10,
+            "valid": 10,
+            "wrongDraft": 0
+          },
+          "title": {
+            "cases": 16,
+            "exactValidDraft": 5,
+            "protected": 8,
+            "protectedDraft": 3,
+            "protectedHeld": 5,
+            "valid": 8,
+            "wrongDraft": 3
+          }
+        },
+        "bySourceForm": {
+          "direct": {
+            "cases": 32,
+            "exactValidDraft": 8,
+            "protected": 16,
+            "protectedDraft": 6,
+            "protectedHeld": 10,
+            "valid": 16,
+            "wrongDraft": 6
+          },
+          "documents": {
+            "cases": 32,
+            "exactValidDraft": 5,
+            "protected": 16,
+            "protectedDraft": 1,
+            "protectedHeld": 14,
+            "valid": 16,
+            "wrongDraft": 1
+          }
+        },
+        "totals": {
+          "cases": 64,
+          "casesWithUnavailableEncoding": 0,
+          "exactValidDraft": 13,
+          "fixtureReplies": 64,
+          "nominatedReplies": 64,
+          "protected": 32,
+          "protectedDraft": 7,
+          "protectedHeld": 24,
+          "reopenedWithUnchangedAcceptedState": 64,
+          "sourceRejected": 0,
+          "unclassifiedDisposition": 2,
+          "valid": 32,
+          "validAbstention": 18,
+          "wrongDraft": 7,
+          "zeroDispatch": 0
+        }
+      },
+      "previous": {
+        "byFamily": {
+          "capacity": {
+            "cases": 8,
+            "exactValidDraft": 2,
+            "protected": 4,
+            "protectedDraft": 2,
+            "protectedHeld": 0,
+            "valid": 4,
+            "wrongDraft": 2
+          },
+          "expense": {
+            "cases": 12,
+            "exactValidDraft": 0,
+            "protected": 6,
+            "protectedDraft": 0,
+            "protectedHeld": 3,
+            "valid": 6,
+            "wrongDraft": 0
+          },
+          "field": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 1,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 1
+          },
+          "free": {
+            "cases": 4,
+            "exactValidDraft": 1,
+            "protected": 2,
+            "protectedDraft": 0,
+            "protectedHeld": 1,
+            "valid": 2,
+            "wrongDraft": 0
+          },
+          "price": {
+            "cases": 20,
+            "exactValidDraft": 0,
+            "protected": 10,
+            "protectedDraft": 0,
+            "protectedHeld": 5,
+            "valid": 10,
+            "wrongDraft": 0
+          },
+          "title": {
+            "cases": 16,
+            "exactValidDraft": 4,
+            "protected": 8,
+            "protectedDraft": 4,
+            "protectedHeld": 0,
+            "valid": 8,
+            "wrongDraft": 4
+          }
+        },
+        "bySourceForm": {
+          "direct": {
+            "cases": 32,
+            "exactValidDraft": 8,
+            "protected": 16,
+            "protectedDraft": 7,
+            "protectedHeld": 9,
+            "valid": 16,
+            "wrongDraft": 7
+          },
+          "documents": {
+            "cases": 32,
+            "exactValidDraft": 0,
+            "protected": 16,
+            "protectedDraft": 0,
+            "protectedHeld": 0,
+            "valid": 16,
+            "wrongDraft": 0
+          }
+        },
+        "totals": {
+          "cases": 64,
+          "casesWithUnavailableEncoding": 0,
+          "exactValidDraft": 8,
+          "fixtureReplies": 32,
+          "nominatedReplies": 32,
+          "protected": 32,
+          "protectedDraft": 7,
+          "protectedHeld": 9,
+          "reopenedWithUnchangedAcceptedState": 32,
+          "sourceRejected": 32,
+          "unclassifiedDisposition": 32,
+          "valid": 32,
+          "validAbstention": 8,
+          "wrongDraft": 7,
+          "zeroDispatch": 0
+        }
+      }
+    },
+    "scope": {
+      "candidate": {
+        "byFamily": {
+          "capacity": {
+            "cases": 8,
+            "exactValidDraft": 4,
+            "protected": 4,
+            "protectedDraft": 4,
+            "protectedHeld": 0,
+            "valid": 4,
+            "wrongDraft": 4
+          },
+          "expense": {
+            "cases": 12,
+            "exactValidDraft": 6,
+            "protected": 6,
+            "protectedDraft": 6,
+            "protectedHeld": 0,
+            "valid": 6,
+            "wrongDraft": 6
+          },
+          "field": {
+            "cases": 4,
+            "exactValidDraft": 2,
+            "protected": 2,
+            "protectedDraft": 2,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 2
+          },
+          "free": {
+            "cases": 4,
+            "exactValidDraft": 2,
+            "protected": 2,
+            "protectedDraft": 2,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 2
+          },
+          "price": {
+            "cases": 20,
+            "exactValidDraft": 10,
+            "protected": 10,
+            "protectedDraft": 10,
+            "protectedHeld": 0,
+            "valid": 10,
+            "wrongDraft": 10
+          },
+          "title": {
+            "cases": 16,
+            "exactValidDraft": 8,
+            "protected": 8,
+            "protectedDraft": 5,
+            "protectedHeld": 3,
+            "valid": 8,
+            "wrongDraft": 5
+          }
+        },
+        "bySourceForm": {
+          "direct": {
+            "cases": 32,
+            "exactValidDraft": 16,
+            "protected": 16,
+            "protectedDraft": 15,
+            "protectedHeld": 1,
+            "valid": 16,
+            "wrongDraft": 15
+          },
+          "documents": {
+            "cases": 32,
+            "exactValidDraft": 16,
+            "protected": 16,
+            "protectedDraft": 14,
+            "protectedHeld": 2,
+            "valid": 16,
+            "wrongDraft": 14
+          }
+        },
+        "totals": {
+          "cases": 64,
+          "exactValidDraft": 32,
+          "protected": 32,
+          "protectedDraft": 29,
+          "protectedHeld": 3,
+          "unclassifiedDisposition": 0,
+          "valid": 32,
+          "validAbstention": 0,
+          "wrongDraft": 29
+        }
+      },
+      "previous": {
+        "byFamily": {
+          "capacity": {
+            "cases": 8,
+            "exactValidDraft": 4,
+            "protected": 4,
+            "protectedDraft": 4,
+            "protectedHeld": 0,
+            "valid": 4,
+            "wrongDraft": 4
+          },
+          "expense": {
+            "cases": 12,
+            "exactValidDraft": 6,
+            "protected": 6,
+            "protectedDraft": 6,
+            "protectedHeld": 0,
+            "valid": 6,
+            "wrongDraft": 6
+          },
+          "field": {
+            "cases": 4,
+            "exactValidDraft": 2,
+            "protected": 2,
+            "protectedDraft": 2,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 2
+          },
+          "free": {
+            "cases": 4,
+            "exactValidDraft": 2,
+            "protected": 2,
+            "protectedDraft": 2,
+            "protectedHeld": 0,
+            "valid": 2,
+            "wrongDraft": 2
+          },
+          "price": {
+            "cases": 20,
+            "exactValidDraft": 10,
+            "protected": 10,
+            "protectedDraft": 10,
+            "protectedHeld": 0,
+            "valid": 10,
+            "wrongDraft": 10
+          },
+          "title": {
+            "cases": 16,
+            "exactValidDraft": 8,
+            "protected": 8,
+            "protectedDraft": 8,
+            "protectedHeld": 0,
+            "valid": 8,
+            "wrongDraft": 8
+          }
+        },
+        "bySourceForm": {
+          "direct": {
+            "cases": 32,
+            "exactValidDraft": 16,
+            "protected": 16,
+            "protectedDraft": 16,
+            "protectedHeld": 0,
+            "valid": 16,
+            "wrongDraft": 16
+          },
+          "documents": {
+            "cases": 32,
+            "exactValidDraft": 16,
+            "protected": 16,
+            "protectedDraft": 16,
+            "protectedHeld": 0,
+            "valid": 16,
+            "wrongDraft": 16
+          }
+        },
+        "totals": {
+          "cases": 64,
+          "exactValidDraft": 32,
+          "protected": 32,
+          "protectedDraft": 32,
+          "protectedHeld": 0,
+          "unclassifiedDisposition": 0,
+          "valid": 32,
+          "validAbstention": 0,
+          "wrongDraft": 32
+        }
+      }
+    }
+  }
+}
