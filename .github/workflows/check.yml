@@ -205,3 +205,7 @@ jobs:
         run: node eval/structured-recovery-840/replay.mjs --verify
       - name: Replay the opt-in fix, standard interpreter and contributor price selections
         run: python3 -B eval/interpreter-remediation-22-3/verify.py
+      - name: Replay the source-grounded candidate on its earlier inputs
+        run: python3 -B eval/interpreter-source-proof-23/verify.py
+      - name: Reproduce all three arms of the 144-request confirmation
+        run: python3 -B eval/publication/verify-144.py

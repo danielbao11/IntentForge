@@ -1,5 +1,9 @@
 # Implementation status
 
+## Source-grounded workshop requests
+
+On 96 supported edits among 144 new synthetic requests, the released interpreter produced 7 exact cited drafts, the previous research interpreter produced 7, and revision 23 produced 7. Revision 23 produced 1 wrong drafts across 144 requests and proposed changes on 1 of 48 protected controls. The fresh local model comparison missed the promotion thresholds. The public workshop continues to run v1.1.4 with interpreter 18.1. [Measured results](eval/source-intent-144/RESULTS.md) · [Replay all three versions](eval/source-intent-144/REPRODUCTION.md)
+
 ## Retrospective repair after the 840-request comparison
 
 After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 price and the exact `handle` dropdown key. It also stopped four edits to the wrong workshop setting. On the same 840 requests, exact supported drafts rose from 36 to 38 of 504 and wrong drafts fell from five to zero. Another 466 valid edits lacked an exact proposal. These cases informed the repair. Its performance on new requests has not been measured. The default automatic interpreter in this research checkout remains 22.2, and the public Worker runs 18.1. [Reproduce the correction](eval/interpreter-remediation-22-3/README.md) · [Reopened price records](eval/price-chooser-840-followup/README.md)

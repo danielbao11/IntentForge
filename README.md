@@ -8,6 +8,10 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ![Two pending requests beside the working registration form. Each shows a $50 surplus alone. The combined preview shows 28 paid places × $25 against $750 in costs, with three alternatives to close the $50 gap.](docs/design/review/workflows/hosted-witness-1440x900.png)
 
+## Source-grounded workshop requests
+
+On 96 supported edits among 144 new synthetic requests, the released interpreter produced 7 exact cited drafts, the previous research interpreter produced 7, and revision 23 produced 7. Revision 23 produced 1 wrong drafts across 144 requests and proposed changes on 1 of 48 protected controls. The fresh local model comparison missed the promotion thresholds. The public workshop continues to run v1.1.4 with interpreter 18.1. [Measured results](eval/source-intent-144/RESULTS.md) · [Replay all three versions](eval/source-intent-144/REPRODUCTION.md)
+
 ## Research build
 
 On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](eval/interpreter-transfer-840/REPRODUCE.md) · [Printable research report](docs/evidence/IntentForge-Research-22-2-840.pdf)
