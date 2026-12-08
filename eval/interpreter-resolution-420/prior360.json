@@ -1,0 +1,92 @@
+{
+  "condition": "Previously disclosed 360-case archive. All three source trees re-executed. Models receive no new requests. Each native reply must match case, attempt ordinal, settings and the entire body. Grounding rubric is unchanged.",
+  "counts": {
+    "previous": {
+      "cases": 360,
+      "attempts": 360,
+      "missing": 0,
+      "exact": 91,
+      "actionableExact": 16,
+      "proposed": 17,
+      "wrong": 1
+    },
+    "priorCandidate": {
+      "cases": 360,
+      "attempts": 340,
+      "missing": 0,
+      "exact": 90,
+      "actionableExact": 14,
+      "proposed": 15,
+      "wrong": 1
+    },
+    "candidate": {
+      "cases": 360,
+      "attempts": 316,
+      "missing": 0,
+      "exact": 113,
+      "actionableExact": 36,
+      "proposed": 36,
+      "wrong": 0
+    }
+  },
+  "candidateComparedTo": {
+    "previous": {
+      "lostExact": [],
+      "newWrong": [],
+      "sameWrong": [],
+      "gainedActionable": [
+        "loft360-007",
+        "loft360-008",
+        "loft360-037",
+        "loft360-057",
+        "loft360-080",
+        "loft360-082",
+        "loft360-084",
+        "loft360-126",
+        "loft360-137",
+        "loft360-151",
+        "loft360-178",
+        "loft360-184",
+        "loft360-264",
+        "loft360-272",
+        "loft360-298",
+        "loft360-310",
+        "loft360-323",
+        "loft360-334",
+        "loft360-348",
+        "loft360-355"
+      ]
+    },
+    "priorCandidate": {
+      "lostExact": [],
+      "newWrong": [],
+      "sameWrong": [],
+      "gainedActionable": [
+        "loft360-007",
+        "loft360-008",
+        "loft360-037",
+        "loft360-057",
+        "loft360-080",
+        "loft360-082",
+        "loft360-084",
+        "loft360-126",
+        "loft360-128",
+        "loft360-137",
+        "loft360-151",
+        "loft360-178",
+        "loft360-184",
+        "loft360-225",
+        "loft360-264",
+        "loft360-272",
+        "loft360-298",
+        "loft360-310",
+        "loft360-323",
+        "loft360-334",
+        "loft360-348",
+        "loft360-355"
+      ]
+    }
+  },
+  "unmatchedCases": [],
+  "eligible": true
+}
