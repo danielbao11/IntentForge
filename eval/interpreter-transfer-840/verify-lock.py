@@ -1,15 +1,17 @@
 """Compare the replication corpus, methods and interpreter identities with public Git objects."""
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 
 
 STUDY = Path(__file__).resolve().parent
 REPO = STUDY.parents[1]
 PREFIX = STUDY.relative_to(REPO).as_posix()
-CORPUS = "f7c85c46af1a2566b6541ac127f1622366142f60"
-RUNTIME = "59a9437b46e31e74d77953c45724a524f577f057"
-ARMS = "520f55f6d174f105a38aebbdf6cc800ffc6541df"
+CORPUS = "14d8d78cc22d9ca075635a15e0ca9273e45e7681"
+RUNTIME = "6916ec9ec212e3637426051c9f659b55ec5c8336"
+ARMS = "67eefcc708eef4ee2c541351e1bcda6a84d02de6"
 
 
 def match_blob(commit, path):
@@ -31,8 +33,10 @@ def main():
         match_blob(CORPUS, path)
 
     identity = json.loads(match_blob(ARMS, f"{PREFIX}/identity.json"))
-    if identity["candidateCommit"] != RUNTIME:
-        raise ValueError("The locked interpreter identity points to another runtime")
+    tree = subprocess.check_output(["git", "--no-replace-objects", "rev-parse", RUNTIME+"^{tree}"],
+                                   cwd=REPO, text=True).strip()
+    if identity["candidateTree"] != tree:
+        raise ValueError("The locked interpreter identity points to another runtime tree")
     for name in identity["frozenHashes"]:
         match_blob(ARMS, f"{PREFIX}/{name}")
     for path in identity["sharedHashes"]:
@@ -44,4 +48,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if os.environ.get("GIT_REPLACE_REF_BASE", "").startswith("refs/intentforge-replay/"):
+        main()
+    else:
+        wrapper = STUDY.parent / "publication/with-sources.py"
+        raise SystemExit(subprocess.run([sys.executable, "-B", wrapper, sys.executable, "-B", __file__]).returncode)

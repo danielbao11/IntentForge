@@ -156,11 +156,6 @@ jobs:
           node "$study/literal-counterfactual.mjs" --verify
           node eval/structured-recovery-378/audit.mjs --verify
           node eval/structured-recovery-378/price-coverage.mjs --verify
-      - name: Verify complete contributor-selected prices against frozen public runtimes
-        run: |
-          git fetch --no-tags --depth=1 origin 4c40c4088eb1f15cec767cee1aaa24cf37e87096
-          node eval/price-chooser-words/replay.mjs --verify
-          node eval/price-chooser-words/boundaries.mjs --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo
   replication_840:
@@ -168,15 +163,27 @@ jobs:
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        shell: python3 -B eval/publication/with-sources.py bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-          fetch-depth: 0
+      - name: Fetch only the checked commit's ancestors
+        shell: bash
+        run: |
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+            git fetch --no-tags --unshallow origin "$GITHUB_SHA"
+          fi
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Verify complete contributor-selected prices against the published trees
+        run: |
+          node eval/price-chooser-words/replay.mjs --verify
+          node eval/price-chooser-words/boundaries.mjs --verify
       - name: Match preregistration, runtime, arm lock and rubric
         run: |
           study=eval/interpreter-transfer-840
