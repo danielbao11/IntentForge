@@ -1,5 +1,11 @@
 # Release checklist
 
+## Interpreter 21.2 release decision
+
+On 600 new synthetic workshop requests with a local model, released interpreter 18.1 completed 33/360 valid changes with the expected operation and source. Candidate 21.2 completed 39/360. Wrong drafts across all cases went from 19 to 13. The candidate introduced 0 new or changed wrong drafts and lost 5 earlier exact outcomes. It missed the registered release conditions. The public app stays on v1.1.4. [600-case results](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/interpreter-confirmation-600/RESULTS.md)
+
+In the separate explicit-selection workflow, a contributor supplied the intended source and amount. The research chooser saved all 135/135 intended pending prices, up from 109/135. The accepted ticket stayed at $25. This measures what a knowledgeable contributor can select. [135-case human-selection audit](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/price-choice-recovery/FRESH-METHOD.md)
+
 ## Interpreter release v1.1.4 · December 7, 2026
 
 On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Preregistered confirmation](../eval/interpreter-confirmation-200/RESULTS.md) · [Retained unsuccessful experiment](../eval/interpreter-holdout-160/RESULTS.md)

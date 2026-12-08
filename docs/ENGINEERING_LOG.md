@@ -1,5 +1,11 @@
 # Engineering log
 
+## Interpreter 21.2 release decision
+
+On 600 new synthetic workshop requests with a local model, released interpreter 18.1 completed 33/360 valid changes with the expected operation and source. Candidate 21.2 completed 39/360. Wrong drafts across all cases went from 19 to 13. The candidate introduced 0 new or changed wrong drafts and lost 5 earlier exact outcomes. It missed the registered release conditions. The public app stays on v1.1.4. [600-case results](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/interpreter-confirmation-600/RESULTS.md)
+
+In the separate explicit-selection workflow, a contributor supplied the intended source and amount. The research chooser saved all 135/135 intended pending prices, up from 109/135. The accepted ticket stayed at $25. This measures what a knowledgeable contributor can select. [135-case human-selection audit](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/price-choice-recovery/FRESH-METHOD.md)
+
 ## Human price selection and interpreter scope
 
 The 480-case study recorded 47 valid price misses where a native model supplied the expected amount without its citation. A separate SQLite audit reproduced an error in explicit human selections. The v1.1.4 chooser offered a shortened amount in a compound USD quote. A research-branch correction retains the complete quoted span and verifies the selected integer amount on the authority. The same branch preserves the original scoped-interpretation failures and checks the corrected title, capacity and field behavior. [Price-choice audit](https://github.com/danielbao11/IntentForge/tree/research/reviewed-interpreter/eval/price-choice-recovery) · [Matched SQLite scope cases](https://github.com/danielbao11/IntentForge/tree/research/reviewed-interpreter/eval/interpreter-remediation-21-2)
