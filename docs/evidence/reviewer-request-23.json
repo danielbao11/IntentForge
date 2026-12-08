@@ -1,0 +1,124 @@
+{
+  "interpreterCommit": "51650f2aadfe65e4b37491a0e8294b447f3f93bc",
+  "reviewerCommits": [
+    "48910531e9d99d23d9c50bb5401597a3dbf0b03d",
+    "2a43a7a33c323fb7a2df88d42baa9b0ceb9f4d5d"
+  ],
+  "fictional": true,
+  "roomRequests": 2,
+  "physicalModelAttempts": 1,
+  "hostedCalls": 0,
+  "runtime": {
+    "name": "llama.cpp",
+    "build": "b13043",
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "transport": "literal IPv4 loopback",
+    "contextTokens": 4096,
+    "outputLimit": 512,
+    "temperature": 0,
+    "seed": 2026120703
+  },
+  "inputs": [
+    {
+      "note": "The total planned workshop expense is $698.47.",
+      "request": "Use the Reviewer note to set the workshop’s total planned expense."
+    },
+    {
+      "source": "brief",
+      "request": "Several of our neighbors want to attend but cannot afford a ticket. Could the workshop have 13 free places in total so they can join us?"
+    }
+  ],
+  "outcomes": [
+    {
+      "revision": "workshop-interpreter/23",
+      "request": "Use the Reviewer note to set the workshop’s total planned expense.",
+      "source": {
+        "title": "Reviewer note",
+        "version": 1
+      },
+      "status": "pending",
+      "httpStatus": 200,
+      "method": "explicit directive",
+      "modelAttempts": [],
+      "contributor": {
+        "name": "Organizer",
+        "role": "owner"
+      },
+      "basedOnRevision": 1,
+      "explanation": "Use the cited total planned workshop expense.",
+      "interpretationCode": "explicit_directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 69847
+        }
+      ],
+      "citations": [
+        {
+          "source": "Reviewer note",
+          "version": 1,
+          "quote": "The total planned workshop expense is $698.47."
+        },
+        {
+          "source": "Original request",
+          "version": 1,
+          "quote": "Use the Reviewer note to set the workshop’s total planned expense."
+        }
+      ],
+      "preview": {
+        "balanceCents": 10153
+      },
+      "accepted": {
+        "head": 1,
+        "unchanged": true,
+        "capacity": 40,
+        "freePlaces": 8,
+        "paidTicketCents": 2500,
+        "expenseCents": 65000,
+        "registrations": 0
+      }
+    },
+    {
+      "revision": "workshop-interpreter/23",
+      "request": "Several of our neighbors want to attend but cannot afford a ticket. Could the workshop have 13 free places in total so they can join us?",
+      "source": {
+        "title": "Workshop brief",
+        "version": 1
+      },
+      "status": "error",
+      "httpStatus": 200,
+      "method": "Local loopback model attempted",
+      "modelAttempts": [
+        {
+          "outcome": "invalid",
+          "reason": "An edit needs a target, copied value and passage ID.",
+          "latencyMs": 2537,
+          "usage": {
+            "promptTokens": 574,
+            "outputTokens": 13
+          }
+        }
+      ],
+      "modelReportedByLocalServer": "qwen2.5-7b-instruct-q4_k_m",
+      "contributor": {
+        "name": "Organizer",
+        "role": "owner"
+      },
+      "basedOnRevision": 1,
+      "explanation": "An edit needs a target, copied value and passage ID.",
+      "interpretationCode": "invalid_model_output",
+      "ops": [],
+      "citations": [],
+      "accepted": {
+        "head": 1,
+        "unchanged": true,
+        "capacity": 40,
+        "freePlaces": 8,
+        "paidTicketCents": 2500,
+        "expenseCents": 65000,
+        "registrations": 0
+      }
+    }
+  ]
+}
