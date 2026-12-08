@@ -1,5 +1,9 @@
 # Engineering log
 
+## The 840-request replication
+
+On the earlier 720 disclosed requests, the same repair recovered four lost capacity decisions and removed the 34 incorrect drafts made by revision 22.1. It produced 65/432 exact valid edits there. Those cases informed the repair. On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](../eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](../eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](../eval/interpreter-transfer-840/REPRODUCE.md)
+
 ## A failed cost request and a time-limited ticket price
 
 A contributor had a $683.42 expense update in a named document. After an invalid model response, the earlier interface offered another attempt or a ticket-price action. The browser regression reproduced the missing field-and-value action. The revised discussion opens a structured edit with the original request and document in view. The contributor enters the value and selects a complete passage. The room validates that quotation against the reviewed source version. In the browser test, the draft projected $116.58 to spare and the accepted expense stayed at $650. [Authority test](../tests/server-contributor-citation.test.ts) · [Visual review at four sizes](visual-qa/structured-recovery) · [SQLite verification](../eval/structured-recovery-314)

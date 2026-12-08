@@ -1,5 +1,9 @@
 # Implementation status
 
+## The 840-request replication
+
+On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](eval/interpreter-transfer-840/REPRODUCE.md)
+
 ## The 720-request transfer study
 
 On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](eval/interpreter-transfer-720/RESULTS.md) · [Why valid requests were missed](eval/interpreter-transfer-720/DIAGNOSIS.md)

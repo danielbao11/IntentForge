@@ -1,5 +1,13 @@
 # When two valid changes break a workshop budget
 
+## The 840-request replication
+
+On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](../eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](../eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](../eval/interpreter-transfer-840/REPRODUCE.md)
+
+The two independent scorers agreed on all reported counts and the release decision. All 1,680 scheduled results replay from the saved local model replies. The 840 inputs represent 140 authored situations with six related variants each. On the earlier 720 disclosed requests, the same repair recovered four lost capacity decisions and removed the 34 incorrect drafts made by revision 22.1. It produced 65/432 exact valid edits there. Those cases informed the repair.
+
+When the contributor supplied the correct field, value and source, all 468 missed cases were saved as pending changes with the complete source sentence. Of 153 price requests, the specific price picker supplied the complete literal on 152. The one miss preserved the amount but shortened “76 dollars even” to “76 dollars.” Every measured change remained pending and every earlier quote and answer survived reopening the database. [Contributor selection results](structured-recovery-840/README.md)
+
 ## The 720-request transfer study
 
 On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](interpreter-transfer-720/RESULTS.md) · [Research PDF](../docs/evidence/IntentForge-Research-22-1-720.pdf) · [Miss diagnosis](interpreter-transfer-720/DIAGNOSIS.md) · [Structured recovery](structured-recovery-314)

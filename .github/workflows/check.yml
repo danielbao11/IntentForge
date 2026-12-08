@@ -186,7 +186,6 @@ jobs:
       - name: Replay retrospective and SQLite controls against the locked runtime
         run: python3 -B eval/interpreter-remediation-22-2/verify-frozen.py
       - name: Replay all recorded trials, compare the independent grade and verify failure analysis
-        if: hashFiles('eval/interpreter-transfer-840/result-hashes.json', 'eval/interpreter-transfer-840/outcomes.ndjson', 'eval/interpreter-transfer-840/REPORT.md') != ''
         run: |
           study=eval/interpreter-transfer-840
           node "$study/replay.mjs"
@@ -195,3 +194,5 @@ jobs:
           diff -u "$study/independent-840.json" "$RUNNER_TEMP/independent-840.json"
           python3 -B "$study/report.py" --verify
           python3 -B eval/interpreter-transfer-720/inspect-misses.py --study "$study" --verify
+      - name: Verify contributor-selected edits and source passages in reopened rooms
+        run: node eval/structured-recovery-840/replay.mjs --verify
