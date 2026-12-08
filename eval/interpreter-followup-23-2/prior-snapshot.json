@@ -1,0 +1,88 @@
+{
+  "origin": {
+    "historical.json": "8a994bd882c42382f6ef1bbfa0a7b5afd42f5a0775462ffab08954b459442a1c",
+    "legacy.json": "6bd9f448abfdfe97deacd8b2a3668b8f4ecb2d70c979610a320b7a75fc7fbef5",
+    "source-intent-144.json": "9348b982fdfd90c24bbda6400055f1fa12700499a525c0e259388989ee4f8441",
+    "summary.json": "1614af70f42c102a15ac5b2427d4ffb5c9cdc9694c0323a5b07da8597b3a8628"
+  },
+  "original240Commit": "cf9f2f6813c0f70315809605ffa732b18df804ef",
+  "priorDisclosedStudies": {
+    "source-intent-144": {
+      "sha256": {
+        "expected.json": "a620d63cd21ad8df737ef99bee0ae21b3e91a79c678beb56037bc3d0417c1bfb",
+        "inputs.json": "41add96eea166a1cfb9243a0fabf946160ffd89cc585dcad8ea8a2aaafff72d6",
+        "outcomes.ndjson": "a8d4bcdde315336224437c4fbf129c60dacc7f452b4e278c3f980b6335217417",
+        "physical-responses.ndjson": "8c1a4b32576ddf4cd02328b8a183c1e83d23a3738228ae3975a57bdef343b828",
+        "score.json": "159121145e43148966a58e606a8b2f42e53cf8a6a6daecf8c319692fb189ba10"
+      },
+      "totals": {
+        "candidate": {
+          "completed": 144,
+          "exact": 19,
+          "proposed": 8,
+          "protectedProposal": 1,
+          "valid": 96,
+          "validExact": 7,
+          "wrong": 1
+        },
+        "previous": {
+          "completed": 144,
+          "exact": 19,
+          "proposed": 9,
+          "protectedProposal": 1,
+          "valid": 96,
+          "validExact": 7,
+          "wrong": 2
+        },
+        "retained": {
+          "completed": 144,
+          "exact": 19,
+          "proposed": 8,
+          "protectedProposal": 1,
+          "valid": 96,
+          "validExact": 7,
+          "wrong": 1
+        }
+      }
+    },
+    "source-intent-240": {
+      "sha256": {
+        "expected.json": "d4d2ed2e0f7a73f373941c7869ddda9c004bbb128bc862b289193c4c9379507f",
+        "inputs.json": "fb6723655f9698636d1483854b706202be4772d49bcca698dba4645fb56cf4ae",
+        "outcomes.ndjson": "bf6aab4ca94ffedc495a64600383313309608502f880fb60f3c29621f95facc5",
+        "physical-responses.ndjson": "99668478372cd787391dfe5f886982ad9aa5857575cba0567208dbb2b4597d2b",
+        "score.json": "88ce298e8732c71a02050679f0f7670f3b2bdb50c85fe552b6a4cc30ae9eda14"
+      },
+      "totals": {
+        "candidate": {
+          "completed": 240,
+          "exact": 32,
+          "proposed": 8,
+          "protectedProposal": 2,
+          "valid": 144,
+          "validExact": 5,
+          "wrong": 3
+        },
+        "previous": {
+          "completed": 240,
+          "exact": 31,
+          "proposed": 11,
+          "protectedProposal": 3,
+          "valid": 144,
+          "validExact": 5,
+          "wrong": 6
+        },
+        "retained": {
+          "completed": 240,
+          "exact": 32,
+          "proposed": 8,
+          "protectedProposal": 2,
+          "valid": 144,
+          "validExact": 5,
+          "wrong": 3
+        }
+      }
+    }
+  },
+  "retainedRuntimeCommit": "0adb2e01afac480f778a78c1ded131b4a25e949d"
+}

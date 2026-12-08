@@ -220,3 +220,17 @@ jobs:
             python3 -B "$study/verify.py"
             python3 -B "$study/supplemental/diagnose.py" --verify
           fi
+      - name: Verify the source-bound 23.2 comparison on 5,436 disclosed cases
+        run: python3 -B eval/publication/verify-23-2.py
+      - name: Reproduce all 139 contributor-assisted recoveries on the 240-request study
+        run: node eval/structured-recovery-240/replay.mjs --verify
+      - name: Verify the original 300-request comparison once the results are sealed
+        run: |
+          study=eval/source-intent-300
+          if [ -f "$study/result-hashes.json" ]; then
+            for artifact in outcomes.ndjson physical-responses.ndjson run.json power.json score.json independent-results.json RESULTS.md; do
+              test -s "$study/$artifact"
+            done
+            python3 -B "$study/test_scorer.py"
+            python3 -B "$study/verify.py"
+          fi
