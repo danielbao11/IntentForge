@@ -9,6 +9,13 @@ if __name__=='__main__':
     study=Path(__file__).resolve().parent
     load=lambda name:json.loads((study/name).read_bytes())
     identity=load('identity.json')
+    repo=study.parents[1]
+    manifest=load('manifest.json')
+    for name in ('manifest.json', *manifest['hashes']):
+        original=subprocess.check_output(['git','-C',repo,'show',identity['preregistration']+':eval/source-intent-240/'+name])
+        assert original==(study/name).read_bytes(),name
+    subprocess.run([sys.executable,'-B',study/'freeze.py',repo,'--verify'],check=True)
+    subprocess.run([sys.executable,'-B',study/'test_scorer.py'],check=True)
     for path,wanted in {**identity['frozenHashes'],**load('result-hashes.json')}.items():
         assert sha256((study/path).read_bytes()).hexdigest()==wanted,path
     assert sha256((study/'historical.json').read_bytes()).hexdigest()==identity['historicalReceiptSha256']
