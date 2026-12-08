@@ -18,10 +18,11 @@
   "frozenHashes": {
     "candidate.patch": "18571d65263122bf0b445cdc8290b10b1821007fa64f966a156952afa65ff945",
     "manifest.json": "1f2962d8617df12028c38eea6ef6e6982c7efe73aaf75909c53aa9d709ced508",
-    "study.mjs": "af81a69947275980b5613b06dab1d60c7e7ed43d208c72a622617b6e15193dff",
+    "study.mjs": "1761243a0243ea925488fdb0b23a8b7f77f7c7a66b64ace3a62c08c7f99ff548",
     "collect.mjs": "c2db4f7b4b6e0f14f8b694269cb6b4d5d2729f02f61887e0207a21d9aad89b25",
     "replay.mjs": "216c97f7814f56870b586d5b915d7b2986ddc9aa995e5355af36253b00fc3806",
-    "grade.py": "97a42ee4d7204d54ba14465622807b1bcb217371765d813f2a24efd1f92893c4"
+    "grade.py": "97a42ee4d7204d54ba14465622807b1bcb217371765d813f2a24efd1f92893c4",
+    "HARNESS-ERRATUM.md": "6a77d1445d55a78c8fe08c2771e48cdccaa58d384ee21f0c3d8426cca3b82b5d"
   },
   "model": "qwen2.5-7b-instruct-q4_k_m",
   "runtime": {
@@ -60,5 +61,7 @@
   },
   "perArmCaseMaximum": 2,
   "ceiling": 960,
-  "lockedUtc": "2026-12-08T00:58:07.055142+00:00"
+  "lockedUtc": "2026-12-08T00:58:07.055142+00:00",
+  "originalPremeasurementIdentityCommit": "033755eb7d84259e2302861062a9a8522eafaa1b",
+  "originalPremeasurementIdentitySha256": "7b0f82ec205237c17f54cf2b873e22b2b175ee57c40df63e40e6952978f602f5"
 }

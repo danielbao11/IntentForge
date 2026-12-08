@@ -93,7 +93,7 @@ export async function withStudy(run) {
     );
     const { checkBindingInput, bindingInput } = await load(
       paths.previous,
-      "worker",
+      "worker/model-input.ts",
     );
     const protocol = defineProtocol(
       cases,
