@@ -82,6 +82,10 @@ export async function interpretationUI(tab, base) {
         id: "fixture-citations",
         request: "Use the allocation note.",
         interpretation: "Reserve fourteen free places.",
+        inference: {
+          code: "source_verified_edit",
+          attempts: [{ readback: true }],
+        },
         status: "stale",
         ops: [{ op: "set", target: "freePlaces", value: 14 }],
         anchors: [{ sourceId: "fixture-note", quote }],
@@ -101,6 +105,16 @@ export async function interpretationUI(tab, base) {
   await tab.goto(base);
   await btn("14 free places").click();
   await dialog().getByRole("heading", { name: "Cited passages" }).waitFor();
+  await dialog()
+    .getByText("The workshop matched this edit", { exact: false })
+    .waitFor();
+  assert.equal(
+    await dialog()
+      .getByText("The live model selected this reading", { exact: false })
+      .count(),
+    0,
+  );
+
   assert.equal(
     await dialog().locator(".citation-list blockquote").textContent(),
     quote,
