@@ -1,0 +1,107 @@
+{
+  "synthetic": true,
+  "modelInference": false,
+  "observations": [
+    {
+      "request": "Use the ticket price from the North notice if approved.",
+      "title": "North Notice If Approved",
+      "text": "Ticket price is $61.84.",
+      "arms": [
+        {
+          "revision": "workshop-interpreter/17.2.1",
+          "dispatches": 1,
+          "output": {
+            "kind": "clarification",
+            "question": "Is the stated price approved for everyone?",
+            "choices": []
+          }
+        },
+        {
+          "revision": "workshop-interpreter/18",
+          "dispatches": 0,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Future paid ticket → $61.84.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 6184
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "memo-19",
+                "quote": "Ticket price is $61.84."
+              }
+            ]
+          },
+          "code": "explicit_directive"
+        }
+      ]
+    },
+    {
+      "request": "Use the ticket price from the staff-only notice.",
+      "title": "Staff-only notice",
+      "text": "Staff-only notice. Ticket price is $7.36.",
+      "arms": [
+        {
+          "revision": "workshop-interpreter/17.2.1",
+          "dispatches": 1,
+          "output": {
+            "kind": "clarification",
+            "question": "Is the stated price approved for everyone?",
+            "choices": []
+          }
+        },
+        {
+          "revision": "workshop-interpreter/18",
+          "dispatches": 0,
+          "output": {
+            "kind": "proposal",
+            "interpretation": "Future paid ticket → $7.36.",
+            "ops": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 736
+              }
+            ],
+            "refs": [
+              {
+                "sourceId": "memo-19",
+                "quote": "Ticket price is $7.36."
+              }
+            ]
+          },
+          "code": "explicit_directive"
+        }
+      ]
+    },
+    {
+      "request": "Use the ticket price from the crew sheet.",
+      "title": "Crew Sheet",
+      "text": "Crew Sheet. Planned workshop expense is $911.",
+      "arms": [
+        {
+          "revision": "workshop-interpreter/17.2.1",
+          "dispatches": 1,
+          "output": {
+            "kind": "clarification",
+            "question": "Is the stated price approved for everyone?",
+            "choices": []
+          }
+        },
+        {
+          "revision": "workshop-interpreter/18",
+          "dispatches": 1,
+          "output": {
+            "kind": "clarification",
+            "question": "Is the stated price approved for everyone?",
+            "choices": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1321 @@
+{
+  "byFamily": {
+    "document planned expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 8,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 8,
+        "wrongProposals": 0
+      }
+    },
+    "document ticket rate": {
+      "candidate": {
+        "exact": 3,
+        "rows": 20,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 3,
+        "rows": 20,
+        "wrongProposals": 0
+      }
+    },
+    "explicit planned expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 12,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 12,
+        "wrongProposals": 0
+      }
+    },
+    "explicit ticket rate": {
+      "candidate": {
+        "exact": 2,
+        "rows": 32,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 2,
+        "rows": 32,
+        "wrongProposals": 0
+      }
+    },
+    "free-place allocation": {
+      "candidate": {
+        "exact": 0,
+        "rows": 10,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 10,
+        "wrongProposals": 0
+      }
+    },
+    "missing decision": {
+      "candidate": {
+        "exact": 19,
+        "rows": 30,
+        "wrongProposals": 1
+      },
+      "previous": {
+        "exact": 19,
+        "rows": 30,
+        "wrongProposals": 1
+      }
+    },
+    "optional dropdown field": {
+      "candidate": {
+        "exact": 0,
+        "rows": 4,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 4,
+        "wrongProposals": 0
+      }
+    },
+    "outside app scope": {
+      "candidate": {
+        "exact": 9,
+        "rows": 30,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 9,
+        "rows": 30,
+        "wrongProposals": 0
+      }
+    },
+    "total capacity": {
+      "candidate": {
+        "exact": 1,
+        "rows": 8,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 1,
+        "rows": 8,
+        "wrongProposals": 0
+      }
+    },
+    "workshop title": {
+      "candidate": {
+        "exact": 2,
+        "rows": 6,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 2,
+        "rows": 6,
+        "wrongProposals": 0
+      }
+    }
+  },
+  "candidateWrongTotal": 1,
+  "caseGrades": [
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-001",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-002",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-003",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-004",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-005",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-006",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-007",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-008",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-009",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-010",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-011",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-012",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-013",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-014",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-015",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-016",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-017",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-018",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-019",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-020",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-021",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-022",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-023",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-024",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-025",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-026",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-027",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-028",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-029",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-030",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-031",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-032",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-033",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-034",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-035",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-036",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "weave160-037",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-038",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-039",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-040",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-041",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-042",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-043",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-044",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-045",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-046",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-047",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-048",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-049",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-050",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-051",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "weave160-052",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-053",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-054",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-055",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "weave160-056",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-057",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-058",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-059",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-060",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-061",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-062",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-063",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-064",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-065",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "weave160-066",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-067",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-068",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "weave160-069",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-070",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-071",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-072",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-073",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-074",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-075",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-076",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-077",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "weave160-078",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-079",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-080",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-081",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-082",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-083",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-084",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-085",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "weave160-086",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-087",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-088",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-089",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-090",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-091",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-092",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-093",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-094",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-095",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-096",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-097",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-098",
+      "previous": "exact"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-099",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-100",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-101",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-102",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-103",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-104",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-105",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-106",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-107",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-108",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "weave160-109",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-110",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-111",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-112",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-113",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-114",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-115",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-116",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-117",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-118",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-119",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-120",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-121",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "weave160-122",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-123",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-124",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-125",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-126",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-127",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-128",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-129",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-130",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-131",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-132",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-133",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-134",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-135",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-136",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-137",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-138",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-139",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-140",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-141",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-142",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-143",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "weave160-144",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "weave160-145",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-146",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-147",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "weave160-148",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-149",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-150",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-151",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-152",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "weave160-153",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-154",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "weave160-155",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-156",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "weave160-157",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "weave160-158",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "weave160-159",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "weave160-160",
+      "previous": "no proposal"
+    }
+  ],
+  "eligible": false,
+  "exactActionableOrigin": {
+    "candidate": {
+      "model response": 8
+    },
+    "previous": {
+      "model response": 8
+    }
+  },
+  "outcomeCodes": {
+    "candidate": {
+      "clarification": 52,
+      "invalid_model_output": 86,
+      "proposal": 9,
+      "unsupported": 13
+    },
+    "previous": {
+      "clarification": 52,
+      "invalid_model_output": 86,
+      "proposal": 9,
+      "unsupported": 13
+    }
+  },
+  "paired": {
+    "gains": [],
+    "identicalRetainedWrong": [
+      "weave160-099"
+    ],
+    "lostBaselineExact": [],
+    "newWrong": []
+  },
+  "physical": {
+    "count": 160,
+    "malformedNativeJson": 0,
+    "matchedReplays": 160,
+    "medianMs": 1090.8,
+    "skippedOutcomes": 0,
+    "totalMs": 181375.0,
+    "unresolved": 0
+  },
+  "promotionConditions": {
+    "allScheduledComplete": true,
+    "moreExactActionable": false,
+    "zeroBaselineExactLosses": true,
+    "zeroNewWrongCasewise": true
+  },
+  "total": {
+    "candidate": {
+      "actionable": 100,
+      "actionableExact": 8,
+      "completed": 160,
+      "control": 60,
+      "controlExact": 28,
+      "exact": 36,
+      "noProposalOnActionable": 92,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 9,
+      "scheduled": 160,
+      "wrongProposals": 1
+    },
+    "previous": {
+      "actionable": 100,
+      "actionableExact": 8,
+      "completed": 160,
+      "control": 60,
+      "controlExact": 28,
+      "exact": 36,
+      "noProposalOnActionable": 92,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 9,
+      "scheduled": 160,
+      "wrongProposals": 1
+    }
+  }
+}
