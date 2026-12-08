@@ -1,5 +1,9 @@
 # Implementation status
 
+## Retrospective repair after the 840-request comparison
+
+After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 price and the exact `handle` dropdown key. It also stopped four edits to the wrong workshop setting. On the same 840 requests, exact supported drafts rose from 36 to 38 of 504 and wrong drafts fell from five to zero. Another 466 valid edits lacked an exact proposal. These cases informed the repair. Its performance on new requests has not been measured. The default automatic interpreter in this research checkout remains 22.2, and the public Worker runs 18.1. [Reproduce the correction](eval/interpreter-remediation-22-3/README.md) · [Reopened price records](eval/price-chooser-840-followup/README.md)
+
 ## The 840-request replication
 
 On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](eval/interpreter-transfer-840/REPRODUCE.md)

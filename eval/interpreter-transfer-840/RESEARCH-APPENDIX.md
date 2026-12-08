@@ -18,13 +18,13 @@ The candidate was withheld. The production release remains v1.1.4 with interpret
 
 The comparison contains 140 authored situations expressed in three source conditions. Each situation contributed six related requests, producing 420 paired frames and 840 cases. These observations are correlated. The valid gains span 1 paired frame and 1 authored situation.
 
-[Decision and casewise evidence](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-transfer-840/RESULTS.md) · [Both independent counts](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-transfer-840/independent-840.json)
+[Decision and casewise evidence](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/interpreter-transfer-840/RESULTS.md) · [Both independent counts](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/interpreter-transfer-840/independent-840.json)
 
 First newly recovered valid draft (workshop840-602). “Check the receipt-envelope account in Ember facilitator’s record before changing what a registration costs.” The baseline grade was no proposal and the 22.2 grade was exact.
 
 First previously exact outcome lost (workshop840-456). “Refer to the chalkboard correction filed in Denim service record for the requested price change.” The baseline grade was exact and the 22.2 grade was no proposal.
 
-[Read both proposed edits, sources and the independent answer](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-transfer-840/case-evidence.json)
+[Read both proposed edits, sources and the independent answer](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/interpreter-transfer-840/case-evidence.json)
 
 ## Failures, limits and reproduction
 
@@ -39,11 +39,8 @@ The $74.61 price case illustrates a remaining failure. The source erased yesterd
 During development, revision 22.2 recovered all four previously lost capacities and removed 34 incorrect drafts on the already disclosed 720-request comparison. It returned 65/432 exact valid edits there, with no proposals on 183 protected controls. The 840 new examples are scored separately.
 
 ```sh
-npm ci
 npm run replay
-node eval/interpreter-transfer-840/replay.mjs
-python3 -B eval/interpreter-transfer-840/grade.py --verify
-python3 -B eval/interpreter-transfer-840/report.py --verify
+python3 -B eval/publication/verify-840.py
 ```
 
-[Input and source locks](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-transfer-840/identity.json) · [Reproduction details](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-transfer-840/REPRODUCE.md) · [Prior blind 720 comparison](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-transfer-720/RESULTS.md) · [Disclosed 22.2 correction](https://github.com/danielbao11/IntentForge/blob/74d5e2aca2bb59f956410d71b7bbdc10fe0c91f4/eval/interpreter-remediation-22-2/README.md)
+[Input and source locks](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/interpreter-transfer-840/identity.json) · [Reproduction details](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/publication/SOURCE-HISTORY.md) · [Prior blind 720 comparison](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/interpreter-transfer-720/RESULTS.md) · [Disclosed 22.2 correction](https://github.com/danielbao11/IntentForge/blob/b4b8e1143523ac580438a4c3c2299b4de54ee27c/eval/interpreter-remediation-22-2/README.md)

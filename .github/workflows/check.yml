@@ -203,3 +203,5 @@ jobs:
           python3 -B eval/interpreter-transfer-720/inspect-misses.py --study "$study" --verify
       - name: Verify contributor-selected edits and source passages in reopened rooms
         run: node eval/structured-recovery-840/replay.mjs --verify
+      - name: Replay the opt-in fix, standard interpreter and contributor price selections
+        run: python3 -B eval/interpreter-remediation-22-3/verify.py

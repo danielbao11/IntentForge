@@ -16,6 +16,8 @@ On the earlier 720 disclosed requests, the same repair recovered four lost capac
 
 When a contributor already knows the intended field and value, the research editor lets them choose the exact source passage for a pending edit. On all 468 valid requests missed in the 840-case study, it saved the pending typed edit and the full selected source sentence when supplied by the contributor. The dedicated price chooser offered 152/153 complete price quotations, up from 77/153 in production. [Reopened SQLite rooms and the missing quote](eval/structured-recovery-840) · [Earlier price-selection measurements](eval/price-chooser-words) · [Research workflow recording](docs/visual-qa/recording-22-1) · [Desktop and phone proof](docs/visual-qa/replication-workshop)
 
+After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 price and the exact `handle` dropdown key. It also stopped four edits to the wrong workshop setting. On the same 840 requests, exact supported drafts rose from 36 to 38 of 504 and wrong drafts fell from five to zero. Another 466 valid edits lacked an exact proposal. These cases informed the repair. Its performance on new requests has not been measured. The default automatic interpreter in this research checkout remains 22.2, and the public Worker runs 18.1. [Six original failures and their fixes](eval/interpreter-remediation-22-3/README.md) · [153 contributor-selected price literals](eval/price-chooser-840-followup/README.md)
+
 ## Try the decision
 
 1. Open the workshop without creating an account. The room starts with 40 places, eight free tickets, a $25 paid ticket and $650 in planned costs. Maya’s and Leo’s requests are curated examples. Select **Compare 2 changes**. **Read source** opens the team’s accepted funding rule.

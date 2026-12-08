@@ -32,7 +32,7 @@ The contributor-facing picker previously offered “76 dollars” from “76 dol
 From the repository root with Node 24, Git and Python 3:
 
 ```sh
-python3 -B eval/interpreter-remediation-22-3/verify.py
+python3 -B eval/publication/with-sources.py python3 -B eval/interpreter-remediation-22-3/verify.py
 ```
 
 The verifier extracts the previously evaluated 22.2 source by its immutable Git tree and checks the current interpreter’s complete import graph. Each simulated provider call must match a stored request body, case, and attempt. Two graders independently check exact operations, authority and new or changed wrong proposals. The command also tests the SQLite room path, the older price and citation archives, and all 10,000 amounts in the picker’s bounded spelling grammar. It uses no hosted service or model inference. [Replay implementation](replay.mjs) · [Runtime source digests](runtime-files.json)
