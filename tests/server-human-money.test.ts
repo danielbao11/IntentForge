@@ -188,3 +188,93 @@ test("authority recomputes complete human literals from the selected revision an
     store.close();
   }
 });
+
+test("quoted USD selections never reinterpret part of a signed, fractional, locale-formatted or non-USD amount", async () => {
+  const store = createLocalStore();
+  try {
+    const api = createApi(createApp(store));
+    const owner = (await api("/api/rooms", {})).body;
+    const room = (path: string, data?: Record<string, unknown>) =>
+      api("/api/rooms/" + owner.roomId + "/" + path, data, owner);
+    for (const [phrase, oldPartial] of [
+      ["36 dollars, 14 cents", "36 dollars"],
+      ["36 dollars & 14 cents", "14 cents"],
+      ["36 dollars and 14¢", "36 dollars"],
+      ["36 dollars plus 14¢", "36 dollars"],
+      ["1/2 dollar", "2 dollar"],
+      ["36 and 14/100 dollars", "100 dollars"],
+      ["USD 1\u202f234.56", "USD 1"],
+      ["USD 1\u00a0234.56", "USD 1"],
+      ["USD 1'234.56", "USD 1"],
+      ["1’234.56 dollars", "234.56 dollars"],
+      ["5\u202f000 cents", "000 cents"],
+      ["$36.14-", "$36.14"],
+      ["USD 4 thousand", "USD 4"],
+      ["36 dollars and a half", "36 dollars"],
+      ["JMD $25.16", "$25.16"],
+      ["JMD\u00a0$25.16", "$25.16"],
+      ["36 dollars (plus 14 cents)", "14 cents"],
+      ["$-36 and 14 cents", "14 cents"],
+      ["R$\u00a036 dollars", "36 dollars"],
+      ["36 dollars and 14¾ cents", "36 dollars"],
+      ["USD 36.14 CR", "USD 36.14"],
+    ]) {
+      const request = `Set the future ticket to ${phrase}.`;
+      const choices = humanPriceChoices(request);
+      assert.ok(
+        choices.every((p) => p.literal !== oldPartial),
+        request,
+      );
+      const body = {
+        request,
+        baseHead: 1,
+        sourceIds: ["brief"],
+        sourceId: "@request",
+        sourceVersions: { brief: 1 },
+        quote: request,
+        literal: oldPartial,
+      };
+      assert.equal(
+        (await room("confirmprice", body)).body.error.code,
+        "unquoted_price",
+        request,
+      );
+      if (
+        [
+          "36 dollars, 14 cents",
+          "36 dollars & 14 cents",
+          "36 dollars and 14¢",
+        ].includes(phrase)
+      ) {
+        assert.deepEqual(choices, [
+          { quote: request, literal: phrase, cents: 3614 },
+        ]);
+        const saved = await room("confirmprice", { ...body, literal: phrase });
+        assert.equal(saved.status, 200);
+        const st = (await room("state")).body;
+        assert.equal(
+          st.proposals.find(
+            (p: { id: string }) => p.id === saved.body.proposalId,
+          ).ops[0].value,
+          3614,
+        );
+        assert.equal(st.spec.priceCents, 2500);
+      } else assert.deepEqual(choices, [], request);
+    }
+    assert.equal(humanPriceChoices("JMD $25.16; $25.16").length, 0);
+    assert.deepEqual(
+      humanPriceChoices("VIP $31, standard $41").map((p) => p.cents),
+      [3100, 4100],
+    );
+    assert.equal(
+      humanTicketUnit(
+        "Household rate 36 dollars, 14 cents.",
+        "Household rate 36 dollars, 14 cents.",
+        3614,
+      ),
+      "group",
+    );
+  } finally {
+    store.close();
+  }
+});

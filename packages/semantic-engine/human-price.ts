@@ -4,16 +4,38 @@ import { citedTicketUnit } from "./ticket-unit.ts";
 // Match the whole printed number first. Invalid grouping and excess precision
 // must consume the token too, so that a valid-looking suffix cannot be selected.
 const numeral = String.raw`(?:\d+(?:[.,]\d+)*|\.\d+)`;
+const centUnit = String.raw`(?:[ \t]*¢|[ \t]+(?:US[ \t]+)?cents?\b)`;
+const compoundJoin = String.raw`(?:[ \t]+(?:and[ \t]+)?|[ \t]*[,\u0026][ \t]*)`;
 const amount = new RegExp(
-  String.raw`(?<![\p{L}\p{N}_$.,])(?:USD[ \t]+(${numeral})[ \t]+(?:US[ \t]+)?cents?\b|(${numeral})[ \t]+USD[ \t]+cents?\b|(?:(?:US[ \t]*)?\$[ \t]*|USD[ \t]+)(${numeral})(?:[ \t]+(?:US[ \t]+)?dollars?\b)?|(${numeral})[ \t]+(?:(?:US[ \t]+)?dollars?|USD)\b|(${numeral})[ \t]+(?:US[ \t]+)?cents?\b)(?:[ \t]+(?:and[ \t]+)?(${numeral})[ \t]+(?:US[ \t]+)?cents?\b)?(?![\p{L}\p{N}_]|[.,]\d)`,
+  String.raw`(?<![\p{L}\p{N}_$.,])(?:USD[ \t]+(${numeral})${centUnit}|(${numeral})[ \t]+USD[ \t]+cents?\b|(?:(?:US[ \t]*)?\$[ \t]*|USD[ \t]+)(${numeral})(?:[ \t]+(?:US[ \t]+)?dollars?\b)?|(${numeral})[ \t]+(?:(?:US[ \t]+)?dollars?|USD)\b|(${numeral})${centUnit})(?:${compoundJoin}(${numeral})${centUnit})?(?![\p{L}\p{N}_]|[.,]\d)`,
   "giu",
 );
 const whole = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
 const foreign =
   /[€£¥]|\b(?:CAD|AUD|NZD|EUR|GBP|JPY|SGD|HKD|MXN|CHF|CNY|RMB|INR|euros?|pounds?|yen|pesos?|rupees?|Canadian|Australian)\b|\b(?:CA|AU|NZ|HK|S)\$/i;
 const negative = /(?:[-−–—]|\b(?:minus|negative))[ \t]*$/i;
+const partialNumberBefore = /\d[\p{Zs}\t/'’⁄._]+$/u;
+const partialNumberAfter = /^(?:[.,]{2,}|[\p{Zs}\t/'’⁄_]+|[-−])\d/u;
 const extraFraction =
-  /^[ \t]+(?:(?:and|plus)[ \t]+)?(?:[-−+]?\s*\d[\d.,]*|[a-z-]+(?:[ \t]+[a-z-]+)?)[ \t]+(?:US[ \t]+)?(?:cents?|pennies)\b/i;
+  /^[ \t]*\(?[ \t]*(?:(?:and|plus)[ \t]+|[,&][ \t]*)?(?:[-−+]?\s*\d[\d.,¼½¾⅐-⅞]*|[a-z-]+(?:[ \t]+[a-z-]+)?)(?:[ \t]+(?:US[ \t]+)?(?:cents?|pennies)\b|[ \t]*¢)/i;
+const scaleOrFraction =
+  /^[ \t]+(?:hundred|thousand|million|billion|trillion|(?:and|plus) (?:a |one |three )?(?:half|quarters?))\b/i;
+// Keep the accepted currency deterministic across browser and authority ICU
+// versions. These ISO currency identifiers also cover regional dollar labels.
+const nonUsdCodes = new Set(
+  "AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SLL SOS SRD SSP STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX UYU UZS VES VND VUV WST XAF XCD XCG XDR XOF XPF XSU YER ZAR ZMW ZWG ZWL".split(
+    " ",
+  ),
+);
+function nonUsdLabel(before: string, after: string) {
+  const left = /\b([A-Z]{3})[\p{Zs}\t]+$/u.exec(before);
+  const right = /^[\p{Zs}\t]+([A-Z]{3})(?=$|[\s,;.!?])/u.exec(after);
+  return (
+    (left && nonUsdCodes.has(left[1])) ||
+    (right && nonUsdCodes.has(right[1])) ||
+    /\b(?!US\$)[A-Za-z]{1,3}\$[\p{Zs}\t]*$/u.test(before)
+  );
+}
 
 function tokens(text: string) {
   return [...text.matchAll(amount)].flatMap((match) => {
@@ -31,8 +53,11 @@ function tokens(text: string) {
     const after = text.slice(match.index + literal.length);
     if (
       negative.test(before) ||
-      /\d[ \t]+$/.test(before) ||
-      /^(?:[.,]{2,}|[ \t]+|[-−])\d/.test(after) ||
+      partialNumberBefore.test(before) ||
+      partialNumberAfter.test(after) ||
+      nonUsdLabel(before, after) ||
+      /^(?:\.?[-−]|[ \t]+CR)(?=$|[\s,;.!?])/.test(after) ||
+      scaleOrFraction.test(after) ||
       /^[ \t]+(?:(?:US|USD)[ \t]+)?(?:cents?|pennies)\b/i.test(after) ||
       extraFraction.test(after) ||
       (/^\s*\)/.test(after) && /\(\s*$/.test(before))
@@ -41,7 +66,7 @@ function tokens(text: string) {
     // A malformed compound cannot yield its detached cents as a second choice.
     if (
       centsOnly &&
-      /(?:\bdollars?|\bUSD|\$\s*\d[\d.,]*)\s+(?:(?:and|plus)\s+)?[+−-]?\s*$/i.test(
+      /(?:\bdollars?|(?:\bUSD|\bUS\$|\$)\s*[-−+]?\s*\d[\d.,]*|\bUSD)\s*\(?\s*(?:,|&|and|plus)\s*[-−+]?\s*$/i.test(
         before,
       )
     )

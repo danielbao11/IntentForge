@@ -1,3 +1,4 @@
+import { nominatedFieldKey, scopeOfProposal } from "./target-scope.ts";
 import {
   requestedDestination,
   readFieldSpecification,
@@ -101,9 +102,12 @@ export const RATE_DIRECTIVE_REVISION = "workshop-interpreter/19";
 export const VERIFIED_SELECTION_REVISION = "workshop-interpreter/20";
 export const DECISION_APPLICABILITY_REVISION = "workshop-interpreter/20.1";
 export const STANDING_RATE_REVISION = "workshop-interpreter/21";
-export const PROMPT_REVISION = "workshop-interpreter/21.1";
+export const DESTINATION_REVISION = "workshop-interpreter/21.1";
+export const PROMPT_REVISION = "workshop-interpreter/21.2";
+const usesDestination = (revision: string) =>
+  revision === DESTINATION_REVISION || revision === PROMPT_REVISION;
 const usesStandingRate = (revision: string) =>
-  revision === STANDING_RATE_REVISION || revision === PROMPT_REVISION;
+  revision === STANDING_RATE_REVISION || usesDestination(revision);
 const usesDecisionApplicability = (revision: string) =>
   revision === DECISION_APPLICABILITY_REVISION || usesStandingRate(revision);
 const usesVerifiedSelection = (revision: string) =>
@@ -154,7 +158,7 @@ export function requestScopeRefusal(
       usesScopePatch(revision),
       usesDecisionApplicability(revision),
     );
-  if (revision === PROMPT_REVISION) {
+  if (usesDestination(revision)) {
     const destination = requestedDestination(request);
     if (destination) return { kind: "unsupported", reason: destination };
   }
@@ -197,18 +201,17 @@ export function requestPreflight(
       },
       code: "title_choice_pending",
     };
-  const capacityStatus =
-    revision === PROMPT_REVISION
-      ? permittedCapacityDecision(request)
-      : usesStandingRate(revision)
-        ? settledCapacityDecision(request)
-        : usesDecisionApplicability(revision)
-          ? effectiveCapacityDecision(request)
-          : usesVerifiedSelection(revision)
-            ? currentCapacityDecision(request)
-            : revision === RATE_DIRECTIVE_REVISION
-              ? capacityDecision(request)
-              : undefined;
+  const capacityStatus = usesDestination(revision)
+    ? permittedCapacityDecision(request)
+    : usesStandingRate(revision)
+      ? settledCapacityDecision(request)
+      : usesDecisionApplicability(revision)
+        ? effectiveCapacityDecision(request)
+        : usesVerifiedSelection(revision)
+          ? currentCapacityDecision(request)
+          : revision === RATE_DIRECTIVE_REVISION
+            ? capacityDecision(request)
+            : undefined;
   if (
     capacityStatus &&
     capacityStatus.final === undefined &&
@@ -593,10 +596,9 @@ export function readExplicitDirective(
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
   if (context.previousRequest || context.thread.length) return;
-  const originalField =
-    revision === PROMPT_REVISION
-      ? readFieldSpecification(context.request, context.sources)
-      : undefined;
+  const originalField = usesDestination(revision)
+    ? readFieldSpecification(context.request, context.sources)
+    : undefined;
   const fieldOp = originalField?.ops[0];
   const proposal =
     (fieldOp?.op === "addField" &&
@@ -652,6 +654,17 @@ export function readExplicitDirective(
       : undefined);
   if (proposal) {
     if (
+      revision === PROMPT_REVISION &&
+      scopeOfProposal(
+        context.request,
+        proposal.ops,
+        proposal.refs,
+        context.sources,
+        sourceTitles,
+      )
+    )
+      return;
+    if (
       usesDecisionApplicability(revision) &&
       decisionApplicability(
         context.request,
@@ -695,6 +708,7 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | typeof PROMPT_REVISION
+    | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
     | typeof DIRECTIVE_REVISION
@@ -1172,9 +1186,75 @@ export async function interpret(
       }
       if (output === priceSelectionMismatch)
         output = validatePriceSelection() ?? output;
+      if (revision === PROMPT_REVISION && output.kind === "proposal") {
+        const restriction = scopeOfProposal(
+          context.request,
+          output.ops,
+          output.refs,
+          context.sources,
+          sourceTitles,
+        );
+        if (restriction) {
+          const reason =
+            restriction.kind === "clarification"
+              ? restriction.question
+              : restriction.reason;
+          attempts.push({
+            time,
+            latencyMs: now() - time,
+            outcome: "semantic_mismatch",
+            reason,
+            usage: reply.usage,
+          });
+          return {
+            output: restriction,
+            attempts,
+            code: "target_scope_mismatch",
+          };
+        }
+        const op = output.ops.length === 1 ? output.ops[0] : undefined;
+        if (
+          op?.op === "addField" &&
+          !context.previousRequest &&
+          !context.thread.length
+        ) {
+          const key = nominatedFieldKey(
+            context.request,
+            op.field,
+            output.refs,
+            context.sources,
+          );
+          if (key && key !== op.field.id) {
+            if (context.spec.fields.some((f) => f.id === key)) {
+              const question =
+                "That storage key already belongs to an existing form field. Which key should the new field use?";
+              attempts.push({
+                time,
+                latencyMs: now() - time,
+                outcome: "semantic_mismatch",
+                reason: question,
+                usage: reply.usage,
+              });
+              return {
+                output: {
+                  kind: "clarification" as const,
+                  question,
+                  choices: [],
+                },
+                attempts,
+                code: "field_identity_mismatch",
+              };
+            }
+            output = validateFull({
+              ...output,
+              ops: [{ ...op, field: { ...op.field, id: key } }],
+            });
+          }
+        }
+      }
       if (usesVerifiedSelection(revision) && output.kind === "proposal") {
         const declared =
-          revision === PROMPT_REVISION &&
+          usesDestination(revision) &&
           !context.previousRequest &&
           !context.thread.length
             ? readFieldSpecification(context.request, context.sources)?.ops[0]
@@ -1222,7 +1302,7 @@ export async function interpret(
           output.refs,
           context.sources,
           sourceTitles,
-          revision === PROMPT_REVISION
+          usesDestination(revision)
             ? permittedCapacityDecision
             : usesStandingRate(revision)
               ? settledCapacityDecision

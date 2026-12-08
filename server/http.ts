@@ -54,6 +54,7 @@ import {
   PROMPT_REVISION,
   DECISION_APPLICABILITY_REVISION,
   STANDING_RATE_REVISION,
+  DESTINATION_REVISION,
   SCOPE_PATCH_REVISION,
   DIRECTIVE_REVISION,
   RATE_DIRECTIVE_REVISION,
@@ -65,6 +66,7 @@ export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
     | typeof PROMPT_REVISION
+    | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
     | typeof SCOPE_PATCH_REVISION

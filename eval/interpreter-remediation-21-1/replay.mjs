@@ -26,7 +26,7 @@ const engine = await from(source, "server/ai.ts");
 const revisions = [
   engine.DIRECTIVE_REVISION,
   engine.STANDING_RATE_REVISION,
-  engine.PROMPT_REVISION,
+  engine.DESTINATION_REVISION ?? engine.PROMPT_REVISION,
 ];
 assert.deepEqual(revisions, [
   "workshop-interpreter/18.1",
