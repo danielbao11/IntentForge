@@ -10,7 +10,7 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-The public workshop runs v1.1.4 with interpreter 18.1. This branch runs 21.2. A fixed model nomination exposed five incorrect pending edits in its predecessors, including a city calendar title applied to the workshop. On replay, 21.2 removed all five and returned the exact sourced edit on six of twelve valid requests. Separately, the human price chooser now saves $36.14 when the request says “36 dollars and 14 cents.” [SQLite reproduction](eval/interpreter-remediation-21-2) · [Original independent scope diagnostic](eval/interpreter-scope-24) · [124-case human price audit](eval/price-choice-recovery)
+The public workshop runs v1.1.4 with interpreter 18.1. This branch runs 21.2. A fixed model nomination exposed five incorrect pending edits in its predecessors, including a city calendar title applied to the workshop. On replay, 21.2 removed all five and returned the exact sourced edit on six of twelve valid requests. Separately, the human price chooser now saves $36.14 when the request says “36 dollars and 14 cents.” [SQLite reproduction](eval/interpreter-remediation-21-2) · [Original independent scope diagnostic](eval/interpreter-scope-24) · [Human price audits](eval/price-choice-recovery) · [93-second recording of the research build](docs/visual-qa/recording-21-2)
 
 ## Try the decision
 
