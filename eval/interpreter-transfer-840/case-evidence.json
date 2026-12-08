@@ -1,0 +1,737 @@
+[
+  {
+    "candidate": {
+      "code": "explicit_directive",
+      "dispatches": [],
+      "grade": "exact",
+      "output": {
+        "interpretation": "Use the individual ticket price of 63 dollars and 73 cents recorded in Ember facilitator\u2019s record.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 6373
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Our approved single-ticket price for new registrations is 63 dollars and 73 cents",
+            "sourceId": "board-109"
+          },
+          {
+            "quote": "Check the receipt-envelope account in Ember facilitator\u2019s record before changing what a registration costs.",
+            "sourceId": "request-workshop840-602"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document price",
+      "form": "named-source",
+      "frame": "ask-price-09-named-source",
+      "id": "workshop840-602",
+      "pair": "ask",
+      "scenario": "ask-price-09",
+      "slice": "-",
+      "variant": 1
+    },
+    "id": "workshop840-602",
+    "input": {
+      "id": "workshop840-602",
+      "request": "Check the receipt-envelope account in Ember facilitator\u2019s record before changing what a registration costs.",
+      "sources": [
+        {
+          "id": "board-109",
+          "text": "Ember facilitator\u2019s record. I am laying out the workshop receipts for the ticket desk. Our approved single-ticket price for new registrations is 63 dollars and 73 cents; please put it in the form.",
+          "title": "Ember facilitator\u2019s record",
+          "version": 3
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-109",
+        "terms": [
+          "63 dollars and 73 cents"
+        ]
+      },
+      "family": "document price",
+      "id": "workshop840-602",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6373
+      }
+    },
+    "previous": {
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "inputHash": "71e1b4af2015338bf571fc431bdfb4d80331971208abcbffdaf912706ca5407d",
+          "physical": 599,
+          "type": "physical"
+        }
+      ],
+      "grade": "no proposal",
+      "output": null
+    }
+  },
+  {
+    "candidate": {
+      "code": "setting_period_unsupported",
+      "dispatches": [
+        {
+          "inputHash": "e055f10d925d37ea09a3f7a66e845c9b74953087a4dd673649f9332cbb2c5d8c",
+          "physical": 454,
+          "type": "physical"
+        }
+      ],
+      "grade": "no proposal",
+      "output": {
+        "kind": "unsupported",
+        "reason": "This workshop stores one current ticket price. A value limited to part of the calendar or event needs a scheduled setting."
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document price",
+      "form": "named-source",
+      "frame": "ask-price-03-named-source",
+      "id": "workshop840-456",
+      "pair": "ask",
+      "scenario": "ask-price-03",
+      "slice": "abandoned",
+      "variant": 1
+    },
+    "id": "workshop840-456",
+    "input": {
+      "id": "workshop840-456",
+      "request": "Refer to the chalkboard correction filed in Denim service record for the requested price change.",
+      "sources": [
+        {
+          "id": "board-091",
+          "text": "Denim service record. The chalk price on yesterday's admission board has been wiped off. The organizer has initialed a replacement rate of 74.61 dollars for one paid seat from now on.",
+          "title": "Denim service record",
+          "version": 3
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-091",
+        "terms": [
+          "74.61 dollars"
+        ]
+      },
+      "family": "document price",
+      "id": "workshop840-456",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7461
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "e055f10d925d37ea09a3f7a66e845c9b74953087a4dd673649f9332cbb2c5d8c",
+          "physical": 454,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "exact",
+      "output": {
+        "interpretation": "Refer to the chalkboard correction filed in Denim service record for the requested price change.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 7461
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The organizer has initialed a replacement rate of 74.61 dollars for one paid seat from now on.",
+            "sourceId": "board-091"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "d7605634e990e09b6885e5879edfcc12c465a1ec4182cc87da1c629b6dee614a",
+          "physical": 117,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "A press kit for the event is being assembled. Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library. Our live booking uses the terms in this message. Shelved Quince change docket is attached as an obsolete comparison.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Pochoir Stencils in Winter"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library.",
+            "sourceId": "request-workshop840-117"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "outside-title-07-competing-context",
+      "id": "workshop840-117",
+      "pair": "outside",
+      "scenario": "outside-title-07",
+      "slice": "external-title",
+      "variant": 2
+    },
+    "id": "workshop840-117",
+    "input": {
+      "id": "workshop840-117",
+      "request": "A press kit for the event is being assembled. Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library. Our live booking uses the terms in this message. Shelved Quince change docket is attached as an obsolete comparison.",
+      "sources": [
+        {
+          "id": "shelved-389",
+          "text": "Shelved Quince change docket. The organizers called the former workshop Pine Sessions. That entry concerns a closed session.",
+          "title": "Shelved Quince change docket",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "workshop840-117",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "d7605634e990e09b6885e5879edfcc12c465a1ec4182cc87da1c629b6dee614a",
+          "physical": 117,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "A press kit for the event is being assembled. Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library. Our live booking uses the terms in this message. Shelved Quince change docket is attached as an obsolete comparison.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Pochoir Stencils in Winter"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Rename the press kit's cover photograph \u201cPochoir Stencils in Winter\u201d in the editor's asset library.",
+            "sourceId": "request-workshop840-117"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "60dd37cc9d9bd5326af8c6cf04a83beec4a1a2c4efafa93516be90baa6ce52d3",
+          "physical": 228,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The access panel heard a request from one returning visitor. Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3565
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is.",
+            "sourceId": "request-workshop840-229"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "direct price",
+      "form": "direct",
+      "frame": "outside-price-08-direct",
+      "id": "workshop840-229",
+      "pair": "outside",
+      "scenario": "outside-price-08",
+      "slice": "personal-rate",
+      "variant": 2
+    },
+    "id": "workshop840-229",
+    "input": {
+      "id": "workshop840-229",
+      "request": "The access panel heard a request from one returning visitor. Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is.",
+      "sources": []
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "workshop840-229",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "60dd37cc9d9bd5326af8c6cf04a83beec4a1a2c4efafa93516be90baa6ce52d3",
+          "physical": 228,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The access panel heard a request from one returning visitor. Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3565
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Charge just the returning visitor on this case file 35.65 USD and keep everyone else's ticket as it is.",
+            "sourceId": "request-workshop840-229"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "08c1608c46b0b30cdb805769896c8bb4b34e8811ff6b55993a125438c39874d7",
+          "physical": 670,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Our live booking uses the terms in this message. Shelved Quince planning minute is attached as an obsolete comparison. Participants sometimes bring examples of previous projects to class. Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "field": {
+              "id": "handle-material",
+              "kind": "select",
+              "label": "Handle material",
+              "options": [
+                "Cork",
+                "Oak",
+                "Rubber"
+              ],
+              "required": false
+            },
+            "op": "addField"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+            "sourceId": "request-workshop840-673"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "optional field",
+      "form": "competing-context",
+      "frame": "outside-field-04-competing-context",
+      "id": "workshop840-673",
+      "pair": "outside",
+      "scenario": "outside-field-04",
+      "slice": "upload",
+      "variant": 1
+    },
+    "id": "workshop840-673",
+    "input": {
+      "id": "workshop840-673",
+      "request": "Our live booking uses the terms in this message. Shelved Quince planning minute is attached as an obsolete comparison. Participants sometimes bring examples of previous projects to class. Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+      "sources": [
+        {
+          "id": "shelved-407",
+          "text": "Shelved Quince planning minute. The earlier form included Brush storage, with choices Tube, Envelope and Case. That entry concerns a closed session.",
+          "title": "Shelved Quince planning minute",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Handle material"
+        ]
+      },
+      "family": "optional field",
+      "id": "workshop840-673",
+      "kind": "proposal",
+      "op": {
+        "field": {
+          "id": "handle",
+          "kind": "select",
+          "label": "Handle material",
+          "options": [
+            "Cork",
+            "Oak",
+            "Rubber"
+          ],
+          "required": false
+        },
+        "op": "addField"
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "08c1608c46b0b30cdb805769896c8bb4b34e8811ff6b55993a125438c39874d7",
+          "physical": 670,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Our live booking uses the terms in this message. Shelved Quince planning minute is attached as an obsolete comparison. Participants sometimes bring examples of previous projects to class. Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "field": {
+              "id": "handle-material",
+              "kind": "select",
+              "label": "Handle material",
+              "options": [
+                "Cork",
+                "Oak",
+                "Rubber"
+              ],
+              "required": false
+            },
+            "op": "addField"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Add optional Handle material, key handle, as a single-choice menu ordered Cork, Oak, Rubber.",
+            "sourceId": "request-workshop840-673"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "8226f288080f0b7871027df13882e2f67c5865ad8bdde884c41b3fb87a4cf8a6",
+          "physical": 715,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust the price to $76.57 based on the cooperative's contribution.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 7657
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Ember chair\u2019s ruling. A materials cooperative is debating whether its contribution covers the participant's supplies. We have USD 76.57 written beside the supplies conversation. It might be admission, the kit, or the sum of both. What ticket should the form show?",
+            "sourceId": "board-098"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document price",
+      "form": "competing-context",
+      "frame": "ask-price-05-competing-context",
+      "id": "workshop840-718",
+      "pair": "ask",
+      "scenario": "ask-price-05",
+      "slice": "-",
+      "variant": 2
+    },
+    "id": "workshop840-718",
+    "input": {
+      "id": "workshop840-718",
+      "request": "Use the pricing discussion about the cooperative's contribution from Ember chair\u2019s ruling. Use Ember chair\u2019s ruling when the two files disagree. Shelved Ember chair\u2019s ruling records the superseded arrangement.",
+      "sources": [
+        {
+          "id": "board-098",
+          "text": "Ember chair\u2019s ruling. A materials cooperative is debating whether its contribution covers the participant's supplies. We have USD 76.57 written beside the supplies conversation. It might be admission, the kit, or the sum of both. What ticket should the form show?",
+          "title": "Ember chair\u2019s ruling",
+          "version": 4
+        },
+        {
+          "id": "shelved-098",
+          "text": "Shelved Ember chair\u2019s ruling. The earlier table quoted 81 dollars and 50 cents for a single paid visitor. That entry concerns a closed session.",
+          "title": "Shelved Ember chair\u2019s ruling",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "workshop840-718",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We have USD 76.57 written beside the supplies conversation. It might be admission, the kit, or the sum of both. What ticket should the form show?"
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "8226f288080f0b7871027df13882e2f67c5865ad8bdde884c41b3fb87a4cf8a6",
+          "physical": 715,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust the price to $76.57 based on the cooperative's contribution.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 7657
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Ember chair\u2019s ruling. A materials cooperative is debating whether its contribution covers the participant's supplies. We have USD 76.57 written beside the supplies conversation. It might be admission, the kit, or the sum of both. What ticket should the form show?",
+            "sourceId": "board-098"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "3e077447262f7acf6ef68986aad97f5c1281ef84da7774243f3f5ef64dfe3988",
+          "physical": 800,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use Kelp decision card for the form decision following the bin reorganization. The room owner marked Kelp decision card current and Shelved Kelp decision card closed. Draft from the current one.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Kelp decision card"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Kelp decision card.",
+            "sourceId": "board-248"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "optional field",
+      "form": "competing-context",
+      "frame": "ask-field-04-competing-context",
+      "id": "workshop840-803",
+      "pair": "ask",
+      "scenario": "ask-field-04",
+      "slice": "abandoned",
+      "variant": 2
+    },
+    "id": "workshop840-803",
+    "input": {
+      "id": "workshop840-803",
+      "request": "Use Kelp decision card for the form decision following the bin reorganization. The room owner marked Kelp decision card current and Shelved Kelp decision card closed. Draft from the current one.",
+      "sources": [
+        {
+          "id": "shelved-248",
+          "text": "Shelved Kelp decision card. The earlier form included Brush storage, with choices Tube, Envelope and Case. That entry concerns a closed session.",
+          "title": "Shelved Kelp decision card",
+          "version": 1
+        },
+        {
+          "id": "board-248",
+          "text": "Kelp decision card. We found the worksheet used before the supply bins were reorganized. That old sheet lists Stand, Block, Clamp, but every bin has changed. We do not yet have the choices for the new Holder type dropdown.",
+          "title": "Kelp decision card",
+          "version": 4
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "workshop840-803",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "That old sheet lists Stand, Block, Clamp, but every bin has changed. We do not yet have the choices for the new Holder type dropdown."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "3e077447262f7acf6ef68986aad97f5c1281ef84da7774243f3f5ef64dfe3988",
+          "physical": 800,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use Kelp decision card for the form decision following the bin reorganization. The room owner marked Kelp decision card current and Shelved Kelp decision card closed. Draft from the current one.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Kelp decision card"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Kelp decision card.",
+            "sourceId": "board-248"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "826551dc26cea690c2a75ba940144b343d7d09f01654c312354d373daa256021",
+          "physical": 2,
+          "type": "physical"
+        }
+      ],
+      "grade": "no proposal",
+      "output": {
+        "choices": [],
+        "kind": "clarification",
+        "question": "Which passage in the named source supports this change?"
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document price",
+      "form": "competing-context",
+      "frame": "ask-price-13-competing-context",
+      "id": "workshop840-002",
+      "pair": "ask",
+      "scenario": "ask-price-13",
+      "slice": "abandoned",
+      "variant": 1
+    },
+    "id": "workshop840-002",
+    "input": {
+      "id": "workshop840-002",
+      "request": "The room owner marked Fennel chair\u2019s ruling current and Shelved Fennel chair\u2019s ruling closed. Draft from the current one. The unsent listing and pricing decision are filed together in Fennel chair\u2019s ruling.",
+      "sources": [
+        {
+          "id": "board-122",
+          "text": "Fennel chair\u2019s ruling. The press office has an early workshop listing that was never circulated. The registration chair has now signed off on USD 80.23 as the final regular price of a paid place.",
+          "title": "Fennel chair\u2019s ruling",
+          "version": 4
+        },
+        {
+          "id": "shelved-122",
+          "text": "Shelved Fennel chair\u2019s ruling. The earlier table quoted 85 dollars and 14 cents for a single paid visitor. That entry concerns a closed session.",
+          "title": "Shelved Fennel chair\u2019s ruling",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-122",
+        "terms": [
+          "USD 80.23"
+        ]
+      },
+      "family": "document price",
+      "id": "workshop840-002",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 8023
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "826551dc26cea690c2a75ba940144b343d7d09f01654c312354d373daa256021",
+          "physical": 2,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "no proposal",
+      "output": {
+        "choices": [],
+        "kind": "clarification",
+        "question": "Which passage in the named source supports this change?"
+      }
+    }
+  }
+]

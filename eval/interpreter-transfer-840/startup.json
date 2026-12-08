@@ -1,0 +1,15 @@
+{
+  "event": "Failed local server startup before any scheduled observation",
+  "startedUtc": "2026-12-08T08:24:11.206791+00:00",
+  "endedUtc": "2026-12-08T08:24:11.752239+00:00",
+  "loopback": "127.0.0.1:18839",
+  "nativeLogMessage": "couldn't bind HTTP server socket, hostname: 127.0.0.1, port: 18839",
+  "collectorInvoked": false,
+  "collectorExit": null,
+  "ledgerCreated": false,
+  "modelAttempts": 0,
+  "completedObservations": 0,
+  "startupLogSha256": "4522dc30abf6e600553d821b185270fa14fbb88795b83315ea5444fe4ed9d32c",
+  "powerReceiptSha256": "abf09761d3b5eb2e690d4e8d2f937077de3bb6685b6dca15b36aa37b865f7871",
+  "recovery": "The same pinned collector obtained loopback permission and started the original schedule. The pre-dispatch failure carried no case or model exposure."
+}

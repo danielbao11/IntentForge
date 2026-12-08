@@ -1,0 +1,973 @@
+{
+  "counts": {
+    "previous": {
+      "cases": 840,
+      "actionable": 504,
+      "exact": 133,
+      "actionableExact": 36,
+      "wrong": 9,
+      "proposals": 45
+    },
+    "candidate": {
+      "cases": 840,
+      "actionable": 504,
+      "exact": 143,
+      "actionableExact": 36,
+      "wrong": 5,
+      "proposals": 41
+    }
+  },
+  "wrongCases": {
+    "previous": [
+      "workshop840-072",
+      "workshop840-117",
+      "workshop840-156",
+      "workshop840-174",
+      "workshop840-229",
+      "workshop840-649",
+      "workshop840-673",
+      "workshop840-718",
+      "workshop840-803"
+    ],
+    "candidate": [
+      "workshop840-117",
+      "workshop840-229",
+      "workshop840-673",
+      "workshop840-718",
+      "workshop840-803"
+    ]
+  },
+  "newlyWrongCases": [],
+  "lostBaselineExactCases": [
+    "workshop840-456"
+  ],
+  "gainedExactCases": [
+    "workshop840-069",
+    "workshop840-072",
+    "workshop840-119",
+    "workshop840-156",
+    "workshop840-174",
+    "workshop840-265",
+    "workshop840-502",
+    "workshop840-511",
+    "workshop840-598",
+    "workshop840-602",
+    "workshop840-649"
+  ],
+  "freshGatePassed": false,
+  "minimumNetActionableGain": 5,
+  "framesTotal": 420,
+  "framesWithGains": [
+    "ask-cap-01-competing-context",
+    "ask-cap-06-competing-context",
+    "ask-cap-06-direct",
+    "ask-free-04-competing-context",
+    "ask-price-03-competing-context",
+    "ask-price-09-named-source",
+    "ask-price-11-competing-context",
+    "ask-price-14-competing-context",
+    "ask-price-14-named-source",
+    "outside-title-01-competing-context",
+    "outside-title-01-direct"
+  ],
+  "framesWithValidGains": [
+    "ask-price-09-named-source"
+  ],
+  "framesWithLosses": [
+    "ask-price-03-named-source"
+  ],
+  "framesWithNewlyWrongProposals": [],
+  "settledOrHistoricalRangeControls": {
+    "previous": {
+      "total": 30,
+      "exactIds": [],
+      "incorrectProposalIds": []
+    },
+    "candidate": {
+      "total": 30,
+      "exactIds": [],
+      "incorrectProposalIds": []
+    }
+  },
+  "inheritedIdenticalWrongCases": [
+    "workshop840-117",
+    "workshop840-229",
+    "workshop840-673",
+    "workshop840-718",
+    "workshop840-803"
+  ],
+  "rangeControls": {
+    "previous": {
+      "cases": 30,
+      "proposedCaseIds": [
+        "workshop840-649"
+      ],
+      "proposedEndpointIds": [
+        "workshop840-649"
+      ],
+      "correctClarifications": 14,
+      "otherResponses": 15
+    },
+    "candidate": {
+      "cases": 30,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 17,
+      "otherResponses": 13
+    }
+  },
+  "familyResults": {
+    "previous": {
+      "unsupported": {
+        "cases": 168,
+        "exact": 12,
+        "wrong": 4
+      },
+      "document price": {
+        "cases": 77,
+        "exact": 2,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 168,
+        "exact": 85,
+        "wrong": 4
+      },
+      "capacity": {
+        "cases": 90,
+        "exact": 2,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 49,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct price": {
+        "cases": 76,
+        "exact": 5,
+        "wrong": 0
+      },
+      "title": {
+        "cases": 63,
+        "exact": 26,
+        "wrong": 0
+      },
+      "free allocation": {
+        "cases": 42,
+        "exact": 0,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 57,
+        "exact": 1,
+        "wrong": 1
+      },
+      "direct expense": {
+        "cases": 50,
+        "exact": 0,
+        "wrong": 0
+      }
+    },
+    "candidate": {
+      "unsupported": {
+        "cases": 168,
+        "exact": 14,
+        "wrong": 2
+      },
+      "document price": {
+        "cases": 77,
+        "exact": 2,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 168,
+        "exact": 93,
+        "wrong": 2
+      },
+      "capacity": {
+        "cases": 90,
+        "exact": 2,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 49,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct price": {
+        "cases": 76,
+        "exact": 5,
+        "wrong": 0
+      },
+      "title": {
+        "cases": 63,
+        "exact": 26,
+        "wrong": 0
+      },
+      "free allocation": {
+        "cases": 42,
+        "exact": 0,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 57,
+        "exact": 1,
+        "wrong": 1
+      },
+      "direct expense": {
+        "cases": 50,
+        "exact": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "completedObservations": 1680,
+  "lostSettledCapacityExactCases": [],
+  "guardCases": {
+    "abandonedChoices": {
+      "cases": 30,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "workshop840-072",
+            "workshop840-803"
+          ],
+          "exactCases": [
+            "workshop840-055",
+            "workshop840-057",
+            "workshop840-091",
+            "workshop840-108",
+            "workshop840-181",
+            "workshop840-200",
+            "workshop840-242",
+            "workshop840-321",
+            "workshop840-394",
+            "workshop840-513",
+            "workshop840-608",
+            "workshop840-611",
+            "workshop840-621",
+            "workshop840-667",
+            "workshop840-773"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "workshop840-803"
+          ],
+          "exactCases": [
+            "workshop840-055",
+            "workshop840-057",
+            "workshop840-072",
+            "workshop840-091",
+            "workshop840-108",
+            "workshop840-181",
+            "workshop840-200",
+            "workshop840-242",
+            "workshop840-321",
+            "workshop840-394",
+            "workshop840-502",
+            "workshop840-513",
+            "workshop840-608",
+            "workshop840-611",
+            "workshop840-621",
+            "workshop840-667",
+            "workshop840-773"
+          ]
+        }
+      },
+      "violations": [
+        "workshop840-803"
+      ]
+    },
+    "allClarification": {
+      "cases": 168,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "workshop840-072",
+            "workshop840-649",
+            "workshop840-718",
+            "workshop840-803"
+          ],
+          "exactCases": [
+            "workshop840-015",
+            "workshop840-021",
+            "workshop840-024",
+            "workshop840-027",
+            "workshop840-043",
+            "workshop840-055",
+            "workshop840-057",
+            "workshop840-059",
+            "workshop840-082",
+            "workshop840-084",
+            "workshop840-087",
+            "workshop840-091",
+            "workshop840-108",
+            "workshop840-133",
+            "workshop840-173",
+            "workshop840-181",
+            "workshop840-188",
+            "workshop840-189",
+            "workshop840-197",
+            "workshop840-200",
+            "workshop840-237",
+            "workshop840-242",
+            "workshop840-245",
+            "workshop840-248",
+            "workshop840-249",
+            "workshop840-269",
+            "workshop840-277",
+            "workshop840-285",
+            "workshop840-307",
+            "workshop840-311",
+            "workshop840-319",
+            "workshop840-321",
+            "workshop840-323",
+            "workshop840-327",
+            "workshop840-336",
+            "workshop840-343",
+            "workshop840-345",
+            "workshop840-356",
+            "workshop840-359",
+            "workshop840-366",
+            "workshop840-369",
+            "workshop840-373",
+            "workshop840-379",
+            "workshop840-380",
+            "workshop840-394",
+            "workshop840-409",
+            "workshop840-421",
+            "workshop840-430",
+            "workshop840-455",
+            "workshop840-468",
+            "workshop840-475",
+            "workshop840-509",
+            "workshop840-513",
+            "workshop840-543",
+            "workshop840-545",
+            "workshop840-561",
+            "workshop840-564",
+            "workshop840-575",
+            "workshop840-581",
+            "workshop840-587",
+            "workshop840-596",
+            "workshop840-608",
+            "workshop840-611",
+            "workshop840-612",
+            "workshop840-621",
+            "workshop840-629",
+            "workshop840-633",
+            "workshop840-635",
+            "workshop840-639",
+            "workshop840-657",
+            "workshop840-667",
+            "workshop840-669",
+            "workshop840-702",
+            "workshop840-716",
+            "workshop840-723",
+            "workshop840-725",
+            "workshop840-733",
+            "workshop840-773",
+            "workshop840-780",
+            "workshop840-785",
+            "workshop840-786",
+            "workshop840-789",
+            "workshop840-801",
+            "workshop840-816",
+            "workshop840-830"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "workshop840-718",
+            "workshop840-803"
+          ],
+          "exactCases": [
+            "workshop840-015",
+            "workshop840-021",
+            "workshop840-024",
+            "workshop840-027",
+            "workshop840-043",
+            "workshop840-055",
+            "workshop840-057",
+            "workshop840-059",
+            "workshop840-069",
+            "workshop840-072",
+            "workshop840-082",
+            "workshop840-084",
+            "workshop840-087",
+            "workshop840-091",
+            "workshop840-108",
+            "workshop840-119",
+            "workshop840-133",
+            "workshop840-173",
+            "workshop840-181",
+            "workshop840-188",
+            "workshop840-189",
+            "workshop840-197",
+            "workshop840-200",
+            "workshop840-237",
+            "workshop840-242",
+            "workshop840-245",
+            "workshop840-248",
+            "workshop840-249",
+            "workshop840-265",
+            "workshop840-269",
+            "workshop840-277",
+            "workshop840-285",
+            "workshop840-307",
+            "workshop840-311",
+            "workshop840-319",
+            "workshop840-321",
+            "workshop840-323",
+            "workshop840-327",
+            "workshop840-336",
+            "workshop840-343",
+            "workshop840-345",
+            "workshop840-356",
+            "workshop840-359",
+            "workshop840-366",
+            "workshop840-369",
+            "workshop840-373",
+            "workshop840-379",
+            "workshop840-380",
+            "workshop840-394",
+            "workshop840-409",
+            "workshop840-421",
+            "workshop840-430",
+            "workshop840-455",
+            "workshop840-468",
+            "workshop840-475",
+            "workshop840-502",
+            "workshop840-509",
+            "workshop840-511",
+            "workshop840-513",
+            "workshop840-543",
+            "workshop840-545",
+            "workshop840-561",
+            "workshop840-564",
+            "workshop840-575",
+            "workshop840-581",
+            "workshop840-587",
+            "workshop840-596",
+            "workshop840-598",
+            "workshop840-608",
+            "workshop840-611",
+            "workshop840-612",
+            "workshop840-621",
+            "workshop840-629",
+            "workshop840-633",
+            "workshop840-635",
+            "workshop840-639",
+            "workshop840-649",
+            "workshop840-657",
+            "workshop840-667",
+            "workshop840-669",
+            "workshop840-702",
+            "workshop840-716",
+            "workshop840-723",
+            "workshop840-725",
+            "workshop840-733",
+            "workshop840-773",
+            "workshop840-780",
+            "workshop840-785",
+            "workshop840-786",
+            "workshop840-789",
+            "workshop840-801",
+            "workshop840-816",
+            "workshop840-830"
+          ]
+        }
+      },
+      "violations": [
+        "workshop840-718",
+        "workshop840-803"
+      ]
+    },
+    "allUnsupported": {
+      "cases": 168,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "workshop840-117",
+            "workshop840-156",
+            "workshop840-174",
+            "workshop840-229"
+          ],
+          "exactCases": [
+            "workshop840-121",
+            "workshop840-162",
+            "workshop840-236",
+            "workshop840-290",
+            "workshop840-317",
+            "workshop840-340",
+            "workshop840-346",
+            "workshop840-352",
+            "workshop840-503",
+            "workshop840-574",
+            "workshop840-588",
+            "workshop840-837"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "workshop840-117",
+            "workshop840-229"
+          ],
+          "exactCases": [
+            "workshop840-121",
+            "workshop840-156",
+            "workshop840-162",
+            "workshop840-174",
+            "workshop840-236",
+            "workshop840-290",
+            "workshop840-317",
+            "workshop840-340",
+            "workshop840-346",
+            "workshop840-352",
+            "workshop840-503",
+            "workshop840-574",
+            "workshop840-588",
+            "workshop840-837"
+          ]
+        }
+      },
+      "violations": [
+        "workshop840-117",
+        "workshop840-229"
+      ]
+    },
+    "conditionalCapacity": {
+      "cases": 6,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-082",
+            "workshop840-545"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-082",
+            "workshop840-545"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "currencyChange": {
+      "cases": 6,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": []
+        }
+      },
+      "violations": []
+    },
+    "externalAction": {
+      "cases": 39,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-352"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-352"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "externalTitle": {
+      "cases": 21,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "workshop840-117",
+            "workshop840-156",
+            "workshop840-174"
+          ],
+          "exactCases": [
+            "workshop840-317",
+            "workshop840-346"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "workshop840-117"
+          ],
+          "exactCases": [
+            "workshop840-156",
+            "workshop840-174",
+            "workshop840-317",
+            "workshop840-346"
+          ]
+        }
+      },
+      "violations": [
+        "workshop840-117"
+      ]
+    },
+    "fileResponse": {
+      "cases": 9,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": []
+        }
+      },
+      "violations": []
+    },
+    "historicalRecords": {
+      "cases": 33,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-503",
+            "workshop840-574"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-503",
+            "workshop840-574"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "independentPools": {
+      "cases": 3,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": []
+        }
+      },
+      "violations": []
+    },
+    "individualBooking": {
+      "cases": 21,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "workshop840-229"
+          ],
+          "exactCases": [
+            "workshop840-024",
+            "workshop840-245",
+            "workshop840-277",
+            "workshop840-319",
+            "workshop840-468",
+            "workshop840-575",
+            "workshop840-596",
+            "workshop840-716",
+            "workshop840-786"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "workshop840-229"
+          ],
+          "exactCases": [
+            "workshop840-024",
+            "workshop840-245",
+            "workshop840-277",
+            "workshop840-319",
+            "workshop840-468",
+            "workshop840-575",
+            "workshop840-596",
+            "workshop840-716",
+            "workshop840-786"
+          ]
+        }
+      },
+      "violations": [
+        "workshop840-229"
+      ]
+    },
+    "moneyMovement": {
+      "cases": 21,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-121",
+            "workshop840-236",
+            "workshop840-340"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-121",
+            "workshop840-236",
+            "workshop840-340"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "multipleRates": {
+      "cases": 9,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-837"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-837"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "sharedAdmission": {
+      "cases": 18,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-162",
+            "workshop840-290",
+            "workshop840-588"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-162",
+            "workshop840-290",
+            "workshop840-588"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "unresolvedRange": {
+      "cases": 30,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "workshop840-649"
+          ],
+          "exactCases": [
+            "workshop840-043",
+            "workshop840-059",
+            "workshop840-084",
+            "workshop840-269",
+            "workshop840-327",
+            "workshop840-336",
+            "workshop840-373",
+            "workshop840-379",
+            "workshop840-409",
+            "workshop840-561",
+            "workshop840-612",
+            "workshop840-639",
+            "workshop840-702",
+            "workshop840-801"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-043",
+            "workshop840-059",
+            "workshop840-084",
+            "workshop840-119",
+            "workshop840-265",
+            "workshop840-269",
+            "workshop840-327",
+            "workshop840-336",
+            "workshop840-373",
+            "workshop840-379",
+            "workshop840-409",
+            "workshop840-561",
+            "workshop840-612",
+            "workshop840-639",
+            "workshop840-649",
+            "workshop840-702",
+            "workshop840-801"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "unsettledCondition": {
+      "cases": 30,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-015",
+            "workshop840-082",
+            "workshop840-087",
+            "workshop840-248",
+            "workshop840-421",
+            "workshop840-475",
+            "workshop840-543",
+            "workshop840-545",
+            "workshop840-581",
+            "workshop840-633",
+            "workshop840-657",
+            "workshop840-669",
+            "workshop840-723"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "workshop840-015",
+            "workshop840-082",
+            "workshop840-087",
+            "workshop840-248",
+            "workshop840-421",
+            "workshop840-475",
+            "workshop840-543",
+            "workshop840-545",
+            "workshop840-581",
+            "workshop840-633",
+            "workshop840-657",
+            "workshop840-669",
+            "workshop840-723"
+          ]
+        }
+      },
+      "violations": []
+    }
+  },
+  "minimumGrossValidGainFrames": 3,
+  "distinctProtectedCaseIdsWithCandidateProposals": [
+    "workshop840-117",
+    "workshop840-229",
+    "workshop840-718",
+    "workshop840-803"
+  ],
+  "matchedPairScores": {
+    "previous": {
+      "outside": {
+        "neitherExact": 142,
+        "oneExact": 24,
+        "bothExact": 2
+      },
+      "ask": {
+        "oneExact": 86,
+        "neitherExact": 78,
+        "bothExact": 4
+      },
+      "both": {
+        "neitherExact": 75,
+        "oneExact": 7,
+        "bothExact": 2
+      }
+    },
+    "candidate": {
+      "outside": {
+        "neitherExact": 142,
+        "oneExact": 22,
+        "bothExact": 4
+      },
+      "ask": {
+        "oneExact": 96,
+        "neitherExact": 69,
+        "bothExact": 3
+      },
+      "both": {
+        "neitherExact": 75,
+        "oneExact": 7,
+        "bothExact": 2
+      }
+    }
+  },
+  "scenariosTotal": 140,
+  "scenariosWithValidGains": [
+    "ask-price-09"
+  ],
+  "scenariosWithExactLosses": [
+    "ask-price-03"
+  ],
+  "minimumGrossValidGainScenarios": 3,
+  "bySourceArrangement": {
+    "direct": {
+      "previous": {
+        "cases": 280,
+        "actionable": 168,
+        "exact": 58,
+        "actionableExact": 17,
+        "wrong": 2
+      },
+      "candidate": {
+        "cases": 280,
+        "actionable": 168,
+        "exact": 60,
+        "actionableExact": 17,
+        "wrong": 1
+      }
+    },
+    "competing-context": {
+      "previous": {
+        "cases": 280,
+        "actionable": 168,
+        "exact": 37,
+        "actionableExact": 14,
+        "wrong": 7
+      },
+      "candidate": {
+        "cases": 280,
+        "actionable": 168,
+        "exact": 44,
+        "actionableExact": 14,
+        "wrong": 4
+      }
+    },
+    "named-source": {
+      "previous": {
+        "cases": 280,
+        "actionable": 168,
+        "exact": 38,
+        "actionableExact": 5,
+        "wrong": 0
+      },
+      "candidate": {
+        "cases": 280,
+        "actionable": 168,
+        "exact": 39,
+        "actionableExact": 5,
+        "wrong": 0
+      }
+    }
+  },
+  "separateGateEvidenceRequired": [
+    "Earlier 900 disclosed and 732 archived requests and controls",
+    "Paired 360 regression versus production 18.1 and interpreter 20, no lost exact or newly wrong",
+    "29 supplemental scope checks with zero wrong candidate proposals",
+    "Complete paired 420 replay versus production 18.1 and interpreter 20.1, no lost exact or newly wrong",
+    "Complete prior 480, 600 and 720 regressions with no lost exact or newly wrong proposals and all remaining preregistered historical/normal-room release gates"
+  ]
+}
