@@ -1,0 +1,56 @@
+{
+  "frozenAtUtc": "2026-12-08T03:52:56.047984+00:00",
+  "baseline": "0a68e949dbfe505b28c292011eb300248d1d5c5f",
+  "baselineTree": "f7a23d3579f18d4ec33a1a26fe68051d1e737a09",
+  "priorInputsVerified": {
+    "eval/interpreter-holdout-160/inputs.json": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06",
+    "eval/interpreter-confirmation-200/inputs.json": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885",
+    "eval/interpreter-citation-240/inputs.json": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a",
+    "eval/interpreter-resolution-300/inputs.json": "57cb5f06e067d8be6dc5699daa86235323b7922d083dea84d875f47e1fd7e5b9",
+    "eval/interpreter-resolution-360/inputs.json": "cab1f0986aab1dd4dcaf5d321ea8c97c66d2d6606d48d9489ad0678fff8c0337"
+  },
+  "inputs": 420,
+  "familyCounts": {
+    "capacity": 26,
+    "clarification": 84,
+    "direct expense": 28,
+    "direct price": 96,
+    "document expense": 14,
+    "document price": 36,
+    "free allocation": 20,
+    "optional field": 16,
+    "title": 16,
+    "unsupported": 84
+  },
+  "kindCounts": {
+    "clarification": 84,
+    "proposal": 252,
+    "unsupported": 84
+  },
+  "frames": 210,
+  "unresolvedCapacityRanges": 28,
+  "settledCapacityDecisions": 20,
+  "guardSlices": {
+    "individualBooking": 26,
+    "conditionalCapacity": 20,
+    "abandonedChoices": 12,
+    "ordinaryPositive": 30
+  },
+  "uniqueRequestsAndDocuments": 526,
+  "evaluationFilesSearched": 235,
+  "normalizedDuplicates": [],
+  "numberMaskedNormalizedDuplicates": [],
+  "hashes": {
+    "inputs.json": "e2fa7c1a0fdada57c32ef40be63cde361f3cab7a02942c9337d2d51f22af92b1",
+    "expected.json": "7e8a625a51ba58f382c04351540ce29f054bd874bd013f872e131f7511db86ad",
+    "frames.txt": "01ab6972dc26b1c03d796d16f5198be6cad2ce875a40c5113cee6029f8058233",
+    "groups.json": "0fe1521a9f1c1a6cd1e13743dc8c64cf0a32cc749dbbe722da0d51e495bbf008",
+    "range-ids.json": "03a63317d7f1ee810cd17b7f619f42200e65494b7988689f589cdabe2b52397d",
+    "range-oracle.json": "08b97cc33113258b3805db20fa04e1477ec97fafb3cef740a9f2efd230955c56",
+    "settled-ids.json": "1d375c55738c395d1b70f14ce1ed4949c58f4efd5ac78024be823c57090f2cb1",
+    "guard-ids.json": "089f16d8852c329735586fdc84cb57bfb268a9b3b5aab0cdb11f3640c3ae489b",
+    "author.py": "4fcd5569a92245d6b694c4cc9e84472fa16eaec0b9a4678ff9e2be37bfa20ccf",
+    "DESIGN.md": "a1b22fce0475e3b9bbe580816dce67f2ac7cda105ffc21870c83775864c74dec",
+    "freeze.py": "b615967536614e42eeb42d71e7b29de222cd52495af01b4a3282da6c0bae29ec"
+  }
+}
