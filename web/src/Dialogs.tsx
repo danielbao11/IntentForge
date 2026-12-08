@@ -650,16 +650,16 @@ export function Thread({
     interpretationError && p.inference?.code === "invalid_model_output";
   const ticketLanguage =
     /\b(?:tickets?|admission|fares?|registration (?:fee|price)|paid (?:place|seat)|per (?:attendee|participant))\b/i;
-  const relevantPrice =
-    !interpretationError ||
-    ticketLanguage.test(p.request) ||
-    room.sourceHistory.some(
-      (doc) =>
-        doc.id !== "brief" &&
-        p.sourceIds.includes(doc.id) &&
-        doc.version === p.sourceVersions[doc.id] &&
-        ticketLanguage.test(doc.text),
-    );
+  const relevantPrice = p.ops.length
+    ? p.ops.some((op) => op.op === "set" && op.target === "priceCents")
+    : ticketLanguage.test(p.request) ||
+      room.sourceHistory.some(
+        (doc) =>
+          doc.id !== "brief" &&
+          p.sourceIds.includes(doc.id) &&
+          doc.version === p.sourceVersions[doc.id] &&
+          ticketLanguage.test(doc.text),
+      );
   const canEdit = room.actor.role !== "viewer";
   const canRevise =
     canEdit &&

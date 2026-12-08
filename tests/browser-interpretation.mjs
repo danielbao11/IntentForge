@@ -105,6 +105,12 @@ export async function interpretationUI(tab, base) {
   await tab.goto(base);
   await btn("14 free places").click();
   await dialog().getByRole("heading", { name: "Cited passages" }).waitFor();
+  assert.equal(
+    await btn("Choose a quoted ticket price").count(),
+    0,
+    "A stale free-seat proposal should offer a new revision of its own field.",
+  );
+
   await dialog()
     .getByText("The workshop matched this edit", { exact: false })
     .waitFor();
