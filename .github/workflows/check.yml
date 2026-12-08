@@ -204,8 +204,8 @@ jobs:
       - name: Verify contributor-selected edits and source passages in reopened rooms
         run: node eval/structured-recovery-840/replay.mjs --verify
       - name: Replay the opt-in fix, standard interpreter and contributor price selections
-        run: python3 -B eval/interpreter-remediation-22-3/verify.py
+        run: python3 -B eval/publication/verify-historical-interpreter.py 22.3
       - name: Replay the source-grounded candidate on its earlier inputs
-        run: python3 -B eval/interpreter-source-proof-23/verify.py
+        run: python3 -B eval/publication/verify-historical-interpreter.py 23
       - name: Reproduce all three arms of the 144-request confirmation
         run: python3 -B eval/publication/verify-144.py
