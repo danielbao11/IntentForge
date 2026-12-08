@@ -134,7 +134,14 @@ export async function humanPriceUI(tab, base) {
     const propose = btn("Propose selected price");
     const source = dialog.getByLabel("Price source");
     await source.selectOption("@request");
-    await dialog.getByText(/no quoted USD amount/).waitFor();
+    await dialog
+      .getByRole("status")
+      .filter({ hasText: "No complete USD amount found." })
+      .waitFor();
+    assert.match(
+      await dialog.getByRole("status").innerText(),
+      /Choose a source with a price such as \$24\.50, or enter the price in a structured edit/,
+    );
     assert.ok(await propose.isDisabled());
     await source.selectOption("blue-sign");
     assert.ok(await propose.isDisabled());
@@ -355,6 +362,22 @@ export async function humanPriceUI(tab, base) {
     const printed = "My new ticket price is 36 dollars and 14 cents.";
     await note.fill(printed);
     await direct.click();
+    assert.equal(await dialog.getByRole("radio").count(), 1);
+    const originalRequest = dialog.getByRole("textbox", {
+      name: "Original request",
+      exact: true,
+    });
+    const malformed = "My new ticket price is 36 dollars and 114 cents.";
+    await originalRequest.fill(malformed);
+    assert.equal(await originalRequest.inputValue(), malformed);
+    assert.equal(await dialog.getByRole("radio").count(), 0);
+    assert.ok(await propose.isDisabled());
+    assert.match(
+      await dialog.getByRole("status").innerText(),
+      /Edit the request using a price such as \$24\.50, or choose another source/,
+    );
+    await originalRequest.fill(printed);
+    assert.equal(await originalRequest.inputValue(), printed);
     assert.equal(await dialog.getByRole("radio").count(), 1);
     await dialog
       .getByRole("radio", { name: /36 dollars and 14 cents/ })

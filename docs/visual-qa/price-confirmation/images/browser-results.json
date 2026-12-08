@@ -1,0 +1,82 @@
+{
+  "commit": "7a8270a24edde37d73aa1ac26ca846293b901e81",
+  "chromium": "151.0.7922.34",
+  "network": "local loopback only",
+  "provider": "disabled sentinel; real SQLite authority",
+  "checks": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "keyboardRadio": {
+        "paint": "LABEL",
+        "tag": "INPUT",
+        "visible": true,
+        "width": "2px",
+        "style": "solid",
+        "color": "rgb(36, 79, 121)"
+      },
+      "keyboardSave": {
+        "paint": "BUTTON",
+        "tag": "BUTTON",
+        "visible": true,
+        "width": "3px",
+        "style": "solid",
+        "color": "rgb(54, 121, 185)"
+      },
+      "selection": "Current ticket $25 → proposed $36.14. Earlier bookings keep their quotes.",
+      "recovery": "No complete USD amount found. Edit the request using a price such as $24.50, or choose another source.",
+      "pendingCents": 3614,
+      "acceptedCents": 2500,
+      "retainedAfterReload": true,
+      "documentWidth": 1440,
+      "confirmHttpStatus": [
+        200
+      ],
+      "externalRequests": 0,
+      "images": [
+        "desktop-recovery.png",
+        "desktop-selected.png",
+        "desktop-pending.png"
+      ]
+    },
+    {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "keyboardRadio": {
+        "paint": "LABEL",
+        "tag": "INPUT",
+        "visible": true,
+        "width": "2px",
+        "style": "solid",
+        "color": "rgb(36, 79, 121)"
+      },
+      "keyboardSave": {
+        "paint": "BUTTON",
+        "tag": "BUTTON",
+        "visible": true,
+        "width": "3px",
+        "style": "solid",
+        "color": "rgb(54, 121, 185)"
+      },
+      "selection": "Current ticket $25 → proposed $36.14. Earlier bookings keep their quotes.",
+      "recovery": "No complete USD amount found. Edit the request using a price such as $24.50, or choose another source.",
+      "pendingCents": 3614,
+      "acceptedCents": 2500,
+      "retainedAfterReload": true,
+      "documentWidth": 390,
+      "confirmHttpStatus": [
+        200
+      ],
+      "externalRequests": 0,
+      "images": [
+        "phone-recovery.png",
+        "phone-selected.png",
+        "phone-pending.png"
+      ]
+    }
+  ],
+  "physicalModelCalls": 0,
+  "modelReservations": 0
+}

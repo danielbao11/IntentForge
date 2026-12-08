@@ -183,8 +183,10 @@ export function PriceConfirmation({
           </fieldset>
         ) : (
           <p role="status">
-            This source has no quoted USD amount to select. Choose another
-            source, or enter a price in a structured edit.
+            No complete USD amount found.{" "}
+            {source === "@request" && !parentId
+              ? "Edit the request using a price such as $24.50, or choose another source."
+              : "Choose a source with a price such as $24.50, or enter the price in a structured edit."}
           </p>
         ))}
       {chosen && sourceUnit && (

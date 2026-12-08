@@ -12,7 +12,7 @@ The report breaks out the 111 requests that interpreter 21 missed and the 47 whe
 | Prices missed by automatic interpreter 21 | 88/111 | 111/111 |
 | Misses with the correct model amount and no citation | 36/47 | 47/47 |
 
-Every offered exact choice in both versions was stored correctly. For example, v1.1.4 offered “36 dollars” from “36 dollars and 14 cents” and saved a pending $36.00 when selected. The corrected chooser offers and stores the complete $36.14. The accepted price stays $25 until a separate approval. [All outcomes](results.json) · [SQLite regressions](../../tests/server-human-money.test.ts)
+Every offered exact choice in both versions was stored correctly. For example, v1.1.4 offered “36 dollars” from “36 dollars and 14 cents” and saved a pending $36.00 when selected. The corrected chooser offers and stores the complete $36.14. The accepted price stays $25 until a separate approval. [Desktop and mobile captures](../../docs/visual-qa/price-confirmation) · [All outcomes](results.json) · [SQLite regressions](../../tests/server-human-money.test.ts)
 
 From a full Git clone of this research branch, with Node 24, Git and tar, run the audit without credentials or model calls.
 
