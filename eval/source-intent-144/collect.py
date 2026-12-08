@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -59,6 +60,10 @@ try:
         supplied=args.model_dir/shard['name']
         assert supplied.stat().st_size==shard['size']
         check_file(supplied,shard['sha256'])
+    # A healthy server with the right model alias could already occupy this port.
+    # Bind-test it before launching, then check the actual child owns the listener.
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(('127.0.0.1',args.port))
     with log.open('xb') as logfile:
         cmd=[str(binary),'-m',str(args.model_dir/identity['runtime']['modelFiles'][0]['name']),
              '--host','127.0.0.1','--port',str(args.port),'--alias',identity['model'],'--ctx-size','4096',
@@ -71,7 +76,11 @@ try:
                 if server.poll() is not None:raise RuntimeError('Local model exited before health check')
                 try:
                     with urllib.request.urlopen(f'http://127.0.0.1:{args.port}/health',timeout=.75) as reply:
-                        if json.load(reply)['status']=='ok':break
+                        if json.load(reply)['status']=='ok':
+                            owner=subprocess.run(['/usr/sbin/lsof','-nP','-a','-p',str(server.pid),
+                                                  '-iTCP:'+str(args.port),'-sTCP:LISTEN','-Fp'],
+                                                 capture_output=True,text=True,timeout=5)
+                            if owner.returncode==0 and 'p'+str(server.pid) in owner.stdout.splitlines():break
                 except OSError:pass
                 time.sleep(.5)
             else:raise RuntimeError('Local model health deadline exceeded')
