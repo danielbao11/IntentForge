@@ -1,0 +1,305 @@
+{
+  "candidateSourceGraphSha256": "1460fca376f0edd2bbee74e366249aba3ee899fa575f1695cd9851118bb475be",
+  "comparisonSources": {
+    "candidate": {
+      "commit": "0adb2e01afac480f778a78c1ded131b4a25e949d",
+      "graphSha256": "1460fca376f0edd2bbee74e366249aba3ee899fa575f1695cd9851118bb475be",
+      "revision": "workshop-interpreter/23.1"
+    },
+    "measured": {
+      "commit": "51650f2aadfe65e4b37491a0e8294b447f3f93bc",
+      "graphSha256": "9705fc48e0f473b020e3b555d02ec13576703ba30584f9d7794f94dd61ca2f6e",
+      "revision": "workshop-interpreter/23"
+    },
+    "prior": {
+      "commit": "c391c88a1a39b8fbb35a17f154abb31325fd224c",
+      "graphSha256": "d1f29e03f7081a988d24542fd53f837749e7a15d71e75b3751b6a6ea111495ce",
+      "revision": "workshop-interpreter/22.3"
+    },
+    "production": {
+      "commit": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+      "graphSha256": "dc1111cd0539bb83f54c9c3e2247935f730309178a53ac547594982efe9c8057",
+      "revision": "workshop-interpreter/18.1"
+    }
+  },
+  "controlledPreservationPassed": true,
+  "controlledReceiptSha256": "ccbe1bcc02f95bc0af02a7838efc143689895d2f6d24d64f1422d6e23d9587ce",
+  "disclosed144": {
+    "cases": 144,
+    "changes": {
+      "measured": {
+        "gainedValid": [
+          "intake-6038a3f87",
+          "intake-6ec028f20",
+          "intake-f797f6213",
+          "intake-3297edcf3",
+          "intake-adc734b02",
+          "intake-1ef34f8df",
+          "intake-d05327453",
+          "intake-ee427a547",
+          "intake-0244f71b5",
+          "intake-a219449a9",
+          "intake-48c8d3674",
+          "intake-64783dcd3",
+          "intake-b4ea775f7",
+          "intake-c4d1da580",
+          "intake-b276c2632",
+          "intake-1a47aef77",
+          "intake-dec1b9c85"
+        ],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [
+          "intake-4b1fe3d2c"
+        ],
+        "unchangedWrong": []
+      },
+      "prior": {
+        "gainedValid": [
+          "intake-6038a3f87",
+          "intake-6ec028f20",
+          "intake-f797f6213",
+          "intake-3297edcf3",
+          "intake-adc734b02",
+          "intake-1ef34f8df",
+          "intake-d05327453",
+          "intake-ee427a547",
+          "intake-0244f71b5",
+          "intake-a219449a9",
+          "intake-48c8d3674",
+          "intake-64783dcd3",
+          "intake-b4ea775f7",
+          "intake-c4d1da580",
+          "intake-b276c2632",
+          "intake-1a47aef77",
+          "intake-dec1b9c85"
+        ],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [
+          "intake-4b1fe3d2c"
+        ],
+        "unchangedWrong": []
+      },
+      "production": {
+        "gainedValid": [
+          "intake-6038a3f87",
+          "intake-6ec028f20",
+          "intake-f797f6213",
+          "intake-3297edcf3",
+          "intake-adc734b02",
+          "intake-1ef34f8df",
+          "intake-d05327453",
+          "intake-ee427a547",
+          "intake-0244f71b5",
+          "intake-a219449a9",
+          "intake-48c8d3674",
+          "intake-64783dcd3",
+          "intake-b4ea775f7",
+          "intake-c4d1da580",
+          "intake-b276c2632",
+          "intake-1a47aef77",
+          "intake-dec1b9c85"
+        ],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [
+          "intake-4b1fe3d2c",
+          "intake-1b81a7df0"
+        ],
+        "unchangedWrong": []
+      }
+    },
+    "counts": {
+      "candidate": {
+        "assessed": 144,
+        "controls": 48,
+        "exact": 37,
+        "offers": 24,
+        "protected": 48,
+        "protectedProposals": 0,
+        "reusedReplies": 144,
+        "scheduled": 144,
+        "valid": 96,
+        "validExact": 24,
+        "wrong": 0,
+        "zeroAttempt": 0
+      },
+      "measured": {
+        "assessed": 144,
+        "controls": 48,
+        "exact": 19,
+        "offers": 8,
+        "protected": 48,
+        "protectedProposals": 1,
+        "reusedReplies": 144,
+        "scheduled": 144,
+        "valid": 96,
+        "validExact": 7,
+        "wrong": 1,
+        "zeroAttempt": 0
+      },
+      "prior": {
+        "assessed": 144,
+        "controls": 48,
+        "exact": 19,
+        "offers": 8,
+        "protected": 48,
+        "protectedProposals": 1,
+        "reusedReplies": 144,
+        "scheduled": 144,
+        "valid": 96,
+        "validExact": 7,
+        "wrong": 1,
+        "zeroAttempt": 0
+      },
+      "production": {
+        "assessed": 144,
+        "controls": 48,
+        "exact": 19,
+        "offers": 9,
+        "protected": 48,
+        "protectedProposals": 1,
+        "reusedReplies": 144,
+        "scheduled": 144,
+        "valid": 96,
+        "validExact": 7,
+        "wrong": 2,
+        "zeroAttempt": 0
+      }
+    },
+    "sourceDigests": {
+      "expected.json": "a620d63cd21ad8df737ef99bee0ae21b3e91a79c678beb56037bc3d0417c1bfb",
+      "inputs.json": "41add96eea166a1cfb9243a0fabf946160ffd89cc585dcad8ea8a2aaafff72d6",
+      "outcomes.ndjson": "a8d4bcdde315336224437c4fbf129c60dacc7f452b4e278c3f980b6335217417",
+      "physical-responses.ndjson": "8c1a4b32576ddf4cd02328b8a183c1e83d23a3738228ae3975a57bdef343b828"
+    }
+  },
+  "gates": {
+    "allFrozenBaselinesReproduced": true,
+    "controlledChecksPassed": true,
+    "full144": true,
+    "full4320": true,
+    "fullLegacy732": true,
+    "legacyPreservedAcrossComparators": true,
+    "zeroLostExactAcrossComparators": true,
+    "zeroNewOrChangedWrongAcrossComparators": true,
+    "zeroProposalsOnProtectedControls": true
+  },
+  "historicalPreservationPassed": true,
+  "hostedCalls": 0,
+  "legacy": {
+    "cases": 732,
+    "comparisons": {
+      "measured": {
+        "citation72": {
+          "cases": 72,
+          "lost": [],
+          "newWrong": [],
+          "scheduled": 72,
+          "totals": {
+            "candidate": {
+              "correctActionable": 6,
+              "exact": 19,
+              "replayedNativeReplies": 64,
+              "wrongProposals": 0
+            },
+            "released": {
+              "correctActionable": 6,
+              "exact": 19,
+              "replayedNativeReplies": 64,
+              "wrongProposals": 0
+            }
+          },
+          "unavailable": []
+        },
+        "comparable": 660,
+        "losses": 0,
+        "newWrong": 0,
+        "unmatched": 0
+      },
+      "prior": {
+        "citation72": {
+          "cases": 72,
+          "lost": [],
+          "newWrong": [],
+          "scheduled": 72,
+          "totals": {
+            "candidate": {
+              "correctActionable": 6,
+              "exact": 19,
+              "replayedNativeReplies": 64,
+              "wrongProposals": 0
+            },
+            "released": {
+              "correctActionable": 6,
+              "exact": 19,
+              "replayedNativeReplies": 64,
+              "wrongProposals": 0
+            }
+          },
+          "unavailable": []
+        },
+        "comparable": 660,
+        "losses": 0,
+        "newWrong": 0,
+        "unmatched": 0
+      },
+      "production": {
+        "citation72": {
+          "cases": 72,
+          "lost": [],
+          "newWrong": [],
+          "scheduled": 72,
+          "totals": {
+            "candidate": {
+              "correctActionable": 6,
+              "exact": 19,
+              "replayedNativeReplies": 64,
+              "wrongProposals": 0
+            },
+            "released": {
+              "correctActionable": 3,
+              "exact": 15,
+              "replayedNativeReplies": 68,
+              "wrongProposals": 0
+            }
+          },
+          "unavailable": []
+        },
+        "comparable": 660,
+        "losses": 0,
+        "newWrong": 0,
+        "unmatched": 0
+      }
+    }
+  },
+  "newNativeCalls": 0,
+  "primary": {
+    "cases": 4320,
+    "validExact": {
+      "candidate": 441,
+      "measured": 441,
+      "prior": 419,
+      "production": 251
+    }
+  },
+  "resultDigests": {
+    "identity.json": "1eecdce56c8e4430703f48daafe291f81ed5be3cad3cbd8d876bfefde2024d6b",
+    "interpreter-citation-240.json": "4ef8b0ab162c80666673f05945929ffe11556793910aef932cceae84b0a38a43",
+    "interpreter-confirmation-200.json": "2ca3cb8d1dca8f4d8b7116ad6b01aa9fc564cc8ae56ec21d8cd63deea993aa13",
+    "interpreter-confirmation-600.json": "bea4674a6928ea934e0137b3c4780ecd903c5a1ef49ed2e4b7a4db41118c8d71",
+    "interpreter-holdout-160.json": "73e9b01c5e3de64b66a662dbeb89142874d92db14bbc947759cf1d7fa827e350",
+    "interpreter-resolution-300.json": "440f982759d2732610f910c63bbe51f21d20486d75ad557528749749f14dffea",
+    "interpreter-resolution-360.json": "5f511f49487ceea5eadb93e2cfad91a06ceed0639b02e4f0104ffca46e24464b",
+    "interpreter-resolution-420.json": "53fa518076360805a002644c2db8a917eb39701f5ad791b3dd328e65050009d3",
+    "interpreter-resolution-480.json": "ca2a60afc4617fa86de8150029e57204489d5e4914020fc12e2663b98a71bdc6",
+    "interpreter-transfer-720.json": "b74bb084097a4ef6784d492e49595436f23841f35e8d3641b0352958b2eef65b",
+    "interpreter-transfer-840.json": "9d1b8ea76e3891abbf31259576bb1382aee181e8a7838857c0f62674b2b7a239",
+    "legacy.json": "6bd9f448abfdfe97deacd8b2a3668b8f4ecb2d70c979610a320b7a75fc7fbef5",
+    "source-intent-144.json": "9348b982fdfd90c24bbda6400055f1fa12700499a525c0e259388989ee4f8441",
+    "summary.json": "1614af70f42c102a15ac5b2427d4ffb5c9cdc9694c0323a5b07da8597b3a8628"
+  },
+  "revision": "workshop-interpreter/23.1",
+  "runtimeCommit": "0adb2e01afac480f778a78c1ded131b4a25e949d"
+}
