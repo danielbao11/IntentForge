@@ -1,3 +1,4 @@
+import { politeAllocation } from "./polite-allocation.ts";
 import { selectedEditScope } from "./selected-edit-scope.ts";
 import { explicitDropdownProof } from "./explicit-dropdown-proof.ts";
 import { proofSource } from "./proof-source.ts";
@@ -133,6 +134,7 @@ export const CALENDAR_SCOPE_REVISION = "workshop-interpreter/22.1";
 export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
 export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
+export const POLITE_ALLOCATION_REVISION = "workshop-interpreter/23.1";
 const usesDelegatedDecision = (revision: string) =>
   revision === PROMPT_REVISION || revision === SELECTED_EDIT_REVISION;
 const usesCalendarScope = (revision: string) =>
@@ -216,7 +218,11 @@ export function requestPreflight(
   spec: State["spec"] | undefined,
   revision: string = PROMPT_REVISION,
 ) {
-  if (revision === SOURCE_PROOF_REVISION) revision = SELECTED_EDIT_REVISION;
+  if (
+    revision === POLITE_ALLOCATION_REVISION ||
+    revision === SOURCE_PROOF_REVISION
+  )
+    revision = SELECTED_EDIT_REVISION;
   const scope = requestScopeRefusal(request, revision);
   if (scope)
     return {
@@ -856,11 +862,28 @@ function reviewProposal(
   };
 }
 
+function reviewedAllocation(
+  context: ReturnType<typeof freezeContext>,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  const output = politeAllocation(context);
+  if (!output) return;
+  const checked = validateOutput(output, context.sources);
+  return checked.kind === "proposal"
+    ? reviewProposal(context, checked, SELECTED_EDIT_REVISION, sourceTitles)
+    : { output: checked, code: "free_allocation_question" };
+}
+
 export function readExplicitOutcome(
   context: ReturnType<typeof freezeContext>,
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
+  if (revision === POLITE_ALLOCATION_REVISION) {
+    const result = reviewedAllocation(context, sourceTitles);
+    if (result) return result;
+    revision = SOURCE_PROOF_REVISION;
+  }
   if (revision === SOURCE_PROOF_REVISION) revision = SELECTED_EDIT_REVISION;
   const proposal = readExplicitDirective(context, revision, sourceTitles);
   if (!proposal) return;
@@ -1851,9 +1874,22 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | Parameters<typeof interpretWithRevision>[4]
-    | typeof SOURCE_PROOF_REVISION = PROMPT_REVISION,
+    | typeof SOURCE_PROOF_REVISION
+    | typeof POLITE_ALLOCATION_REVISION = PROMPT_REVISION,
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
+  if (revision === POLITE_ALLOCATION_REVISION) {
+    const preflight = requestPreflight(
+      context.request,
+      context.previousRequest || context.thread.length
+        ? undefined
+        : context.spec,
+      revision,
+    );
+    const result = preflight ?? reviewedAllocation(context, sourceTitles);
+    if (result) return { ...result, attempts: [] };
+    revision = SOURCE_PROOF_REVISION;
+  }
   const previous = await interpretWithRevision(
     provider,
     room,
