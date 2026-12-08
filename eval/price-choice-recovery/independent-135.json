@@ -1,0 +1,87 @@
+{
+  "receiptSha256": "14695ed003e8c190d93c00c822f6e2311ecf136757ddc2f188850645da6ab8d6",
+  "manifestSha256": "615ab298f1968390d933593dca964576c9cfc19311910ea89f59b447b4f9f0e6",
+  "distinctValidPriceIds": 135,
+  "arms": {
+    "shipped": {
+      "recount": {
+        "all": {
+          "cases": 135,
+          "exactPending": 109,
+          "missingChoice": 26
+        },
+        "direct": {
+          "cases": 91,
+          "missingChoice": 16,
+          "exactPending": 75
+        },
+        "document": {
+          "cases": 44,
+          "exactPending": 34,
+          "missingChoice": 10
+        }
+      },
+      "distinctAmountsGreaterThanOne": 18,
+      "completeAuthorizedPriceLiteralChecks": 109
+    },
+    "reviewed": {
+      "recount": {
+        "all": {
+          "cases": 135,
+          "exactPending": 135
+        },
+        "direct": {
+          "cases": 91,
+          "exactPending": 91
+        },
+        "document": {
+          "cases": 44,
+          "exactPending": 44
+        }
+      },
+      "distinctAmountsGreaterThanOne": 18,
+      "completeAuthorizedPriceLiteralChecks": 135
+    }
+  },
+  "gains": 26,
+  "gainIds": [
+    "quarry600-003",
+    "quarry600-015",
+    "quarry600-026",
+    "quarry600-040",
+    "quarry600-072",
+    "quarry600-100",
+    "quarry600-110",
+    "quarry600-123",
+    "quarry600-126",
+    "quarry600-192",
+    "quarry600-200",
+    "quarry600-204",
+    "quarry600-242",
+    "quarry600-262",
+    "quarry600-300",
+    "quarry600-305",
+    "quarry600-313",
+    "quarry600-326",
+    "quarry600-367",
+    "quarry600-464",
+    "quarry600-483",
+    "quarry600-526",
+    "quarry600-537",
+    "quarry600-566",
+    "quarry600-571",
+    "quarry600-579"
+  ],
+  "gainsBySource": {
+    "direct": 16,
+    "document": 10
+  },
+  "gainsByNotation": {
+    "dollars and cents": 21,
+    "US dollars": 5
+  },
+  "losses": 0,
+  "lossIds": [],
+  "retained": 109,
+  "rowOrLiteralMismatches": 0
+}

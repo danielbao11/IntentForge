@@ -109,6 +109,8 @@ jobs:
           node eval/price-choice-recovery/replay.mjs --verify
           git fetch --no-tags --depth=1 origin 147ea69defffa7fcd4edef3c3c9d9bf0a32164ac
           node eval/price-choice-recovery/fresh.mjs --verify
+          python3 -B eval/price-choice-recovery/independent-135.py eval/interpreter-confirmation-600 eval/price-choice-recovery/fresh-135.json > "$RUNNER_TEMP/human-price-135.json"
+          diff -u eval/price-choice-recovery/independent-135.json "$RUNNER_TEMP/human-price-135.json"
           node eval/interpreter-scope-24/replay.mjs
           python3 -B eval/interpreter-scope-24/verify.py --check eval/interpreter-scope-24/summary.json
       - name: Play the captioned recording and check the release download fallback

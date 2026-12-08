@@ -7,6 +7,8 @@ Using the exact quoted amount and source selected by an oracle, the corrected wo
 | Contributor request | 75/91 | 91/91 |
 | Named document | 34/44 | 44/44 |
 
+An independent decimal-money oracle rechecked all 270 case rows and every successful source literal. Twenty-one of the 26 recovered choices used compound dollars and cents. Five used whole-number “US dollars.” [Independent audit](independent-135.json) · [Verifier](independent-135.py)
+
 Both versions exposed more than one distinct amount in 18 cases. Those cases still require a contributor to decide which amount applies. These are synthetic prices and a knowledgeable oracle supplies the choice. A real-user success rate and autonomous interpretation accuracy require separate measurements.
 
 This supplemental comparison takes **all 135 valid price assignments** in the independent 600-request manifest. The corpus, the shipped implementation, and the corrected price reader were frozen before this analysis. This method was written after the corpus counts were known and before running either chooser on those cases. It does not contribute to the automatic interpreter’s release decision.
