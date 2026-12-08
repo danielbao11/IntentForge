@@ -29,12 +29,20 @@ export function keys(b: Body, allowed: string[]) {
     "The request contains an unsupported field.",
   );
 }
-export function txt(v: unknown, label: string, max = 600): string {
+export function txt(
+  v: unknown,
+  label: string,
+  max = 600,
+  layout: "line" | "document" = "line",
+): string {
+  // A pasted document may contain tabs, LF and CRLF. Keep its exact interior
+  // bytes for versioned citations. Single-line identifiers and titles stay strict.
+  const invalid =
+    layout === "document"
+      ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/
+      : /[\u0000-\u001f\u007f]/;
   demand(
-    typeof v === "string" &&
-      v.trim() &&
-      v.length <= max &&
-      !/[\u0000-\u001f\u007f]/.test(v),
+    typeof v === "string" && v.trim() && v.length <= max && !invalid.test(v),
     422,
     "invalid_input",
     label + " is required and must fit within " + max + " characters.",
@@ -666,7 +674,7 @@ export function command(
         key,
         (old?.version ?? 0) + 1,
         txt(b.title, "Title", 80),
-        txt(b.text, "Source text", 1600),
+        txt(b.text, "Source text", 1600, "document"),
       );
       s.sources = s.sources.filter((x) => x.id !== key).concat(next);
       s.sourceHistory.push(next);
