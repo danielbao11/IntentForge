@@ -692,7 +692,7 @@ export function Thread({
       <div className="thread-summary">
         <h3>
           {invalidReply
-            ? "This request needs a field and value"
+            ? "Confirm how this request changes the workshop"
             : shortTitle(p)}
         </h3>
         <blockquote>{p.request}</blockquote>
@@ -719,7 +719,14 @@ export function Thread({
           revision {p.baseHead} was {money(p.priceConfirmation.previousCents)}.
         </p>
       )}
+      {p.inference?.code === "source_verified_edit" && (
+        <p className="fine">
+          The workshop matched this edit to the quoted instruction. Review the
+          source and preview the change before accepting it.
+        </p>
+      )}
       {p.ops.length > 0 &&
+        p.inference?.code !== "source_verified_edit" &&
         p.inference?.attempts?.some((attempt) => attempt.readback) && (
           <p className="fine">
             The live model selected this reading of the quoted source. The

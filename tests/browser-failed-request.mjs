@@ -82,6 +82,11 @@ export async function recoverFailedRequest(page, base) {
     const originalCalls = calls;
     assert.ok(originalCalls > 0);
     assert.equal(await button("Choose a quoted ticket price").count(), 0);
+    await modal
+      .getByRole("heading", {
+        name: "Confirm how this request changes the workshop",
+      })
+      .waitFor();
     const recover = button("Choose the field and value");
     assert.equal(
       await recover.count(),
