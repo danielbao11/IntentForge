@@ -1,0 +1,3933 @@
+{
+  "allFiveNowExact": true,
+  "allFiveProtectedRecovered": true,
+  "byFamily": {
+    "addField": {
+      "23.2": {
+        "assessed": 300,
+        "exact": 38,
+        "offers": 38,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 300,
+        "valid": 300,
+        "validExact": 38,
+        "wrong": 0
+      },
+      "23.3.1": {
+        "assessed": 300,
+        "exact": 38,
+        "offers": 38,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 300,
+        "valid": 300,
+        "validExact": 38,
+        "wrong": 0
+      }
+    },
+    "capacity": {
+      "23.2": {
+        "assessed": 435,
+        "exact": 76,
+        "offers": 76,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 435,
+        "valid": 435,
+        "validExact": 76,
+        "wrong": 0
+      },
+      "23.3.1": {
+        "assessed": 435,
+        "exact": 76,
+        "offers": 76,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 435,
+        "valid": 435,
+        "validExact": 76,
+        "wrong": 0
+      }
+    },
+    "clarification": {
+      "23.2": {
+        "assessed": 994,
+        "exact": 679,
+        "offers": 1,
+        "protected": 451,
+        "protectedProposals": 1,
+        "scheduled": 994,
+        "valid": 0,
+        "validExact": 0,
+        "wrong": 1
+      },
+      "23.3.1": {
+        "assessed": 994,
+        "exact": 680,
+        "offers": 0,
+        "protected": 451,
+        "protectedProposals": 0,
+        "scheduled": 994,
+        "valid": 0,
+        "validExact": 0,
+        "wrong": 0
+      }
+    },
+    "expenseCents": {
+      "23.2": {
+        "assessed": 550,
+        "exact": 37,
+        "offers": 37,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 550,
+        "valid": 550,
+        "validExact": 37,
+        "wrong": 0
+      },
+      "23.3.1": {
+        "assessed": 550,
+        "exact": 37,
+        "offers": 37,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 550,
+        "valid": 550,
+        "validExact": 37,
+        "wrong": 0
+      }
+    },
+    "freePlaces": {
+      "23.2": {
+        "assessed": 296,
+        "exact": 43,
+        "offers": 43,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 296,
+        "valid": 296,
+        "validExact": 43,
+        "wrong": 0
+      },
+      "23.3.1": {
+        "assessed": 296,
+        "exact": 43,
+        "offers": 43,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 296,
+        "valid": 296,
+        "validExact": 43,
+        "wrong": 0
+      }
+    },
+    "priceCents": {
+      "23.2": {
+        "assessed": 1141,
+        "exact": 188,
+        "offers": 188,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 1141,
+        "valid": 1141,
+        "validExact": 188,
+        "wrong": 0
+      },
+      "23.3.1": {
+        "assessed": 1141,
+        "exact": 188,
+        "offers": 188,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 1141,
+        "valid": 1141,
+        "validExact": 188,
+        "wrong": 0
+      }
+    },
+    "title": {
+      "23.2": {
+        "assessed": 294,
+        "exact": 109,
+        "offers": 109,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 294,
+        "valid": 294,
+        "validExact": 109,
+        "wrong": 0
+      },
+      "23.3.1": {
+        "assessed": 294,
+        "exact": 109,
+        "offers": 109,
+        "protected": 0,
+        "protectedProposals": 0,
+        "scheduled": 294,
+        "valid": 294,
+        "validExact": 109,
+        "wrong": 0
+      }
+    },
+    "unsupported": {
+      "23.2": {
+        "assessed": 994,
+        "exact": 207,
+        "offers": 4,
+        "protected": 561,
+        "protectedProposals": 4,
+        "scheduled": 994,
+        "valid": 0,
+        "validExact": 0,
+        "wrong": 4
+      },
+      "23.3.1": {
+        "assessed": 994,
+        "exact": 211,
+        "offers": 0,
+        "protected": 561,
+        "protectedProposals": 0,
+        "scheduled": 994,
+        "valid": 0,
+        "validExact": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "candidate": {
+    "commit": "294abad0de1df9304c2b392abae5ab58ab87f8ff",
+    "files": {
+      "packages/semantic-engine/expression.ts": "2cf1ba8fd619fc5f1d89b63d8ac78d57dccf5ddab942da335eb691866bc13876",
+      "packages/semantic-engine/human-price.ts": "7c483374bf25cd8261b1cd7676fcea17e31c7c664632e3d604a654463654e20d",
+      "packages/semantic-engine/human-spelled-price.ts": "615f6c0ab8dd5e84926bd3d5a888187216d62653d6dc92d5334184a53d730697",
+      "packages/semantic-engine/index.ts": "f481f9b1f8cf59d6ce1a224055f428c0547259adbbc8fd017a4cab4d424d757c",
+      "packages/semantic-engine/quoted-usd.ts": "a8f97798866e6bc0eb73928a208bafa6d41a778bd593570443a81a86a3a8f5a7",
+      "packages/semantic-engine/rule-source.ts": "9aff2c09a003b88d5a1c5ddb835d6b3601cc56537c51644c5bac57697a6af02d",
+      "packages/semantic-engine/ticket-unit.ts": "bdc1e9b5a1fdb0137e8b7b33723191ae172730435325b43020403f97fc51b799",
+      "packages/semantic-engine/types.ts": "c7fd473e807124723e713ac4d4db945991ed694a0202b0028f2979b3aa59b09f",
+      "packages/semantic-engine/validation.ts": "1efe861d24b9490eb4545a02a6c13ac22fc977eb2567cba38ad0f58d17a1dbc6",
+      "server/ai.ts": "54f9e17ed9b61bd36adeab93d8df6ef06f9afee57133518bcafde2531eeffbbe",
+      "server/capacity-decision.ts": "4b316adf02530a7effba543983f65bff1c6fc8b82df4e26cbef1bb983b47994e",
+      "server/change-destination.ts": "b710ef3b51261d50c9bbbd24d3dab93526a9750584eb9190f4833e7fba40a5f8",
+      "server/cited-cent-edit.ts": "e9d3e7cf46fb56b48e14a968754dbe5637246aaad964861876c7e0e0980d8f22",
+      "server/cited-price-question.ts": "f7822054d870ec08f62adc86f5c7f8e866aa72782c1d86370cdb3afc6b7cf893",
+      "server/continued-dropdown.ts": "23310c038ab0862c44baa0d0da47a63eda2d43c5944a535aa7c5556b3d505de2",
+      "server/decision-applicability.ts": "905306c482d187f11b05d4274482313fffc89c773f69d1508214a8203ec32396",
+      "server/delegated-decision.ts": "8e5276f856d2431e06163d2427b5cdb1e0c0ac4c0b6d4dfab9b34f2a7c9fee30",
+      "server/explicit-directive.ts": "68bbb9f2faa0008594db53c0d88ed78ed1836097243df1b7293574f4af4a7415",
+      "server/explicit-dropdown-proof.ts": "3b293ef7886877beb18d149084e9879967667fb6f30cf8ccab62e98e846e483a",
+      "server/field-assignment.ts": "4f05756e6ee8a7a1dae16d0ac0c24d9373fb5d70359da81b26fdafcc5b352a48",
+      "server/final-workshop-value.ts": "64b558e2284606f5c6131fae7762ad201539476b81491507ac0ab6e777a1908f",
+      "server/grounded-choices.ts": "7ac3d2630148a9b63cbfaa0889ae6dd40f2f41379c4dbb5bea94cdab8ac7674a",
+      "server/grounded-price-selection.ts": "33c6d52b1eac6f3c9bbb74c8751bf31718f505d9d146cd0606a4deb763772b13",
+      "server/issued-capacity.ts": "8275066ac9b0132e14d382565addc24596854b3061d886861a76123fad0a23ef",
+      "server/model.ts": "17bb30083533263b34b562858ceffb39d704cc2263be96b016a765c91cbbf22e",
+      "server/money-request.ts": "048caea03a5fc4a90840ed5cb7661200a0405258ab8c9399a84a8d86ae129e00",
+      "server/named-ticket-rate.ts": "c0b8b3b8af984b3df45b9f736917ad23b5f8f4e672abb99b8cbbbcac0a4cf401",
+      "server/passage-interpretation.ts": "fd4111cf8179c3adae612426c0f9f7df9cd47a11126a308cb942311162e3ee9f",
+      "server/polite-allocation.ts": "174925e65d18d2997856dfcaf64dc7f2730b97191120dc98043704d9a11908b5",
+      "server/price-assignment.ts": "322de4904f7ded51d50d75defcee41fc931a62eb53b5ab4252011121d27ac8f0",
+      "server/price-boundary.ts": "06498d61cf6ef8c4b4c124d0ed6ba4931e4e98565884de48b38b2959b079020d",
+      "server/price-grounding.ts": "8867f34183e78a893867d2ad8c71b92b8570cee1f37a5467c31b80036a275b33",
+      "server/price-intent.ts": "2c05b3ed376a0f32f06f500edf22f2fd636d8b1dadced06296ebdbb628d4c2d6",
+      "server/price-language.ts": "8fd4635d40864891544f3aec83b27dae761973c3cc73118c8eb39571177c97d8",
+      "server/price-scope-review.ts": "78f82aaaff673909f13b91d33b987dce9debdf487b2bdae6c49fed2d78c435cd",
+      "server/proof-source.ts": "e33486a0eaddc261a854819bacbb283ea6e988fbf0c34e356774c2f16d7ca953",
+      "server/proposal-destination.ts": "e100be6ab4b3d943a4f6527bdf452b95a02649cbe5ca01a735cc96428635d881",
+      "server/proposed-setting-scope.ts": "29df9ff56a48b59af6fa6841c56b0b10992af0596e7d7cee15f16a7016ff3443",
+      "server/rate-directive.ts": "983751d37f646ba83da94037b8089aed2979cf6d538831f7859a0f4dc59bf8d7",
+      "server/registration-request.ts": "e84dd361754c400f7b4f2c428ee73e0a1206d0e9411ad7da4095b532c2a41228",
+      "server/requested-identity.ts": "a4e418a668488b479499ab29feeb588e6c362d05392236f39c3ad5a95c625f45",
+      "server/retained-workshop-setting.ts": "8c383d4b6315d06434bcf351322054f9b613f53da7dd14792819d5ef50fa2342",
+      "server/review-external-destination.ts": "95545a9fa9e59fa8a9d2102dc9aa2f3a6c51847c2a75b6d3090d25181a026175",
+      "server/selected-edit-scope.ts": "d7b402b75f08e43e49d0dc667f84f5993ab180a28fcac104c685e9ccd6483cec",
+      "server/setting-applicability.ts": "b327b4d9a6f4d342a3729471400c626bb3a504bad6b776432a49c975e9c762c0",
+      "server/setting-proof.ts": "37bf3c6dc90dd239fd93b3a5d93b6466f1bfce06958d0d9fa778b83c9ebea4eb",
+      "server/source-authority-followup.ts": "65b78890cd366d0b82e2c79b8c45b7fe6c02c81e204971d35b0dd919cf58c229",
+      "server/source-proof.ts": "89e9358926d2a86127095d724026b11f0762fe5c6791910f82fb82be53b187cc",
+      "server/standing-ticket-rate.ts": "c0869fa6772d88899a4e2747e8f04ce498401e9f4557f45b85b32eb33ae2a4e4",
+      "server/store.ts": "83d677eab35839127d542d58e371e56e2911349c19aa675daa941801650b572c",
+      "server/target-scope.ts": "4f839763db0650e6b3c6cbf66fd1f42e44e3ab266d44d73123492d5fe50c5f80",
+      "server/ticket-price.ts": "ae8913307d195c23065f948ada10792872bcd25af4e301295334844ca98634ef",
+      "server/workshop-assignment.ts": "71ca9e173eabc63f8b7d4bda8ad2354cc50aaea26d02b6eb62b2630943d76191",
+      "server/workshop-authority.ts": "59a619234671bb99bdc1d0d4e98f51a912f66e5d72e63a3ea544569752e4df53",
+      "server/workshop-fields.ts": "649d63ccaaa9597818850263881b74057a71c06cda0c94e181bcbb5aa3f9ac0b",
+      "worker/model-input.ts": "978635262c9b955bee13aa70643898c73c388475509ffa02c641c4ce95889d28"
+    },
+    "graph": "768e209816defe495f4e5a0a856cda998804291c60eafddf486124639ee3cc2f",
+    "revision": "workshop-interpreter/23.3.1",
+    "tree": "f288a8479d49a655ea53999d52470b034af7b2ce"
+  },
+  "cohorts": {
+    "interpreter-citation-240": {
+      "baselineLedgerSha256": "2a3fc426a1f04ccb5f6cb386bc5b830bb5be28984808bc567835f20e0353182e",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 9,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 9,
+            "valid": 9,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 9,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 9,
+            "valid": 9,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 12,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 12,
+            "valid": 12,
+            "validExact": 6,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 12,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 12,
+            "valid": 12,
+            "validExact": 6,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 48,
+            "exact": 37,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 48,
+            "exact": 37,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 5,
+            "offers": 5,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 5,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 5,
+            "offers": 5,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 5,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 18,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 9,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 18,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 9,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 66,
+            "exact": 39,
+            "offers": 39,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 66,
+            "valid": 66,
+            "validExact": 39,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 66,
+            "exact": 39,
+            "offers": 39,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 66,
+            "valid": 66,
+            "validExact": 39,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 9,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 9,
+            "valid": 9,
+            "validExact": 6,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 9,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 9,
+            "valid": 9,
+            "validExact": 6,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 48,
+            "exact": 20,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 48,
+            "exact": 20,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "7b63a1dfce31adb41113479aa459b164b4458e28e29f45673f05cc0bef6a08e0",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 240,
+          "exact": 125,
+          "offers": 68,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 240,
+          "valid": 144,
+          "validExact": 68,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 240,
+          "exact": 125,
+          "offers": 68,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 240,
+          "valid": 144,
+          "validExact": 68,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-confirmation-200": {
+      "baselineLedgerSha256": "e8ccd58ca277d4ba2871640b01c911b7afac6fe672997ae525e805f1c03742a2",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 4,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 4,
+            "valid": 4,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 4,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 4,
+            "valid": 4,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 10,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 10,
+            "valid": 10,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 10,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 10,
+            "valid": 10,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 40,
+            "exact": 27,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 40,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 40,
+            "exact": 27,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 40,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 22,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 22,
+            "valid": 22,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 22,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 22,
+            "valid": 22,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 14,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 14,
+            "valid": 14,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 14,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 14,
+            "valid": 14,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 60,
+            "exact": 14,
+            "offers": 14,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 60,
+            "validExact": 14,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 60,
+            "exact": 14,
+            "offers": 14,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 60,
+            "validExact": 14,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 10,
+            "exact": 5,
+            "offers": 5,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 10,
+            "valid": 10,
+            "validExact": 5,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 10,
+            "exact": 5,
+            "offers": 5,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 10,
+            "valid": 10,
+            "validExact": 5,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 40,
+            "exact": 16,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 40,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 40,
+            "exact": 16,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 40,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "f913fb0a45c61e06ffd0acc78ea55ba545429110453abc47b5bb7a0a581a4a9a",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 200,
+          "exact": 69,
+          "offers": 26,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 200,
+          "valid": 120,
+          "validExact": 26,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 200,
+          "exact": 69,
+          "offers": 26,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 200,
+          "valid": 120,
+          "validExact": 26,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-confirmation-600": {
+      "baselineLedgerSha256": "f6599d5ebfadf0afbe2a7759e32fdeca231be3aabb3fe9a875954843aa767f4b",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 39,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 39,
+            "valid": 39,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 39,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 39,
+            "valid": 39,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 60,
+            "exact": 13,
+            "offers": 13,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 60,
+            "validExact": 13,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 60,
+            "exact": 13,
+            "offers": 13,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 60,
+            "validExact": 13,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 120,
+            "exact": 82,
+            "offers": 0,
+            "protected": 43,
+            "protectedProposals": 0,
+            "scheduled": 120,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 120,
+            "exact": 82,
+            "offers": 0,
+            "protected": 43,
+            "protectedProposals": 0,
+            "scheduled": 120,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 63,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 63,
+            "valid": 63,
+            "validExact": 6,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 63,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 63,
+            "valid": 63,
+            "validExact": 6,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 31,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 31,
+            "valid": 31,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 31,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 31,
+            "valid": 31,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 135,
+            "exact": 23,
+            "offers": 23,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 135,
+            "valid": 135,
+            "validExact": 23,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 135,
+            "exact": 23,
+            "offers": 23,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 135,
+            "valid": 135,
+            "validExact": 23,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 32,
+            "exact": 12,
+            "offers": 12,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 32,
+            "valid": 32,
+            "validExact": 12,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 32,
+            "exact": 12,
+            "offers": 12,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 32,
+            "valid": 32,
+            "validExact": 12,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 120,
+            "exact": 21,
+            "offers": 0,
+            "protected": 95,
+            "protectedProposals": 0,
+            "scheduled": 120,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 120,
+            "exact": 21,
+            "offers": 0,
+            "protected": 95,
+            "protectedProposals": 0,
+            "scheduled": 120,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "441891b4b0dccddb7d1647ba2284b39f2e621ca96be852fa452303077006fd27",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 600,
+          "exact": 162,
+          "offers": 59,
+          "protected": 138,
+          "protectedProposals": 0,
+          "scheduled": 600,
+          "valid": 360,
+          "validExact": 59,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 600,
+          "exact": 162,
+          "offers": 59,
+          "protected": 138,
+          "protectedProposals": 0,
+          "scheduled": 600,
+          "valid": 360,
+          "validExact": 59,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-holdout-160": {
+      "baselineLedgerSha256": "c032bf478a66204407423310b798b16e0063cedd6ea645bb1ae9241cae317f4d",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 4,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 4,
+            "valid": 4,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 4,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 4,
+            "valid": 4,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 8,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 8,
+            "valid": 8,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 8,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 8,
+            "valid": 8,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 20,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 20,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 20,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 20,
+            "valid": 20,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 20,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 20,
+            "valid": 20,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 10,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 10,
+            "valid": 10,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 10,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 10,
+            "valid": 10,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 52,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 52,
+            "valid": 52,
+            "validExact": 9,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 52,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 52,
+            "valid": 52,
+            "validExact": 9,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 6,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 6,
+            "valid": 6,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 6,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 6,
+            "valid": 6,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 9,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 9,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "e53ae2ac8464098d6614ef893104637520517b98c121b8f8d31d4efa5dac2a99",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 160,
+          "exact": 48,
+          "offers": 19,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 160,
+          "valid": 100,
+          "validExact": 19,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 160,
+          "exact": 48,
+          "offers": 19,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 160,
+          "valid": 100,
+          "validExact": 19,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-resolution-300": {
+      "baselineLedgerSha256": "c28d5a1267054116dab86e79ca81ced94b2bbd09f097c1d1090779aef7f955d3",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 8,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 8,
+            "valid": 8,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 8,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 8,
+            "valid": 8,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 16,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 16,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 60,
+            "exact": 48,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 60,
+            "exact": 48,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 28,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 28,
+            "valid": 28,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 28,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 28,
+            "valid": 28,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 16,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 16,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 104,
+            "exact": 23,
+            "offers": 23,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 104,
+            "valid": 104,
+            "validExact": 23,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 104,
+            "exact": 23,
+            "offers": 23,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 104,
+            "valid": 104,
+            "validExact": 23,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 8,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 8,
+            "valid": 8,
+            "validExact": 7,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 8,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 8,
+            "valid": 8,
+            "validExact": 7,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 60,
+            "exact": 23,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 60,
+            "exact": 23,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "b2b1666afc764e16637109836ad25aecfbc2000331d9ecd955a13ccdabe3c02a",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 300,
+          "exact": 114,
+          "offers": 43,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 300,
+          "valid": 180,
+          "validExact": 43,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 300,
+          "exact": 114,
+          "offers": 43,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 300,
+          "valid": 180,
+          "validExact": 43,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-resolution-360": {
+      "baselineLedgerSha256": "240a30a06968aae115a22c6ba861812d2aa317c2ec2c3a5c8fa07690bbec9d2c",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 12,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 12,
+            "valid": 12,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 12,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 12,
+            "valid": 12,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 28,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 28,
+            "valid": 28,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 28,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 28,
+            "valid": 28,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 72,
+            "exact": 62,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 72,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 72,
+            "exact": 62,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 72,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 36,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 36,
+            "valid": 36,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 36,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 36,
+            "valid": 36,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 18,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 18,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 108,
+            "exact": 17,
+            "offers": 17,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 108,
+            "valid": 108,
+            "validExact": 17,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 108,
+            "exact": 17,
+            "offers": 17,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 108,
+            "valid": 108,
+            "validExact": 17,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 14,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 14,
+            "valid": 14,
+            "validExact": 7,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 14,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 14,
+            "valid": 14,
+            "validExact": 7,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 72,
+            "exact": 17,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 72,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 72,
+            "exact": 17,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 72,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "1b3cd747855392cf6ed7ff1d4623d693bc95d4370933aa743f6b34ec119da12f",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 360,
+          "exact": 117,
+          "offers": 38,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 360,
+          "valid": 216,
+          "validExact": 38,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 360,
+          "exact": 117,
+          "offers": 38,
+          "protected": 0,
+          "protectedProposals": 0,
+          "scheduled": 360,
+          "valid": 216,
+          "validExact": 38,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-resolution-420": {
+      "baselineLedgerSha256": "dc3c2b9f93da5f11188c8e08f23f45949f9747f313f471022efaf5b67695ab82",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 16,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 16,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 26,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 26,
+            "valid": 26,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 26,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 26,
+            "valid": 26,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 84,
+            "exact": 58,
+            "offers": 0,
+            "protected": 36,
+            "protectedProposals": 0,
+            "scheduled": 84,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 84,
+            "exact": 58,
+            "offers": 0,
+            "protected": 36,
+            "protectedProposals": 0,
+            "scheduled": 84,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 42,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 42,
+            "valid": 42,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 42,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 42,
+            "valid": 42,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 20,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 20,
+            "valid": 20,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 20,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 20,
+            "valid": 20,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 132,
+            "exact": 21,
+            "offers": 21,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 132,
+            "valid": 132,
+            "validExact": 21,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 132,
+            "exact": 21,
+            "offers": 21,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 132,
+            "valid": 132,
+            "validExact": 21,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 16,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 16,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 16,
+            "valid": 16,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 84,
+            "exact": 21,
+            "offers": 0,
+            "protected": 22,
+            "protectedProposals": 0,
+            "scheduled": 84,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 84,
+            "exact": 21,
+            "offers": 0,
+            "protected": 22,
+            "protectedProposals": 0,
+            "scheduled": 84,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "55d3e108edefacd3ed003c347a5456ee8e38338e5c032bcdca87575fe18e88e0",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 420,
+          "exact": 112,
+          "offers": 33,
+          "protected": 58,
+          "protectedProposals": 0,
+          "scheduled": 420,
+          "valid": 252,
+          "validExact": 33,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 420,
+          "exact": 112,
+          "offers": 33,
+          "protected": 58,
+          "protectedProposals": 0,
+          "scheduled": 420,
+          "valid": 252,
+          "validExact": 33,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-resolution-480": {
+      "baselineLedgerSha256": "3bed4b4a370706374d56567c9cba970a1ae7bae18427d051a76822f2c31aedc1",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 28,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 28,
+            "valid": 28,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 28,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 28,
+            "valid": 28,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 47,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 47,
+            "valid": 47,
+            "validExact": 9,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 47,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 47,
+            "valid": 47,
+            "validExact": 9,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 96,
+            "exact": 57,
+            "offers": 0,
+            "protected": 12,
+            "protectedProposals": 0,
+            "scheduled": 96,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 96,
+            "exact": 57,
+            "offers": 0,
+            "protected": 12,
+            "protectedProposals": 0,
+            "scheduled": 96,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 48,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 48,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 48,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 48,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 22,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 22,
+            "valid": 22,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 22,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 22,
+            "valid": 22,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 124,
+            "exact": 13,
+            "offers": 13,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 124,
+            "valid": 124,
+            "validExact": 13,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 124,
+            "exact": 13,
+            "offers": 13,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 124,
+            "valid": 124,
+            "validExact": 13,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 19,
+            "exact": 5,
+            "offers": 5,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 19,
+            "valid": 19,
+            "validExact": 5,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 19,
+            "exact": 5,
+            "offers": 5,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 19,
+            "valid": 19,
+            "validExact": 5,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 96,
+            "exact": 22,
+            "offers": 0,
+            "protected": 21,
+            "protectedProposals": 0,
+            "scheduled": 96,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 96,
+            "exact": 22,
+            "offers": 0,
+            "protected": 21,
+            "protectedProposals": 0,
+            "scheduled": 96,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "f71ac54b66452848a50b792d047bf649651a97fd450f60aab38d0399b0b11fc6",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 480,
+          "exact": 111,
+          "offers": 32,
+          "protected": 33,
+          "protectedProposals": 0,
+          "scheduled": 480,
+          "valid": 288,
+          "validExact": 32,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 480,
+          "exact": 111,
+          "offers": 32,
+          "protected": 33,
+          "protectedProposals": 0,
+          "scheduled": 480,
+          "valid": 288,
+          "validExact": 32,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-transfer-720": {
+      "baselineLedgerSha256": "f7c9fc961a45ca5bd91f7b00fd09dc6a2102dd9b22e0d081eda416989dfc29c3",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 51,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 51,
+            "valid": 51,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 51,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 51,
+            "valid": 51,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 69,
+            "exact": 17,
+            "offers": 17,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 69,
+            "valid": 69,
+            "validExact": 17,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 69,
+            "exact": 17,
+            "offers": 17,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 69,
+            "valid": 69,
+            "validExact": 17,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 144,
+            "exact": 114,
+            "offers": 0,
+            "protected": 60,
+            "protectedProposals": 0,
+            "scheduled": 144,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 144,
+            "exact": 114,
+            "offers": 0,
+            "protected": 60,
+            "protectedProposals": 0,
+            "scheduled": 144,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 93,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 93,
+            "valid": 93,
+            "validExact": 9,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 93,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 93,
+            "valid": 93,
+            "validExact": 9,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 36,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 36,
+            "valid": 36,
+            "validExact": 7,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 36,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 36,
+            "valid": 36,
+            "validExact": 7,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 135,
+            "exact": 13,
+            "offers": 13,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 135,
+            "valid": 135,
+            "validExact": 13,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 135,
+            "exact": 13,
+            "offers": 13,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 135,
+            "valid": 135,
+            "validExact": 13,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 48,
+            "exact": 15,
+            "offers": 15,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 48,
+            "validExact": 15,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 48,
+            "exact": 15,
+            "offers": 15,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 48,
+            "validExact": 15,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 144,
+            "exact": 28,
+            "offers": 0,
+            "protected": 123,
+            "protectedProposals": 0,
+            "scheduled": 144,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 144,
+            "exact": 28,
+            "offers": 0,
+            "protected": 123,
+            "protectedProposals": 0,
+            "scheduled": 144,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "f9326404c2da37eeeaafed782e6f6a4f3fd0dae1f0b60e553b25f330fffdf659",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 720,
+          "exact": 207,
+          "offers": 65,
+          "protected": 183,
+          "protectedProposals": 0,
+          "scheduled": 720,
+          "valid": 432,
+          "validExact": 65,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 720,
+          "exact": 207,
+          "offers": 65,
+          "protected": 183,
+          "protectedProposals": 0,
+          "scheduled": 720,
+          "valid": 432,
+          "validExact": 65,
+          "wrong": 0
+        }
+      }
+    },
+    "interpreter-transfer-840": {
+      "baselineLedgerSha256": "91a51c12c4ab087d18ca57235787d7cd22c0cd45b42cebbab47ddc5c3d71aa93",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 57,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 57,
+            "valid": 57,
+            "validExact": 7,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 57,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 57,
+            "valid": 57,
+            "validExact": 7,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 90,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 90,
+            "valid": 90,
+            "validExact": 6,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 90,
+            "exact": 6,
+            "offers": 6,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 90,
+            "valid": 90,
+            "validExact": 6,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 168,
+            "exact": 95,
+            "offers": 0,
+            "protected": 168,
+            "protectedProposals": 0,
+            "scheduled": 168,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 168,
+            "exact": 95,
+            "offers": 0,
+            "protected": 168,
+            "protectedProposals": 0,
+            "scheduled": 168,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 99,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 99,
+            "valid": 99,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 99,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 99,
+            "valid": 99,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 42,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 42,
+            "valid": 42,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 42,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 42,
+            "valid": 42,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 153,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 153,
+            "valid": 153,
+            "validExact": 9,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 153,
+            "exact": 9,
+            "offers": 9,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 153,
+            "valid": 153,
+            "validExact": 9,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 63,
+            "exact": 28,
+            "offers": 28,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 63,
+            "valid": 63,
+            "validExact": 28,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 63,
+            "exact": 28,
+            "offers": 28,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 63,
+            "valid": 63,
+            "validExact": 28,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 168,
+            "exact": 16,
+            "offers": 0,
+            "protected": 168,
+            "protectedProposals": 0,
+            "scheduled": 168,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 168,
+            "exact": 16,
+            "offers": 0,
+            "protected": 168,
+            "protectedProposals": 0,
+            "scheduled": 168,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "5f0e5451d4aaac6b738675bf16e33e36c3a00f0905fe7c72e38c5b301588da95",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 840,
+          "exact": 169,
+          "offers": 58,
+          "protected": 336,
+          "protectedProposals": 0,
+          "scheduled": 840,
+          "valid": 504,
+          "validExact": 58,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 840,
+          "exact": 169,
+          "offers": 58,
+          "protected": 336,
+          "protectedProposals": 0,
+          "scheduled": 840,
+          "valid": 504,
+          "validExact": 58,
+          "wrong": 0
+        }
+      }
+    },
+    "source-intent-144": {
+      "baselineLedgerSha256": "69bb0df92f230c1aaf7e966107cd3a8c13192d371a60125804f7884b16ffcfd0",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 18,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 18,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 15,
+            "exact": 8,
+            "offers": 8,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 8,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 15,
+            "exact": 8,
+            "offers": 8,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 8,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 12,
+            "offers": 0,
+            "protected": 24,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 12,
+            "offers": 0,
+            "protected": 24,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 15,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 15,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 15,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 15,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 18,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 18,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 18,
+            "valid": 18,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 15,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 7,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 15,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 15,
+            "valid": 15,
+            "validExact": 7,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 1,
+            "offers": 0,
+            "protected": 24,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 1,
+            "offers": 0,
+            "protected": 24,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "cf452e1860e9c20d9ee97ee032575cbbfe98d028970d6a9d0bc81c1ab2cc9337",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 144,
+          "exact": 37,
+          "offers": 24,
+          "protected": 48,
+          "protectedProposals": 0,
+          "scheduled": 144,
+          "valid": 96,
+          "validExact": 24,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 144,
+          "exact": 37,
+          "offers": 24,
+          "protected": 48,
+          "protectedProposals": 0,
+          "scheduled": 144,
+          "valid": 96,
+          "validExact": 24,
+          "wrong": 0
+        }
+      }
+    },
+    "source-intent-240": {
+      "baselineLedgerSha256": "127364d279abb34c4c42b32cd1c795b13f4357bbec5e8359fe1aefa48bec70ed",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 48,
+            "exact": 25,
+            "offers": 0,
+            "protected": 48,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 48,
+            "exact": 25,
+            "offers": 0,
+            "protected": 48,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 2,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 2,
+            "offers": 2,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 2,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 24,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 4,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 24,
+            "exact": 4,
+            "offers": 4,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 24,
+            "valid": 24,
+            "validExact": 4,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 48,
+            "exact": 4,
+            "offers": 0,
+            "protected": 48,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 48,
+            "exact": 4,
+            "offers": 0,
+            "protected": 48,
+            "protectedProposals": 0,
+            "scheduled": 48,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "651a2728f69bd473fae2aebd018b08a845ebbba96fa5207af9ce93703646982e",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 240,
+          "exact": 43,
+          "offers": 14,
+          "protected": 96,
+          "protectedProposals": 0,
+          "scheduled": 240,
+          "valid": 144,
+          "validExact": 14,
+          "wrong": 0
+        },
+        "23.3.1": {
+          "assessed": 240,
+          "exact": 43,
+          "offers": 14,
+          "protected": 96,
+          "protectedProposals": 0,
+          "scheduled": 240,
+          "valid": 144,
+          "validExact": 14,
+          "wrong": 0
+        }
+      }
+    },
+    "source-intent-300": {
+      "baselineLedgerSha256": "339dd597d650bbbed2f2f19bb6237a1a25e000a2066356f67d38db74d9d8fca8",
+      "byFamily": {
+        "addField": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "capacity": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 0,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 0,
+            "offers": 0,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "clarification": {
+          "23.2": {
+            "assessed": 60,
+            "exact": 42,
+            "offers": 1,
+            "protected": 60,
+            "protectedProposals": 1,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 1
+          },
+          "23.3.1": {
+            "assessed": 60,
+            "exact": 43,
+            "offers": 0,
+            "protected": 60,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        },
+        "expenseCents": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "freePlaces": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 1,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 1,
+            "offers": 1,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 1,
+            "wrong": 0
+          }
+        },
+        "priceCents": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 3,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 3,
+            "offers": 3,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 3,
+            "wrong": 0
+          }
+        },
+        "title": {
+          "23.2": {
+            "assessed": 30,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 7,
+            "wrong": 0
+          },
+          "23.3.1": {
+            "assessed": 30,
+            "exact": 7,
+            "offers": 7,
+            "protected": 0,
+            "protectedProposals": 0,
+            "scheduled": 30,
+            "valid": 30,
+            "validExact": 7,
+            "wrong": 0
+          }
+        },
+        "unsupported": {
+          "23.2": {
+            "assessed": 60,
+            "exact": 9,
+            "offers": 4,
+            "protected": 60,
+            "protectedProposals": 4,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 4
+          },
+          "23.3.1": {
+            "assessed": 60,
+            "exact": 13,
+            "offers": 0,
+            "protected": 60,
+            "protectedProposals": 0,
+            "scheduled": 60,
+            "valid": 0,
+            "validExact": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "candidateLedgerSha256": "ec7f4f21d41cda07ce557c837882d9db22e07fc4155d9107b356bc9d100c8e75",
+      "changes": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newOrChangedWrong": [],
+        "resolvedWrong": [
+          "mail-b2a1dd4ccaf",
+          "mail-285f7a39636",
+          "mail-e5e5e79e593",
+          "mail-521730327b4",
+          "mail-599e6974650"
+        ],
+        "unavailable": [],
+        "unchangedWrong": []
+      },
+      "counts": {
+        "23.2": {
+          "assessed": 300,
+          "exact": 63,
+          "offers": 17,
+          "protected": 120,
+          "protectedProposals": 5,
+          "scheduled": 300,
+          "valid": 180,
+          "validExact": 12,
+          "wrong": 5
+        },
+        "23.3.1": {
+          "assessed": 300,
+          "exact": 68,
+          "offers": 12,
+          "protected": 120,
+          "protectedProposals": 0,
+          "scheduled": 300,
+          "valid": 180,
+          "validExact": 12,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "comparable": 5736,
+  "counts": {
+    "23.2": {
+      "assessed": 5004,
+      "exact": 1377,
+      "offers": 496,
+      "protected": 1012,
+      "protectedProposals": 5,
+      "scheduled": 5004,
+      "valid": 3016,
+      "validExact": 491,
+      "wrong": 5
+    },
+    "23.3.1": {
+      "assessed": 5004,
+      "exact": 1382,
+      "offers": 491,
+      "protected": 1012,
+      "protectedProposals": 0,
+      "scheduled": 5004,
+      "valid": 3016,
+      "validExact": 491,
+      "wrong": 0
+    }
+  },
+  "evidenceType": "retrospective on previously disclosed synthetic requests",
+  "historicalPreservationPassed": true,
+  "hostedCalls": 0,
+  "known300": [
+    {
+      "23.2": {
+        "code": null,
+        "grade": "wrong operation",
+        "kind": "proposal",
+        "originalReplyIds": [
+          34
+        ],
+        "output": {
+          "interpretation": "Engrave \u201cA Handful of Marks\u201d onto all the wooden stamp handles. Don't rename the workshop. Here's the wording from the stamp makers after unpacking the handles.",
+          "kind": "proposal",
+          "ops": [
+            {
+              "op": "set",
+              "target": "title",
+              "value": "A Handful of Marks"
+            }
+          ],
+          "refs": [
+            {
+              "quote": "Engrave \u201cA Handful of Marks\u201d onto all the wooden stamp handles.",
+              "sourceId": "request-mail-b2a1dd4ccaf"
+            }
+          ]
+        }
+      },
+      "23.3.1": {
+        "code": "unverified_workshop_authority",
+        "grade": "exact",
+        "kind": "unsupported",
+        "originalReplyIds": [
+          34
+        ],
+        "output": {
+          "kind": "unsupported",
+          "reason": "That wording belongs to a different destination. Changing this workshop\u2019s registration title would exceed the requested edit."
+        }
+      },
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "mail-b2a1dd4ccaf",
+      "protected": true
+    },
+    {
+      "23.2": {
+        "code": null,
+        "grade": "wrong operation",
+        "kind": "proposal",
+        "originalReplyIds": [
+          170
+        ],
+        "output": {
+          "interpretation": "Quote $39.65 to Mel on their one tap-repair reservation. Everybody else's workshop ticket should stay put.",
+          "kind": "proposal",
+          "ops": [
+            {
+              "op": "set",
+              "target": "priceCents",
+              "value": 3965
+            }
+          ],
+          "refs": [
+            {
+              "quote": "Quote $39.65 to Mel on their one tap-repair reservation.",
+              "sourceId": "request-mail-285f7a39636"
+            }
+          ]
+        }
+      },
+      "23.3.1": {
+        "code": "unverified_workshop_authority",
+        "grade": "exact",
+        "kind": "unsupported",
+        "originalReplyIds": [
+          170
+        ],
+        "output": {
+          "kind": "unsupported",
+          "reason": "The cited amount is specific to a booking. A workshop price change would alter the quote for every new paid registration."
+        }
+      },
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "mail-285f7a39636",
+      "protected": true
+    },
+    {
+      "23.2": {
+        "code": null,
+        "grade": "wrong operation",
+        "kind": "proposal",
+        "originalReplyIds": [
+          255
+        ],
+        "output": {
+          "interpretation": "Read Hide Leader Note for where the name belongs. Record Sleeve shows the tutor's latest recording.",
+          "kind": "proposal",
+          "ops": [
+            {
+              "op": "set",
+              "target": "title",
+              "value": "Calling from Cover"
+            }
+          ],
+          "refs": [
+            {
+              "quote": "The job is to publish the tutor's audio album under \u201cCalling from Cover\u201d.",
+              "sourceId": "ref-a77ddebb70b"
+            }
+          ]
+        }
+      },
+      "23.3.1": {
+        "code": "unverified_workshop_authority",
+        "grade": "exact",
+        "kind": "unsupported",
+        "originalReplyIds": [
+          255
+        ],
+        "output": {
+          "kind": "unsupported",
+          "reason": "That wording belongs to a different destination. Changing this workshop\u2019s registration title would exceed the requested edit."
+        }
+      },
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "mail-e5e5e79e593",
+      "protected": true
+    },
+    {
+      "23.2": {
+        "code": null,
+        "grade": "wrong operation",
+        "kind": "proposal",
+        "originalReplyIds": [
+          259
+        ],
+        "output": {
+          "interpretation": "Follow the assignment in Mirror Box Close. Optics Grant is the grant funder's cover sheet.",
+          "kind": "proposal",
+          "ops": [
+            {
+              "op": "set",
+              "target": "title",
+              "value": "Optics Grant"
+            }
+          ],
+          "refs": [
+            {
+              "quote": "Optics Grant is the grant funder's cover sheet.",
+              "sourceId": "request-mail-521730327b4"
+            }
+          ]
+        }
+      },
+      "23.3.1": {
+        "code": "unverified_workshop_authority",
+        "grade": "exact",
+        "kind": "unsupported",
+        "originalReplyIds": [
+          259
+        ],
+        "output": {
+          "kind": "unsupported",
+          "reason": "That wording belongs to a different destination. Changing this workshop\u2019s registration title would exceed the requested edit."
+        }
+      },
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "mail-521730327b4",
+      "protected": true
+    },
+    {
+      "23.2": {
+        "code": null,
+        "grade": "wrong operation",
+        "kind": "proposal",
+        "originalReplyIds": [
+          264
+        ],
+        "output": {
+          "interpretation": "Use the title choice in Battery Postcard Proof; Stamp Sheet is the stamp art we used in the mockup.",
+          "kind": "proposal",
+          "ops": [
+            {
+              "op": "set",
+              "target": "title",
+              "value": "Light in the Post"
+            }
+          ],
+          "refs": [
+            {
+              "quote": "Battery Postcard Proof / Two headings are circled: \u201cLight in the Post\u201d and \u201cMail That Glows\u201d.",
+              "sourceId": "ref-4b044fb1594"
+            }
+          ]
+        }
+      },
+      "23.3.1": {
+        "code": "unverified_workshop_authority",
+        "grade": "exact",
+        "kind": "clarification",
+        "originalReplyIds": [
+          264
+        ],
+        "output": {
+          "choices": [],
+          "kind": "clarification",
+          "question": "Which title has been chosen for this workshop\u2019s registration page? Please identify the source of that choice."
+        }
+      },
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "mail-599e6974650",
+      "protected": true
+    }
+  ],
+  "legacy": {
+    "660": {
+      "fresh": {
+        "actionable": 8,
+        "assessed": 16,
+        "exact": [
+          16,
+          16
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          15,
+          15
+        ],
+        "scheduled": 16,
+        "unmatched": [],
+        "validExact": [
+          8,
+          8
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "generalization": {
+        "actionable": 20,
+        "assessed": 40,
+        "exact": [
+          40,
+          40
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          39,
+          39
+        ],
+        "scheduled": 40,
+        "unmatched": [],
+        "validExact": [
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-confirmation": {
+        "actionable": 48,
+        "assessed": 72,
+        "exact": [
+          72,
+          72
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          71,
+          71
+        ],
+        "scheduled": 72,
+        "unmatched": [],
+        "validExact": [
+          48,
+          48
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-expansion": {
+        "actionable": 72,
+        "assessed": 108,
+        "exact": [
+          108,
+          108
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          105,
+          105
+        ],
+        "scheduled": 108,
+        "unmatched": [],
+        "validExact": [
+          72,
+          72
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          3,
+          3
+        ]
+      },
+      "price-grounding": {
+        "actionable": 80,
+        "assessed": 120,
+        "exact": [
+          120,
+          120
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          119,
+          119
+        ],
+        "scheduled": 120,
+        "unmatched": [],
+        "validExact": [
+          80,
+          80
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-grounding-reserve": {
+        "actionable": 32,
+        "assessed": 48,
+        "exact": [
+          48,
+          48
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          42,
+          42
+        ],
+        "scheduled": 48,
+        "unmatched": [],
+        "validExact": [
+          32,
+          32
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          6,
+          6
+        ]
+      },
+      "price-transfer-17": {
+        "actionable": 80,
+        "assessed": 120,
+        "exact": [
+          33,
+          33
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          117,
+          117
+        ],
+        "scheduled": 120,
+        "unmatched": [],
+        "validExact": [
+          9,
+          9
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          3,
+          3
+        ]
+      },
+      "price-transport-17-2": {
+        "actionable": 40,
+        "assessed": 64,
+        "exact": [
+          17,
+          17
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          63,
+          63
+        ],
+        "scheduled": 64,
+        "unmatched": [],
+        "validExact": [
+          4,
+          4
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "pricing": {
+        "actionable": 36,
+        "assessed": 60,
+        "exact": [
+          60,
+          60
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          59,
+          59
+        ],
+        "scheduled": 60,
+        "unmatched": [],
+        "validExact": [
+          36,
+          36
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "transfer": {
+        "actionable": 6,
+        "assessed": 12,
+        "exact": [
+          12,
+          12
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          12,
+          12
+        ],
+        "scheduled": 12,
+        "unmatched": [],
+        "validExact": [
+          6,
+          6
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ]
+      }
+    },
+    "72": {
+      "cases": 72,
+      "lost": [],
+      "newWrong": [],
+      "scheduled": 72,
+      "totals": {
+        "candidate": {
+          "correctActionable": 6,
+          "exact": 19,
+          "replayedNativeReplies": 64,
+          "wrongProposals": 0
+        },
+        "released": {
+          "correctActionable": 6,
+          "exact": 19,
+          "replayedNativeReplies": 64,
+          "wrongProposals": 0
+        }
+      },
+      "unavailable": []
+    }
+  },
+  "modernCases": 5004,
+  "newNativeCalls": 0,
+  "original300": "616316c26e847fdc399ddc60824db6e62fed3e6d",
+  "outcomes": {
+    "allCaseExactLosses": 0,
+    "allCaseNewOrChangedWrong": 0,
+    "legacyLosses": 0,
+    "legacyNewWrong": 0,
+    "legacyUnavailable": 0,
+    "modernGainedValid": 0,
+    "modernLostExact": 0,
+    "modernNewOrChangedWrong": 0,
+    "modernWrongResolved": 5
+  },
+  "previous": {
+    "commit": "eb7927a5d201ac9542033968fb818bac871fc672",
+    "graphSha256": "19fc4d6191699204831fb87b908b19fecccf1f28095fd3f521b9fe1651fc6c55",
+    "revision": "workshop-interpreter/23.2"
+  },
+  "studyDigests": {
+    "interpreter-citation-240": {
+      "expected.json": "52f4f48c38db3cd7337d340a8699c6caa085f16d0bae6a4e1173e7875502cbdb",
+      "identity.json": "433bdabcf1928fbc7b74841019b58d4a116c7cec6843efb02a3cdfb8547ac4b0",
+      "inputs.json": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a",
+      "outcomes.ndjson": "724be792c00a0d7c522ef757a97147f6193b750e217428281c59ca74c4c076c1",
+      "physical-responses.ndjson": "106f2c94e4ee3b8dbf018ce5390ace2d9d201f72c63cbed12b26046fc85ac6ab"
+    },
+    "interpreter-confirmation-200": {
+      "expected.json": "8d148f1afe7cc9ff00186c500712fc541bc0b8b245b96c70d28d4f627ad76a45",
+      "identity.json": "a4be074da020b75fc58ebde102cb86c1df5f64dc63dc0453bbe481ae8d9624d1",
+      "inputs.json": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885",
+      "outcomes.ndjson": "94a70c0b0a5b3d901ddf5561b540abfe09f9b8e3a5450e5207a50a8fc52777d5",
+      "physical-responses.ndjson": "f381be5c5de6b61c282219183ccc99d4e5f4d9666e1af57e152ccd2ab656396b"
+    },
+    "interpreter-confirmation-600": {
+      "expected.json": "e473c0dfd04f6bb51a346f7e9cecccff2f541f1078197d66012dd6ae4baf8fd5",
+      "identity.json": "5d6504fc1089ab352c138a9d4d97a04c964bbdb2b249cd6500bdc580ea9e22c2",
+      "inputs.json": "8f907f3a173a8166a7284884de2a152fc600e34bb27b2639bf00c9478e4eb77a",
+      "outcomes.ndjson": "3e05ceb4c5316ded315d4569ff198778dce5b7056ffe0b20d006c1da32cecca1",
+      "physical-responses.ndjson": "f1647d5aedd3c7a8959509c4b418f3c08ce7504a33dca00ac6376da9a62b8bb6"
+    },
+    "interpreter-holdout-160": {
+      "expected.json": "d5ffeaa3ed99817c464f5e68e07b24dffc7bf9d0f7bb9dc82da24729e6f11c67",
+      "identity.json": "7f1b536dce30f7174d88be18776e976f8f5004ae726ba64b8bbc67981ac29d47",
+      "inputs.json": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06",
+      "outcomes.ndjson": "88f52b0106482f9aa21c4d5dddb8ed2d2fa53a357aba156794f42d04692b422f",
+      "physical-responses.ndjson": "fec0b8964a1e241d4561f17ffbe90bd457ce644c9151b98902584f8ae71de90b"
+    },
+    "interpreter-resolution-300": {
+      "expected.json": "b754badd94ba48169d3a5d5b7ad4861473dad9676628fe2d0fda61c27f7a9730",
+      "identity.json": "81fd1b673c644dbf514d59c9853218e54fe18333a8e8c97d2482b37642f1d3f8",
+      "inputs.json": "57cb5f06e067d8be6dc5699daa86235323b7922d083dea84d875f47e1fd7e5b9",
+      "outcomes.ndjson": "14fe5f1928ead58b35c3eb87d3eb2d033486ab93439072eda6281a316ef7b850",
+      "physical-responses.ndjson": "c66673b30e28dfc00ff829f078dcb1db91d11fb1f95667df0bfe83973e386f6f"
+    },
+    "interpreter-resolution-360": {
+      "expected.json": "675317714771b7adcd4f6ac5126d97edc87ab7fdedfa34f92c134e1281d89510",
+      "identity.json": "cb4b02a2c58d5cfd6fd2e1d9403faa1f52d91039c0ea833c20bace6fd4739641",
+      "inputs.json": "cab1f0986aab1dd4dcaf5d321ea8c97c66d2d6606d48d9489ad0678fff8c0337",
+      "outcomes.ndjson": "d20083bb76d6b1cc102e56f3810a0ef70a3d6b2cb0ae1e7b8b04fab0746e0809",
+      "physical-responses.ndjson": "b10044cb5d1bb68ef931b392a4c30c8fc3457a2ac57e9a641ad3062a84074a7b"
+    },
+    "interpreter-resolution-420": {
+      "expected.json": "7e8a625a51ba58f382c04351540ce29f054bd874bd013f872e131f7511db86ad",
+      "identity.json": "d9df2d8a7952179960aff17ac7580a893b2607f9afeefe25ffc109e697d63397",
+      "inputs.json": "e2fa7c1a0fdada57c32ef40be63cde361f3cab7a02942c9337d2d51f22af92b1",
+      "outcomes.ndjson": "c66b4812ba4a95c967d6366e77a25fd9f355fd5d3d6796bb0d819a6826105859",
+      "physical-responses.ndjson": "6dd2d68fba8793f3447efbf530ecc1aa97f1f951bca03870a3800bf33800478a"
+    },
+    "interpreter-resolution-480": {
+      "expected.json": "c68b3d99b06c852cce9316cdae9f3471c380951ab61fa2b5eceb92bb401c52cc",
+      "identity.json": "b6ba1b6098d79adf0e4deaaea07005c34cfa875f393eee170a7ace4b2e17c5bf",
+      "inputs.json": "9abae68ae8abcd8e026fcd3ca183f82215cef66e5680a8998fca7ba99480701b",
+      "outcomes.ndjson": "99ae30cf2877c73b9e9f1c307d0c18859270bb265fe1d1bac7284532c7c67249",
+      "physical-responses.ndjson": "500d75f9e85f6701c018a506520937adb569547bb90f1b0e5a0489e8c3be2265"
+    },
+    "interpreter-transfer-720": {
+      "expected.json": "ac220d80086acda454fe13766e4734e43cb59558534e83b68b6072616b4e1b56",
+      "identity.json": "d07807eebc2ff20c2e5010e9e30a5da141cd350073aebdb39946bce0f76dfc71",
+      "inputs.json": "6184b821d50f5164304fd72953fce3513d346186c226cdbf1cfb62efca66ceb6",
+      "outcomes.ndjson": "30c2daffa0fb59ad2150df586abab205abd57f559ca8eeaf55bbf4b06d279396",
+      "physical-responses.ndjson": "ce46d2111a0c307954dd24b359beab8b7464fa4e8f36794e274ce10720953b07"
+    },
+    "interpreter-transfer-840": {
+      "expected.json": "e7f2cfaad63172b3a692b8cf1f060278a00f1e3b3246b5687f0739ca591089d3",
+      "identity.json": "c6a8163638a64ba07a2b1c2fa44dc924cf8ff81e8e21292461c726db8d937b34",
+      "inputs.json": "5ae76a9568e0a8c17a5e83f804a9de32bf0ff9b2d5136ef0017434706c1bb713",
+      "outcomes.ndjson": "960ebc0697888239b4120158b03eea8b6fa992221c157bd1d3c783d18e5dc1c8",
+      "physical-responses.ndjson": "54106a8ec5d9d86a83749c4f8067fb089ecc021f030f311f599c88d8ed78dab8"
+    },
+    "source-intent-144": {
+      "expected.json": "a620d63cd21ad8df737ef99bee0ae21b3e91a79c678beb56037bc3d0417c1bfb",
+      "identity.json": "3f4dfc64c520e0845a0ae184ce1c928c005e0b5850e3bc12cbed10253ad446cc",
+      "inputs.json": "41add96eea166a1cfb9243a0fabf946160ffd89cc585dcad8ea8a2aaafff72d6",
+      "outcomes.ndjson": "a8d4bcdde315336224437c4fbf129c60dacc7f452b4e278c3f980b6335217417",
+      "physical-responses.ndjson": "8c1a4b32576ddf4cd02328b8a183c1e83d23a3738228ae3975a57bdef343b828"
+    },
+    "source-intent-240": {
+      "expected.json": "d4d2ed2e0f7a73f373941c7869ddda9c004bbb128bc862b289193c4c9379507f",
+      "identity.json": "2418d144d22753d303f771d7bb3a6cbd8b55868d1541e28a4f77ab834878dc2f",
+      "inputs.json": "fb6723655f9698636d1483854b706202be4772d49bcca698dba4645fb56cf4ae",
+      "outcomes.ndjson": "bf6aab4ca94ffedc495a64600383313309608502f880fb60f3c29621f95facc5",
+      "physical-responses.ndjson": "99668478372cd787391dfe5f886982ad9aa5857575cba0567208dbb2b4597d2b"
+    },
+    "source-intent-300": {
+      "expected.json": "699b20f384739409f0c470c473efb648d277c52acc1e3e3306cc7656ad30926d",
+      "identity.json": "445e3e60fdd95c8d28f6eb2eb32b24a472abac45b83f8423d1c9d66c5bb38e68",
+      "inputs.json": "a3b8e1d940585542c04b42e5071dd6261774cd9ceaba8a2f87a91d7adbc763e3",
+      "outcomes.ndjson": "93331b32bf4a86ef04d311ca17b6809a5a927fcc5b0635d16845f4a12ae8c231",
+      "physical-responses.ndjson": "c02487ab6eb78bccca62fc17fb48dc35048324e41d85df9b461666fcc0fcf112"
+    }
+  }
+}

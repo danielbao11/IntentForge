@@ -25,6 +25,14 @@ These sentences exercise each editable field in the default workshop. Each produ
 
 These are examples of the bounded command language. Arbitrary wording is measured separately in the [natural-language evaluation](../eval/source-intent-300/REPRODUCTION.md).
 
+The title regression can be replayed offline. The test supplies the same proposed title to two real rooms: one says the doors still open at five, the other says the naming decision is still open. Only the first room saves the pending rename.
+
+```sh
+node --test tests/server-title-uncertainty-subject.test.ts
+```
+
+[Compare the three actual replies](../eval/interpreter-followup-23-3/second-vs-first.json)
+
 ## Run an inference-dependent request locally
 
 The first example requires only the repository and Node. For a request that needs inference, run your own llama.cpp server with a local GGUF file. The archived model reproduction instructions identify the Qwen model, expected files and runtime configuration. [Model reproduction](../eval/interpreter-resolution-300/REPRODUCE.md)

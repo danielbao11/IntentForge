@@ -2,7 +2,9 @@
 
 ## Interpreting a contributor’s workshop request
 
-Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](eval/source-intent-300/RESULTS.md) · [Offline reproduction](eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
+On 180 valid requests, the released interpreter returned 11 exact drafts with the right source. Research revisions 23.1 and 23.2 each returned 12. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](eval/source-intent-300/RESULTS.md) · [Offline reproduction](eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
+
+After that experiment, revision 23.3.1 stopped all five incorrect drafts when replayed against the original model replies. Across 5,736 disclosed cases it retained every previously exact result from 23.2. In a separate 64-case room diagnostic it kept all 13 previously exact valid drafts and stopped seven incorrect ones. These repairs use disclosed cases. The original fresh score still determines the release decision. [Historical replay](eval/interpreter-followup-23-3/README.md) · [Room diagnostic](eval/workshop-scope-probe/retrospective-23-3-1/README.md) · [Interpretation and recovery report](docs/evidence/IntentForge-Interpretation-and-Recovery.pdf)
 
 ## Final workshop-language comparison
 

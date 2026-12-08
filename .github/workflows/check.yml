@@ -239,3 +239,7 @@ jobs:
             python3 -B "$study/test_scorer.py"
             python3 -B "$study/verify.py"
           fi
+      - name: Compare the two post-hoc safety revisions and the original rename regression
+        run: python3 -B eval/interpreter-followup-23-3/verify.py
+      - name: Replay the paired room checks and verify the two historical scope layers
+        run: python3 -B eval/workshop-scope-probe/retrospective-23-3-1/replay.py --verify
