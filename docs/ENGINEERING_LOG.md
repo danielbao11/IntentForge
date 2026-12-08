@@ -1,5 +1,9 @@
 # Engineering log
 
+## Human price selection and interpreter scope
+
+The 480-case study recorded 47 valid price misses where a native model supplied the expected amount without its citation. A separate SQLite audit reproduced an error in explicit human selections. The v1.1.4 chooser offered a shortened amount in a compound USD quote. A research-branch correction retains the complete quoted span and verifies the selected integer amount on the authority. The same branch preserves the original scoped-interpretation failures and checks the corrected title, capacity and field behavior. [Price-choice audit](https://github.com/danielbao11/IntentForge/tree/research/reviewed-interpreter/eval/price-choice-recovery) · [Matched SQLite scope cases](https://github.com/danielbao11/IntentForge/tree/research/reviewed-interpreter/eval/interpreter-remediation-21-2)
+
 ## Interpreter 21 verification
 
 On 480 synthetic workshop requests, interpreter 21 produced the exact edit and a valid citation for 23/288 valid requests, compared with 20/288 for released interpreter 18.1. The candidate lost 2 previously correct responses and produced 0 newly wrong proposals. Across all 480 requests the two versions produced 16 and 10 incorrect proposals. The release criteria were not met. Version 18.1 remains deployed. [480-case paired study](../eval/interpreter-resolution-480/RESULTS.md) · [Casewise miss diagnosis](../eval/interpreter-resolution-480/valid-miss-diagnosis.json) · [420-case interrupted collection and repeat](../eval/interpreter-resolution-420/recovery/RESULTS.md) · [360-case study](../eval/interpreter-resolution-360/RESULTS.md) · [300-case study](../eval/interpreter-resolution-300/RESULTS.md)
