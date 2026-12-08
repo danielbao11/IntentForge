@@ -50,11 +50,15 @@ import {
   freezeContext,
   interpret,
   requestPreflight,
+  readExplicitDirective,
   PROMPT_REVISION,
+  SCOPE_PATCH_REVISION,
   type Provider,
 } from "./ai.ts";
 
 export interface Options {
+  /** Server-selected protocol for reproducing a previous release. */
+  interpreterRevision?: typeof PROMPT_REVISION | typeof SCOPE_PATCH_REVISION;
   mode?: "local" | "hosted";
   provider?: Provider;
   onChange?: (room: string, seq: number) => void;
@@ -194,7 +198,9 @@ function stateView(s: State, actor: Actor, options: Options) {
     mode: options.mode ?? "local",
     ai: {
       available: !!options.provider,
-      ...(options.provider ? { promptRevision: PROMPT_REVISION } : {}),
+      ...(options.provider
+        ? { promptRevision: options.interpreterRevision ?? PROMPT_REVISION }
+        : {}),
       reason: options.provider
         ? "Verified free binding enabled."
         : "Live inference is unavailable. Curated and structured edits use the real checker.",
@@ -556,15 +562,10 @@ export function createApp(store: Store, options: Options = {}) {
         const preflight = requestPreflight(
           request,
           b.parentId === undefined ? s.spec : undefined,
+          options.interpreterRevision,
         );
         const scopeRefusal = preflight?.output;
         const scopeCode = preflight?.code;
-        demand(
-          scopeRefusal || provider,
-          503,
-          "ai_unavailable",
-          "Live inference is unavailable. Use a curated or structured proposal.",
-        );
         checkDraftContext(s, b, src);
         const parent =
           b.parentId === undefined ? undefined : lookup(s, b.parentId);
@@ -583,43 +584,64 @@ export function createApp(store: Store, options: Options = {}) {
             Object.hasOwn(sourceVersions, x.id),
           );
         const context = freezeContext(s, actor, request, selected, parent?.id);
+        const sourceTitles = new Map(
+          selected.map((item) => [item.id, item.title]),
+        );
+        const direct =
+          scopeRefusal || options.interpreterRevision === SCOPE_PATCH_REVISION
+            ? undefined
+            : readExplicitDirective(context);
+        demand(
+          scopeRefusal || direct || provider,
+          503,
+          "ai_unavailable",
+          "Live inference is unavailable. Use a curated or structured proposal.",
+        );
         const p: Proposal = {
           id: id(),
           author: actor,
           baseHead: s.head,
           sourceIds: src,
           sourceVersions,
-          ops: [],
+          ops: direct?.ops ?? [],
+          ...(direct && { anchors: direct.refs }),
           request,
           interpretation:
             scopeRefusal?.kind === "clarification"
               ? scopeRefusal.question
-              : (scopeRefusal?.reason ?? "Awaiting the provider response."),
-          mode: scopeRefusal ? "scope check" : "live",
-          status: scopeRefusal?.kind ?? "interpreting",
+              : (scopeRefusal?.reason ??
+                direct?.interpretation ??
+                "Awaiting the provider response."),
+          mode: scopeRefusal
+            ? "scope check"
+            : direct
+              ? "explicit directive"
+              : "live",
+          status: scopeRefusal?.kind ?? (direct ? "pending" : "interpreting"),
           createdAt: now(),
           ...(parent ? { parentId: parent.id } : {}),
           inference: {
             context,
-            ...(scopeRefusal
-              ? { code: scopeCode, attempts: [] }
+            ...(scopeRefusal || direct
+              ? { code: scopeCode ?? "explicit_directive", attempts: [] }
               : { model: provider?.model }),
-            promptRevision: PROMPT_REVISION,
+            promptRevision: options.interpreterRevision ?? PROMPT_REVISION,
           },
         };
         s.proposals.push(p);
-        if (scopeRefusal) {
+        if (scopeRefusal || direct) {
+          if (direct) prepare(s, { proposalIds: [p.id] });
           activateRevision(s, p);
           emit(store, s, "interpretation.completed", {
             proposalId: p.id,
             status: p.status,
-            code: scopeCode,
+            code: scopeCode ?? "explicit_directive",
           });
         } else {
           emit(store, s, "interpretation.started", { proposalId: p.id });
           inference = {
             context,
-            sourceTitles: new Map(selected.map((s) => [s.id, s.title])),
+            sourceTitles,
             pid: p.id,
             parentStatus: parent?.status,
             parentCommentId: s.comments.findLast(
@@ -651,7 +673,7 @@ export function createApp(store: Store, options: Options = {}) {
         room,
         actor.id,
         context,
-        PROMPT_REVISION,
+        options.interpreterRevision ?? PROMPT_REVISION,
         sourceTitles,
       );
       store.transaction(() => {

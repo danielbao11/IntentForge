@@ -2,6 +2,7 @@ import {
   citedTicketUnit,
   requestedTicketUnit,
 } from "../packages/semantic-engine/ticket-unit.ts";
+import { explicitDirective } from "./explicit-directive.ts";
 import { citedCentEdit } from "./cited-cent-edit.ts";
 import { confirmedExpense } from "./workshop-fields.ts";
 import { canonical } from "../packages/semantic-engine/index.ts";
@@ -66,9 +67,13 @@ export const SCOPE_REVISION = "workshop-interpreter/16.2";
 export const UNIT_TRANSFER_REVISION = "workshop-interpreter/17";
 export const TICKET_UNIT_REVISION = "workshop-interpreter/17.1";
 export const CITED_CENT_REVISION = "workshop-interpreter/17.2";
-export const PROMPT_REVISION = "workshop-interpreter/17.2.1";
+export const SCOPE_PATCH_REVISION = "workshop-interpreter/17.2.1";
+export const PROMPT_REVISION = "workshop-interpreter/18.1";
+function usesScopePatch(revision: string) {
+  return revision === SCOPE_PATCH_REVISION || revision === PROMPT_REVISION;
+}
 function usesCitedCents(revision: string) {
-  return revision === CITED_CENT_REVISION || revision === PROMPT_REVISION;
+  return revision === CITED_CENT_REVISION || usesScopePatch(revision);
 }
 
 export function requestScopeRefusal(
@@ -80,7 +85,7 @@ export function requestScopeRefusal(
       ? requestedTicketUnit(
           request,
           usesCitedCents(revision),
-          revision === PROMPT_REVISION,
+          usesScopePatch(revision),
         )
       : undefined;
   if (unit === "unclear")
@@ -100,7 +105,7 @@ export function requestScopeRefusal(
     (usesCitedCents(revision) ||
       revision === TICKET_UNIT_REVISION ||
       revision === UNIT_TRANSFER_REVISION) &&
-    explicitCheckoutRefusal(request, revision === PROMPT_REVISION);
+    explicitCheckoutRefusal(request, usesScopePatch(revision));
   if (reason) return { kind: "unsupported", reason };
 }
 // A fresh standalone allocation request can already match the accepted room.
@@ -119,7 +124,21 @@ export function requestPreflight(
           ? "unsupported_scope"
           : "ticket_unit_unclear",
     };
-  if (revision !== PROMPT_REVISION || !spec) return;
+  if (!usesScopePatch(revision) || !spec) return;
+  if (
+    revision === PROMPT_REVISION &&
+    /^(?:please )?(?:rename (?:the |our )?(?:workshop|session|event)|(?:change|set|update) (?:the |our )?(?:workshop |session |event )?(?:title|name)) to one of (?:the |our )?(?:two|several) (?:options|names|titles)(?: from (?:the |our )?[\w -]{1,70})?[.!] (?:we |the organizer )(?:still (?:have|has) to (?:pick|choose|decide) between them|(?:have|has) not (?:picked|chosen|decided) (?:which|yet))[.!]?$/i.test(
+      request,
+    )
+  )
+    return {
+      output: {
+        kind: "clarification" as const,
+        question: "Which final workshop title did the organizer choose?",
+        choices: [],
+      },
+      code: "title_choice_pending",
+    };
   const fixedCapacity =
     /,\s*(?:keeping|holding|leaving) (?:the )?(?:total )?capacity (?:fixed )?at (0|[1-9]\d{0,4})[.!]?$/i.exec(
       request,
@@ -488,6 +507,29 @@ function readbackResult(
   };
 }
 
+// A deterministic reading binds the exact original source and then follows the
+// same bounded output validation as any language-model proposal.
+export function readExplicitDirective(
+  context: ReturnType<typeof freezeContext>,
+) {
+  if (context.previousRequest || context.thread.length) return;
+  const proposal = explicitDirective(
+    context.request,
+    context.sources,
+    context.spec,
+  );
+  if (proposal) {
+    try {
+      validateOutput(proposal, context.sources);
+      return proposal;
+    } catch {
+      // A quoted title, for example, can be outside the supported text schema.
+      // The usual interpreter remains subject to the same validation.
+      return;
+    }
+  }
+}
+
 export async function interpret(
   provider: Provider,
   room: string,
@@ -495,6 +537,7 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | typeof PROMPT_REVISION
+    | typeof SCOPE_PATCH_REVISION
     | typeof CITED_CENT_REVISION
     | typeof TICKET_UNIT_REVISION
     | typeof UNIT_TRANSFER_REVISION
@@ -536,6 +579,10 @@ export async function interpret(
       revision,
     );
     if (decision) return { ...decision, attempts };
+    if (revision === PROMPT_REVISION) {
+      const output = readExplicitDirective(context);
+      if (output) return { output, code: "explicit_directive", attempts };
+    }
   }
   const checksSharedAdmission =
     preModelScope || revision === SHARED_ADMISSION_REVISION;
@@ -715,7 +762,7 @@ export async function interpret(
                   ref.quote,
                   cents,
                   usesCitedCents(revision),
-                  revision === PROMPT_REVISION,
+                  usesScopePatch(revision),
                 )))
           );
         })

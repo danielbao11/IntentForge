@@ -489,7 +489,7 @@ export function command(
         "price_review_required",
         "Choose the cited price again against the current workshop and sources.",
       );
-      if (old.mode === "live")
+      if (old.mode === "live" || old.mode === "explicit directive")
         demand(
           fingerprint(old.sourceVersions) ===
             fingerprint(versions(s, old.sourceIds)),

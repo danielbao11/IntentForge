@@ -108,7 +108,7 @@ export async function humanPriceUI(tab, base) {
     });
     await tab.goto(base);
     await btn("Propose change").click();
-    await btn("Live AI").click();
+    await btn("Interpret request").click();
     await dialog.getByLabel("Request", { exact: true }).fill(request);
     await dialog
       .getByLabel("Source", { exact: true })
@@ -212,7 +212,7 @@ export async function humanPriceUI(tab, base) {
       [2500, 3274],
     );
     await btn("Propose change").click();
-    await btn("Live AI").click();
+    await btn("Interpret request").click();
     const groupRequest =
       "Let family members share the same ticket at the household price of $80.31.";
     await dialog.getByLabel("Request", { exact: true }).fill(groupRequest);
@@ -259,7 +259,7 @@ export async function humanPriceUI(tab, base) {
     // Both quotes are present before dispatch. Only the contributor can choose one.
     await btn("Close dialog").click();
     await btn("Propose change").click();
-    await btn("Live AI").click();
+    await btn("Interpret request").click();
     const note = dialog.getByPlaceholder("Describe the change you want.");
     const direct = btn("Choose a ticket price from this request");
     for (const request of [

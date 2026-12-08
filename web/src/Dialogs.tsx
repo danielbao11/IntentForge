@@ -100,7 +100,10 @@ export function Propose({
     parent?.sourceIds.filter((id) => !id.startsWith("request-")) || [];
   const [guided, setGuided] = useState("clarify");
   const [mode, setMode] = useState(
-      parent?.mode === "live" && room.ai.available ? "live" : "structured",
+      (parent?.mode === "live" && room.ai.available) ||
+        parent?.mode === "explicit directive"
+        ? "live"
+        : "structured",
     ),
     [target, setTarget] = useState<Target | "experience" | "">(
       priorEdit?.target ||
@@ -259,7 +262,7 @@ export function Propose({
         {[
           ["structured", "Structured edit"],
           ["guided", "Guided question"],
-          ["live", "Live AI"],
+          ["live", "Interpret request"],
         ].map(([id, s]) => (
           <button
             key={id}
@@ -352,15 +355,16 @@ export function Propose({
           </select>
         </label>
       ) : !room.ai.available ? (
-        <Notice bad>
-          {room.ai.reason || "Live AI is unavailable in this room."} Use a
-          structured edit or the guided question.
+        <Notice>
+          An explicit setting can be read here, such as “Set the ticket price to
+          $29.” Other wording needs the live model, which is unavailable in this
+          room.
           {choosePrice}
         </Notice>
       ) : (
         <p>
-          The model can propose a bounded edit or ask for clarification. Review
-          its interpretation before applying it.
+          A clear setting and value can be read directly. Other requests use the
+          live model. Review its interpretation before applying it.
         </p>
       )}
       <label className="field">
@@ -469,16 +473,11 @@ export function Propose({
         </div>
       )}
       {!outOfQuota && (
-        <button
-          className="btn primary"
-          disabled={
-            working || needsReview || (mode === "live" && !room.ai.available)
-          }
-        >
+        <button className="btn primary" disabled={working || needsReview}>
           {working
             ? "Checking request…"
             : mode === "live" && error
-              ? "Retry live request"
+              ? "Retry interpretation"
               : mode === "guided"
                 ? guided === "clarify"
                   ? "Open clarification"
@@ -538,7 +537,8 @@ export function Thread({
   const sourceChanged = sourcesChanged(p.sourceVersions, room);
   const needsRefresh =
     p.baseHead !== room.head || p.status === "stale" || sourceChanged;
-  const needsNewInterpretation = p.mode === "live" && sourceChanged;
+  const needsNewInterpretation =
+    (p.mode === "live" || p.mode === "explicit directive") && sourceChanged;
   const stale = needsRefresh && ["pending", "stale"].includes(p.status);
   const canCarryForward =
     (p.ops.length > 0 || p.restoreHead !== undefined) &&
@@ -562,6 +562,12 @@ export function Thread({
           <p className="request-reading">{p.interpretation}</p>
         )}
       </div>
+      {p.mode === "explicit directive" && (
+        <p className="fine">
+          The workshop read one explicit setting from the quoted source. No
+          model call was required.
+        </p>
+      )}
       {p.priceConfirmation && (
         <p className="fine">
           Ticket price selected by {p.author.name}. The accepted price at

@@ -5,7 +5,7 @@ import {
   GROUNDED_PROMPT_REVISION,
   interpret,
   PREVIOUS_PROMPT_REVISION,
-  PROMPT_REVISION,
+  SCOPE_PATCH_REVISION,
   type Provider,
 } from "../server/ai.ts";
 import {
@@ -40,7 +40,7 @@ async function probe(
   revision:
     | typeof PREVIOUS_PROMPT_REVISION
     | typeof GROUNDED_PROMPT_REVISION
-    | typeof PROMPT_REVISION = PROMPT_REVISION,
+    | typeof SCOPE_PATCH_REVISION = SCOPE_PATCH_REVISION,
   expectedCalls = 1,
 ) {
   let reserved = 0,
@@ -931,7 +931,7 @@ test("a group rate in either the request or its selected source cannot be applie
       request,
       { edits: [["price", "$28.66", "P1"]] },
       [],
-      PROMPT_REVISION,
+      SCOPE_PATCH_REVISION,
       calls,
     );
     assert.notEqual(r.result.output?.kind, "proposal", request);

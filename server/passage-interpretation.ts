@@ -54,7 +54,7 @@ const units =
     " ",
   );
 const tens = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
-function countValue(literal: string): number | undefined {
+export function countValue(literal: string): number | undefined {
   if (/^(?:0|[1-9]\d{0,4})$/.test(literal)) return Number(literal);
   const [first, second, ...rest] = literal.toLowerCase().split(/[ -]/);
   const single = units.indexOf(first);

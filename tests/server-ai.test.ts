@@ -3,10 +3,20 @@ import assert from "node:assert/strict";
 import { createApp } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import { load, save } from "../server/model.ts";
-import { validateOutput, type Provider } from "../server/ai.ts";
+import {
+  validateOutput,
+  PROMPT_REVISION,
+  SCOPE_PATCH_REVISION,
+  type Provider,
+} from "../server/ai.ts";
 import { checkRequestedMoney, copiedCents } from "../server/money-request.ts";
 import { checkBindingInput } from "../worker/model-input.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
+
+// These transport fixtures intentionally send model replies to the v1.1.3 interpreter.
+// Revision 18 grounds bounded directives before that transport can be invoked.
+const providerTrial = (provider: Provider) =>
+  trial(provider, SCOPE_PATCH_REVISION);
 
 const allowed = {
   kind: "proposal",
@@ -14,9 +24,14 @@ const allowed = {
   ops: [{ op: "set", target: "freePlaces", value: 12 }],
   refs: [{ sourceId: "brief", quote: "8 free places" }],
 };
-async function trial(provider: Provider) {
+async function trial(
+  provider: Provider,
+  interpreterRevision:
+    | typeof PROMPT_REVISION
+    | typeof SCOPE_PATCH_REVISION = PROMPT_REVISION,
+) {
   const store = createLocalStore(),
-    app = createApp(store, { provider });
+    app = createApp(store, { provider, interpreterRevision });
   type Session = { roomId: string; token: string };
   async function send(
     path: string,
@@ -120,7 +135,7 @@ test("strict model contracts require bounded operations, exact quotes and source
 });
 test("one separately reserved repair; malformed output never becomes an accepted edit", async () => {
   const m = mock([[allowed], allowed]);
-  const t = await trial(m.provider);
+  const t = await providerTrial(m.provider);
   const r = await t.room(
     "interpret",
     { request: "Reserve twelve free places." },
@@ -138,7 +153,7 @@ test("one separately reserved repair; malformed output never becomes an accepted
   assert.equal(s.head, 1);
   assert.deepEqual(m.counts(), { attempts: 2, reservations: 2 });
   const bad = mock([[allowed], "bad"]),
-    t2 = await trial(bad.provider);
+    t2 = await providerTrial(bad.provider);
   const result = await t2.room("interpret", {
     request: "Reserve 12 free places.",
   });
@@ -177,7 +192,7 @@ test("repair carries the bounded original and diagnostic; changing any semantic 
     };
     const t = await trial(provider);
     const response = await t.room("interpret", {
-      request: "Reserve twelve free places.",
+      request: "The team discussed the workshop. Reserve twelve free places.",
     });
     const state = (await t.room("state")).data,
       p = state.proposals.find((p: any) => p.id === response.data.proposalId);
@@ -205,7 +220,9 @@ test("unidentifiable, oversized or invalid source content is rejected before a r
   ]) {
     const m = mock([text, allowed]),
       t = await trial(m.provider);
-    await t.room("interpret", { request: "Reserve twelve free places." });
+    await t.room("interpret", {
+      request: "The team discussed the workshop. Reserve twelve free places.",
+    });
     const p = (await t.room("state")).data.proposals.at(-1);
     assert.equal(p.status, "error");
     assert.ok(p.inference.attempts[0].reason);
@@ -259,7 +276,10 @@ for (const change of [
         },
       });
       const k = crypto.randomUUID(),
-        request = { request: "Reserve twelve free places." };
+        request = {
+          request:
+            "The team discussed the workshop. Reserve twelve free places.",
+        };
       const pending = t.room("interpret", request, t.editor, k);
       await started.promise;
       const receipt = await t.room("interpret", request, t.editor, k);
@@ -399,7 +419,7 @@ test("independent live-path editors can combine a literal-cost proposal, while i
     ],
   });
   const provider = mock([access, money(750), money("$750")]);
-  const t = await trial(provider.provider);
+  const t = await providerTrial(provider.provider);
   const editorB = await t.joinEditor("Second Editor");
   const a = (
     await t.room(
@@ -465,7 +485,7 @@ test("literal money requires a cited, full token and only applies to supported m
         refs: [{ sourceId: "cost-note", quote }],
       },
     ]);
-    const t = await trial(m.provider);
+    const t = await providerTrial(m.provider);
     await t.room("interpret", {
       request: "Set the expense to $750.",
       sourceIds: ["cost-note"],
@@ -798,7 +818,7 @@ test("oversize model input fails before reserving quota or counting a provider a
 test("a numeric request after form expansion fits the verified budget and retains the full original form", async () => {
   let sent: any;
   let reservations = 0;
-  const t = await trial({
+  const t = await providerTrial({
     model: "fixture:numeric-settings",
     supportsReadbacks: true,
     checkInput: checkBindingInput,
@@ -891,7 +911,7 @@ test("provider diagnostics store only a known failure class and retain the origi
     const t = await trial(m.provider);
     await t.room("interpret", { request: "Change workshop capacity." });
     const p = (await t.room("state")).data.proposals.at(-1);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/17.2.1");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/18.1");
     assert.equal(p.inference.attempts[0].reason, expected);
     assert.ok(!JSON.stringify(p).includes(marker));
     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
@@ -911,7 +931,7 @@ test("live source selection creates an attributed pending proposal and no autono
     seenCalls++;
     return { text: JSON.stringify({ choice: wire.readings[0].id }) };
   };
-  const r = await trial(client.provider);
+  const r = await providerTrial(client.provider);
   const result = await r.room(
     "interpret",
     { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
@@ -941,7 +961,7 @@ test("an unlisted reading, added authority, or an interpreter abstention cannot 
   ] as const) {
     const client = mock([reply]);
     client.provider.supportsReadbacks = true;
-    const r = await trial(client.provider);
+    const r = await providerTrial(client.provider);
     const result = await r.room(
       "interpret",
       { request: "Reserve 12 free places.", sourceIds: ["access-note"] },
@@ -1026,7 +1046,7 @@ test("explicit alternative seat counts require a contributor even if only one ha
 test("an explicit contributor request can ground its own change without attributing it to the existing brief", async () => {
   const client = mock([{ choice: "R1" }]);
   client.provider.supportsReadbacks = true;
-  const t = await trial(client.provider);
+  const t = await providerTrial(client.provider);
   const request = "Set aside 14 free seats.";
   await t.room("interpret", { request });
   const s = (await t.room("state")).data,
@@ -1079,7 +1099,7 @@ test("free-form numeric proposals preserve exact count, affected setting and nam
       ],
     };
     const client = mock([reply]);
-    const t = await trial(client.provider);
+    const t = await providerTrial(client.provider);
     await t.room("source", {
       id: "room-note",
       title: "Capacity note",
@@ -1413,7 +1433,7 @@ test("copying the expense from a cited invoice checks integer cents against its 
         refs: [{ sourceId: "invoice", quote }],
       },
     ]);
-    const t = await trial(m.provider);
+    const t = await providerTrial(m.provider);
     try {
       await t.room("source", {
         id: "invoice",
@@ -1469,7 +1489,7 @@ test("a passage selection reaches the live proposal ledger with the author's exa
     assert.equal(proposal.author.name, "Example Editor");
     assert.equal(
       proposal.inference.promptRevision,
-      "workshop-interpreter/17.2.1",
+      "workshop-interpreter/18.1",
     );
     assert.deepEqual(proposal.ops, [
       { op: "set", target: "title", value: "Larch Studio" },
@@ -1503,7 +1523,7 @@ test("a room can explain a requested field edit outside its operation schema wit
     assert.match(draft.interpretation, /existing registration controls/i);
     assert.deepEqual(draft.ops, []);
     assert.equal(draft.author.name, "Example Editor");
-    assert.equal(draft.inference.promptRevision, "workshop-interpreter/17.2.1");
+    assert.equal(draft.inference.promptRevision, "workshop-interpreter/18.1");
     assert.equal(state.head, 1);
     assert.deepEqual(p.counts(), { attempts: 1, reservations: 1 });
   } finally {

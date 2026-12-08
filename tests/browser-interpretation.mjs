@@ -141,7 +141,10 @@ export async function interpretationUI(tab, base) {
   );
   assert.ok(await dialog().getByText(original, { exact: true }).isVisible());
   assert.ok(await dialog().getByText(question, { exact: true }).isVisible());
-  assert.equal(await btn("Live AI").getAttribute("aria-pressed"), "true");
+  assert.equal(
+    await btn("Interpret request").getAttribute("aria-pressed"),
+    "true",
+  );
   assert.equal(
     await dialog().evaluate((e) => e.scrollWidth <= e.clientWidth),
     true,
@@ -179,7 +182,7 @@ export async function interpretationUI(tab, base) {
   // A new, unstructured request must not silently inherit the example dropdown.
   await tab.keyboard.press("Escape");
   await btn("Propose change").click();
-  await btn("Live AI").click();
+  await btn("Interpret request").click();
   const note = "Reserve ten free places for this workshop.";
   responseStatus = 429;
   responseMessage = "The daily inference allowance is exhausted.";
@@ -188,7 +191,7 @@ export async function interpretationUI(tab, base) {
     .getByRole("button", { name: "Propose change", exact: true })
     .click();
   await dialog().getByText(responseMessage, { exact: true }).waitFor();
-  assert.equal(await btn("Retry live request").count(), 0);
+  assert.equal(await btn("Retry interpretation").count(), 0);
   assert.ok(await btn("Continue as a structured edit").isVisible());
   await btn("Structured edit").click();
   assert.equal(await picker.inputValue(), "");
