@@ -73,6 +73,8 @@ npm run build
 npm start
 ```
 
+To try your own natural-language request without credentials, run `npm run review:request -- 'Reserve 10 free places for this workshop.'`. The receipt shows the pending edit, its evidence and the accepted workshop. [Use a source note or a local model](docs/reviewer-request.md)
+
 Open the local workshop. Room state persists in SQLite. During development, `npm run dev` starts both the local authority and Vite. [Local workshop](http://127.0.0.1:8787) · [Setup, storage and recovery](docs/OPERATIONS.md)
 
 To run the application, Worker and browser checks, use the following commands after installing dependencies and building the client. The video playback check also uses desktop Chrome’s H.264 decoder. CI includes independent Python audits of the saved model results.
