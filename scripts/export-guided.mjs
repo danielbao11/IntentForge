@@ -28,5 +28,5 @@ const [bundle] = await build({
 });
 const code = bundle.output.find((item) => item.type === "chunk").code;
 const css = bundle.output.find((item) => item.fileName.endsWith(".css")).source;
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${workshop.origin}/"><title>IntentForge workshop proof sheet</title><style>${css}</style></head><body><div id="proof"></div><script>${code.replaceAll("</script", "<\\/script")}</script></body></html>`;
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${workshop.origin}/"><title>IntentForge workshop budget calculator</title><style>${css}</style></head><body><div id="proof"></div><script>${code.replaceAll("</script", "<\\/script")}</script></body></html>`;
 await writeFile(destination, html);

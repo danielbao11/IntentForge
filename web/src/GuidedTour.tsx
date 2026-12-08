@@ -1,11 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FirstUseHeader } from "./Introduction";
 import { Workshop } from "./Workshop";
 import { Icon } from "./ui";
 import type { Send } from "./Dialogs";
 import type { Alternative, Preview, Review, Room, Selection } from "./types";
-import { acceptedRuleSource, canPreview, money, sourcesChanged } from "./types";
-import { pendingRegistration } from "./room";
+import {
+  acceptedRuleSource,
+  canPreview,
+  money,
+  plan,
+  projectedBalance,
+  sourcesChanged,
+} from "./types";
 
 type Props = {
   room: Room;
@@ -35,7 +41,9 @@ function offerText(offer: Offer, spec: Preview["spec"]) {
           spec.freePlaces +
           " free places and cover the " +
           money(spec.expenseCents) +
-          " cost. Future paid tickets cost more.",
+          " cost. Each new paid ticket costs " +
+          money(offer.value - spec.priceCents) +
+          " more.",
       };
     case "expenseCents":
       return {
@@ -45,7 +53,9 @@ function offerText(offer: Offer, spec: Preview["spec"]) {
           spec.freePlaces +
           " free places and the " +
           money(spec.priceCents) +
-          " ticket. The team must spend less.",
+          " ticket. The team must spend " +
+          money(spec.expenseCents - offer.value) +
+          " less than Leo planned.",
       };
     case "freePlaces":
       return {
@@ -55,16 +65,11 @@ function offerText(offer: Offer, spec: Preview["spec"]) {
           money(spec.priceCents) +
           " ticket and the " +
           money(spec.expenseCents) +
-          " cost. Fewer places are free than requested.",
+          " cost. That leaves " +
+          (spec.freePlaces - offer.value) +
+          " fewer free places than Maya requested.",
       };
   }
-}
-function outcome(value: number) {
-  return value < 0
-    ? money(-value) + " short"
-    : value > 0
-      ? money(value) + " to spare"
-      : "Break even";
 }
 function changed(preview: Preview, room: Room) {
   return (
@@ -95,6 +100,25 @@ export function GuidedTour({
   const [working, setWorking] = useState(false);
   const lock = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
+  const liveApp = useRef<HTMLDivElement>(null);
+  const [appView, setAppView] = useState<"form" | "records">("form");
+  const [jump, setJump] = useState<{ bookingId?: string; sequence: number }>();
+  function showApp(view: "form" | "records", bookingId?: string) {
+    setAppView(view);
+    setJump((previous) => ({
+      bookingId,
+      sequence: (previous?.sequence ?? 0) + 1,
+    }));
+  }
+  useLayoutEffect(() => {
+    if (!jump) return;
+    const target =
+      (jump.bookingId &&
+        document.getElementById("booking-" + jump.bookingId)) ||
+      liveApp.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: jump.bookingId ? "center" : "start" });
+  }, [jump]);
   const reviewedTerms = useRef<HTMLDivElement>(null);
   const selectedHash = choice?.result.candidateHash;
   useEffect(() => {
@@ -173,17 +197,6 @@ export function GuidedTour({
     }
   }
   async function compare() {
-    // A real free registration preserves the flagship finances and makes record retention observable.
-    const pending = pendingRegistration(room.roomId);
-    if (!booking || pending?.payload.name === guideAttendee) {
-      await post("register", {
-        name: guideAttendee,
-        ticketTier: "free",
-        head: origin!.head,
-        quotedPriceCents: 0,
-        answers: {},
-      });
-    }
     setRechecked("");
     setChoice(null);
     setCombined(await post<Preview>("preview", { proposalIds: demoIds }));
@@ -204,13 +217,13 @@ export function GuidedTour({
       message =
         label +
         " previously left " +
-        outcome(choice.result.witness.balanceCents) +
+        projectedBalance(choice.result.witness.balanceCents) +
         ". With current bookings the same terms yield " +
         money(w.revenueCents) +
         " against " +
         money(w.expenseCents) +
         " in costs: " +
-        outcome(w.balanceCents) +
+        projectedBalance(w.balanceCents) +
         ".";
     }
     setRechecked(message);
@@ -254,17 +267,35 @@ export function GuidedTour({
   const blocked = working || !!issue;
   const source = origin && acceptedRuleSource(room, "budget", origin.head);
   const witness = combined?.witness;
+  const original =
+    current === 1 && origin && usable
+      ? plan(origin.spec, room.registrations)
+      : null;
+  // Existing bookings at approval keep their original quotes. Later registrations
+  // belong to a newer form and must not change this historical comparison.
+  const approvedEstimate =
+    accepted &&
+    plan(
+      accepted.spec,
+      room.registrations.filter((r) => r.creationRevision < accepted.head),
+    );
   const titles = [
-    "Two teammates ask for changes.",
-    "What happens together?",
-    "Which promise will you change?",
+    "Meet Maya and Leo",
+    "Why the two requests conflict",
+    "How will you cover the shortfall?",
     "The registration app is updated.",
   ];
   const descriptions = [
-    "A team is editing its workshop registration app. Read the two requests, then see what happens if the team accepts both.",
-    "More free places mean fewer tickets to sell. A higher bill means more to cover. Here’s what each request does to the same budget.",
-    "You’re the organizer. Choose which tradeoff the team should make, review the result, then approve it.",
-    "You’ve taken two separate requests through one shared decision. Try the revised form below and inspect its saved records.",
+    "Maya wants more people to attend for free. Leo tracks the workshop’s costs. Both requests are prepared examples.",
+    "The team agreed ticket sales must cover costs. These forecasts use expected sales if every place fills.",
+    combined
+      ? "The two requests leave the workshop " +
+        projectedBalance(combined.witness.balanceCents) +
+        ". As organizer, choose a way to cover costs. You can preview each option before approving one."
+      : "Choose an option to preview what the team would change.",
+    accepted && room.head !== accepted.head
+      ? "The team has made further changes since this decision. The form below uses the latest settings."
+      : "Your decision is now in use. New registrations follow the approved terms. Earlier bookings keep the prices people were offered.",
   ];
   return (
     <div className="first-use tour-page">
@@ -343,6 +374,25 @@ export function GuidedTour({
             <>
               {current === 1 && origin && (
                 <>
+                  {original && (
+                    <div className="tour-start-plan">
+                      <strong>The team’s agreement</strong>
+                      <p>
+                        If all {origin.spec.capacity} places fill, ticket sales
+                        must cover the workshop’s costs.
+                      </p>
+                      <p>
+                        <b>
+                          Original plan ·{" "}
+                          {projectedBalance(original.balanceCents)}.
+                        </b>{" "}
+                        {original.paidAllocation} paid places at{" "}
+                        {money(origin.spec.priceCents)} would bring in{" "}
+                        {money(original.revenueCents)} against{" "}
+                        {money(original.expenseCents)} in costs.
+                      </p>
+                    </div>
+                  )}
                   <div className="tour-requests">
                     {proposals.map((p) => {
                       const op = p.ops.find((o) => o.op === "set");
@@ -375,11 +425,11 @@ export function GuidedTour({
                       );
                     })}
                   </div>
-                  <p className="tour-context">
-                    These are curated example requests. The workshop has{" "}
-                    {origin.spec.capacity} places and charges{" "}
-                    {money(origin.spec.priceCents)} per paid ticket.
-                  </p>
+                  {booking && (
+                    <p className="tour-context">
+                      {booking.name} already has a free place in this workshop.
+                    </p>
+                  )}
                   <footer className="tour-actions">
                     <button
                       className="tour-primary"
@@ -391,14 +441,6 @@ export function GuidedTour({
                         : "Compare their requests"}{" "}
                       <Icon name="arrow" />
                     </button>
-                    <small>
-                      {booking
-                        ? guideAttendee +
-                          " already has a free booking in this example."
-                        : "We’ll save a free booking for " +
-                          guideAttendee +
-                          ", a fictional attendee. After the update, you can check that the app honors that earlier booking."}
-                    </small>
                   </footer>
                 </>
               )}
@@ -437,6 +479,18 @@ export function GuidedTour({
                 <>
                   <div className="tour-comparison">
                     <div className="tour-singles">
+                      <div className="tour-alone tour-original">
+                        <span>Original plan</span>
+                        <strong>
+                          {projectedBalance(combined.base.balanceCents)}
+                        </strong>
+                        <small>
+                          {combined.base.remainingPaid +
+                            combined.base.paidConfirmed}{" "}
+                          paid places · {money(combined.base.revenueCents)} in
+                          tickets · {money(combined.base.expenseCents)} in costs
+                        </small>
+                      </div>
                       {proposals.map((proposal) => {
                         const item = combined.individual.find(
                           (result) => result.proposalId === proposal.id,
@@ -444,8 +498,11 @@ export function GuidedTour({
                         if (!item) return null;
                         const author = proposal.author.name;
                         return (
-                          <div className="tour-alone" key={item.proposalId}>
-                            <span>{author} alone</span>
+                          <div
+                            className="tour-alone tour-individual"
+                            key={item.proposalId}
+                          >
+                            <span>{author}’s request alone</span>
                             <strong
                               className={
                                 item.balanceCents < 0
@@ -453,10 +510,11 @@ export function GuidedTour({
                                   : "tour-positive"
                               }
                             >
-                              {outcome(item.balanceCents)}
+                              {projectedBalance(item.balanceCents)}
                             </strong>
                             <small>
-                              {money(item.revenueCents)} in tickets −{" "}
+                              {item.remainingPaid + item.paidConfirmed} paid
+                              places · {money(item.revenueCents)} in tickets ·{" "}
                               {money(item.expenseCents)} in costs
                             </small>
                           </div>
@@ -472,8 +530,12 @@ export function GuidedTour({
                             : "tour-positive"
                         }
                       >
-                        {outcome(witness.balanceCents)}
+                        {projectedBalance(witness.balanceCents)}
                       </b>
+                      <p>
+                        More free places leave fewer tickets to sell, just as
+                        the planned cost rises.
+                      </p>
                       <p className="tour-equation">
                         {witness.paidConfirmed > 0 && (
                           <>
@@ -493,26 +555,22 @@ export function GuidedTour({
                       {rechecked}
                     </p>
                   )}
-                  <div className="tour-rule">
-                    <strong>The team’s agreement</strong>
-                    <p>
-                      At full capacity, ticket sales must cover the workshop’s
-                      costs.
-                    </p>
-                    {source && (
-                      <details>
-                        <summary>Read the original agreement</summary>
-                        <blockquote>{source.text}</blockquote>
-                      </details>
-                    )}
-                  </div>
+                  {source && (
+                    <details className="tour-source">
+                      <summary>
+                        Read the team’s agreement in the{" "}
+                        {source.title.toLowerCase()}
+                      </summary>
+                      <blockquote>{source.text}</blockquote>
+                    </details>
+                  )}
                   <footer className="tour-actions">
                     <button
                       className="tour-primary"
                       disabled={blocked || !!stale}
                       onClick={() => next(3)}
                     >
-                      Explore the tradeoffs <Icon name="arrow" />
+                      See ways to cover the shortfall <Icon name="arrow" />
                     </button>
                     <button
                       className="tour-secondary tour-back"
@@ -528,7 +586,7 @@ export function GuidedTour({
                   <div
                     className="tour-options tour-choices"
                     role="group"
-                    aria-label="Resolution options"
+                    aria-label="Ways to cover costs"
                   >
                     {combined.alternatives.map((offer) => {
                       const text = offerText(offer, combined.spec);
@@ -543,10 +601,15 @@ export function GuidedTour({
                           disabled={blocked || !!stale}
                           onClick={() => void run(() => choose(offer))}
                         >
-                          <strong>{text.label}</strong>
+                          <strong>
+                            {text.label}
+                            <i aria-hidden="true" className="tour-option-mark">
+                              {selected && <Icon name="check" size={13} />}
+                            </i>
+                          </strong>
                           <span>{text.reason}</span>
                           <small>
-                            {outcome(offer.balanceCents)} at capacity
+                            {projectedBalance(offer.balanceCents)} at capacity
                           </small>
                         </button>
                       );
@@ -556,22 +619,25 @@ export function GuidedTour({
                     aria-live="polite"
                     aria-atomic="true"
                     role="region"
-                    aria-label="Reviewed terms"
+                    aria-label="Option preview"
                     tabIndex={-1}
                     ref={reviewedTerms}
                     className="tour-resolution"
                   >
                     {choice ? (
                       <>
-                        <strong>Your reviewed terms</strong>
+                        <strong>
+                          Preview only · the app still uses its original
+                          settings
+                        </strong>
                         <p>
                           {choice.result.spec.freePlaces} free places ·{" "}
                           {money(choice.result.spec.priceCents)} paid tickets ·{" "}
                           {money(choice.result.spec.expenseCents)} costs
                         </p>
                         <p>
-                          {outcome(choice.result.witness.balanceCents)} at full
-                          capacity.{" "}
+                          {projectedBalance(choice.result.witness.balanceCents)}{" "}
+                          at full capacity.{" "}
                           {choice.result.ok
                             ? "These terms cover the costs."
                             : "These terms need another decision."}
@@ -581,13 +647,14 @@ export function GuidedTour({
                       <p>
                         {working
                           ? "Checking your selection…"
-                          : "Select a tradeoff to see the terms you would approve."}
+                          : "Select an option above to see what it would change."}
                       </p>
                     )}
                   </div>
                   <footer className="tour-actions">
                     <button
                       className="tour-primary"
+                      hidden={!choice}
                       disabled={blocked || !choice?.result.ok || !!stale}
                       onClick={() => void run(approve)}
                     >
@@ -608,49 +675,112 @@ export function GuidedTour({
               )}
               {current === 4 && accepted && (
                 <div className="tour-result">
+                  <button
+                    type="button"
+                    className="tour-primary tour-try"
+                    onClick={() => showApp("form")}
+                  >
+                    Try the updated form <Icon name="arrow" />
+                  </button>
                   <div className="tour-receipt">
                     <div>
-                      <strong>What the team approved</strong>
-                      <p>
-                        {accepted.spec.freePlaces} free places ·{" "}
-                        {money(accepted.spec.priceCents)} paid tickets ·{" "}
-                        {money(accepted.spec.expenseCents)} costs
-                      </p>
+                      <strong>
+                        Approved plan
+                        {approvedEstimate &&
+                          " · " +
+                            projectedBalance(approvedEstimate.balanceCents) +
+                            " if all places fill"}
+                      </strong>
+                      <dl className="tour-changes">
+                        {origin &&
+                          [
+                            [
+                              "Free places",
+                              origin.spec.freePlaces,
+                              accepted.spec.freePlaces,
+                            ],
+                            [
+                              "Paid ticket",
+                              money(origin.spec.priceCents),
+                              money(accepted.spec.priceCents),
+                            ],
+                            [
+                              "Planned cost",
+                              money(origin.spec.expenseCents),
+                              money(accepted.spec.expenseCents),
+                            ],
+                          ].map(([label, was, now]) => (
+                            <div key={label}>
+                              <dt>{label}</dt>
+                              <dd>
+                                {was === now ? (
+                                  <>{now} (unchanged)</>
+                                ) : (
+                                  <>
+                                    {was} to <b>{now}</b>
+                                  </>
+                                )}
+                              </dd>
+                            </div>
+                          ))}
+                      </dl>
                     </div>
                     {booking && (
                       <div>
-                        <strong>What the app preserved</strong>
+                        <strong>Earlier booking kept</strong>
                         <p>
-                          {booking.name}’s earlier free booking is still{" "}
-                          {booking.status} at its original{" "}
-                          {money(booking.quotedPriceCents)} price.
+                          {booking.name}’s free place is still {booking.status}{" "}
+                          at {money(booking.quotedPriceCents)}.
                         </p>
+                        <button
+                          type="button"
+                          className="tour-inline"
+                          onClick={() => showApp("records", booking.id)}
+                        >
+                          View {booking.name}’s booking
+                        </button>
                       </div>
                     )}
                   </div>
                   <p className="tour-takeaway">
-                    A workshop is one example. In a shared AI-assisted app, the
-                    same question comes up every time people make changes: do
-                    their requests still honor what the team agreed?
+                    When teammates use AI to edit one app, each request captures
+                    part of what they want. Here, IntentForge checked both
+                    requests against their earlier agreement. You chose the
+                    tradeoff and approved the change.
                   </p>
-                  <Workshop
-                    room={room}
-                    review={null}
-                    busy={blocked}
-                    showAccepted={() => {}}
-                    register={(payload) => post("register", payload)}
-                    full={false}
-                  />
+                  <div
+                    className="tour-live-app"
+                    ref={liveApp}
+                    tabIndex={-1}
+                    role="region"
+                    aria-label={
+                      appView === "form"
+                        ? "Updated registration form"
+                        : "Saved bookings"
+                    }
+                  >
+                    <Workshop
+                      room={room}
+                      review={null}
+                      recordsKey={jump?.sequence}
+                      view={appView}
+                      onViewChange={setAppView}
+                      busy={blocked}
+                      showAccepted={() => {}}
+                      register={(payload) => post("register", payload)}
+                      full={false}
+                    />
+                  </div>
                   <footer className="tour-actions">
                     <a className="tour-primary" href={workspaceHref}>
-                      Continue in this workspace <Icon name="arrow" />
+                      Open the full workspace <Icon name="arrow" />
                     </a>
                     <button
                       className="tour-secondary"
                       disabled={working}
                       onClick={() => void run(() => boot(true))}
                     >
-                      Try another resolution in a new room
+                      Start a fresh example
                     </button>
                   </footer>
                 </div>

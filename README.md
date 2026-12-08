@@ -8,15 +8,17 @@ IntentForge lets the team see that conflict before either change goes live. It s
 
 ## A decision you can try
 
-A workshop team agreed that ticket sales should cover costs if every place fills. Maya wants more free places. Leo has a higher venue bill. Each request leaves **$50 to spare** on its own. Together they leave the workshop **$50 short**.
+A workshop team agreed that ticket sales should cover costs if every place fills. The original plan has 40 places, eight free, and $25 paid tickets. Selling all 32 paid tickets would bring in $800 against $650 in costs, leaving **$150 to spare**.
 
-You play the organizer. Compare the two requests, choose whether to change the ticket price, costs, or number of free places, then approve your choice. You can use the revised registration app and inspect its records. Maya and Leo’s requests are curated examples. The walkthrough uses the real room, checker, and approval process.
+Maya wants 12 free places. Leo expects costs to rise to $750. Each request alone leaves **$50 to spare**. Together they leave the workshop **$50 short**. Each figure is an estimate if every place fills.
 
-![The guided comparison shows both requests side by side and explains why they leave a $50 shortfall when combined.](docs/design/review/first-use/compare-1280.png)
+You play the organizer. Choose whether to change the ticket price, costs, or number of free places, then approve your choice. Try the updated registration form and check that Jo Park’s earlier free booking keeps its original price. The two requests are prepared examples. The walkthrough saves your decision in a working workshop room.
+
+![Workshop budget comparison showing $150 to spare originally, $50 to spare with either request alone, and a $50 shortfall with both.](docs/design/review/comprehension/compare-1280.png)
 
 ## Explore on your own
 
-- **Work with another person.** Open the full workspace and use **Share room** to invite an editor. Submit your own proposals, discuss them, and review them together. [Open the workspace](https://intentforge.danielb292749.workers.dev/workspace)
+- **Work with another person.** Open the full workspace and use **Share** to invite an editor. Submit your own proposals, discuss them, and review them together. [Open the workspace](https://intentforge.danielb292749.workers.dev/workspace)
 - **Change the numbers.** Try a $27 ticket with four places already booked at $25. The original quotes still count, so a projected $6 surplus becomes a $2 shortfall. [Try the calculator](https://intentforge.danielb292749.workers.dev/guided.html)
 - **Watch the earlier workspace.** The captioned 93-second recording shows the full review and registration workflow in v1.1.2. [Watch the earlier recording](https://intentforge.danielb292749.workers.dev/demo.html#recording)
 
@@ -46,7 +48,7 @@ npm run build
 npm start
 ```
 
-[Tests and setup](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Engineering and research notes](docs/ENGINEERING_NOTES.md) · [Earlier research and related work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Requirements and test coverage](docs/TRACEABILITY.md)
+[Tests and setup](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Engineering and research notes](docs/ENGINEERING_NOTES.md) · [Earlier research and related work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Requirements and test coverage](docs/TRACEABILITY.md) · [First-visit audit and screenshots](docs/design/review/comprehension/)
 
 ## Contributions and license
 

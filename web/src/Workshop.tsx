@@ -10,7 +10,11 @@ import { pendingRegistration } from "./room";
 import { money, plan, questionChanges } from "./types";
 import "./workshop-review.css";
 import { Icon, Notice, Status } from "./ui";
+type WorkshopView = "form" | "records";
 type Props = {
+  view?: WorkshopView;
+  onViewChange?: (view: WorkshopView) => void;
+  recordsKey?: number;
   room: Room;
   review: Review | null;
   selectedTargets?: readonly string[];
@@ -185,7 +189,7 @@ function Records({
           <p>
             {records.length
               ? "Choose another status to see attendees."
-              : "Each registration keeps the attendee’s ticket price and form answers."}
+              : "Submitted bookings will appear here with their original ticket prices and answers."}
           </p>
           {records.length ? (
             <button className="link" onClick={() => setFilter("all")}>
@@ -202,7 +206,7 @@ function Records({
       ) : (
         <ul className="record-list">
           {shown.toReversed().map((r) => (
-            <li key={r.id}>
+            <li key={r.id} id={"booking-" + r.id} tabIndex={-1}>
               <div className="registration-entry">
                 <div>
                   <strong className="attendee-name">{r.name}</strong>
@@ -216,7 +220,7 @@ function Records({
                 </Status>
                 <div className="record-quote">
                   <strong>{money(r.quotedPriceCents)}</strong>
-                  <span className="record-detail">Original quote</span>
+                  <span className="record-detail">Price at registration</span>
                 </div>
               </div>
               {visibleFields(r).map((f) => (
@@ -244,6 +248,9 @@ function Records({
   );
 }
 export function Workshop({
+  view,
+  onViewChange,
+  recordsKey,
   room,
   review,
   selectedTargets = [],
@@ -255,12 +262,17 @@ export function Workshop({
   toggleFull,
 }: Props) {
   const original = pendingRegistration(room.roomId)?.payload;
-  const [tab, setTab] = useState("form"),
+  const [localTab, setLocalTab] = useState<WorkshopView>("form"),
     [name, setName] = useState(original?.name ?? ""),
     [tier, setTier] = useState<"paid" | "free">(original?.ticketTier ?? "paid"),
     [answers, setAnswers] = useState<Record<string, string>>(
       original?.answers ?? {},
     );
+  const tab = view ?? localTab;
+  const setTab = (next: WorkshopView) => {
+    if (view === undefined) setLocalTab(next);
+    onViewChange?.(next);
+  };
   const [sent, setSent] = useState(""),
     [fail, setFail] = useState(""),
     [terms, setTerms] = useState<number | null>(original?.head ?? null),
@@ -345,7 +357,7 @@ export function Workshop({
         </span>
         <div>
           <Status tone={review ? "warn" : "good"}>
-            {review ? "Unapplied preview" : "Accepted app"}
+            {review ? "Preview only" : "Current app"}
           </Status>
           {toggleFull && (
             <button
@@ -391,16 +403,17 @@ export function Workshop({
             <span>
               <Icon name="eye" />
               {tab === "records"
-                ? "Records from the accepted app"
-                : "Form preview · submissions disabled"}
+                ? "These bookings are from the current app."
+                : "These changes are proposed. To register, return to the current app."}
             </span>
             <button className="link" onClick={showAccepted}>
-              Back to accepted app
+              Back to current app
             </button>
           </div>
         )}
         {tab === "records" ? (
           <Records
+            key={recordsKey}
             records={room.registrations}
             fields={room.spec.fields}
             revisions={room.revisions}
@@ -616,7 +629,7 @@ export function Workshop({
           <span>
             <Icon name="branch" />
             {review
-              ? "Preview based on revision " + review.result.baseHead
+              ? "Preview of changes to version " + review.result.baseHead
               : "Revision " + room.head}
           </span>
           <button className="link" onClick={() => lineage("priceCents")}>

@@ -61,6 +61,11 @@ try {
     });
     const page = await context.newPage();
     const count = downloads;
+    const allowDownload = Promise.withResolvers();
+    await page.route("**/*.mp4", async (route) => {
+      await allowDownload.promise;
+      await route.continue();
+    });
     await page.goto(url);
     page.setDefaultTimeout(8000);
     const primary = page.getByRole("link", {
@@ -81,12 +86,17 @@ try {
     );
     await summary.focus();
     await page.keyboard.press("Enter");
+    await page
+      .getByRole("status")
+      .filter({ hasText: "Loading the recording" })
+      .waitFor();
+    allowDownload.resolve();
     await page.waitForFunction(
       () => document.querySelector("video").duration === 93,
     );
-    assert.match(
+    assert.equal(
       await page.getByRole("status").innerText(),
-      /Recorded in v1\.1\.2/,
+      "English captions available",
     );
     const video = page.locator("video");
     await video.focus();
@@ -136,10 +146,10 @@ try {
       "Reopening the recording reuses the loaded film",
     );
     const bookings = page.getByRole("link", {
-      name: "Test the earlier bookings",
+      name: "Calculate the effect of earlier $25 bookings",
     });
     const experiment = page.getByRole("link", {
-      name: "Read the engineering experiment",
+      name: "Read the engineering experiment results",
     });
     await bookings.focus();
     await page.keyboard.press("Tab");
@@ -153,21 +163,26 @@ try {
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Enter");
     await page.getByLabel("Preview a replacement price").check();
-    await page.getByLabel("Paid places already quoted at $25").fill("4");
-    assert.equal(await page.locator(".verdict strong").innerText(), "−$2");
+    await page.getByLabel("Paid places already booked at $25").fill("4");
+    assert.equal(await page.locator(".verdict strong").innerText(), "$2 short");
     await context.close();
   }
   failVideo = true;
-  const page = await browser.newPage();
-  await page.goto(url + "#recording");
-  await page
-    .getByRole("status")
-    .filter({ hasText: "could not play" })
-    .waitFor();
-  assert.equal(
-    await page.getByRole("link", { name: "Download MP4" }).getAttribute("href"),
-    `${repository}/releases/download/${tag}/IntentForge-workshop-${tag}.mp4`,
-  );
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    await page.goto(url + "#recording");
+    await page
+      .getByRole("status")
+      .filter({ hasText: "Playback is unavailable here. Use Download MP4" })
+      .waitFor();
+    const download = page.getByRole("link", { name: "Download MP4" });
+    assert.ok(await download.isVisible());
+    assert.equal(
+      await download.getAttribute("href"),
+      `${repository}/releases/download/${tag}/IntentForge-workshop-${tag}.mp4`,
+    );
+    await page.close();
+  }
   console.log(
     "Tour entry, deferred playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",
   );

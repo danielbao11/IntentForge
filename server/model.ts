@@ -408,7 +408,7 @@ export function seed(
     actor: { ...owner },
   });
   emit(store, s, "room.created", { revision: s.revisions[0] });
-  save(store, s);
+  return s;
 }
 export const dataSummary = (s: State) =>
   summarize(s.registrations, s.dataVersion);

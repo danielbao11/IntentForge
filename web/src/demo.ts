@@ -8,7 +8,7 @@ const asset = new URL(
 let requested = false;
 
 async function prepareWalkthrough() {
-  status.textContent = "Loading the earlier recording…";
+  status.textContent = "Loading the recording…";
   player.poster = new URL(
     "../../docs/design/review/workflows/witness-1440x900.png",
     import.meta.url,
@@ -25,7 +25,8 @@ async function prepareWalkthrough() {
 }
 
 function showPlaybackError() {
-  status.textContent = "The recording could not play. Use Download MP4.";
+  status.textContent =
+    "Playback is unavailable here. Use Download MP4 to watch the recording.";
 }
 function updateRecording() {
   if (!recording.open) {
@@ -40,7 +41,7 @@ function openLinkedRecording() {
   if (location.hash === "#recording") recording.open = true;
 }
 player.addEventListener("loadedmetadata", () => {
-  status.textContent = "1 min 33 sec · Captioned · Recorded in v1.1.2";
+  status.textContent = "English captions available";
 });
 player.addEventListener("error", showPlaybackError);
 recording.addEventListener("toggle", updateRecording);

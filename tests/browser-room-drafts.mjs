@@ -71,7 +71,9 @@ export async function draftRaces(
     await earlierCost.getByText("Source changed", { exact: true }).isVisible(),
   );
   if (capture) await capture(draftingEditor, "proposal-conflict");
-  await drafting.getByRole("button", { name: "Use reviewed context" }).click();
+  await drafting
+    .getByRole("button", { name: "Use this updated information" })
+    .click();
   await drafting
     .getByRole("button", { name: "Propose change", exact: true })
     .click();

@@ -42,7 +42,8 @@ try {
             await document.fonts.ready;
             if (!keepPosition) window.scrollTo(0, 0);
           },
-          view === "decision" && width === 390,
+          (view === "decision" && width === 390) ||
+            ["booking", "registered"].includes(view),
         );
         if (!(await page.evaluate(() => !!window.axe)))
           await page.addScriptTag({ url: audits });
@@ -69,7 +70,27 @@ try {
             incomplete: format(incomplete),
           };
         });
-        views.push({ view, width, height, ...result });
+        const actionNames = {
+          introduction: "Try the interactive demo",
+          requests: "Compare their requests",
+          compare: "See ways to cover the shortfall",
+          applied: "Try the updated form",
+        };
+        const label = actionNames[view];
+        const box =
+          label &&
+          (await page
+            .getByRole(view === "introduction" ? "link" : "button", {
+              name: label,
+              exact: true,
+            })
+            .boundingBox());
+        const nextAction = box && {
+          label,
+          top: Math.round(box.y),
+          bottom: Math.round(box.y + box.height),
+        };
+        views.push({ view, width, height, ...result, nextAction });
         console.log(
           view,
           width,
@@ -95,7 +116,10 @@ try {
       await compare.click();
       await page.locator(".tour-combined").waitFor();
       await capture("compare");
-      await page.getByRole("button", { name: "Explore the tradeoffs" }).click();
+      await page
+        .getByRole("button", { name: "See ways to cover the shortfall" })
+        .click();
+      await capture("options");
       await page
         .getByRole("button", { name: /Raise the ticket to \$27/ })
         .click();
@@ -110,6 +134,25 @@ try {
         .click();
       await page.getByLabel("Attendee name").waitFor();
       await capture("applied");
+      await page
+        .getByRole("button", { name: "View Jo Park’s booking" })
+        .click();
+      const jo = page.locator(".record-list li").filter({ hasText: "Jo Park" });
+      await jo.waitFor();
+      assert.match(await jo.innerText(), /\$0/);
+      await capture("booking");
+      await page.getByRole("button", { name: "Try the updated form" }).click();
+      await page.getByLabel("Attendee name").fill("River Gray");
+      await page.getByRole("button", { name: "Reserve place" }).click();
+      await page.getByText(/Registered · River Gray/).waitFor();
+      await page.getByRole("button", { name: /Records 2/ }).click();
+      const river = page
+        .locator(".record-list li")
+        .filter({ hasText: "River Gray" });
+      await river.scrollIntoViewIfNeeded();
+      assert.match(await river.innerText(), /\$27/);
+      assert.match(await jo.innerText(), /\$0/);
+      await capture("registered");
     } finally {
       await ctx.close();
     }
@@ -121,7 +164,7 @@ try {
   );
   await browser.close();
 }
-assert.equal(views.length, 20);
+assert.equal(views.length, 32);
 for (const entry of views) {
   assert.equal(
     entry.pageWidth,

@@ -110,7 +110,7 @@ try {
     await tab.getByRole("button", { name: /Set ticket to \$27/ }).waitFor();
     assert.match(
       await tab.locator(".proof-total:visible").innerText(),
-      /\$50\s*gap/,
+      /\$50\s*short/,
     );
   }
   async function approvePrice(tab) {
@@ -120,10 +120,10 @@ try {
       .fill("Keep twelve free seats and cover the revised venue cost.");
     await click(tab, "Review updated terms");
     await click(tab, "Approve these terms");
-    await button(tab, "Accept revision").waitFor();
+    await button(tab, "Apply these changes").waitFor();
     assert.match(
       await tab.locator(".proof-total:visible").innerText(),
-      /\$6\s*surplus/,
+      /\$6\s*to spare/,
     );
   }
   async function register(tab, name, experience) {
@@ -174,14 +174,14 @@ try {
   await owner.getByLabel("Reason for the decision").waitFor();
   assert.match(
     await owner.locator(".proof-total:visible").innerText(),
-    /\$0\s*balance/,
+    /Break even/,
   );
   for (const author of ["Maya", "Leo"]) {
     assert.match(
       await owner
         .getByRole("button", { name: new RegExp(author + " alone") })
         .innerText(),
-      /\+\$50/,
+      /\$50 to spare/,
     );
   }
   ok(
@@ -191,12 +191,12 @@ try {
   await approvePrice(owner);
   for (let i = 1; i <= 4; i++) await register(editor, "Sample " + i);
   await owner
-    .getByText("Evidence has changed", { exact: true })
+    .getByText("The workshop changed during review", { exact: true })
     .waitFor({ timeout: 12000 });
-  assert.equal(await button(owner, "Accept revision").count(), 0);
-  await click(owner, "Recheck candidate");
+  assert.equal(await button(owner, "Apply these changes").count(), 0);
+  await click(owner, "Check again");
   await owner.waitForFunction(() =>
-    document.querySelector(".proof-total")?.textContent.includes("$2gap"),
+    document.querySelector(".proof-total")?.textContent.includes("$2 short"),
   );
   ok(
     "Four earlier quotes invalidate an approved $27 candidate and recheck gives a $2 gap",
@@ -205,7 +205,7 @@ try {
   await room(fresh);
   await compare(fresh);
   await approvePrice(fresh);
-  await click(fresh, "Accept revision");
+  await click(fresh, "Apply these changes");
   await fresh.getByText("Revision 2 accepted.", { exact: false }).waitFor();
   const dialog = fresh.getByRole("dialog");
   await click(fresh, "Cover costs at capacity");
@@ -230,9 +230,9 @@ try {
   await click(fresh, "Preview this request");
   await fresh.getByLabel(/Experience level/).waitFor();
   await click(fresh, "Experience level Added to form");
-  await dialog.getByText("Lineage for Experience level").waitFor();
+  await dialog.getByText("Change history for Experience level").waitFor();
   await dialog
-    .getByText("This question has no accepted revision yet.")
+    .getByText("This question has not been added to the app yet.")
     .waitFor();
   await dialog
     .getByRole("button", { name: /Organizer · .*experience/i })
@@ -240,7 +240,7 @@ try {
   await dialog.getByRole("button", { name: /Workshop brief/ }).click();
   await dialog.getByText("Workshop brief", { exact: true }).first().waitFor();
   await fresh.keyboard.press("Escape");
-  await click(fresh, "Accept revision");
+  await click(fresh, "Apply these changes");
   await fresh.getByText("Revision 3 accepted.", { exact: false }).waitFor();
   await click(fresh, "History for Experience level");
   await dialog.getByRole("heading", { name: "Added to form" }).waitFor();
@@ -265,7 +265,7 @@ try {
   ok(
     "Decision supersession, field addition and registration preserve historical and new records after reload",
   );
-  for (const name of ["Cover costs at capacity", "Read source"]) {
+  for (const name of ["Cover costs at capacity", "Read agreement"]) {
     await click(fresh, name);
     assert.equal(await dialog.locator("blockquote").innerText(), originalBrief);
     assert.ok(await button(fresh, "View current source (v2)").isVisible());
@@ -465,25 +465,41 @@ try {
   await proof.route("**/api/**", (route) => route.abort());
   await proof.goto(base + "/guided.html");
   const verdict = proof.locator(".verdict strong");
-  assert.equal(await verdict.innerText(), "−$50");
+  assert.equal(await verdict.innerText(), "$50 short");
   await proof.getByLabel("Preview a replacement price").check();
-  assert.equal(await verdict.innerText(), "+$6");
+  assert.equal(await verdict.innerText(), "$6 to spare");
   const replacementPrice = proof.getByLabel(
     "Organizer · Future paid ticket ($)",
   );
   await replacementPrice.fill("");
-  await proof.getByRole("alert").waitFor();
+  assert.match(
+    await proof.getByRole("alert").innerText(),
+    /Enter a ticket price/,
+  );
+  assert.equal(await replacementPrice.getAttribute("aria-invalid"), "true");
   await proof.getByLabel("Combine both requests").check();
-  assert.equal(await verdict.textContent({ timeout: 2000 }), "−$50");
+  assert.equal(await verdict.textContent({ timeout: 2000 }), "$50 short");
+  assert.equal(await proof.getByRole("alert").count(), 0);
+  const freePlaces = proof.getByLabel(/Requested free places/);
+  await freePlaces.fill("");
+  assert.match(
+    await proof.getByRole("alert").innerText(),
+    /free places from 0 to 40/,
+  );
+  assert.equal(
+    await freePlaces.getAttribute("aria-describedby"),
+    "calculation-error",
+  );
+  await freePlaces.fill("12");
   await proof.getByLabel("Preview a replacement price").check();
   assert.equal(await replacementPrice.inputValue(), "");
   await replacementPrice.fill("27");
-  await proof.getByLabel("Paid places already quoted at $25").fill("4");
-  assert.equal(await verdict.innerText(), "−$2");
+  await proof.getByLabel("Paid places already booked at $25").fill("4");
+  assert.equal(await verdict.innerText(), "$2 short");
   await proof.getByLabel("Organizer · Future paid ticket ($)").fill("28");
-  assert.equal(await verdict.innerText(), "+$22");
+  assert.equal(await verdict.innerText(), "$22 to spare");
   const downloaded = proof.waitForEvent("download");
-  await click(proof, "Export replayable witness");
+  await click(proof, "Download calculation (JSON)");
   const download = await downloaded;
   assert.equal(download.suggestedFilename(), "workshop-counterexample.json");
   const exported = JSON.parse(await readFile(await download.path(), "utf8"));
@@ -492,6 +508,17 @@ try {
   assert.deepEqual(
     exported.expected.sourceVersions,
     exported.input.sourceVersions,
+  );
+  await proof.setViewportSize({ width: 390, height: 844 });
+  await proof.getByRole("link", { name: "See estimated result" }).click();
+  assert.equal(
+    await proof.evaluate(() => document.activeElement?.id),
+    "witness",
+  );
+  await proof.getByRole("link", { name: "Back to the requests" }).click();
+  assert.equal(
+    await proof.evaluate(() => document.activeElement?.id),
+    "inputs",
   );
   ok(
     "Static guided route recomputes custom inputs and exports a portable witness without the API",

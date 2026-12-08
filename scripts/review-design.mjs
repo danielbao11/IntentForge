@@ -101,7 +101,8 @@ try {
               ...document.querySelectorAll(".proof-total"),
             ].some(
               (el) =>
-                el.getClientRects().length && /\$50\s*gap/.test(el.textContent),
+                el.getClientRects().length &&
+                /\$50\s*short/.test(el.textContent),
             );
             if (visibleGap)
               requestAnimationFrame(() => {
@@ -130,7 +131,7 @@ try {
     });
     await capture("witness");
     if (width === 1440) {
-      await button("Read source").click();
+      await button("Read agreement").click();
       await page.getByRole("dialog").waitFor();
       await capture("source");
       await page.keyboard.press("Escape");
@@ -141,7 +142,7 @@ try {
       await capture("decision");
       await button("Review updated terms").click();
       await button("Approve these terms").click();
-      await button("Accept revision").click();
+      await button("Apply these changes").click();
       await page.getByText(/Revision 2 accepted/).waitFor();
       await capture("accepted");
       await button("Propose change").click();
@@ -152,7 +153,7 @@ try {
       await button("Preview this request").click();
       await page.getByLabel(/Experience level/).waitFor();
       await capture("field");
-      await button("Accept revision").click();
+      await button("Apply these changes").click();
       await page.getByText(/Revision 3 accepted/).waitFor();
       await page.getByLabel("Attendee name").fill("River Ellis");
       await page.getByLabel(/Experience level/).selectOption("Advanced");

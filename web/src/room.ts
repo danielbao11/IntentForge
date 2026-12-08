@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { RegistrationInput, Room, Session } from "./types";
+import {
+  canPreview,
+  type RegistrationInput,
+  type Room,
+  type Session,
+} from "./types";
 import { digest } from "../../packages/semantic-engine/index.ts";
 const workspaceKeys = {
   session: "intentforge.active-room.v1",
@@ -11,7 +16,12 @@ const tourKeys = {
   bootstrap: "intentforge.tour.bootstrap.v1",
   pending: "intentforge.tour.pending.v1.",
 };
-type Bootstrap = { code: string; key: string; started: number };
+type Bootstrap = {
+  code: string;
+  key: string;
+  started: number;
+  template?: "guided";
+};
 function readBootstrap(key: string): Bootstrap | null {
   try {
     return JSON.parse(sessionStorage.getItem(key) || "null");
@@ -19,13 +29,18 @@ function readBootstrap(key: string): Bootstrap | null {
     return null;
   }
 }
-function newBootstrap(code: string): Bootstrap {
+function newBootstrap(code: string, guided: boolean): Bootstrap {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   const key = btoa(String.fromCharCode(...bytes))
     .replaceAll("+", "-")
     .replaceAll("/", "_")
     .replace(/=+$/, "");
-  return { code, key, started: Date.now() };
+  return {
+    code,
+    key,
+    started: Date.now(),
+    ...(guided && !code ? { template: "guided" as const } : {}),
+  };
 }
 const registrationSlot = (roomId: string, prefix: string) =>
   prefix + "registration." + roomId;
@@ -166,7 +181,70 @@ async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
   }
   return body as T;
 }
-export function useRoom(scope: "workspace" | "tour" = "workspace") {
+// Older tours first booked Jo on Compare. Finish that setup before showing the
+// original requests, keeping the same room and any original registration receipt.
+async function prepareEarlierTour(
+  current: Session,
+  room: Room,
+  pending?: RegistrationAttempt | null,
+) {
+  const booking = room.registrations.find(
+    (r) =>
+      r.name === "Jo Park" &&
+      r.ticketTier === "free" &&
+      r.creationRevision === 1,
+  );
+  if (room.actor.role !== "owner" || (booking && !pending)) return false;
+  const payload: RegistrationInput = {
+    name: "Jo Park",
+    ticketTier: "free",
+    quotedPriceCents: 0,
+    head: 1,
+    answers: {},
+  };
+  const slot = await commandSlot(
+    current,
+    "register",
+    payload,
+    tourKeys.pending,
+  );
+  if (pending && pending.slot !== slot) return false;
+  if (!booking) {
+    const proposals = room.proposals.filter(
+      (p) => p.id === "maya-access" || p.id === "leo-cost",
+    );
+    if (
+      room.head !== 1 ||
+      proposals.length !== 2 ||
+      !proposals.every((p) => canPreview(p, room))
+    )
+      return false;
+    // Old tabs may already have sent this payload. Otherwise all resumed
+    // copies of this owner session use the same scoped key for the example.
+    const key =
+      pending?.key || sessionStorage.getItem(slot) || "guided-booking-v1";
+    await api("/api/rooms/" + current.roomId + "/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + current.token,
+        "Idempotency-Key": key,
+      },
+      body: JSON.stringify(payload),
+    });
+  }
+  if (
+    pending &&
+    pendingRegistration(room.roomId, tourKeys.pending)?.key === pending.key
+  )
+    sessionStorage.removeItem(registrationSlot(room.roomId, tourKeys.pending));
+  sessionStorage.removeItem(slot);
+  return !booking;
+}
+export function useRoom(
+  scope: "workspace" | "tour" = "workspace",
+  guided = false,
+) {
   const keys = scope === "tour" ? tourKeys : workspaceKeys;
   const [room, setRoom] = useState<Room | null>(null),
     [issue, setIssue] = useState<RoomError | null>(null);
@@ -194,20 +272,30 @@ export function useRoom(scope: "workspace" | "tour" = "workspace") {
     [keys],
   );
   const read = useCallback(
-    async (current: Session) => {
-      const data = await api<Room>(
-        "/api/rooms/" + encodeURIComponent(current.roomId) + "/state",
-        { headers: { Authorization: "Bearer " + current.token } },
-      ).catch((e: RoomError) => {
-        endSession(current, e);
-        throw e;
-      });
+    async (current: Session, prepareTour = false) => {
+      const snapshot = () =>
+        api<Room>(
+          "/api/rooms/" + encodeURIComponent(current.roomId) + "/state",
+          { headers: { Authorization: "Bearer " + current.token } },
+        ).catch((e: RoomError) => {
+          endSession(current, e);
+          throw e;
+        });
+      let data = await snapshot();
       if (current !== sessionRef.current) return;
-      const legacy = await legacyRegistrationAttempt(
-        current,
-        data,
-        keys.pending,
-      );
+      let legacy = await legacyRegistrationAttempt(current, data, keys.pending);
+      if (current !== sessionRef.current) return;
+      if (
+        prepareTour &&
+        (await prepareEarlierTour(
+          current,
+          data,
+          pendingRegistration(current.roomId, keys.pending) ?? legacy,
+        ))
+      ) {
+        data = await snapshot();
+        legacy = undefined;
+      }
       if (current !== sessionRef.current) return;
       if (data.seq >= seq.current) {
         if (
@@ -249,7 +337,9 @@ export function useRoom(scope: "workspace" | "tour" = "workspace") {
               410,
             );
           const attempt =
-            !expired && previous?.code === code ? previous : newBootstrap(code);
+            !expired && previous?.code === code
+              ? previous
+              : newBootstrap(code, guided);
           // Save before the first byte leaves this tab. Neither the secret nor the
           // invite is put in a query string, a server receipt or a public snapshot.
           sessionStorage.setItem(keys.bootstrap, JSON.stringify(attempt));
@@ -264,7 +354,7 @@ export function useRoom(scope: "workspace" | "tour" = "workspace") {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              ...(code ? { code } : {}),
+              ...(code ? { code } : { template: attempt.template }),
               bootstrapKey: attempt.key,
             }),
           });
@@ -277,12 +367,12 @@ export function useRoom(scope: "workspace" | "tour" = "workspace") {
         sessionRef.current = next;
         seq.current = -1;
         setSession(next);
-        await read(next);
+        await read(next, guided);
       } catch (e) {
         if (g === generation.current) setIssue(e as RoomError);
       }
     },
-    [read, keys],
+    [read, keys, guided],
   );
   useEffect(() => {
     void boot();

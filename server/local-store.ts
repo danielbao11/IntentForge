@@ -51,7 +51,7 @@ export function createLocalStore(path = ":memory:") {
     db.exec(
       "PRAGMA busy_timeout=" + busyTimeoutMs + "; PRAGMA synchronous=FULL",
     );
-    initialize(store);
+    store.transaction(() => initialize(store));
     return store;
   } catch (error) {
     db.close();

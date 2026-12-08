@@ -6,6 +6,7 @@
 - [x] Exercise all three resolutions through the real room, preserve the earlier record, and use the revised form.
 - [x] Exercise a review invalidated by four older quotes and recovery after an interrupted registration or application response.
 - [x] Inspect the opening and four stages across four viewport sizes. [Evidence and reproduction](design/review/first-use/README.md)
+- [x] Run the revised signed-out path, include all four forecasts, verify read-only comparison and check direct access to old and new bookings. [Comprehension audit](design/review/comprehension/)
 - [ ] Measure time to comprehension with unfamiliar human readers. The ten-second target remains unmeasured.
 
 The previous recording is available on demand. A new final recording is deferred.

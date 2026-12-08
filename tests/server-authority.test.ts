@@ -4,9 +4,14 @@ import { randomBytes } from "node:crypto";
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { createApp, type Options } from "../server/http.ts";
+import {
+  admitRoom,
+  createApp,
+  createRoom,
+  type Options,
+} from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
-import { reserveAttempt } from "../server/store.ts";
+import { hash, initialize, reserveAttempt } from "../server/store.ts";
 import {
   frozenAllowanceDay,
   reserveFrozenAttempt,
@@ -178,6 +183,132 @@ test("bootstrap retries recover one admitted room and its original active sessio
   assert.equal(
     (await t.api("/api/rooms", { bootstrapKey: "short" })).status,
     422,
+  );
+});
+
+test("guided bootstrap atomically books one original free place and binds the admission to its template", async () => {
+  const t = await setup();
+  const bootstrapKey = randomBytes(32).toString("base64url");
+  assert.deepEqual((await t.call("state")).body.registrations, []);
+  assert.equal(
+    (await t.api("/api/rooms", { bootstrapKey, template: "unknown" })).status,
+    422,
+  );
+  const create = () =>
+    t.api("/api/rooms", { bootstrapKey, template: "guided" });
+  const [first, parallel] = await Promise.all([create(), create()]);
+  assert.equal(first.status, 201);
+  assert.deepEqual(parallel, first);
+  const owner = first.body as Session;
+  const original = (await t.call("state", undefined, owner)).body;
+  assert.equal(original.registrations.length, 1);
+  const [jo] = original.registrations;
+  assert.deepEqual(
+    [
+      jo.name,
+      jo.ticketTier,
+      jo.status,
+      jo.creationRevision,
+      jo.quotedPriceCents,
+      original.dataVersion,
+    ],
+    ["Jo Park", "free", "confirmed", 1, 0, 1],
+  );
+  assert.deepEqual(
+    (await t.call("events?after=0", undefined, owner)).body.events.map(
+      (e: { type: string }) => e.type,
+    ),
+    ["room.created", "registration.created"],
+  );
+  assert.equal(
+    (await t.api("/api/rooms", { bootstrapKey })).body.error.code,
+    "key_reused",
+  );
+  assert.deepEqual(await create(), first);
+  const ordinaryKey = randomBytes(32).toString("base64url");
+  assert.equal(
+    (await t.api("/api/rooms", { bootstrapKey: ordinaryKey })).status,
+    201,
+  );
+  assert.equal(
+    (
+      await t.api("/api/rooms", {
+        bootstrapKey: ordinaryKey,
+        template: "guided",
+      })
+    ).status,
+    409,
+  );
+  const replay = await t.call(
+    "register",
+    {
+      name: jo.name,
+      ticketTier: "free",
+      head: 1,
+      quotedPriceCents: 0,
+      answers: {},
+    },
+    owner,
+    jo.requestKey,
+  );
+  assert.deepEqual(replay.body.registration, jo);
+  assert.deepEqual((await t.call("state", undefined, owner)).body, original);
+});
+
+test("old admissions migrate as ordinary rooms and a failed guided booking retries the same reservation", async () => {
+  const t = await setup();
+  t.store.rows("ALTER TABLE admissions DROP COLUMN template");
+  const ordinaryKey = randomBytes(32).toString("base64url");
+  // Reproduce the original grant and owner token with the previous admission schema.
+  const ordinaryId = crypto.randomUUID();
+  const expires = Date.now() + 86_400_000;
+  t.store.rows(
+    "INSERT INTO admissions(key_hash,room,expires) VALUES(?,?,?)",
+    hash(ordinaryKey),
+    ordinaryId,
+    expires,
+  );
+  const ordinary = createRoom(t.store, ordinaryId, expires, ordinaryKey);
+  t.store.transaction(() => initialize(t.store));
+  assert.deepEqual(
+    (await t.api("/api/rooms", { bootstrapKey: ordinaryKey })).body,
+    ordinary,
+  );
+  assert.equal(
+    (
+      await t.api("/api/rooms", {
+        bootstrapKey: ordinaryKey,
+        template: "guided",
+      })
+    ).status,
+    409,
+  );
+
+  const bootstrapKey = randomBytes(32).toString("base64url");
+  const guided = { bootstrapKey, template: "guided" };
+  const reservation = admitRoom(t.store, "loopback", bootstrapKey, "guided");
+  t.store.rows(
+    "CREATE TRIGGER interrupt_booking BEFORE INSERT ON events WHEN NEW.event LIKE '%registration.created%' BEGIN SELECT RAISE(ABORT,'simulated interruption'); END",
+  );
+  assert.equal((await t.api("/api/rooms", guided)).status, 500);
+  assert.equal(
+    t.store.rows("SELECT room FROM rooms WHERE room=?", reservation.roomId)
+      .length,
+    0,
+  );
+  assert.equal(
+    t.store.rows("SELECT room FROM events WHERE room=?", reservation.roomId)
+      .length,
+    0,
+  );
+  t.store.rows("DROP TRIGGER interrupt_booking");
+  const retry = await t.api("/api/rooms", guided);
+  assert.equal(retry.status, 201);
+  assert.equal(retry.body.roomId, reservation.roomId);
+  assert.equal(
+    (await t.call("state", undefined, retry.body as Session)).body.registrations
+      .length,
+    1,
   );
 });
 

@@ -43,14 +43,25 @@ export async function firstUse({ page, base, ok }) {
         name: "Compare their requests",
       });
       await compare.waitFor();
-      assert.equal((await roomState(tab)).head, 1);
+      const initial = await roomState(tab);
+      assert.equal(initial.head, 1);
+      assert.equal(initial.registrations[0].name, "Jo Park");
+      assert.match(
+        await tab.locator(".tour-start-plan").innerText(),
+        /\$150 to spare/,
+      );
+      await tab.getByText(/Jo Park already has a free place/).waitFor();
       await compare.click();
       await tab.locator(".tour-combined").waitFor();
       assert.match(
         await tab.locator(".tour-combined").innerText(),
         /\$50 short/,
       );
-      const singles = await tab.locator(".tour-alone").allInnerTexts();
+      assert.match(
+        await tab.locator(".tour-original").innerText(),
+        /\$150 to spare/,
+      );
+      const singles = await tab.locator(".tour-individual").allInnerTexts();
       assert.equal(singles.length, 2);
       for (const label of ["Maya", "Leo"])
         assert.ok(
@@ -59,6 +70,9 @@ export async function firstUse({ page, base, ok }) {
           ),
         );
       const before = await roomState(tab);
+      assert.deepEqual(before.registrations, initial.registrations);
+      assert.equal(before.dataVersion, initial.dataVersion);
+      assert.equal(before.head, initial.head);
       assert.equal(before.registrations.length, 1);
       assert.equal(before.registrations[0].creationRevision, 1);
       assert.equal(before.registrations[0].quotedPriceCents, 0);
@@ -67,11 +81,17 @@ export async function firstUse({ page, base, ok }) {
         await tab.locator(".tour-combined").waitFor();
         assert.equal((await roomState(tab)).roomId, before.roomId);
       }
-      await tab.getByRole("button", { name: "Explore the tradeoffs" }).click();
+      await tab
+        .getByRole("button", { name: "See ways to cover the shortfall" })
+        .click();
       const approve = tab.getByRole("button", {
         name: "Approve and update the app",
       });
-      assert.ok(await approve.isDisabled());
+      assert.equal(
+        await approve.count(),
+        0,
+        "Approval is only offered after the visitor chooses an option.",
+      );
       await tab
         .getByRole("button", {
           name: new RegExp(scenario.select.replace("$", "\\$")),
@@ -83,7 +103,7 @@ export async function firstUse({ page, base, ok }) {
           ?.textContent?.includes("These terms cover"),
       );
       if (index === 1) {
-        const panel = tab.getByRole("region", { name: "Reviewed terms" });
+        const panel = tab.getByRole("region", { name: "Option preview" });
         assert.ok(await panel.evaluate((el) => el === document.activeElement));
         const bounds = await panel.boundingBox();
         assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 844);
@@ -106,12 +126,45 @@ export async function firstUse({ page, base, ok }) {
       assert.ok(after.revisions.at(-1).proposalIds.includes("maya-access"));
       assert.ok(after.revisions.at(-1).proposalIds.includes("leo-cost"));
       if (index === 0) {
+        const openForm = tab.getByRole("button", {
+          name: "Try the updated form",
+        });
+        const openBooking = tab.getByRole("button", {
+          name: "View Jo Park’s booking",
+        });
+        const receipt = tab.locator(".tour-receipt");
+        assert.match(
+          await receipt.innerText(),
+          /\$6 to spare if all places fill/,
+        );
+        await openForm.click();
         await tab.getByLabel("Attendee name").fill("Fictional reviewer");
+        await openBooking.click();
+        const saved = tab
+          .locator(".record-list li")
+          .filter({ hasText: "Jo Park" });
+        await saved.waitFor();
+        assert.ok(await saved.evaluate((el) => el === document.activeElement));
+        await tab.getByLabel("Filter records").selectOption("waitlisted");
+        await tab.getByText("No matching records").waitFor();
+        await openBooking.click();
+        await saved.waitFor();
+        assert.ok(await saved.evaluate((el) => el === document.activeElement));
+        await openForm.click();
+        assert.equal(
+          await tab.getByLabel("Attendee name").inputValue(),
+          "Fictional reviewer",
+        );
         await tab.getByRole("button", { name: "Reserve place" }).click();
         await tab.getByText(/Registered · Fictional reviewer/).waitFor();
         await tab.reload();
+        await receipt.waitFor();
+        assert.match(
+          await receipt.innerText(),
+          /\$6 to spare if all places fill/,
+        );
         await tab
-          .getByRole("link", { name: "Continue in this workspace" })
+          .getByRole("link", { name: "Open the full workspace" })
           .click();
         await tab.getByRole("button", { name: /Records 2/ }).click();
         await tab.getByText("Fictional reviewer", { exact: true }).waitFor();
@@ -140,7 +193,9 @@ export async function firstUse({ page, base, ok }) {
   try {
     await tab.goto(base + "/tour");
     await tab.getByRole("button", { name: "Compare their requests" }).click();
-    await tab.getByRole("button", { name: "Explore the tradeoffs" }).click();
+    await tab
+      .getByRole("button", { name: "See ways to cover the shortfall" })
+      .click();
     await tab.getByRole("button", { name: /Raise the ticket to \$27/ }).click();
     // Four bookings arrive after preview but before approval reaches the server.
     await tab.route(
@@ -181,7 +236,9 @@ export async function firstUse({ page, base, ok }) {
     assert.match(recheck, /\$6 to spare/);
     assert.match(recheck, /\$748/);
     assert.match(recheck, /\$2 short/);
-    await tab.getByRole("button", { name: "Explore the tradeoffs" }).click();
+    await tab
+      .getByRole("button", { name: "See ways to cover the shortfall" })
+      .click();
     const next = tab.getByRole("button", { name: /Raise the ticket to \$28/ });
     await next.waitFor();
     const unchanged = await roomState(tab);

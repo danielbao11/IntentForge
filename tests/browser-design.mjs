@@ -21,14 +21,14 @@ export async function reviewFromRequest({ page, room, ok }) {
   await proof.getByText("Ready for review").waitFor();
   assert.match(
     await proof.locator(".proof-total").innerText(),
-    /\$50\s*surplus/,
+    /\$50\s*to spare/,
   );
   assert.match(await tab.locator(".allocation-values").innerText(), /\$750/);
   assert.equal(
     await tab.getByRole("button", { name: "Preview only" }).isDisabled(),
     true,
   );
-  await tab.getByRole("button", { name: "Back to accepted app" }).click();
+  await tab.getByRole("button", { name: "Back to current app" }).click();
   await tab.waitForFunction(() => document.activeElement?.id === "application");
   assert.doesNotMatch(
     await tab.locator(".allocation-values").innerText(),
@@ -56,13 +56,13 @@ export async function reviewFromPhone({ page, room, ok }) {
   await views.getByRole("button", { name: "Compare 2 changes" }).click();
   const proof = tab.locator(".proof-sheet:visible");
   await proof.getByText("Decision required").waitFor();
-  assert.match(await proof.locator(".proof-total").innerText(), /\$50\s*gap/);
+  assert.match(await proof.locator(".proof-total").innerText(), /\$50\s*short/);
   for (const person of ["Maya", "Leo"]) {
     assert.match(
       await proof
         .getByRole("button", { name: new RegExp(person + " alone") })
         .innerText(),
-      /\+\$50/,
+      /\$50 to spare/,
     );
   }
   await views.getByRole("button", { name: "Requests", exact: true }).click();

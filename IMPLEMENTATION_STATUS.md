@@ -1,5 +1,9 @@
 # Implementation status
 
+## First-visit comprehension audit
+
+Fresh desktop and phone walkthroughs exposed a missing original forecast and a comparison action that also created a booking. The revised guide introduces the team’s agreement and original $150 cushion first, keeps comparison read-only, and leads directly from approval to the changed app and preserved quote. [Scripted review, screenshots and limitations](docs/design/review/comprehension/)
+
 ## First visit and interactive decision
 
 The home page introduces the shared-decision problem before opening a room. The walkthrough uses two attributed example proposals, the room’s current calculations and normal approval endpoint. The full workspace continues the same accepted app, records and history. Earlier evidence remains pinned to its original release. [Guided walkthrough](https://intentforge.danielb292749.workers.dev/tour) · [First-use checks and screenshots](docs/design/review/first-use/README.md)

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   check,
+  caps,
   defaultSpec,
   initialRules,
   portable,
@@ -13,14 +14,7 @@ import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "./proof.css";
 
-const dollars = (c: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: c % 100 === 0 ? 0 : 2,
-  }).format(c / 100);
-const signed = (c: number) =>
-  (c < 0 ? "−" : c > 0 ? "+" : "") + dollars(Math.abs(c));
+import { money as dollars, projectedBalance } from "../src/types";
 function proposal(
   id: string,
   target: "freePlaces" | "expenseCents" | "priceCents",
@@ -42,6 +36,10 @@ function Proof() {
   const [notice, setNotice] = useState("");
   const count = Number(bookings);
   const spec = defaultSpec();
+  const paidLimit = Math.max(
+    0,
+    spec.capacity - Math.max(spec.freePlaces, Number(free)),
+  );
   const input: Input = {
     head: 1,
     spec,
@@ -71,17 +69,41 @@ function Proof() {
   }
   let result: ReturnType<typeof check> | undefined;
   let error = "";
+  let invalidField = "";
+  const unsignedMoney = /^\d+(\.\d{1,2})?$/;
+  if (!/^\d+$/.test(free) || Number(free) > spec.capacity) {
+    invalidField = "free";
+    error =
+      "Enter a whole number of free places from 0 to " + spec.capacity + ".";
+  } else if (
+    !unsignedMoney.test(expense) ||
+    Math.round(Number(expense) * 100) > caps.expenseCents
+  ) {
+    invalidField = "expense";
+    error =
+      "Enter a cost from $0 to " +
+      dollars(caps.expenseCents) +
+      ", using at most two decimal places.";
+  } else if (
+    tab === "price" &&
+    (!unsignedMoney.test(price) || newPrice > caps.priceCents)
+  ) {
+    invalidField = "price";
+    error =
+      "Enter a ticket price from $0 to " +
+      dollars(caps.priceCents) +
+      ", using at most two decimal places.";
+  } else {
+    if (!/^\d+$/.test(bookings) || count > paidLimit) {
+      invalidField = "bookings";
+      error =
+        "Enter 0 to " +
+        paidLimit +
+        " earlier paid bookings so they fit both the original and proposed plans.";
+    }
+  }
   try {
-    const moneyInput = /^\d+(\.\d{1,2})?$/;
-    if (
-      ![free, bookings].every((s) => /^\d+$/.test(s)) ||
-      !moneyInput.test(expense) ||
-      (tab === "price" && !moneyInput.test(price))
-    )
-      throw Error(
-        "Use whole seats and monetary amounts with up to two decimal places.",
-      );
-    result = check(input);
+    if (!error) result = check(input);
   } catch (e) {
     error = e instanceof Error ? e.message : "Review the entered amounts.";
   }
@@ -96,54 +118,75 @@ function Proof() {
     a.download = "workshop-counterexample.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice("Counterexample exported.");
+    setNotice("Calculation downloaded.");
   }
   const w = result?.witness;
+  const fieldError = (field: string) =>
+    invalidField === field
+      ? {
+          "aria-invalid": true as const,
+          "aria-describedby": "calculation-error",
+        }
+      : {};
+  const fieldMessage = (field: string) =>
+    invalidField === field && (
+      <span className="input-error" id="calculation-error" role="alert">
+        {error}
+      </span>
+    );
   return (
     <>
       <header>
         <strong>IntentForge</strong>
-        <span>Workshop proof sheet</span>
-        <a href="/workspace">Open shared workshop ↗</a>
+        <span>Budget calculator</span>
+        <a href="/workspace">Open full workspace</a>
       </header>
       <main>
-        <p className="overline">Static guided example · Fictional workshop</p>
-        <h1>What changes when the requests meet?</h1>
+        <p className="overline">Fictional workshop</p>
+        <h1>Will the changes still cover costs?</h1>
         <p className="intro">
-          Maya wants more free places. Leo has a revised expense. Check each
-          request against the same workshop brief, then combine them.
+          Maya wants more free places. Leo has a higher bill. Change their
+          requests to see what happens if every seat fills. These are estimates
+          of ticket sales, not payments received.
         </p>
         <div className="spread">
           <section aria-labelledby="inputs">
-            <h2 id="inputs">The requests</h2>
+            <h2 id="inputs" tabIndex={-1}>
+              The requests
+            </h2>
             <p className="brief">
-              <b>Accepted brief</b>
+              <b>The team’s starting agreement</b>
               <br />
-              40 places, 8 free, $25 paid tickets and $650 in costs.
-              Full-capacity revenue must cover the expense.
+              40 places, 8 free, $25 paid tickets and $650 in costs. Ticket
+              sales must cover costs if every place fills.
             </p>
             <label>
               Maya · Requested free places
               <input
                 type="number"
                 min="0"
-                max="40"
+                max={spec.capacity}
+                {...fieldError("free")}
                 value={free}
                 onChange={(e) => setFree(e.target.value)}
               />
             </label>
+            {fieldMessage("free")}
             <label>
               Leo · Planned expense ($)
               <input
                 type="number"
                 min="0"
                 step=".01"
+                max={caps.expenseCents / 100}
+                {...fieldError("expense")}
                 value={expense}
                 onChange={(e) => setExpense(e.target.value)}
               />
             </label>
+            {fieldMessage("expense")}
             <fieldset>
-              <legend>Review a candidate</legend>
+              <legend>What would you like to compare?</legend>
               <label>
                 <input
                   type="radio"
@@ -168,39 +211,62 @@ function Proof() {
                   type="number"
                   min="0"
                   step=".01"
+                  max={caps.priceCents / 100}
+                  {...fieldError("price")}
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                 />
               </label>
             )}
+            {fieldMessage("price")}
             <label>
-              Paid places already quoted at $25
+              Paid places already booked at $25
               <input
                 type="number"
                 min="0"
-                max="32"
+                max={paidLimit}
+                {...fieldError("bookings")}
                 value={bookings}
                 onChange={(e) => setBookings(e.target.value)}
               />
             </label>
+            {fieldMessage("bookings")}
             <p className="fine">
               Edits here run entirely in this browser. Open the shared workshop
               to register attendees or approve a decision.
             </p>
+            {w && (
+              <a
+                className="calculator-jump"
+                href={new URL("#witness", location.href).href}
+              >
+                See estimated result
+              </a>
+            )}
           </section>
           <section aria-labelledby="witness">
-            <h2 id="witness">Full-capacity witness</h2>
+            <h2 id="witness" tabIndex={-1}>
+              Estimated result
+            </h2>
             {!result || !w ? (
-              <p role="alert">{error}</p>
+              invalidField ? (
+                <p>Correct the highlighted field to see the estimate.</p>
+              ) : (
+                <p role="alert">{error}</p>
+              )
             ) : (
               <>
                 <div
                   className={"verdict " + (w.ok ? "covered" : "gap")}
                   aria-live="polite"
                 >
-                  <span>{w.ok ? "Cost covered" : "Cost coverage fails"}</span>
-                  <strong>{signed(w.balanceCents)}</strong>
-                  <span>Projected balance at full capacity</span>
+                  <span>
+                    {tab === "requests"
+                      ? "Both requests together"
+                      : "Both requests at your chosen price"}
+                  </span>
+                  <strong>{projectedBalance(w.balanceCents)}</strong>
+                  <span>If every place fills</span>
                 </div>
                 <dl>
                   {[
@@ -218,14 +284,14 @@ function Proof() {
                   ].map(([name, v]) => (
                     <div key={name}>
                       <dt>{name}</dt>
-                      <dd>{signed(Number(v))}</dd>
+                      <dd>{projectedBalance(Number(v))}</dd>
                     </div>
                   ))}
                 </dl>
                 <h3>Where the balance comes from</h3>
                 <dl>
                   <div>
-                    <dt>{w.paidConfirmed} existing paid quotes</dt>
+                    <dt>{w.paidConfirmed} earlier paid bookings</dt>
                     <dd>{dollars(w.paidQuotedCents)}</dd>
                   </div>
                   <div>
@@ -240,10 +306,16 @@ function Proof() {
                   </div>
                 </dl>
                 <p className="fine">{w.assumptions}</p>
-                <button onClick={download}>Export replayable witness</button>
+                <button onClick={download}>Download calculation (JSON)</button>
                 <p role="status">{notice}</p>
               </>
             )}
+            <a
+              className="calculator-jump"
+              href={new URL("#inputs", location.href).href}
+            >
+              Back to the requests
+            </a>
           </section>
         </div>
       </main>

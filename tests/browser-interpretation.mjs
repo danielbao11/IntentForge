@@ -142,7 +142,7 @@ export async function interpretationUI(tab, base) {
   assert.ok(await dialog().getByText(original, { exact: true }).isVisible());
   assert.ok(await dialog().getByText(question, { exact: true }).isVisible());
   assert.equal(
-    await btn("Interpret request").getAttribute("aria-pressed"),
+    await btn("Write a request").getAttribute("aria-pressed"),
     "true",
   );
   assert.equal(
@@ -168,7 +168,7 @@ export async function interpretationUI(tab, base) {
   assert.equal(await draft.inputValue(), "Reserve 16 free places.");
 
   // A failed interpreter must leave the draft recoverable with the keyboard.
-  await btn("Continue as a structured edit").focus();
+  await btn("Choose the field yourself").focus();
   await tab.keyboard.press("Enter");
   const picker = dialog().getByLabel("What should change?");
   await picker.waitFor();
@@ -182,7 +182,7 @@ export async function interpretationUI(tab, base) {
   // A new, unstructured request must not silently inherit the example dropdown.
   await tab.keyboard.press("Escape");
   await btn("Propose change").click();
-  await btn("Interpret request").click();
+  await btn("Write a request").click();
   const note = "Reserve ten free places for this workshop.";
   responseStatus = 429;
   responseMessage = "The daily inference allowance is exhausted.";
@@ -192,8 +192,8 @@ export async function interpretationUI(tab, base) {
     .click();
   await dialog().getByText(responseMessage, { exact: true }).waitFor();
   assert.equal(await btn("Retry interpretation").count(), 0);
-  assert.ok(await btn("Continue as a structured edit").isVisible());
-  await btn("Structured edit").click();
+  assert.ok(await btn("Choose the field yourself").isVisible());
+  await btn("Choose a field").click();
   assert.equal(await picker.inputValue(), "");
   assert.equal(await dialog().getByRole("alert").count(), 0);
   assert.equal(await dialog().getByRole("textbox").inputValue(), note);

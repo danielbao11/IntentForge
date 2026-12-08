@@ -1,6 +1,7 @@
 // Run separately against the local Wrangler emulator. No provider calls.
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { randomBytes } from "node:crypto";
 const origin =
   "http://127.0.0.1:" + Number(process.env.WORKER_TEST_PORT || 8796);
 let session;
@@ -29,6 +30,31 @@ const path = "/api/rooms/" + session.roomId;
 const state = await request(path + "/state");
 assert.equal(state.mode, "hosted");
 assert.equal(state.ai.available, false);
+assert.equal(state.registrations.length, 0);
+const guidedBody = {
+  bootstrapKey: randomBytes(32).toString("base64url"),
+  template: "guided",
+};
+const guided = await request("/api/rooms", guidedBody);
+assert.deepEqual(await request("/api/rooms", guidedBody), guided);
+assert.equal(
+  (await send("/api/rooms", { bootstrapKey: guidedBody.bootstrapKey })).status,
+  409,
+);
+const guidedState = await request(
+  "/api/rooms/" + guided.roomId + "/state",
+  undefined,
+  guided,
+);
+assert.deepEqual(
+  guidedState.registrations.map((r) => [
+    r.name,
+    r.creationRevision,
+    r.quotedPriceCents,
+    r.status,
+  ]),
+  [["Jo Park", 1, 0, "confirmed"]],
+);
 const socket = new WebSocket(
   origin.replace("http:", "ws:") + path + "/socket",
   ["intentforge-v1", "session." + session.token],

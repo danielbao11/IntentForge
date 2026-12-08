@@ -26,6 +26,7 @@ import {
   seed,
   emit,
   EVENT_ADMISSION_LIMIT,
+  owner,
   versions,
   fingerprint,
   source,
@@ -238,11 +239,38 @@ export function bootstrapSecret(value: unknown): string | undefined {
   );
   return value;
 }
+export function roomTemplate(value: unknown) {
+  demand(
+    value === undefined || value === "guided",
+    422,
+    "invalid_template",
+    "Choose the guided example or omit the template for an ordinary workshop.",
+  );
+  return value;
+}
+function recordReceipt(
+  store: Store,
+  room: string,
+  actor: Actor,
+  key: string,
+  payload: string,
+  response: unknown,
+) {
+  store.rows(
+    "INSERT INTO retries(room,actor,k,payload,response) VALUES(?,?,?,?,?)",
+    room,
+    actor.id,
+    key,
+    payload,
+    JSON.stringify(response),
+  );
+}
 export function createRoom(
   store: Store,
   roomId: string,
   expires: number,
   key?: string,
+  template?: "guided",
 ) {
   const token = key ? derived(key, "owner/" + roomId) : secret();
   return store.transaction(() => {
@@ -265,12 +293,45 @@ export function createRoom(
         "room_expired",
         "The reserved room expired. Open a new workshop.",
       );
-      seed(store, roomId, token, expires);
+      const state = seed(store, roomId, token, expires);
+      if (template === "guided") {
+        const booking = {
+          name: "Jo Park",
+          ticketTier: "free",
+          head: state.head,
+          quotedPriceCents: 0,
+          answers: {},
+        };
+        const key = id();
+        const result = command(
+          store,
+          state,
+          owner,
+          "register",
+          booking,
+          key,
+          token,
+        );
+        recordReceipt(
+          store,
+          roomId,
+          owner,
+          key,
+          hash(canonical({ route: "register", b: booking })),
+          result,
+        );
+      }
+      save(store, state);
     }
     return { roomId, token };
   });
 }
-export function admitRoom(store: Store, peer: string, key?: string) {
+export function admitRoom(
+  store: Store,
+  peer: string,
+  key?: string,
+  template?: "guided",
+) {
   const time = now();
   const day = new Date(time).toISOString().slice(0, 10),
     end = Date.parse(day + "T00:00:00Z") + 86400000;
@@ -278,15 +339,22 @@ export function admitRoom(store: Store, peer: string, key?: string) {
     const keyHash = key ? hash(key) : undefined;
     if (keyHash) {
       const previous = store.rows(
-        "SELECT room,expires FROM admissions WHERE key_hash=? AND expires>?",
+        "SELECT room,expires,template FROM admissions WHERE key_hash=? AND expires>?",
         keyHash,
         time,
       )[0];
-      if (previous)
+      if (previous) {
+        demand(
+          previous.template === (template ?? null),
+          409,
+          "key_reused",
+          "This bootstrap key identifies a different room template.",
+        );
         return {
           roomId: String(previous.room),
           expires: Number(previous.expires),
         };
+      }
     }
     charge(store, "create/all/" + day, 500, end);
     charge(store, "create/" + hash(peer) + "/" + day, 64, end);
@@ -294,10 +362,11 @@ export function admitRoom(store: Store, peer: string, key?: string) {
       expires = time + ROOM_TTL;
     if (keyHash)
       store.rows(
-        "INSERT OR REPLACE INTO admissions(key_hash,room,expires) VALUES(?,?,?)",
+        "INSERT OR REPLACE INTO admissions(key_hash,room,expires,template) VALUES(?,?,?,?)",
         keyHash,
         roomId,
         expires,
+        template ?? null,
       );
     return { roomId, expires };
   });
@@ -385,11 +454,15 @@ export function createApp(store: Store, options: Options = {}) {
     const url = new URL(req.url);
     if (req.method === "POST" && url.pathname === "/api/rooms") {
       const body = await readBody(req);
-      keys(body, ["bootstrapKey"]);
+      keys(body, ["bootstrapKey", "template"]);
       const key = bootstrapSecret(body.bootstrapKey);
+      const template = roomTemplate(body.template);
       purge(store);
-      const grant = admitRoom(store, peer, key);
-      return json(createRoom(store, grant.roomId, grant.expires, key), 201);
+      const grant = admitRoom(store, peer, key, template);
+      return json(
+        createRoom(store, grant.roomId, grant.expires, key, template),
+        201,
+      );
     }
     if (req.method === "POST" && url.pathname === "/api/join") {
       const result = joinRoom(store, await readBody(req));
@@ -652,14 +725,7 @@ export function createApp(store: Store, options: Options = {}) {
         out = { proposalId: p.id };
       } else out = command(store, s, actor, route, b, key, token);
       save(store, s);
-      store.rows(
-        "INSERT INTO retries(room,actor,k,payload,response) VALUES(?,?,?,?,?)",
-        room,
-        actor.id,
-        key,
-        payload,
-        JSON.stringify(out),
-      );
+      recordReceipt(store, room, actor, key, payload, out);
       options.beforeCommit?.();
       seq = s.seq;
       return out;

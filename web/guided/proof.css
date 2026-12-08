@@ -97,6 +97,17 @@ input[type="number"] {
   font: inherit;
   min-height: 44px;
 }
+input[aria-invalid="true"] {
+  border: 2px solid #80372c;
+}
+.input-error {
+  display: block;
+  color: #80372c;
+  margin: -8px 0 16px;
+}
+.calculator-jump {
+  display: none;
+}
 fieldset {
   border: 0;
   padding: 0;
@@ -129,7 +140,7 @@ input[type="radio"] {
   font-size: 14px;
 }
 .verdict strong {
-  font-size: 48px;
+  font-size: clamp(32px, 5vw, 48px);
   letter-spacing: -0.05em;
   font-weight: 500;
 }
@@ -163,6 +174,10 @@ button {
   outline-offset: 3px;
 }
 @media (max-width: 740px) {
+  .calculator-jump {
+    display: inline-block;
+    padding: 10px 0;
+  }
   .spread {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -165,7 +165,7 @@ export async function recoveryAcrossRevision({
       .fill("Preserve the original quotes and cover the revised cost.");
     await click(owner, "Review updated terms");
     await click(owner, "Approve these terms");
-    await click(owner, "Accept revision");
+    await click(owner, "Apply these changes");
     await owner.getByText(/Revision 2 accepted/).waitFor();
     if (legacy) {
       // Replace the new envelope with the exact v1.0.2 persisted shape:

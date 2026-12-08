@@ -16,7 +16,7 @@ export async function reviewedExport({
   const editor = await joined(owner, "editor", "Fictional registrar");
   await compare(owner);
   await approvePrice(owner);
-  await click(owner, "Inspect evidence");
+  await click(owner, "How this was checked");
   let downloaded = false;
   owner.on("download", () => {
     downloaded = true;
@@ -33,7 +33,7 @@ export async function reviewedExport({
     { times: 1 },
   );
   const reply = owner.waitForResponse((r) => r.url().endsWith("/export"));
-  await click(owner, "Export counterexample JSON");
+  await click(owner, "Download calculation (JSON)");
   await intercepted.promise;
   try {
     for (let i = 0; i < 4; i++) {
@@ -70,14 +70,14 @@ export async function reviewedExport({
   assert.equal(downloaded, false);
   await owner
     .getByRole("dialog")
-    .getByRole("button", { name: "Recheck candidate", exact: true })
+    .getByRole("button", { name: "Check again", exact: true })
     .click();
   await owner.waitForFunction(() =>
-    /\$2\s*gap/.test(document.querySelector(".proof-total").textContent),
+    /\$2\s*short/.test(document.querySelector(".proof-total").textContent),
   );
-  await click(owner, "Inspect evidence");
+  await click(owner, "How this was checked");
   const nextDownload = owner.waitForEvent("download");
-  await click(owner, "Export counterexample JSON");
+  await click(owner, "Download calculation (JSON)");
   const fixture = JSON.parse(
     await readFile(await (await nextDownload).path(), "utf8"),
   );
@@ -109,14 +109,14 @@ export async function selectionChange({
     .uncheck();
   assert.equal(
     await owner
-      .getByRole("button", { name: "Accept revision", exact: true })
+      .getByRole("button", { name: "Apply these changes", exact: true })
       .count(),
     0,
     "Changing the checked requests must retire the earlier two-request approval from the UI",
   );
   await click(owner, "Preview 1 change");
   const review = owner.getByRole("button", {
-    name: "Accept revision",
+    name: "Apply these changes",
     exact: true,
   });
   await review.waitFor();
@@ -189,7 +189,7 @@ export async function staleFieldDiff({
   );
   assert.match(
     await editor.locator(".proof-total:visible").innerText(),
-    /\$50\s*gap/,
+    /\$50\s*short/,
   );
   ok(
     "A delayed review retains its frozen field comparison after another organizer changes an unrelated title",

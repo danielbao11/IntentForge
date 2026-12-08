@@ -198,7 +198,11 @@ export type Preview = {
   evidenceHash: string;
   individual: (Pick<
     Witness,
-    "balanceCents" | "revenueCents" | "expenseCents"
+    | "balanceCents"
+    | "revenueCents"
+    | "expenseCents"
+    | "paidConfirmed"
+    | "remainingPaid"
   > & { proposalId: string; ok: boolean })[];
   witness: Witness;
   alternatives: {
@@ -223,6 +227,10 @@ export const money = (cents: number) =>
   }).format(cents / 100);
 export const balance = (n: number) =>
   (n > 0 ? "+" : n < 0 ? "−" : "") + money(Math.abs(n));
+export function projectedBalance(cents: number) {
+  if (cents === 0) return "Break even";
+  return money(Math.abs(cents)) + (cents > 0 ? " to spare" : " short");
+}
 export const label: Record<Target, string> = {
   capacity: "Total places",
   freePlaces: "Free places",

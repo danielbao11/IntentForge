@@ -69,7 +69,7 @@ try {
     "This fictional workshop has 40 places. The team agreed that a full workshop should cover its costs.",
   );
   await at(5);
-  await click("Read source");
+  await click("Read agreement");
   caption(
     "The accepted budget rule comes from a versioned source in the workshop brief.",
   );
@@ -97,12 +97,12 @@ try {
   );
   await at(32);
   await click("Compare 2 changes");
-  await tab.getByRole("heading", { name: /\$50\s*gap/ }).waitFor();
+  await tab.getByRole("heading", { name: /\$50\s*short/ }).waitFor();
   caption(
     "Together they leave 28 paid places at $25. The $700 in modeled revenue falls $50 short.",
   );
   await at(37);
-  await click("Inspect evidence");
+  await click("How this was checked");
   await tab.getByRole("dialog").waitFor();
   caption(
     "The witness identifies the exact candidate and the evidence used for this check.",
@@ -138,7 +138,7 @@ try {
   await at(64);
   await click("Approve these terms");
   await at(69);
-  await click("Accept revision");
+  await click("Apply these changes");
   await tab.getByText("Revision 2 accepted.", { exact: false }).waitFor();
   await tab.evaluate(() => window.scrollTo(0, 0));
   caption(
@@ -159,9 +159,11 @@ try {
   caption(
     "Field lineage preserves the original decision, both source requests, and the organizer’s rationale.",
   );
-  await tab.getByText("Lineage for Paid ticket", { exact: true }).waitFor();
+  await tab
+    .getByText("Change history for Paid ticket", { exact: true })
+    .waitFor();
   await at(88);
-  await tab.goto("http://127.0.0.1:" + port + "/demo.html");
+  await tab.goto("http://127.0.0.1:" + port + "/demo.html#recording");
   const evidence = tab.getByRole("link", {
     name: "Read the engineering experiment",
   });

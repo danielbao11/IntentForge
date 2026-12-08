@@ -107,7 +107,7 @@ export function PriceConfirmation({
         <h3>Choose the price for one future paid ticket</h3>
         <p>
           Your selection creates a proposal for the organizer to review. This
-          step uses no model calls.
+          step uses the price you select.
         </p>
       </div>
       {parentId ? (
@@ -182,7 +182,7 @@ export function PriceConfirmation({
         ) : (
           <p role="status">
             This source has no quoted USD amount to select. Choose another
-            source, or enter a price in a structured edit.
+            source, or choose a field and enter the price yourself.
           </p>
         ))}
       {chosen && sourceUnit && (
@@ -190,7 +190,7 @@ export function PriceConfirmation({
           <h3>
             {sourceUnit === "group"
               ? "This passage quotes a group price"
-              : "This passage leaves the price unit open"}
+              : "This passage does not say who the price covers"}
           </h3>
           <p>
             Choose a passage for one attendee, or explicitly propose a new
@@ -214,7 +214,7 @@ export function PriceConfirmation({
       )}
       {!fresh && (
         <section className="revision-context">
-          <h3>Review changed context</h3>
+          <h3>The information behind your request changed</h3>
           <p>
             The workshop or a linked source changed while you were choosing the
             price.

@@ -108,7 +108,7 @@ export async function humanPriceUI(tab, base) {
     });
     await tab.goto(base + "/workspace");
     await btn("Propose change").click();
-    await btn("Interpret request").click();
+    await btn("Write a request").click();
     await dialog.getByLabel("Request", { exact: true }).fill(request);
     await dialog
       .getByLabel("Source", { exact: true })
@@ -138,7 +138,9 @@ export async function humanPriceUI(tab, base) {
       200,
     );
     await dialog
-      .getByRole("heading", { name: "Review changed context" })
+      .getByRole("heading", {
+        name: "The information behind your request changed",
+      })
       .waitFor();
     assert.ok(await propose.isDisabled());
     await btn("Use current wording").click();
@@ -188,7 +190,7 @@ export async function humanPriceUI(tab, base) {
     assert.equal(child.inference, undefined);
     await tab.setViewportSize({ width: 1440, height: 900 });
     await btn("Preview this request").click();
-    await btn("Review ticket decision replacement").click();
+    await btn("Review the new ticket price").click();
     await tab
       .getByLabel("Reason for the decision")
       .fill("Adopt the future paid ticket quote on the blue admission sign.");
@@ -199,7 +201,7 @@ export async function humanPriceUI(tab, base) {
         new URL(r.url()).pathname.endsWith("/apply") &&
         r.request().method() === "POST",
     );
-    await btn("Accept revision").click();
+    await btn("Apply these changes").click();
     assert.equal((await accepted).status(), 200);
     await tab.reload();
     await tab.getByLabel("Attendee name").fill("Example Later Attendee");
@@ -212,7 +214,7 @@ export async function humanPriceUI(tab, base) {
       [2500, 3274],
     );
     await btn("Propose change").click();
-    await btn("Interpret request").click();
+    await btn("Write a request").click();
     const groupRequest =
       "Let family members share the same ticket at the household price of $80.31.";
     await dialog.getByLabel("Request", { exact: true }).fill(groupRequest);
@@ -259,7 +261,7 @@ export async function humanPriceUI(tab, base) {
     // Both quotes are present before dispatch. Only the contributor can choose one.
     await btn("Close dialog").click();
     await btn("Propose change").click();
-    await btn("Interpret request").click();
+    await btn("Write a request").click();
     const note = dialog.getByPlaceholder("Describe the change you want.");
     const direct = btn("Choose a ticket price from this request");
     for (const request of [

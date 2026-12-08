@@ -1,5 +1,9 @@
 # Engineering log
 
+## December 8 · First-visit comprehension
+
+The comparison used to submit a fictional booking. Guided room creation now saves it once through the registration authority. Ordinary rooms keep their empty starting state. A lost creation response recovers the same room and quote, including earlier tour sessions. The phone walkthrough also exposed a focus race on the saved-booking shortcut. The shortcut now moves focus after the record list renders and preserves the form draft. [Observations and before-and-after evidence](design/review/comprehension/)
+
 ## Interpreter 21.2 release decision
 
 On 600 new synthetic workshop requests with a local model, released interpreter 18.1 completed 33/360 valid changes with the expected operation and source. Candidate 21.2 completed 39/360. Wrong drafts across all cases went from 19 to 13. The candidate introduced 0 new or changed wrong drafts and lost 5 earlier exact outcomes. It missed the registered release conditions. The public app stays on v1.1.4. [600-case results](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/interpreter-confirmation-600/RESULTS.md)

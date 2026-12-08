@@ -6,13 +6,15 @@ The same command handler serves local Node SQLite and the Cloudflare room object
 
 | Request | Result |
 | --- | --- |
-| POST /api/rooms with optional bootstrapKey | New isolated fictional workshop, owner session, room ID and token |
+| POST /api/rooms with optional bootstrapKey and template | New isolated fictional workshop, owner session, room ID and token |
 | POST /api/join with code and optional bootstrapKey | Consumes one ten-minute invitation and returns a new scoped session |
 | GET state | Authoritative head, actor, rules, registrations, requests, source history, discussion, revisions and sequence |
 | GET events?after=N | At most 200 ordered events after N, latest sequence and a continuation flag |
 | GET receipt?id=ID | Frozen approval, exact evidence input and computed witness. Scoped to the room. |
 
 After the first two routes, the base path is `/api/rooms/{roomId}/`. Use the token in `Authorization: Bearer …`. A room identifier grants no access. Editor and viewer tokens have independent actor IDs. An owner can revoke a session or invitation. Invite delivery uses a short-lived capability derived from the owner's session and the idempotency key. Only hashes and the nonsensitive return descriptor are stored.
+
+Omit `template` to open an ordinary workshop with no bookings. With `template: "guided"`, creation also confirms one fictional free booking for Jo Park at the original revision. The room and its booking are saved in one transaction. Retrying the same bootstrap key and template recovers that room. A different template with the same key returns HTTP 409.
 
 A browser generates a 32-byte random, unpadded base64url `bootstrapKey` and saves it for the outstanding operation in the current tab before sending. If a response is lost, the same create key recovers the one previously admitted room and owner session during its lifetime. An invitation exchange needs the same code and key to recover its original still-active editor or viewer session. Another visitor cannot reuse a spent invitation. The server persists hashes and the room admission, and the response payload is reconstructed for the original bearer. A revoked grant stays revoked. Earlier clients can omit the optional key for single-use bootstrap. A user who entered an invalid invitation can return to a previously saved workshop.
 

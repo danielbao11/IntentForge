@@ -260,9 +260,9 @@ export function Propose({
     <form onSubmit={submit} className="stack proposal-editor">
       <div className="segmented" role="group" aria-label="Request method">
         {[
-          ["structured", "Structured edit"],
-          ["guided", "Guided question"],
-          ["live", "Interpret request"],
+          ["structured", "Choose a field"],
+          ["guided", "Prepared examples"],
+          ["live", "Write a request"],
         ].map(([id, s]) => (
           <button
             key={id}
@@ -346,7 +346,7 @@ export function Propose({
         </>
       ) : mode === "guided" ? (
         <label className="field">
-          Curated request
+          Prepared request
           <select value={guided} onChange={(e) => setGuided(e.target.value)}>
             <option value="clarify">Clarify an access request</option>
             <option value="unsupported">
@@ -424,7 +424,7 @@ export function Propose({
           className="revision-context"
           aria-label="Changed request context"
         >
-          <h3>Review changed context</h3>
+          <h3>The information behind your request changed</h3>
           {headChanged && (
             <p>
               The workshop advanced from revision {reviewed.head} to {room.head}
@@ -450,7 +450,7 @@ export function Propose({
               setReviewed(draftContext(room));
             }}
           >
-            Use reviewed context
+            Use this updated information
           </button>
         </section>
       )}
@@ -467,7 +467,7 @@ export function Propose({
                 requestAnimationFrame(() => fieldPicker.current?.focus());
               }}
             >
-              Continue as a structured edit <Icon name="arrow" />
+              Choose the field yourself <Icon name="arrow" />
             </button>
           )}
         </div>
@@ -882,7 +882,7 @@ export function Share({
             Access
             <select value={role} onChange={(e) => setRole(e.target.value)}>
               <option value="editor">Editor · propose and discuss</option>
-              <option value="viewer">Viewer · inspect only</option>
+              <option value="viewer">Viewer · view only</option>
             </select>
           </label>
           <button className="btn primary" disabled={working}>
@@ -988,8 +988,8 @@ export function Knowledge({
       )}
       <blockquote>{s.text}</blockquote>
       <p className="fine">
-        Source text supplies context. An organizer reviews proposed decisions
-        separately.
+        This document explains where the request came from. An organizer must
+        review and approve a proposal before it changes the app.
       </p>
       {room.actor.role === "owner" &&
         !s.id.startsWith("request-") &&
@@ -1116,17 +1116,19 @@ export function History({
     <div className="stack">
       {target && (
         <p className="context-line">
-          Lineage for {fieldName || label[target as Target] || target}
+          Change history for {fieldName || label[target as Target] || target}
         </p>
       )}
       {fieldId && !history.length && (
-        <p className="fine">This question has no accepted revision yet.</p>
+        <p className="fine">This question has not been added to the app yet.</p>
       )}
       {history.map(({ revision: r, change }) => (
         <article key={r.head} className="revision">
           <div className="spread">
             <b>Revision {r.head}</b>
-            {r.head === room.head && <Status tone="good">Accepted head</Status>}
+            {r.head === room.head && (
+              <Status tone="good">Current version</Status>
+            )}
           </div>
           <h3>{change?.action ?? (r.summary || "Workshop configuration")}</h3>
           <p>{r.rationale}</p>

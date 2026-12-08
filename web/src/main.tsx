@@ -15,7 +15,7 @@ import {
   acceptedRuleSource,
   canPreview,
   sourcesChanged,
-  balance,
+  projectedBalance,
   label,
   money,
   questionChanges,
@@ -210,7 +210,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
   const approve = () =>
     operate(async () => {
       if (!review || stale)
-        throw Error("Recheck the changed evidence before approval.");
+        throw Error(
+          "The workshop changed. Check the proposed changes again before approving.",
+        );
       const a = await post<{ approvalId: string }>("approve", {
         ...review.selection,
         candidateHash: review.result.candidateHash,
@@ -226,7 +228,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
   const apply = () =>
     operate(async () => {
       if (!review?.approvalId || stale)
-        throw Error("Recheck the candidate and its evidence.");
+        throw Error(
+          "Check these changes again using the latest workshop records.",
+        );
       await commit(review, review.approvalId);
     });
   const toggle = (id: string) => {
@@ -280,9 +284,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     thread: "Request detail",
     source: "Source document",
     history: "Decision history",
-    lineage: "Field lineage",
+    lineage: "Why this field changed",
     share: "Share room",
-    evidence: "Consequence evidence",
+    evidence: "How the changes were checked",
     room: "Room settings",
     all: "Request archive",
   };
@@ -417,7 +421,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               <p className="fine empty-queue">
                 {room.actor.role === "viewer"
                   ? "No requests are awaiting review."
-                  : "No pending requests. Propose the next workshop change."}
+                  : "No pending requests. Propose a change to start a new review."}
               </p>
             )}
             {active.map((p) => {
@@ -493,8 +497,10 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                         }
                         onClick={() => preview({ proposalIds: [p.id] })}
                       >
-                        {alone[p.id].ok ? "Alone" : "Needs review"}{" "}
-                        {balance(alone[p.id].balanceCents)}
+                        {alone[p.id].ok
+                          ? "If applied alone:"
+                          : "Needs a decision:"}{" "}
+                        {projectedBalance(alone[p.id].balanceCents)}
                         <Icon name="chev" size={12} />
                       </button>
                     ) : (
@@ -548,7 +554,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             {active.some((p) => p.author.id.startsWith("guided-")) && (
               <p className="curated">
                 <Icon name="info" size={13} />
-                Maya and Leo are curated examples.
+                Maya and Leo’s requests are prepared examples.
               </p>
             )}
             <section className="brief">
@@ -588,7 +594,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             }}
           >
             <Icon name="sliders" />
-            {review ? "Open change review" : "Open planning proof"}
+            {review ? "Open change review" : "Check the workshop budget"}
           </button>
           <Workshop
             room={room}
@@ -653,11 +659,18 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           <Icon name="lock" size={13} />
           Fictional workshop data
         </span>
-        <span>Session · {room.actor.role} access</span>
+        <span>
+          {room.actor.role === "owner"
+            ? "Organizer"
+            : room.actor.role === "editor"
+              ? "Editor"
+              : "Viewer"}{" "}
+          access
+        </span>
       </footer>
       {tabletReview && tablet && !sheet && (
         <Dialog
-          title={review ? "Change review" : "Planning proof"}
+          title={review ? "Change review" : "Will tickets cover the cost?"}
           onClose={() => setTabletReview(false)}
         >
           <ReviewPane {...props} />
@@ -719,7 +732,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
             <>
               {sheet.kind === "lineage" && review && (
                 <section className="separated">
-                  <h3>Unapplied proposal</h3>
+                  <h3>Proposed change</h3>
                   {review.selection.proposalIds.map((id) => {
                     const p = room.proposals.find((p) => p.id === id);
                     return (
@@ -745,7 +758,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                     review.selection.alternative === "price" && (
                       <p>
                         {review.selection.rationale ||
-                          "The ticket-price alternative revises the accepted quote."}
+                          "The proposed price applies to future paid tickets. Existing bookings keep their original price."}
                       </p>
                     )}
                 </section>
@@ -769,12 +782,12 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           {sheet.kind === "evidence" && review && (
             <div className="stack">
               <p>
-                The reviewed candidate draws on these versioned inputs. Export a
-                portable case for command-line replay.
+                These are the rules and records used to check this preview.
+                Download the calculation to reproduce it from the repository.
               </p>
               <div className="field-sample">
-                <b>Accepted base</b>
-                <span>{balance(review.result.base.balanceCents)}</span>
+                <b>Current app when reviewed</b>
+                <span>{projectedBalance(review.result.base.balanceCents)}</span>
               </div>
               {review.result.witness.checks.map((c) => (
                 <div className="check-result" key={c.id}>
@@ -787,12 +800,19 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                   </code>
                 </div>
               ))}
-              <dl className="identifiers">
-                <dt>Candidate digest</dt>
-                <dd>{review.result.candidateHash}</dd>
-                <dt>Evidence digest</dt>
-                <dd>{review.result.evidenceHash}</dd>
-              </dl>
+              <details>
+                <summary>Technical identifiers</summary>
+                <p className="fine">
+                  These fingerprints identify the exact proposed changes and the
+                  records used for their review.
+                </p>
+                <dl className="identifiers">
+                  <dt>Candidate digest</dt>
+                  <dd>{review.result.candidateHash}</dd>
+                  <dt>Evidence digest</dt>
+                  <dd>{review.result.evidenceHash}</dd>
+                </dl>
+              </details>
               <button
                 className="btn secondary"
                 disabled={stale || busy}
@@ -814,7 +834,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 }
               >
                 <Icon name="download" />
-                Export counterexample JSON
+                Download calculation (JSON)
               </button>
               {stale && (
                 <button
@@ -822,7 +842,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                   disabled={busy}
                   onClick={() => preview(review.selection)}
                 >
-                  Recheck candidate
+                  Check again
                 </button>
               )}
             </div>
@@ -869,13 +889,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 {new Date(room.expiresAt).toLocaleString()}.
               </p>
               <a className="link" href="/guided.html">
-                Explore the numbers offline
+                Explore the budget calculator
               </a>
               <hr />
               <p>
                 Start a fresh workshop with its own records and decisions. The
-                current room remains available to its other sessions until
-                expiry.
+                current room remains available to its other sessions until it
+                expires.
               </p>
               <button className="btn secondary" onClick={() => void boot(true)}>
                 Open new workshop
@@ -894,7 +914,7 @@ export default function RoomApp({
   tour: boolean;
   continueTour: boolean;
 }) {
-  const state = useRoom(tour || continueTour ? "tour" : undefined);
+  const state = useRoom(tour || continueTour ? "tour" : undefined, tour);
   if (state.room && tour)
     return (
       <GuidedTour
@@ -941,7 +961,7 @@ export default function RoomApp({
             Open new workshop
           </button>
           <a href="/guided.html" className="link">
-            Explore the numbers offline
+            Explore the budget calculator
           </a>
         </>
       )}

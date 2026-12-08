@@ -1,6 +1,6 @@
 import { check, type Input } from "../../packages/semantic-engine/index.ts";
 import flagship from "../../eval/counterexamples/flagship.json";
-import { balance, money } from "./types";
+import { money, projectedBalance } from "./types";
 import { Brand, Icon } from "./ui";
 import "./first-use.css";
 
@@ -38,18 +38,22 @@ function WorkshopExample() {
           Ticket sales must cover the workshop’s costs.
         </h2>
       </figcaption>
+      <p className="first-estimate">
+        If every place fills, the original plan has{" "}
+        <b>{projectedBalance(example.base.balanceCents)}</b>.
+      </p>
       <div className="first-requests">
         <div>
-          <span className="first-name">Maya's request</span>
-          <p>Reserve more free places.</p>
-          <strong>{balance(example.individual[0].balanceCents)}</strong>
-          <small>when checked alone</small>
+          <span className="first-name">Maya · access</span>
+          <p>Add more free places.</p>
+          <strong>{money(example.individual[0].balanceCents)}</strong>
+          <small>to spare on its own</small>
         </div>
         <div>
-          <span className="first-name">Leo's request</span>
-          <p>Update the event cost.</p>
-          <strong>{balance(example.individual[1].balanceCents)}</strong>
-          <small>when checked alone</small>
+          <span className="first-name">Leo · costs</span>
+          <p>Allow for a higher bill.</p>
+          <strong>{money(example.individual[1].balanceCents)}</strong>
+          <small>to spare on its own</small>
         </div>
       </div>
       <div className="first-join" aria-hidden="true">
@@ -63,7 +67,8 @@ function WorkshopExample() {
         </p>
       </div>
       <p className="first-note">
-        Prepared requests · Assumes every seat is filled.
+        Prepared example. Each amount shows what would be left or missing after
+        costs.
       </p>
     </figure>
   );
@@ -95,8 +100,10 @@ export function Introduction() {
             <span>No account needed</span>
           </div>
           <p className="first-try">
-            Compare two requests, choose a fix and see your decision change a
-            working workshop app.
+            Your workshop team agreed ticket sales must cover costs. Together,
+            two requests would leave it{" "}
+            {projectedBalance(example.witness.balanceCents)}, even if every
+            place fills. You decide what to change.
           </p>
         </div>
         <WorkshopExample />

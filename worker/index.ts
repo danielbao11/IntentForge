@@ -19,6 +19,7 @@ import {
   joinRoom,
   admitRoom,
   bootstrapSecret,
+  roomTemplate,
   json,
   failure,
   originCheck,
@@ -80,7 +81,7 @@ export class Gate extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.store = sqlite(ctx);
-    initialize(this.store);
+    this.store.transaction(() => initialize(this.store));
   }
   async fetch(req: Request) {
     try {
@@ -106,6 +107,7 @@ export class Gate extends DurableObject<Env> {
             this.store,
             String(b.peer),
             bootstrapSecret(b.bootstrapKey),
+            roomTemplate(b.template),
           ),
         );
       else if (path === "/reserve" || path === "/reserve-frozen")
@@ -271,6 +273,7 @@ export class Room extends DurableObject<Env> {
             String(b.room),
             expires,
             bootstrapSecret(b.bootstrapKey),
+            roomTemplate(b.template),
           ),
           201,
         );
@@ -354,16 +357,20 @@ export default {
       if (url.pathname === "/api/rooms" && req.method === "POST") {
         const body = await readBody(req);
         demand(
-          Object.keys(body).every((k) => k === "bootstrapKey"),
+          Object.keys(body).every(
+            (k) => k === "bootstrapKey" || k === "template",
+          ),
           422,
           "unknown_field",
           "Unknown room creation field.",
         );
         const key = bootstrapSecret(body.bootstrapKey);
+        const template = roomTemplate(body.template);
         const grant = await globalGate(env).fetch(
           internal("create", {
             peer: req.headers.get("CF-Connecting-IP") ?? "local",
             bootstrapKey: key,
+            template,
           }),
         );
         if (!grant.ok) return grant;
@@ -372,7 +379,12 @@ export default {
           expires: number;
         };
         return getRoom(env, roomId).fetch(
-          internal("init", { room: roomId, expires, bootstrapKey: key }),
+          internal("init", {
+            room: roomId,
+            expires,
+            bootstrapKey: key,
+            template,
+          }),
         );
       }
       if (url.pathname === "/api/join" && req.method === "POST") {

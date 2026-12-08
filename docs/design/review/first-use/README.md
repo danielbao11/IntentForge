@@ -1,5 +1,7 @@
 # Can a newcomer understand the decision?
 
+This is the earlier first-use review at [c86b3a3](https://github.com/danielbao11/IntentForge/tree/c86b3a38ced15eb0610beef959141448e9b7c256). The subsequent review covers the revised room setup, four-way comparison and booking shortcuts. [Current review and screenshots](../comprehension/)
+
 Previously the home page opened a room immediately and led with the registration form. The project name, the two requests, the accepted app and the financial proof competed for attention. The revised entry gives visitors a problem, an example and a choice to try it. The landing page allocates zero rooms. Selecting the demo opens a real room.
 
 [Opening screen](introduction-1440.png) · [Combined requests](compare-1280.png) · [Reviewed option on a phone](decision-390.png) · [Viewport and accessibility observations](checks.json)

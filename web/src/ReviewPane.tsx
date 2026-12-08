@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Alternative, Room, Review, Selection } from "./types";
-import { balance, canPreview, money, plan, shortTitle } from "./types";
+import { projectedBalance, canPreview, money, plan, shortTitle } from "./types";
 import { Icon, Status } from "./ui";
 import "./proof-review.css";
 type Props = {
@@ -94,7 +94,7 @@ export function ReviewPane({
   const sourceRows = contributors.length > 0 && (
     <section className="proof-contributors">
       <h3>
-        {contributors.length > 1 ? "Checked separately" : "Source request"}
+        {contributors.length > 1 ? "If applied separately" : "Original request"}
       </h3>
       {contributors.map((p) => {
         const evaluation = check?.individual.find((i) => i.proposalId === p.id);
@@ -116,7 +116,7 @@ export function ReviewPane({
                   evaluation.balanceCents >= 0 ? "positive" : "negative"
                 }
               >
-                {balance(evaluation.balanceCents)}
+                {projectedBalance(evaluation.balanceCents)}
               </b>
             )}
             <Icon name="chev" size={14} />
@@ -158,18 +158,18 @@ export function ReviewPane({
         </div>
       </dl>
       <details className="proof-assumptions">
-        <summary>Planning assumptions</summary>
+        <summary>What this estimate assumes</summary>
         <p>
-          Every remaining paid place sells at the listed price. Confirmed
-          tickets keep their original quotes. Fees, refunds, donations and taxes
-          are excluded.
+          This is a projection, not money collected. It assumes every remaining
+          paid place sells at the listed price. Existing tickets keep their
+          original prices. Fees, refunds, donations and taxes are excluded.
         </p>
       </details>
       <section className="proof-rule">
         <div className="proof-rule-copy">
-          <h3>Accepted rule</h3>
+          <h3>The team’s agreement</h3>
           <button className="link" onClick={showBudgetSource}>
-            Read source <Icon name="chev" size={12} />
+            Read agreement <Icon name="chev" size={12} />
           </button>
         </div>
         <p>
@@ -179,10 +179,13 @@ export function ReviewPane({
     </>
   );
   return (
-    <section className="proof proof-sheet" aria-label="Planning proof">
+    <section
+      className="proof proof-sheet"
+      aria-label="Will tickets cover the cost?"
+    >
       <div className="panel-heading">
         <Icon name="sliders" />
-        <h2>{review ? "Change review" : "Planning proof"}</h2>
+        <h2>{review ? "Change review" : "Will tickets cover the cost?"}</h2>
         {review && (
           <button
             className="icon-btn"
@@ -203,7 +206,7 @@ export function ReviewPane({
               : !check?.ok
                 ? "Decision required"
                 : review.approvalId
-                  ? "Approved candidate"
+                  ? "Approved · waiting to be applied"
                   : "Ready for review"}
         </Status>
         <div className={"proof-outcome" + (formOnly ? " form-outcome" : "")}>
@@ -223,26 +226,36 @@ export function ReviewPane({
           )}
           <p className="proof-caption">
             {stale
-              ? "Previously reviewed at full capacity"
+              ? "Earlier estimate if every place fills"
               : review && branch.length > 1
                 ? alternative
-                  ? "Revised plan at full capacity"
-                  : "Combined plan at full capacity"
-                : "At full capacity"}
+                  ? "With your choice, if every place fills"
+                  : "With these requests, if every place fills"
+                : "Estimate if every place fills"}
           </p>
           <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
-            {amount}
-            <span>{bal < 0 ? "gap" : bal === 0 ? "balance" : "surplus"}</span>
+            {bal === 0 ? (
+              "Break even"
+            ) : (
+              <>
+                {amount} <span>{bal < 0 ? "short" : "to spare"}</span>
+              </>
+            )}
           </h3>
         </div>
+        {check && !formOnly && (
+          <p className="fine">
+            Before these changes: {projectedBalance(check.base.balanceCents)}.
+          </p>
+        )}
         {stale && review && (
           <div className="warn-box proof-stale">
-            <b>Evidence has changed</b>
+            <b>The workshop changed during review</b>
             <p>
               {check?.baseHead !== room.head
-                ? "The accepted revision has moved. Return to the requests to review their current status."
+                ? "Someone updated the app. Return to the requests to see which changes still need review."
                 : check.evidence.data.dataVersion !== room.dataVersion
-                  ? "Registration records changed after this calculation. Recheck the candidate against the current quotes."
+                  ? "A registration changed after this estimate. Check again using the latest bookings and their original prices."
                   : "A request or source changed after this calculation. Review the current requests."}
             </p>
             {canRecheck ? (
@@ -251,7 +264,7 @@ export function ReviewPane({
                 disabled={busy}
                 onClick={() => preview(review.selection)}
               >
-                Recheck candidate
+                Check again
               </button>
             ) : (
               <button className="btn secondary" onClick={clear}>
@@ -272,7 +285,7 @@ export function ReviewPane({
         {graded && !check?.ok && (
           <section className="proof-options">
             <div className="proof-choice-title">
-              <h3>Review an alternative</h3>
+              <h3>Choose a change to review</h3>
               {offers.length > 0 && <small>Balance</small>}
             </div>
             <div className="proof-choices">
@@ -289,12 +302,15 @@ export function ReviewPane({
                     key={a.target}
                     disabled={busy}
                     aria-label={
-                      label + " " + balance(a.balanceCents) + " at capacity"
+                      label +
+                      " " +
+                      projectedBalance(a.balanceCents) +
+                      " at capacity"
                     }
                     onClick={() => altPreview(altKeys[a.target], a.value)}
                   >
                     <strong>{label}</strong>
-                    <b>{balance(a.balanceCents)}</b>
+                    <b>{projectedBalance(a.balanceCents)}</b>
                     <Icon name="chev" size={14} />
                   </button>
                 );
@@ -303,8 +319,9 @@ export function ReviewPane({
             {needsPriceDecision && !review.selection.replacePrice && (
               <div className="proof-price-decision">
                 <p>
-                  The accepted ticket decision is {money(priorPrice.valueCents)}
-                  . This candidate sets {money(spec.priceCents)}.
+                  The current paid ticket price is{" "}
+                  {money(priorPrice.valueCents)}. This request would change it
+                  to {money(spec.priceCents)}.
                 </p>
                 <button
                   className="btn secondary"
@@ -313,7 +330,7 @@ export function ReviewPane({
                     preview({ ...review.selection, replacePrice: true })
                   }
                 >
-                  Review ticket decision replacement
+                  Review the new ticket price
                 </button>
               </div>
             )}
@@ -342,8 +359,7 @@ export function ReviewPane({
             )}
             {alternative === "free" && (
               <p>
-                This replaces the requested free allocation with{" "}
-                {spec.freePlaces} places.
+                The updated workshop would offer {spec.freePlaces} free places.
               </p>
             )}
             {alternative === "expense" && (
@@ -353,7 +369,7 @@ export function ReviewPane({
               </p>
             )}
             {room.actor.role !== "owner" ? (
-              <p className="fine">An organizer must accept this revision.</p>
+              <p className="fine">An organizer must apply these changes.</p>
             ) : requiresRationale &&
               (!review.selection.rationale || editRationale) ? (
               <form
@@ -403,7 +419,7 @@ export function ReviewPane({
                   onClick={review.approvalId ? apply : approve}
                 >
                   {review.approvalId || !requiresRationale
-                    ? "Accept revision"
+                    ? "Apply these changes"
                     : "Approve these terms"}
                   <Icon name="check" />
                 </button>
@@ -424,7 +440,7 @@ export function ReviewPane({
           )}
           {check ? (
             <button className="link" onClick={evidence}>
-              <Icon name="page" size={14} /> Inspect evidence
+              <Icon name="page" size={14} /> How this was checked
             </button>
           ) : (
             <button className="link" onClick={history}>
