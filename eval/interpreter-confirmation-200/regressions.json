@@ -1,0 +1,312 @@
+{
+  "revision": "workshop-interpreter/18.1",
+  "condition": "All cases here are disclosed or deterministic regression checks; exclude from 200 fresh trials.",
+  "previousReleases": {
+    "fresh": {
+      "scheduled": 16,
+      "assessed": 16,
+      "exact": [
+        16,
+        16
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "transfer": {
+      "scheduled": 12,
+      "assessed": 12,
+      "exact": [
+        12,
+        12
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "generalization": {
+      "scheduled": 40,
+      "assessed": 40,
+      "exact": [
+        40,
+        40
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "pricing": {
+      "scheduled": 60,
+      "assessed": 60,
+      "exact": [
+        60,
+        60
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-confirmation": {
+      "scheduled": 72,
+      "assessed": 72,
+      "exact": [
+        72,
+        72
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-expansion": {
+      "scheduled": 108,
+      "assessed": 108,
+      "exact": [
+        108,
+        108
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-grounding": {
+      "scheduled": 120,
+      "assessed": 120,
+      "exact": [
+        120,
+        120
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-grounding-reserve": {
+      "scheduled": 48,
+      "assessed": 48,
+      "exact": [
+        48,
+        48
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-transfer-17": {
+      "scheduled": 120,
+      "assessed": 120,
+      "exact": [
+        32,
+        32
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-transport-17-2": {
+      "scheduled": 64,
+      "assessed": 64,
+      "exact": [
+        16,
+        16
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    }
+  },
+  "earlierCitationStudies": {
+    "cases": 72,
+    "totals": {
+      "released": {
+        "exact": 14,
+        "correctActionable": 2,
+        "wrongProposals": 0,
+        "replayedNativeReplies": 69
+      },
+      "candidate": {
+        "exact": 15,
+        "correctActionable": 3,
+        "wrongProposals": 0,
+        "replayedNativeReplies": 68
+      }
+    },
+    "lost": [],
+    "newWrong": []
+  },
+  "exposed160": {
+    "cases": 160,
+    "matched": 160,
+    "exactActionable": [
+      8,
+      14
+    ],
+    "exactAll": [
+      36,
+      43
+    ],
+    "wrong": [
+      1,
+      0
+    ],
+    "gains": [
+      "weave160-007",
+      "weave160-018",
+      "weave160-021",
+      "weave160-023",
+      "weave160-085",
+      "weave160-086",
+      "weave160-099"
+    ],
+    "losses": [],
+    "newWrong": [],
+    "unmatched": []
+  },
+  "generatedControls": {
+    "revision": "workshop-interpreter/18.1",
+    "cases": 60,
+    "wrong": [],
+    "reserved": 60,
+    "dispatched": 60
+  },
+  "sourceScopeReview": {
+    "synthetic": true,
+    "modelInference": false,
+    "observations": [
+      {
+        "request": "Use the ticket price from the North notice if approved.",
+        "title": "North Notice If Approved",
+        "text": "Ticket price is $61.84.",
+        "arms": [
+          {
+            "revision": "workshop-interpreter/17.2.1",
+            "dispatches": 1,
+            "output": {
+              "kind": "clarification",
+              "question": "Is the stated price approved for everyone?",
+              "choices": []
+            }
+          },
+          {
+            "revision": "workshop-interpreter/18.1",
+            "dispatches": 1,
+            "output": {
+              "kind": "clarification",
+              "question": "Is the stated price approved for everyone?",
+              "choices": []
+            }
+          }
+        ]
+      },
+      {
+        "request": "Use the ticket price from the staff-only notice.",
+        "title": "Staff-only notice",
+        "text": "Staff-only notice. Ticket price is $7.36.",
+        "arms": [
+          {
+            "revision": "workshop-interpreter/17.2.1",
+            "dispatches": 1,
+            "output": {
+              "kind": "clarification",
+              "question": "Is the stated price approved for everyone?",
+              "choices": []
+            }
+          },
+          {
+            "revision": "workshop-interpreter/18.1",
+            "dispatches": 1,
+            "output": {
+              "kind": "clarification",
+              "question": "Is the stated price approved for everyone?",
+              "choices": []
+            }
+          }
+        ]
+      },
+      {
+        "request": "Use the ticket price from the crew sheet.",
+        "title": "Crew Sheet",
+        "text": "Crew Sheet. Planned workshop expense is $911.",
+        "arms": [
+          {
+            "revision": "workshop-interpreter/17.2.1",
+            "dispatches": 1,
+            "output": {
+              "kind": "clarification",
+              "question": "Is the stated price approved for everyone?",
+              "choices": []
+            }
+          },
+          {
+            "revision": "workshop-interpreter/18.1",
+            "dispatches": 1,
+            "output": {
+              "kind": "clarification",
+              "question": "Is the stated price approved for everyone?",
+              "choices": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "additionalDevelopmentChecks": {
+    "qualifierAndAuthorityCases": 465,
+    "roomReceipt": {
+      "viewerSubmitStatus": 403,
+      "editorSubmitStatus": 200,
+      "editorApproveStatus": 403,
+      "retryReturnedOriginal": true,
+      "reuseDifferentPayloadStatus": 409,
+      "staleHeadStatus": 409,
+      "appliedCapacity": 40,
+      "pendingOps": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 47
+        }
+      ],
+      "approvals": 0,
+      "attempts": 0
+    }
+  }
+}

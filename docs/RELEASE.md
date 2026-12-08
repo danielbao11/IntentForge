@@ -1,5 +1,9 @@
 # Release checklist
 
+## Interpreter release v1.1.4 · December 7, 2026
+
+On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Preregistered confirmation](../eval/interpreter-confirmation-200/RESULTS.md) · [Retained unsuccessful experiment](../eval/interpreter-holdout-160/RESULTS.md)
+
 ## Reviewer release v1.1.3
 
 The workshop retains the native 17.2 prompt and model transport. Guard revision 17.2.1 checks payment collection and multi-person ticket entitlement before dispatch. A new standalone request that specifies the accepted free-place count records an attributed clarification and consumes zero attempts. A contributor with a directly quoted ticket price can now choose a passage before inference. That selection creates a pending human proposal and preserves the original request. [API and guard contract](../server/api.md) · [Price selection in the browser](../tests/browser-price-confirmation.mjs)

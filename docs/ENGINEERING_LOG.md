@@ -1,5 +1,9 @@
 # Engineering log
 
+## Interpreter release v1.1.4 · December 7, 2026
+
+On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Preregistered confirmation](../eval/interpreter-confirmation-200/RESULTS.md) · [Retained unsuccessful experiment](../eval/interpreter-holdout-160/RESULTS.md)
+
 ### December 7 · Guarding the unit of admission
 
 On separately frozen sets, two candidate interpreters returned more correctly grounded changes and also introduced wrong proposals. Their patches and local Qwen replies are retained for replay. A synthetic, well-formed legacy reply also exposed an existing scope-check defect. The 17.2.1 guard checks recognized payment-collection and companion-ticket requests before inference. A separate preflight preserves one already-accepted allocation request with its author and rule context, returning the current count with no proposed edit. [Both comparisons](../eval/citation-followup/REPORT.md) · [Guard regressions](../tests/server-cent-transport.test.ts)

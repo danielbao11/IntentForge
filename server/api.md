@@ -131,3 +131,9 @@ The Worker check needs the repository dependencies and a free loopback port. Sta
     node tests/server-worker-smoke.mjs
 
 This smoke verifies a stored quote, notification and ordered replay in local workerd. In a second room two independent editors submit the access and expense requests. The smoke verifies both authors, the $50 shortfall, the proposed $6 surplus and the stale 409 after four $25 bookings move the balance to −$2. The public deployment has a separate record covering the Free plan, production SQLite storage, WebSocket behavior and a live application smoke. The private service binding supports all 56 frozen case–condition slots and retains the original four-slot schedule. A single operator identity shares the daily four-attempt cap across both schedules. Eight observed attempts across two collection dates have published receipts. [Hosted verification](../docs/HOSTED_VERIFICATION.md) · [Paired language evaluation](../eval/LIVE.md)
+
+## Directly interpreted proposals in v1.1.4
+
+A standalone `interpret` request can produce a pending proposal with `mode: "explicit directive"`, `inference.code: "explicit_directive"`, and an empty attempts list. The server binds a supported edit to a literal passage in the immutable original request. Some adjacent sentences can jointly state the affected setting and its new value. The proposal must pass the ordinary room validation. It requires the same organizer review and exact approval as other price changes.
+
+The direct path defers when an additional document is selected, a discussion must be resolved, or a passage leaves the scope unsettled. Other language still uses the bounded provider path when available. A recognized unresolved choice between workshop titles produces an attributed clarification. No model quota is reserved for either deterministic result. [Tests](../tests/server-explicit-directive.test.ts) · [Confirmation](../eval/interpreter-confirmation-200/RESULTS.md)

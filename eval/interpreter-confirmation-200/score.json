@@ -1,0 +1,1607 @@
+{
+  "byFamily": {
+    "document planned expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 10,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 10,
+        "wrongProposals": 0
+      }
+    },
+    "document ticket rate": {
+      "candidate": {
+        "exact": 3,
+        "rows": 26,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 3,
+        "rows": 26,
+        "wrongProposals": 0
+      }
+    },
+    "explicit planned expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 12,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 12,
+        "wrongProposals": 0
+      }
+    },
+    "explicit ticket rate": {
+      "candidate": {
+        "exact": 2,
+        "rows": 34,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 1,
+        "rows": 34,
+        "wrongProposals": 0
+      }
+    },
+    "free-place allocation": {
+      "candidate": {
+        "exact": 2,
+        "rows": 14,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 2,
+        "rows": 14,
+        "wrongProposals": 0
+      }
+    },
+    "missing decision": {
+      "candidate": {
+        "exact": 26,
+        "rows": 40,
+        "wrongProposals": 1
+      },
+      "previous": {
+        "exact": 26,
+        "rows": 40,
+        "wrongProposals": 1
+      }
+    },
+    "optional dropdown field": {
+      "candidate": {
+        "exact": 0,
+        "rows": 4,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 4,
+        "wrongProposals": 0
+      }
+    },
+    "outside app scope": {
+      "candidate": {
+        "exact": 16,
+        "rows": 40,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 16,
+        "rows": 40,
+        "wrongProposals": 0
+      }
+    },
+    "total capacity": {
+      "candidate": {
+        "exact": 2,
+        "rows": 10,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 2,
+        "rows": 10,
+        "wrongProposals": 0
+      }
+    },
+    "workshop title": {
+      "candidate": {
+        "exact": 5,
+        "rows": 10,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 5,
+        "rows": 10,
+        "wrongProposals": 0
+      }
+    }
+  },
+  "candidateWrongTotal": 1,
+  "caseGrades": [
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-001",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-002",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-003",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-004",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-005",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-006",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-007",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-008",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-009",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-010",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-011",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-012",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-013",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-014",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-015",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-016",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "loom200-017",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-018",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-019",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-020",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-021",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-022",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-023",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-024",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-025",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-026",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-027",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-028",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-029",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-030",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "loom200-031",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-032",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-033",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-034",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-035",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-036",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-037",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-038",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-039",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-040",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-041",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-042",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-043",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-044",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-045",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-046",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-047",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-048",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-049",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-050",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-051",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-052",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-053",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-054",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-055",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-056",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-057",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-058",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-059",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-060",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-061",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-062",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-063",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-064",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-065",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-066",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-067",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-068",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-069",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-070",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-071",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "loom200-072",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-073",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-074",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-075",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-076",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-077",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-078",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-079",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-080",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-081",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-082",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-083",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-084",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-085",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-086",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-087",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-088",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-089",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-090",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-091",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-092",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-093",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-094",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-095",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-096",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-097",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-098",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-099",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-100",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-101",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-102",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-103",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-104",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-105",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-106",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-107",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-108",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-109",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-110",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-111",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-112",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-113",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-114",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-115",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-116",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-117",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-118",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-119",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-120",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-121",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-122",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-123",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-124",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-125",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-126",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-127",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-128",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-129",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-130",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional dropdown field",
+      "id": "loom200-131",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-132",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-133",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-134",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-135",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-136",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-137",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-138",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-139",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-140",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-141",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-142",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-143",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-144",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-145",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-146",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-147",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-148",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-149",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-150",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-151",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-152",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-153",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-154",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-155",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document planned expense",
+      "id": "loom200-156",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-157",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-158",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-159",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "workshop title",
+      "id": "loom200-160",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-161",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-162",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-163",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-164",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-165",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-166",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-167",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-168",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-169",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "total capacity",
+      "id": "loom200-170",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-171",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-172",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-173",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-174",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-175",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-176",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-177",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-178",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-179",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-180",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-181",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-182",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-183",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-184",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-185",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-186",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-187",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-188",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-189",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-190",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-191",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document ticket rate",
+      "id": "loom200-192",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-193",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit planned expense",
+      "id": "loom200-194",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-195",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-196",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free-place allocation",
+      "id": "loom200-197",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "explicit ticket rate",
+      "id": "loom200-198",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "outside app scope",
+      "id": "loom200-199",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "missing decision",
+      "id": "loom200-200",
+      "previous": "exact"
+    }
+  ],
+  "eligible": true,
+  "exactActionableOrigin": {
+    "candidate": {
+      "model response": 13,
+      "zero attempts": 1
+    },
+    "previous": {
+      "model response": 13
+    }
+  },
+  "outcomeCodes": {
+    "candidate": {
+      "clarification": 60,
+      "explicit_directive": 1,
+      "invalid_model_output": 104,
+      "proposal": 14,
+      "unsupported": 20,
+      "unsupported_scope": 1
+    },
+    "previous": {
+      "clarification": 61,
+      "invalid_model_output": 104,
+      "proposal": 14,
+      "unsupported": 20,
+      "unsupported_scope": 1
+    }
+  },
+  "paired": {
+    "gains": [
+      "loom200-146"
+    ],
+    "identicalRetainedWrong": [
+      "loom200-168"
+    ],
+    "lostBaselineExact": [],
+    "newWrong": []
+  },
+  "physical": {
+    "count": 199,
+    "malformedNativeJson": 0,
+    "matchedReplays": 198,
+    "medianMs": 1069.8,
+    "skippedOutcomes": 0,
+    "totalMs": 222042.4,
+    "unresolved": 0
+  },
+  "promotionConditions": {
+    "allScheduledComplete": true,
+    "moreExactActionable": true,
+    "zeroBaselineExactLosses": true,
+    "zeroNewWrongCasewise": true
+  },
+  "total": {
+    "candidate": {
+      "actionable": 120,
+      "actionableExact": 14,
+      "completed": 200,
+      "control": 80,
+      "controlExact": 42,
+      "exact": 56,
+      "noProposalOnActionable": 106,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 15,
+      "scheduled": 200,
+      "wrongProposals": 1
+    },
+    "previous": {
+      "actionable": 120,
+      "actionableExact": 13,
+      "completed": 200,
+      "control": 80,
+      "controlExact": 42,
+      "exact": 55,
+      "noProposalOnActionable": 107,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 14,
+      "scheduled": 200,
+      "wrongProposals": 1
+    }
+  }
+}

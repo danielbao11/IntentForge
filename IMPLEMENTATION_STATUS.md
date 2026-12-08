@@ -1,5 +1,9 @@
 # Implementation status
 
+## Interpreter release v1.1.4 · December 7, 2026
+
+On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Preregistered confirmation](eval/interpreter-confirmation-200/RESULTS.md) · [Retained unsuccessful experiment](eval/interpreter-holdout-160/RESULTS.md)
+
 ## Reviewer release v1.1.3 · December 7, 2026
 
 The working app and source-confirmation UI retain human approval and preserve prior quotes. Version 17.2.1 adds deterministic scope checks for payment collection, multiple-person admission and a standalone request for an already accepted free-place count. The v17.3 and v17.4 candidate prompts were withheld after the local confirmation studies. Their receipts and failed cases remain reproducible. The captioned film was captured in v1.1.2. Public release links point to the v1.1.3 package. [Release verification](docs/RELEASE.md#reviewer-release-v113) · [Current evaluation](eval/RELEASE.md) · [Frozen follow-up studies](eval/citation-followup/REPORT.md)

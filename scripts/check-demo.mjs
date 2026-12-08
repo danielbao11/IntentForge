@@ -119,7 +119,7 @@ try {
     );
     assert.equal(
       await experiment.getAttribute("href"),
-      "https://github.com/danielbao11/IntentForge/blob/v1.1.3/eval/RELEASE.md",
+      "https://github.com/danielbao11/IntentForge/blob/v1.1.4/eval/RELEASE.md",
     );
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Enter");

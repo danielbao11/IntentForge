@@ -12,7 +12,7 @@ export default defineConfig({
           type: "asset",
           fileName: "evaluation.pdf",
           source: readFileSync(
-            resolve("docs/evidence/IntentForge-Evaluation-v1.1.3.pdf"),
+            resolve("docs/evidence/IntentForge-Evaluation-v1.1.4.pdf"),
           ),
         });
       },

@@ -1,10 +1,10 @@
 # When two valid changes break a workshop budget
 
-**IntentForge v1.1.3 · Release evaluation · 7 December 2026**
+**IntentForge v1.1.4 · Release evaluation · 7 December 2026**
 
 Maya asks for 12 free places. Leo updates the venue expense to $750. Both requests satisfy the workshop’s funding rule on their own. A conventional structural check can accept both edits and leave a $50 gap. IntentForge calculates the consequence, shows the rule and supporting sources, and leaves the choice of resolution to the organizer.
 
-[Release source and checks](https://github.com/danielbao11/IntentForge/tree/v1.1.3) · [Download this report as a PDF](https://github.com/danielbao11/IntentForge/blob/v1.1.3/docs/evidence/IntentForge-Evaluation-v1.1.3.pdf)
+[Release source and checks](https://github.com/danielbao11/IntentForge/tree/v1.1.4) · [Download this report as a PDF](https://github.com/danielbao11/IntentForge/blob/v1.1.4/docs/evidence/IntentForge-Evaluation-v1.1.4.pdf)
 
 ## What the consistency checker catches
 
@@ -43,7 +43,7 @@ The harness completed 10/10 approval scenarios and 5/5 targeted systems checks. 
 Use Node 24. The deterministic experiment reruns both arms, compares the case ledger with its recorded digest and rescores saved model replies. These commands need no credentials, package installation or new inference.
 
 ```sh
-git clone --branch v1.1.3 https://github.com/danielbao11/IntentForge.git
+git clone --branch v1.1.4 https://github.com/danielbao11/IntentForge.git
 cd IntentForge
 npm run replay
 npm run replay -- eval/counterexamples/four-older-quotes.json
@@ -91,7 +91,7 @@ The first comparison used 78 physical model calls and two deterministic decision
 
 **Both candidates were withheld.** An increase in aggregate task matches came with a new incorrect proposal on each fresh set. Interpreter 17.2 proposed nothing on the first set and only two edits on the second. A separate check supplied well-formed synthetic replies and showed that 17.2 could accept an unsupported entitlement. Those injected replies establish a validator defect. They are separate from the physical model observations above. [Follow-up methods, receipts and reproduction](https://github.com/danielbao11/IntentForge/blob/v1.1.3/eval/citation-followup/REPORT.md)
 
-### What shipped
+### What shipped in v1.1.3
 
 v1.1.3 retains the 17.2 model prompt and transport. The 17.2.1 guard rejects recognized payment-collection and companion-ticket requests before model dispatch. A contributor selecting a group amount as a new individual rate must confirm that choice. A standalone request for the already accepted free-place count receives an attributed clarification without a model attempt. The native model’s accuracy on a fresh hosted set remains unmeasured.
 
@@ -101,4 +101,27 @@ From the tagged Git checkout, replay all 144 recorded arm outcomes with Node 24 
 
 ```sh
 node eval/citation-followup/replay.mjs
+```
+
+
+<!-- page -->
+
+## When the edit is right but its citation is missing
+
+The first fresh test contained 100 valid requests and 60 controls. Both the released interpreter and candidate 18 produced eight exact, cited proposals. Among the 92 misses, 49 native replies already contained the requested field and value but omitted the passage identifier. Separately, candidate 18 mistook “if approved” for part of a document title and proposed an unconditional price. It was withheld. Its original outputs and candidate code remain available. [First study and failure](https://github.com/danielbao11/IntentForge/blob/v1.1.4/eval/interpreter-holdout-160/RESULTS.md)
+
+After those failures were disclosed, candidate 18.1 narrowed direct interpretation to bounded contributor instructions. For a supported two-sentence assignment the server can return both sentences as the citation. Selecting an additional document defers to the existing interpreter. Human review, room authorization and the approval transaction are unchanged.
+
+| Fresh test | Valid cases | Exact, 17.2.1 | Exact, candidate |
+| --- | ---: | ---: | ---: |
+| First test · withheld 18 | 100 | 8 | 8 |
+| New confirmation · 18.1 | 120 | 13 | 14 |
+
+The extra correct proposal set one future paid booking to $31.57 and cited the contributor’s request. Both versions still chose a capacity of 57 from a provisional range of 43–57. There were zero new wrong proposals and zero lost exact results. In the 200-case confirmation, assignments, clarifications and refusals matched the oracle on 56/200 overall, compared with 55/200. Both arms completed all 200 cases. The 200 requests and labels were frozen before scoring. Performance on the earlier 160 was used for development and is reported separately. [Fresh cases, failures and receipts](https://github.com/danielbao11/IntentForge/blob/v1.1.4/eval/interpreter-confirmation-200/RESULTS.md)
+
+Local Qwen2.5-7B-Instruct supplied 199 physical calls in this confirmation. The paired runner reused a reply 198 times when messages and generation settings matched. The remaining 3 arm outcomes required zero model attempts. These observations measure the combined interpreter on synthetic English requests. Hosted model accuracy and field performance remain unmeasured.
+
+```sh
+node eval/interpreter-holdout-160/replay.mjs
+node eval/interpreter-confirmation-200/replay.mjs
 ```

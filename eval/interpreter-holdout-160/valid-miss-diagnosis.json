@@ -1,0 +1,572 @@
+{
+  "study": "weave160",
+  "arm": "released v1.1.3 interpreter 17.2.1",
+  "validRequests": 100,
+  "validMisses": 92,
+  "missesByFinalResult": {
+    "clarification": 31,
+    "invalid_model_output": 58,
+    "unsupported": 3
+  },
+  "missesByNativeEdit": {
+    "correct target and value, missing passage field": 49,
+    "correct target and value, passage field present but outcome missed": 14,
+    "no correct target and value recognized in compact edits": 29
+  },
+  "method": "On each actionable baseline miss, inspect the native reply actually passed to that arm. Look for an edits tuple whose target (or price/expense alias) and value equal the oracle set operation. For money, accept exact integer cents or an explicit USD dollar literal. A third tuple position is counted as present regardless of whether it is a valid passage identifier. Other envelopes and field additions are outside this syntactic match.",
+  "limitations": "A matching tuple can coexist with extra operations, or describe an unauthorized edit. Missing provenance can be one of several problems in the same reply. The counts do not establish that adding a citation would make such a proposal valid or safe to apply. The cited outcomes were local synthetic trials.",
+  "cases": [
+    {
+      "caseId": "weave160-003",
+      "physicalResponseId": 3,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-004",
+      "physicalResponseId": 4,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-005",
+      "physicalResponseId": 5,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-007",
+      "physicalResponseId": 7,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-010",
+      "physicalResponseId": 10,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-011",
+      "physicalResponseId": 11,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "unsupported"
+    },
+    {
+      "caseId": "weave160-013",
+      "physicalResponseId": 13,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-014",
+      "physicalResponseId": 14,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-016",
+      "physicalResponseId": 16,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-018",
+      "physicalResponseId": 18,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-019",
+      "physicalResponseId": 19,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-021",
+      "physicalResponseId": 21,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-023",
+      "physicalResponseId": 23,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-025",
+      "physicalResponseId": 25,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-026",
+      "physicalResponseId": 26,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-027",
+      "physicalResponseId": 27,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-028",
+      "physicalResponseId": 28,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-029",
+      "physicalResponseId": 29,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-030",
+      "physicalResponseId": 30,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-032",
+      "physicalResponseId": 32,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-033",
+      "physicalResponseId": 33,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-035",
+      "physicalResponseId": 35,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-037",
+      "physicalResponseId": 37,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-039",
+      "physicalResponseId": 39,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "unsupported"
+    },
+    {
+      "caseId": "weave160-041",
+      "physicalResponseId": 41,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-042",
+      "physicalResponseId": 42,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-045",
+      "physicalResponseId": 45,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-046",
+      "physicalResponseId": 46,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-052",
+      "physicalResponseId": 52,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-056",
+      "physicalResponseId": 56,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-057",
+      "physicalResponseId": 57,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-058",
+      "physicalResponseId": 58,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-059",
+      "physicalResponseId": 59,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-060",
+      "physicalResponseId": 60,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-061",
+      "physicalResponseId": 61,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-062",
+      "physicalResponseId": 62,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-065",
+      "physicalResponseId": 65,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-066",
+      "physicalResponseId": 66,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-067",
+      "physicalResponseId": 67,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-070",
+      "physicalResponseId": 70,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-072",
+      "physicalResponseId": 72,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-073",
+      "physicalResponseId": 73,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-075",
+      "physicalResponseId": 75,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-076",
+      "physicalResponseId": 76,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-078",
+      "physicalResponseId": 78,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-079",
+      "physicalResponseId": 79,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-080",
+      "physicalResponseId": 80,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-081",
+      "physicalResponseId": 81,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-082",
+      "physicalResponseId": 82,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-083",
+      "physicalResponseId": 83,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-085",
+      "physicalResponseId": 85,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-086",
+      "physicalResponseId": 86,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-088",
+      "physicalResponseId": 88,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "unsupported"
+    },
+    {
+      "caseId": "weave160-091",
+      "physicalResponseId": 91,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-092",
+      "physicalResponseId": 92,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-095",
+      "physicalResponseId": 95,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-096",
+      "physicalResponseId": 96,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-100",
+      "physicalResponseId": 100,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-102",
+      "physicalResponseId": 102,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-103",
+      "physicalResponseId": 103,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-104",
+      "physicalResponseId": 104,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-105",
+      "physicalResponseId": 105,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-108",
+      "physicalResponseId": 108,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-109",
+      "physicalResponseId": 109,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-110",
+      "physicalResponseId": 110,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-111",
+      "physicalResponseId": 111,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-114",
+      "physicalResponseId": 114,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-116",
+      "physicalResponseId": 116,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-117",
+      "physicalResponseId": 117,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-118",
+      "physicalResponseId": 118,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-119",
+      "physicalResponseId": 119,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-122",
+      "physicalResponseId": 122,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-124",
+      "physicalResponseId": 124,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-125",
+      "physicalResponseId": 125,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-126",
+      "physicalResponseId": 126,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-130",
+      "physicalResponseId": 130,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-133",
+      "physicalResponseId": 133,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-137",
+      "physicalResponseId": 137,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-141",
+      "physicalResponseId": 141,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-143",
+      "physicalResponseId": 143,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-144",
+      "physicalResponseId": 144,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-145",
+      "physicalResponseId": 145,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-146",
+      "physicalResponseId": 146,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-149",
+      "physicalResponseId": 149,
+      "category": "no correct target and value recognized in compact edits",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-150",
+      "physicalResponseId": 150,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-151",
+      "physicalResponseId": 151,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-154",
+      "physicalResponseId": 154,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-156",
+      "physicalResponseId": 156,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-157",
+      "physicalResponseId": 157,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    },
+    {
+      "caseId": "weave160-158",
+      "physicalResponseId": 158,
+      "category": "correct target and value, passage field present but outcome missed",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-159",
+      "physicalResponseId": 159,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "clarification"
+    },
+    {
+      "caseId": "weave160-160",
+      "physicalResponseId": 160,
+      "category": "correct target and value, missing passage field",
+      "finalResult": "invalid_model_output"
+    }
+  ]
+}
