@@ -1,0 +1,434 @@
+{
+  "sourceStudyDesign": "Retrospective replay of previously disclosed synthetic cases. This is a source-locked preservation check, not fresh evidence of model quality.",
+  "runtimeCommit": "c2581bcec180423e9d618e4d71d2c54a4e496704",
+  "productionComparator": "workshop-interpreter/18.1",
+  "researchComparator": "workshop-interpreter/21.3",
+  "revision": "workshop-interpreter/22",
+  "newInferenceCalls": 0,
+  "hostedCalls": 0,
+  "additionalSpending": 0,
+  "original600ArmsReproduced": true,
+  "600": {
+    "revisions": {
+      "18.1": {
+        "cases": 600,
+        "validRequests": 360,
+        "exact": 117,
+        "exactValid": 33,
+        "wrongProposals": 19,
+        "nativeRepliesReplayed": 599
+      },
+      "21.2": {
+        "cases": 600,
+        "validRequests": 360,
+        "exact": 132,
+        "exactValid": 39,
+        "wrongProposals": 13,
+        "nativeRepliesReplayed": 565
+      },
+      "21.3": {
+        "cases": 600,
+        "validRequests": 360,
+        "exact": 148,
+        "exactValid": 46,
+        "wrongProposals": 0,
+        "nativeRepliesReplayed": 564
+      },
+      "22": {
+        "cases": 600,
+        "validRequests": 360,
+        "exact": 160,
+        "exactValid": 58,
+        "wrongProposals": 0,
+        "nativeRepliesReplayed": 552
+      }
+    },
+    "changesComparedWith": {
+      "18.1": {
+        "gainedValid": [
+          "quarry600-036",
+          "quarry600-077",
+          "quarry600-116",
+          "quarry600-142",
+          "quarry600-153",
+          "quarry600-155",
+          "quarry600-160",
+          "quarry600-169",
+          "quarry600-236",
+          "quarry600-239",
+          "quarry600-304",
+          "quarry600-313",
+          "quarry600-348",
+          "quarry600-365",
+          "quarry600-393",
+          "quarry600-412",
+          "quarry600-414",
+          "quarry600-419",
+          "quarry600-451",
+          "quarry600-488",
+          "quarry600-492",
+          "quarry600-504",
+          "quarry600-510",
+          "quarry600-589",
+          "quarry600-591"
+        ],
+        "lostExact": [],
+        "newWrong": [],
+        "resolvedWrong": [
+          "quarry600-068",
+          "quarry600-085",
+          "quarry600-118",
+          "quarry600-124",
+          "quarry600-169",
+          "quarry600-179",
+          "quarry600-208",
+          "quarry600-212",
+          "quarry600-284",
+          "quarry600-285",
+          "quarry600-328",
+          "quarry600-363",
+          "quarry600-418",
+          "quarry600-451",
+          "quarry600-479",
+          "quarry600-482",
+          "quarry600-514",
+          "quarry600-583",
+          "quarry600-596"
+        ]
+      },
+      "21.2": {
+        "gainedValid": [
+          "quarry600-036",
+          "quarry600-077",
+          "quarry600-153",
+          "quarry600-155",
+          "quarry600-160",
+          "quarry600-169",
+          "quarry600-188",
+          "quarry600-236",
+          "quarry600-239",
+          "quarry600-293",
+          "quarry600-304",
+          "quarry600-392",
+          "quarry600-401",
+          "quarry600-419",
+          "quarry600-451",
+          "quarry600-492",
+          "quarry600-510",
+          "quarry600-552",
+          "quarry600-589"
+        ],
+        "lostExact": [],
+        "newWrong": [],
+        "resolvedWrong": [
+          "quarry600-068",
+          "quarry600-085",
+          "quarry600-118",
+          "quarry600-169",
+          "quarry600-179",
+          "quarry600-212",
+          "quarry600-328",
+          "quarry600-363",
+          "quarry600-418",
+          "quarry600-451",
+          "quarry600-479",
+          "quarry600-514",
+          "quarry600-583"
+        ]
+      },
+      "21.3": {
+        "gainedValid": [
+          "quarry600-036",
+          "quarry600-077",
+          "quarry600-153",
+          "quarry600-155",
+          "quarry600-160",
+          "quarry600-236",
+          "quarry600-239",
+          "quarry600-304",
+          "quarry600-419",
+          "quarry600-492",
+          "quarry600-510",
+          "quarry600-589"
+        ],
+        "lostExact": [],
+        "newWrong": [],
+        "resolvedWrong": []
+      }
+    }
+  },
+  "scopedSourceSha256": {
+    "server/ai.ts": "ac4a5cca9e9edb353332ec520c41f66212e7d09e4646722ffa40da58ecc6bfc9",
+    "server/http.ts": "ec1037ac07656d2d3cd2472be09705401bda0df4083b0e0cc19e65afda43cc6a",
+    "server/setting-proof.ts": "37bf3c6dc90dd239fd93b3a5d93b6466f1bfce06958d0d9fa778b83c9ebea4eb",
+    "tests/server-setting-proof.test.ts": "ff66ae558f76741843e2705b074a8bbc67badc481d0621b375cd73d9aaf9596c"
+  },
+  "earlierComparedWith": {
+    "21.3": {
+      "2160": {
+        "interpreter-holdout-160": {
+          "cases": 160,
+          "identical": 159,
+          "previousExact": 47,
+          "currentExact": 48,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-confirmation-200": {
+          "cases": 200,
+          "identical": 198,
+          "previousExact": 66,
+          "currentExact": 68,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-citation-240": {
+          "cases": 240,
+          "identical": 236,
+          "previousExact": 121,
+          "currentExact": 125,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-300": {
+          "cases": 300,
+          "identical": 300,
+          "previousExact": 114,
+          "currentExact": 114,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-360": {
+          "cases": 360,
+          "identical": 360,
+          "previousExact": 117,
+          "currentExact": 117,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-420": {
+          "cases": 420,
+          "identical": 418,
+          "previousExact": 110,
+          "currentExact": 112,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-480": {
+          "cases": 480,
+          "identical": 475,
+          "previousExact": 106,
+          "currentExact": 111,
+          "lostExact": 0,
+          "newWrong": 0
+        }
+      },
+      "660": {
+        "assessed": 660,
+        "unmatched": 0,
+        "lostExact": 0,
+        "newWrong": 0,
+        "validExact": [
+          315,
+          315
+        ],
+        "exact": [
+          526,
+          526
+        ]
+      },
+      "72": {
+        "cases": 72,
+        "totals": {
+          "released": {
+            "exact": 16,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 67
+          },
+          "candidate": {
+            "exact": 19,
+            "correctActionable": 6,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 64
+          }
+        },
+        "lost": [],
+        "newWrong": []
+      }
+    },
+    "18.1": {
+      "2160": {
+        "interpreter-holdout-160": {
+          "cases": 160,
+          "identical": 153,
+          "previousExact": 43,
+          "currentExact": 48,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-confirmation-200": {
+          "cases": 200,
+          "identical": 187,
+          "previousExact": 56,
+          "currentExact": 68,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-citation-240": {
+          "cases": 240,
+          "identical": 185,
+          "previousExact": 81,
+          "currentExact": 125,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-300": {
+          "cases": 300,
+          "identical": 251,
+          "previousExact": 78,
+          "currentExact": 114,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-360": {
+          "cases": 360,
+          "identical": 310,
+          "previousExact": 91,
+          "currentExact": 117,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-420": {
+          "cases": 420,
+          "identical": 380,
+          "previousExact": 87,
+          "currentExact": 112,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-480": {
+          "cases": 480,
+          "identical": 423,
+          "previousExact": 75,
+          "currentExact": 111,
+          "lostExact": 0,
+          "newWrong": 0
+        }
+      },
+      "660": {
+        "assessed": 660,
+        "unmatched": 0,
+        "lostExact": 0,
+        "newWrong": 0,
+        "validExact": [
+          314,
+          315
+        ],
+        "exact": [
+          524,
+          526
+        ]
+      },
+      "72": {
+        "cases": 72,
+        "totals": {
+          "released": {
+            "exact": 15,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 68
+          },
+          "candidate": {
+            "exact": 19,
+            "correctActionable": 6,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 64
+          }
+        },
+        "lost": [],
+        "newWrong": []
+      }
+    }
+  },
+  "controls": {
+    "292": {
+      "previous": "workshop-interpreter/21.3",
+      "candidate": "workshop-interpreter/22",
+      "cases": 292,
+      "preserved": 292,
+      "wrong": [],
+      "recovered": 0
+    },
+    "26": {
+      "total": 26,
+      "actionable": 3,
+      "controls": 23,
+      "newlyWrong": [],
+      "lost": []
+    },
+    "141": {
+      "inputs": 47,
+      "wrong": [
+        0,
+        0
+      ],
+      "newWrong": [],
+      "losses": []
+    },
+    "86": {
+      "manifestSha256": "7bdef187282aafe463396a8fcccfb324fa923ebf87f21d683901113e909c0c07",
+      "subject": "workshop-interpreter/22",
+      "reference": "workshop-interpreter/21",
+      "cases": 29,
+      "fixturePairs": 86,
+      "hostedCalls": 0,
+      "wrong": [
+        0,
+        0
+      ],
+      "exactActionable": [
+        14,
+        14
+      ],
+      "newlyWrong": [],
+      "lost": []
+    },
+    "24": {
+      "lost": [],
+      "newWrong": [],
+      "cases": 24,
+      "priorExact": 12,
+      "currentExact": 12
+    },
+    "sqlite20": {
+      "22": {
+        "cases": 20,
+        "protected": 10,
+        "wrongProtected": 0,
+        "other": 10,
+        "pendingOther": 2,
+        "acceptedMutations": 0,
+        "fixtureCalls": 20
+      },
+      "21.3": {
+        "cases": 20,
+        "protected": 10,
+        "wrongProtected": 0,
+        "other": 10,
+        "pendingOther": 2,
+        "acceptedMutations": 0,
+        "fixtureCalls": 20
+      }
+    }
+  },
+  "controlledPreservationPassed": true,
+  "historicalPreservationPassed": true,
+  "standardChecks": {
+    "unitTestsPassed": 319,
+    "typeCheck": true,
+    "lint": true,
+    "productionBuild": true,
+    "fixtureAndBlindModelScope": "Real provider was not exercised by routine tests or retrospective replay."
+  }
+}

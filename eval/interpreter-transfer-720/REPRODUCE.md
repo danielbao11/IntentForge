@@ -2,6 +2,8 @@
 
 The released interpreter and candidate receive the same 720 synthetic requests and versioned documents. The 120 hand-authored situations each yield three request forms. Each of those 360 frames has two variants. Related variants are correlated. One local native response may serve both arms only when the request, seed, model settings, byte-for-byte native body and physical attempt index match on that same case. Reservations, use of a matching response, and pending proposals requiring no model call are reported separately.
 
+The prespecified challenger was revised to 22.1 after a separate calendar-scope check disqualified its predecessor before collection. [Pre-collection amendment](AMENDMENT.md)
+
 ## Offline verification
 
 Use Node 24, Python 3 and Git from a full repository clone containing both commits in `identity.json`. These commands read archived replies and require no accounts or inference.

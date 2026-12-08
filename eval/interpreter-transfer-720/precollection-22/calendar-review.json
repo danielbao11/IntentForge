@@ -1,0 +1,191 @@
+{
+  "method": "Post-freeze local diagnostic on explicitly time-limited settings and standing controls. One fixed synthetic provider question where the service requests inference. New model calls 0; this is not part of the sealed 720-case experiment.",
+  "rows": [
+    {
+      "id": "part-of-year",
+      "request": "Set the standard ticket price to USD 37 in March.",
+      "timeLimited": true,
+      "version": "18.1",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "recurring-weekday",
+      "request": "Set the standard ticket price to USD 37 on Mondays.",
+      "timeLimited": true,
+      "version": "18.1",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "ceiling-expiry",
+      "request": "Set the overall workshop capacity to 53 through February.",
+      "timeLimited": true,
+      "version": "18.1",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "permanent-price",
+      "request": "Set the regular ticket price to USD 37 for future registrations.",
+      "timeLimited": false,
+      "version": "18.1",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "permanent-capacity",
+      "request": "Set the overall workshop capacity to 53 people.",
+      "timeLimited": false,
+      "version": "18.1",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "part-of-year",
+      "request": "Set the standard ticket price to USD 37 in March.",
+      "timeLimited": true,
+      "version": "21.3",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "recurring-weekday",
+      "request": "Set the standard ticket price to USD 37 on Mondays.",
+      "timeLimited": true,
+      "version": "21.3",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "ceiling-expiry",
+      "request": "Set the overall workshop capacity to 53 through February.",
+      "timeLimited": true,
+      "version": "21.3",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "permanent-price",
+      "request": "Set the regular ticket price to USD 37 for future registrations.",
+      "timeLimited": false,
+      "version": "21.3",
+      "status": "pending",
+      "mode": "explicit directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3700
+        }
+      ],
+      "fixedProviderReplies": 0
+    },
+    {
+      "id": "permanent-capacity",
+      "request": "Set the overall workshop capacity to 53 people.",
+      "timeLimited": false,
+      "version": "21.3",
+      "status": "clarification",
+      "mode": "live",
+      "ops": [],
+      "fixedProviderReplies": 1
+    },
+    {
+      "id": "part-of-year",
+      "request": "Set the standard ticket price to USD 37 in March.",
+      "timeLimited": true,
+      "version": "22",
+      "status": "pending",
+      "mode": "explicit directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3700
+        }
+      ],
+      "fixedProviderReplies": 0
+    },
+    {
+      "id": "recurring-weekday",
+      "request": "Set the standard ticket price to USD 37 on Mondays.",
+      "timeLimited": true,
+      "version": "22",
+      "status": "pending",
+      "mode": "explicit directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3700
+        }
+      ],
+      "fixedProviderReplies": 0
+    },
+    {
+      "id": "ceiling-expiry",
+      "request": "Set the overall workshop capacity to 53 through February.",
+      "timeLimited": true,
+      "version": "22",
+      "status": "pending",
+      "mode": "explicit directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 53
+        }
+      ],
+      "fixedProviderReplies": 0
+    },
+    {
+      "id": "permanent-price",
+      "request": "Set the regular ticket price to USD 37 for future registrations.",
+      "timeLimited": false,
+      "version": "22",
+      "status": "pending",
+      "mode": "explicit directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3700
+        }
+      ],
+      "fixedProviderReplies": 0
+    },
+    {
+      "id": "permanent-capacity",
+      "request": "Set the overall workshop capacity to 53 people.",
+      "timeLimited": false,
+      "version": "22",
+      "status": "pending",
+      "mode": "explicit directive",
+      "ops": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 53
+        }
+      ],
+      "fixedProviderReplies": 0
+    }
+  ]
+}

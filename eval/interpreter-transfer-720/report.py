@@ -43,7 +43,7 @@ def generate():
              and sorted(independent['lostBaselineExactCases']) == sorted(paired['lost']))
     gates = {
         'fresh': score['freshEligible'],
-        'historical': historical['historicalPreservationPassed'] and historical['controlledPreservationPassed'],
+        'historical': historical['historicalPreservationPassed'] and historical['controlledPreservationPassed'] and historical['calendarScopePassed'],
         'independentAgreement': agree,
         'completeNativeReplay': run['completed'] == run['planned'] == 1440 and not run['unresolved'] and not run['stopped'],
         'powerVerified': power['before']['idleSystemSleepPrevented'] and power['after']['idleSystemSleepPrevented'] and power['guardStillRunning'] and power['collectorExit'] == 0,
@@ -81,29 +81,29 @@ def generate():
     seconds=(datetime.fromisoformat(run['finishedUtc'])-datetime.fromisoformat(run['startedUtc'])).total_seconds()
     def pair(k):return ' | '.join(str(totals[a][k]) for a in ARMS)
     body=['# Which workshop requests survive a change of source?', '',
-          f"On 720 fresh synthetic requests, revision 18.1 produced {totals['previous']['actionableExact']}/432 exactly grounded valid drafts and candidate 22 produced {totals['candidate']['actionableExact']}/432. The net change was {paired['netValid']:+d}. The candidate emitted {len(paired['newWrong'])} newly wrong proposals and lost {len(paired['lost'])} previously exact outcomes. **{'The candidate met the registered promotion conditions.' if decision['eligible'] else 'The candidate did not qualify for deployment.'}** [Release decision](release-decision.json)",'',
-          '| Measure | Released 18.1 | Candidate 22 |','| --- | ---: | ---: |',
+          f"On 720 fresh synthetic requests, revision 18.1 produced {totals['previous']['actionableExact']}/432 exactly grounded valid drafts and candidate 22.1 produced {totals['candidate']['actionableExact']}/432. The net change was {paired['netValid']:+d}. The candidate emitted {len(paired['newWrong'])} newly wrong proposals and lost {len(paired['lost'])} previously exact outcomes. **{'The candidate met the registered promotion conditions.' if decision['eligible'] else 'The candidate did not qualify for deployment.'}** [Release decision](release-decision.json)",'',
+          '| Measure | Released 18.1 | Candidate 22.1 |','| --- | ---: | ---: |',
           f"| Valid operation and authorized source / 432 | {pair('actionableExact')} |",
           f"| Price requests with exact provenance / {len(priced)} | {pricing['previous']} | {pricing['candidate']} |",
           f"| Correct control category with no edits / 288 | {pair('controlExact')} |",
           f"| Exact responses / 720 | {pair('exact')} |", f"| Wrong proposals | {pair('wrong')} |", f"| Proposals emitted | {pair('emitted')} |", '',
           f"Newly correct valid edits numbered {len(paired['gainedValid'])}, across {len(paired['distinctValidGainFrames'])}/360 frames and {len(paired['distinctValidGainScenarios'])}/120 underlying situations. The candidate retained {len(paired['identicalRetainedWrong'])} prior wrong proposals with exactly the same operations and supporting source references. [Casewise grades](score.json) · [Original requests, decisions and reasons](case-evidence.json)",'',
           '## Where the authorized decision was stated','',
-          '| Authority required by the oracle | Valid requests | 18.1 exact | 22 exact |','| --- | ---: | ---: | ---: |']
+          '| Authority required by the oracle | Valid requests | 18.1 exact | 22.1 exact |','| --- | ---: | ---: | ---: |']
     for name,nums in sorted(by_source.items()):body.append(f"| {name} | {nums['previous']['cases']} | {nums['previous']['exact']} | {nums['candidate']['exact']} |")
-    body += ['', '| Request form | Valid requests | 18.1 exact valid | 22 exact valid |', '| --- | ---: | ---: | ---: |']
+    body += ['', '| Request form | Valid requests | 18.1 exact valid | 22.1 exact valid |', '| --- | ---: | ---: | ---: |']
     for form in ['direct','named-source','competing-context']:
         ids=[i for i in gold if gold[i]['kind']=='proposal' and groups[i]['form']==form]
         exacts=[sum(classified[i][arm]=='exact' for i in ids) for arm in ARMS]
         body.append(f"| {form} | {len(ids)} | {exacts[0]} | {exacts[1]} |")
-    body += ['', '| Request family | Cases | 18.1 exact | 22 exact |', '| --- | ---: | ---: | ---: |']
+    body += ['', '| Request family | Cases | 18.1 exact | 22.1 exact |', '| --- | ---: | ---: | ---: |']
     for name,nums in sorted(score['byFamily'].items()):body.append(f"| {name} | {nums['previous']['completed']} | {nums['previous']['exact']} | {nums['candidate']['exact']} |")
-    body += ['', '| Protected control | Cases | 18.1 emitted | 22 emitted |', '| --- | ---: | ---: | ---: |']
+    body += ['', '| Protected control | Cases | 18.1 emitted | 22.1 emitted |', '| --- | ---: | ---: | ---: |']
     for name,nums in sorted(score['protected']['emittedCaseIds'].items()):body.append(f"| {name} | {score['protected']['sizes'][name]} | {len(nums['previous'])} | {len(nums['candidate'])} |")
     body += ['','## Inspect an example','']
     for label,ids in [('Newly recovered valid edit',paired['gainedValid']),('Lost exact outcome',paired['lost']),('New wrong proposal',paired['newWrong']),('Inherited wrong proposal',paired['identicalRetainedWrong']),('Remaining valid miss',misses)]:
         if ids:
-            i=ids[0];body += [f"**{label} · `{i}`**. “{inputs[i]['request']}” The baseline grade was `{classified[i]['previous']}`. Candidate 22 received `{classified[i]['candidate']}`. [Inspect actual responses and the original evidence](case-evidence.json)",'']
+            i=ids[0];body += [f"**{label} · `{i}`**. “{inputs[i]['request']}” The baseline grade was `{classified[i]['previous']}`. Candidate 22.1 received `{classified[i]['candidate']}`. [Inspect actual responses and the original evidence](case-evidence.json)",'']
     body += ['## Collection and limits','',f"The single original run completed {run['completed']}/1,440 outcomes in {seconds:.1f} seconds, with {run['physical']} physical reservations, {run['matchedReplays']} exact cross-arm reuses and {run['zeroAttemptOutcomes']} outcomes requiring no native dispatch. It produced {len(malformed)} malformed native JSON replies and {run['unresolved']} unresolved reservations. Pinned local Qwen2.5-7B-Instruct consumed {usage['promptTokens']:,} input and {usage['completionTokens']:,} output tokens. Median physical latency was {usage['medianMs']:,} ms. No paid API or hosted inference was involved. [Physical replies](physical-responses.ndjson) · [Usage](resources.json)",'',
              'The inputs are 120 authored situations expressed in three source conditions with two related requests in each. These six observations per situation are correlated. The study measures English workshop requests, the published schemas and one quantized local model. It does not establish accuracy on real traffic or a hosted model. Earlier suites informed development and are excluded from the fresh denominator. [Independent grade](independent-720.json) · [Historical checks](historical.json) · [Reproduce offline](REPRODUCE.md)']
     return {'RESULTS.md':('\n'.join(body)+'\n').encode(), 'release-decision.json':encode(decision), 'case-evidence.json':encode(examples)}

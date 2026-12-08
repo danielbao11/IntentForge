@@ -53,7 +53,7 @@ try:
     log=directory.with_name(directory.name+'.llama.log')
     assert not log.exists() and not info.exists()
     identity=json.loads((study/'identity.json').read_text())
-    assert identity['revisions']['candidate']=='workshop-interpreter/22'
+    assert identity['revisions']['candidate']=='workshop-interpreter/22.1'
     check_file(binary,identity['runtime']['serverBinarySha256'])
     for shard in identity['runtime']['modelFiles']:
         supplied=args.model_dir/shard['name']
