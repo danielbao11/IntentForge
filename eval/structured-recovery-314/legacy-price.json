@@ -1,0 +1,3779 @@
+{
+  "sourceCommit": "d58dc0b5ad09831a5e36a453306911dd85b9098a",
+  "runtimeTreeHash": "a673180f72dd90924e43b895b0a4d3f65cbdecb5375f404c2123751e6ac07143",
+  "runtimeFiles": {
+    "packages/semantic-engine/engine.test.mjs": "f1a671de82267d3f99023389c66dd05be69ca3879f2a5ef2c2f29cd4e36d7194",
+    "packages/semantic-engine/expression.ts": "2cf1ba8fd619fc5f1d89b63d8ac78d57dccf5ddab942da335eb691866bc13876",
+    "packages/semantic-engine/human-price.ts": "e00312db06541c7a1e5730190be3a94edc800550c3251c30010e31607d3f58b0",
+    "packages/semantic-engine/index.ts": "f481f9b1f8cf59d6ce1a224055f428c0547259adbbc8fd017a4cab4d424d757c",
+    "packages/semantic-engine/package.json": "be720490e214b113e56241ffb37198c56f34a0077712f6b98d9ef9aa9ac30d20",
+    "packages/semantic-engine/quoted-usd.ts": "a8f97798866e6bc0eb73928a208bafa6d41a778bd593570443a81a86a3a8f5a7",
+    "packages/semantic-engine/rule-source.ts": "9aff2c09a003b88d5a1c5ddb835d6b3601cc56537c51644c5bac57697a6af02d",
+    "packages/semantic-engine/ticket-unit.ts": "bdc1e9b5a1fdb0137e8b7b33723191ae172730435325b43020403f97fc51b799",
+    "packages/semantic-engine/types.ts": "c7fd473e807124723e713ac4d4db945991ed694a0202b0028f2979b3aa59b09f",
+    "packages/semantic-engine/validation.ts": "1efe861d24b9490eb4545a02a6c13ac22fc977eb2567cba38ad0f58d17a1dbc6",
+    "server/ai.ts": "0ccaa4052156b534d07a49cb63313988795737ffaf5e3eca4982589c827584d6",
+    "server/api.md": "3a0d1e6607c757481a12c0f7ba6dd7be3ec37bfb373f044a82ada91008381cfd",
+    "server/capacity-decision.ts": "4b316adf02530a7effba543983f65bff1c6fc8b82df4e26cbef1bb983b47994e",
+    "server/change-destination.ts": "b710ef3b51261d50c9bbbd24d3dab93526a9750584eb9190f4833e7fba40a5f8",
+    "server/cited-cent-edit.ts": "e9d3e7cf46fb56b48e14a968754dbe5637246aaad964861876c7e0e0980d8f22",
+    "server/commands.ts": "761b1eb86fb39a4ce83d81d626a50dc69b65d3094c2dca055c4cd3a3b1fd58cf",
+    "server/decision-applicability.ts": "905306c482d187f11b05d4274482313fffc89c773f69d1508214a8203ec32396",
+    "server/explicit-directive.ts": "68bbb9f2faa0008594db53c0d88ed78ed1836097243df1b7293574f4af4a7415",
+    "server/field-assignment.ts": "4f05756e6ee8a7a1dae16d0ac0c24d9373fb5d70359da81b26fdafcc5b352a48",
+    "server/final-workshop-value.ts": "64b558e2284606f5c6131fae7762ad201539476b81491507ac0ab6e777a1908f",
+    "server/grounded-choices.ts": "7ac3d2630148a9b63cbfaa0889ae6dd40f2f41379c4dbb5bea94cdab8ac7674a",
+    "server/grounded-price-selection.ts": "33c6d52b1eac6f3c9bbb74c8751bf31718f505d9d146cd0606a4deb763772b13",
+    "server/http.ts": "bcefb797f3a89da0b7b10e935d292d425e5f45374a8681fc61869bfdd2a75e0b",
+    "server/issued-capacity.ts": "8275066ac9b0132e14d382565addc24596854b3061d886861a76123fad0a23ef",
+    "server/local-store.ts": "3ec3aeda1cb5dae8799a622a37ee16083f6a47c21a5290c42360e4142abb0d9c",
+    "server/local.ts": "dbffbbf211c2b126e97eb21fc45715a235e28f68a6e398c03d4d5782acf9d3be",
+    "server/model.ts": "17bb30083533263b34b562858ceffb39d704cc2263be96b016a765c91cbbf22e",
+    "server/money-request.ts": "048caea03a5fc4a90840ed5cb7661200a0405258ab8c9399a84a8d86ae129e00",
+    "server/named-ticket-rate.ts": "c0b8b3b8af984b3df45b9f736917ad23b5f8f4e672abb99b8cbbbcac0a4cf401",
+    "server/passage-interpretation.ts": "fd4111cf8179c3adae612426c0f9f7df9cd47a11126a308cb942311162e3ee9f",
+    "server/price-assignment.ts": "322de4904f7ded51d50d75defcee41fc931a62eb53b5ab4252011121d27ac8f0",
+    "server/price-boundary.ts": "06498d61cf6ef8c4b4c124d0ed6ba4931e4e98565884de48b38b2959b079020d",
+    "server/price-grounding.ts": "8867f34183e78a893867d2ad8c71b92b8570cee1f37a5467c31b80036a275b33",
+    "server/price-intent.ts": "2c05b3ed376a0f32f06f500edf22f2fd636d8b1dadced06296ebdbb628d4c2d6",
+    "server/price-language.ts": "8fd4635d40864891544f3aec83b27dae761973c3cc73118c8eb39571177c97d8",
+    "server/price-scope-review.ts": "78f82aaaff673909f13b91d33b987dce9debdf487b2bdae6c49fed2d78c435cd",
+    "server/proposal-destination.ts": "e100be6ab4b3d943a4f6527bdf452b95a02649cbe5ca01a735cc96428635d881",
+    "server/rate-directive.ts": "983751d37f646ba83da94037b8089aed2979cf6d538831f7859a0f4dc59bf8d7",
+    "server/registration-request.ts": "e84dd361754c400f7b4f2c428ee73e0a1206d0e9411ad7da4095b532c2a41228",
+    "server/requested-identity.ts": "a4e418a668488b479499ab29feeb588e6c362d05392236f39c3ad5a95c625f45",
+    "server/review.ts": "9c349613e5f7711a74db648cc88846cd043448edf5545f67faf4238190d6a35a",
+    "server/standing-ticket-rate.ts": "c0869fa6772d88899a4e2747e8f04ce498401e9f4557f45b85b32eb33ae2a4e4",
+    "server/store.ts": "83d677eab35839127d542d58e371e56e2911349c19aa675daa941801650b572c",
+    "server/target-scope.ts": "4f839763db0650e6b3c6cbf66fd1f42e44e3ab266d44d73123492d5fe50c5f80",
+    "server/ticket-price.ts": "ae8913307d195c23065f948ada10792872bcd25af4e301295334844ca98634ef",
+    "server/workshop-fields.ts": "649d63ccaaa9597818850263881b74057a71c06cda0c94e181bcbb5aa3f9ac0b"
+  },
+  "summary": {
+    "cases": 118,
+    "typed": 118,
+    "cited": 110,
+    "source": {
+      "document": {
+        "cases": 35,
+        "typed": 35,
+        "cited": 31
+      },
+      "request": {
+        "cases": 83,
+        "typed": 83,
+        "cited": 79
+      }
+    },
+    "families": {
+      "document price": {
+        "cases": 35,
+        "typed": 35,
+        "cited": 31
+      },
+      "direct price": {
+        "cases": 83,
+        "typed": 83,
+        "cited": 79
+      }
+    },
+    "historicalRowsIntact": 118,
+    "rejections": {},
+    "specificPriceWithLiteralAndVersion": 118
+  },
+  "rows": [
+    {
+      "id": "quarry600-002",
+      "family": "document price",
+      "source": "notice-025",
+      "version": 1,
+      "quote": "The program convener approved 41.06 USD as the workshop rate per paying participant.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4106
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4106
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "41.06 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    },
+    {
+      "id": "quarry600-003",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "I am asking for one new flat ticket price, 28 dollars and 24 cents, for standard admission.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2824
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2824
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28 dollars and 24 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-009",
+      "family": "document price",
+      "source": "notice-019",
+      "version": 5,
+      "quote": "The general individual entry rate after the vote is $57.24.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5724
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5724
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$57.24",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-011",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Use 45.33 USD as its replacement for all new paid bookings.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4533
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4533
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "45.33 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-015",
+      "family": "document price",
+      "source": "notice-084",
+      "version": 5,
+      "quote": "Nic: 28 US dollars on the example ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2800
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28 US dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-026",
+      "family": "document price",
+      "source": "notice-214",
+      "version": 5,
+      "quote": "The resulting ordinary registration fee is 41 dollars and 32 cents for each paying visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4132
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4132
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "41 dollars and 32 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-040",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "A paid person reading the new Dyer House board sees 47 dollars and 93 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4793
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4793
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "47 dollars and 93 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-041",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Students and other paid visitors now all receive the same per-person 59 dollars quote.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5900
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5900
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "59 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-048",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The price for the ticket shown in our handbook is 28.38 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2838
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2838
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28.38 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-050",
+      "family": "document price",
+      "source": "notice-220",
+      "version": 1,
+      "quote": "All new paid tickets at this event are $62.96 apiece.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6296
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6296
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$62.96",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    },
+    {
+      "id": "quarry600-052",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "I'd like USD 66.75 to appear when someone books at Grove West.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6675
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6675
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 66.75",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-056",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The check is done and the replacement standard rate is USD 45.37.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4537
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4537
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 45.37",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-072",
+      "family": "document price",
+      "source": "notice-023",
+      "version": 4,
+      "quote": "Posted single-ticket price 34 US dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "34 US dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 5
+    },
+    {
+      "id": "quarry600-079",
+      "family": "document price",
+      "source": "notice-218",
+      "version": 4,
+      "quote": "Entry costs 28.18 dollars per person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2818
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2818
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28.18 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 5
+    },
+    {
+      "id": "quarry600-081",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "A printed sheet says “new fee USD 43.19” for Enamel Tiles.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4319
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4319
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 43.19",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-087",
+      "family": "document price",
+      "source": "notice-018",
+      "version": 4,
+      "quote": "Ordinary admission for one visitor is 37 dollars; the materials budget is separate.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3700
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "37 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 5
+    },
+    {
+      "id": "quarry600-095",
+      "family": "document price",
+      "source": "notice-022",
+      "version": 3,
+      "quote": "Charge quoted for a single standard ticket: USD 31.85.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3185
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3185
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 31.85",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "quarry600-099",
+      "family": "document price",
+      "source": "notice-216",
+      "version": 2,
+      "quote": "Ordinary price bulletin: a single visitor registers at 59 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5900
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5900
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "59 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 3
+    },
+    {
+      "id": "quarry600-100",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The setting I want changed is the standard individual ticket, to 28 dollars and 30 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2830
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2830
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28 dollars and 30 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-102",
+      "family": "document price",
+      "source": "notice-090",
+      "version": 1,
+      "quote": "Standard workshop admission $64 for one paid visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$64",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    },
+    {
+      "id": "quarry600-108",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our clubs agreed on $28.18 for each individual paid ticket at Sawyer Hall.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2818
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2818
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$28.18",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-110",
+      "family": "document price",
+      "source": "notice-024",
+      "version": 5,
+      "quote": "Accepted for new individual registrations: 60 US dollars for each paid spot.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6000
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "60 US dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-115",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please store 37 USD as the regular admission amount.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3700
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "37 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-121",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The operations clerk reports final approval of 36.71 USD per visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3671
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3671
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "36.71 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-123",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "For Wicker Trays, the registration team asked who gets the revised 55 dollars and 16 cents entry price.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5516
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5516
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "55 dollars and 16 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-126",
+      "family": "document price",
+      "source": "notice-094",
+      "version": 5,
+      "quote": "New regular paid fare of 55 dollars and 34 cents passed at the meeting and applies to every participant booking a paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5534
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5534
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "55 dollars and 34 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-130",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The chair settled it yesterday at 51 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5100
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5100
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "51 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-146",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "I have the new ticket amount in my notebook, $40.68 for one paid admission.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4068
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4068
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$40.68",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-149",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Public door price for Paint Stones, USD 35.84 each.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3584
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3584
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 35.84",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-152",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "It's now $66.44 for each paid visitor, and the board approved that amount.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6644
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6644
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$66.44",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-153",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The new tear-off ticket at Sawyer Hall shows $33 for a regular place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3300
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3300
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$33",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-158",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We rejected USD 72.36 and voted through $63 for every new paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6300
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6300
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$63",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-160",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please revise Brook Studio's regular ticket to quote 30.90 dollars to one person signing up for one seat.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3090
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3090
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "30.90 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-165",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The estimate on the back of a Folded Books ticket is $63.80.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6380
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6380
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$63.80",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-170",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please configure the $29 ticket for Patchwork Maps.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2900
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2900
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$29",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-177",
+      "family": "document price",
+      "source": "notice-092",
+      "version": 3,
+      "quote": "Although a materials bill is also recorded, the ordinary paid workshop ticket is specifically USD 56.91 per attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5691
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5691
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 56.91",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "quarry600-182",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our group reviewed an offer of $48.89 for an ordinary place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4889
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4889
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$48.89",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-184",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Use USD 56 as the one general paid fare for Folded Books.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5600
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5600
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 56",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-189",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Who should pay 59.89 dollars for the Stamp Sets session?",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5989
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5989
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "59.89 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-192",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The museum club wants its members to attend Compass Dials at 55 dollars and 48 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5548
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5548
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "55 dollars and 48 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-200",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We have a revised 54 US dollars amount for each paid visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "54 US dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-204",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "It states 59 dollars and 2 cents for an ordinary per-person ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5902
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5902
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "59 dollars and 2 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-206",
+      "family": "document price",
+      "source": "notice-088",
+      "version": 4,
+      "quote": "The group's receipt was $45.95; the regular quoted price per person is separately approved at 39.80 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3980
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3980
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "39.80 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 5
+    },
+    {
+      "id": "quarry600-216",
+      "family": "document price",
+      "source": "notice-222",
+      "version": 3,
+      "quote": "The standard individual price for a new paid ticket is USD 57; don't alter prior receipts.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5700
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 57",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "quarry600-218",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our final decision is 41.75 dollars per person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4175
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4175
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "41.75 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-224",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "For the printed example, one place at Schoolhouse East came to 58.79 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5879
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5879
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "58.79 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-237",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The amount to print on each standard paid Fiber Nets ticket is 29.63 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2963
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2963
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29.63 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-239",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Amira wanted the ticket price written down: each person now pays 56.44 USD to book an ordinary Glazed Tokens place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5644
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5644
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "56.44 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-242",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Set each paid Dyer House booking to the new badge price of 50 dollars and 78 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5078
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5078
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "50 dollars and 78 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-259",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please put the new 29.50 USD ticket arrangement into effect.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2950
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2950
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29.50 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-261",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Starting after the last reservation already issued, book a person on a paid ticket at 44 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "44 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-262",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "At the later meeting we adopted that exact 29 dollars and 55 cents price for everyone.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2955
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2955
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29 dollars and 55 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-265",
+      "family": "document price",
+      "source": "notice-021",
+      "version": 2,
+      "quote": "The common workshop rate, signed by the session chair, is USD 47.70 on each separate paid reservation.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4770
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4770
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 47.70",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 3
+    },
+    {
+      "id": "quarry600-266",
+      "family": "document price",
+      "source": "notice-086",
+      "version": 2,
+      "quote": "The board approved the individual fare of 59.96 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5996
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5996
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "59.96 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 3
+    },
+    {
+      "id": "quarry600-267",
+      "family": "document price",
+      "source": "notice-212",
+      "version": 3,
+      "quote": "Every paying attendee is quoted USD 61.54 per registration.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6154
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6154
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 61.54",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "quarry600-268",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Put USD 36.66 into the standard ticket price for each new visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3666
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3666
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 36.66",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-274",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Its newly signed replacement sets ordinary individual admission at 54 dollars; save the new ticket value.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "54 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-278",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please enter a change concerning the USD 53.10 rate discussed at Grove West.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5310
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5310
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 53.10",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-279",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The desk has written $50 against Nic's name for Card Models.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5000
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$50",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-289",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Put the general single-entrant price at 58 USD for Map Letters.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5800
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "58 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-300",
+      "family": "document price",
+      "source": "notice-224",
+      "version": 5,
+      "quote": "New workshop quote is 52 dollars and 80 cents per paying visitor, in USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5280
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5280
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "52 dollars and 80 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-305",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The final workshop decision is USD-only: quote 63 dollars and 47 cents for one standard paid participant.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6347
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6347
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "63 dollars and 47 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-315",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Its face value is 28.92 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2892
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2892
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28.92 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-322",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The motion for 31.98 dollars carried and is in force.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3198
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3198
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "31.98 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-326",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "I need a correction to the 35 dollars and 93 cents price line in the Dyer House paperwork.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3593
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3593
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "35 dollars and 93 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-331",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The normal quote for one visitor has been voted through at 60.80 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6080
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6080
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "60.80 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-335",
+      "family": "document price",
+      "source": "notice-022",
+      "version": 3,
+      "quote": "Current decision: the paid per-person registration quote is 27.86 dollars; the previous edition is withdrawn.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2786
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2786
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "27.86 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "quarry600-342",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The paper admission slip carries the figure USD 36.22.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3622
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3622
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 36.22",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-355",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Enter USD 39.97 as the standard paid booking price.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3997
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3997
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 39.97",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-358",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We are reprinting the ticket board at Cabinet Handles with a new regular price, 30.16 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3016
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3016
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "30.16 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-359",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Cam handed over a $65.90 receipt at Sawyer Hall.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6590
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6590
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$65.90",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-364",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The figure written beside it is 32.97 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3297
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3297
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "32.97 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-367",
+      "family": "document price",
+      "source": "notice-219",
+      "version": 5,
+      "quote": "One paid participant, one booking, one price of 36 dollars and 47 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3647
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3647
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "36 dollars and 47 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-368",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Set the paid rate to 57.46 dollars a head for the upcoming Rag Paper bookings.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5746
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5746
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "57.46 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-369",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "$63.80 is the agreed final quote for a regular paid seat at Compass Dials.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6380
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6380
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$63.80",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-370",
+      "family": "document price",
+      "source": "notice-225",
+      "version": 1,
+      "quote": "Standard entry charge, $65.38 each for any new workshop participant booking a paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6538
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6538
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$65.38",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    },
+    {
+      "id": "quarry600-371",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "I have a ticket-price authorization from the operations clerk for 34.80 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3480
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3480
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "34.80 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-372",
+      "family": "document price",
+      "source": "notice-025",
+      "version": 1,
+      "quote": "It is agreed that an individual attending under a normal ticket is quoted $41.13.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4113
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4113
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$41.13",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    },
+    {
+      "id": "quarry600-376",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Put its USD 30.49 ordinary one-person admission into the registration app for all new ticket quotes.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3049
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3049
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 30.49",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-381",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Change the standard one-person ticket to USD 53.91.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5391
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5391
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 53.91",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-383",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The printed badge for a paying visitor says 35.71 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3571
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3571
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "35.71 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-385",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We decided against pricing breaks and voted for a flat admission of 29.49 USD for everyone.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2949
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2949
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29.49 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-389",
+      "family": "document price",
+      "source": "notice-024",
+      "version": 5,
+      "quote": "The public pays $41.46 for a single standard admission, according to the signed new schedule.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4146
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4146
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$41.46",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-405",
+      "family": "document price",
+      "source": "notice-217",
+      "version": 3,
+      "quote": "The session chair authorized USD 48.50 as the shared rule for all individual bookings, effective on the next registration.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4850
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4850
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 48.50",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "quarry600-419",
+      "family": "document price",
+      "source": "notice-213",
+      "version": 4,
+      "quote": "Minutes of standing fare vote: the one-person public quote is now 47.20 dollars for every newly booked place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4720
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4720
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "47.20 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 5
+    },
+    {
+      "id": "quarry600-421",
+      "family": "document price",
+      "source": "notice-223",
+      "version": 4,
+      "quote": "Quote 50.27 dollars for a single paid place on this workshop registration form from today.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5027
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5027
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "50.27 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 5
+    },
+    {
+      "id": "quarry600-428",
+      "family": "document price",
+      "source": "notice-095",
+      "version": 1,
+      "quote": "The new authorized one-person ticket is $45.21.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4521
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4521
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$45.21",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    },
+    {
+      "id": "quarry600-430",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Alma drew up a ticket sample with a price of $64.33.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6433
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6433
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$64.33",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-445",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The updated fee beside Morgan's name in the Schoolhouse East notes is 38.29 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3829
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3829
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "38.29 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-459",
+      "family": "document price",
+      "source": "notice-091",
+      "version": 2,
+      "quote": "The vote adopted 46.60 USD per paying participant unanimously.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4660
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4660
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "46.60 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 3
+    },
+    {
+      "id": "quarry600-464",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Adopt only 31 dollars and 19 cents as the general paid registration amount for the entire booking period.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3119
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3119
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "31 dollars and 19 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-480",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We promised USD 38.80 as the new regular fee to open the next intake.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3880
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3880
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 38.80",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-483",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The ticket printer has been updated to 50 dollars and 58 cents per paid visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5058
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5058
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "50 dollars and 58 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-489",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Update that common rate to USD 57.50 per person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5750
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5750
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 57.50",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-491",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Any paying participant at Schoolhouse East should get the new 42.19 USD ticket price.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4219
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4219
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "42.19 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-492",
+      "family": "document price",
+      "source": "notice-221",
+      "version": 2,
+      "quote": "Single ordinary registration, 62.79 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6279
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6279
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "62.79 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 3
+    },
+    {
+      "id": "quarry600-493",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Anyone booking one paid Card Models place should now be quoted 60 USD on screen.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6000
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "60 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-499",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "For a future ordinary booking, change the Sawyer Hall admission box from $25 to $37.19.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3719
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3719
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$37.19",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-511",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The subsidy arrived today; our confirmed new individual ticket is 41.02 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4102
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4102
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "41.02 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-516",
+      "family": "document price",
+      "source": "notice-021",
+      "version": 2,
+      "quote": "Each future individual pays 49.60 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4960
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4960
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "49.60 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 3
+    },
+    {
+      "id": "quarry600-517",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The amount on file in relation to booking W-9660 is 45.09 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4509
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4509
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "45.09 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-524",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Standard paid admission is 40.61 USD per registrant.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4061
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4061
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "40.61 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-526",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Make every paid registration 57 dollars and 32 cents, regardless of which club a person comes from.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5732
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5732
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "57 dollars and 32 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-531",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The amount the desk should quote that attendee is now USD 66.40.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6640
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6640
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 66.40",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-532",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Remy has an agreement at Grove West quoting USD 55.08 for entry.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5508
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5508
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 55.08",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-537",
+      "family": "document price",
+      "source": "notice-019",
+      "version": 5,
+      "quote": "The final vote sets the regular one-attendee ticket at 63 dollars and 55 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6355
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6355
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "63 dollars and 55 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-541",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please handle the 51.50 dollars admission amount in our registration flow.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5150
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5150
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "51.50 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-543",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Please save this change to Grove West pricing: ordinary single admissions are USD 63.38.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6338
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6338
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 63.38",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-551",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "After the second vote we're publishing $56.98 for every new paid Wicker Trays ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5698
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5698
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$56.98",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-554",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our regular visitor should see 39.65 USD on a paid booking.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3965
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3965
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "39.65 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-566",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We promised the returning visitor Nic a ticket quote of 50 US dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5000
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "50 US dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-567",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The accepted individual fee is $34.44; change our regular workshop price to that.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3444
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3444
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$34.44",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-571",
+      "family": "document price",
+      "source": "notice-089",
+      "version": 5,
+      "quote": "Current Patchwork Maps meeting: 54 dollars and 94 cents is the revised single-person rate.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5494
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5494
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "54 dollars and 94 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 6
+    },
+    {
+      "id": "quarry600-574",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The final ticket-only rate was resolved separately at 44.09 USD; change ordinary admission to that figure.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4409
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4409
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "44.09 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-576",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Only the one quoting $50.70 per person is authorized for the new workshop.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5070
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5070
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$50.70",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-577",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Can you handle a price request from Alma for $65.84?",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6584
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6584
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$65.84",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-579",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "They adopted 34 dollars and 44 cents as one flat amount for everybody.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3444
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3444
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "34 dollars and 44 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "quarry600-580",
+      "family": "document price",
+      "source": "notice-085",
+      "version": 1,
+      "quote": "Confirmed decision for new registrations: $42.10 per person on a standard paid ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4210
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4210
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$42.10",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 2
+    }
+  ]
+}

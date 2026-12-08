@@ -129,5 +129,10 @@ jobs:
           python3 -B eval/interpreter-remediation-21-3/check.py
           python3 -B eval/interpreter-remediation-21-3/earlier.py
           python3 -B eval/interpreter-remediation-21-3/other-checks.py
+      - name: Verify contributor-selected citations on the 314 disclosed misses
+        run: |
+          git fetch --no-tags --depth=1 origin d58dc0b5ad09831a5e36a453306911dd85b9098a
+          git fetch --no-tags --depth=1 origin a1fd20d777222984335cd10ec86714264b7e6e9e
+          node eval/structured-recovery-314/audit.mjs --repo . --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo
