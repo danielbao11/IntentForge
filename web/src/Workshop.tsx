@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type {
+  Proposal,
   Registration,
   RegistrationInput,
   Room,
@@ -17,7 +18,7 @@ type Props = {
   recordsKey?: number;
   room: Room;
   review: Review | null;
-  selectedTargets?: readonly string[];
+  inspected?: Proposal;
   busy: boolean;
   showAccepted: () => void;
   lineage?: (target: string) => void;
@@ -33,11 +34,13 @@ function WorkshopSummary({
   spec,
   base,
   selected,
+  credit,
   lineage,
 }: {
   spec: Spec;
   base?: Spec;
   selected: readonly string[];
+  credit: (target: string) => string | undefined;
   lineage: Props["lineage"];
 }) {
   // Show the same field keys as the requests and the decision history.
@@ -66,8 +69,8 @@ function WorkshopSummary({
       <div className="allocation-heading">
         <h2 data-related={selected.includes("title") || undefined}>
           {spec.title}
-          {selected.includes("title") && (
-            <small className="request-marker">Selected request</small>
+          {credit("title") && (
+            <small className="request-marker">{credit("title")}</small>
           )}
         </h2>
         <span
@@ -78,8 +81,8 @@ function WorkshopSummary({
             <del>{count.format(base.capacity)}</del>
           )}
           {count.format(spec.capacity)} places
-          {selected.includes("capacity") && (
-            <small className="request-marker">Selected request</small>
+          {credit("capacity") && (
+            <small className="request-marker">{credit("capacity")}</small>
           )}
         </span>
       </div>
@@ -125,14 +128,17 @@ function WorkshopSummary({
                 <>
                   <span className="sr-only">From </span>
                   <del>{before}</del>
+                  <span className="value-arrow" aria-hidden="true">
+                    →
+                  </span>
                   <span className="sr-only"> to </span>
                 </>
               )}
               <span className="allocation-figure">{value}</span>
+              {credit(key) && (
+                <small className="request-marker">{credit(key)}</small>
+              )}
             </dd>
-            {selected.includes(key) && (
-              <small className="request-marker">Selected request</small>
-            )}
           </div>
         ))}
       </dl>
@@ -253,7 +259,7 @@ export function Workshop({
   recordsKey,
   room,
   review,
-  selectedTargets = [],
+  inspected,
   busy,
   showAccepted,
   lineage,
@@ -261,6 +267,33 @@ export function Workshop({
   full,
   toggleFull,
 }: Props) {
+  const selectedTargets =
+    inspected?.ops.map((op) =>
+      op.op === "set" ? op.target : "field." + op.field.id,
+    ) ?? [];
+  const credit = (target: string) => {
+    if (!review)
+      return inspected && selectedTargets.includes(target)
+        ? "Requested by " + inspected.author.name
+        : undefined;
+    const { candidate } = review.result;
+    if (candidate.resolution?.target === target) return "Resolution option";
+    const names = candidate.proposals
+      .filter((p) =>
+        p.ops.some(
+          (op) =>
+            (op.op === "set" ? op.target : "field." + op.field.id) === target,
+        ),
+      )
+      .map(
+        (p) =>
+          room.proposals.find((original) => original.id === p.id)?.author.name,
+      )
+      .filter(Boolean);
+    return names.length
+      ? "Requested by " + [...new Set(names)].join(", ")
+      : undefined;
+  };
   const original = pendingRegistration(room.roomId)?.payload;
   const [localTab, setLocalTab] = useState<WorkshopView>("form"),
     [name, setName] = useState(original?.name ?? ""),
@@ -377,6 +410,7 @@ export function Workshop({
         spec={spec}
         base={base}
         selected={selectedTargets}
+        credit={credit}
         lineage={lineage}
       />
       <div className="app-tabs" role="group" aria-label="Application views">
@@ -469,12 +503,11 @@ export function Workshop({
                               ? count.format(n) + " available"
                               : "Waitlist open"}
                           </small>
-                          {t === "paid" &&
-                            selectedTargets.includes("priceCents") && (
-                              <small className="request-marker">
-                                Selected request
-                              </small>
-                            )}
+                          {t === "paid" && credit("priceCents") && (
+                            <small className="request-marker">
+                              {credit("priceCents")}
+                            </small>
+                          )}
                         </span>
                         <b>
                           {t === "paid" &&
@@ -525,8 +558,10 @@ export function Workshop({
                   }
                   data-changed={fieldChanges.has(f.id) || undefined}
                 >
-                  {selectedTargets.includes("field." + f.id) && (
-                    <small className="request-marker">Selected request</small>
+                  {credit("field." + f.id) && (
+                    <small className="request-marker">
+                      {credit("field." + f.id)}
+                    </small>
                   )}
                   {fieldChanges.has(f.id) && (
                     <span className="field-diff">

@@ -1,5 +1,11 @@
 # Release checklist
 
+## Decision workflow design
+
+- [x] Compare two opening compositions using the same workshop and engine output.
+- [x] Verify source tracing, the four forecasts, selection before approval, and the working form beside the saved decision.
+- [x] Inspect desktop, tablet and phone layouts, recoverable errors, keyboard focus, enlarged text, touch and reduced motion. [Evidence and reproduction](design/review/decision-sheet/)
+
 ## First-time experience
 
 - [x] Introduce the problem at the home page and link the walkthrough from the README and previous demo entry.

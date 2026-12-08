@@ -69,6 +69,57 @@ export async function firstUse({ page, base, ok }) {
             (text) => text.includes(label) && text.includes("$50 to spare"),
           ),
         );
+      if (index <= 1) {
+        const combined = tab.locator(".tour-combined");
+        assert.equal(await tab.locator(".tour-source-row:visible").count(), 0);
+        assert.match(
+          await combined.innerText(),
+          /reduce the original balance by \$200/,
+        );
+        for (const [name, requestId, edit, amount] of [
+          ["Maya", "maya-access", "8 → 12", "$700"],
+          ["Leo", "leo-cost", "$650 → $750", "$750"],
+        ]) {
+          const author = tab.getByRole("button", {
+            name: name + "’s request alone",
+          });
+          await author.focus();
+          await tab.keyboard.press("Enter");
+          assert.equal(await author.getAttribute("aria-expanded"), "true");
+          const source = tab.locator(".tour-source-row:visible");
+          assert.equal(await source.count(), 1);
+          const request = initial.proposals.find((p) => p.id === requestId);
+          assert.equal(
+            await source.locator("blockquote").innerText(),
+            "“" + request.request + "”",
+          );
+          assert.ok((await source.innerText()).includes(edit));
+          const sourceDoc = initial.sourceHistory.find(
+            (doc) =>
+              doc.id === request.sourceIds[0] &&
+              doc.version === request.sourceVersions[doc.id],
+          );
+          await source
+            .getByText(sourceDoc.title + " · cited source", { exact: true })
+            .click();
+          assert.ok((await source.innerText()).includes(sourceDoc.text));
+          await author.focus();
+          const matched = combined.locator("[data-highlighted]");
+          assert.equal(await matched.count(), 1);
+          assert.ok((await matched.innerText()).includes(amount));
+        }
+        await tab.keyboard.press("Enter");
+        assert.equal(await tab.locator(".tour-source-row:visible").count(), 0);
+        assert.equal(await combined.locator("[data-highlighted]").count(), 0);
+        const equation = tab.getByText("Check the calculation", {
+          exact: true,
+        });
+        await equation.click();
+        assert.match(
+          await combined.innerText(),
+          /28 paid places × \$25 = \$700/,
+        );
+      }
       const before = await roomState(tab);
       assert.deepEqual(before.registrations, initial.registrations);
       assert.equal(before.dataVersion, initial.dataVersion);

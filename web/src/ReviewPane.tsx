@@ -181,6 +181,9 @@ export function ReviewPane({
   return (
     <section
       className="proof proof-sheet"
+      data-review={
+        stale ? "stale" : !review ? "current" : check?.ok ? "ready" : "conflict"
+      }
       aria-label="Will tickets cover the cost?"
     >
       <div className="panel-heading">
@@ -198,81 +201,83 @@ export function ReviewPane({
         )}
       </div>
       <div className="proof-inner">
-        <Status tone={tone}>
-          {stale
-            ? "Review out of date"
-            : !review
-              ? "Accepted plan"
-              : !check?.ok
-                ? "Decision required"
-                : review.approvalId
-                  ? "Approved · waiting to be applied"
-                  : "Ready for review"}
-        </Status>
-        <div className={"proof-outcome" + (formOnly ? " form-outcome" : "")}>
-          {formOnly && (
-            <>
-              <p className="proof-caption">Proposed registration question</p>
-              <h3 className="proof-field-title">{formOnly.label}</h3>
-              <p className="proof-question-meta">
-                Optional dropdown · {formOnly.options.length} choices
-              </p>
-              <ul className="proof-field-options" aria-label="Answer choices">
-                {formOnly.options.map((option) => (
-                  <li key={option}>{option}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          <p className="proof-caption">
+        <div className="proof-verdict">
+          <Status tone={tone}>
             {stale
-              ? "Earlier estimate if every place fills"
-              : review && branch.length > 1
-                ? alternative
-                  ? "With your choice, if every place fills"
-                  : "With these requests, if every place fills"
-                : "Estimate if every place fills"}
-          </p>
-          <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
-            {bal === 0 ? (
-              "Break even"
-            ) : (
+              ? "Review out of date"
+              : !review
+                ? "Accepted plan"
+                : !check?.ok
+                  ? "Decision required"
+                  : review.approvalId
+                    ? "Approved · waiting to be applied"
+                    : "Ready for review"}
+          </Status>
+          <div className={"proof-outcome" + (formOnly ? " form-outcome" : "")}>
+            {formOnly && (
               <>
-                {amount} <span>{bal < 0 ? "short" : "to spare"}</span>
+                <p className="proof-caption">Proposed registration question</p>
+                <h3 className="proof-field-title">{formOnly.label}</h3>
+                <p className="proof-question-meta">
+                  Optional dropdown · {formOnly.options.length} choices
+                </p>
+                <ul className="proof-field-options" aria-label="Answer choices">
+                  {formOnly.options.map((option) => (
+                    <li key={option}>{option}</li>
+                  ))}
+                </ul>
               </>
             )}
-          </h3>
-        </div>
-        {check && !formOnly && (
-          <p className="fine">
-            Before these changes: {projectedBalance(check.base.balanceCents)}.
-          </p>
-        )}
-        {stale && review && (
-          <div className="warn-box proof-stale">
-            <b>The workshop changed during review</b>
-            <p>
-              {check?.baseHead !== room.head
-                ? "Someone updated the app. Return to the requests to see which changes still need review."
-                : check.evidence.data.dataVersion !== room.dataVersion
-                  ? "A registration changed after this estimate. Check again using the latest bookings and their original prices."
-                  : "A request or source changed after this calculation. Review the current requests."}
+            <p className="proof-caption">
+              {stale
+                ? "Earlier estimate if every place fills"
+                : review && branch.length > 1
+                  ? alternative
+                    ? "With your choice, if every place fills"
+                    : "With these requests, if every place fills"
+                  : "Estimate if every place fills"}
             </p>
-            {canRecheck ? (
-              <button
-                className="btn secondary"
-                disabled={busy}
-                onClick={() => preview(review.selection)}
-              >
-                Check again
-              </button>
-            ) : (
-              <button className="btn secondary" onClick={clear}>
-                Dismiss outdated review
-              </button>
-            )}
+            <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
+              {bal === 0 ? (
+                "Break even"
+              ) : (
+                <>
+                  {amount} <span>{bal < 0 ? "short" : "to spare"}</span>
+                </>
+              )}
+            </h3>
           </div>
-        )}
+          {check && !formOnly && (
+            <p className="fine">
+              Before these changes: {projectedBalance(check.base.balanceCents)}.
+            </p>
+          )}
+          {stale && review && (
+            <div className="warn-box proof-stale">
+              <b>The workshop changed during review</b>
+              <p>
+                {check?.baseHead !== room.head
+                  ? "Someone updated the app. Return to the requests to see which changes still need review."
+                  : check.evidence.data.dataVersion !== room.dataVersion
+                    ? "A registration changed after this estimate. Check again using the latest bookings and their original prices."
+                    : "A request or source changed after this calculation. Review the current requests."}
+              </p>
+              {canRecheck ? (
+                <button
+                  className="btn secondary"
+                  disabled={busy}
+                  onClick={() => preview(review.selection)}
+                >
+                  Check again
+                </button>
+              ) : (
+                <button className="btn secondary" onClick={clear}>
+                  Dismiss outdated review
+                </button>
+              )}
+            </div>
+          )}
+        </div>
         {formOnly && check?.ok && !stale ? (
           <details className="proof-finance">
             <summary>Inspect budget calculation</summary>

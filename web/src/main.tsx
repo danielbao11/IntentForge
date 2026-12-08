@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { RoomStatus } from "./Introduction";
 import { GuidedTour } from "./GuidedTour";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
@@ -83,9 +84,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     active.some((p) => p.id === id && canPreview(p, room)),
   );
   const activeCount = active.length;
-  const selectedTargets = active
-    .find((p) => p.id === inspected && canPreview(p, room))
-    ?.ops.map((op) => (op.op === "set" ? op.target : "field." + op.field.id));
+  const inspectedRequest = active.find(
+    (p) => p.id === inspected && canPreview(p, room),
+  );
   const comparisonLabel =
     filtered.length === 1
       ? "Preview 1 change"
@@ -374,16 +375,18 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       <div className="notice-area">
         {issue && (
           <Notice bad>
-            {issue.message}{" "}
-            <button
-              className="link"
-              onClick={() => void refresh().catch((e) => setError(e.message))}
-            >
-              Reconnect
-            </button>{" "}
-            <button className="link" onClick={() => open({ kind: "room" })}>
-              Room settings
-            </button>
+            {issue.message}
+            <span className="connection-actions">
+              <button
+                className="link"
+                onClick={() => void refresh().catch((e) => setError(e.message))}
+              >
+                Reconnect
+              </button>
+              <button className="link" onClick={() => open({ kind: "room" })}>
+                Room settings
+              </button>
+            </span>
           </Notice>
         )}
         {error && !sheet && (
@@ -434,6 +437,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 <article
                   className="request"
                   key={p.id}
+                  data-inspected={
+                    (!review && inspectedRequest?.id === p.id) || undefined
+                  }
                   onFocusCapture={() =>
                     setInspected(filtered.includes(p.id) ? p.id : null)
                   }
@@ -598,7 +604,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
           </button>
           <Workshop
             room={room}
-            selectedTargets={review ? undefined : selectedTargets}
+            inspected={review ? undefined : inspectedRequest}
             review={review}
             full={full}
             toggleFull={() => {
@@ -931,40 +937,34 @@ export default function RoomApp({
       room={state.room}
     />
   ) : (
-    <main className="startup">
-      <Brand />
-      <h1>
-        {state.issue
-          ? "Workshop unavailable"
-          : tour
-            ? "Opening your example…"
-            : "Opening workshop…"}
-      </h1>
+    <RoomStatus tour={tour} issue={!!state.issue}>
       {state.issue && (
         <>
           <Notice bad>{state.issue.message}</Notice>
-          {state.canResumePrevious && (
+          <div className="room-status-actions">
+            {state.canResumePrevious && (
+              <button
+                className="btn secondary"
+                onClick={() => void state.resumePrevious()}
+              >
+                Return to previous workshop
+              </button>
+            )}
+            <button className="btn primary" onClick={() => void state.boot()}>
+              Try again
+            </button>
             <button
               className="btn secondary"
-              onClick={() => void state.resumePrevious()}
+              onClick={() => void state.boot(true)}
             >
-              Return to previous workshop
+              Open new workshop
             </button>
-          )}
-          <button className="btn primary" onClick={() => void state.boot()}>
-            Try again
-          </button>
-          <button
-            className="btn secondary"
-            onClick={() => void state.boot(true)}
-          >
-            Open new workshop
-          </button>
+          </div>
           <a href="/guided.html" className="link">
             Explore the budget calculator
           </a>
         </>
       )}
-    </main>
+    </RoomStatus>
   );
 }

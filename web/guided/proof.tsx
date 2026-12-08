@@ -157,8 +157,10 @@ function Proof() {
             <p className="brief">
               <b>The team’s starting agreement</b>
               <br />
-              40 places, 8 free, $25 paid tickets and $650 in costs. Ticket
-              sales must cover costs if every place fills.
+              {spec.capacity} places, {spec.freePlaces} free,{" "}
+              {dollars(spec.priceCents)} paid tickets and{" "}
+              {dollars(spec.expenseCents)} in costs. Ticket sales must cover
+              costs if every place fills.
             </p>
             <label>
               Maya · Requested free places
@@ -190,6 +192,7 @@ function Proof() {
               <label>
                 <input
                   type="radio"
+                  name="comparison"
                   checked={tab === "requests"}
                   onChange={() => setTab("requests")}
                 />{" "}
@@ -198,6 +201,7 @@ function Proof() {
               <label>
                 <input
                   type="radio"
+                  name="comparison"
                   checked={tab === "price"}
                   onChange={() => setTab("price")}
                 />{" "}

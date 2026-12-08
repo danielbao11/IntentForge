@@ -1,5 +1,9 @@
 # Implementation status
 
+## Visual review of the decision workflow
+
+The opening now links the two proposed edits to the combined outcome. The guide lets a reviewer trace each forecast to an attributed request, inspect the calculation, choose a resolution and compare the approval with the working form. [Rendered screens, before-and-after observations and checks](docs/design/review/decision-sheet/)
+
 ## First-visit comprehension audit
 
 Fresh desktop and phone walkthroughs exposed a missing original forecast and a comparison action that also created a booking. The revised guide introduces the team’s agreement and original $150 cushion first, keeps comparison read-only, and leads directly from approval to the changed app and preserved quote. [Scripted review, screenshots and limitations](docs/design/review/comprehension/)

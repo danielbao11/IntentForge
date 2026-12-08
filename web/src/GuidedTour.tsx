@@ -1,13 +1,31 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { FirstUseHeader } from "./Introduction";
 import { Workshop } from "./Workshop";
+import "./tour-proof.css";
 import { Icon } from "./ui";
 import type { Send } from "./Dialogs";
-import type { Alternative, Preview, Review, Room, Selection } from "./types";
+import type {
+  Alternative,
+  Preview,
+  Proposal,
+  Review,
+  Room,
+  Selection,
+  Spec,
+} from "./types";
 import {
   acceptedRuleSource,
   canPreview,
+  label,
   money,
+  term,
   plan,
   projectedBalance,
   sourcesChanged,
@@ -81,6 +99,221 @@ function changed(preview: Preview, room: Room) {
 function readStep(key: string): 1 | 2 | 3 {
   const saved = sessionStorage.getItem(key);
   return saved === "3" ? 3 : saved === "2" ? 2 : 1;
+}
+
+function RequestedField({
+  proposal,
+  base,
+}: {
+  proposal: Proposal;
+  base: Spec;
+}) {
+  const op = proposal.ops.find((entry) => entry.op === "set");
+  if (!op) return null;
+  return (
+    <span className="tour-change">
+      {label[op.target]}{" "}
+      <b>
+        {term(op.target, base[op.target])} → {term(op.target, op.value)}
+      </b>
+    </span>
+  );
+}
+
+type Forecast = Pick<
+  Preview["witness"],
+  | "revenueCents"
+  | "expenseCents"
+  | "balanceCents"
+  | "paidConfirmed"
+  | "remainingPaid"
+>;
+
+function ForecastRow({
+  name,
+  forecast,
+  original,
+  highlight,
+  className,
+}: {
+  name: ReactNode;
+  forecast: Forecast;
+  original?: Forecast;
+  highlight?: ReadonlySet<keyof Forecast>;
+  className?: string;
+}) {
+  return (
+    <tr className={className}>
+      <th scope="row">
+        {name}
+        <small>
+          {forecast.paidConfirmed + forecast.remainingPaid} paid places
+        </small>
+      </th>
+      {(["revenueCents", "expenseCents"] as const).map((key) => {
+        const difference = original ? forecast[key] - original[key] : 0;
+        return (
+          <td
+            key={key}
+            className="tour-proof-figure"
+            data-changed={difference !== 0 || undefined}
+            data-highlighted={highlight?.has(key) || undefined}
+          >
+            <span>
+              {money(forecast[key])}
+              <span className="tour-proof-unit">
+                {key === "revenueCents" ? " in tickets" : " in costs"}
+              </span>
+            </span>
+            {difference !== 0 && (
+              <small>
+                {money(Math.abs(difference))} {difference < 0 ? "less" : "more"}
+              </small>
+            )}
+          </td>
+        );
+      })}
+      <td
+        className="tour-proof-balance"
+        data-short={forecast.balanceCents < 0 || undefined}
+      >
+        <strong>{projectedBalance(forecast.balanceCents)}</strong>
+      </td>
+    </tr>
+  );
+}
+
+function ForecastSheet({
+  preview,
+  proposals,
+  sourceHistory,
+}: {
+  preview: Preview;
+  proposals: Proposal[];
+  sourceHistory: Room["sourceHistory"];
+}) {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const { base, witness } = preview;
+  const expanded = preview.individual.find(
+    (item) => item.proposalId === expandedId,
+  );
+  const highlighted = new Set(
+    (["revenueCents", "expenseCents"] as const).filter(
+      (key) => expanded && expanded[key] !== base[key],
+    ),
+  );
+  const delta = witness.balanceCents - base.balanceCents;
+  return (
+    <div className="tour-proof-sheet">
+      <table aria-label="Workshop forecasts if every place fills">
+        <thead>
+          <tr>
+            <th scope="col">Plan</th>
+            <th scope="col">Ticket sales</th>
+            <th scope="col">Planned cost</th>
+            <th scope="col">Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ForecastRow
+            className="tour-original"
+            name="Original plan"
+            forecast={base}
+          />
+          {proposals.map((proposal) => {
+            const item = preview.individual.find(
+              (result) => result.proposalId === proposal.id,
+            );
+            if (!item) return null;
+            const open = expandedId === proposal.id;
+            const sourceId = "tour-request-" + proposal.id;
+            return (
+              <Fragment key={proposal.id}>
+                <ForecastRow
+                  className="tour-individual"
+                  name={
+                    <button
+                      type="button"
+                      className="tour-request-link"
+                      aria-expanded={open}
+                      aria-controls={sourceId}
+                      onClick={() => setExpandedId(open ? null : proposal.id)}
+                    >
+                      {proposal.author.name}’s request alone{" "}
+                      <Icon name="chev" size={14} />
+                    </button>
+                  }
+                  forecast={item}
+                  original={base}
+                  highlight={open ? highlighted : undefined}
+                />
+                <tr className="tour-source-row" id={sourceId} hidden={!open}>
+                  <td colSpan={4}>
+                    <div className="tour-quoted-request">
+                      <blockquote>“{proposal.request}”</blockquote>
+                      <RequestedField
+                        proposal={proposal}
+                        base={preview.candidate.baseSpec}
+                      />
+                    </div>
+                    {proposal.sourceIds.map((id) => {
+                      const pinned = sourceHistory.find(
+                        (doc) =>
+                          doc.id === id &&
+                          doc.version === proposal.sourceVersions[id],
+                      );
+                      return (
+                        pinned && (
+                          <details key={id} className="tour-cited-document">
+                            <summary>{pinned.title} · cited source</summary>
+                            <p>{pinned.text}</p>
+                          </details>
+                        )
+                      );
+                    })}
+                  </td>
+                </tr>
+              </Fragment>
+            );
+          })}
+        </tbody>
+        <tfoot className="tour-combined">
+          <ForecastRow
+            name="Both requests together"
+            forecast={witness}
+            highlight={highlighted}
+          />
+          <tr className="tour-proof-calculation">
+            <td colSpan={4}>
+              <p>
+                {delta === 0
+                  ? "Together the requests preserve the original balance."
+                  : "Together the requests " +
+                    (delta < 0 ? "reduce" : "increase") +
+                    " the original balance by " +
+                    money(Math.abs(delta)) +
+                    "."}
+              </p>
+              <details>
+                <summary>Check the calculation</summary>
+                <p>
+                  {witness.paidConfirmed > 0 && (
+                    <>
+                      {money(witness.paidQuotedCents)} in existing paid bookings
+                      +{" "}
+                    </>
+                  )}
+                  {witness.remainingPaid} paid places ×{" "}
+                  {money(witness.priceCents)} = {money(witness.revenueCents)} in
+                  tickets. The workshop costs {money(witness.expenseCents)}.
+                </p>
+              </details>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
 }
 
 export function GuidedTour({
@@ -266,7 +499,6 @@ export function GuidedTour({
   const needsRecovery = !accepted && !usable;
   const blocked = working || !!issue;
   const source = origin && acceptedRuleSource(room, "budget", origin.head);
-  const witness = combined?.witness;
   const original =
     current === 1 && origin && usable
       ? plan(origin.spec, room.registrations)
@@ -317,9 +549,12 @@ export function GuidedTour({
             ))}
           </ol>
         </nav>
-        <section className="tour-stage" aria-labelledby="tour-heading">
+        <section
+          className="tour-stage"
+          aria-labelledby="tour-heading"
+          data-step={current}
+        >
           <div className="tour-intro">
-            <p className="tour-kicker">Guided example · Step {current} of 4</p>
             <h1
               className="tour-title"
               id="tour-heading"
@@ -394,36 +629,15 @@ export function GuidedTour({
                     </div>
                   )}
                   <div className="tour-requests">
-                    {proposals.map((p) => {
-                      const op = p.ops.find((o) => o.op === "set");
-                      return (
-                        <article className="tour-request" key={p.id}>
-                          <div className="tour-person">
-                            <span aria-hidden="true">{p.author.name[0]}</span>
-                            <strong>{p.author.name}</strong>
-                          </div>
-                          <blockquote>“{p.request}”</blockquote>
-                          {op?.op === "set" &&
-                            (op.target === "freePlaces" ||
-                              op.target === "expenseCents") && (
-                              <p className="tour-change">
-                                {op.target === "freePlaces"
-                                  ? "Free places"
-                                  : "Planned cost"}{" "}
-                                <b>
-                                  {op.target === "freePlaces"
-                                    ? origin.spec.freePlaces
-                                    : money(origin.spec.expenseCents)}{" "}
-                                  →{" "}
-                                  {op.target === "freePlaces"
-                                    ? op.value
-                                    : money(Number(op.value))}
-                                </b>
-                              </p>
-                            )}
-                        </article>
-                      );
-                    })}
+                    {proposals.map((p) => (
+                      <article className="tour-request" key={p.id}>
+                        <div className="tour-person">
+                          <strong>{p.author.name}</strong>
+                        </div>
+                        <blockquote>“{p.request}”</blockquote>
+                        <RequestedField proposal={p} base={origin.spec} />
+                      </article>
+                    ))}
                   </div>
                   {booking && (
                     <p className="tour-context">
@@ -475,81 +689,13 @@ export function GuidedTour({
                   </button>
                 </div>
               )}
-              {current === 2 && combined && witness && (
+              {current === 2 && combined && (
                 <>
-                  <div className="tour-comparison">
-                    <div className="tour-singles">
-                      <div className="tour-alone tour-original">
-                        <span>Original plan</span>
-                        <strong>
-                          {projectedBalance(combined.base.balanceCents)}
-                        </strong>
-                        <small>
-                          {combined.base.remainingPaid +
-                            combined.base.paidConfirmed}{" "}
-                          paid places · {money(combined.base.revenueCents)} in
-                          tickets · {money(combined.base.expenseCents)} in costs
-                        </small>
-                      </div>
-                      {proposals.map((proposal) => {
-                        const item = combined.individual.find(
-                          (result) => result.proposalId === proposal.id,
-                        );
-                        if (!item) return null;
-                        const author = proposal.author.name;
-                        return (
-                          <div
-                            className="tour-alone tour-individual"
-                            key={item.proposalId}
-                          >
-                            <span>{author}’s request alone</span>
-                            <strong
-                              className={
-                                item.balanceCents < 0
-                                  ? "tour-negative"
-                                  : "tour-positive"
-                              }
-                            >
-                              {projectedBalance(item.balanceCents)}
-                            </strong>
-                            <small>
-                              {item.remainingPaid + item.paidConfirmed} paid
-                              places · {money(item.revenueCents)} in tickets ·{" "}
-                              {money(item.expenseCents)} in costs
-                            </small>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <div className="tour-combined">
-                      <span>Both requests together</span>
-                      <b
-                        className={
-                          witness.balanceCents < 0
-                            ? "tour-negative"
-                            : "tour-positive"
-                        }
-                      >
-                        {projectedBalance(witness.balanceCents)}
-                      </b>
-                      <p>
-                        More free places leave fewer tickets to sell, just as
-                        the planned cost rises.
-                      </p>
-                      <p className="tour-equation">
-                        {witness.paidConfirmed > 0 && (
-                          <>
-                            {money(witness.paidQuotedCents)} in existing paid
-                            bookings +{" "}
-                          </>
-                        )}
-                        {witness.remainingPaid} paid places ×{" "}
-                        {money(witness.priceCents)} ={" "}
-                        {money(witness.revenueCents)} in tickets. The workshop
-                        costs {money(witness.expenseCents)}.
-                      </p>
-                    </div>
-                  </div>
+                  <ForecastSheet
+                    preview={combined}
+                    proposals={proposals}
+                    sourceHistory={room.sourceHistory}
+                  />
                   {rechecked && !stale && (
                     <p role="status" className="tour-recheck">
                       {rechecked}
@@ -623,6 +769,8 @@ export function GuidedTour({
                     tabIndex={-1}
                     ref={reviewedTerms}
                     className="tour-resolution"
+                    hidden={!choice && !working}
+                    data-preview={choice ? "ready" : undefined}
                   >
                     {choice ? (
                       <>
@@ -644,11 +792,7 @@ export function GuidedTour({
                         </p>
                       </>
                     ) : (
-                      <p>
-                        {working
-                          ? "Checking your selection…"
-                          : "Select an option above to see what it would change."}
-                      </p>
+                      <p>Checking your selection…</p>
                     )}
                   </div>
                   <footer className="tour-actions">
@@ -772,7 +916,7 @@ export function GuidedTour({
                     />
                   </div>
                   <footer className="tour-actions">
-                    <a className="tour-primary" href={workspaceHref}>
+                    <a className="tour-secondary" href={workspaceHref}>
                       Open the full workspace <Icon name="arrow" />
                     </a>
                     <button

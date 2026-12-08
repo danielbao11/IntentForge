@@ -4,7 +4,7 @@ import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
-import { Introduction } from "./Introduction";
+import { Introduction, RoomStatus } from "./Introduction";
 
 const RoomApp = lazy(() => import("./main"));
 const invitation = () =>
@@ -30,13 +30,7 @@ if (!workspace || continueTour)
 
 createRoot(document.getElementById("root")!).render(
   tour || workspace ? (
-    <Suspense
-      fallback={
-        <main aria-busy="true">
-          <p>Opening your workshop…</p>
-        </main>
-      }
-    >
+    <Suspense fallback={<RoomStatus tour={tour} />}>
       <RoomApp tour={tour} continueTour={continueTour} />
     </Suspense>
   ) : (

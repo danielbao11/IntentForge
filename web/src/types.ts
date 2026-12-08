@@ -2,6 +2,7 @@ import {
   plan as evaluatePlan,
   summarize,
 } from "../../packages/semantic-engine/index.ts";
+import type { check } from "../../packages/semantic-engine/index.ts";
 import type { Spec, Field } from "../../packages/semantic-engine/types.ts";
 import { adoptedSource } from "../../packages/semantic-engine/rule-source.ts";
 export type { Spec, Field } from "../../packages/semantic-engine/types.ts";
@@ -184,7 +185,7 @@ export type Selection = {
   rationale?: string;
 };
 export type Preview = {
-  candidate: { baseSpec: Spec };
+  candidate: ReturnType<typeof check>["candidate"];
   alternativeValue?: number;
   base: Witness;
   evidence: {

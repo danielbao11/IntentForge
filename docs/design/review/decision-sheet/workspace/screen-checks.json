@@ -1,0 +1,249 @@
+{
+  "chromium": "151.0.7922.34",
+  "comparisonPaintMs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "ms": 21
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "ms": 23
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ms": 37
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ms": 24
+    }
+  ],
+  "views": [
+    {
+      "filename": "workshop-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "div[data-changed=\"true\"]:nth-child(1) > dd > .value-arrow"
+            ],
+            [
+              "div[data-changed=\"true\"]:nth-child(2) > dd > .value-arrow"
+            ],
+            [
+              "div[data-changed=\"true\"]:nth-child(3) > dd > .value-arrow"
+            ],
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "source-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "blockquote"
+            ],
+            [
+              ".stack > .fine"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "decision-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "div[data-changed=\"true\"]:nth-child(1) > dd > .value-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "div[data-changed=\"true\"]:nth-child(2) > dd > .value-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "div[data-changed=\"true\"]:nth-child(3) > dd > .value-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(4) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "accepted-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "field-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "record-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "workshop-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "pageWidth": 1280,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "pageWidth": 1280,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "div[data-changed=\"true\"]:nth-child(1) > dd > .value-arrow"
+            ],
+            [
+              "div[data-changed=\"true\"]:nth-child(2) > dd > .value-arrow"
+            ],
+            [
+              "div[data-changed=\"true\"]:nth-child(3) > dd > .value-arrow"
+            ],
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "workshop-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".dialog-body > .proof.proof-sheet[data-review=\"conflict\"] > .proof-inner > .proof-verdict > .fine"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[data-review=\"conflict\"] > .proof-inner > .proof-equation > .proof-allocation > dt"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[data-review=\"conflict\"] > .proof-inner > .proof-equation > .proof-allocation > dd"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[data-review=\"conflict\"] > .proof-inner > .proof-equation > div:nth-child(2) > dt"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "workshop-390x844.png",
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "requests-390x844.png",
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "filename": "witness-390x844.png",
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "axeVersion": "4.11.4",
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

@@ -172,6 +172,22 @@ try {
   await compare(owner);
   await owner.getByRole("button", { name: /Set cost to \$700/ }).click();
   await owner.getByLabel("Reason for the decision").waitFor();
+  const allocation = owner.locator(".allocation-values");
+  assert.match(
+    await allocation
+      .locator("div")
+      .filter({ hasText: "Planned cost" })
+      .innerText(),
+    /Resolution option/,
+  );
+  assert.match(
+    await allocation
+      .locator("div")
+      .filter({ hasText: "Free places" })
+      .innerText(),
+    /Requested by Maya/,
+  );
+  assert.doesNotMatch(await allocation.innerText(), /Requested by Leo/);
   assert.match(
     await owner.locator(".proof-total:visible").innerText(),
     /Break even/,

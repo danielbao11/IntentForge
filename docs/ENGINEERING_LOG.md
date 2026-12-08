@@ -1,5 +1,9 @@
 # Engineering log
 
+## December 8 · Follow a proposed change through the figures
+
+A phone render exposed a CSS rule that displayed both source rows while their controls reported them closed. The regression now verifies the closed rows, the exact active proposal and its pinned source text, and the highlighted financial cells after opening and closing the disclosure. The old header also extended to 565 pixels in a 390-pixel viewport with doubled text. Its navigation now wraps according to the available space. [Renders and interaction checks](design/review/decision-sheet/)
+
 ## December 8 · First-visit comprehension
 
 The comparison used to submit a fictional booking. Guided room creation now saves it once through the registration authority. Ordinary rooms keep their empty starting state. A lost creation response recovers the same room and quote, including earlier tour sessions. The phone walkthrough also exposed a focus race on the saved-booking shortcut. The shortcut now moves focus after the record list renders and preserves the form draft. [Observations and before-and-after evidence](design/review/comprehension/)

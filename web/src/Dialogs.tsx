@@ -545,7 +545,10 @@ export function Thread({
     !needsNewInterpretation &&
     !p.priceConfirmation;
   return (
-    <div className="stack request-thread">
+    <div
+      className="stack request-thread"
+      data-clarification={p.status === "clarification" || undefined}
+    >
       <div className="spread thread-byline">
         <span className="actor">
           <span className="avatar">{p.author.name[0]}</span>
@@ -581,21 +584,23 @@ export function Thread({
             workshop supplied the typed edit.
           </p>
         )}
-      <Status
-        tone={
-          p.status === "rejected"
-            ? "bad"
-            : stale || !p.ops.length
-              ? "warn"
-              : "neutral"
-        }
-      >
-        {stale
-          ? sourceChanged
-            ? "Source changed"
-            : "Earlier revision"
-          : p.status}
-      </Status>
+      {(p.status !== "clarification" || stale) && (
+        <Status
+          tone={
+            p.status === "rejected"
+              ? "bad"
+              : stale || !p.ops.length
+                ? "warn"
+                : "neutral"
+          }
+        >
+          {stale
+            ? sourceChanged
+              ? "Source changed"
+              : "Earlier revision"
+            : p.status}
+        </Status>
+      )}
       {p.ops.map((o, i) =>
         o.op === "set" ? (
           <div className="field-sample thread-change" key={i}>

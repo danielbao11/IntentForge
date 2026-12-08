@@ -14,7 +14,7 @@ Maya wants 12 free places. Leo expects costs to rise to $750. Each request alone
 
 You play the organizer. Choose whether to change the ticket price, costs, or number of free places, then approve your choice. Try the updated registration form and check that Jo Park’s earlier free booking keeps its original price. The two requests are prepared examples. The walkthrough saves your decision in a working workshop room.
 
-![Workshop budget comparison showing $150 to spare originally, $50 to spare with either request alone, and a $50 shortfall with both.](docs/design/review/comprehension/compare-1280.png)
+![Two requests traced through ticket sales, planned costs and the combined $50 shortfall.](docs/design/review/decision-sheet/guide/trace-1280.png)
 
 ## Explore on your own
 
@@ -48,7 +48,7 @@ npm run build
 npm start
 ```
 
-[Tests and setup](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Engineering and research notes](docs/ENGINEERING_NOTES.md) · [Earlier research and related work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Requirements and test coverage](docs/TRACEABILITY.md) · [First-visit audit and screenshots](docs/design/review/comprehension/)
+[Tests and setup](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Engineering and research notes](docs/ENGINEERING_NOTES.md) · [Earlier research and related work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Requirements and test coverage](docs/TRACEABILITY.md) · [First-visit audit](docs/design/review/comprehension/) · [Visual review and screenshots](docs/design/review/decision-sheet/)
 
 ## Contributions and license
 

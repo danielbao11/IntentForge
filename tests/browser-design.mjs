@@ -8,6 +8,7 @@ export async function reviewFromRequest({ page, room, ok }) {
   await check.focus();
   const related = tab.locator(".allocation-values [data-related]");
   assert.match(await related.innerText(), /Planned cost/);
+  assert.match(await related.innerText(), /Requested by Leo/);
   assert.match(await related.innerText(), /\$650/);
   assert.equal(
     await tab.getByRole("button", { name: "Reserve place" }).isEnabled(),

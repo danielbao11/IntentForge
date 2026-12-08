@@ -53,18 +53,35 @@ try {
           animations: "disabled",
         });
         const result = await page.evaluate(async () => {
-          const { violations, incomplete } = await window.axe.run(document, {
-            runOnly: {
-              type: "tag",
-              values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+          const { violations, incomplete, passes } = await window.axe.run(
+            document,
+            {
+              runOnly: {
+                type: "tag",
+                values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+              },
             },
-          });
+          );
           const format = (arr) =>
             arr.map((v) => ({
               id: v.id,
               targets: v.nodes.map((n) => n.target),
             }));
+          const contrast = passes.find((rule) => rule.id === "color-contrast");
+          const samples = (contrast?.nodes ?? []).flatMap((node) =>
+            node.any
+              .filter((check) => Number.isFinite(check.data?.contrastRatio))
+              .map((check) => ({
+                target: node.target,
+                ratio: check.data.contrastRatio,
+                required: check.data.expectedContrastRatio,
+                ink: check.data.fgColor,
+                paper: check.data.bgColor,
+              })),
+          );
+          samples.sort((a, b) => a.ratio - b.ratio);
           return {
+            measuredTextContrast: { count: samples.length, lowest: samples[0] },
             pageWidth: document.documentElement.scrollWidth,
             violations: format(violations),
             incomplete: format(incomplete),
@@ -115,6 +132,42 @@ try {
       await capture("requests");
       await compare.click();
       await page.locator(".tour-combined").waitFor();
+      const disclosures = page.locator(
+        ".tour-individual button[aria-controls]",
+      );
+      for (const [index, disclosure] of (await disclosures.all()).entries()) {
+        const target = page.locator(
+          "#" + (await disclosure.getAttribute("aria-controls")),
+        );
+        assert.equal(await disclosure.getAttribute("aria-expanded"), "false");
+        assert.equal(
+          await target.isVisible(),
+          false,
+          "An unopened source must be visually collapsed at " + width,
+        );
+        await disclosure.click();
+        assert.equal(await disclosure.getAttribute("aria-expanded"), "true");
+        assert.ok(
+          await target.isVisible(),
+          "A selected request must show its original text",
+        );
+        if (index === 0) {
+          const source = target.locator("summary").first();
+          await source.click();
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await page.screenshot({
+            path: join(directory, "trace-" + width + ".png"),
+            animations: "disabled",
+          });
+          await source.click();
+        }
+        await disclosure.click();
+        assert.equal(
+          await target.isVisible(),
+          false,
+          "Closing the request must hide its original text",
+        );
+      }
       await capture("compare");
       await page
         .getByRole("button", { name: "See ways to cover the shortfall" })

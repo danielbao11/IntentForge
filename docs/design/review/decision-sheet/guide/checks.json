@@ -1,0 +1,836 @@
+{
+  "chromium": "151.0.7922.34",
+  "views": [
+    {
+      "view": "introduction",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            ".sheet-finding > .sheet-label"
+          ],
+          "ratio": 5.73,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#faf1ee"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".sheet-request:nth-child(1) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ],
+            [
+              ".sheet-request:nth-child(2) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "Try the interactive demo",
+        "top": 280,
+        "bottom": 327
+      }
+    },
+    {
+      "view": "requests",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            "li:nth-child(2)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "Compare their requests",
+        "top": 634,
+        "bottom": 680
+      }
+    },
+    {
+      "view": "compare",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 43,
+        "lowest": {
+          "target": [
+            "th[scope=\"col\"]:nth-child(1)"
+          ],
+          "ratio": 5.84,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#f4f5f6"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "See ways to cover the shortfall",
+        "top": 743,
+        "bottom": 789
+      }
+    },
+    {
+      "view": "options",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 21,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "decision",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 25,
+        "lowest": {
+          "target": [
+            ".tour-option.tour-choice[type=\"button\"]:nth-child(1) > span"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#edf3f8"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "applied",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 52,
+        "lowest": {
+          "target": [
+            ".chosen > span > small"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#4f6271",
+          "paper": "#eef4f8"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "Try the updated form",
+        "top": 567,
+        "bottom": 613
+      }
+    },
+    {
+      "view": "booking",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 47,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "registered",
+      "width": 1440,
+      "height": 900,
+      "measuredTextContrast": {
+        "count": 52,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1440,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "introduction",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            ".sheet-finding > .sheet-label"
+          ],
+          "ratio": 5.73,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#faf1ee"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".sheet-request:nth-child(1) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ],
+            [
+              ".sheet-request:nth-child(2) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "Try the interactive demo",
+        "top": 270,
+        "bottom": 318
+      }
+    },
+    {
+      "view": "requests",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            "li:nth-child(2)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "Compare their requests",
+        "top": 634,
+        "bottom": 680
+      }
+    },
+    {
+      "view": "compare",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 43,
+        "lowest": {
+          "target": [
+            "th[scope=\"col\"]:nth-child(1)"
+          ],
+          "ratio": 5.84,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#f4f5f6"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "See ways to cover the shortfall",
+        "top": 743,
+        "bottom": 789
+      }
+    },
+    {
+      "view": "options",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 21,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "decision",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 25,
+        "lowest": {
+          "target": [
+            ".tour-option.tour-choice[type=\"button\"]:nth-child(1) > span"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#edf3f8"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "applied",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 52,
+        "lowest": {
+          "target": [
+            ".chosen > span > small"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#4f6271",
+          "paper": "#eef4f8"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "Try the updated form",
+        "top": 567,
+        "bottom": 613
+      }
+    },
+    {
+      "view": "booking",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 47,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "registered",
+      "width": 1280,
+      "height": 800,
+      "measuredTextContrast": {
+        "count": 52,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 1280,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "introduction",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            ".sheet-finding > .sheet-label"
+          ],
+          "ratio": 5.73,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#faf1ee"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".sheet-request:nth-child(1) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ],
+            [
+              ".sheet-request:nth-child(2) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "Try the interactive demo",
+        "top": 310,
+        "bottom": 357
+      }
+    },
+    {
+      "view": "requests",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            "li:nth-child(2)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "Compare their requests",
+        "top": 603,
+        "bottom": 649
+      }
+    },
+    {
+      "view": "compare",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 43,
+        "lowest": {
+          "target": [
+            "th[scope=\"col\"]:nth-child(1)"
+          ],
+          "ratio": 5.84,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#f4f5f6"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "See ways to cover the shortfall",
+        "top": 716,
+        "bottom": 762
+      }
+    },
+    {
+      "view": "options",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 21,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "decision",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 25,
+        "lowest": {
+          "target": [
+            ".tour-option.tour-choice[type=\"button\"]:nth-child(1) > span"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#edf3f8"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "applied",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 52,
+        "lowest": {
+          "target": [
+            ".chosen > span > small"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#4f6271",
+          "paper": "#eef4f8"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": [],
+      "nextAction": {
+        "label": "Try the updated form",
+        "top": 256,
+        "bottom": 302
+      }
+    },
+    {
+      "view": "booking",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 47,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "registered",
+      "width": 768,
+      "height": 1024,
+      "measuredTextContrast": {
+        "count": 52,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "introduction",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 27,
+        "lowest": {
+          "target": [
+            ".sheet-finding > .sheet-label"
+          ],
+          "ratio": 5.73,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#faf1ee"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".sheet-request:nth-child(1) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ],
+            [
+              ".sheet-request:nth-child(2) > .sheet-edit > strong > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "Try the interactive demo",
+        "top": 313,
+        "bottom": 360
+      }
+    },
+    {
+      "view": "requests",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 26,
+        "lowest": {
+          "target": [
+            "li:nth-child(2)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "Compare their requests",
+        "top": 623,
+        "bottom": 669
+      }
+    },
+    {
+      "view": "compare",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 46,
+        "lowest": {
+          "target": [
+            "tfoot > tr:nth-child(1) > th[scope=\"row\"] > small"
+          ],
+          "ratio": 5.86,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#fbf4f0"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "See ways to cover the shortfall",
+        "top": 714,
+        "bottom": 760
+      }
+    },
+    {
+      "view": "options",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 20,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "view": "decision",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 24,
+        "lowest": {
+          "target": [
+            ".tour-option.tour-choice[type=\"button\"]:nth-child(1) > span"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#edf3f8"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "view": "applied",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 51,
+        "lowest": {
+          "target": [
+            ".chosen > span > small"
+          ],
+          "ratio": 5.7,
+          "required": "4.5:1",
+          "ink": "#4f6271",
+          "paper": "#eef4f8"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span"
+            ]
+          ]
+        }
+      ],
+      "nextAction": {
+        "label": "Try the updated form",
+        "top": 236,
+        "bottom": 282
+      }
+    },
+    {
+      "view": "booking",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 46,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "view": "registered",
+      "width": 390,
+      "height": 844,
+      "measuredTextContrast": {
+        "count": 51,
+        "lowest": {
+          "target": [
+            "li[data-complete=\"true\"]:nth-child(1)"
+          ],
+          "ratio": 6.38,
+          "required": "4.5:1",
+          "ink": "#52616d",
+          "paper": "#ffffff"
+        }
+      },
+      "pageWidth": 390,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "li[aria-current=\"step\"] > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

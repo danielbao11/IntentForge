@@ -67,8 +67,7 @@ legend {
   margin-top: 32px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid #dce1e5;
-  border-radius: 8px;
+  border-top: 2px solid #244f79;
   background: white;
 }
 .spread section {
@@ -114,8 +113,13 @@ fieldset {
   margin: 24px 0;
 }
 fieldset label {
-  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
   font-weight: 400;
+  cursor: pointer;
 }
 input[type="radio"] {
   accent-color: #244f79;
@@ -190,5 +194,26 @@ button {
   }
   main {
     margin: 24px auto;
+  }
+}
+
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+fieldset {
+  padding-block: 12px 4px;
+  border-bottom: 1px solid #dce1e5;
+}
+.verdict,
+dd {
+  font-variant-numeric: tabular-nums;
+}
+dd {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 741px) {
+  .spread {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   }
 }

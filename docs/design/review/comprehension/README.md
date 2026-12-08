@@ -1,5 +1,7 @@
 # Can a first-time visitor explain the conflict?
 
+These captures document the [earlier first-visit release](https://github.com/danielbao11/IntentForge/tree/0c9da285b9e12cd2402877d43896cf74e0ba1e2e). The [subsequent visual review](../decision-sheet/) shows the current design.
+
 Two teammates ask for different changes to the same app. Each request works alone. Together they would break a prior agreement. The visitor plays the organizer who decides what to change.
 
 This **scripted usability and heuristic assessment** began at the [public home page](https://intentforge.danielb292749.workers.dev/) on December 8, 2026. Separate desktop and phone browser contexts had no account, cookies, saved room or tour progress. The first pass used the interface before inspecting the implementation. The earlier public build was [c86b3a3](https://github.com/danielbao11/IntentForge/commit/c86b3a38ced15eb0610beef959141448e9b7c256). This review involved no human research participants.
