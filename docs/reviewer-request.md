@@ -10,6 +10,21 @@ The original workshop has 40 places, including eight free places, and $25 paid t
 
 The command identifies its interpreter revision in every result. On a checkout that includes the research candidate, use `--revision 23` to select it explicitly. This option is rejected on older checkouts. The revision applies only to this invocation.
 
+## Six requests you can change
+
+These sentences exercise each editable field in the default workshop. Each produced one pending edit with zero model attempts. You can substitute your own price, cost, count, title or dropdown choices. The receipt shows the proposed operation and the accepted configuration.
+
+| Workshop setting | Request |
+| --- | --- |
+| Paid ticket | Set the ticket price to $31.47. |
+| Planned cost | Set the planned workshop expense to $681.25. |
+| Capacity | Set the workshop capacity to 46. |
+| Free allocation | Reserve 11 free places. |
+| Public title | Rename the workshop to “Ink and Paper”. |
+| Registration question | Add an optional dropdown to registration. Use ID finish, label Finish, and options Matte, Satin, Gloss in that order. |
+
+These are examples of the bounded command language. Arbitrary wording is measured separately in the [natural-language evaluation](../eval/source-intent-144/REPRODUCTION.md).
+
 ## Run an inference-dependent request locally
 
 The first example requires only the repository and Node. For a request that needs inference, run your own llama.cpp server with a local GGUF file. The archived model reproduction instructions identify the Qwen model, expected files and runtime configuration. [Model reproduction](../eval/interpreter-resolution-300/REPRODUCE.md)
