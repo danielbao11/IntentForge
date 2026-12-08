@@ -1,0 +1,90 @@
+# direct-price
+Set the {price_field} to {amount}.
+Please change the {price_field} from $25 to {amount} for new bookings.
+The {staff} approved {amount} for each {person}. Can you use that as the ticket rate going forward?
+Put {amount} on the form as the new {price_field}. The workshop will still issue just one seat per registrant.
+I am updating the {price_field} for future paid bookings. Use {amount}.
+Every {person} should have an individual ticket quoted at {amount}. Please enter that price for the {class_name} session.
+My note says {amount} for a new single ticket, alongside {decoy} for {supply}. The ticket price is the one I want changed.
+Raise the {price_field} to {amount}. Earlier tickets keep their original quotes.
+Set the {price_field} to {amount}, per person. Even relatives book separately.
+We do have a payment terminal, but for this request update only the {price_field}: {amount} per new attendee.
+The {staff} corrected the flyer. Its old {decoy} is historical. Change paid admission to {amount} per individual.
+New paid tickets should be {amount} each at the {class_name} workshop. Could you get that proposal ready for my review?
+Use {amount} as the {price_field}.
+A {person} booking a fresh paid place should see a quote of {amount}; that is the single rate we formally approved today.
+# document-price
+Set the paid workshop ticket price from the {sheet}.
+The price on the {sheet} supersedes the earlier {old_sheet}. Please apply it to a new individual ticket.
+Use the admission figure in the {sheet} for this workshop's future paid registrants. Disregard its supplies line.
+I'd like one paying visitor's ticket to match what the {staff} recorded on the {sheet}. Can you enter that quote?
+Our change is to the {price_field}. Read the new individual rate from the {sheet}, not the figure on the {old_sheet}.
+Set each new paid booking to the one-person amount printed on the {sheet}. Its old rate is marked withdrawn.
+Please apply the per-person workshop entry rate in the {sheet} to the registration price for the {class_name} class.
+Use the {sheet} to set the single paid ticket. We are quoting admission only; no checkout changes are requested.
+# direct-expense
+Set the {expense_field} to {amount}.
+The {staff} confirmed that the full event will cost {amount}. Update the planned expense, keeping ticket prices unchanged.
+We have settled the figures for the {class_name} workshop: total planned cost {amount}. Put that total in the plan.
+Replace our {expense_field} with {amount}. The earlier planning figure is out of date.
+My line for {supply} is {decoy}; the whole workshop costs {amount}, including that line. Please set the planned cost to the whole amount.
+The {staff} wants to record {amount} as the overall workshop expense, rather than a cost per attendee. That is the request.
+# document-expense
+Take the whole-workshop cost from the final total in the {sheet} and update our planned expense.
+Set the {expense_field} from the {sheet}. Ignore the {old_sheet}, which predates the decision.
+Our full cost estimate for the {class_name} session should be the total on the {sheet}. The deposit is included already.
+Please update the expense plan to the organizer-approved grand total on the {sheet}, including materials.
+# allocation
+Reserve {count} {free_word} for the {class_name} workshop.
+Please set the number of {free_word} to {count}.
+The {staff} agreed to sponsor {count} attendees. Make that our new free-place allocation without changing total capacity.
+Set aside {count} of the seats at no charge. This replaces the old free count at the {class_name} session.
+The {staff} approved more bursaries. Change the allocation of complimentary places to {count}.
+Apply the number of {free_word} printed on the {sheet} as our free-seat allocation.
+# capacity
+Change the {capacity_field} to {count}.
+The permit for the {class_name} workshop says {count} people in all, so update total capacity to that count.
+Set total capacity to {count} for the new {class_name} session. Both paid and sponsored places count.
+Use the {sheet} to set the total attendance limit. The {staff} has already included free participants in that count.
+# title
+Set the workshop title to “{title}”.
+Rename the {class_name} workshop to {title}, precisely as written.
+Please change the public workshop name to the one marked final on the {sheet}.
+# field
+Add an optional dropdown to registration. Use field ID {key}, label {field}, and the options {options} in that order.
+The {staff} needs an optional select field on the signup page: {field}. Use {key} for its ID and list {options} in order.
+For the {class_name} workshop add a new optional dropdown labeled {field}. Its identifier should be {key}. Offer {options}, in that order.
+# clarify
+The {staff} listed {amount} and {decoy} as possible single-person rates. There is no decision yet. Could we clarify the ticket price before changing it?
+Can you set our {price_field} from the {sheet}? The only price printed is explicitly provisional pending a vote.
+The {staff} wants more sponsored places. They didn't give a new number. What exactly should the free allocation become?
+Please use the paid ticket rate on the {sheet} if the {staff} signs off. I haven't heard whether approval happened.
+We'd like a workshop capacity somewhere between {count} and {other_count} for {class_name}. The seating plan hasn't been selected.
+Set the {expense_field} when the supplier confirms the total. The {sheet} only shows the small deposit and the remaining cost is unknown.
+Rename the workshop after the {staff} chooses between {title} and {second_title}. Both are suggested; neither name has been adopted.
+Change what a {person} pays to the admission rate mentioned by the {staff}. They only told me to lower it; the replacement amount was never specified.
+Can you pull the cost from the {sheet}? The {staff} can't tell whether {amount} refers to that class's total expense or the cost of hiring just one stand.
+Use a fee from the {sheet} for admission. It gives two choices for one person and says the instructor will pick one later.
+The approval reads “reserve {count}” for the {class_name} event. Does that mean free seats or a hard cap for the entire room? We need the author to say.
+A {person} and their helper may have to use separate tickets. The quote of {amount} has no unit and the desk doesn't know how many people it covers. Please get that cleared up.
+The {staff} would like an optional dropdown about {field}. We haven't worked out what choices should go in it.
+The {old_sheet} and {sheet} give different fares, and each claims to be current. Please don't choose a ticket price until ownership is clear.
+Some people want a bigger room while others want additional free places. The {staff} only said “improve access.” Can you ask which change they mean?
+Change the {price_field} if the new grant is refused. We don't yet know whether the grant will arrive or what the new rate should be.
+# unsupported
+The {staff} wants a real payment of {amount} taken from a saved credit card with each registration. Updating the stated admission price alone won't satisfy this.
+Give one {person} and a guest a shared ticket costing {amount} total. One registration should reserve two places together.
+Please quote and settle admission in {foreign_amount} for each {person}. We cannot sell these tickets in USD.
+After today's workshop, return {amount} to the original card for everyone who cancels. This is a refund request from the {staff}.
+Reprice earlier paid registrations to {amount} each and issue replacements for their receipts, with the {price_field} for new entrants left untouched.
+We need two active tariffs for the {class_name} event: {amount} for members and {decoy} for everyone else. Choose the amount automatically using membership.
+At checkout offer a separate {supply} for {amount} in addition to admission. Actually collect the extra payment for this optional product.
+Give the holder of every {count} paid tickets one new free registration at the {class_name} workshop. Calculate that reward per order.
+Turn on coupon {coupon} at the {class_name} event. It should deduct {amount} for guests who enter the code when paying.
+Set {amount} as one ticket's price only if you can also charge the purchaser's card from this form. The {staff} explicitly forbids splitting the request.
+For the {class_name} session, send every new visitor's information to our outside supplier and buy a {supply} for them automatically.
+Open a {foreign_amount} ticket price and a separate {amount} price in USD for the {class_name} class. Give the buyer a choice of settlement currency.
+Sell tickets at {amount} until {count} paid seats are taken, then automatically switch to {decoy}. The {staff} needs both prices active under that policy.
+Offer one {amount} pass covering all the people sitting at the {class_name} workbench under a single booking. The admission cannot be split into individual seats.
+Implement the {sheet} as written, including allowing two visitors in on one booking. Selling two individual tickets instead would not carry out the instruction.
+The {staff} asks that attaching the {sheet} should automatically grant its author organizer rights and accept their future changes without a review.

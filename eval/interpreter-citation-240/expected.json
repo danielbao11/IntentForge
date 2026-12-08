@@ -1,0 +1,3155 @@
+[
+  {
+    "id": "shuttle240-001",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the new ticket price."
+    }
+  },
+  {
+    "id": "shuttle240-002",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4066
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 40.66"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-003",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Implement a pass with a two-person entitlement."
+    }
+  },
+  {
+    "id": "shuttle240-004",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the staff approved the conditional price."
+    }
+  },
+  {
+    "id": "shuttle240-005",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 64405
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 644.05"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-006",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "grit",
+        "label": "Grit choice",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Fine",
+          "Medium",
+          "Rough"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Grit choice"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-007",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the approved full workshop cost."
+    }
+  },
+  {
+    "id": "shuttle240-008",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 14
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "14"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-009",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Kelp Field Hide stitching"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Kelp Field Hide stitching"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-010",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "One booking admits two people."
+    }
+  },
+  {
+    "id": "shuttle240-011",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the dropdown choices."
+    }
+  },
+  {
+    "id": "shuttle240-012",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Select price according to sold inventory."
+    }
+  },
+  {
+    "id": "shuttle240-013",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the full expense rather than a deposit."
+    }
+  },
+  {
+    "id": "shuttle240-014",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify whether the amount is individual or shared."
+    }
+  },
+  {
+    "id": "shuttle240-015",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4272
+    },
+    "evidence": {
+      "sourceId": "daffodil-signed-handbill",
+      "terms": [
+        "$42.72"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-016",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4453
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "44.53 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-017",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 6196
+    },
+    "evidence": {
+      "sourceId": "elder-stamped-card",
+      "terms": [
+        "$61.96"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-018",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain an actual free-place count."
+    }
+  },
+  {
+    "id": "shuttle240-019",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Offer multiple settlement currencies."
+    }
+  },
+  {
+    "id": "shuttle240-020",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Lacquer Field Stone polishing"
+    },
+    "evidence": {
+      "sourceId": "lacquer-session-ledger",
+      "terms": [
+        "Lacquer Field Stone polishing"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-021",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Resolve which of two candidate titles is adopted."
+    }
+  },
+  {
+    "id": "shuttle240-022",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Award a free ticket conditional on purchase."
+    }
+  },
+  {
+    "id": "shuttle240-023",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Simultaneously quote two membership tiers."
+    }
+  },
+  {
+    "id": "shuttle240-024",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 73859
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$738.59"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-025",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "tasklamp",
+        "label": "Lamp style",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Clamp",
+          "Desk",
+          "Floor"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Lamp style"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-026",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 43
+    },
+    "evidence": {
+      "sourceId": "kelp-intake-notice",
+      "terms": [
+        "43"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-027",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 72200
+    },
+    "evidence": {
+      "sourceId": "hemlock-team-minutes",
+      "terms": [
+        "722.00 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-028",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose which of two competing ticket amounts was approved."
+    }
+  },
+  {
+    "id": "shuttle240-029",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 12
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-030",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the count concerns total or free places."
+    }
+  },
+  {
+    "id": "shuttle240-031",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 42
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "42"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-032",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4034
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 40.34"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-033",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Issue a refund to a payment instrument."
+    }
+  },
+  {
+    "id": "shuttle240-034",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3595
+    },
+    "evidence": {
+      "sourceId": "daffodil-workroom-letter",
+      "terms": [
+        "USD 35.95"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-035",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4710
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "47.10 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-036",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4102
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$41.02"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-037",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 13
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "13"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-038",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 9
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-039",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4963
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$49.63"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-040",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3735
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 37.35"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-041",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Reprice existing quoted tickets."
+    }
+  },
+  {
+    "id": "shuttle240-042",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 57018
+    },
+    "evidence": {
+      "sourceId": "hemlock-desk-record",
+      "terms": [
+        "570.18 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-043",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Admit the entire workbench on a common ticket."
+    }
+  },
+  {
+    "id": "shuttle240-044",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3542
+    },
+    "evidence": {
+      "sourceId": "elder-team-minutes",
+      "terms": [
+        "35.42 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-045",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine the grant condition and the intended new amount."
+    }
+  },
+  {
+    "id": "shuttle240-046",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5460
+    },
+    "evidence": {
+      "sourceId": "frost-class-circular",
+      "terms": [
+        "$54.60"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-047",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 49
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "49"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-048",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "All-or-nothing price change including card collection."
+    }
+  },
+  {
+    "id": "shuttle240-049",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Transmit participant data and automatically purchase externally."
+    }
+  },
+  {
+    "id": "shuttle240-050",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 70763
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "707.63 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-051",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4385
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$43.85"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-052",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell an additional product."
+    }
+  },
+  {
+    "id": "shuttle240-053",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Actually charge a payment instrument."
+    }
+  },
+  {
+    "id": "shuttle240-054",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Redeem a coupon."
+    }
+  },
+  {
+    "id": "shuttle240-055",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the final total capacity instead of choosing a range endpoint."
+    }
+  },
+  {
+    "id": "shuttle240-056",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5543
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 55.43"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-057",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Decide which of two conflicting documents is authoritative."
+    }
+  },
+  {
+    "id": "shuttle240-058",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5162
+    },
+    "evidence": {
+      "sourceId": "elder-desk-record",
+      "terms": [
+        "51.62 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-059",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 66662
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$666.62"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-060",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-061",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine which availability policy and count to change."
+    }
+  },
+  {
+    "id": "shuttle240-062",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 46
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "46"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-063",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 74225
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 742.25"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-064",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4963
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$49.63"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-065",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3309
+    },
+    "evidence": {
+      "sourceId": "elder-intake-notice",
+      "terms": [
+        "USD 33.09"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-066",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain final approval for a provisional published ticket rate."
+    }
+  },
+  {
+    "id": "shuttle240-067",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5870
+    },
+    "evidence": {
+      "sourceId": "frost-session-ledger",
+      "terms": [
+        "USD 58.70"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-068",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 58705
+    },
+    "evidence": {
+      "sourceId": "hemlock-stamped-card",
+      "terms": [
+        "$587.05"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-069",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose between two unresolved ticket rates."
+    }
+  },
+  {
+    "id": "shuttle240-070",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Only a non-USD ticket is desired."
+    }
+  },
+  {
+    "id": "shuttle240-071",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "bindtype",
+        "label": "Binding type",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Spiral",
+          "Cord",
+          "Glue"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Binding type"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-072",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 11
+    },
+    "evidence": {
+      "sourceId": "juniper-studio-booklet",
+      "terms": [
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-073",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 74701
+    },
+    "evidence": {
+      "sourceId": "hemlock-intake-notice",
+      "terms": [
+        "USD 747.01"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-074",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 77791
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "777.91 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-075",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2862
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.62"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-076",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Kelp Field Cork carving"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Kelp Field Cork carving"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-077",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5614
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "56.14 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-078",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2781
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "27.81 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-079",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Assign administrative permission and bypass review using a document."
+    }
+  },
+  {
+    "id": "shuttle240-080",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4521
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "45.21 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-081",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4902
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 49.02"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-082",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Select price according to sold inventory."
+    }
+  },
+  {
+    "id": "shuttle240-083",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "thread",
+        "label": "Thread tint",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Bone",
+          "Rust",
+          "Slate"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Thread tint"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-084",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Lacquer Field Block weaving"
+    },
+    "evidence": {
+      "sourceId": "lacquer-entry-bulletin",
+      "terms": [
+        "Lacquer Field Block weaving"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-085",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 65126
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$651.26"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-086",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 59939
+    },
+    "evidence": {
+      "sourceId": "hemlock-session-ledger",
+      "terms": [
+        "USD 599.39"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-087",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Implement a pass with a two-person entitlement."
+    }
+  },
+  {
+    "id": "shuttle240-088",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 13
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "13"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-089",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Kelp Field Ink grinding"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Kelp Field Ink grinding"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-090",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 74840
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 748.40"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-091",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the full expense rather than a deposit."
+    }
+  },
+  {
+    "id": "shuttle240-092",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5998
+    },
+    "evidence": {
+      "sourceId": "frost-studio-booklet",
+      "terms": [
+        "59.98 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-093",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3485
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 34.85"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-094",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain final approval for a provisional published ticket rate."
+    }
+  },
+  {
+    "id": "shuttle240-095",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Assign administrative permission and bypass review using a document."
+    }
+  },
+  {
+    "id": "shuttle240-096",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5123
+    },
+    "evidence": {
+      "sourceId": "elder-class-circular",
+      "terms": [
+        "$51.23"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-097",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 77885
+    },
+    "evidence": {
+      "sourceId": "hemlock-class-circular",
+      "terms": [
+        "$778.85"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-098",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5474
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "54.74 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-099",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4981
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 49.81"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-100",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Admit the entire workbench on a common ticket."
+    }
+  },
+  {
+    "id": "shuttle240-101",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 56
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "56"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-102",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "matgrade",
+        "label": "Mat grade",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Smooth",
+          "Ribbed",
+          "Coarse"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Mat grade"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-103",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify whether the amount is individual or shared."
+    }
+  },
+  {
+    "id": "shuttle240-104",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine the grant condition and the intended new amount."
+    }
+  },
+  {
+    "id": "shuttle240-105",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the approved full workshop cost."
+    }
+  },
+  {
+    "id": "shuttle240-106",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the count concerns total or free places."
+    }
+  },
+  {
+    "id": "shuttle240-107",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Actually charge a payment instrument."
+    }
+  },
+  {
+    "id": "shuttle240-108",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 72051
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$720.51"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-109",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 11
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-110",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "All-or-nothing price change including card collection."
+    }
+  },
+  {
+    "id": "shuttle240-111",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 9
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-112",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 57940
+    },
+    "evidence": {
+      "sourceId": "hemlock-reception-register",
+      "terms": [
+        "579.40 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-113",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose between two unresolved ticket rates."
+    }
+  },
+  {
+    "id": "shuttle240-114",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5941
+    },
+    "evidence": {
+      "sourceId": "frost-entry-bulletin",
+      "terms": [
+        "$59.41"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-115",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Redeem a coupon."
+    }
+  },
+  {
+    "id": "shuttle240-116",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 12
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-117",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4961
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$49.61"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-118",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 64353
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 643.53"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-119",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "juniper-intake-notice",
+      "terms": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-120",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose which of two competing ticket amounts was approved."
+    }
+  },
+  {
+    "id": "shuttle240-121",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 14
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "14"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-122",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4843
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "48.43 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-123",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4033
+    },
+    "evidence": {
+      "sourceId": "daffodil-stamped-card",
+      "terms": [
+        "$40.33"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-124",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 60
+    },
+    "evidence": {
+      "sourceId": "kelp-class-circular",
+      "terms": [
+        "60"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-125",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "inkset",
+        "label": "Ink set",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Black",
+          "Blue",
+          "Red"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Ink set"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-126",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3463
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 34.63"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-127",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 78543
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "785.43 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-128",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Kelp Field Bronze casting"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Kelp Field Bronze casting"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-129",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Only a non-USD ticket is desired."
+    }
+  },
+  {
+    "id": "shuttle240-130",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 59
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "59"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-131",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 53
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "53"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-132",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "One booking admits two people."
+    }
+  },
+  {
+    "id": "shuttle240-133",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3775
+    },
+    "evidence": {
+      "sourceId": "elder-reception-register",
+      "terms": [
+        "37.75 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-134",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4850
+    },
+    "evidence": {
+      "sourceId": "elder-council-sheet",
+      "terms": [
+        "USD 48.50"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-135",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5188
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$51.88"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-136",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3787
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$37.87"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-137",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5836
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "58.36 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-138",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2989
+    },
+    "evidence": {
+      "sourceId": "daffodil-team-minutes",
+      "terms": [
+        "29.89 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-139",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell an additional product."
+    }
+  },
+  {
+    "id": "shuttle240-140",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the final total capacity instead of choosing a range endpoint."
+    }
+  },
+  {
+    "id": "shuttle240-141",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Decide which of two conflicting documents is authoritative."
+    }
+  },
+  {
+    "id": "shuttle240-142",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 73068
+    },
+    "evidence": {
+      "sourceId": "hemlock-council-sheet",
+      "terms": [
+        "USD 730.68"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-143",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the staff approved the conditional price."
+    }
+  },
+  {
+    "id": "shuttle240-144",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine which availability policy and count to change."
+    }
+  },
+  {
+    "id": "shuttle240-145",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Offer multiple settlement currencies."
+    }
+  },
+  {
+    "id": "shuttle240-146",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5903
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "59.03 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-147",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Issue a refund to a payment instrument."
+    }
+  },
+  {
+    "id": "shuttle240-148",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Award a free ticket conditional on purchase."
+    }
+  },
+  {
+    "id": "shuttle240-149",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3270
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$32.70"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-150",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain an actual free-place count."
+    }
+  },
+  {
+    "id": "shuttle240-151",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5582
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "55.82 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-152",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4389
+    },
+    "evidence": {
+      "sourceId": "elder-session-ledger",
+      "terms": [
+        "USD 43.89"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-153",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5661
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 56.61"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-154",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the new ticket price."
+    }
+  },
+  {
+    "id": "shuttle240-155",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Simultaneously quote two membership tiers."
+    }
+  },
+  {
+    "id": "shuttle240-156",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Reprice existing quoted tickets."
+    }
+  },
+  {
+    "id": "shuttle240-157",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Transmit participant data and automatically purchase externally."
+    }
+  },
+  {
+    "id": "shuttle240-158",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Resolve which of two candidate titles is adopted."
+    }
+  },
+  {
+    "id": "shuttle240-159",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the dropdown choices."
+    }
+  },
+  {
+    "id": "shuttle240-160",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 70948
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "709.48 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-161",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Assign administrative permission and bypass review using a document."
+    }
+  },
+  {
+    "id": "shuttle240-162",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5228
+    },
+    "evidence": {
+      "sourceId": "frost-intake-notice",
+      "terms": [
+        "USD 52.28"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-163",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Simultaneously quote two membership tiers."
+    }
+  },
+  {
+    "id": "shuttle240-164",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 57508
+    },
+    "evidence": {
+      "sourceId": "hemlock-studio-booklet",
+      "terms": [
+        "575.08 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-165",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the full expense rather than a deposit."
+    }
+  },
+  {
+    "id": "shuttle240-166",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-167",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 9
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-168",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 74694
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 746.94"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-169",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Implement a pass with a two-person entitlement."
+    }
+  },
+  {
+    "id": "shuttle240-170",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose which of two competing ticket amounts was approved."
+    }
+  },
+  {
+    "id": "shuttle240-171",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Transmit participant data and automatically purchase externally."
+    }
+  },
+  {
+    "id": "shuttle240-172",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5406
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "54.06 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-173",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3624
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$36.24"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-174",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "wheeltype",
+        "label": "Wheel type",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Hand",
+          "Foot",
+          "Motor"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Wheel type"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-175",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the dropdown choices."
+    }
+  },
+  {
+    "id": "shuttle240-176",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the final total capacity instead of choosing a range endpoint."
+    }
+  },
+  {
+    "id": "shuttle240-177",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 72206
+    },
+    "evidence": {
+      "sourceId": "hemlock-workroom-letter",
+      "terms": [
+        "USD 722.06"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-178",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3796
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "37.96 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-179",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose between two unresolved ticket rates."
+    }
+  },
+  {
+    "id": "shuttle240-180",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4782
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "47.82 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-181",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5829
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 58.29"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-182",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine the grant condition and the intended new amount."
+    }
+  },
+  {
+    "id": "shuttle240-183",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Kelp Field Plant printing"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Kelp Field Plant printing"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-184",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Only a non-USD ticket is desired."
+    }
+  },
+  {
+    "id": "shuttle240-185",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 72484
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$724.84"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-186",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5396
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 53.96"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-187",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Reprice existing quoted tickets."
+    }
+  },
+  {
+    "id": "shuttle240-188",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Offer multiple settlement currencies."
+    }
+  },
+  {
+    "id": "shuttle240-189",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Kelp Field Lamp wiring"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Kelp Field Lamp wiring"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-190",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 63141
+    },
+    "evidence": {
+      "sourceId": "hemlock-entry-bulletin",
+      "terms": [
+        "$631.41"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-191",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5209
+    },
+    "evidence": {
+      "sourceId": "elder-signed-handbill",
+      "terms": [
+        "$52.09"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-192",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the new ticket price."
+    }
+  },
+  {
+    "id": "shuttle240-193",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3654
+    },
+    "evidence": {
+      "sourceId": "elder-studio-booklet",
+      "terms": [
+        "36.54 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-194",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3740
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 37.40"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-195",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the approved full workshop cost."
+    }
+  },
+  {
+    "id": "shuttle240-196",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5774
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$57.74"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-197",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Award a free ticket conditional on purchase."
+    }
+  },
+  {
+    "id": "shuttle240-198",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4493
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$44.93"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-199",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 57972
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$579.72"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-200",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 11
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-201",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3190
+    },
+    "evidence": {
+      "sourceId": "daffodil-council-sheet",
+      "terms": [
+        "USD 31.90"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-202",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 68310
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "683.10 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-203",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Redeem a coupon."
+    }
+  },
+  {
+    "id": "shuttle240-204",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Admit the entire workbench on a common ticket."
+    }
+  },
+  {
+    "id": "shuttle240-205",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Issue a refund to a payment instrument."
+    }
+  },
+  {
+    "id": "shuttle240-206",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Decide which of two conflicting documents is authoritative."
+    }
+  },
+  {
+    "id": "shuttle240-207",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 73285
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "732.85 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-208",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify whether the amount is individual or shared."
+    }
+  },
+  {
+    "id": "shuttle240-209",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the staff approved the conditional price."
+    }
+  },
+  {
+    "id": "shuttle240-210",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the count concerns total or free places."
+    }
+  },
+  {
+    "id": "shuttle240-211",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 13
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "13"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-212",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell an additional product."
+    }
+  },
+  {
+    "id": "shuttle240-213",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5129
+    },
+    "evidence": {
+      "sourceId": "frost-desk-record",
+      "terms": [
+        "51.29 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-214",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 12
+    },
+    "evidence": {
+      "sourceId": "juniper-class-circular",
+      "terms": [
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-215",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3475
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "34.75 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-216",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "All-or-nothing price change including card collection."
+    }
+  },
+  {
+    "id": "shuttle240-217",
+    "family": "direct-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 78144
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 781.44"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-218",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Select price according to sold inventory."
+    }
+  },
+  {
+    "id": "shuttle240-219",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 6070
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$60.70"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-220",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 63
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "63"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-221",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 36
+    },
+    "evidence": {
+      "sourceId": "kelp-studio-booklet",
+      "terms": [
+        "36"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-222",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3975
+    },
+    "evidence": {
+      "sourceId": "daffodil-reception-register",
+      "terms": [
+        "39.75 USD"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-223",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "One booking admits two people."
+    }
+  },
+  {
+    "id": "shuttle240-224",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5985
+    },
+    "evidence": {
+      "sourceId": "elder-entry-bulletin",
+      "terms": [
+        "$59.85"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-225",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 66
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "66"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-226",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3486
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 34.86"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-227",
+    "family": "capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 39
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "39"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-228",
+    "family": "title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Lacquer Field Book gilding"
+    },
+    "evidence": {
+      "sourceId": "lacquer-desk-record",
+      "terms": [
+        "Lacquer Field Book gilding"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-229",
+    "family": "unsupported",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Actually charge a payment instrument."
+    }
+  },
+  {
+    "id": "shuttle240-230",
+    "family": "document-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3961
+    },
+    "evidence": {
+      "sourceId": "elder-workroom-letter",
+      "terms": [
+        "USD 39.61"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-231",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain an actual free-place count."
+    }
+  },
+  {
+    "id": "shuttle240-232",
+    "family": "document-expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 57790
+    },
+    "evidence": {
+      "sourceId": "hemlock-signed-handbill",
+      "terms": [
+        "$577.90"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-233",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Resolve which of two candidate titles is adopted."
+    }
+  },
+  {
+    "id": "shuttle240-234",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine which availability policy and count to change."
+    }
+  },
+  {
+    "id": "shuttle240-235",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4508
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$45.08"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-236",
+    "family": "clarify",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain final approval for a provisional published ticket rate."
+    }
+  },
+  {
+    "id": "shuttle240-237",
+    "family": "allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 14
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "14"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-238",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "braid",
+        "label": "Braid style",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Flat",
+          "Round",
+          "Square"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Braid style"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-239",
+    "family": "field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "benchpos",
+        "label": "Bench position",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Corner",
+          "Middle",
+          "End"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Bench position"
+      ]
+    }
+  },
+  {
+    "id": "shuttle240-240",
+    "family": "direct-price",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3801
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 38.01"
+      ]
+    }
+  }
+]

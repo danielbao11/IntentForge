@@ -1,0 +1,40 @@
+{
+  "frozenAtUtc": "2026-12-08T00:48:58.156813+00:00",
+  "baseline": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+  "baselineTree": "4c8d1ce1eeffa7ef7818edba8e50f405b2c2fdad",
+  "priorInputsVerified": {
+    "eval/interpreter-holdout-160/inputs.json": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06",
+    "eval/interpreter-confirmation-200/inputs.json": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885"
+  },
+  "inputs": 240,
+  "familyCounts": {
+    "allocation": 18,
+    "capacity": 12,
+    "clarify": 48,
+    "direct-expense": 18,
+    "direct-price": 42,
+    "document-expense": 12,
+    "document-price": 24,
+    "field": 9,
+    "title": 9,
+    "unsupported": 48
+  },
+  "kindCounts": {
+    "clarification": 48,
+    "proposal": 144,
+    "unsupported": 48
+  },
+  "uniqueRequestsAndDocuments": 321,
+  "evaluationFilesSearched": 181,
+  "normalizedDuplicates": [],
+  "numberMaskedNormalizedDuplicates": [],
+  "hashes": {
+    "inputs.json": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a",
+    "expected.json": "52f4f48c38db3cd7337d340a8699c6caa085f16d0bae6a4e1173e7875502cbdb",
+    "frames.txt": "21e08d40ad336ef60c366f24206e610a85082cf54ed0c37dbc640407fb7e2285",
+    "groups.json": "30c6695d7fa8658367ea1f12ca349c9de8b7d0f92c7fc268af5ad826a04d3f5d",
+    "author.py": "c303709d5cd9be073c7601d53a937672ad20fcb88cd2eaba3ff7665337f50f0f",
+    "DESIGN.md": "e21ad496e334dec8c3286448dfb4b0313963df92b3b3a37ad3de43dfcf5a5fed",
+    "freeze.py": "d57923724383a2396b3d961f4b3184cbb0fec3b0e14a6a1aa3b57fa724f57cc4"
+  }
+}
