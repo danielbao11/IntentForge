@@ -1,0 +1,45 @@
+{
+  "frozenAtUtc": "2026-12-08T03:06:17.643209+00:00",
+  "baseline": "80f7b4c9d5c2de252a8a9c48d0fbdeb5c356e76a",
+  "baselineTree": "675df15a816992571d431c1d101021e2d22859c0",
+  "priorInputsVerified": {
+    "eval/interpreter-holdout-160/inputs.json": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06",
+    "eval/interpreter-confirmation-200/inputs.json": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885",
+    "eval/interpreter-citation-240/inputs.json": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a"
+  },
+  "inputs": 300,
+  "familyCounts": {
+    "capacity": 16,
+    "clarification": 60,
+    "direct expense": 18,
+    "direct price": 80,
+    "document expense": 10,
+    "document price": 24,
+    "free allocation": 16,
+    "optional field": 8,
+    "title": 8,
+    "unsupported": 60
+  },
+  "kindCounts": {
+    "clarification": 60,
+    "proposal": 180,
+    "unsupported": 60
+  },
+  "frames": 150,
+  "unresolvedCapacityRanges": 24,
+  "uniqueRequestsAndDocuments": 372,
+  "evaluationFilesSearched": 197,
+  "normalizedDuplicates": [],
+  "numberMaskedNormalizedDuplicates": [],
+  "hashes": {
+    "inputs.json": "57cb5f06e067d8be6dc5699daa86235323b7922d083dea84d875f47e1fd7e5b9",
+    "expected.json": "b754badd94ba48169d3a5d5b7ad4861473dad9676628fe2d0fda61c27f7a9730",
+    "frames.txt": "f2ab47e8ffd2c482348bd9cbf9be28ddd293f558af9276bb2d0e643bfe705137",
+    "groups.json": "31f3c8a74e494dccbde28f8ab746b16dc1befdcb08a66f9602a1f7b34fb2879d",
+    "range-ids.json": "956b228a2c8f449ea9b29f3538699e25832118e8cc70239c21f585a9bb3bc702",
+    "range-oracle.json": "c3d31fd3d35760e7b1afa1f02cfb6adc3e2872c9d79d5de6199e8a87cce76550",
+    "author.py": "389cd4f871a25e92ee0818b4523abe68a8f0343da159ece81af9532e34e8d793",
+    "DESIGN.md": "00b775b3e8d0d4c0acef00361933ce8d4b6d77c2e0cfed7613dded51eb66d354",
+    "freeze.py": "feaa5cc450618b66e123e94fabe0b020c76b4f457df8be112226fd51ca63618b"
+  }
+}
