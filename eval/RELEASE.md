@@ -2,7 +2,7 @@
 
 ## The 720-request transfer study
 
-On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](interpreter-transfer-720/RESULTS.md) · [Miss diagnosis](interpreter-transfer-720/DIAGNOSIS.md) · [Structured recovery](structured-recovery-314)
+On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](interpreter-transfer-720/RESULTS.md) · [Research PDF](../docs/evidence/IntentForge-Research-22-1-720.pdf) · [Miss diagnosis](interpreter-transfer-720/DIAGNOSIS.md) · [Structured recovery](structured-recovery-314)
 
 **IntentForge v1.1.4 · Release evaluation · 7 December 2026**
 

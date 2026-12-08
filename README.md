@@ -10,7 +10,7 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](eval/interpreter-transfer-720/RESULTS.md) · [Why valid requests were missed](eval/interpreter-transfer-720/DIAGNOSIS.md)
+On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](eval/interpreter-transfer-720/RESULTS.md) · [Research PDF](docs/evidence/IntentForge-Research-22-1-720.pdf) · [Why valid requests were missed](eval/interpreter-transfer-720/DIAGNOSIS.md)
 
 The research editor also lets a contributor recover a failed request by choosing the field, value and passage. Given the intended choices, it saved the pending edit and exact citation on all 314 previously missed requests. Both editors stored the supplied typed operation on 314/314. This measures storage and provenance after a person supplies the answer. [Human-edit measurements](eval/structured-recovery-314) · [Desktop and phone workflow](docs/visual-qa/structured-recovery)
 
