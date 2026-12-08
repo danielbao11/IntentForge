@@ -1,3 +1,11 @@
+import { citedPriceQuestion } from "./cited-price-question.ts";
+import {
+  controllingSource,
+  licensedCapacity,
+  reviewDelegated,
+  signedCount,
+} from "./delegated-decision.ts";
+import { externalDestination } from "./review-external-destination.ts";
 import { reviewSettingApplicability } from "./setting-applicability.ts";
 import { corroboratedReplacement, reviewedSetting } from "./setting-proof.ts";
 import { reviewProposalDestination } from "./proposal-destination.ts";
@@ -114,9 +122,12 @@ export const DESTINATION_REVISION = "workshop-interpreter/21.1";
 export const TARGET_SCOPE_REVISION = "workshop-interpreter/21.2";
 export const CORRECTIVE_SCOPE_REVISION = "workshop-interpreter/21.3";
 export const SETTING_PROOF_REVISION = "workshop-interpreter/22";
-export const PROMPT_REVISION = "workshop-interpreter/22.1";
+export const CALENDAR_SCOPE_REVISION = "workshop-interpreter/22.1";
+export const PROMPT_REVISION = "workshop-interpreter/22.2";
+const usesCalendarScope = (revision: string) =>
+  revision === CALENDAR_SCOPE_REVISION || revision === PROMPT_REVISION;
 const usesSettingProof = (revision: string) =>
-  revision === SETTING_PROOF_REVISION || revision === PROMPT_REVISION;
+  revision === SETTING_PROOF_REVISION || usesCalendarScope(revision);
 const usesIssuedDecision = (revision: string) =>
   revision === CORRECTIVE_SCOPE_REVISION || usesSettingProof(revision);
 const usesTargetScope = (revision: string) =>
@@ -234,6 +245,7 @@ export function requestPreflight(
   if (
     capacityStatus &&
     capacityStatus.final === undefined &&
+    !(revision === PROMPT_REVISION && signedCount(request)) &&
     !/\b(?:tickets?|price|expenses?|dropdown|registration field|workshop title)\b/i.test(
       request,
     )
@@ -619,9 +631,13 @@ export function readExplicitDirective(
     ? readFieldSpecification(context.request, context.sources)
     : undefined;
   const fieldOp = originalField?.ops[0];
-  const issued = usesIssuedDecision(revision)
-    ? issuedCapacityDirective(context.request, context.sources, sourceTitles)
-    : undefined;
+  const issued =
+    (revision === PROMPT_REVISION
+      ? licensedCapacity(context.request, context.sources, sourceTitles)
+      : undefined) ??
+    (usesIssuedDecision(revision)
+      ? issuedCapacityDirective(context.request, context.sources, sourceTitles)
+      : undefined);
   const proposal =
     issued ??
     (fieldOp?.op === "addField" &&
@@ -737,14 +753,49 @@ function reviewProposal(
   context: ReturnType<typeof freezeContext>,
   output: Output,
   revision: string,
+  sourceTitles?: ReadonlyMap<string, string>,
 ) {
+  const selected =
+    revision === PROMPT_REVISION
+      ? controllingSource(context.request, context.sources, sourceTitles)
+      : undefined;
+  if (selected && output.kind === "proposal") {
+    const outside = externalDestination(context.request, selected.text);
+    if (outside)
+      return {
+        output: { kind: "unsupported" as const, reason: outside },
+        code: "unsupported_destination",
+      };
+    const updated = reviewDelegated(context.request, output, selected);
+    if (updated !== output && updated.kind !== "proposal")
+      return { output: updated, code: "decision_evidence_incomplete" };
+    if (updated !== output) {
+      try {
+        output = validateOutput(updated, context.sources);
+      } catch (error) {
+        if (
+          !(error instanceof Problem) ||
+          error.code !== "invalid_model_output"
+        )
+          throw error;
+        return {
+          output: {
+            kind: "clarification" as const,
+            question:
+              "Which short source passage gives the exact setting and value?",
+            choices: [],
+          },
+          code: "decision_evidence_incomplete",
+        };
+      }
+    }
+  }
   const destination = reviewProposalDestination(context.request, output);
   if (destination !== output)
     return { output: destination, code: "destination_mismatch" };
-  const applicable =
-    revision === PROMPT_REVISION
-      ? reviewSettingApplicability(context.request, output, context.sources)
-      : output;
+  const applicable = usesCalendarScope(revision)
+    ? reviewSettingApplicability(context.request, output, context.sources)
+    : output;
   return {
     output: applicable,
     code:
@@ -762,7 +813,7 @@ export function readExplicitOutcome(
   const proposal = readExplicitDirective(context, revision, sourceTitles);
   if (!proposal) return;
   return usesIssuedDecision(revision)
-    ? reviewProposal(context, proposal, revision)
+    ? reviewProposal(context, proposal, revision, sourceTitles)
     : { output: proposal, code: "explicit_directive" };
 }
 
@@ -780,6 +831,7 @@ export async function interpret(
   actor: string,
   context: ReturnType<typeof freezeContext>,
   revision:
+    | typeof CALENDAR_SCOPE_REVISION
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
     | typeof CORRECTIVE_SCOPE_REVISION
@@ -1126,6 +1178,7 @@ export async function interpret(
       passages = undefined;
     }
   }
+  let citedQuestion: ReturnType<typeof citedPriceQuestion>;
   let repair: ReturnType<typeof prepareRepair> = null;
   for (let i = 0; i < 2; i++) {
     const system = repair ? repairPolicy : systemPolicy;
@@ -1192,6 +1245,20 @@ export async function interpret(
     }
     try {
       const parsed: unknown = JSON.parse(reply.text);
+      if (
+        revision === PROMPT_REVISION &&
+        !repair &&
+        passages &&
+        !context.previousRequest &&
+        !context.thread.length
+      ) {
+        citedQuestion = citedPriceQuestion(
+          parsed,
+          passages,
+          context.sources,
+          sourceTitles,
+        );
+      }
       // Recover only the structural refusal for this exact native tuple. A
       // disclosure, scope check, native question or unsupported reply is final.
       // Run the ordinary passage decoder again with the verified native shape:
@@ -1664,6 +1731,7 @@ export async function interpret(
           context,
           output,
           revision,
+          sourceTitles,
         );
         if (evaluated.kind !== "proposal") {
           attempts.push({
@@ -1678,6 +1746,7 @@ export async function interpret(
           });
           return { output: evaluated, attempts, code };
         }
+        output = evaluated;
       }
       attempts.push({
         time,
@@ -1709,6 +1778,8 @@ export async function interpret(
       }
     }
   }
+  if (citedQuestion)
+    return { output: citedQuestion, attempts, code: "price_source_question" };
   return {
     output: null,
     attempts,
