@@ -1,0 +1,15 @@
+{
+  "command": "caffeinate -i -s -w <collector-parent-pid>",
+  "startedUtc": "2026-12-08T10:13:44.764077+00:00",
+  "endedUtc": "2026-12-08T10:21:08.387081+00:00",
+  "before": {
+    "idleSystemSleepPrevented": true,
+    "systemSleepAssertion": true
+  },
+  "after": {
+    "idleSystemSleepPrevented": true,
+    "systemSleepAssertion": true
+  },
+  "guardStillRunning": true,
+  "collectorExit": 0
+}

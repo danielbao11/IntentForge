@@ -8,7 +8,7 @@ npm run review:request -- 'Set the planned workshop expense to $681.25.'
 
 The original workshop has 40 places, including eight free places, and $25 paid tickets. For this example the pending expense is 68,125 cents, the modeled surplus is 11,875 cents and the accepted expense is still 65,000 cents. The receipt distinguishes a deterministic reading from a model attempt. To try an existing source, pass `--source access-note` or `--source cost-note`. To add your own fictional source, pass `--note 'Text of the source.'`.
 
-The command identifies its interpreter revision in every result. On a checkout that includes the research candidate, use `--revision 23` or `--revision 23.1` to select it explicitly. This option is rejected on older checkouts. The revision applies only to this invocation.
+The command identifies its interpreter revision in every result. On a checkout that includes the research candidate, use `--revision 23`, `--revision 23.1` or `--revision 23.2` to select it explicitly. This option is rejected on older checkouts. The revision applies only to this invocation.
 
 ## Six requests you can change
 
@@ -23,7 +23,7 @@ These sentences exercise each editable field in the default workshop. Each produ
 | Public title | Rename the workshop to “Ink and Paper”. |
 | Registration question | Add an optional dropdown to registration. Use ID finish, label Finish, and options Matte, Satin, Gloss in that order. |
 
-These are examples of the bounded command language. Arbitrary wording is measured separately in the [natural-language evaluation](../eval/source-intent-144/REPRODUCTION.md).
+These are examples of the bounded command language. Arbitrary wording is measured separately in the [natural-language evaluation](../eval/source-intent-300/REPRODUCTION.md).
 
 ## Run an inference-dependent request locally
 
@@ -66,3 +66,14 @@ npm run review:request -- --revision 23.1 \
 ```
 
 The narrowly phrased regression and numerical substitutions passed. A separately frozen no-model check showed zero gains on seven additional requests that needed a change. [Supplemental 20-request check](../eval/allocation-requests-20/README.md)
+
+## One price, two destinations
+
+Run the standalone request from revision 23.2 of this checkout.
+
+```sh
+npm run review:request -- --revision 23.2 \
+  'Please make every new paid stool-weaving registration $48 even. The demonstrator’s stool is on loan.'
+```
+
+The room saves a pending 4,800-cent ticket price with the contributor’s original sentence as evidence. Its budget preview has an $886 surplus. The accepted ticket price stays at $25 until the organizer approves the change. In the two-editor regression, a request to charge $48 for one attendee’s booking keeps the standing price intact. The examples differ in who should receive the price. [HTTP and SQLite checks](../tests/server-workshop-scope-room.test.ts) · [Unfamiliar requests](../eval/source-intent-300/RESULTS.md)

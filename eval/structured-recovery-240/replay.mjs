@@ -1,4 +1,4 @@
-// Reproduce the contributor-assisted replay of the 139 automatic misses.
+// Reproduce the contributor-assisted replay of the valid misses in a sealed comparison.
 // Every simulated choice is supplied by the disclosed operation/source oracle.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -14,8 +14,33 @@ const option = (flag, fallback) =>
     ? process.argv[process.argv.indexOf(flag) + 1]
     : fallback;
 const repo = resolve(option("--repo", join(here, "../..")));
-const study = join(repo, "eval/source-intent-240");
-const output = resolve(option("--output", join(here, "results.json")));
+const cohort = option("--cohort", "240");
+const comparisons = {
+  240: {
+    requests: 240,
+    slots: 720,
+    revision: "workshop-interpreter/23.1",
+    commit: "0adb2e01afac480f778a78c1ded131b4a25e949d",
+  },
+  300: {
+    requests: 300,
+    slots: 900,
+    revision: "workshop-interpreter/23.2",
+    commit: "eb7927a5d201ac9542033968fb818bac871fc672",
+  },
+};
+assert(
+  Object.hasOwn(comparisons, cohort),
+  "Choose a published comparison (240 or 300).",
+);
+const comparison = comparisons[cohort];
+const study = join(repo, "eval/source-intent-" + cohort);
+const output = resolve(
+  option(
+    "--output",
+    join(repo, "eval/structured-recovery-" + cohort, "results.json"),
+  ),
+);
 const hash = (x) => createHash("sha256").update(x).digest("hex");
 const hashes = {};
 function read(file) {
@@ -28,15 +53,15 @@ const run = read("run.json"),
   independent = read("independent-results.json"),
   lock = read("identity.json"),
   manifest = read("manifest.json");
-assert.equal(run.planned, 720);
+assert.equal(run.planned, comparison.slots);
 assert.equal(run.completed, run.planned);
 assert.equal(run.unresolved, 0);
 assert.equal(run.stopped, null);
-assert.equal(independent.completedObservations, 720);
+assert.equal(independent.completedObservations, comparison.slots);
 assert.equal(independent.freshGatePassed, score.freshEligible);
-assert.equal(lock.revisions.candidate, "workshop-interpreter/23.1");
+assert.equal(lock.revisions.candidate, comparison.revision);
 const commit = lock.sourceCommits.candidate;
-assert.equal(commit, "0adb2e01afac480f778a78c1ded131b4a25e949d");
+assert.equal(commit, comparison.commit);
 assert.equal(lock.manifestSha256, hashes["manifest.json"]);
 const inputs = read("inputs.json"),
   expectations = new Map(read("expected.json").map((row) => [row.id, row]));
@@ -45,7 +70,7 @@ for (const file of ["inputs.json", "expected.json"]) {
   assert.equal(hashes[file], lock.frozenHashes[file]);
 }
 const grades = new Map(score.caseGrades.map((row) => [row.id, row]));
-assert.equal(grades.size, 240);
+assert.equal(grades.size, comparison.requests);
 assert.equal(expectations.size, grades.size);
 assert.equal(inputs.length, grades.size);
 const actionable = inputs.filter(

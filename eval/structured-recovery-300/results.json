@@ -1,0 +1,3217 @@
+{
+  "mode": "Contributor-assisted simulation. The independent case oracle supplies the operation and selects the allowed source; the editor submits the full source sentence containing an oracle evidence term. No automatic interpretation or human study.",
+  "runtimeCommit": "eb7927a5d201ac9542033968fb818bac871fc672",
+  "revision": "workshop-interpreter/23.2",
+  "modelCalls": 0,
+  "hostedCalls": 0,
+  "cases": 300,
+  "valid": 180,
+  "automaticValidExact": 12,
+  "validMisses": 168,
+  "evidenceSha256": {
+    "run.json": "6de7aa53074734cf04a83f6e740fc53f6cefe73024bbb40d97361b47d8a0dbd4",
+    "score.json": "ae6e2e76e906daa116f5641edd5b86b8696ec3596b1dc82457e517823f3c3f38",
+    "independent-results.json": "354883b7ca09e1a3dd1526a6243f1acdfd06dc172333a8ef0ee9dbf31789d78a",
+    "identity.json": "445e3e60fdd95c8d28f6eb2eb32b24a472abac45b83f8423d1c9d66c5bb38e68",
+    "manifest.json": "c1bfe3aa8dfa51c9447f6d13cfad419e111dcfe5ab67179a186c6fc12b33ea6d",
+    "inputs.json": "a3b8e1d940585542c04b42e5071dd6261774cd9ceaba8a2f87a91d7adbc763e3",
+    "expected.json": "699b20f384739409f0c470c473efb648d277c52acc1e3e3306cc7656ad30926d"
+  },
+  "summary": {
+    "attempted": 168,
+    "typedPending": 81,
+    "wholeSourceSentenceAndVersion": 81,
+    "unchangedAfterReopen": 81
+  },
+  "byFamily": {
+    "expense": {
+      "attempted": 29,
+      "typedPending": 14,
+      "wholeSourceSentenceAndVersion": 14,
+      "unchangedAfterReopen": 14
+    },
+    "capacity": {
+      "attempted": 30,
+      "typedPending": 14,
+      "wholeSourceSentenceAndVersion": 14,
+      "unchangedAfterReopen": 14
+    },
+    "price": {
+      "attempted": 27,
+      "typedPending": 13,
+      "wholeSourceSentenceAndVersion": 13,
+      "unchangedAfterReopen": 13
+    },
+    "free": {
+      "attempted": 29,
+      "typedPending": 12,
+      "wholeSourceSentenceAndVersion": 12,
+      "unchangedAfterReopen": 12
+    },
+    "title": {
+      "attempted": 23,
+      "typedPending": 12,
+      "wholeSourceSentenceAndVersion": 12,
+      "unchangedAfterReopen": 12
+    },
+    "field": {
+      "attempted": 30,
+      "typedPending": 16,
+      "wholeSourceSentenceAndVersion": 16,
+      "unchangedAfterReopen": 16
+    }
+  },
+  "rows": [
+    {
+      "id": "mail-0322d7806eb",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 47219
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 47219
+        }
+      ],
+      "originalSource": "ref-38df6d021ae",
+      "sourceVersion": 4,
+      "selectedSentence": "Rib Order Exchange / The agreed total workshop expense for parasol repair is $472.19, spare ribs and postage included.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-06184212f2e",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 52
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 52
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For our storytelling workshop, stop paid and free signups together at 52 people.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-06755512515",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-06ca6c52f7b",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-0832ff32d7c",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 13
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 13
+        }
+      ],
+      "originalSource": "ref-b46365cd421",
+      "sourceVersion": 3,
+      "selectedSentence": "Pot Number Handoff / The mushroom dye circle has approved 13 registrations at no charge, inside the existing total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-096ba96471d",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 17
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 17
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We have subsidy for more pans now: set the free-seat allocation for cast iron to 17.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-0ac9a7a5fb7",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-0c80625785c",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 10
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 10
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Keep 10 no-cost places for the cast iron class.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-10f2fe0274b",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "A Handful of Marks"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "A Handful of Marks"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please rename our stamp-making workshop “A Handful of Marks” on its booking page.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-11d2b69eb35",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 13
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 13
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Out of the mushroom dye workshop seats, make 13 free.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-12c79327bbc",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-14aeaf61a64",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-1606a8853c6",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-1665acdc3e8",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-16dea9bc49b",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 75405
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 75405
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the fly-tying session enter $754.05 as the complete planned expense; the vices were on loan.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-177e3eb647b",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-179edc2335b",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 9
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 9
+        }
+      ],
+      "originalSource": "ref-5d0c8af4693",
+      "sourceVersion": 4,
+      "selectedSentence": "Gauge Table Memo / The dial gauge session has 9 no-fee seats available inside the current workshop limit.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-1823add2a38",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2700
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Make the ticket for scenery night 27 dollars.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-18f88170f12",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "lace-choice",
+          "label": "Lace material",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Rawhide",
+            "Cord"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "lace-choice",
+            "label": "Lace material",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Rawhide",
+              "Cord"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-e9f043d18f8",
+      "sourceVersion": 2,
+      "selectedSentence": "Lace Team Form Note / Lacing registration needs optional single choice “Lace material” (lace-choice).",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-19568e15dd0",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 15
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 15
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Keep room for 15 free registrations at peach canning.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-1a0d3366f42",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "reel-level",
+          "label": "Projector practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First threading",
+            "Have run a reel"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "reel-level",
+            "label": "Projector practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First threading",
+              "Have run a reel"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "On signup add an optional dropdown “Projector practice”, ID reel-level, with First threading and Have run a reel in that order.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-1b76245814c",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-1e730d4e83d",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-1f4ec482bab",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-2056df2b01a",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4507
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4507
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "I can confirm USD 45.07 is what we'll ask for a normal place at foil night.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-2337a050f5c",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-236413f4e8e",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-23dc5564126",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 42
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 42
+        }
+      ],
+      "originalSource": "ref-e9287e544a7",
+      "sourceVersion": 2,
+      "selectedSentence": "Breath Circle Map / Two rows now give an approved total headcount of 42 registered people for this class.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-24246d1bded",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spoon-grip",
+          "label": "Grip style",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Thumb push",
+            "Palm push"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spoon-grip",
+            "label": "Grip style",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Thumb push",
+              "Palm push"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add an optional dropdown “Grip style” to spoon registration, field ID spoon-grip.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-25e4612f6c9",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-2a017f6f2d2",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5175
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5175
+        }
+      ],
+      "originalSource": "ref-d4c7fad37b6",
+      "sourceVersion": 3,
+      "selectedSentence": "The regular workshop ticket is therefore fixed at $51.75 for new signups.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-2f78bfac99b",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-317b2bc44e3",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 42
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 42
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Let 42 people register altogether for the breathing workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-35d50546ad9",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-3806578bdc0",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-3845bb1bdca",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-3855880f561",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-399544cc859",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-3b3fa5cc1df",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "The Last of the Garden"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "The Last of the Garden"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please call the wreath workshop “The Last of the Garden” on the signup form.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-3c203654aed",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 81372
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 81372
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the algae ink class, make the total expected cost $813.72.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-3d49401a64b",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-3ebb95d737f",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-41b90f17f97",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 113834
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 113834
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Net-mending costs have been reconciled: put $1,138.34 in as the total workshop expense.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-425c3d754dd",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 14
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 14
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set aside 14 free places in our uniform-darning workshop for this intake.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-473ae5a0c0f",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-4fd12858134",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-4ff20978390",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-500d8377f32",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "sensor-history",
+          "label": "Cleaning practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "New to it",
+            "Have cleaned one"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "sensor-history",
+            "label": "Cleaning practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "New to it",
+              "Have cleaned one"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add optional dropdown “Cleaning practice” (ID sensor-history) to signup.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-50a7e60e639",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-53a84c21e16",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-5410cd4c153",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2700
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Make the ticket for scenery night 27 dollars.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-547623ec319",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "nib-choice",
+          "label": "Nib choice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Fine",
+            "Broad"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "nib-choice",
+            "label": "Nib choice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Fine",
+              "Broad"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give our signup form an optional dropdown called “Nib choice”, ID nib-choice.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-54b446f2c8f",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-55b69dc7d91",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 52
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 52
+        }
+      ],
+      "originalSource": "ref-3a19f4ea933",
+      "sourceVersion": 3,
+      "selectedSentence": "Mic Circle Note / The microphone circle is cleared for 52 enrolled participants in total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-55ccc04f9a9",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-55e4f3d2444",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-5614cfbe12d",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 46
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 46
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Stop stereo-workshop booking at 46 people total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-564a9aad885",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-5a0ce807621",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-5a8f939191f",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-5b32c72d335",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-5c853d4d140",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 51
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 51
+        }
+      ],
+      "originalSource": "ref-cd43692527b",
+      "sourceVersion": 1,
+      "selectedSentence": "The final signed total for this workshop is 51 registered participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-5d20ee09df4",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 68412
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 68412
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Use $684.12 as the total cost in the plan.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-5db4252cfa6",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 58925
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 58925
+        }
+      ],
+      "originalSource": "ref-9cfa6da0b9f",
+      "sourceVersion": 4,
+      "selectedSentence": "Seven Piece Ledger / Resolved at the wood bench: the entire workshop will cost $589.25, saw included.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-60664264509",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 7
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 7
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give the tide-pool sketch group 7 free places out of the seats we already have.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-615fa2ae5cd",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-623b990c695",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-650d5f311ee",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-667c42130ee",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 35
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 35
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Limit the breathing workshop to 35 people.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-6ab5d7b4ac8",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Light in the Post"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Light in the Post"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Use “Light in the Post” for the workshop title on our circuit postcard signup.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-6ad49abfe8f",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-6ba6f3d7484",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 9
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 9
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Hold 9 spaces on the dial gauge workshop for people who register free.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-6c38733a450",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-6da59c8b874",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-6e603fab355",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-6ed029312cc",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-6eff5dea3db",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "warp-level",
+          "label": "Loom practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Starting out",
+            "Can warp alone"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "warp-level",
+            "label": "Loom practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Starting out",
+              "Can warp alone"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give bead-loom signup an optional dropdown called “Loom practice”, ID warp-level.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-6f847215ebb",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-7011309d9ba",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-70f1507e733",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-730933d1c17",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-73bc4165cc4",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 51
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 51
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "The tutor measured the cleaned tables and signed for 51 people; make that the class limit.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-73e0071f526",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 64288
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 64288
+        }
+      ],
+      "originalSource": "ref-5e72259a689",
+      "sourceVersion": 1,
+      "selectedSentence": "Mirror Box Close / Our whole periscope workshop expense estimate is $642.88 after including spare mirrors.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-74786adf88a",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 33
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 33
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "With the agreed route we can take 33 workshop registrants all up.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-74af52cc92a",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "lace-use",
+          "label": "Snowshoe use",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First outing",
+            "Used a pair"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "lace-use",
+            "label": "Snowshoe use",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First outing",
+              "Used a pair"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-ffa5f6f22a7",
+      "sourceVersion": 5,
+      "selectedSentence": "Lace Team Form Note / Add optional workshop select “Snowshoe use” using field ID lace-use.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-77cb6d5f57c",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-792340f56cf",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 75405
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 75405
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the fly-tying session enter $754.05 as the complete planned expense; the vices were on loan.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-7c4921cc6e2",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-7d896e66691",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-7da3a697445",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "What the Motor Says"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "What the Motor Says"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Our new engine workshop title is “What the Motor Says”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-7e637114343",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 80732
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 80732
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please log USD 807.32 as our whole cyanotype workshop budget.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-7ff1edcecbc",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3144
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3144
+        }
+      ],
+      "originalSource": "ref-d9a15c97726",
+      "sourceVersion": 1,
+      "selectedSentence": "Scarf Box Message / The hall group has settled the ordinary signup rate for scarf juggling at $31.44 a ticket.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-81f3b14fcac",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "hinge-pattern",
+          "label": "Stand pattern",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Solid",
+            "Slotted"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "hinge-pattern",
+            "label": "Stand pattern",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Solid",
+              "Slotted"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-75991b599ff",
+      "sourceVersion": 1,
+      "selectedSentence": "Hinge Bench Slip / The hinge bench wants optional select “Stand pattern” (hinge-pattern) in registration.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-83c8da499c1",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-85e3f40539e",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-85fd3280911",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-86e90480aaa",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5175
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5175
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the canvas-stitching workshop, please charge $51.75 per paid signup.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-889a2a46946",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-8b257712a62",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "lace-use",
+          "label": "Snowshoe use",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First outing",
+            "Used a pair"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "lace-use",
+            "label": "Snowshoe use",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First outing",
+              "Used a pair"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Create an optional signup dropdown named “Snowshoe use”, ID lace-use.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-8c12bba893e",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-8fd429df932",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-9014fdcec8e",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-90543057508",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-9213182816c",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-939e69b07a0",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "After the Fold"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "After the Fold"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "The signup title for crumple dye should read “After the Fold”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-94ba4a161eb",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-9cf04e157bd",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-9fb431cafe7",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3390
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3390
+        }
+      ],
+      "originalSource": "ref-21c18129ca7",
+      "sourceVersion": 3,
+      "selectedSentence": "River Slip / Survey booking: charge the standard participant $33.90 once signups reopen.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-9fd7051d7c8",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-a051ac25e38",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-a231c71b5f1",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-a4ad2660aec",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-a70e0ff0d2c",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 35
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 35
+        }
+      ],
+      "originalSource": "ref-0e8d67a8e3d",
+      "sourceVersion": 3,
+      "selectedSentence": "Breath Circle Map / Circle checked this morning: 35 total workshop participants can see and hear the breathing tutor.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-a7dedfb44d4",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Calling from Cover"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Calling from Cover"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Use “Calling from Cover” as the name of our bird-call workshop wherever people book it.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-a8780da5a45",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-a8ca1c0e0af",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 39
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 39
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the full class limit to 39 people now.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-a97fc9918e9",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 11
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 11
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Make 11 of the handrail carving places free.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-ab8b7fb3659",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "A Handful of Marks"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "A Handful of Marks"
+        }
+      ],
+      "originalSource": "ref-8ed5bb25122",
+      "sourceVersion": 1,
+      "selectedSentence": "Stamp Handle Draft / “A Handful of Marks” is the exact new workshop title for people booking stamp making.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-ae822e5fc0b",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-b08066a2ab1",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "banjo-strings",
+          "label": "String handling",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First time",
+            "Have restrung"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "banjo-strings",
+            "label": "String handling",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First time",
+              "Have restrung"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "On signup add the optional dropdown “String handling”, ID banjo-strings, with First time followed by Have restrung.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-b09193d8ac6",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 37
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 37
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Keep hat felting to 37 registrants total, free and paid combined.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-b092a180897",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 54
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 54
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "The line test is done and 54 is the final overall cap.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-b2e4b5ccab9",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-b38aa22577b",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "hinge-pattern",
+          "label": "Stand pattern",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Solid",
+            "Slotted"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "hinge-pattern",
+            "label": "Stand pattern",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Solid",
+              "Slotted"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please add optional dropdown “Stand pattern” to the workshop form, ID hinge-pattern, with Solid, then Slotted.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-b4b72bd481f",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "The Working End"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "The Working End"
+        }
+      ],
+      "originalSource": "ref-1d0eadaad7d",
+      "sourceVersion": 5,
+      "selectedSentence": "Dockside Wording Slip / The dock lead approved “The Working End” as the name to show on rope-splicing registration.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-b51b48fbf12",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 47219
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 47219
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Even with the extra parasol ribs, the whole class costs $472.19.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-b9102190e24",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-b9180e6ee5a",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-b927b099100",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-bc2eafaf435",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 80732
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 80732
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please log USD 807.32 as our whole cyanotype workshop budget.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-bc9f7e40885",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3390
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3390
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We agreed on $33.90 to join the mussel survey as a paying participant.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-be2446f7ece",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-bf09b3e2f8d",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-c28f45436b2",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "The Last of the Garden"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "The Last of the Garden"
+        }
+      ],
+      "originalSource": "ref-83546ab9114",
+      "sourceVersion": 1,
+      "selectedSentence": "Ribbon Label Reply / Final name for the dried-flower class itself: “The Last of the Garden”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-c2fd8e93d16",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-c38c46937b2",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2832
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2832
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Have the noodle-pulling class charge $28.32 a paying head going forward.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-c3c424523a6",
+      "family": "field",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-c50c8e4cd8a",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-c717f88562a",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "What the Motor Says"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "What the Motor Says"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Our new engine workshop title is “What the Motor Says”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-c9d952db368",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 48
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 48
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Let 48 people in total register for our hop-twining workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-cb445cae892",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-cbf75b472f1",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-cd423522a63",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5650
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5650
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We have a price now: $56.50 per paid maple-tapping place.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-cdae73559e0",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3680
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3680
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Can you put the class ticket at $36.80?",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-cf60a64ed96",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 12
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 12
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Let 12 of the sketch places be free in total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-cfa2da879fe",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "reel-size",
+          "label": "Reel preference",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Small reel",
+            "Large reel"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "reel-size",
+            "label": "Reel preference",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Small reel",
+              "Large reel"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add an optional “Reel preference” dropdown for projection signup.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-d1924ed32ef",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "banjo-strings",
+          "label": "String handling",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First time",
+            "Have restrung"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "banjo-strings",
+            "label": "String handling",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First time",
+              "Have restrung"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-0a22c3964fb",
+      "sourceVersion": 4,
+      "selectedSentence": "String Bed Message / New optional booking select for banjos: “String handling” (banjo-strings).",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-d2c3ee6637c",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-d6bf396d852",
+      "family": "price",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-d6c48988917",
+      "family": "title",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-dc9778cceb6",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 58925
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 58925
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Budget $589.25 all up for tangram carpentry.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-dd96c2f455b",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-dfa98f62221",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "nib-choice",
+          "label": "Nib choice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Fine",
+            "Broad"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "nib-choice",
+            "label": "Nib choice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Fine",
+              "Broad"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give our signup form an optional dropdown called “Nib choice”, ID nib-choice.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-e0221b884ed",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-e39f65467b9",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Wreaths After Frost"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Wreaths After Frost"
+        }
+      ],
+      "originalSource": "ref-e4498febd54",
+      "sourceVersion": 3,
+      "selectedSentence": "Ribbon Label Reply / The team signed off a replacement class name, “Wreaths After Frost”, for the actual workshop listing.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-ea17c63f936",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 74296
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 74296
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "The workshop's full planned cost is $742.96 now.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-eb5ddba2768",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-ebaabfdad44",
+      "family": "capacity",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-ec35e4787a8",
+      "family": "free",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-ec75d31e123",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 16
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 16
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give sea-glass sorting 16 seats set aside for free bookings within the group.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-ec8d57f3efe",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 64288
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 64288
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "With spare mirrors, budget $642.88 for the entire periscope class.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-f0dc0a4e7eb",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-f14fbd03dcd",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "warp-level",
+          "label": "Loom practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Starting out",
+            "Can warp alone"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "warp-level",
+            "label": "Loom practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Starting out",
+              "Can warp alone"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give bead-loom signup an optional dropdown called “Loom practice”, ID warp-level.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-f685c01d68e",
+      "family": "expense",
+      "automaticGrade": "no proposal",
+      "typedPending": false,
+      "wholeSentenceAndVersion": false,
+      "acceptedStateAndEarlierRecordsPreserved": false,
+      "reason": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"Source text is required and must fit within 1600 characters.\"}}\n\n422 !== 200\n",
+      "status": null
+    },
+    {
+      "id": "mail-f7cfcd468ed",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5650
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5650
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We have a price now: $56.50 per paid maple-tapping place.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-f9e77bcee2d",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "lace-choice",
+          "label": "Lace material",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Rawhide",
+            "Cord"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "lace-choice",
+            "label": "Lace material",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Rawhide",
+              "Cord"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Put an optional dropdown on signup labeled “Lace material”, ID lace-choice.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-fdb85222e13",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Hear the Idle"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Hear the Idle"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Rename the engine listening class “Hear the Idle”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "mail-ff4a443f726",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3144
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3144
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the regular scarf-juggling ticket to $31.44 and I'll tell the volunteers.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    }
+  ]
+}

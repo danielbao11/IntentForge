@@ -1,5 +1,11 @@
 # Engineering log
 
+## Preserving the destination of a change
+
+The earlier interpreter promoted a single booking price to a standing rate, interpreted complimentary supplies as seats, and changed a title when asked to edit a booking question. Revision 23.2 checks the proposed destination against the request. A room integration test reuses the two original incorrect model nominations with two distinct editor sessions. It verifies the refusal and unmodified accepted state. The signed source for a registration question now produces the requested optional dropdown.
+
+Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](../eval/source-intent-300/RESULTS.md) · [Offline reproduction](../eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](../docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
+
 ## Conditional capacity and contributor-sourced edits
 
 The 144-request comparison showed a 52-person capacity draft even though its second operator was unconfirmed. In the next research revision, an unresolved staffing dependency leads to a clarification. A source can supply a value only for the workshop setting the contributor requested. A standalone attendee price or another workshop’s budget cannot establish a standing change here. Separately, the review thread was showing a price-recovery action for a free-seat count. A phone and desktop browser regression now exercise the corrected recovery actions.

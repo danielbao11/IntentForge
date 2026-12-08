@@ -8,6 +8,10 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ![Two pending requests beside the working registration form. Each shows a $50 surplus alone. The combined preview shows 28 paid places × $25 against $750 in costs, with three alternatives to close the $50 gap.](docs/design/review/workflows/hosted-witness-1440x900.png)
 
+## Interpreting a contributor’s workshop request
+
+Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](eval/source-intent-300/RESULTS.md) · [Offline reproduction](eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
+
 ## Final workshop-language comparison
 
 On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Casewise results](eval/source-intent-240/RESULTS.md) · [Offline reproduction](eval/source-intent-240/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-1.pdf)
@@ -54,7 +58,7 @@ The first two commands recompute the −$50 and −$2 witnesses. The experiment 
 | --- | --- |
 | Can a structurally compatible pair break an accepted decision? | Of 506 synthetic inputs, 138 distinct-field pairs passed individually. Both arms accepted all 73 valid combinations. The structural baseline accepted all 65 violating combinations. The full checker blocked all 65. [Case ledger and exclusions](eval/results/interaction-cases.ndjson) |
 | Does the original approval survive later bookings? | The candidate stayed identical in eight paid-booking cases. The room rejected all eight old approvals. Three of the eight still met the funding rule, illustrating the cost of asking for review again. [Approval comparison](eval/experiment/REPORT.md#the-candidate-stayed-the-same-the-evidence-changed) |
-| How often does ordinary language produce an exact, sourced proposal? | Released 18.1 and research 23.1 each produced 5/144 exact, sourced edits in the latest 240-request comparison. [Case ledger](eval/source-intent-240/RESULTS.md) |
+| How often does ordinary language produce an exact, sourced proposal? | In 300 synthetic requests, released 18.1 produced 11/180 correct, sourced edits on valid requests. Research 23.2 produced 12/180. [Full results](eval/source-intent-300/RESULTS.md) |
 
 The two independent scorers agreed on all reported counts and the release decision. All 1,680 scheduled results replay from the saved local model replies. The 840 inputs represent 140 authored situations with six related variants each. From a full Git clone with Node 24 and Python 3, run `python3 -B eval/publication/verify-840.py` to reproduce the archived comparison and report. [Method and scope](eval/interpreter-transfer-840/REPRODUCE.md)
 

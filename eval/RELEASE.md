@@ -1,5 +1,9 @@
 # When two valid changes break a workshop budget
 
+## Interpreting a contributor’s workshop request
+
+Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](../eval/source-intent-300/RESULTS.md) · [Offline reproduction](../eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](../docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
+
 ## Final workshop-language comparison
 
 On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Casewise results](source-intent-240/RESULTS.md) · [Offline reproduction](source-intent-240/REPRODUCTION.md)
