@@ -1,12 +1,16 @@
 {
-  "sourceStudyDesign": "Retrospective replay of previously disclosed synthetic cases. This is a source-locked preservation check, not fresh evidence of model quality.",
-  "runtimeCommit": "c2581bcec180423e9d618e4d71d2c54a4e496704",
+  "design": "Frozen 22.1 pre-collection preservation and calendar-scope evidence on previously disclosed data and local fixed-provider controls. No new inference.",
+  "runtimeCommit": "80208bb4872d40134ac253a0e76d14c07d5b134a",
+  "runtimeBase": "c2581bcec180423e9d618e4d71d2c54a4e496704",
+  "correctionTo": "workshop-interpreter/22",
   "productionComparator": "workshop-interpreter/18.1",
   "researchComparator": "workshop-interpreter/21.3",
-  "revision": "workshop-interpreter/22",
+  "revision": "workshop-interpreter/22.1",
+  "original22PreFreezeReceiptSha256": "6e8e1128fd9fa3c47630ec588b053142ddecad8b0a967807229d849b24d6515e",
+  "planned720GenerationsDispatchedBeforeAmendment": 0,
+  "720NativeResponsesObservedBeforeAmendment": 0,
   "newInferenceCalls": 0,
   "hostedCalls": 0,
-  "additionalSpending": 0,
   "original600ArmsReproduced": true,
   "600": {
     "revisions": {
@@ -35,6 +39,14 @@
         "nativeRepliesReplayed": 564
       },
       "22": {
+        "cases": 600,
+        "validRequests": 360,
+        "exact": 160,
+        "exactValid": 58,
+        "wrongProposals": 0,
+        "nativeRepliesReplayed": 552
+      },
+      "22.1": {
         "cases": 600,
         "validRequests": 360,
         "exact": 160,
@@ -154,16 +166,118 @@
         "lostExact": [],
         "newWrong": [],
         "resolvedWrong": []
+      },
+      "22": {
+        "gainedValid": [],
+        "lostExact": [],
+        "newWrong": [],
+        "resolvedWrong": []
       }
-    }
+    },
+    "casewiseSha256": "f547f3bdb9ada73db6fb5235afec3de3e3f73ebdf3322cd5d92b7b17b561d957"
   },
   "scopedSourceSha256": {
-    "server/ai.ts": "ac4a5cca9e9edb353332ec520c41f66212e7d09e4646722ffa40da58ecc6bfc9",
-    "server/http.ts": "ec1037ac07656d2d3cd2472be09705401bda0df4083b0e0cc19e65afda43cc6a",
+    "server/ai.ts": "60a88989d60eb2d120f297293ecd1c732759dfec61af8f03083a7f49676dbdb8",
+    "server/http.ts": "7c331d6d63adfdab7005167a601267de3d8cf6a9578ec6482560b5eed8fd7f48",
     "server/setting-proof.ts": "37bf3c6dc90dd239fd93b3a5d93b6466f1bfce06958d0d9fa778b83c9ebea4eb",
-    "tests/server-setting-proof.test.ts": "ff66ae558f76741843e2705b074a8bbc67badc481d0621b375cd73d9aaf9596c"
+    "server/setting-applicability.ts": "85c541f3062cda449d1e68550a0432fdd5293df62cc3cfe9a05ab79874ed7123",
+    "tests/server-setting-proof.test.ts": "ff66ae558f76741843e2705b074a8bbc67badc481d0621b375cd73d9aaf9596c",
+    "tests/server-setting-applicability.test.ts": "2fb082d201c4399130f679fc9eb890afbe4656ad509b0b478f69e2f64b78e573"
   },
   "earlierComparedWith": {
+    "18.1": {
+      "2160": {
+        "interpreter-holdout-160": {
+          "cases": 160,
+          "identical": 153,
+          "previousExact": 43,
+          "currentExact": 48,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-confirmation-200": {
+          "cases": 200,
+          "identical": 187,
+          "previousExact": 56,
+          "currentExact": 68,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-citation-240": {
+          "cases": 240,
+          "identical": 185,
+          "previousExact": 81,
+          "currentExact": 125,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-300": {
+          "cases": 300,
+          "identical": 251,
+          "previousExact": 78,
+          "currentExact": 114,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-360": {
+          "cases": 360,
+          "identical": 310,
+          "previousExact": 91,
+          "currentExact": 117,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-420": {
+          "cases": 420,
+          "identical": 380,
+          "previousExact": 87,
+          "currentExact": 112,
+          "lostExact": 0,
+          "newWrong": 0
+        },
+        "interpreter-resolution-480": {
+          "cases": 480,
+          "identical": 423,
+          "previousExact": 75,
+          "currentExact": 111,
+          "lostExact": 0,
+          "newWrong": 0
+        }
+      },
+      "660": {
+        "assessed": 660,
+        "unmatched": 0,
+        "lostExact": 0,
+        "newWrong": 0,
+        "validExact": [
+          314,
+          315
+        ],
+        "exact": [
+          524,
+          526
+        ]
+      },
+      "72": {
+        "cases": 72,
+        "totals": {
+          "released": {
+            "exact": 15,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 68
+          },
+          "candidate": {
+            "exact": 19,
+            "correctActionable": 6,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 64
+          }
+        },
+        "lost": [],
+        "newWrong": []
+      }
+    },
     "21.3": {
       "2160": {
         "interpreter-holdout-160": {
@@ -257,60 +371,60 @@
         "newWrong": []
       }
     },
-    "18.1": {
+    "22": {
       "2160": {
         "interpreter-holdout-160": {
           "cases": 160,
-          "identical": 153,
-          "previousExact": 43,
+          "identical": 160,
+          "previousExact": 48,
           "currentExact": 48,
           "lostExact": 0,
           "newWrong": 0
         },
         "interpreter-confirmation-200": {
           "cases": 200,
-          "identical": 187,
-          "previousExact": 56,
+          "identical": 200,
+          "previousExact": 68,
           "currentExact": 68,
           "lostExact": 0,
           "newWrong": 0
         },
         "interpreter-citation-240": {
           "cases": 240,
-          "identical": 185,
-          "previousExact": 81,
+          "identical": 240,
+          "previousExact": 125,
           "currentExact": 125,
           "lostExact": 0,
           "newWrong": 0
         },
         "interpreter-resolution-300": {
           "cases": 300,
-          "identical": 251,
-          "previousExact": 78,
+          "identical": 300,
+          "previousExact": 114,
           "currentExact": 114,
           "lostExact": 0,
           "newWrong": 0
         },
         "interpreter-resolution-360": {
           "cases": 360,
-          "identical": 310,
-          "previousExact": 91,
+          "identical": 360,
+          "previousExact": 117,
           "currentExact": 117,
           "lostExact": 0,
           "newWrong": 0
         },
         "interpreter-resolution-420": {
           "cases": 420,
-          "identical": 380,
-          "previousExact": 87,
+          "identical": 420,
+          "previousExact": 112,
           "currentExact": 112,
           "lostExact": 0,
           "newWrong": 0
         },
         "interpreter-resolution-480": {
           "cases": 480,
-          "identical": 423,
-          "previousExact": 75,
+          "identical": 480,
+          "previousExact": 111,
           "currentExact": 111,
           "lostExact": 0,
           "newWrong": 0
@@ -322,11 +436,11 @@
         "lostExact": 0,
         "newWrong": 0,
         "validExact": [
-          314,
+          315,
           315
         ],
         "exact": [
-          524,
+          526,
           526
         ]
       },
@@ -334,10 +448,10 @@
         "cases": 72,
         "totals": {
           "released": {
-            "exact": 15,
-            "correctActionable": 3,
+            "exact": 19,
+            "correctActionable": 6,
             "wrongProposals": 0,
-            "replayedNativeReplies": 68
+            "replayedNativeReplies": 64
           },
           "candidate": {
             "exact": 19,
@@ -354,7 +468,7 @@
   "controls": {
     "292": {
       "previous": "workshop-interpreter/21.3",
-      "candidate": "workshop-interpreter/22",
+      "candidate": "workshop-interpreter/22.1",
       "cases": 292,
       "preserved": 292,
       "wrong": [],
@@ -378,7 +492,7 @@
     },
     "86": {
       "manifestSha256": "7bdef187282aafe463396a8fcccfb324fa923ebf87f21d683901113e909c0c07",
-      "subject": "workshop-interpreter/22",
+      "subject": "workshop-interpreter/22.1",
       "reference": "workshop-interpreter/21",
       "cases": 29,
       "fixturePairs": 86,
@@ -402,7 +516,7 @@
       "currentExact": 12
     },
     "sqlite20": {
-      "22": {
+      "21.3": {
         "cases": 20,
         "protected": 10,
         "wrongProtected": 0,
@@ -411,7 +525,7 @@
         "acceptedMutations": 0,
         "fixtureCalls": 20
       },
-      "21.3": {
+      "22.1": {
         "cases": 20,
         "protected": 10,
         "wrongProtected": 0,
@@ -424,11 +538,46 @@
   },
   "controlledPreservationPassed": true,
   "historicalPreservationPassed": true,
+  "calendarScope": {
+    "method": "Twenty actual HTTP/SQLite observations on five synthetic controls with the same fixed provider question in four revisions. Accepted state unchanged in all observations.",
+    "counts": {
+      "18.1": {
+        "timeLimitedWrongDrafts": 0,
+        "timeLimitedCases": 3,
+        "standingProposals": 0,
+        "standingCases": 2,
+        "fixedProviderReplies": 5
+      },
+      "21.3": {
+        "timeLimitedWrongDrafts": 0,
+        "timeLimitedCases": 3,
+        "standingProposals": 1,
+        "standingCases": 2,
+        "fixedProviderReplies": 4
+      },
+      "22": {
+        "timeLimitedWrongDrafts": 3,
+        "timeLimitedCases": 3,
+        "standingProposals": 2,
+        "standingCases": 2,
+        "fixedProviderReplies": 0
+      },
+      "22.1": {
+        "timeLimitedWrongDrafts": 0,
+        "timeLimitedCases": 3,
+        "standingProposals": 2,
+        "standingCases": 2,
+        "fixedProviderReplies": 0
+      }
+    },
+    "casewiseSha256": "22ba218a4b24f92b3b987348f2022e150e4d8e47bd7f4935b2b216ff38728ebb",
+    "unitCommand": "node --test tests/server-setting-applicability.test.ts"
+  },
+  "calendarScopePassed": true,
   "standardChecks": {
-    "unitTestsPassed": 319,
+    "unitTestsPassed": 322,
     "typeCheck": true,
     "lint": true,
-    "productionBuild": true,
-    "fixtureAndBlindModelScope": "Real provider was not exercised by routine tests or retrospective replay."
+    "productionBuild": true
   }
 }

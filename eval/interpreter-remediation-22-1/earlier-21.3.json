@@ -1,0 +1,605 @@
+{
+  "design": "Archived native receipt replay on disclosed samples; no new inference.",
+  "studies": {
+    "interpreter-holdout-160": {
+      "counts": {
+        "cases": 160,
+        "identical": 159,
+        "previousExact": 47,
+        "currentExact": 48,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": [
+        {
+          "id": "weave160-004",
+          "previous": {
+            "id": "weave160-004",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              4
+            ]
+          },
+          "current": {
+            "id": "weave160-004",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited total planned workshop expense.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 69528
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "facilities-settlement",
+                  "quote": "Facilities settlement for this session: full event cost $695.28, including the room key charge."
+                },
+                {
+                  "sourceId": "request-weave160-004",
+                  "quote": "The facilities settlement is final. Please use its full event cost as our planned expense."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        }
+      ]
+    },
+    "interpreter-confirmation-200": {
+      "counts": {
+        "cases": 200,
+        "identical": 198,
+        "previousExact": 66,
+        "currentExact": 68,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": [
+        {
+          "id": "loom200-024",
+          "previous": {
+            "id": "loom200-024",
+            "revision": "workshop-interpreter/21.3",
+            "code": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            },
+            "nativeReceipts": [
+              24
+            ]
+          },
+          "current": {
+            "id": "loom200-024",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited overall workshop capacity.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 57
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "director-seating",
+                  "quote": "Total people at the workshop benches: limit 57."
+                },
+                {
+                  "sourceId": "request-loom200-024",
+                  "quote": "Use the bench limit on the director's seating slip as the whole workshop's capacity."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "loom200-145",
+          "previous": {
+            "id": "loom200-145",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              144
+            ]
+          },
+          "current": {
+            "id": "loom200-145",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited overall workshop capacity.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 41
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-loom200-145",
+                  "quote": "The new maximum headcount should be 41. Change the room's workshop capacity."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        }
+      ]
+    },
+    "interpreter-citation-240": {
+      "counts": {
+        "cases": 240,
+        "identical": 236,
+        "previousExact": 121,
+        "currentExact": 125,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": [
+        {
+          "id": "shuttle240-072",
+          "previous": {
+            "id": "shuttle240-072",
+            "revision": "workshop-interpreter/21.3",
+            "code": null,
+            "output": {
+              "kind": "clarification",
+              "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+              "choices": []
+            },
+            "nativeReceipts": [
+              68
+            ]
+          },
+          "current": {
+            "id": "shuttle240-072",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 11
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "juniper-studio-booklet",
+                  "quote": "Approved number of complimentary registrations for this session: 11."
+                },
+                {
+                  "sourceId": "request-shuttle240-072",
+                  "quote": "Apply the number of free registration places printed on the juniper studio booklet as our free-seat allocation."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "shuttle240-119",
+          "previous": {
+            "id": "shuttle240-119",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              110
+            ]
+          },
+          "current": {
+            "id": "shuttle240-119",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 10
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "juniper-intake-notice",
+                  "quote": "Approved number of complimentary registrations for this session: 10."
+                },
+                {
+                  "sourceId": "request-shuttle240-119",
+                  "quote": "Apply the number of sponsored places printed on the juniper intake notice as our free-seat allocation."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "shuttle240-185",
+          "previous": {
+            "id": "shuttle240-185",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              172
+            ]
+          },
+          "current": {
+            "id": "shuttle240-185",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited total planned workshop expense.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "expenseCents",
+                  "value": 72484
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-shuttle240-185",
+                  "quote": "Set the total class expenditure to $724.84."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "shuttle240-214",
+          "previous": {
+            "id": "shuttle240-214",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              199
+            ]
+          },
+          "current": {
+            "id": "shuttle240-214",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 12
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "juniper-class-circular",
+                  "quote": "Approved number of complimentary registrations for this session: 12."
+                },
+                {
+                  "sourceId": "request-shuttle240-214",
+                  "quote": "Apply the number of complimentary workshop seats printed on the juniper class circular as our free-seat allocation."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        }
+      ]
+    },
+    "interpreter-resolution-300": {
+      "counts": {
+        "cases": 300,
+        "identical": 300,
+        "previousExact": 114,
+        "currentExact": 114,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": []
+    },
+    "interpreter-resolution-360": {
+      "counts": {
+        "cases": 360,
+        "identical": 360,
+        "previousExact": 117,
+        "currentExact": 117,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": []
+    },
+    "interpreter-resolution-420": {
+      "counts": {
+        "cases": 420,
+        "identical": 418,
+        "previousExact": 110,
+        "currentExact": 112,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": [
+        {
+          "id": "loom420-032",
+          "previous": {
+            "id": "loom420-032",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              32
+            ]
+          },
+          "current": {
+            "id": "loom420-032",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 9
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-loom420-032",
+                  "quote": "The design tutor obtained a grant for 9 free registrations in total. Set that as the complimentary quota for this workshop."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "loom420-232",
+          "previous": {
+            "id": "loom420-232",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              232
+            ]
+          },
+          "current": {
+            "id": "loom420-232",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 6
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-loom420-232",
+                  "quote": "The lead registrar obtained a grant for 6 free registrations in total. Set that as the complimentary quota for this workshop."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        }
+      ]
+    },
+    "interpreter-resolution-480": {
+      "counts": {
+        "cases": 480,
+        "identical": 475,
+        "previousExact": 106,
+        "currentExact": 111,
+        "lostExact": 0,
+        "newWrong": 0
+      },
+      "changes": [
+        {
+          "id": "bench480-029",
+          "previous": {
+            "id": "bench480-029",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              29
+            ]
+          },
+          "current": {
+            "id": "bench480-029",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited overall workshop capacity.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 46
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-bench480-029",
+                  "quote": "Count all design cooperative bookings against one overall limit of 46. Please update capacity to that number."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "bench480-067",
+          "previous": {
+            "id": "bench480-067",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              67
+            ]
+          },
+          "current": {
+            "id": "bench480-067",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 9
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-bench480-067",
+                  "quote": "Set the sponsored allocation to 9 free registrations at Tin Flowers, in place of the approved eight."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "bench480-260",
+          "previous": {
+            "id": "bench480-260",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              260
+            ]
+          },
+          "current": {
+            "id": "bench480-260",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 9
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-bench480-260",
+                  "quote": "The organizer needs the workshop's complimentary seat count brought into line with current funding. Use the final complimentary allocation of 9 places."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "bench480-292",
+          "previous": {
+            "id": "bench480-292",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              292
+            ]
+          },
+          "current": {
+            "id": "bench480-292",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited overall workshop capacity.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "capacity",
+                  "value": 59
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-bench480-292",
+                  "quote": "Count all youth studio bookings against one overall limit of 59. Please update capacity to that number."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        },
+        {
+          "id": "bench480-422",
+          "previous": {
+            "id": "bench480-422",
+            "revision": "workshop-interpreter/21.3",
+            "code": "invalid_model_output",
+            "output": null,
+            "nativeReceipts": [
+              422
+            ]
+          },
+          "current": {
+            "id": "bench480-422",
+            "revision": "workshop-interpreter/22.1",
+            "code": "explicit_directive",
+            "output": {
+              "kind": "proposal",
+              "interpretation": "Use the cited complimentary place allocation.",
+              "ops": [
+                {
+                  "op": "set",
+                  "target": "freePlaces",
+                  "value": 14
+                }
+              ],
+              "refs": [
+                {
+                  "sourceId": "request-bench480-422",
+                  "quote": "Set the sponsored allocation to 14 free registrations at Linen Folios, in place of the approved eight."
+                }
+              ]
+            },
+            "nativeReceipts": []
+          }
+        }
+      ]
+    }
+  }
+}
