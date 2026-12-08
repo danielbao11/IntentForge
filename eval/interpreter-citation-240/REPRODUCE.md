@@ -31,3 +31,12 @@ node eval/interpreter-citation-240/collect.mjs ../fresh-local-results 18817
 ```
 
 Each physical call is reserved in SQLite before dispatch. An ambiguous transport failure retains the reservation, exports available evidence and stops both arms. The collector uses one case at a time and alternates which arm goes first. It reuses a native reply across arms only for byte-identical model input and generation settings on the same case and attempt index. Expected values stay out of the model context. Collection does not approve proposals or change a room.
+
+## Inspect the remaining price misses and disclosed regressions
+
+The pricing diagnosis reads the final stored native response on each missed valid pricing request. The regression check rebuilds both interpreter revisions and compares their saved behavior across five disclosed collections. Both commands use local files and require no model.
+
+```sh
+python3 -B eval/interpreter-citation-240/pricing-misses.py
+python3 -B eval/interpreter-citation-240/regressions/check.py
+```

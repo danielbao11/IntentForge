@@ -64,5 +64,13 @@ jobs:
           WRANGLER_SEND_METRICS: "false"
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Replay the 240-request citation study
+        run: |
+          git fetch --no-tags --depth=1 origin refs/tags/v1.1.4:refs/tags/v1.1.4
+          node eval/interpreter-citation-240/replay.mjs
+          python3 -B eval/interpreter-citation-240/test_grade.py
+          python3 -B eval/interpreter-citation-240/regressions/check.py
+          python3 -B eval/interpreter-citation-240/pricing-misses.py > "$RUNNER_TEMP/pricing-misses.json"
+          diff -u eval/interpreter-citation-240/pricing-misses.json "$RUNNER_TEMP/pricing-misses.json"
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

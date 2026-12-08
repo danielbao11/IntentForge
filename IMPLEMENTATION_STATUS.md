@@ -1,5 +1,9 @@
 # Implementation status
 
+## Missing ticket-price citations · December 7, 2026
+
+On 240 fresh synthetic requests, the released 18.1 interpreter returned the exact edit and citation on 27/144 valid requests. The 18.2 candidate returned 27/144. Both versions made the same incorrect proposal on one case. The candidate introduced zero new wrong proposals and preserved every previously correct outcome. The candidate missed the preregistered release criteria. Version 18.1 remains the production interpreter. [240-request comparison, failures and replay](eval/interpreter-citation-240/RESULTS.md)
+
 ## Interpreter release v1.1.4 · December 7, 2026
 
 On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Preregistered confirmation](eval/interpreter-confirmation-200/RESULTS.md) · [Retained unsuccessful experiment](eval/interpreter-holdout-160/RESULTS.md)

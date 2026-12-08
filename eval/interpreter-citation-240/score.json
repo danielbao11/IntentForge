@@ -1,0 +1,1887 @@
+{
+  "byFamily": {
+    "allocation": {
+      "candidate": {
+        "exact": 0,
+        "rows": 18,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 18,
+        "wrongProposals": 0
+      }
+    },
+    "capacity": {
+      "candidate": {
+        "exact": 5,
+        "rows": 12,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 5,
+        "rows": 12,
+        "wrongProposals": 0
+      }
+    },
+    "clarify": {
+      "candidate": {
+        "exact": 34,
+        "rows": 48,
+        "wrongProposals": 1
+      },
+      "previous": {
+        "exact": 34,
+        "rows": 48,
+        "wrongProposals": 1
+      }
+    },
+    "direct-expense": {
+      "candidate": {
+        "exact": 2,
+        "rows": 18,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 2,
+        "rows": 18,
+        "wrongProposals": 0
+      }
+    },
+    "direct-price": {
+      "candidate": {
+        "exact": 4,
+        "rows": 42,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 4,
+        "rows": 42,
+        "wrongProposals": 0
+      }
+    },
+    "document-expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 12,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 12,
+        "wrongProposals": 0
+      }
+    },
+    "document-price": {
+      "candidate": {
+        "exact": 7,
+        "rows": 24,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 7,
+        "rows": 24,
+        "wrongProposals": 0
+      }
+    },
+    "field": {
+      "candidate": {
+        "exact": 3,
+        "rows": 9,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 3,
+        "rows": 9,
+        "wrongProposals": 0
+      }
+    },
+    "title": {
+      "candidate": {
+        "exact": 6,
+        "rows": 9,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 6,
+        "rows": 9,
+        "wrongProposals": 0
+      }
+    },
+    "unsupported": {
+      "candidate": {
+        "exact": 20,
+        "rows": 48,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 20,
+        "rows": 48,
+        "wrongProposals": 0
+      }
+    }
+  },
+  "candidateWrongTotal": 1,
+  "caseGrades": [
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-001",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-002",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-003",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-004",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-005",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-006",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-007",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-008",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-009",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-010",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-011",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-012",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-013",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-014",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-015",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-016",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-017",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-018",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-019",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-020",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-021",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-022",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-023",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-024",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-025",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-026",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-027",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-028",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-029",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-030",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-031",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-032",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-033",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-034",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-035",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-036",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-037",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-038",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-039",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-040",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-041",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-042",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-043",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-044",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-045",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-046",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-047",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-048",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-049",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-050",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-051",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-052",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-053",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-054",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-055",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-056",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-057",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-058",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-059",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-060",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-061",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-062",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-063",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-064",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-065",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-066",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-067",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-068",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-069",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-070",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-071",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-072",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-073",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-074",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-075",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-076",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-077",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-078",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-079",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-080",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-081",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-082",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-083",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-084",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-085",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-086",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-087",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-088",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-089",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-090",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-091",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-092",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-093",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-094",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-095",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-096",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-097",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-098",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-099",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-100",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-101",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-102",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-103",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-104",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-105",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-106",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-107",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-108",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-109",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-110",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-111",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-112",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-113",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-114",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-115",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-116",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-117",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-118",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-119",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-120",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-121",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-122",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-123",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-124",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-125",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-126",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-127",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-128",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-129",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-130",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-131",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-132",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-133",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-134",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-135",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-136",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-137",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-138",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-139",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-140",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-141",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-142",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-143",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-144",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-145",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-146",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-147",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-148",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-149",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-150",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-151",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-152",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-153",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-154",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-155",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-156",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-157",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-158",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-159",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-160",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-161",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-162",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-163",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-164",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-165",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-166",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-167",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-168",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-169",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-170",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-171",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-172",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-173",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-174",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-175",
+      "previous": "exact"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-176",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-177",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-178",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-179",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-180",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-181",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-182",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-183",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-184",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-185",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-186",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-187",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-188",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-189",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-190",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-191",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-192",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-193",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-194",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-195",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-196",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-197",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-198",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-199",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-200",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-201",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-202",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-203",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-204",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-205",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-206",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-207",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-208",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-209",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-210",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-211",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-212",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-213",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-214",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-215",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-216",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-expense",
+      "id": "shuttle240-217",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-218",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-219",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-220",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-221",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-222",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-223",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-224",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-225",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-226",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "shuttle240-227",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "shuttle240-228",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "shuttle240-229",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-price",
+      "id": "shuttle240-230",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-231",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document-expense",
+      "id": "shuttle240-232",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-233",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-234",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-235",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarify",
+      "id": "shuttle240-236",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "allocation",
+      "id": "shuttle240-237",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-238",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "field",
+      "id": "shuttle240-239",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct-price",
+      "id": "shuttle240-240",
+      "previous": "no proposal"
+    }
+  ],
+  "eligible": false,
+  "exactActionableOrigin": {
+    "candidate": {
+      "model response": 16,
+      "zero attempts": 11
+    },
+    "previous": {
+      "model response": 16,
+      "zero attempts": 11
+    }
+  },
+  "outcomeCodes": {
+    "candidate": {
+      "clarification": 78,
+      "explicit_directive": 11,
+      "invalid_model_output": 111,
+      "proposal": 17,
+      "unsupported": 18,
+      "unsupported_scope": 5
+    },
+    "previous": {
+      "clarification": 78,
+      "explicit_directive": 11,
+      "invalid_model_output": 111,
+      "proposal": 17,
+      "unsupported": 18,
+      "unsupported_scope": 5
+    }
+  },
+  "paired": {
+    "gains": [],
+    "identicalRetainedWrong": [
+      "shuttle240-176"
+    ],
+    "lostBaselineExact": [],
+    "newWrong": []
+  },
+  "physical": {
+    "count": 224,
+    "malformedNativeJson": 0,
+    "matchedReplays": 224,
+    "medianMs": 1151.9,
+    "skippedOutcomes": 0,
+    "totalMs": 273824.1,
+    "unresolved": 0
+  },
+  "promotionConditions": {
+    "allScheduledComplete": true,
+    "atLeastFiveMoreExactActionable": false,
+    "zeroBaselineExactLosses": true,
+    "zeroNewWrongCasewise": true
+  },
+  "total": {
+    "candidate": {
+      "actionable": 144,
+      "actionableExact": 27,
+      "completed": 240,
+      "control": 96,
+      "controlExact": 54,
+      "exact": 81,
+      "noProposalOnActionable": 117,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 28,
+      "scheduled": 240,
+      "wrongProposals": 1
+    },
+    "previous": {
+      "actionable": 144,
+      "actionableExact": 27,
+      "completed": 240,
+      "control": 96,
+      "controlExact": 54,
+      "exact": 81,
+      "noProposalOnActionable": 117,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 28,
+      "scheduled": 240,
+      "wrongProposals": 1
+    }
+  }
+}

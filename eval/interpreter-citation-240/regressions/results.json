@@ -1,0 +1,466 @@
+{
+  "comparison": [
+    "workshop-interpreter/18.1",
+    "workshop-interpreter/18.2"
+  ],
+  "condition": "All cases and all fixture controls here are synthetic and disclosed. They measure regression or development behavior. They provide no unseen confirmation evidence.",
+  "inference": {
+    "freshPhysicalAttempts": 0,
+    "hostedCalls": 0,
+    "additionalInferenceCostUSD": 0,
+    "method": "Stored responses are accepted only for the original case, attempt and matching serialized input. Deterministic preflight can complete without reading a model reply. Scope controls use in-process fixed replies."
+  },
+  "older660": {
+    "totals": {
+      "scheduled": 660,
+      "assessed": 660,
+      "actionable": 422,
+      "exact": [
+        524,
+        524
+      ],
+      "validExact": [
+        314,
+        314
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "observedRepliesRead": [
+        648,
+        648
+      ],
+      "zeroAttemptOutcomes": [
+        12,
+        12
+      ],
+      "gains": [],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "collections": {
+      "fresh": {
+        "scheduled": 16,
+        "assessed": 16,
+        "actionable": 8,
+        "validExact": [
+          8,
+          8
+        ],
+        "observedRepliesRead": [
+          16,
+          16
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ],
+        "gains": [],
+        "exact": [
+          16,
+          16
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "transfer": {
+        "scheduled": 12,
+        "assessed": 12,
+        "actionable": 6,
+        "validExact": [
+          6,
+          6
+        ],
+        "observedRepliesRead": [
+          12,
+          12
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ],
+        "gains": [],
+        "exact": [
+          12,
+          12
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "generalization": {
+        "scheduled": 40,
+        "assessed": 40,
+        "actionable": 20,
+        "validExact": [
+          20,
+          20
+        ],
+        "observedRepliesRead": [
+          40,
+          40
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ],
+        "gains": [],
+        "exact": [
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "pricing": {
+        "scheduled": 60,
+        "assessed": 60,
+        "actionable": 36,
+        "validExact": [
+          36,
+          36
+        ],
+        "observedRepliesRead": [
+          59,
+          59
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ],
+        "gains": [],
+        "exact": [
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "price-confirmation": {
+        "scheduled": 72,
+        "assessed": 72,
+        "actionable": 48,
+        "validExact": [
+          48,
+          48
+        ],
+        "observedRepliesRead": [
+          72,
+          72
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ],
+        "gains": [],
+        "exact": [
+          72,
+          72
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "price-expansion": {
+        "scheduled": 108,
+        "assessed": 108,
+        "actionable": 72,
+        "validExact": [
+          72,
+          72
+        ],
+        "observedRepliesRead": [
+          106,
+          106
+        ],
+        "zeroAttemptOutcomes": [
+          2,
+          2
+        ],
+        "gains": [],
+        "exact": [
+          108,
+          108
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "price-grounding": {
+        "scheduled": 120,
+        "assessed": 120,
+        "actionable": 80,
+        "validExact": [
+          80,
+          80
+        ],
+        "observedRepliesRead": [
+          119,
+          119
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ],
+        "gains": [],
+        "exact": [
+          120,
+          120
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "price-grounding-reserve": {
+        "scheduled": 48,
+        "assessed": 48,
+        "actionable": 32,
+        "validExact": [
+          32,
+          32
+        ],
+        "observedRepliesRead": [
+          42,
+          42
+        ],
+        "zeroAttemptOutcomes": [
+          6,
+          6
+        ],
+        "gains": [],
+        "exact": [
+          48,
+          48
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "price-transfer-17": {
+        "scheduled": 120,
+        "assessed": 120,
+        "actionable": 80,
+        "validExact": [
+          9,
+          9
+        ],
+        "observedRepliesRead": [
+          118,
+          118
+        ],
+        "zeroAttemptOutcomes": [
+          2,
+          2
+        ],
+        "gains": [],
+        "exact": [
+          32,
+          32
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      },
+      "price-transport-17-2": {
+        "scheduled": 64,
+        "assessed": 64,
+        "actionable": 40,
+        "validExact": [
+          3,
+          3
+        ],
+        "observedRepliesRead": [
+          64,
+          64
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ],
+        "gains": [],
+        "exact": [
+          16,
+          16
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "losses": [],
+        "newWrong": [],
+        "unmatched": []
+      }
+    },
+    "notes": "The original study-specific scoring functions are retained. ValidExact requires the expected operation and the source match when the oracle includes evidence. The exact total includes correct clarifications and unsupported responses."
+  },
+  "earlier72": {
+    "cases": 72,
+    "totals": {
+      "released": {
+        "exact": 15,
+        "correctActionable": 3,
+        "wrongProposals": 0,
+        "replayedNativeReplies": 68
+      },
+      "candidate": {
+        "exact": 15,
+        "correctActionable": 3,
+        "wrongProposals": 0,
+        "replayedNativeReplies": 68
+      }
+    },
+    "lost": [],
+    "newWrong": [],
+    "actionable": 46
+  },
+  "development360": {
+    "interpreter-holdout-160": {
+      "counts": {
+        "previous": {
+          "rows": 160,
+          "missing": 0,
+          "exact": 43,
+          "validExact": 14,
+          "wrong": 0,
+          "repliesRead": 152,
+          "zeroAttemptOutcomes": 8
+        },
+        "candidate": {
+          "rows": 160,
+          "missing": 0,
+          "exact": 47,
+          "validExact": 18,
+          "wrong": 0,
+          "repliesRead": 152,
+          "zeroAttemptOutcomes": 8
+        }
+      },
+      "gains": [
+        "weave160-070",
+        "weave160-088",
+        "weave160-108",
+        "weave160-116"
+      ],
+      "lost": [],
+      "newWrong": [],
+      "retainedWrong": [],
+      "actionable": 100
+    },
+    "interpreter-confirmation-200": {
+      "counts": {
+        "previous": {
+          "rows": 200,
+          "missing": 0,
+          "exact": 56,
+          "validExact": 14,
+          "wrong": 1,
+          "repliesRead": 198,
+          "zeroAttemptOutcomes": 2
+        },
+        "candidate": {
+          "rows": 200,
+          "missing": 0,
+          "exact": 63,
+          "validExact": 20,
+          "wrong": 0,
+          "repliesRead": 197,
+          "zeroAttemptOutcomes": 3
+        }
+      },
+      "gains": [
+        "loom200-036",
+        "loom200-053",
+        "loom200-066",
+        "loom200-081",
+        "loom200-107",
+        "loom200-168",
+        "loom200-193"
+      ],
+      "lost": [],
+      "newWrong": [],
+      "retainedWrong": [],
+      "actionable": 120
+    }
+  },
+  "controls292": {
+    "type": "Synthetic disclosed development counterfactuals. Zero remote calls.",
+    "previous": "workshop-interpreter/18.1",
+    "candidate": "workshop-interpreter/18.2",
+    "cases": 292,
+    "fixtureRepliesRead": 584,
+    "compared": 292,
+    "preserved": 292,
+    "inheritedProposals": 0,
+    "recovered": 0,
+    "wrong": [],
+    "changed": []
+  },
+  "controls26": {
+    "synthetic": true,
+    "remoteRequests": 0,
+    "total": 26,
+    "actionable": 3,
+    "controls": 23,
+    "expectedOperation": [
+      1,
+      3
+    ],
+    "ticketProposalsOnControls": [
+      0,
+      0
+    ],
+    "correctExpenseControl": [
+      1,
+      1
+    ],
+    "newlyWrong": [],
+    "lost": []
+  },
+  "limitations": [
+    "The 160 and 200 cases informed development; improvements on them are in-sample.",
+    "The original 660 come from ten historical protocols. A matched archive establishes deterministic behavior on the saved reply, not an independent contemporary model sample.",
+    "The 26 scope contrasts score the operation for positive cases and look for incorrect ticket-price proposals on controls; the expense control should propose an expense. They do not independently grade source attribution.",
+    "Controls overlap semantically with each other and with the regression tests. Counts across these collections are not pooled into an accuracy or significance estimate."
+  ]
+}
