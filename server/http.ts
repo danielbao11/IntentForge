@@ -58,6 +58,7 @@ import {
   SOURCE_AUTHORITY_REVISION,
   WORKSHOP_ASSIGNMENT_REVISION,
   WORKSHOP_AUTHORITY_REVISION,
+  NAMED_DROPDOWN_REVISION,
   WORKSHOP_DECISION_SUBJECT_REVISION,
   CALENDAR_SCOPE_REVISION,
   SETTING_PROOF_REVISION,
@@ -75,6 +76,7 @@ import {
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
+    | typeof NAMED_DROPDOWN_REVISION
     | typeof WORKSHOP_DECISION_SUBJECT_REVISION
     | typeof WORKSHOP_AUTHORITY_REVISION
     | typeof WORKSHOP_ASSIGNMENT_REVISION
@@ -630,7 +632,10 @@ export function createApp(store: Store, options: Options = {}) {
                 sourceTitles,
               );
         const reading = candidateReading?.output;
-        if (candidateReading?.code === "source_verified_edit")
+        if (
+          candidateReading?.code === "source_verified_edit" ||
+          candidateReading?.code === "named_field_definition"
+        )
           scopeCode = candidateReading.code;
         const direct = reading?.kind === "proposal" ? reading : undefined;
         if (reading && reading.kind !== "proposal") {

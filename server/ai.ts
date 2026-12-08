@@ -1,3 +1,4 @@
+import { namedFormField } from "./named-form-field.ts";
 import { retainedWorkshopSetting } from "./retained-workshop-setting.ts";
 import { workshopAuthority } from "./workshop-authority.ts";
 import { proposedSettingScope } from "./proposed-setting-scope.ts";
@@ -143,6 +144,7 @@ export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
 export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
 export const SOURCE_AUTHORITY_REVISION = "workshop-interpreter/23.1";
+export const NAMED_DROPDOWN_REVISION = "workshop-interpreter/23.4";
 export const WORKSHOP_DECISION_SUBJECT_REVISION = "workshop-interpreter/23.3.1";
 export const WORKSHOP_AUTHORITY_REVISION = "workshop-interpreter/23.3";
 export const WORKSHOP_ASSIGNMENT_REVISION = "workshop-interpreter/23.2";
@@ -230,6 +232,7 @@ export function requestPreflight(
   revision: string = PROMPT_REVISION,
 ) {
   if (
+    revision === NAMED_DROPDOWN_REVISION ||
     revision === WORKSHOP_DECISION_SUBJECT_REVISION ||
     revision === WORKSHOP_AUTHORITY_REVISION ||
     revision === WORKSHOP_ASSIGNMENT_REVISION ||
@@ -943,11 +946,56 @@ function nominationVeto(
   );
 }
 
+function checkedNamedForm(
+  context: ReturnType<typeof freezeContext>,
+  sourceTitles?: ReadonlyMap<string, string>,
+): { output: Output; code: string } | undefined {
+  const proof = namedFormField(context, sourceTitles);
+  if (!proof) return;
+  if (proof.kind !== "proposal")
+    return {
+      output: proof,
+      code:
+        proof.kind === "unsupported"
+          ? "field_scope_unsupported"
+          : "field_definition_unsettled",
+    };
+  const checked = checkedSourceEdit(context, proof, sourceTitles);
+  if (!checked)
+    return {
+      output: {
+        kind: "clarification",
+        question:
+          "Which exact field and source should the workshop signup form use?",
+        choices: [],
+      },
+      code: "field_definition_unsettled",
+    };
+  const veto = nominationVeto(
+    context,
+    checked,
+    WORKSHOP_DECISION_SUBJECT_REVISION,
+    sourceTitles,
+  );
+  return veto
+    ? { output: veto, code: "unverified_workshop_authority" }
+    : { output: checked, code: "named_field_definition" };
+}
+
 export function readExplicitOutcome(
   context: ReturnType<typeof freezeContext>,
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ): { output: Output; code: string } | undefined {
+  if (revision === NAMED_DROPDOWN_REVISION)
+    return (
+      checkedNamedForm(context, sourceTitles) ??
+      readExplicitOutcome(
+        context,
+        WORKSHOP_DECISION_SUBJECT_REVISION,
+        sourceTitles,
+      )
+    );
   if (
     revision === WORKSHOP_AUTHORITY_REVISION ||
     revision === WORKSHOP_DECISION_SUBJECT_REVISION
@@ -1989,9 +2037,29 @@ export async function interpret(
     | typeof SOURCE_AUTHORITY_REVISION
     | typeof WORKSHOP_ASSIGNMENT_REVISION
     | typeof WORKSHOP_AUTHORITY_REVISION
-    | typeof WORKSHOP_DECISION_SUBJECT_REVISION = PROMPT_REVISION,
+    | typeof WORKSHOP_DECISION_SUBJECT_REVISION
+    | typeof NAMED_DROPDOWN_REVISION = PROMPT_REVISION,
   sourceTitles?: ReadonlyMap<string, string>,
 ): Promise<Awaited<ReturnType<typeof interpretWithRevision>>> {
+  if (revision === NAMED_DROPDOWN_REVISION) {
+    const preflight = requestPreflight(
+      context.request,
+      context.previousRequest || context.thread.length
+        ? undefined
+        : context.spec,
+      revision,
+    );
+    const direct = preflight ?? checkedNamedForm(context, sourceTitles);
+    if (direct) return { ...direct, attempts: [] };
+    return interpret(
+      provider,
+      room,
+      actor,
+      context,
+      WORKSHOP_DECISION_SUBJECT_REVISION,
+      sourceTitles,
+    );
+  }
   if (
     revision === WORKSHOP_AUTHORITY_REVISION ||
     revision === WORKSHOP_DECISION_SUBJECT_REVISION
