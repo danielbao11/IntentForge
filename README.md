@@ -10,7 +10,7 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-This branch runs a development interpreter. The public workshop runs v1.1.4 with interpreter 18.1. On 480 disclosed examples, revision 21.1 recovered four more valid requests than revision 21 and removed its ten incorrect drafts. A separate 24-case check using supplied model nominations exposed five incorrect drafts in both versions. The research build also fixes a human price chooser that had offered $36.00 for “36 dollars and 14 cents.” [480-case remediation](eval/interpreter-remediation-21-1) · [Price-choice audit](eval/price-choice-recovery)
+This branch runs a development interpreter. The public workshop runs v1.1.4 with interpreter 18.1. On 480 disclosed examples, revision 21.1 recovered four more valid requests than revision 21 and removed its ten incorrect drafts. A separate 24-case check using supplied model nominations exposed five incorrect drafts in both versions. The research build also fixes a human price chooser that had offered $36.00 for “36 dollars and 14 cents.” [480-case remediation](eval/interpreter-remediation-21-1) · [24-case independent scope test](eval/interpreter-scope-24) · [Price-choice audit](eval/price-choice-recovery)
 
 ## Try the decision
 

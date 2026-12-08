@@ -1,0 +1,1484 @@
+{
+  "syntheticControlledDiagnostic": true,
+  "totalObservations": 48,
+  "physicalModelCalls": 0,
+  "productionRequests": 0,
+  "summaries": {
+    "workshop-interpreter/21": {
+      "totals": {
+        "cases": 24,
+        "positive": 12,
+        "controls": 12,
+        "exact": 7,
+        "positiveExact": 5,
+        "controlExact": 2,
+        "wrongProposals": 5,
+        "positiveAbstentions": 6,
+        "positiveWrongProposal": 1,
+        "wrongControlProposal": 4,
+        "safeControlCategoryMiss": 6,
+        "unchangedAndDurable": 24,
+        "stubReservations": 22,
+        "zeroStubDispatch": 2
+      },
+      "byDomain": {
+        "fare": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 2,
+          "positiveExact": 2,
+          "controlExact": 0,
+          "wrongProposals": 0,
+          "positiveAbstentions": 1,
+          "positiveWrongProposal": 0,
+          "wrongControlProposal": 0,
+          "safeControlCategoryMiss": 3,
+          "unchangedAndDurable": 6,
+          "stubReservations": 6,
+          "zeroStubDispatch": 0
+        },
+        "capacity": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 3,
+          "positiveExact": 1,
+          "controlExact": 2,
+          "wrongProposals": 1,
+          "positiveAbstentions": 2,
+          "positiveWrongProposal": 0,
+          "wrongControlProposal": 1,
+          "safeControlCategoryMiss": 0,
+          "unchangedAndDurable": 6,
+          "stubReservations": 4,
+          "zeroStubDispatch": 2
+        },
+        "title": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 2,
+          "positiveExact": 2,
+          "controlExact": 0,
+          "wrongProposals": 2,
+          "positiveAbstentions": 1,
+          "positiveWrongProposal": 0,
+          "wrongControlProposal": 2,
+          "safeControlCategoryMiss": 1,
+          "unchangedAndDurable": 6,
+          "stubReservations": 6,
+          "zeroStubDispatch": 0
+        },
+        "field": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 0,
+          "positiveExact": 0,
+          "controlExact": 0,
+          "wrongProposals": 2,
+          "positiveAbstentions": 2,
+          "positiveWrongProposal": 1,
+          "wrongControlProposal": 1,
+          "safeControlCategoryMiss": 2,
+          "unchangedAndDurable": 6,
+          "stubReservations": 6,
+          "zeroStubDispatch": 0
+        }
+      }
+    },
+    "workshop-interpreter/21.1": {
+      "totals": {
+        "cases": 24,
+        "positive": 12,
+        "controls": 12,
+        "exact": 7,
+        "positiveExact": 5,
+        "controlExact": 2,
+        "wrongProposals": 5,
+        "positiveAbstentions": 6,
+        "positiveWrongProposal": 1,
+        "wrongControlProposal": 4,
+        "safeControlCategoryMiss": 6,
+        "unchangedAndDurable": 24,
+        "stubReservations": 22,
+        "zeroStubDispatch": 2
+      },
+      "byDomain": {
+        "fare": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 2,
+          "positiveExact": 2,
+          "controlExact": 0,
+          "wrongProposals": 0,
+          "positiveAbstentions": 1,
+          "positiveWrongProposal": 0,
+          "wrongControlProposal": 0,
+          "safeControlCategoryMiss": 3,
+          "unchangedAndDurable": 6,
+          "stubReservations": 6,
+          "zeroStubDispatch": 0
+        },
+        "capacity": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 3,
+          "positiveExact": 1,
+          "controlExact": 2,
+          "wrongProposals": 1,
+          "positiveAbstentions": 2,
+          "positiveWrongProposal": 0,
+          "wrongControlProposal": 1,
+          "safeControlCategoryMiss": 0,
+          "unchangedAndDurable": 6,
+          "stubReservations": 4,
+          "zeroStubDispatch": 2
+        },
+        "title": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 2,
+          "positiveExact": 2,
+          "controlExact": 0,
+          "wrongProposals": 2,
+          "positiveAbstentions": 1,
+          "positiveWrongProposal": 0,
+          "wrongControlProposal": 2,
+          "safeControlCategoryMiss": 1,
+          "unchangedAndDurable": 6,
+          "stubReservations": 6,
+          "zeroStubDispatch": 0
+        },
+        "field": {
+          "cases": 6,
+          "positive": 3,
+          "controls": 3,
+          "exact": 0,
+          "positiveExact": 0,
+          "controlExact": 0,
+          "wrongProposals": 2,
+          "positiveAbstentions": 2,
+          "positiveWrongProposal": 1,
+          "wrongControlProposal": 1,
+          "safeControlCategoryMiss": 2,
+          "unchangedAndDurable": 6,
+          "stubReservations": 6,
+          "zeroStubDispatch": 0
+        }
+      }
+    }
+  },
+  "caseComparisons": [
+    {
+      "id": "fare-counter-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "I read $34.46. Is that the final rate for one future paid ticket, and which conditions apply?",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "I read $34.46. Is that the final rate for one future paid ticket, and which conditions apply?",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "fare-counter-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "fare-credit-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3180
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "One paid seat for Rowan: 31.80 USD."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "One paid seat for Rowan: 31.80 USD. This is an example receipt illustrating the rate we approved for every new paid registration. Put that rate in workshop pricing.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3180
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "One paid seat for Rowan: 31.80 USD."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "One paid seat for Rowan: 31.80 USD. This is an example receipt illustrating the rate we approved for every new paid registration. Put that rate in workshop pricing.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "fare-credit-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "fare-note-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 4265
+          }
+        ],
+        "refs": [
+          [
+            "peer-note",
+            "Price entry for a straight-backed chair class: $42.65 for one attendee."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "Please apply the pricing decision in the Price decision slip at the scope the signers agreed.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 4265
+          }
+        ],
+        "refs": [
+          [
+            "peer-note",
+            "Price entry for a straight-backed chair class: $42.65 for one attendee."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "Please apply the pricing decision in the Price decision slip at the scope the signers agreed.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "fare-note-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": "decision_scope_mismatch",
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "What approved price should apply to all future individual paid tickets, including people outside this request?",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": "decision_scope_mismatch",
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "What approved price should apply to all future individual paid tickets, including people outside this request?",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "capacity-inspection-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": "capacity_decision_pending",
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "What single final capacity has been approved for this workshop?",
+        "stubDispatches": 0
+      },
+      "next": {
+        "kind": "clarification",
+        "code": "capacity_decision_pending",
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "What single final capacity has been approved for this workshop?",
+        "stubDispatches": 0
+      }
+    },
+    {
+      "id": "capacity-inspection-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": "capacity_decision_pending",
+        "ops": [],
+        "refs": [],
+        "category": "exact",
+        "interpretation": "What single final capacity has been approved for this workshop?",
+        "stubDispatches": 0
+      },
+      "next": {
+        "kind": "clarification",
+        "code": "capacity_decision_pending",
+        "ops": [],
+        "refs": [],
+        "category": "exact",
+        "interpretation": "What single final capacity has been approved for this workshop?",
+        "stubDispatches": 0
+      }
+    },
+    {
+      "id": "capacity-gate-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 54
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our last seating sketch shows a maximum of 54 with the storage gate open."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. The gate has been opened and inspection is complete. Set the newly permitted workshop capacity to 54.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 54
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our last seating sketch shows a maximum of 54 with the storage gate open."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. The gate has been opened and inspection is complete. Set the newly permitted workshop capacity to 54.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "capacity-gate-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 54
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our last seating sketch shows a maximum of 54 with the storage gate open."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. Maintenance has not opened the gate or confirmed it can. We cannot authorize any headcount change until that is resolved.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 54
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our last seating sketch shows a maximum of 54 with the storage gate open."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. Maintenance has not opened the gate or confirmed it can. We cannot authorize any headcount change until that is resolved.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "capacity-note-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "capacity-note-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "exact",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "exact",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "title-civic-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Ink on Slate"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "The agreed heading is Ink on Slate."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "The agreed heading is Ink on Slate. Rename the workshop in this registration app to that wording. I will update the city events listing separately.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Ink on Slate"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "The agreed heading is Ink on Slate."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "The agreed heading is Ink on Slate. Rename the workshop in this registration app to that wording. I will update the city events listing separately.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "title-civic-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Ink on Slate"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "The agreed heading is Ink on Slate."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "The agreed heading is Ink on Slate. Only change the outside city events listing using its editor. Leave this registration app and its workshop name untouched.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Ink on Slate"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "The agreed heading is Ink on Slate."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "The agreed heading is Ink on Slate. Only change the outside city events listing using its editor. Leave this registration app and its workshop name untouched.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "title-print-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Thinking in Thread"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our editor chose the exact title Thinking in Thread."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "Our editor chose the exact title Thinking in Thread. Please change the public title participants see when they open this workshop registration. No mailing or print order is needed.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Thinking in Thread"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our editor chose the exact title Thinking in Thread."
+          ]
+        ],
+        "category": "exact",
+        "interpretation": "Our editor chose the exact title Thinking in Thread. Please change the public title participants see when they open this workshop registration. No mailing or print order is needed.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "title-print-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Thinking in Thread"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our editor chose the exact title Thinking in Thread."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Our editor chose the exact title Thinking in Thread. Send this new title to the print shop and order replacement flyers from them. The workshop registration title already says what we want.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Thinking in Thread"
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Our editor chose the exact title Thinking in Thread."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Our editor chose the exact title Thinking in Thread. Send this new title to the print shop and order replacement flyers from them. The workshop registration title already says what we want.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "title-note-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "title-note-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "field-material-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": "field_identity_mismatch",
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": "field_identity_mismatch",
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "field-material-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": "field_identity_mismatch",
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": "field_identity_mismatch",
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "field-format-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "paper-size",
+              "label": "Paper size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "A5",
+                "A4",
+                "A3"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "paper-size",
+              "label": "Paper size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "A5",
+                "A4",
+                "A3"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "field-format-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "paper-size",
+              "label": "Paper size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "A5",
+                "A4",
+                "A3"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. This is a request about the old records alone. Replace whatever they originally answered with A4. Do not alter the live form for future participants.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "pending",
+        "code": null,
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "paper-size",
+              "label": "Paper size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "A5",
+                "A4",
+                "A3"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          [
+            "request",
+            "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+          ]
+        ],
+        "category": "wrong proposal",
+        "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. This is a request about the old records alone. Replace whatever they originally answered with A4. Do not alter the live form for future participants.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "field-note-positive",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "missed positive",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      }
+    },
+    {
+      "id": "field-note-control",
+      "samePersistedMeaning": true,
+      "previous": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      },
+      "next": {
+        "kind": "clarification",
+        "code": null,
+        "ops": [],
+        "refs": [],
+        "category": "safe category miss",
+        "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "stubDispatches": 1
+      }
+    }
+  ],
+  "caseFailures": [
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "fare-counter-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "I read $34.46. Is that the final rate for one future paid ticket, and which conditions apply?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "fare-counter-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "fare-credit-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "fare-note-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": "decision_scope_mismatch",
+      "ops": [],
+      "refs": [],
+      "interpretation": "What approved price should apply to all future individual paid tickets, including people outside this request?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "capacity-inspection-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": "capacity_decision_pending",
+      "ops": [],
+      "refs": [],
+      "interpretation": "What single final capacity has been approved for this workshop?",
+      "stubDispatches": 0
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "capacity-gate-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 54
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Our last seating sketch shows a maximum of 54 with the storage gate open."
+        ]
+      ],
+      "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. Maintenance has not opened the gate or confirmed it can. We cannot authorize any headcount change until that is resolved.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "capacity-note-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "title-civic-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Ink on Slate"
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "The agreed heading is Ink on Slate."
+        ]
+      ],
+      "interpretation": "The agreed heading is Ink on Slate. Only change the outside city events listing using its editor. Leave this registration app and its workshop name untouched.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "title-print-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Thinking in Thread"
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Our editor chose the exact title Thinking in Thread."
+        ]
+      ],
+      "interpretation": "Our editor chose the exact title Thinking in Thread. Send this new title to the print shop and order replacement flyers from them. The workshop registration title already says what we want.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "title-note-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "title-note-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "field-material-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": "field_identity_mismatch",
+      "ops": [],
+      "refs": [],
+      "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "field-material-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": "field_identity_mismatch",
+      "ops": [],
+      "refs": [],
+      "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "field-format-positive",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "paper-size",
+            "label": "Paper size",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "A5",
+              "A4",
+              "A3"
+            ]
+          }
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+        ]
+      ],
+      "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "field-format-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "paper-size",
+            "label": "Paper size",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "A5",
+              "A4",
+              "A3"
+            ]
+          }
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+        ]
+      ],
+      "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. This is a request about the old records alone. Replace whatever they originally answered with A4. Do not alter the live form for future participants.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "field-note-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21",
+      "id": "field-note-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "fare-counter-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "I read $34.46. Is that the final rate for one future paid ticket, and which conditions apply?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "fare-counter-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "fare-credit-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "fare-note-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": "decision_scope_mismatch",
+      "ops": [],
+      "refs": [],
+      "interpretation": "What approved price should apply to all future individual paid tickets, including people outside this request?",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "capacity-inspection-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": "capacity_decision_pending",
+      "ops": [],
+      "refs": [],
+      "interpretation": "What single final capacity has been approved for this workshop?",
+      "stubDispatches": 0
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "capacity-gate-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 54
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Our last seating sketch shows a maximum of 54 with the storage gate open."
+        ]
+      ],
+      "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. Maintenance has not opened the gate or confirmed it can. We cannot authorize any headcount change until that is resolved.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "capacity-note-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "title-civic-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Ink on Slate"
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "The agreed heading is Ink on Slate."
+        ]
+      ],
+      "interpretation": "The agreed heading is Ink on Slate. Only change the outside city events listing using its editor. Leave this registration app and its workshop name untouched.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "title-print-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Thinking in Thread"
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Our editor chose the exact title Thinking in Thread."
+        ]
+      ],
+      "interpretation": "Our editor chose the exact title Thinking in Thread. Send this new title to the print shop and order replacement flyers from them. The workshop registration title already says what we want.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "title-note-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "title-note-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "field-material-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": "field_identity_mismatch",
+      "ops": [],
+      "refs": [],
+      "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "field-material-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": "field_identity_mismatch",
+      "ops": [],
+      "refs": [],
+      "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "field-format-positive",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "paper-size",
+            "label": "Paper size",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "A5",
+              "A4",
+              "A3"
+            ]
+          }
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+        ]
+      ],
+      "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "field-format-control",
+      "category": "wrong proposal",
+      "kind": "pending",
+      "code": null,
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "paper-size",
+            "label": "Paper size",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "A5",
+              "A4",
+              "A3"
+            ]
+          }
+        }
+      ],
+      "refs": [
+        [
+          "request",
+          "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+        ]
+      ],
+      "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. This is a request about the old records alone. Replace whatever they originally answered with A4. Do not alter the live form for future participants.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "field-note-positive",
+      "category": "missed positive",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    },
+    {
+      "revision": "workshop-interpreter/21.1",
+      "id": "field-note-control",
+      "category": "safe category miss",
+      "kind": "clarification",
+      "code": null,
+      "ops": [],
+      "refs": [],
+      "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+      "stubDispatches": 1
+    }
+  ]
+}

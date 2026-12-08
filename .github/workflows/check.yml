@@ -106,5 +106,7 @@ jobs:
         run: |
           python3 -B eval/interpreter-remediation-21-1/check.py
           node eval/price-choice-recovery/replay.mjs --verify
+          node eval/interpreter-scope-24/replay.mjs
+          python3 -B eval/interpreter-scope-24/verify.py --check eval/interpreter-scope-24/summary.json
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

@@ -1,0 +1,454 @@
+diff --git a/server/ai.ts b/server/ai.ts
+index f6366e7..a4864c0 100644
+--- a/server/ai.ts
++++ b/server/ai.ts
+@@ -1,3 +1,7 @@
++import {
++  requestedDestination,
++  readFieldSpecification,
++} from "./change-destination.ts";
+ import { groundedWorkshopRate } from "./standing-ticket-rate.ts";
+ import { namedTicketRate, writtenUsdRate } from "./named-ticket-rate.ts";
+ import {
+@@ -21,6 +25,7 @@ import {
+   currentCapacityDecision,
+   effectiveCapacityDecision,
+   settledCapacityDecision,
++  permittedCapacityDecision,
+   capacityQuestion,
+   unresolvedCapacityEdit,
+ } from "./capacity-decision.ts";
+@@ -95,9 +100,12 @@ export const DIRECTIVE_REVISION = "workshop-interpreter/18.1";
+ export const RATE_DIRECTIVE_REVISION = "workshop-interpreter/19";
+ export const VERIFIED_SELECTION_REVISION = "workshop-interpreter/20";
+ export const DECISION_APPLICABILITY_REVISION = "workshop-interpreter/20.1";
+-export const PROMPT_REVISION = "workshop-interpreter/21";
++export const STANDING_RATE_REVISION = "workshop-interpreter/21";
++export const PROMPT_REVISION = "workshop-interpreter/21.1";
++const usesStandingRate = (revision: string) =>
++  revision === STANDING_RATE_REVISION || revision === PROMPT_REVISION;
+ const usesDecisionApplicability = (revision: string) =>
+-  revision === DECISION_APPLICABILITY_REVISION || revision === PROMPT_REVISION;
++  revision === DECISION_APPLICABILITY_REVISION || usesStandingRate(revision);
+ const usesVerifiedSelection = (revision: string) =>
+   revision === VERIFIED_SELECTION_REVISION ||
+   usesDecisionApplicability(revision);
+@@ -146,7 +154,11 @@ export function requestScopeRefusal(
+       usesScopePatch(revision),
+       usesDecisionApplicability(revision),
+     );
+-  if (revision === PROMPT_REVISION && individualRateRequest(request))
++  if (revision === PROMPT_REVISION) {
++    const destination = requestedDestination(request);
++    if (destination) return { kind: "unsupported", reason: destination };
++  }
++  if (usesStandingRate(revision) && individualRateRequest(request))
+     return {
+       kind: "unsupported",
+       reason:
+@@ -187,14 +199,16 @@ export function requestPreflight(
+     };
+   const capacityStatus =
+     revision === PROMPT_REVISION
+-      ? settledCapacityDecision(request)
+-      : usesDecisionApplicability(revision)
+-        ? effectiveCapacityDecision(request)
+-        : usesVerifiedSelection(revision)
+-          ? currentCapacityDecision(request)
+-          : revision === RATE_DIRECTIVE_REVISION
+-            ? capacityDecision(request)
+-            : undefined;
++      ? permittedCapacityDecision(request)
++      : usesStandingRate(revision)
++        ? settledCapacityDecision(request)
++        : usesDecisionApplicability(revision)
++          ? effectiveCapacityDecision(request)
++          : usesVerifiedSelection(revision)
++            ? currentCapacityDecision(request)
++            : revision === RATE_DIRECTIVE_REVISION
++              ? capacityDecision(request)
++              : undefined;
+   if (
+     capacityStatus &&
+     capacityStatus.final === undefined &&
+@@ -579,7 +593,16 @@ export function readExplicitDirective(
+   sourceTitles?: ReadonlyMap<string, string>,
+ ) {
+   if (context.previousRequest || context.thread.length) return;
++  const originalField =
++    revision === PROMPT_REVISION
++      ? readFieldSpecification(context.request, context.sources)
++      : undefined;
++  const fieldOp = originalField?.ops[0];
+   const proposal =
++    (fieldOp?.op === "addField" &&
++    !context.spec.fields.some((f) => f.id === fieldOp.field.id)
++      ? originalField
++      : undefined) ??
+     (usesVerifiedSelection(revision)
+       ? namedFinalValue(
+           context.request,
+@@ -593,7 +616,7 @@ export function readExplicitDirective(
+           context.request,
+           context.sources,
+           context.spec,
+-          revision === PROMPT_REVISION,
++          usesStandingRate(revision),
+         )
+       : undefined) ??
+     (usesDecisionApplicability(revision)
+@@ -619,7 +642,7 @@ export function readExplicitDirective(
+           sourceTitles,
+         )
+       : undefined) ??
+-    (revision === PROMPT_REVISION
++    (usesStandingRate(revision)
+       ? groundedWorkshopRate(
+           context.request,
+           context.sources,
+@@ -635,7 +658,7 @@ export function readExplicitDirective(
+         proposal.ops,
+         proposal.refs,
+         context.sources,
+-        revision === PROMPT_REVISION,
++        usesStandingRate(revision),
+       )
+     )
+       return;
+@@ -672,6 +695,7 @@ export async function interpret(
+   context: ReturnType<typeof freezeContext>,
+   revision:
+     | typeof PROMPT_REVISION
++    | typeof STANDING_RATE_REVISION
+     | typeof DECISION_APPLICABILITY_REVISION
+     | typeof DIRECTIVE_REVISION
+     | typeof RATE_DIRECTIVE_REVISION
+@@ -1149,15 +1173,23 @@ export async function interpret(
+       if (output === priceSelectionMismatch)
+         output = validatePriceSelection() ?? output;
+       if (usesVerifiedSelection(revision) && output.kind === "proposal") {
++        const declared =
++          revision === PROMPT_REVISION &&
++          !context.previousRequest &&
++          !context.thread.length
++            ? readFieldSpecification(context.request, context.sources)?.ops[0]
++            : undefined;
+         if (
+           output.ops.some(
+             (op) =>
+               op.op === "addField" &&
+-              conflictsWithRequestedField(
+-                context.request,
+-                op.field,
+-                revision === PROMPT_REVISION,
+-              ),
++              ((declared?.op === "addField" &&
++                canonical(op.field) !== canonical(declared.field)) ||
++                conflictsWithRequestedField(
++                  context.request,
++                  op.field,
++                  usesStandingRate(revision),
++                )),
+           )
+         ) {
+           const question =
+@@ -1191,12 +1223,14 @@ export async function interpret(
+           context.sources,
+           sourceTitles,
+           revision === PROMPT_REVISION
+-            ? settledCapacityDecision
+-            : usesDecisionApplicability(revision)
+-              ? effectiveCapacityDecision
+-              : usesVerifiedSelection(revision)
+-                ? currentCapacityDecision
+-                : capacityDecision,
++            ? permittedCapacityDecision
++            : usesStandingRate(revision)
++              ? settledCapacityDecision
++              : usesDecisionApplicability(revision)
++                ? effectiveCapacityDecision
++                : usesVerifiedSelection(revision)
++                  ? currentCapacityDecision
++                  : capacityDecision,
+         )
+       ) {
+         attempts.push({
+@@ -1218,7 +1252,7 @@ export async function interpret(
+           output.ops,
+           output.refs,
+           context.sources,
+-          revision === PROMPT_REVISION,
++          usesStandingRate(revision),
+         );
+         if (question) {
+           attempts.push({
+diff --git a/server/capacity-decision.ts b/server/capacity-decision.ts
+index e38393b..843ceed 100644
+--- a/server/capacity-decision.ts
++++ b/server/capacity-decision.ts
+@@ -274,6 +274,84 @@ export function settledCapacityDecision(text: string, capacitySource = false) {
+     : previous;
+ }
+ 
++// A clearance decision binds an attendance count, whereas a conditional number
++// describes a possible layout. Only a later, explicitly issued final permit
++// can supersede a still-outstanding approval on the same capacity decision.
++export function permittedCapacityDecision(
++  text: string,
++  capacitySource = false,
++) {
++  const former = settledCapacityDecision(text, capacitySource);
++  if (
++    !capacitySource &&
++    !topic.test(text) &&
++    !/\b(?:registrants|floor plan|overall limit|workshop maximum|total (?:of|participants)|attendance limit|total capacity)\b/i.test(
++      text,
++    )
++  )
++    return former;
++  const parts = text
++    .trim()
++    .split(/(?<=[.!?])\s+|[;\r\n]+/)
++    .map((p) => p.trim());
++  const pending =
++    /\b(?:permit|clearance|inspection|approval|decision|layout|permission)\b[^.!?;]{0,25}\b(?:outstanding|pending|unconfirmed|has not arrived|hasn't arrived|not (?:yet )?(?:approved|adopted|confirmed|issued|received))\b|\b(?:have|has|received|obtained) (?:still )?no (?:final |signed |valid )?(?:permit|approval|clearance|decision)\b|\bneither (?:layout|option|figure) (?:has been|was|is) (?:approved|adopted|selected)\b|\bonly (?:the |a )?(?:proposed|tentative|provisional) (?:total|capacity|limit)\b|\b(?:should it (?:arrive|pass)|awaiting final clearance)\b/i;
++  const unsettled = parts.findLastIndex((p) => pending.test(p));
++  const permit = new RegExp(
++    String.raw`^(?:(?:we|the (?:organizer|committee|team|office)) (?:now |already )?(?:have|has|received|obtained|hold) (?:now )?(?:a |the |our )?(?:(?:final|approved|signed|issued) )+(?:permit|approval|clearance) for (?:exactly )?(${count}) (?:total |workshop )?(?:participants|registrants|attendees|places|seats)|(?:the )?(?:inspector|inspectors|organizer|committee|fire marshal|venue authority) (?:have |has )?(?:now )?(?:issued|signed|confirmed|published) (?:their |the |a |its )?(?:(?:final|approved|signed) )+(?:decision|permit|authorization)\s*:\s*(?:total |workshop |registration )*(?:capacity|headcount|seat limit)\s*(?::|=|is|of|at)?\s*(${count}))[.!]?$`,
++    "i",
++  );
++  const selection = parts.flatMap((p, i) => {
++    const m = permit.exec(p);
++    return m ? [{ i, n: countValue(m[1] ?? m[2]) }] : [];
++  });
++  if (unsettled >= 0 && !selection.some((s) => s.i > unsettled)) return {};
++  if (selection.length !== 1 || selection[0].n === undefined)
++    return unsettled >= 0 ? {} : former;
++  const { i, n } = selection[0];
++  if (
++    parts.some((p) =>
++      /\b(?:if|unless|conditional|subject to|revok(?:e|ed)|withdrawn|suspended|not valid|only (?:to|for)|for staff|for members|reopened|under review|another vote)\b|\?/i.test(
++        p,
++      ),
++    )
++  )
++    return {};
++  if (
++    unsettled >= 0 &&
++    parts
++      .slice(0, i)
++      .some(
++        (p) =>
++          pending.test(p) &&
++          /\b(?:equipment|grant|medical|noise|catering|staff)\b/i.test(p),
++      )
++  )
++    return {};
++  // A source can begin with the document's descriptive title, or mention
++  // the earlier floor-plan estimates. Any live competing count is binding.
++  for (const [j, p] of parts.entries()) {
++    if (j === i || (!anyCount.test(p) && !pending.test(p))) continue;
++    const historical =
++      /\b(?:first|initial(?:ly)?|earl(?:y|ier)|previous(?:ly)?|former(?:ly)?|old|original|working figures)\b/i.test(
++        p,
++      );
++    if (j < i && ((historical && interval.test(p)) || pending.test(p)))
++      continue;
++    return {};
++  }
++  if (
++    parts
++      .slice(i + 1)
++      .some((p) =>
++        /\b(?:if|unless|conditional|pending|revoked|withdrawn|tentative|reopened|under review|another vote)\b|\?/i.test(
++          p,
++        ),
++      )
++  )
++    return {};
++  return { final: n };
++}
+ export const capacityQuestion = {
+   kind: "clarification" as const,
+   question: "What single final capacity has been approved for this workshop?",
+diff --git a/server/change-destination.ts b/server/change-destination.ts
+new file mode 100644
+index 0000000..89571c4
+--- /dev/null
++++ b/server/change-destination.ts
+@@ -0,0 +1,155 @@
++import type { Op } from "../packages/semantic-engine/types.ts";
++import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
++
++// The operation language changes this workshop. A valid title, form schema
++// or amount does not by itself authorize a change to another destination.
++const split = (t: string) =>
++  t
++    .trim()
++    .split(/(?<=[.!?])\s+|[;\r\n]+/)
++    .map((x) => x.trim());
++const quote = /"[^"\r\n]+"|“[^”\r\n]+”|‘[^’\r\n]+’/g;
++const action =
++  /^(?:(?:please|now) |(?:we|I) (?:need|want|ask) (?:you to )?|the (?:team|committee|organizer) (?:asks?|requires?|wants?) (?:you to )?)?(?:change|rename|update|publish|post|replace|put|set|revise|write|rewrite|overwrite|backfill|alter|fill|assign|give|apply|use|make|correct|edit)\b/i;
++const historic =
++  /\b(?:previous(?:ly)?|prior|old|historic(?:al)?|existing|already|past|earlier)\b[^.!?;]{0,32}\b(?:registrations?|records?|answers?|bookings?|submissions?)\b|\b(?:registrations?|bookings?|records?) (?:already |previously )?(?:made|submitted|saved|confirmed)\b/i;
++const rewrite =
++  /\b(?:writ(?:e|ten)|re?writ(?:e|ten)|overwrit(?:e|ten)|replac(?:e|ed)|backfill(?:ed)?|alter(?:ed)?|fill(?:ed)?|insert(?:ed)?|assigned?|set|change(?:d)?|correct(?:ed)?|edit(?:ed)?|update(?:d)?)\b/i;
++const external =
++  /\b(?:external|third[- ]party|off[- ]site|venue['’]s|publicity partner['’]s)\b[^.!?;]{0,42}\b(?:listing|calendar|website|site|catalog(?:ue)?|page|directory|platform|account)\b|\b(?:external |venue |publisher['’]s )?publishing account\b/i;
++const leavesInternal =
++  /\b(?:leave|keep) (?:our |the )?(?:workshop |registration )?(?:app(?:lication)? |internal |form )?(?:name|title) (?:alone|unchanged|as it is)\b/i;
++const privatePrice =
++  "A private concession on one booking does not set the standing price for new registrations.";
++const historicalRecords =
++  "Existing registration answers and quoted prices are preserved. This workshop can change the form for future registrations.";
++const externalTitle =
++  "The workshop can change its own title. Publishing a title to an external listing is outside this room.";
++export function requestedDestination(request: string): string | undefined {
++  const clauses = split(request.replace(quote, "quoted text"));
++  if (
++    clauses.some((p) =>
++      /\b(?:if|whether|unless|suppose|hypothetical)\b|\?/i.test(p),
++    )
++  )
++    return;
++  const titleScope = clauses.some((p) => leavesInternal.test(p));
++  for (const p of clauses) {
++    if (
++      !action.test(p) ||
++      /\b(?:do not|don't|never|without|instead of|avoid)\b/i.test(p)
++    )
++      continue;
++    if (
++      external.test(p) &&
++      /\b(?:name|title|publish|post)\b/i.test(p) &&
++      (titleScope || /\b(?:only|just|exclusively|publish|post)\b/i.test(p))
++    )
++      return externalTitle;
++    if (
++      historic.test(p) &&
++      rewrite.test(p) &&
++      !/\b(?:unchanged|leave (?:them|these|those) alone|keep their (?:original|existing)|retain their (?:original|existing)|preserv(?:e|ing)|remain as)\b/i.test(
++        p,
++      )
++    )
++      return historicalRecords;
++  }
++  // An amount first mentioned for a person becomes a one-record concession
++  // when a later instruction explicitly attaches it only to that booking.
++  if (
++    citedMoney(request, request).length &&
++    clauses.some(
++      (p) =>
++        action.test(p) &&
++        /\b(?:exception|concession|private (?:rate|fare|quote|discount))\b/i.test(
++          p,
++        ) &&
++        /\b(?:only|just|exclusively) (?:on |for |to )?(?:that|this|the named|the specific) (?:paid )?(?:booking|reservation|registration|attendee|registrant|person)\b|\b(?:on|for|to) (?:that|this|the named) (?:booking|reservation|registration) (?:alone|only)\b/i.test(
++          p,
++        ),
++    )
++  )
++    return privatePrice;
++}
++type Source = { id: string; text: string; truncated?: boolean };
++type Proposal = {
++  kind: "proposal";
++  interpretation: string;
++  ops: Op[];
++  refs: { sourceId: string; quote: string }[];
++};
++const descriptor = /^[\p{L}\p{N}][\p{L}\p{N} '’\-]{0,48}$/u;
++export function readFieldSpecification(
++  request: string,
++  sources: readonly Source[],
++): Proposal | undefined {
++  const source = sources.at(-1);
++  if (
++    !source?.id.startsWith("request-") ||
++    source.truncated ||
++    source.text !== request ||
++    sources.slice(0, -1).some((s) => s.id !== "brief") ||
++    request.length > 360 ||
++    requestedDestination(request)
++  )
++    return;
++  const parts = split(request).map((p) => p.replace(/[.!]$/, ""));
++  if (
++    parts.length < 2 ||
++    parts.length > 5 ||
++    /\b(?:draft|conditional|if|unless|might|previous version|mandatory|required|rather than|instead of|wait|staff.only)\b|\?/i.test(
++      request,
++    )
++  )
++    return;
++  const authority =
++    /^(?:please )?(?:add|create|include|insert|use|give (?:the |each |a )?visitor) (?:it as |the |a |an |the new |a new |an? new )*(?:new )?optional (?:single[- ]select )?(?:dropdown|select field|field|menu)(?: (?:for (?:people filling in the form now|future registrations|new registrants)|on future registrations|with those options in that order))?$/i;
++  const nonmutating =
++    /^(?:(?:here|this) is (?:how|where) (?:we (?:want|plan)|the (?:team|organizer|owner) (?:wants|plans)) to (?:use|apply|add) (?:it|the field)|(?:the|our) (?:target|affected|future) (?:audience|records|registrants|forms) (?:matter|are (?:important|relevant))|(?:people|participants|attendees|registrants) who (?:have )?already (?:booked|registered) (?:keep|retain) their original (?:records|answers))$/i;
++  let field: { id: string; label: string; options: string[] } | undefined;
++  let active = false;
++  for (const p of parts) {
++    if (authority.test(p)) {
++      active = true;
++      continue;
++    }
++    if (nonmutating.test(p)) continue;
++    const spec =
++      /^(?:for [\p{L}][\p{L} '’\-]{0,55}, )?(?:(?:we|i) have |(?:use|read|follow) )?(?:an? |the )?optional (?:dropdown|select field|selector) (?:specification|spec|definition)\s*:\s*([a-zA-Z][\w-]{0,47}),\s*(?:field )?label\s*[:=]?\s*([^,;]+),\s*(?:(?:ordered|menu) )?(?:choices|options|answers)\s*[:=]?\s*(.+)$/iu.exec(
++        p,
++      );
++    const named =
++      /^(?:please )?(?:work with|use|take) (?:[\p{L}][\p{L} '’\-]{0,50}['’]s |the |our )?(?:form )?field ([a-zA-Z][\w-]{0,47}),\s*([^,;]+),\s*whose (?:menu|list of choices|list of options) (?:runs|lists|contains) (.+)$/iu.exec(
++        p,
++      );
++    const m = spec ?? named;
++    if (!m || field) return;
++    const options = m[3]
++      .replace(/,? in (?:that |this )?(?:exact )?order$/i, "")
++      .split(/\s*(?:,|\|)\s*/);
++    if (
++      ![m[2], ...options].every(
++        (x) =>
++          descriptor.test(x) &&
++          !/\b(?:and|but|or|also|if|unless|only|instead|after|before|with|change|add|remove|both)\b/i.test(
++            x,
++          ),
++      ) ||
++      options.length < 2 ||
++      options.length > 12 ||
++      new Set(options.map((s) => s.toLowerCase())).size !== options.length
++    )
++      return;
++    field = { id: m[1], label: m[2], options };
++  }
++  if (!field || !active) return;
++  return {
++    kind: "proposal",
++    interpretation: "Add the optional " + field.label + " dropdown.",
++    ops: [
++      { op: "addField", field: { ...field, kind: "select", required: false } },
++    ],
++    refs: [{ sourceId: source.id, quote: request }],
++  };
++}
+diff --git a/server/http.ts b/server/http.ts
+index a447b43..580543b 100644
+--- a/server/http.ts
++++ b/server/http.ts
+@@ -53,6 +53,7 @@ import {
+   readExplicitDirective,
+   PROMPT_REVISION,
+   DECISION_APPLICABILITY_REVISION,
++  STANDING_RATE_REVISION,
+   SCOPE_PATCH_REVISION,
+   DIRECTIVE_REVISION,
+   RATE_DIRECTIVE_REVISION,
+@@ -64,6 +65,7 @@ export interface Options {
+   /** Server-selected protocol for reproducing a previous release. */
+   interpreterRevision?:
+     | typeof PROMPT_REVISION
++    | typeof STANDING_RATE_REVISION
+     | typeof DECISION_APPLICABILITY_REVISION
+     | typeof SCOPE_PATCH_REVISION
+     | typeof DIRECTIVE_REVISION
