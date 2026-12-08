@@ -148,6 +148,11 @@ export async function interpretationUI(tab, base) {
   await btn("Requests").click();
   await btn("Clarification requested").click();
   assert.equal(commands.length, 0);
+  assert.equal(
+    await btn("Choose a quoted ticket price").count(),
+    0,
+    "A question about free tickets has no monetary quote to confirm.",
+  );
   await capture("clarification-mobile.png");
   await btn(choice).focus();
   await tab.keyboard.press("Enter");
