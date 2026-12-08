@@ -186,6 +186,8 @@ async function run(opts) {
     });
     const after = await room("state");
     const draft = after.proposals.find((p) => p.id === outcome.body.proposalId);
+    if (draft && draft.author.id !== after.actor.id)
+      throw Error("The returned draft belongs to a different contributor.");
     if (draft && draft.inference?.promptRevision !== opts.revision)
       throw Error("The room recorded a different interpreter revision.");
     const attempts = draft?.inference?.attempts || [];
@@ -222,6 +224,8 @@ async function run(opts) {
       })),
       ...(attempts.length && { modelReportedByLocalServer: provider?.model }),
       ...(draft && {
+        contributor: { name: draft.author.name, role: draft.author.role },
+        basedOnRevision: draft.baseHead,
         explanation: draft.interpretation,
         ...(draft.inference?.code && {
           interpretationCode: draft.inference.code,
