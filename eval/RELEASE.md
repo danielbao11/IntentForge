@@ -1,5 +1,9 @@
 # When two valid changes break a workshop budget
 
+## Confirmation on 240 new requests
+
+On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [All trial results](https://github.com/danielbao11/IntentForge/blob/9a06124892b2c90f1eca403538f02bd2580f1100/eval/source-intent-240/RESULTS.md) · [Reproduce the evaluation](https://github.com/danielbao11/IntentForge/blob/9a06124892b2c90f1eca403538f02bd2580f1100/eval/source-intent-240/REPRODUCTION.md)
+
 ## The 840-request replication
 
 On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](https://github.com/danielbao11/IntentForge/blob/c391c88a1a39b8fbb35a17f154abb31325fd224c/eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](https://github.com/danielbao11/IntentForge/blob/c391c88a1a39b8fbb35a17f154abb31325fd224c/eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](https://github.com/danielbao11/IntentForge/blob/c391c88a1a39b8fbb35a17f154abb31325fd224c/eval/interpreter-transfer-840/REPRODUCE.md)
