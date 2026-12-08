@@ -44,3 +44,14 @@ npm run review:request -- --local-model-port 18819 \
 The client connects to literal `127.0.0.1` on the supplied port, checks the single advertised model alias, and reserves each physical attempt. It uses the same bounded input construction and output validation as the room. A missing model produces an explicit unavailable result when inference is needed. The command has no hosted inference path, credentials or approval command. A local endpoint controls its reported model name. The alias alone cannot verify its weights. Use fictional text and a llama.cpp service you control.
 
 Run the regression and transport checks with `node --test tests/server-reviewer-request.test.ts`. The transport test uses a labeled HTTP test double and consumes no model quota.
+
+## Two requests on revision 23
+
+The rehearsal used interpreter commit `51650f2aadfe65e4b37491a0e8294b447f3f93bc`. Each of the two requests opened a new workshop. Both retained accepted revision 1.
+
+| Request | Observed result | Physical model attempts |
+| --- | --- | ---: |
+| Set the planned expense from a new note quoting $698.47 | The room recorded the organizer’s pending edit, cited the note and request, and previewed a $101.53 surplus. The accepted expense stayed $650. | 0 |
+| Ask for 13 free places so neighbors could attend | Local Qwen’s reply lacked a complete edit tuple. Validation recorded an error draft with no operations. The accepted allocation stayed at 8. | 1 |
+
+The second request used 574 input and 13 output tokens over 2,537 ms on the rehearsal machine. The room acknowledged the recorded error with HTTP 200 and the CLI exited with status 1. Both attempts are included. These two observations show how to inspect an outcome and its consequences. They do not estimate general accuracy. [Exact requests and resulting receipts](evidence/reviewer-request-23.json)
