@@ -1,0 +1,3081 @@
+{
+  "versions": {
+    "shipped": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+    "reviewed": "147ea69defffa7fcd4edef3c3c9d9bf0a32164ac"
+  },
+  "manifestSha256": "615ab298f1968390d933593dca964576c9cfc19311910ea89f59b447b4f9f0e6",
+  "modelCalls": 0,
+  "arms": {
+    "shipped": {
+      "all": {
+        "cases": 135,
+        "exactPending": 109,
+        "missingChoice": 26,
+        "rejected": 0
+      },
+      "direct": {
+        "cases": 91,
+        "exactPending": 75,
+        "missingChoice": 16,
+        "rejected": 0
+      },
+      "document": {
+        "cases": 44,
+        "exactPending": 34,
+        "missingChoice": 10,
+        "rejected": 0
+      },
+      "multipleAmounts": 18,
+      "rows": [
+        {
+          "id": "quarry600-002",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4106
+          ],
+          "source": "notice-025",
+          "expectedCents": 4106,
+          "selectedLiteral": "41.06 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-003",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2800
+          ],
+          "source": "request",
+          "expectedCents": 2824,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-009",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5724
+          ],
+          "source": "notice-019",
+          "expectedCents": 5724,
+          "selectedLiteral": "$57.24",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-011",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            4533,
+            5097
+          ],
+          "source": "request",
+          "expectedCents": 4533,
+          "selectedLiteral": "45.33 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-015",
+          "offeredCount": 0,
+          "distinctOfferedAmounts": [],
+          "source": "notice-084",
+          "expectedCents": 2800,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-026",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4100
+          ],
+          "source": "notice-214",
+          "expectedCents": 4132,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-040",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4700
+          ],
+          "source": "request",
+          "expectedCents": 4793,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-041",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5900
+          ],
+          "source": "request",
+          "expectedCents": 5900,
+          "selectedLiteral": "59 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-048",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2838
+          ],
+          "source": "request",
+          "expectedCents": 2838,
+          "selectedLiteral": "28.38 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-050",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6296,
+            7027
+          ],
+          "source": "notice-220",
+          "expectedCents": 6296,
+          "selectedLiteral": "$62.96",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-052",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6675
+          ],
+          "source": "request",
+          "expectedCents": 6675,
+          "selectedLiteral": "USD 66.75",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-056",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4537
+          ],
+          "source": "request",
+          "expectedCents": 4537,
+          "selectedLiteral": "USD 45.37",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-072",
+          "offeredCount": 0,
+          "distinctOfferedAmounts": [],
+          "source": "notice-023",
+          "expectedCents": 3400,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-079",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2818
+          ],
+          "source": "notice-218",
+          "expectedCents": 2818,
+          "selectedLiteral": "28.18 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-081",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4319
+          ],
+          "source": "request",
+          "expectedCents": 4319,
+          "selectedLiteral": "USD 43.19",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-087",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3700
+          ],
+          "source": "notice-018",
+          "expectedCents": 3700,
+          "selectedLiteral": "37 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-095",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3185
+          ],
+          "source": "notice-022",
+          "expectedCents": 3185,
+          "selectedLiteral": "USD 31.85",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-099",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5900
+          ],
+          "source": "notice-216",
+          "expectedCents": 5900,
+          "selectedLiteral": "59 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-100",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            2800,
+            3463
+          ],
+          "source": "request",
+          "expectedCents": 2830,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-102",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6400
+          ],
+          "source": "notice-090",
+          "expectedCents": 6400,
+          "selectedLiteral": "$64",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-108",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2818
+          ],
+          "source": "request",
+          "expectedCents": 2818,
+          "selectedLiteral": "$28.18",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-110",
+          "offeredCount": 0,
+          "distinctOfferedAmounts": [],
+          "source": "notice-024",
+          "expectedCents": 6000,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-115",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            2500,
+            3700
+          ],
+          "source": "request",
+          "expectedCents": 3700,
+          "selectedLiteral": "37 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-116",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3950
+          ],
+          "source": "notice-020",
+          "expectedCents": 3950,
+          "selectedLiteral": "$39.50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-121",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3671
+          ],
+          "source": "request",
+          "expectedCents": 3671,
+          "selectedLiteral": "36.71 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-123",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5500
+          ],
+          "source": "request",
+          "expectedCents": 5516,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-126",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5500
+          ],
+          "source": "notice-094",
+          "expectedCents": 5534,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-130",
+          "offeredCount": 3,
+          "distinctOfferedAmounts": [
+            5100,
+            5822
+          ],
+          "source": "request",
+          "expectedCents": 5100,
+          "selectedLiteral": "51 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-142",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3000
+          ],
+          "source": "notice-096",
+          "expectedCents": 3000,
+          "selectedLiteral": "30 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-143",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5500
+          ],
+          "source": "request",
+          "expectedCents": 5500,
+          "selectedLiteral": "USD 55",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-146",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4068
+          ],
+          "source": "request",
+          "expectedCents": 4068,
+          "selectedLiteral": "$40.68",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-149",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3584
+          ],
+          "source": "request",
+          "expectedCents": 3584,
+          "selectedLiteral": "USD 35.84",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-152",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6644
+          ],
+          "source": "request",
+          "expectedCents": 6644,
+          "selectedLiteral": "$66.44",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-153",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3300
+          ],
+          "source": "request",
+          "expectedCents": 3300,
+          "selectedLiteral": "$33",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-158",
+          "offeredCount": 4,
+          "distinctOfferedAmounts": [
+            6300,
+            7236
+          ],
+          "source": "request",
+          "expectedCents": 6300,
+          "selectedLiteral": "$63",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-160",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3090
+          ],
+          "source": "request",
+          "expectedCents": 3090,
+          "selectedLiteral": "30.90 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-165",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6380
+          ],
+          "source": "request",
+          "expectedCents": 6380,
+          "selectedLiteral": "$63.80",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-170",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2900
+          ],
+          "source": "request",
+          "expectedCents": 2900,
+          "selectedLiteral": "$29",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-177",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5691
+          ],
+          "source": "notice-092",
+          "expectedCents": 5691,
+          "selectedLiteral": "USD 56.91",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-182",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4889
+          ],
+          "source": "request",
+          "expectedCents": 4889,
+          "selectedLiteral": "$48.89",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-184",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5600
+          ],
+          "source": "request",
+          "expectedCents": 5600,
+          "selectedLiteral": "USD 56",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-189",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5989
+          ],
+          "source": "request",
+          "expectedCents": 5989,
+          "selectedLiteral": "59.89 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-192",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5500
+          ],
+          "source": "request",
+          "expectedCents": 5548,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-200",
+          "offeredCount": 0,
+          "distinctOfferedAmounts": [],
+          "source": "request",
+          "expectedCents": 5400,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-204",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5900
+          ],
+          "source": "request",
+          "expectedCents": 5902,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-206",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            3980,
+            4595
+          ],
+          "source": "notice-088",
+          "expectedCents": 3980,
+          "selectedLiteral": "39.80 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-216",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5700
+          ],
+          "source": "notice-222",
+          "expectedCents": 5700,
+          "selectedLiteral": "USD 57",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-218",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4175
+          ],
+          "source": "request",
+          "expectedCents": 4175,
+          "selectedLiteral": "41.75 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-223",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4700
+          ],
+          "source": "request",
+          "expectedCents": 4700,
+          "selectedLiteral": "47 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-224",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5879
+          ],
+          "source": "request",
+          "expectedCents": 5879,
+          "selectedLiteral": "58.79 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-237",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2963
+          ],
+          "source": "request",
+          "expectedCents": 2963,
+          "selectedLiteral": "29.63 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-239",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5644
+          ],
+          "source": "request",
+          "expectedCents": 5644,
+          "selectedLiteral": "56.44 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-242",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5000
+          ],
+          "source": "request",
+          "expectedCents": 5078,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-246",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4900
+          ],
+          "source": "request",
+          "expectedCents": 4900,
+          "selectedLiteral": "USD 49",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-259",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2950
+          ],
+          "source": "request",
+          "expectedCents": 2950,
+          "selectedLiteral": "29.50 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-261",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4400
+          ],
+          "source": "request",
+          "expectedCents": 4400,
+          "selectedLiteral": "44 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-262",
+          "offeredCount": 3,
+          "distinctOfferedAmounts": [
+            2500,
+            2900
+          ],
+          "source": "request",
+          "expectedCents": 2955,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-265",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4770
+          ],
+          "source": "notice-021",
+          "expectedCents": 4770,
+          "selectedLiteral": "USD 47.70",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-266",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5996,
+            60900
+          ],
+          "source": "notice-086",
+          "expectedCents": 5996,
+          "selectedLiteral": "59.96 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-267",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6154
+          ],
+          "source": "notice-212",
+          "expectedCents": 6154,
+          "selectedLiteral": "USD 61.54",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-268",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3666
+          ],
+          "source": "request",
+          "expectedCents": 3666,
+          "selectedLiteral": "USD 36.66",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-271",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6400
+          ],
+          "source": "request",
+          "expectedCents": 6400,
+          "selectedLiteral": "USD 64",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-274",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5400,
+            5619
+          ],
+          "source": "request",
+          "expectedCents": 5400,
+          "selectedLiteral": "54 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-278",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5310
+          ],
+          "source": "request",
+          "expectedCents": 5310,
+          "selectedLiteral": "USD 53.10",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-279",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5000
+          ],
+          "source": "request",
+          "expectedCents": 5000,
+          "selectedLiteral": "$50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-289",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5800
+          ],
+          "source": "request",
+          "expectedCents": 5800,
+          "selectedLiteral": "58 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-292",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6507
+          ],
+          "source": "request",
+          "expectedCents": 6507,
+          "selectedLiteral": "$65.07",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-300",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5200
+          ],
+          "source": "notice-224",
+          "expectedCents": 5280,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-305",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6300
+          ],
+          "source": "request",
+          "expectedCents": 6347,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-313",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5800
+          ],
+          "source": "notice-018",
+          "expectedCents": 5873,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-315",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2892
+          ],
+          "source": "request",
+          "expectedCents": 2892,
+          "selectedLiteral": "28.92 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-322",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3198
+          ],
+          "source": "request",
+          "expectedCents": 3198,
+          "selectedLiteral": "31.98 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-326",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3500
+          ],
+          "source": "request",
+          "expectedCents": 3593,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-331",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6080
+          ],
+          "source": "request",
+          "expectedCents": 6080,
+          "selectedLiteral": "60.80 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-335",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2786
+          ],
+          "source": "notice-022",
+          "expectedCents": 2786,
+          "selectedLiteral": "27.86 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-342",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3622
+          ],
+          "source": "request",
+          "expectedCents": 3622,
+          "selectedLiteral": "USD 36.22",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-348",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3798
+          ],
+          "source": "notice-215",
+          "expectedCents": 3798,
+          "selectedLiteral": "$37.98",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-355",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            3997
+          ],
+          "source": "request",
+          "expectedCents": 3997,
+          "selectedLiteral": "USD 39.97",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-358",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3016
+          ],
+          "source": "request",
+          "expectedCents": 3016,
+          "selectedLiteral": "30.16 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-359",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6590
+          ],
+          "source": "request",
+          "expectedCents": 6590,
+          "selectedLiteral": "$65.90",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-364",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3297
+          ],
+          "source": "request",
+          "expectedCents": 3297,
+          "selectedLiteral": "32.97 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-365",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6674
+          ],
+          "source": "notice-087",
+          "expectedCents": 6674,
+          "selectedLiteral": "USD 66.74",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-367",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3600
+          ],
+          "source": "notice-219",
+          "expectedCents": 3647,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-368",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5746
+          ],
+          "source": "request",
+          "expectedCents": 5746,
+          "selectedLiteral": "57.46 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-369",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6380,
+            6829
+          ],
+          "source": "request",
+          "expectedCents": 6380,
+          "selectedLiteral": "$63.80",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-370",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6538
+          ],
+          "source": "notice-225",
+          "expectedCents": 6538,
+          "selectedLiteral": "$65.38",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-371",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3480
+          ],
+          "source": "request",
+          "expectedCents": 3480,
+          "selectedLiteral": "34.80 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-372",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4113
+          ],
+          "source": "notice-025",
+          "expectedCents": 4113,
+          "selectedLiteral": "$41.13",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-376",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3049
+          ],
+          "source": "request",
+          "expectedCents": 3049,
+          "selectedLiteral": "USD 30.49",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-381",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5391
+          ],
+          "source": "request",
+          "expectedCents": 5391,
+          "selectedLiteral": "USD 53.91",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-383",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3571
+          ],
+          "source": "request",
+          "expectedCents": 3571,
+          "selectedLiteral": "35.71 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-385",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2949
+          ],
+          "source": "request",
+          "expectedCents": 2949,
+          "selectedLiteral": "29.49 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-389",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4146
+          ],
+          "source": "notice-024",
+          "expectedCents": 4146,
+          "selectedLiteral": "$41.46",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-393",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5051,
+            5869
+          ],
+          "source": "notice-083",
+          "expectedCents": 5051,
+          "selectedLiteral": "50.51 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-405",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4850
+          ],
+          "source": "notice-217",
+          "expectedCents": 4850,
+          "selectedLiteral": "USD 48.50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-412",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5845
+          ],
+          "source": "request",
+          "expectedCents": 5845,
+          "selectedLiteral": "58.45 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-414",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4680
+          ],
+          "source": "notice-020",
+          "expectedCents": 4680,
+          "selectedLiteral": "46.80 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-419",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4720
+          ],
+          "source": "notice-213",
+          "expectedCents": 4720,
+          "selectedLiteral": "47.20 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-421",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5027
+          ],
+          "source": "notice-223",
+          "expectedCents": 5027,
+          "selectedLiteral": "50.27 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-428",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4521
+          ],
+          "source": "notice-095",
+          "expectedCents": 4521,
+          "selectedLiteral": "$45.21",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-430",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6433
+          ],
+          "source": "request",
+          "expectedCents": 6433,
+          "selectedLiteral": "$64.33",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-445",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3829
+          ],
+          "source": "request",
+          "expectedCents": 3829,
+          "selectedLiteral": "38.29 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-459",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4660
+          ],
+          "source": "notice-091",
+          "expectedCents": 4660,
+          "selectedLiteral": "46.60 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-464",
+          "offeredCount": 3,
+          "distinctOfferedAmounts": [
+            3100,
+            3915
+          ],
+          "source": "request",
+          "expectedCents": 3119,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-480",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3880
+          ],
+          "source": "request",
+          "expectedCents": 3880,
+          "selectedLiteral": "USD 38.80",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-483",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5000
+          ],
+          "source": "request",
+          "expectedCents": 5058,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-488",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6082,
+            52295
+          ],
+          "source": "notice-023",
+          "expectedCents": 6082,
+          "selectedLiteral": "60.82 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-489",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5750
+          ],
+          "source": "request",
+          "expectedCents": 5750,
+          "selectedLiteral": "USD 57.50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-491",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4219
+          ],
+          "source": "request",
+          "expectedCents": 4219,
+          "selectedLiteral": "42.19 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-492",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6279
+          ],
+          "source": "notice-221",
+          "expectedCents": 6279,
+          "selectedLiteral": "62.79 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-493",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6000
+          ],
+          "source": "request",
+          "expectedCents": 6000,
+          "selectedLiteral": "60 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-499",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            2500,
+            3719
+          ],
+          "source": "request",
+          "expectedCents": 3719,
+          "selectedLiteral": "$37.19",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-504",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3402
+          ],
+          "source": "request",
+          "expectedCents": 3402,
+          "selectedLiteral": "34.02 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-511",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4102
+          ],
+          "source": "request",
+          "expectedCents": 4102,
+          "selectedLiteral": "41.02 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-516",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4960
+          ],
+          "source": "notice-021",
+          "expectedCents": 4960,
+          "selectedLiteral": "49.60 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-517",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4509
+          ],
+          "source": "request",
+          "expectedCents": 4509,
+          "selectedLiteral": "45.09 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-524",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4061
+          ],
+          "source": "request",
+          "expectedCents": 4061,
+          "selectedLiteral": "40.61 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-526",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5700
+          ],
+          "source": "request",
+          "expectedCents": 5732,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-531",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6640
+          ],
+          "source": "request",
+          "expectedCents": 6640,
+          "selectedLiteral": "USD 66.40",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-532",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5508
+          ],
+          "source": "request",
+          "expectedCents": 5508,
+          "selectedLiteral": "USD 55.08",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-537",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6300,
+            7470
+          ],
+          "source": "notice-019",
+          "expectedCents": 6355,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-541",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5150
+          ],
+          "source": "request",
+          "expectedCents": 5150,
+          "selectedLiteral": "51.50 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-543",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6338
+          ],
+          "source": "request",
+          "expectedCents": 6338,
+          "selectedLiteral": "USD 63.38",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-551",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5698
+          ],
+          "source": "request",
+          "expectedCents": 5698,
+          "selectedLiteral": "$56.98",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-554",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3965
+          ],
+          "source": "request",
+          "expectedCents": 3965,
+          "selectedLiteral": "39.65 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-566",
+          "offeredCount": 0,
+          "distinctOfferedAmounts": [],
+          "source": "request",
+          "expectedCents": 5000,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-567",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            3444,
+            4349
+          ],
+          "source": "request",
+          "expectedCents": 3444,
+          "selectedLiteral": "$34.44",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-571",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5400
+          ],
+          "source": "notice-089",
+          "expectedCents": 5494,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-574",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            4409,
+            4960
+          ],
+          "source": "request",
+          "expectedCents": 4409,
+          "selectedLiteral": "44.09 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-576",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5070
+          ],
+          "source": "request",
+          "expectedCents": 5070,
+          "selectedLiteral": "$50.70",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-577",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6584
+          ],
+          "source": "request",
+          "expectedCents": 6584,
+          "selectedLiteral": "$65.84",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-579",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3400
+          ],
+          "source": "request",
+          "expectedCents": 3444,
+          "selectedLiteral": null,
+          "status": "missing choice"
+        },
+        {
+          "id": "quarry600-580",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4210
+          ],
+          "source": "notice-085",
+          "expectedCents": 4210,
+          "selectedLiteral": "$42.10",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-590",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4465
+          ],
+          "source": "request",
+          "expectedCents": 4465,
+          "selectedLiteral": "$44.65",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-591",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3496
+          ],
+          "source": "notice-093",
+          "expectedCents": 3496,
+          "selectedLiteral": "34.96 dollars",
+          "status": "pending exact price"
+        }
+      ]
+    },
+    "reviewed": {
+      "all": {
+        "cases": 135,
+        "exactPending": 135,
+        "missingChoice": 0,
+        "rejected": 0
+      },
+      "direct": {
+        "cases": 91,
+        "exactPending": 91,
+        "missingChoice": 0,
+        "rejected": 0
+      },
+      "document": {
+        "cases": 44,
+        "exactPending": 44,
+        "missingChoice": 0,
+        "rejected": 0
+      },
+      "multipleAmounts": 18,
+      "rows": [
+        {
+          "id": "quarry600-002",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4106
+          ],
+          "source": "notice-025",
+          "expectedCents": 4106,
+          "selectedLiteral": "41.06 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-003",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2824
+          ],
+          "source": "request",
+          "expectedCents": 2824,
+          "selectedLiteral": "28 dollars and 24 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-009",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5724
+          ],
+          "source": "notice-019",
+          "expectedCents": 5724,
+          "selectedLiteral": "$57.24",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-011",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            4533,
+            5097
+          ],
+          "source": "request",
+          "expectedCents": 4533,
+          "selectedLiteral": "45.33 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-015",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2800
+          ],
+          "source": "notice-084",
+          "expectedCents": 2800,
+          "selectedLiteral": "28 US dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-026",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4132
+          ],
+          "source": "notice-214",
+          "expectedCents": 4132,
+          "selectedLiteral": "41 dollars and 32 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-040",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4793
+          ],
+          "source": "request",
+          "expectedCents": 4793,
+          "selectedLiteral": "47 dollars and 93 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-041",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5900
+          ],
+          "source": "request",
+          "expectedCents": 5900,
+          "selectedLiteral": "59 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-048",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2838
+          ],
+          "source": "request",
+          "expectedCents": 2838,
+          "selectedLiteral": "28.38 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-050",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6296,
+            7027
+          ],
+          "source": "notice-220",
+          "expectedCents": 6296,
+          "selectedLiteral": "$62.96",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-052",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6675
+          ],
+          "source": "request",
+          "expectedCents": 6675,
+          "selectedLiteral": "USD 66.75",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-056",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4537
+          ],
+          "source": "request",
+          "expectedCents": 4537,
+          "selectedLiteral": "USD 45.37",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-072",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3400
+          ],
+          "source": "notice-023",
+          "expectedCents": 3400,
+          "selectedLiteral": "34 US dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-079",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2818
+          ],
+          "source": "notice-218",
+          "expectedCents": 2818,
+          "selectedLiteral": "28.18 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-081",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4319
+          ],
+          "source": "request",
+          "expectedCents": 4319,
+          "selectedLiteral": "USD 43.19",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-087",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3700
+          ],
+          "source": "notice-018",
+          "expectedCents": 3700,
+          "selectedLiteral": "37 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-095",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3185
+          ],
+          "source": "notice-022",
+          "expectedCents": 3185,
+          "selectedLiteral": "USD 31.85",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-099",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5900
+          ],
+          "source": "notice-216",
+          "expectedCents": 5900,
+          "selectedLiteral": "59 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-100",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            2830,
+            3463
+          ],
+          "source": "request",
+          "expectedCents": 2830,
+          "selectedLiteral": "28 dollars and 30 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-102",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6400
+          ],
+          "source": "notice-090",
+          "expectedCents": 6400,
+          "selectedLiteral": "$64",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-108",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2818
+          ],
+          "source": "request",
+          "expectedCents": 2818,
+          "selectedLiteral": "$28.18",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-110",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6000
+          ],
+          "source": "notice-024",
+          "expectedCents": 6000,
+          "selectedLiteral": "60 US dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-115",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            2500,
+            3700
+          ],
+          "source": "request",
+          "expectedCents": 3700,
+          "selectedLiteral": "37 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-116",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3950
+          ],
+          "source": "notice-020",
+          "expectedCents": 3950,
+          "selectedLiteral": "$39.50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-121",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3671
+          ],
+          "source": "request",
+          "expectedCents": 3671,
+          "selectedLiteral": "36.71 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-123",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5516
+          ],
+          "source": "request",
+          "expectedCents": 5516,
+          "selectedLiteral": "55 dollars and 16 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-126",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5534
+          ],
+          "source": "notice-094",
+          "expectedCents": 5534,
+          "selectedLiteral": "55 dollars and 34 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-130",
+          "offeredCount": 3,
+          "distinctOfferedAmounts": [
+            5100,
+            5822
+          ],
+          "source": "request",
+          "expectedCents": 5100,
+          "selectedLiteral": "51 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-142",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3000
+          ],
+          "source": "notice-096",
+          "expectedCents": 3000,
+          "selectedLiteral": "30 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-143",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5500
+          ],
+          "source": "request",
+          "expectedCents": 5500,
+          "selectedLiteral": "USD 55",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-146",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4068
+          ],
+          "source": "request",
+          "expectedCents": 4068,
+          "selectedLiteral": "$40.68",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-149",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3584
+          ],
+          "source": "request",
+          "expectedCents": 3584,
+          "selectedLiteral": "USD 35.84",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-152",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6644
+          ],
+          "source": "request",
+          "expectedCents": 6644,
+          "selectedLiteral": "$66.44",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-153",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3300
+          ],
+          "source": "request",
+          "expectedCents": 3300,
+          "selectedLiteral": "$33",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-158",
+          "offeredCount": 4,
+          "distinctOfferedAmounts": [
+            6300,
+            7236
+          ],
+          "source": "request",
+          "expectedCents": 6300,
+          "selectedLiteral": "$63",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-160",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3090
+          ],
+          "source": "request",
+          "expectedCents": 3090,
+          "selectedLiteral": "30.90 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-165",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6380
+          ],
+          "source": "request",
+          "expectedCents": 6380,
+          "selectedLiteral": "$63.80",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-170",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2900
+          ],
+          "source": "request",
+          "expectedCents": 2900,
+          "selectedLiteral": "$29",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-177",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5691
+          ],
+          "source": "notice-092",
+          "expectedCents": 5691,
+          "selectedLiteral": "USD 56.91",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-182",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4889
+          ],
+          "source": "request",
+          "expectedCents": 4889,
+          "selectedLiteral": "$48.89",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-184",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5600
+          ],
+          "source": "request",
+          "expectedCents": 5600,
+          "selectedLiteral": "USD 56",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-189",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5989
+          ],
+          "source": "request",
+          "expectedCents": 5989,
+          "selectedLiteral": "59.89 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-192",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5548
+          ],
+          "source": "request",
+          "expectedCents": 5548,
+          "selectedLiteral": "55 dollars and 48 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-200",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5400
+          ],
+          "source": "request",
+          "expectedCents": 5400,
+          "selectedLiteral": "54 US dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-204",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5902
+          ],
+          "source": "request",
+          "expectedCents": 5902,
+          "selectedLiteral": "59 dollars and 2 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-206",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            3980,
+            4595
+          ],
+          "source": "notice-088",
+          "expectedCents": 3980,
+          "selectedLiteral": "39.80 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-216",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5700
+          ],
+          "source": "notice-222",
+          "expectedCents": 5700,
+          "selectedLiteral": "USD 57",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-218",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4175
+          ],
+          "source": "request",
+          "expectedCents": 4175,
+          "selectedLiteral": "41.75 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-223",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4700
+          ],
+          "source": "request",
+          "expectedCents": 4700,
+          "selectedLiteral": "47 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-224",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5879
+          ],
+          "source": "request",
+          "expectedCents": 5879,
+          "selectedLiteral": "58.79 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-237",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2963
+          ],
+          "source": "request",
+          "expectedCents": 2963,
+          "selectedLiteral": "29.63 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-239",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5644
+          ],
+          "source": "request",
+          "expectedCents": 5644,
+          "selectedLiteral": "56.44 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-242",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5078
+          ],
+          "source": "request",
+          "expectedCents": 5078,
+          "selectedLiteral": "50 dollars and 78 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-246",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4900
+          ],
+          "source": "request",
+          "expectedCents": 4900,
+          "selectedLiteral": "USD 49",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-259",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2950
+          ],
+          "source": "request",
+          "expectedCents": 2950,
+          "selectedLiteral": "29.50 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-261",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4400
+          ],
+          "source": "request",
+          "expectedCents": 4400,
+          "selectedLiteral": "44 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-262",
+          "offeredCount": 3,
+          "distinctOfferedAmounts": [
+            2500,
+            2955
+          ],
+          "source": "request",
+          "expectedCents": 2955,
+          "selectedLiteral": "29 dollars and 55 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-265",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4770
+          ],
+          "source": "notice-021",
+          "expectedCents": 4770,
+          "selectedLiteral": "USD 47.70",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-266",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5996,
+            60981
+          ],
+          "source": "notice-086",
+          "expectedCents": 5996,
+          "selectedLiteral": "59.96 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-267",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6154
+          ],
+          "source": "notice-212",
+          "expectedCents": 6154,
+          "selectedLiteral": "USD 61.54",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-268",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3666
+          ],
+          "source": "request",
+          "expectedCents": 3666,
+          "selectedLiteral": "USD 36.66",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-271",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6400
+          ],
+          "source": "request",
+          "expectedCents": 6400,
+          "selectedLiteral": "USD 64",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-274",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5400,
+            5619
+          ],
+          "source": "request",
+          "expectedCents": 5400,
+          "selectedLiteral": "54 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-278",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5310
+          ],
+          "source": "request",
+          "expectedCents": 5310,
+          "selectedLiteral": "USD 53.10",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-279",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5000
+          ],
+          "source": "request",
+          "expectedCents": 5000,
+          "selectedLiteral": "$50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-289",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5800
+          ],
+          "source": "request",
+          "expectedCents": 5800,
+          "selectedLiteral": "58 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-292",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6507
+          ],
+          "source": "request",
+          "expectedCents": 6507,
+          "selectedLiteral": "$65.07",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-300",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5280
+          ],
+          "source": "notice-224",
+          "expectedCents": 5280,
+          "selectedLiteral": "52 dollars and 80 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-305",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6347
+          ],
+          "source": "request",
+          "expectedCents": 6347,
+          "selectedLiteral": "63 dollars and 47 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-313",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5873
+          ],
+          "source": "notice-018",
+          "expectedCents": 5873,
+          "selectedLiteral": "58 dollars and 73 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-315",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2892
+          ],
+          "source": "request",
+          "expectedCents": 2892,
+          "selectedLiteral": "28.92 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-322",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3198
+          ],
+          "source": "request",
+          "expectedCents": 3198,
+          "selectedLiteral": "31.98 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-326",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3593
+          ],
+          "source": "request",
+          "expectedCents": 3593,
+          "selectedLiteral": "35 dollars and 93 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-331",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6080
+          ],
+          "source": "request",
+          "expectedCents": 6080,
+          "selectedLiteral": "60.80 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-335",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2786
+          ],
+          "source": "notice-022",
+          "expectedCents": 2786,
+          "selectedLiteral": "27.86 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-342",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3622
+          ],
+          "source": "request",
+          "expectedCents": 3622,
+          "selectedLiteral": "USD 36.22",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-348",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3798
+          ],
+          "source": "notice-215",
+          "expectedCents": 3798,
+          "selectedLiteral": "$37.98",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-355",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            3997
+          ],
+          "source": "request",
+          "expectedCents": 3997,
+          "selectedLiteral": "USD 39.97",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-358",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3016
+          ],
+          "source": "request",
+          "expectedCents": 3016,
+          "selectedLiteral": "30.16 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-359",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6590
+          ],
+          "source": "request",
+          "expectedCents": 6590,
+          "selectedLiteral": "$65.90",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-364",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3297
+          ],
+          "source": "request",
+          "expectedCents": 3297,
+          "selectedLiteral": "32.97 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-365",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6674
+          ],
+          "source": "notice-087",
+          "expectedCents": 6674,
+          "selectedLiteral": "USD 66.74",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-367",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3647
+          ],
+          "source": "notice-219",
+          "expectedCents": 3647,
+          "selectedLiteral": "36 dollars and 47 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-368",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5746
+          ],
+          "source": "request",
+          "expectedCents": 5746,
+          "selectedLiteral": "57.46 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-369",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6380,
+            6829
+          ],
+          "source": "request",
+          "expectedCents": 6380,
+          "selectedLiteral": "$63.80",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-370",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6538
+          ],
+          "source": "notice-225",
+          "expectedCents": 6538,
+          "selectedLiteral": "$65.38",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-371",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3480
+          ],
+          "source": "request",
+          "expectedCents": 3480,
+          "selectedLiteral": "34.80 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-372",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4113
+          ],
+          "source": "notice-025",
+          "expectedCents": 4113,
+          "selectedLiteral": "$41.13",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-376",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3049
+          ],
+          "source": "request",
+          "expectedCents": 3049,
+          "selectedLiteral": "USD 30.49",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-381",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5391
+          ],
+          "source": "request",
+          "expectedCents": 5391,
+          "selectedLiteral": "USD 53.91",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-383",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3571
+          ],
+          "source": "request",
+          "expectedCents": 3571,
+          "selectedLiteral": "35.71 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-385",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            2949
+          ],
+          "source": "request",
+          "expectedCents": 2949,
+          "selectedLiteral": "29.49 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-389",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4146
+          ],
+          "source": "notice-024",
+          "expectedCents": 4146,
+          "selectedLiteral": "$41.46",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-393",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            5051,
+            5869
+          ],
+          "source": "notice-083",
+          "expectedCents": 5051,
+          "selectedLiteral": "50.51 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-405",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4850
+          ],
+          "source": "notice-217",
+          "expectedCents": 4850,
+          "selectedLiteral": "USD 48.50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-412",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5845
+          ],
+          "source": "request",
+          "expectedCents": 5845,
+          "selectedLiteral": "58.45 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-414",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4680
+          ],
+          "source": "notice-020",
+          "expectedCents": 4680,
+          "selectedLiteral": "46.80 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-419",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4720
+          ],
+          "source": "notice-213",
+          "expectedCents": 4720,
+          "selectedLiteral": "47.20 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-421",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5027
+          ],
+          "source": "notice-223",
+          "expectedCents": 5027,
+          "selectedLiteral": "50.27 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-428",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4521
+          ],
+          "source": "notice-095",
+          "expectedCents": 4521,
+          "selectedLiteral": "$45.21",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-430",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6433
+          ],
+          "source": "request",
+          "expectedCents": 6433,
+          "selectedLiteral": "$64.33",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-445",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3829
+          ],
+          "source": "request",
+          "expectedCents": 3829,
+          "selectedLiteral": "38.29 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-459",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4660
+          ],
+          "source": "notice-091",
+          "expectedCents": 4660,
+          "selectedLiteral": "46.60 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-464",
+          "offeredCount": 3,
+          "distinctOfferedAmounts": [
+            3119,
+            3915
+          ],
+          "source": "request",
+          "expectedCents": 3119,
+          "selectedLiteral": "31 dollars and 19 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-480",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3880
+          ],
+          "source": "request",
+          "expectedCents": 3880,
+          "selectedLiteral": "USD 38.80",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-483",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5058
+          ],
+          "source": "request",
+          "expectedCents": 5058,
+          "selectedLiteral": "50 dollars and 58 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-488",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6082,
+            52295
+          ],
+          "source": "notice-023",
+          "expectedCents": 6082,
+          "selectedLiteral": "60.82 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-489",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5750
+          ],
+          "source": "request",
+          "expectedCents": 5750,
+          "selectedLiteral": "USD 57.50",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-491",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4219
+          ],
+          "source": "request",
+          "expectedCents": 4219,
+          "selectedLiteral": "42.19 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-492",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6279
+          ],
+          "source": "notice-221",
+          "expectedCents": 6279,
+          "selectedLiteral": "62.79 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-493",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6000
+          ],
+          "source": "request",
+          "expectedCents": 6000,
+          "selectedLiteral": "60 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-499",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            2500,
+            3719
+          ],
+          "source": "request",
+          "expectedCents": 3719,
+          "selectedLiteral": "$37.19",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-504",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3402
+          ],
+          "source": "request",
+          "expectedCents": 3402,
+          "selectedLiteral": "34.02 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-511",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4102
+          ],
+          "source": "request",
+          "expectedCents": 4102,
+          "selectedLiteral": "41.02 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-516",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4960
+          ],
+          "source": "notice-021",
+          "expectedCents": 4960,
+          "selectedLiteral": "49.60 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-517",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4509
+          ],
+          "source": "request",
+          "expectedCents": 4509,
+          "selectedLiteral": "45.09 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-524",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4061
+          ],
+          "source": "request",
+          "expectedCents": 4061,
+          "selectedLiteral": "40.61 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-526",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5732
+          ],
+          "source": "request",
+          "expectedCents": 5732,
+          "selectedLiteral": "57 dollars and 32 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-531",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6640
+          ],
+          "source": "request",
+          "expectedCents": 6640,
+          "selectedLiteral": "USD 66.40",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-532",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5508
+          ],
+          "source": "request",
+          "expectedCents": 5508,
+          "selectedLiteral": "USD 55.08",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-537",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            6355,
+            7470
+          ],
+          "source": "notice-019",
+          "expectedCents": 6355,
+          "selectedLiteral": "63 dollars and 55 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-541",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5150
+          ],
+          "source": "request",
+          "expectedCents": 5150,
+          "selectedLiteral": "51.50 dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-543",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6338
+          ],
+          "source": "request",
+          "expectedCents": 6338,
+          "selectedLiteral": "USD 63.38",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-551",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5698
+          ],
+          "source": "request",
+          "expectedCents": 5698,
+          "selectedLiteral": "$56.98",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-554",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3965
+          ],
+          "source": "request",
+          "expectedCents": 3965,
+          "selectedLiteral": "39.65 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-566",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5000
+          ],
+          "source": "request",
+          "expectedCents": 5000,
+          "selectedLiteral": "50 US dollars",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-567",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            3444,
+            4349
+          ],
+          "source": "request",
+          "expectedCents": 3444,
+          "selectedLiteral": "$34.44",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-571",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5494
+          ],
+          "source": "notice-089",
+          "expectedCents": 5494,
+          "selectedLiteral": "54 dollars and 94 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-574",
+          "offeredCount": 2,
+          "distinctOfferedAmounts": [
+            4409,
+            4960
+          ],
+          "source": "request",
+          "expectedCents": 4409,
+          "selectedLiteral": "44.09 USD",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-576",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            5070
+          ],
+          "source": "request",
+          "expectedCents": 5070,
+          "selectedLiteral": "$50.70",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-577",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            6584
+          ],
+          "source": "request",
+          "expectedCents": 6584,
+          "selectedLiteral": "$65.84",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-579",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3444
+          ],
+          "source": "request",
+          "expectedCents": 3444,
+          "selectedLiteral": "34 dollars and 44 cents",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-580",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4210
+          ],
+          "source": "notice-085",
+          "expectedCents": 4210,
+          "selectedLiteral": "$42.10",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-590",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            4465
+          ],
+          "source": "request",
+          "expectedCents": 4465,
+          "selectedLiteral": "$44.65",
+          "status": "pending exact price"
+        },
+        {
+          "id": "quarry600-591",
+          "offeredCount": 1,
+          "distinctOfferedAmounts": [
+            3496
+          ],
+          "source": "notice-093",
+          "expectedCents": 3496,
+          "selectedLiteral": "34.96 dollars",
+          "status": "pending exact price"
+        }
+      ]
+    }
+  },
+  "gained": [
+    "quarry600-003",
+    "quarry600-015",
+    "quarry600-026",
+    "quarry600-040",
+    "quarry600-072",
+    "quarry600-100",
+    "quarry600-110",
+    "quarry600-123",
+    "quarry600-126",
+    "quarry600-192",
+    "quarry600-200",
+    "quarry600-204",
+    "quarry600-242",
+    "quarry600-262",
+    "quarry600-300",
+    "quarry600-305",
+    "quarry600-313",
+    "quarry600-326",
+    "quarry600-367",
+    "quarry600-464",
+    "quarry600-483",
+    "quarry600-526",
+    "quarry600-537",
+    "quarry600-566",
+    "quarry600-571",
+    "quarry600-579"
+  ],
+  "lost": []
+}

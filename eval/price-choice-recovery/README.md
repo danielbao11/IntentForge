@@ -1,5 +1,7 @@
 # Can a contributor select the complete price already in the request?
 
+On a separate fresh 135-price set, the corrected chooser saved the exact amount on 135/135 assignments, compared with 109/135 for v1.1.4. [Fresh confirmation and all results](FRESH-METHOD.md)
+
 The 480-request language study contained 124 valid price assignments. An explicit choice from a quoted passage is a different workflow. This audit asks whether the actual application offers the expected USD amount and whether its SQLite-backed room saves that exact price for review.
 
 The audit uses the original study's price cases, expected currency literals and source identities. For each case, an oracle selects the intended source and a displayed choice containing the entire expected literal with the expected integer-cent value. It submits that choice through the ordinary room API, including an explicit assignment to an individual ticket when the product asks for one. A missing option and a rejected submission each remain in the denominator. Both versions use a fresh workshop per case. The application must retain the original words, store the correct price in a pending draft, and keep the accepted $25 price. The room has no model binding.

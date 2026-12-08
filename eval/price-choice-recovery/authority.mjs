@@ -1,21 +1,28 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export function extractRuntime(repo, ref, target) {
   mkdirSync(target, { recursive: true });
-  const archive = execFileSync("git", [
+  const archive = join(target, "source.tar");
+  execFileSync("git", [
     "-C",
     repo,
     "archive",
+    "--format=tar",
+    "--output=" + archive,
     ref,
     "server",
     "packages",
-    "tests",
+    "tests/authority-client.ts",
   ]);
-  execFileSync("tar", ["-xf", "-", "-C", target], { input: archive });
+  try {
+    execFileSync("tar", ["-xf", archive, "-C", target]);
+  } finally {
+    unlinkSync(archive);
+  }
 }
 
 export async function attemptChoices(root, improved, cases, gold, annotate) {
