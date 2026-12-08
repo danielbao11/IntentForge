@@ -1,6 +1,6 @@
 # Reviewing two workshop requests
 
-[Open the 93-second recording](IntentForge-workshop.mp4) · [English captions](workshop.vtt)
+[Play or download the 93-second film](https://raw.githubusercontent.com/danielbao11/IntentForge/c4edc43565e0e38abf50292c03572a7e4662235d/docs/visual-qa/recording-22-1/IntentForge-workshop.mp4) · [English captions](workshop.vtt)
 
 Maya asks for twelve free places. Leo raises the planned cost to $750. Each change leaves the workshop $50 above its accepted funding requirement. Together they leave it $50 short. At 0:34 the review shows the arithmetic and the source of the requirement. [Still from the combined review](combined-review.png)
 
