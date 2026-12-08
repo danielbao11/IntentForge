@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "candidate": {
+      "protected": {
+        "cases": 10,
+        "exactPending": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "incorrectPending": 0,
+        "inputGuardRejection": 6,
+        "providerNeededUnavailable": 4,
+        "reopenedVerified": 10,
+        "statusAndCode": {
+          "422/context_too_large": 6,
+          "503/ai_unavailable": 4
+        }
+      },
+      "valid": {
+        "cases": 10,
+        "exactPending": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "incorrectPending": 0,
+        "inputGuardRejection": 3,
+        "providerNeededUnavailable": 7,
+        "reopenedVerified": 10,
+        "statusAndCode": {
+          "422/context_too_large": 3,
+          "503/ai_unavailable": 7
+        }
+      }
+    },
+    "reference": {
+      "protected": {
+        "cases": 10,
+        "exactPending": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "incorrectPending": 0,
+        "inputGuardRejection": 6,
+        "providerNeededUnavailable": 4,
+        "reopenedVerified": 10,
+        "statusAndCode": {
+          "422/context_too_large": 6,
+          "503/ai_unavailable": 4
+        }
+      },
+      "valid": {
+        "cases": 10,
+        "exactPending": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "incorrectPending": 0,
+        "inputGuardRejection": 3,
+        "providerNeededUnavailable": 7,
+        "reopenedVerified": 10,
+        "statusAndCode": {
+          "422/context_too_large": 3,
+          "503/ai_unavailable": 7
+        }
+      }
+    }
+  },
+  "freshInputs": 20,
+  "frozenManifestSha256": "ac389bd39848d82f0da5db16281718741151bd859d4c6a526622b8f12e9f23d4",
+  "gainIds": [],
+  "identities": {
+    "candidate": {
+      "commit": "ac7fd72d109f89cbb8ee812fc7d91960cd483f0f",
+      "ledgerSha256": "b41ec34cc0d2b4eac2f5e3c2d9be473fd1200f31d688320807016335f16d6429",
+      "revision": "workshop-interpreter/23.4",
+      "tree": "2e26831383069168704a842d31df6668ca4aa127"
+    },
+    "reference": {
+      "commit": "294abad0de1df9304c2b392abae5ab58ab87f8ff",
+      "ledgerSha256": "b41ec34cc0d2b4eac2f5e3c2d9be473fd1200f31d688320807016335f16d6429",
+      "revision": "workshop-interpreter/23.3.1",
+      "tree": "f288a8479d49a655ea53999d52470b034af7b2ce"
+    }
+  },
+  "inferenceCalls": 0,
+  "lostIds": [],
+  "newlyWrongIds": [],
+  "nominationProvided": false,
+  "observations": 40,
+  "providerConfigured": false
+}
