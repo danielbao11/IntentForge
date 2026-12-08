@@ -1,0 +1,48 @@
+{
+  "frozenAtUtc": "2026-12-08T03:32:39.504162+00:00",
+  "baseline": "17fbba9e0b966e93e0ce388e2be052fa87c59ab7",
+  "baselineTree": "2435bca1554f5f3c2c09df11aa369d1c1672aafc",
+  "priorInputsVerified": {
+    "eval/interpreter-holdout-160/inputs.json": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06",
+    "eval/interpreter-confirmation-200/inputs.json": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885",
+    "eval/interpreter-citation-240/inputs.json": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a",
+    "eval/interpreter-resolution-300/inputs.json": "57cb5f06e067d8be6dc5699daa86235323b7922d083dea84d875f47e1fd7e5b9"
+  },
+  "inputs": 360,
+  "familyCounts": {
+    "capacity": 28,
+    "clarification": 72,
+    "direct expense": 24,
+    "direct price": 80,
+    "document expense": 12,
+    "document price": 28,
+    "free allocation": 18,
+    "optional field": 12,
+    "title": 14,
+    "unsupported": 72
+  },
+  "kindCounts": {
+    "clarification": 72,
+    "proposal": 216,
+    "unsupported": 72
+  },
+  "frames": 180,
+  "unresolvedCapacityRanges": 30,
+  "settledCapacityDecisions": 20,
+  "uniqueRequestsAndDocuments": 448,
+  "evaluationFilesSearched": 216,
+  "normalizedDuplicates": [],
+  "numberMaskedNormalizedDuplicates": [],
+  "hashes": {
+    "inputs.json": "cab1f0986aab1dd4dcaf5d321ea8c97c66d2d6606d48d9489ad0678fff8c0337",
+    "expected.json": "675317714771b7adcd4f6ac5126d97edc87ab7fdedfa34f92c134e1281d89510",
+    "frames.txt": "b61ed86027c048fc3010e690c3cf135d1f1aa0a646b8f3bf62dae140f1c02d87",
+    "groups.json": "ea9a7b6b29cb3a99bd6280de9eef1d4ff2e974dfcf7224c44b854ba3d1a160c2",
+    "range-ids.json": "108c36d401b5dff85bbb58495f7750ddda2fc39eb1c45cecec70e78b87071460",
+    "range-oracle.json": "c8c6fde09378ba26a59d90a46dfc1663458a88a18e11fa47063a1235f881da0b",
+    "settled-ids.json": "185d2b9c7fab7262183ea72bd5d45652cba3a37f798ecd910ceee892538a49d8",
+    "author.py": "d6616ec71b4909efe42561459ecfa912506788c867cb79c2a2b48cd33a6828c8",
+    "DESIGN.md": "d040dcd39f92b6b82d5880580d7145b58d3bea3c28413bf9eb56148e25219cb4",
+    "freeze.py": "c5098180e8173c0d204f7910804c452bb3a6654f349c5645c297d846cfc5724b"
+  }
+}
