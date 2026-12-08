@@ -1,0 +1,622 @@
+
+> intentforge@1.1.4 test
+> node --test tests/server*.test.ts packages/semantic-engine/*.test.mjs eval/*.test.mjs eval/fresh/*.test.mjs eval/transfer/*.test.mjs eval/generalization/*.test.mjs eval/pricing/*.test.mjs eval/price-confirmation/*.test.mjs eval/price-expansion/*.test.mjs eval/price-grounding/*.test.mjs eval/price-grounding-reserve/*.test.mjs eval/price-transfer-17/*.test.mjs
+
+(node:72685) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fresh expectations, inputs, first-dispatch schedule and context are frozen (4.030708ms)
+✔ independently grades the exact operation, ordered choices and expected quotation (2.913833ms)
+✔ scores observed schema failures, handles incomplete pairs, rejects unsupported trial evidence (2.197625ms)
+(node:72686) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ frozen workload has 40 distinct new requests and keeps intentions out of model inputs (2.814375ms)
+✔ gold checks reject extra edits, incorrect ordered choices and a quote from another source (0.70175ms)
+✔ a divergent or missing repair cannot manufacture a counterfactual outcome (0.259583ms)
+✔ missing slots and missing responses remain visible in all denominators (0.490666ms)
+(node:72687) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72687) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+✔ classify a failure as an interaction only when both effective edits can pass alone (1.160333ms)
+✔ both arms exercise a stored head that can advance independently of candidate and author (1.636875ms)
+(node:72688) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the oracle separates a dropdown ID from the scalar capacity setting (1.551958ms)
+✔ the oracle checks a proposed allocation in isolation even if the combination would repair it (0.259542ms)
+(node:72689) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ frozen workload has 72 distinct new requests and keeps intentions out of model inputs (2.056333ms)
+✔ a correct cent value, a complete source quotation and a single price edit are distinct checks (0.581708ms)
+✔ a divergent or missing repair cannot manufacture a counterfactual outcome (0.483083ms)
+✔ missing slots and missing responses remain visible in all denominators (1.708458ms)
+✔ the secondary control decodes only matching bytes with the v12 revision (0.361416ms)
+(node:72690) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72690) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ pre-collection corpus, gold, design and scheduling protocol are unchanged (17.636625ms)
+✔ frozen origins, target passages and expected prices are present in the bounded v13 messages (162.477375ms)
+✔ scheduled denominators survive a partial study and the paired analysis rejects mismatched inputs (39.061208ms)
+✔ validating a partial dollar citation or an additional operation cannot earn the primary endpoint (6.871625ms)
+✔ a new repair during baseline replay cannot spend or acquire invented evidence (0.301208ms)
+✔ carry the previous eight observation streams and the outstanding meter difference exactly once (116.927709ms)
+(node:72691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72691) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+✔ same-day carry includes the later hosted smoke with a full reservation (82.636542ms)
+✔ the archived primary and its later smoke expire on UTC rollover (45.23375ms)
+(node:72692) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ pre-collection corpus, gold, design and scheduling protocol are unchanged (11.557959ms)
+✔ frozen origins, target passages and expected prices are present in the bounded v14 messages (271.566708ms)
+✔ scheduled denominators survive a partial study and the paired analysis rejects mismatched inputs (1.276375ms)
+✔ validating a partial dollar citation or an additional operation cannot earn the primary endpoint (0.526541ms)
+✔ a new repair during baseline replay cannot spend or acquire invented evidence (0.1915ms)
+✔ the new UTC day clears earlier reservations but retains the archive identities (132.47775ms)
+(node:72693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72693) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+✔ physical origin is selected by need; different inputs cannot be shared (6.260625ms)
+✔ account carry includes 172 preceding calls, including three failed hosted attempts (194.903583ms)
+✔ a skipped model slot and a crashed in-flight reservation survive restart (7.151084ms)
+✔ the public synthetic provider follows only visible passages in their original order (0.805416ms)
+✔ collection can close a zero-reservation slot and use the one arm that requires a response (52.363458ms)
+(node:72694) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ frozen workload has 60 distinct new requests and keeps intentions out of model inputs (1.79625ms)
+✔ a correct cent value, a complete source quotation and a single price edit are distinct checks (0.587ms)
+✔ a divergent or missing repair cannot manufacture a counterfactual outcome (0.253209ms)
+✔ missing slots and missing responses remain visible in all denominators (1.296125ms)
+✔ the npm replay command verifies the requested witness and defaults to the flagship (1019.837708ms)
+✔ a missing, altered or extra witness cannot produce a successful verification (1187.725458ms)
+(node:72697) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the offline paired-decoder count excludes a changed prompt and a missing repair (31.313209ms)
+(node:72698) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ transfer design and labels retain their locked hashes and first-request source identities (1.123292ms)
+✔ transfer scorer keeps source credit separate and detects extra and mismatched edits (63.127542ms)
+(node:72731) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all frozen cases preserve cent totals and expected classes (4.047459ms)
+✔ published witness expressions are independent copies (1.751708ms)
+✔ default alternatives are distinct achievable decisions with explicit values (0.406834ms)
+✔ spent seats cannot be repriced by the planner (0.376125ms)
+✔ fully occupied paid allocation has no hypothetical new ticket revenue (0.132792ms)
+✔ proposal ordering does not change candidate or evidence identity (7.853292ms)
+✔ source, rule, data and rationale mutations invalidate evidence (3.727083ms)
+✔ schema rejects extra operation fields, invalid IDs, malformed sources and nonfinite money (0.808916ms)
+✔ repeated, reserved and case-equivalent dropdown values fail structural validation (0.208625ms)
+✔ free and waitlisted registrations contribute zero booked revenue (0.117375ms)
+✔ export strips free text, internal IDs, irrelevant source versions and authority metadata (0.650333ms)
+✔ canonical form makes key order stable and refuses undefined (0.110916ms)
+✔ redacting a multi-field change preserves the reviewed form order across ten fields (6.597083ms)
+✔ CLI verifies the source-version snapshot in new exports and replays historic v1 witnesses (754.852458ms)
+✔ resolved and restored witness exports retain the original requests and replay their separate decision (599.112542ms)
+✔ portable witnesses declare the checker contract their source pins require (0.974083ms)
+(node:72732) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ strict model contracts require bounded operations, exact quotes and source membership, and reject invented authority (0.980459ms)
+✔ one separately reserved repair; malformed output never becomes an accepted edit (209.588875ms)
+✔ repair carries the bounded original and diagnostic; changing any semantic field is rejected (257.850292ms)
+✔ unidentifiable, oversized or invalid source content is rejected before a repair reservation (70.538625ms)
+✔ timeout keeps reservation and quota denial is replayable without another physical attempt (24.588709ms)
+✔ in-flight inference is isolated across record and duplicate delivery (22.693209ms)
+✔ in-flight inference is isolated across source and duplicate delivery (2.551ms)
+✔ in-flight inference is isolated across head and duplicate delivery (19.97125ms)
+✔ in-flight inference is isolated across revoke and duplicate delivery (4.301791ms)
+✔ in-flight inference is isolated across reject and duplicate delivery (8.856917ms)
+✔ explicit money binds named settings in exact cents and preserves other supported edits (1.243709ms)
+✔ independent live-path editors can combine a literal-cost proposal, while integer mismatch needs an explicit revision (17.658458ms)
+✔ literal money requires a cited, full token and only applies to supported money targets (8.032417ms)
+✔ the first valid concurrent reply closes its sibling branch and preserves the late response as history (36.34725ms)
+✔ rejection and structured replacement keep a late unsupported reply out of the active intent (2.897ms)
+✔ non-executable replies revalidate record and discussion evidence without retiring their parent (43.607875ms)
+✔ a failed revision preserves its parent, and a later valid unsupported revision supersedes it (37.096334ms)
+✔ human carry-forward preserves provenance and changed live sources require explicit revision (120.331917ms)
+✔ applying the earlier accepted intent during inference closes the unused version (77.282458ms)
+✔ a persisted pre-fix room with competing active siblings cannot use either old approval (43.011458ms)
+✔ oversize model input fails before reserving quota or counting a provider attempt (2.576667ms)
+✔ a numeric request after form expansion fits the verified budget and retains the full original form (65.735708ms)
+✔ provider diagnostics store only a known failure class and retain the original reservation (6.74475ms)
+✔ live source selection creates an attributed pending proposal and no autonomous application (1.316333ms)
+✔ an unlisted reading, added authority, or an interpreter abstention cannot create a numeric edit (4.559791ms)
+✔ a model selection among alternative quantities still needs a contributor's decision (2.327209ms)
+✔ explicit alternative seat counts require a contributor even if only one has independent evidence (1.914875ms)
+✔ an explicit contributor request can ground its own change without attributing it to the existing brief (1.168417ms)
+✔ free-form numeric proposals preserve exact count, affected setting and named evidence (5.280208ms)
+✔ an exact request for a quoted paid ticket price remains usable after model readback (28.871ms)
+✔ a partial quotation cannot turn a larger capacity into evidence for a smaller one (5.136167ms)
+✔ submitting an offered numeric clarification reply keeps the parent, source and exact human selection (141.067958ms)
+✔ an offered numeric reply still binds the contributor's choice during discussion (4.2ms)
+✔ a copied dollar amount must be complete at the cited occurrence, including the excerpt boundary (70.85775ms)
+✔ live interpretation distinguishes a decision's adoption source from the current selected document (36.200625ms)
+✔ copying the expense from a cited invoice checks integer cents against its stated amount (57.6325ms)
+✔ a passage selection reaches the live proposal ledger with the author's exact pinned citation (63.259708ms)
+✔ a room can explain a requested field edit outside its operation schema without changing accepted settings (10.499666ms)
+✔ a named price card with an opaque storage ID produces an attributed pending proposal and preserves earlier quotes on acceptance (163.031583ms)
+✔ the handout supplies the ticket price even when the organizer also mentions a supplies invoice (25.429084ms)
+✔ an already accepted allocation stays attributed and retryable without a reservation (1.312625ms)
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ bootstrap retries recover one admitted room and its original active session (105.201375ms)
+✔ both submission paths check draft versions before storing a request or reserving inference (218.545917ms)
+✔ three actual checks, portable counterexample, authorized decision replacement and lineage (26.522291ms)
+✔ a later brief revision is watched while the witness, receipt and export cite the adopted source (6.899375ms)
+✔ changed quotes invalidate a pinned $27 candidate; newest valid alternative cannot inherit its approval (89.30025ms)
+✔ same-base independent editors, viewer and cross-room controls, origin guards and revoked session (34.006959ms)
+✔ clarification retains thread, changes require fresh source evidence and revision consent (14.007917ms)
+✔ one final seat, quote-preserving restore, compatible optional dropdown, old records lack fabricated answers (28.240708ms)
+✔ restoration cannot erase already confirmed places or silently replace a price decision (9.578834ms)
+✔ replay, rollback before commit, lost response retry, conflicting key, and durable reopen (13.0645ms)
+ℹ intentforge-observation {"caseId":"lost-response","values":{"preCommitStatus":500,"rollbackHead":1,"lostReplyStatus":500,"retryStatus":200,"retriedHead":2,"mismatchCode":"key_reused","eventCount":4,"reopenedHead":2}}
+✔ competing exact approvals serialize and only one can advance the head (2.292666ms)
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ independent SQLite connections race for the last paid place and the same head (897.395583ms)
+ℹ intentforge-observation {"caseId":"paid-race","values":{"seatOutcomes":["confirmed","waitlisted"],"applyStatuses":[200,409]}}
+ℹ intentforge-observation {"caseId":"paid-race","values":{"reopenedHead":2,"reopenedRegistrations":33,"replayedEventCount":43}}
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ independent SQLite connections race for the last free place and the same head (745.433834ms)
+ℹ intentforge-observation {"caseId":"free-race","values":{"seatOutcomes":["waitlisted","confirmed"],"applyStatuses":[409,200]}}
+ℹ intentforge-observation {"caseId":"free-race","values":{"reopenedHead":2,"reopenedRegistrations":9,"replayedEventCount":19}}
+✔ daily attempts, neuron ceiling, per-session and per-room reservations are atomic (2.476916ms)
+✔ disabled provider and expired room return explicit recovery states (26.781875ms)
+✔ three selected requests produce the same resolution receipt in every selection order (3.9405ms)
+✔ an organizer's alternative preserves each contributor's independently checked proposal (15.663084ms)
+✔ a restoration compares the accepted configuration with the earlier revision in its witness and export (2.576125ms)
+✔ explicit replacement leaves a contributor's individual price check under its adopted decision (2.81525ms)
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:72733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ concurrent cold starts of the same fresh SQLite file persist every distinct room admission (374.787167ms)
+ℹ intentforge-observation {"caseId":"cold-start","values":{"admissionStatuses":[201,201,201,201],"persistedRooms":3,"distinctBootstrapKeys":3}}
+✔ a full shared inference budget still allows a structured field change and registration (22.181584ms)
+(node:72734) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the binding keeps the HTTP failure class and discards the provider error body (42.627334ms)
+✔ successful raw binding replies preserve the same output and usage as the JSON binding (0.551375ms)
+✔ a Workers AI 429 distinguishes exhausted Free allocation from unavailable capacity with one debit (249.827833ms)
+(node:72737) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an interval, tentative scalar, or pending permit never authorizes an endpoint (261.478167ms)
+✔ a compound word count, a confirmed change or a free-seat range does not manufacture a pending capacity decision (9.593208ms)
+✔ a correctly cited endpoint in a selected permit remains under review irrespective of the provider’s choice (52.43775ms)
+✔ a nominated final memo may supersede another selected draft, while the room brief cannot stand in for a requested pending memo (144.648042ms)
+✔ a positive source nomination must identify one visible document, including imperative lookups (0.523833ms)
+(node:72738) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ integer cents and exact digit text require a single literal in the named, authorized passage (474.650625ms)
+✔ cent transport never infers a missing source, collapses distinct edits or corrects a wrong nomination (32.703166ms)
+✔ audience membership does not change the sale unit; shared and undecided prices remain blocked (36.312584ms)
+✔ an explicit rate election can coexist with a settled budget, while a conditional or competing decision stays open (3.065583ms)
+✔ payment collection and companion admissions cannot be interpreted as individual price changes (9.564834ms)
+✔ a different capacity, linked-source instruction or discussion cannot be dismissed as an already accepted allocation (116.1115ms)
+(node:72739) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72739) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a signed permit supplies the one applicable capacity, and a pending permit cannot supply either endpoint (56.187625ms)
+✔ only the applied scope can authorize a change to this workshop (66.005208ms)
+✔ form declarations carry the chosen storage key, label, order, authority and original citation (71.255375ms)
+✔ room preflight and normal model validation preserve the exact revision, source and unapplied state (285.178625ms)
+(node:72744) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ explicit foreign collection, separate tariffs, paid extras and round-up transfers exceed the transaction schema (21.646708ms)
+✔ ordinary uniform prices, descriptive money, record-only fields and negated additions reach the regular interpreter (1.890709ms)
+✔ the four published unsupported operations are locally refused and historical interpretations stay visible (179.811834ms)
+✔ source text cannot trigger the request-only veto; refusals preserve actor, source and the accepted ticket terms (284.49475ms)
+✔ a request to process card payments is distinct from an optional question or a rejected checkout action (0.4285ms)
+(node:72773) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a verified price nomination can ask about the unresolved standing rate without suggesting an edit (9.184875ms)
+✔ a price question requires one complete USD literal, its source and the exact cents (11.051125ms)
+(node:72774) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a separately stated menu preserves the actual key, option order, and contiguous quote (96.280875ms)
+✔ separate text cannot smuggle a condition, a second task or an invented optional setting (0.542917ms)
+(node:72779) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72779) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ structured citations bind a human's exact passage to the reviewed revision and survive a safe refresh (174.059416ms)
+✔ a contributor can cite their original words without discarding the source of a parent request (1.517834ms)
+(node:72785) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72785) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ the same cited number has different applicability in a personal booking, a standing fare, a future contingency and a withdrawn decision (14.770834ms)
+✔ a condition can be discharged only by a completed decision about its named subject (5.568667ms)
+✔ historical capacities cannot replace the subsequent explicit selection; a memo’s chronology and retired estimates do not obscure approval (13.691333ms)
+✔ the scope check examines the exact citation in its selected source and does not reject an unrelated discount elsewhere (3.826541ms)
+✔ the actual room keeps a fully cited, personal fare out of pending proposals and preserves its original request (555.55725ms)
+✔ a named record nominates one adopted field, preserves its complete row and excludes records for a different session (101.83475ms)
+✔ a request to charge a particular bank instrument is outside the workshop, while recording a price and rejecting payment processing remain distinct (0.997917ms)
+(node:72819) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72819) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a licensed arrangement can replace a proposed interval, but a different audience, unsettled decision or second edit cannot (3.437875ms)
+✔ a memo's actual title, source version and last decision determine whether it may supply the standing value (2.000583ms)
+✔ a withdrawn forecast and an unrelated receipt cannot authorize a total; an issued total retains its original quotation (1.16425ms)
+✔ normal SQLite rooms preserve the old provisional decision and store one sourced pending issued limit only on the new revision (271.688167ms)
+✔ a source-grounded price question survives an invalid fixed reply without changing accepted terms (197.005791ms)
+(node:72841) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72841) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a replay page cannot include a registration committed after its advertised cursor (25.8675ms)
+ℹ intentforge-observation {"caseId":"cursor-boundary","values":{"initialCursor":1,"firstPageCursor":1,"lastEventOnFirstPage":1,"secondPageCursor":2,"nextEventTypes":["registration.created"]}}
+(node:72882) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72882) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ one complete contributor directive binds a typed change to its exact quotation (58.874375ms)
+✔ conditions, actions outside the supported model and contradictory instructions stay off the direct path (84.510791ms)
+✔ a document name can never turn its conditions or audience into a pending universal price (0.287583ms)
+✔ two adjacent clauses must state one exact fact and an explicit instruction to use it (23.355375ms)
+✔ a fully specified optional field retains its name, identifier and ordered choices (4.432125ms)
+✔ an explicitly pending workshop-name choice seeks a human selection (122.563666ms)
+✔ explicit concrete admission bypasses dispatch while the released protocol and parent discussion retain their original transport (213.9665ms)
+✔ qualifying or withdrawing one of nine direct or adjacent instructions always disables the shortcut (1.219834ms)
+✔ the room persists a source-bound pending draft and original retry receipt, with no model binding or accepted edit (177.594667ms)
+(node:72884) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an original field declaration preserves the ordered, exact options and a verbatim citation (12.611292ms)
+✔ a contributor can delegate a form definition to the selected active record (2.898ms)
+✔ a conditional, contested, multi-operation, incomplete or non-form instruction remains unresolved (0.783708ms)
+✔ the working schema rejects duplicate field identities and a full form (0.1025ms)
+(node:72885) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72885) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a pinned export checks both reviewed digests and legacy callers can export the current view (101.297541ms)
+(node:72887) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72887) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ one affirmative named setting with a typed value and compatible context supplies a pending edit with the full request citation (43.533959ms)
+✔ bounded assignments abstain on alternative quantities, direction errors, partial expense, scope, extra edits and unsupported form requirements (5.539292ms)
+✔ an explicitly provided dropdown identity, label and option sequence must exactly survive source interpretation (3.926792ms)
+✔ a closed historical capacity is distinct from a live range whatever order it appeared in (76.495959ms)
+✔ a named final row is useful only if the request directs that source, field and release status (33.344667ms)
+✔ a zero-attempt assignment is attributed, has literal source evidence, survives retry, and leaves accepted state intact (186.081375ms)
+(node:72888) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ Fresh physical calls retain separate reservations and stop at conservative headroom (3.102166ms)
+✔ A lost process cannot repeat an uncertain call, change source identity, or open a second UTC window (9.286584ms)
+✔ Collector preserves malformed synthetic output; no repeat dispatch on replay (6.010708ms)
+✔ A second physical attempt needs its own budget and uncertain failures retain their debit (0.519625ms)
+(node:72920) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ the explicit completion deployment policy expires and leaves v1 config and public bindings intact (3.641ms)
+✔ the completion election retains the original 30 debits and admits only 19 additional physical attempts (4.674416ms)
+✔ the completion policy refuses a repair whose neuron reservation would exceed 9800, even below 49 attempts (1.04375ms)
+✔ operator election begins and expires at UTC midnight; ordinary reservations keep their caps (70.497375ms)
+✔ a workshop debit and two concurrently admitted operator slots share the final global reservation (3.429083ms)
+✔ a frozen attempt cannot spend the last 200 estimated neurons if the shared balance is smaller (0.409ms)
+(node:72921) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the collector refuses unrequested, missing or mismatched deployed budgets before dispatch (19.081667ms)
+✔ the collector closes a dated run at UTC expiry without claiming another slot (78.877209ms)
+✔ the completion election requires its own deployed policy and the exact prior cohort (24.934208ms)
+✔ verification checks the full private plan without touching a trial or a receipt (0.356375ms)
+(node:72923) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72923) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ private evaluator permits only pinned synthetic case/arm inputs (72.4385ms)
+✔ pinned and full schedules retrieve all original receipts from an empty ledger without inference (87.838291ms)
+✔ ambiguous transport loss leaves a durable claim and prevents redispatch (22.771166ms)
+✔ the full frozen schedule reuses four archived rows and spans daily caps on one durable budget (1592.265333ms)
+✔ a concurrent or repeated frozen trial keeps one provider attempt and its original receipt (11.613ms)
+(node:72924) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ Entire study design switches before inference if a single wire input differs or exceeds the ceiling (0.996459ms)
+✔ Known usage after the earlier account snapshot is counted across the correct UTC boundary (23.019458ms)
+✔ Journal high-water estimate carries delayed and uncertain usage and admits no paid overage (1.965541ms)
+✔ A post-preflight payload mismatch stops before reservation or dispatch (1.365083ms)
+(node:72926) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ single-setting readbacks copy the exact supporting sentence and normalized value for each workshop target (6.23675ms)
+✔ named citation sources constrain selection and generated request copies never establish support (0.121875ms)
+✔ several explicit values stay in requested order and unsupported alternatives cannot silently disappear (0.175916ms)
+✔ unclear scope, negation, conditional, relative, composite and unsupported requests use ordinary interpretation (0.084334ms)
+✔ numbers from unrelated, qualified, mismatched or oversized evidence never become an offered choice (0.160125ms)
+(node:72927) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an omitted citation needs agreement between the native edit, price reader and contributor's literal USD amount (34.000625ms)
+✔ even an apparent source-reader agreement cannot turn a conditional, scoped or withdrawn figure into the general fare (7.2905ms)
+✔ a price cannot be generalized from a named person, a season or a recurring day (0.969416ms)
+✔ a standing tariff and a quote for a specific person or booking require different decisions (54.801833ms)
+(node:72928) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a complete flat-dollar quote can precede a condition-independent phrase (32.75625ms)
+✔ the contributor saves the complete flat-dollar label, and already-open clients can submit their old label (203.873167ms)
+✔ automatic cited-price clarification retains its historical numeric and spelled label rules (11.597584ms)
+(node:72929) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72929) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ human price selection reads complete USD units exactly at every cent boundary (353.677584ms)
+✔ authority recomputes complete human literals from the selected revision and preserves collective scope (24.316625ms)
+✔ quoted USD selections never reinterpret part of a signed, fractional, locale-formatted or non-USD amount (17.090209ms)
+(node:72930) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72930) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a human selects an immutable price from a quota-limited request with unchanged authorization (332.239209ms)
+✔ manual quotation of a contributor's own words stores a pinned source without an AI binding (7.668875ms)
+✔ a human citation preserves complete USD tokens and keeps separate quoted alternatives (0.411208ms)
+(node:72931) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72931) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a contributor selects an entire spelled dollar price and its complete cents (70.944708ms)
+✔ a partial, fractional, unbounded or foreign spelled price has no selectable suffix (1.045084ms)
+✔ the server pins the chosen form, accepts an older even-price label, and requires the group-rate decision (93.358791ms)
+(node:72932) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72932) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ reopening SQLite settles an interrupted interpretation once without redispatch (274.5005ms)
+✔ duplicate delivery distinguishes a running interpretation and a late reply cannot revive an expired one (80.56425ms)
+✔ a full legacy snapshot can settle an orphan and record a late attempt across a sequence digit boundary (182.127166ms)
+✔ an on-time provider completion in a full room has a durable refusal and a physical attempt receipt (168.10825ms)
+(node:72933) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a binding count and a mandate apply the same scalar after a historical range (9.582209ms)
+✔ conditional delegation needs the one named source, satisfied prerequisite, and same final headcount (12.88375ms)
+✔ SQLite stores an issued capacity as a cited pending proposal once and preserves the accepted spec (169.222042ms)
+(node:72934) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ frozen benchmark rejects scores unsupported by physical attempt evidence (0.707209ms)
+✔ historical observations rescore offline and an unused reservation yields zero answers (0.598667ms)
+✔ all 56 first-dispatch frozen messages match the historical source edition (2.020666ms)
+✔ paired language analysis separates missing arms, declined dispatches and missing token telemetry (3.703083ms)
+✔ the published cumulative analysis replays the disjoint dated receipts (1.333ms)
+(node:72935) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ both application and frozen provider use plain JSON object mode at the verified model envelope (0.777083ms)
+✔ production prompt illustrates the three wire variants with parseable JSON (0.14825ms)
+(node:72937) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a named, approved admission record supplies one exact USD amount without copying a cost or an old motion (155.932791ms)
+✔ the contributor must authorize the field, select the source and ask for a standing ticket rate (0.170375ms)
+✔ a quote for a narrower product, an unsettled attached condition or competing live figures stays pending human clarification (0.405416ms)
+✔ direct USD cent and split-dollar assignments preserve their original wording and exact number of cents (3.533291ms)
+(node:72946) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ v8 captures retain their original wire messages and validated behavior (9.054958ms)
+✔ new requests resolve readbacks to the immutable source text with bounded typed values (135.205791ms)
+✔ follow a declared outside action or ask a focused question without inventing an edit (3.548792ms)
+✔ multiple edits and a dropdown preserve order, citations and an exact human-facing label (1.94575ms)
+✔ malformed selections cannot invent references, manufacture counts from fragments, or mix passages (3.97475ms)
+✔ a task-irrelevant source cannot turn a vague or single-target request into extra edits (0.845041ms)
+✔ long source passages keep the full wire protocol without exceeding the provider budget (0.117667ms)
+✔ word-valued currency and explicit unsupported actions retain their distinct meanings (53.570417ms)
+✔ normalized counts must refer to a complete, numerically equivalent phrase (1.003042ms)
+✔ a redundant lookup instruction can be removed only when one named source supports the full value (1.370875ms)
+✔ future quotes, prospective preservation clauses and retroactive changes stay distinct (9.369333ms)
+✔ well-typed ungrounded quantities ask for the final value; malformed field variants remain errors (1.631625ms)
+✔ a complete optional dropdown can be unwrapped without changing a reference, value or option order (1.927ms)
+✔ future ticket assignments bind one absolute dollar amount and the immutable contributor source (64.433917ms)
+✔ existing-control instructions get a bounded supported-scope explanation, with no partial edit (6.187625ms)
+✔ the five archived pricing failures produce exactly the requested amount with the operative citation (171.704209ms)
+✔ absolute price evidence survives historical context, currency formatting and matching start prices (0.541375ms)
+✔ a request that names a price source needs a single affirmative supported rate from that document (24.396875ms)
+✔ uncertain pricing retains the read amount in the clarification and never applies a partial setting (0.657291ms)
+✔ an amount in a question, observation, quotation or conditional is insufficient to propose a price (8.257625ms)
+✔ only an independently cited past expense may be omitted alongside a future price (0.443584ms)
+✔ document role distinguishes current per-ticket value from a prior price or unrelated purchase (1.554375ms)
+✔ full-envelope fallback cannot bypass an unresolved or mismatched ticket-price proof (0.448333ms)
+✔ published price clarifications recover their exact source on replay; release 13 still asks (369.97975ms)
+✔ choosing a document requires the price-bearing instruction, not a matching amount in an ancillary file (0.795583ms)
+✔ repairs for old and inclusive figures preserve scope, current-price preconditions and extra edits (1.321834ms)
+✔ a group rate in either the request or its selected source cannot be applied per person (1.512791ms)
+✔ a stated source gap cannot be satisfied by a same-price background attachment (0.678ms)
+(node:72951) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ the original 23 failure and 23.1 pending edit travel through the normal authenticated endpoint (252.153ms)
+✔ room-wide free-place requests derive a new amount; unchanged or oversized totals ask a question (22.307541ms)
+✔ a polite modal alone cannot supply global authority, and an unrelated failure stays a failure (37.0005ms)
+✔ an independently grounded repair reuses the attempted reply and a conditional model edit requests clarification (507.17325ms)
+(node:72952) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a printed correction identifies the superseded amount in either order (10.710125ms)
+✔ recovering from a model's old-price citation requires a complete, unqualified document (35.366542ms)
+✔ a document can supply a requested rate without gaining instruction authority (1.434875ms)
+(node:72953) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ positive requests for unsupported payment and allocation operations have no executable edits (10.691458ms)
+✔ temporary or expressly unsettled prices return a question without proposing the example (0.446375ms)
+✔ background references, negation and supported settings continue to the ordinary interpreter (1.380458ms)
+✔ the nine published boundary misses recover with the identical recorded inputs and no edits (101.58825ms)
+(node:72954) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72954) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ Confirmation reconciles 232 known physical calls and the last ten pricing debits without overstating free headroom (19.859083ms)
+✔ Confirmation chooses the registered 72- or 144-slot design independently of optional intermediate replay (9.06ms)
+(node:72955) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the same USD literal has different roles in separate immutable sources (74.022916ms)
+✔ a displayed number alone cannot supply authority, a unit, or a final price (158.985125ms)
+✔ nomination retains exact punctuation and validated current quote on a directional change (0.410125ms)
+(node:72956) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ omitting a model's capacity echo requires both unchanged state and a matching original instruction (176.599166ms)
+✔ an excluded source and an obsolete price cannot supply the accepted rate (48.475042ms)
+✔ participant units distinguish registration itself from what a person buys (4.970792ms)
+✔ a stated starting price must equal the current accepted price (1.479917ms)
+(node:72957) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a shortened document citation keeps the product qualification in the original passage (19.550916ms)
+✔ a matching price on a restricted product cannot establish the workshop's public individual rate (7.331708ms)
+✔ the scope check distinguishes author adoption, existing bookings and unrelated evidence (0.730125ms)
+(node:72958) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an old model quote can be corrected only by current single-seat evidence (132.184458ms)
+✔ source instructions that qualify a rate cannot be discarded while correcting an old model quote (60.678917ms)
+(node:72959) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72959) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ one native integer in cents without a passage creates an exactly cited price draft only after the ordinary decoder verifies the request (521.9775ms)
+(node:72960) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ Pricing collector carries all 172 same-day debits, retaining the last effective meter and only its unposted tail (49.172375ms)
+✔ Pricing study binds complete prompt audit to the 60- or 120-slot design before collection (1.459459ms)
+✔ Private pricing ceilings cannot be borrowed by another study or the matched-response schedule (6.965125ms)
+(node:72962) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72962) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a spelling, form specification or ticket example can be a source or a destination (4.222209ms)
+✔ an identical cited title is stored only for the authorized destination; earlier interpreter behavior remains replayable (165.465ms)
+(node:72963) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72963) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ product, measure, currency and scope compose one standing fare with the contributor’s full original source (5.637667ms)
+✔ a verified rate does not discard a condition, restricted attendee, currency, another edit, withdrawal or comparison point (2.08075ms)
+✔ a distinct, truncated, revised, or unrelated selected source cannot certify the contributor’s direct assignment (0.074042ms)
+✔ the exact old protocol still dispatches and new verified field names produce zero-attempt drafts, including when the model is unavailable (570.826667ms)
+(node:72968) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ stored key, visible label and ordered answers have distinct identities (5.256ms)
+✔ an unmarked venue suffix requires the contributor to settle the title boundary (1.467667ms)
+(node:72969) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an authorized document cannot turn an external destination into a workshop setting (9.17525ms)
+✔ preserved records, named sources, quoted titles and examples do not redirect local changes (1.471666ms)
+✔ a second affirmative destination is still checked (0.057875ms)
+✔ independent hourly appointment limits are distinct from one capacity informed by staffing (0.15625ms)
+(node:72970) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a reviewer can type a new expense, inspect its quote and preview, and leave the accepted budget intact (580.583083ms)
+✔ no configured model honestly reports an unavailable interpretation; external URLs are refused (363.631292ms)
+✔ an identified loopback test double can request clarification without applying a change or following redirects (462.219583ms)
+✔ the opt-in candidate revision is actually recorded by the room or refused when absent (199.493ms)
+✔ a repeated accepted allocation leaves the request open for clarification (170.205375ms)
+(node:72971) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72971) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ normal SQLite room — past signage and a standing price (346.212125ms)
+✔ normal SQLite room — a price on a time-limited display (86.138916ms)
+✔ normal SQLite room — the editor's photograph (80.863375ms)
+✔ normal SQLite room — one person's fee (84.038958ms)
+✔ normal SQLite room — the exact storage key (17.877041ms)
+✔ normal SQLite room — unsettled fee role (6.990667ms)
+✔ normal SQLite room — a source name is not an answer to a form decision (9.068792ms)
+✔ a current display or publication date cannot silently make a scheduled price permanent (0.805625ms)
+✔ discussing alternatives, explicitly adopting a document name, and naming the workshop itself remain possible (0.474833ms)
+(node:72973) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72973) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a scalar cannot express recurring dates, expiry, partial events or temporary eligibility (16.261459ms)
+✔ read the operative scope of cited records, including adjacent qualification and dates of issue (1.872458ms)
+✔ the real room preserves dated and standing requests as separate outcomes with no accepted-state mutation (589.104292ms)
+(node:72974) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ each scalar needs its own unit, operative instruction, complete literal and scope (126.758166ms)
+✔ a nominated current record can supply a value; the contributor owns the instruction (0.771417ms)
+✔ a missing price citation is recovered only when the native nomination agrees with an independently scoped replacement (46.435292ms)
+✔ room stores independently evidenced expense without reserving inference or applying a business decision (244.021459ms)
+✔ room replay binds a missing citation to the current confirmed scalar while preserving the earlier decision in its source (125.081875ms)
+(node:72975) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a retired interval constrains the provider to the actual selected capacity in either arrangement (120.125625ms)
+✔ a single visitor's requested exception does not establish a public price, and describing an example receipt is insufficient to classify the user's intent (32.57075ms)
+✔ optional field declarations preserve key, label and ordered choices independently (15.900333ms)
+✔ room behavior preserves version 20.1 and routes scope, final capacity and field declarations to 21 with real proposal provenance (263.999541ms)
+(node:72976) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72976) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ the recorded shared-admission miss stays reproducible on the two measured releases (127.670958ms)
+✔ the price unit distinguishes a shared group purchase from individually booked team members (3.722375ms)
+✔ a selected amount retains the unit in its own source sentence, even if the citation is only a dollar token (0.71925ms)
+✔ production declines a group ticket while keeping the accepted price, seats and paid registration (153.164167ms)
+✔ per-person group bookings still produce an individual USD proposal through the release interpreter (171.095666ms)
+✔ a room without a model binding stores and replays one attributed scope refusal (21.061584ms)
+✔ the default interpreter refuses an explicit group admission before touching the provider, while 16.1 retains its recorded dispatch order (0.464375ms)
+(node:72982) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a complete assignment after event context preserves its field, amount, units and literal quote (16.084584ms)
+✔ a pinned document delegates one field; a comparison, second action or different destination cannot supply authority (2.645ms)
+✔ unhandled conditions, secondary destinations and incomplete or ambiguous money abstain (63.185625ms)
+✔ applying a cost to an unspecified other workshop or one person's rate does not change this room (0.4395ms)
+✔ an approved numeric citation cannot establish a still-unconfirmed capacity prerequisite (1.984375ms)
+✔ the optional form control needs the requested field destination and a complete menu in a single source (63.8155ms)
+(node:72995) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72995) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ a contributor's source-bound field becomes usable only after the organizer accepts the exact draft (223.234583ms)
+✔ a named field source cannot expand the requested action or implement a conditional definition (7.676ms)
+(node:72996) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ each recovered amount needs a source, a fully qualified workshop field and an assignment (72.189792ms)
+✔ an explicit named source supplies only its delegated field (10.196ms)
+✔ normal authenticated room preserves the failed model attempt, source version and exact pending operation (169.955167ms)
+(node:72997) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a workshop price requires a contributor action, a standing audience and one amount (23.023959ms)
+✔ a source can supply a general fare in a separate decision row from a workshop expense (4.126375ms)
+✔ quotations, conditions, per-booking entitlements, payments and informational questions cannot confer general scope (69.776875ms)
+(node:72998) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a proposed scalar is constrained by the authorized destination of the requested action (2.877541ms)
+✔ a withdrawal in a named decision is bound by exact citation to the selected source (0.179083ms)
+✔ the compact menu can recover its literal storage key only from a witnessed matching field and unqualified prospective instruction (4.061583ms)
+(node:72999) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ the two published synthetic group quotes retain their original output and decline before dispatch in 17.1 (43.218875ms)
+✔ an entitlement covering multiple people is distinct from an audience, a shared link, and competing units (4.170834ms)
+✔ a short citation keeps the monetary unit of its source; each numeric token is checked in its own clause (0.194042ms)
+✔ a human may expressly propose a group amount as a new individual rate; its earlier source remains inspectable (26.193625ms)
+✔ a price covers the holder and a companion only with an affirmative entitlement (0.154708ms)
+(node:73000) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:73000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ Transfer accounts for each earlier physical call on the same UTC day (13.320541ms)
+✔ Transfer adds prior-day-to-date usage and clamps each study to its own physical ceiling (2.051625ms)
+✔ Transfer segment stops before claiming another slot and resumption follows frozen order (6.42725ms)
+(node:73002) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a provider's field envelope must preserve the complete ordered optional dropdown (12.572041ms)
+✔ a receipt binds an approved final expense to one current source and one complete USD amount (1.829ms)
+✔ a document lookup for a title follows the named source and its public title (1.480375ms)
+ℹ tests 376
+ℹ suites 0
+ℹ pass 376
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6650.869792

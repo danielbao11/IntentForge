@@ -1,0 +1,67 @@
+{
+  "runtimeCommit": "0adb2e01afac480f778a78c1ded131b4a25e949d",
+  "gitTree": "b61bc80b0fdd0bae8ec6cb9195cba4cc1f9af8f5",
+  "sourceGraphSha256": "faf36b60bf248618223836116137e79e19dfdd83674beeb5077cc316300ecdef",
+  "runtimeSourceFiles": 62,
+  "sourceGraphDefinition": "SHA-256 of compact sorted JSON mapping every tracked TypeScript file under server/, worker/ and packages/semantic-engine/ to its SHA-256; working bytes checked against recorded Git blobs.",
+  "sourceGraphFile": "reviewer23-1-checks/runtime-files.json",
+  "controlledChecksPassed": true,
+  "testCommands": [
+    {
+      "command": "node --test tests/server-polite-allocation.test.ts tests/server-source-authority-followup.test.ts tests/server-continued-dropdown.test.ts",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/targets.log",
+      "sha256": "b51cd7a1da47a26780e6c6778921077b439719caa39b6f4387074d6e2cd75324",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/tests.log",
+      "sha256": "df4fcd3c2dc9e495830b9cad929166b8736defe17589be68c99c8fd496a44178",
+      "tests": 376,
+      "pass": 376,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/ts.log",
+      "sha256": "aafc08258fd826d395f8e2677c4b16e78246fd2bd4beb527ce2ed229196191f2"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/lint.log",
+      "sha256": "9a0c7922e5df50bf5c6344e742a7b70701e34871cebf0bfc816259c17f7618a4"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/build.log",
+      "sha256": "da87bbfd865e17ea2b86c0a51302feff20e73822d6377ffdd20e88293789971e"
+    },
+    {
+      "command": "npm run eval",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/eval.log",
+      "sha256": "acc2582c32ca9bbd424ae5158d278c185bcf90de7da63e20683071a71c193e94"
+    },
+    {
+      "command": "node eval/allocation-requests-20/check.mjs",
+      "exitCode": 0,
+      "evidence": "reviewer23-1-checks/shadow.log",
+      "sha256": "ba07031c87e2ed36cc5f63effc5cabe0aab9b0a292e8c383d88cf843bed0e2ba"
+    }
+  ],
+  "recordedUtc": "2026-12-08T09:55:28.378649+00:00",
+  "nodeForFullSuite": "v24.1.0",
+  "researchOnly": true,
+  "hostedCalls": 0,
+  "paidCalls": 0,
+  "note": "This attests to the local Git candidate. It does not assert that this revision is deployed or on a public ref."
+}

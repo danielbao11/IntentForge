@@ -1,0 +1,47 @@
+{
+  "controlledChecksPassed": true,
+  "historicalControlledRevision": "51650f2aadfe65e4b37491a0e8294b447f3f93bc",
+  "hostedCalls": 0,
+  "nativeModelCalls": 0,
+  "node": "v24.22.1",
+  "revision": "workshop-interpreter/23.1",
+  "runtimeCommit": "0adb2e01afac480f778a78c1ded131b4a25e949d",
+  "suites": {
+    "continuationAndScope": {
+      "files": {
+        "tests/server-continued-dropdown.test.ts": "8ab0e61df237da9bb98d832e66c9262bfff9aced01d7a71f0f378ef3b4892c80",
+        "tests/server-polite-allocation.test.ts": "d1fe542a8fbe0eec0d6c19bf969e61911d3c246123fe9a3f0e453449b0478595",
+        "tests/server-reviewer-request.test.ts": "8d997a2f9f22ece049db3aef6c60ce8d663cc8f430016cc3c39009d5e1569254",
+        "tests/server-source-authority-followup.test.ts": "4a0404fa4ade13599ccbaff81cb0be763d375831e701969434ecec0ec0146083"
+      },
+      "result": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 17,
+        "skipped": 0,
+        "tests": 17
+      }
+    },
+    "previousControlled": {
+      "files": {
+        "tests/server-authority.test.ts": "24faede5202da3fbc94739df2d93a88fdb62c7ef90080b80740ce168d2a66f15",
+        "tests/server-delegated-decision.test.ts": "6d26b54c5aa9714d5361d9fca0b8077a4a1c5ea9ba2e1287489ce7440b903edd",
+        "tests/server-explicit-dropdown.test.ts": "35bd7133cb0e38e523b0e261a4a497cd50a12ee06352d782eeb8552876564ad7",
+        "tests/server-frozen-budget.test.ts": "530a453853fbba0c71a89d7d52734a145bd8e533dc624588f2c0784a8d419ae3",
+        "tests/server-price-scope-review.test.ts": "aa680d90a31e29e66008060345b2a3d00dc3b6e23d1058cf763ddd24193bc2f9",
+        "tests/server-selected-edit-scope.test.ts": "3301660249356eb81caf369463df1b7bd532d9483078794fe2feb1b1fbc08a8e",
+        "tests/server-settlement-and-scope.test.ts": "95d5cf38f76d30af87ed44d92ef825b67a16005d5fa6c89d5877baf2fa42ae0d",
+        "tests/server-source-proof-field-http.test.ts": "2df5c24c48c3651ea9183e162dc98fee77ec46b033f62e236fc3c7630ca90398",
+        "tests/server-source-proof.test.ts": "f86db61ceaa23cfc29acc821d61be30bdf3598d5ed82dbfd6d58fcab2a2cfe12",
+        "tests/server-target-scope.test.ts": "9a93c4eebe211dba569b23ba2c32c01920c4445e51b07cc6892abda2064ea0bf"
+      },
+      "result": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 60,
+        "skipped": 0,
+        "tests": 60
+      }
+    }
+  }
+}

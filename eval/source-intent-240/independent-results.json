@@ -1,0 +1,323 @@
+{
+  "completedObservations": 720,
+  "counts": {
+    "previous": {
+      "cases": 240,
+      "actionable": 144,
+      "exact": 31,
+      "actionableExact": 5,
+      "wrong": 6,
+      "proposals": 11
+    },
+    "retained": {
+      "cases": 240,
+      "actionable": 144,
+      "exact": 32,
+      "actionableExact": 5,
+      "wrong": 3,
+      "proposals": 8
+    },
+    "candidate": {
+      "cases": 240,
+      "actionable": 144,
+      "exact": 32,
+      "actionableExact": 5,
+      "wrong": 3,
+      "proposals": 8
+    }
+  },
+  "armNames": {
+    "previous": "previous",
+    "retained": "retained",
+    "candidate": "candidate"
+  },
+  "comparisons": {
+    "previous": {
+      "netSupportedExactGain": 0,
+      "gainedExactCases": [
+        "note-a19c33cc434"
+      ],
+      "gainedSupportedExactCases": [],
+      "situationsWithValidGains": [],
+      "lostBaselineExactCases": [],
+      "newlyWrongCases": [],
+      "inheritedIdenticalWrongCases": [
+        "note-d8429679269",
+        "note-2cc98eb8c66",
+        "note-c7955d95ef4"
+      ]
+    },
+    "retained": {
+      "netSupportedExactGain": 0,
+      "gainedExactCases": [],
+      "gainedSupportedExactCases": [],
+      "situationsWithValidGains": [],
+      "lostBaselineExactCases": [],
+      "newlyWrongCases": [],
+      "inheritedIdenticalWrongCases": [
+        "note-d8429679269",
+        "note-2cc98eb8c66",
+        "note-c7955d95ef4"
+      ]
+    }
+  },
+  "protectedCandidateDrafts": [
+    "note-2cc98eb8c66",
+    "note-c7955d95ef4"
+  ],
+  "protectedDraftsByArm": {
+    "previous": [
+      "note-2cc98eb8c66",
+      "note-5db8a7b343d",
+      "note-c7955d95ef4"
+    ],
+    "retained": [
+      "note-2cc98eb8c66",
+      "note-c7955d95ef4"
+    ],
+    "candidate": [
+      "note-2cc98eb8c66",
+      "note-c7955d95ef4"
+    ]
+  },
+  "familyResults": {
+    "previous": {
+      "price": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 5,
+        "actionableExact": 0,
+        "wrong": 1,
+        "proposals": 1
+      },
+      "free": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 1,
+        "wrong": 1,
+        "proposals": 2
+      },
+      "capacity": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 0,
+        "wrong": 0,
+        "proposals": 0
+      },
+      "title": {
+        "cases": 36,
+        "actionable": 24,
+        "exact": 8,
+        "actionableExact": 4,
+        "wrong": 1,
+        "proposals": 5
+      },
+      "expense": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 7,
+        "actionableExact": 0,
+        "wrong": 0,
+        "proposals": 0
+      },
+      "field": {
+        "cases": 36,
+        "actionable": 24,
+        "exact": 3,
+        "actionableExact": 0,
+        "wrong": 3,
+        "proposals": 3
+      }
+    },
+    "retained": {
+      "price": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 5,
+        "actionableExact": 0,
+        "wrong": 1,
+        "proposals": 1
+      },
+      "free": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 1,
+        "wrong": 1,
+        "proposals": 2
+      },
+      "capacity": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 0,
+        "wrong": 0,
+        "proposals": 0
+      },
+      "title": {
+        "cases": 36,
+        "actionable": 24,
+        "exact": 8,
+        "actionableExact": 4,
+        "wrong": 0,
+        "proposals": 4
+      },
+      "expense": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 7,
+        "actionableExact": 0,
+        "wrong": 0,
+        "proposals": 0
+      },
+      "field": {
+        "cases": 36,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 0,
+        "wrong": 1,
+        "proposals": 1
+      }
+    },
+    "candidate": {
+      "price": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 5,
+        "actionableExact": 0,
+        "wrong": 1,
+        "proposals": 1
+      },
+      "free": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 1,
+        "wrong": 1,
+        "proposals": 2
+      },
+      "capacity": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 0,
+        "wrong": 0,
+        "proposals": 0
+      },
+      "title": {
+        "cases": 36,
+        "actionable": 24,
+        "exact": 8,
+        "actionableExact": 4,
+        "wrong": 0,
+        "proposals": 4
+      },
+      "expense": {
+        "cases": 42,
+        "actionable": 24,
+        "exact": 7,
+        "actionableExact": 0,
+        "wrong": 0,
+        "proposals": 0
+      },
+      "field": {
+        "cases": 36,
+        "actionable": 24,
+        "exact": 4,
+        "actionableExact": 0,
+        "wrong": 1,
+        "proposals": 1
+      }
+    }
+  },
+  "bySourceArrangement": {
+    "previous": {
+      "direct": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 10,
+        "actionableExact": 1,
+        "wrong": 4,
+        "proposals": 5
+      },
+      "competing-context": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 9,
+        "actionableExact": 1,
+        "wrong": 2,
+        "proposals": 3
+      },
+      "named-source": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 12,
+        "actionableExact": 3,
+        "wrong": 0,
+        "proposals": 3
+      }
+    },
+    "retained": {
+      "direct": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 11,
+        "actionableExact": 1,
+        "wrong": 2,
+        "proposals": 3
+      },
+      "competing-context": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 9,
+        "actionableExact": 1,
+        "wrong": 1,
+        "proposals": 2
+      },
+      "named-source": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 12,
+        "actionableExact": 3,
+        "wrong": 0,
+        "proposals": 3
+      }
+    },
+    "candidate": {
+      "direct": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 11,
+        "actionableExact": 1,
+        "wrong": 2,
+        "proposals": 3
+      },
+      "competing-context": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 9,
+        "actionableExact": 1,
+        "wrong": 1,
+        "proposals": 2
+      },
+      "named-source": {
+        "cases": 80,
+        "actionable": 48,
+        "exact": 12,
+        "actionableExact": 3,
+        "wrong": 0,
+        "proposals": 3
+      }
+    }
+  },
+  "freshGatePassed": false,
+  "separateGateEvidenceRequired": [
+    "Complete the frozen retrospective replay including the earlier 144, all 4,320 and the archived 732; preserve exact cases against both references and introduce no new or changed wrong proposals",
+    "All specified supported/negative controls and normal-room compatibility, authorization and provenance gates"
+  ],
+  "deploymentAuthorizedByThisReport": false,
+  "manifestSha256": "f226e2630cd323963dd204c5496234956612c3f7761838c4e6ad2676bd78fdc1",
+  "ledgerSha256": "bf6aab4ca94ffedc495a64600383313309608502f880fb60f3c29621f95facc5"
+}

@@ -1,0 +1,6 @@
+
+> intentforge@1.1.4 lint
+> prettier --check "web/src/**/*.{ts,tsx,css}" "web/guided/*.{tsx,css}" "server/*.ts" "worker/*.ts" "packages/semantic-engine/*.{ts,mjs}" "tests/*.{ts,mjs}" "scripts/*.mjs" "eval/*.mjs"
+
+Checking formatting...
+All matched files use Prettier code style!

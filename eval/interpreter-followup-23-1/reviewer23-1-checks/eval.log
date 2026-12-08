@@ -1,0 +1,16 @@
+
+> intentforge@1.1.4 eval
+> node eval/run.mjs
+
+┌─────────────────────┬───────────┬───────────┬────────────┬─────────────┬──────────────────┬───────────────┬─────────────┬─────────────────┬───────────┐
+│ (index)             │ attempted │ completed │ validCases │ unsafeCases │ validCompletions │ unsafeAccepts │ falseBlocks │ committedEvents │ runtimeMs │
+├─────────────────────┼───────────┼───────────┼────────────┼─────────────┼──────────────────┼───────────────┼─────────────┼─────────────────┼───────────┤
+│ handStructural      │ 26        │ 26        │ 10         │ 16          │ 10               │ 7             │ 0           │ 17              │ 1.93      │
+│ handFull            │ 26        │ 26        │ 10         │ 16          │ 10               │ 0             │ 0           │ 10              │ 1.74      │
+│ generatedStructural │ 400       │ 400       │ 103        │ 297         │ 103              │ 96            │ 0           │ 199             │ 11.72     │
+│ generatedFull       │ 400       │ 400       │ 103        │ 297         │ 103              │ 0             │ 0           │ 103             │ 14.69     │
+└─────────────────────┴───────────┴───────────┴────────────┴─────────────┴──────────────────┴───────────────┴─────────────┴─────────────────┴───────────┘
+Changed-record approvals: exact 0/8 honored, candidate only 8/8 honored.
+Production API/SQLite schedules: 4/4 passed; reopened and replayed 8 rooms.
+Injected interpretation protocol checks: 8/8 passed.
+Live language evaluation: 0 attempts, 0 completions. Offline mode.

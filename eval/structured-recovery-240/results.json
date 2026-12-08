@@ -1,0 +1,3937 @@
+{
+  "mode": "Contributor-assisted simulation. The independent case oracle supplies the operation and selects the allowed source; the editor submits the full source sentence containing an oracle evidence term. No automatic interpretation or human study.",
+  "runtimeCommit": "0adb2e01afac480f778a78c1ded131b4a25e949d",
+  "revision": "workshop-interpreter/23.1",
+  "modelCalls": 0,
+  "hostedCalls": 0,
+  "cases": 240,
+  "valid": 144,
+  "automaticValidExact": 5,
+  "validMisses": 139,
+  "evidenceSha256": {
+    "run.json": "cfe5e7ae06e38d5781ddfd81ab595fbf9bb853ae7776cac162826f65e6e9b937",
+    "score.json": "88ce298e8732c71a02050679f0f7670f3b2bdb50c85fe552b6a4cc30ae9eda14",
+    "independent-results.json": "25029b085e276d1adde49b8e3cbc8dc3dc093c76993a911c06486ab252ab934c",
+    "identity.json": "2418d144d22753d303f771d7bb3a6cbd8b55868d1541e28a4f77ab834878dc2f",
+    "manifest.json": "f226e2630cd323963dd204c5496234956612c3f7761838c4e6ad2676bd78fdc1",
+    "inputs.json": "fb6723655f9698636d1483854b706202be4772d49bcca698dba4645fb56cf4ae",
+    "expected.json": "d4d2ed2e0f7a73f373941c7869ddda9c004bbb128bc862b289193c4c9379507f"
+  },
+  "summary": {
+    "attempted": 139,
+    "typedPending": 139,
+    "wholeSourceSentenceAndVersion": 139,
+    "unchangedAfterReopen": 139
+  },
+  "byFamily": {
+    "capacity": {
+      "attempted": 24,
+      "typedPending": 24,
+      "wholeSourceSentenceAndVersion": 24,
+      "unchangedAfterReopen": 24
+    },
+    "title": {
+      "attempted": 20,
+      "typedPending": 20,
+      "wholeSourceSentenceAndVersion": 20,
+      "unchangedAfterReopen": 20
+    },
+    "expense": {
+      "attempted": 24,
+      "typedPending": 24,
+      "wholeSourceSentenceAndVersion": 24,
+      "unchangedAfterReopen": 24
+    },
+    "field": {
+      "attempted": 24,
+      "typedPending": 24,
+      "wholeSourceSentenceAndVersion": 24,
+      "unchangedAfterReopen": 24
+    },
+    "free": {
+      "attempted": 23,
+      "typedPending": 23,
+      "wholeSourceSentenceAndVersion": 23,
+      "unchangedAfterReopen": 23
+    },
+    "price": {
+      "attempted": 24,
+      "typedPending": 24,
+      "wholeSourceSentenceAndVersion": 24,
+      "unchangedAfterReopen": 24
+    }
+  },
+  "rows": [
+    {
+      "id": "note-01db705fa83",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 41
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 41
+        }
+      ],
+      "originalSource": "ref-56d4e0dbf2d",
+      "sourceVersion": 1,
+      "selectedSentence": "Everyone counts toward the workshop headcount of 41 registered participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-02bfdc099ce",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Towpath Impressions"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Towpath Impressions"
+        }
+      ],
+      "originalSource": "ref-71b3c00437f",
+      "sourceVersion": 2,
+      "selectedSentence": "Following the second curators' meeting, “Towpath Impressions” is the exact title to use for this workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-072487aaf8f",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Sifting the Harvest"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Sifting the Harvest"
+        }
+      ],
+      "originalSource": "ref-2c92be08dd4",
+      "sourceVersion": 1,
+      "selectedSentence": "“Sifting the Harvest” is the revised public name for the seed-sieving workshop itself.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-08363a00224",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 106430
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 106430
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We'll run infrared portraits with $1,064.30 as the workshop's overall planned expense.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-0866794556d",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "reed-launch",
+          "label": "Pond experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Shore only",
+            "Have launched"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "reed-launch",
+            "label": "Pond experience",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Shore only",
+              "Have launched"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-83f947361b4",
+      "sourceVersion": 3,
+      "selectedSentence": "The new optional select for registration is “Pond experience” (reed-launch), offering Shore only before Have launched.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-0a410a5c53c",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "reed-launch",
+          "label": "Pond experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Shore only",
+            "Have launched"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "reed-launch",
+            "label": "Pond experience",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Shore only",
+              "Have launched"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add optional dropdown “Pond experience” with ID reed-launch for new reed-boat registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-0a4a2eb79e5",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 9
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 9
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Hold 9 of the mosaic-cutting places as free workshop registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-0cf3710d7a8",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 47
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 47
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Close pinhole-camera registration at 47 people including the free seats.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-0e329ee6a67",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 77318
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 77318
+        }
+      ],
+      "originalSource": "ref-8eaaf50a448",
+      "sourceVersion": 5,
+      "selectedSentence": "Our approved full cost for lino printing has landed at $773.18.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-0ee842b19c4",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "whistle-comfort",
+          "label": "Whistle familiarity",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Never handled",
+            "Tried once",
+            "Regular user"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "whistle-comfort",
+            "label": "Whistle familiarity",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Never handled",
+              "Tried once",
+              "Regular user"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-d0c07c86aa1",
+      "sourceVersion": 5,
+      "selectedSentence": "On the signup form add an optional single-choice field, “Whistle familiarity” (whistle-comfort).",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-11027c7bba1",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 49
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 49
+        }
+      ],
+      "originalSource": "ref-1af33199e73",
+      "sourceVersion": 3,
+      "selectedSentence": "The sash-cord rig inspection clears a combined class size of 49.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-122d04848f1",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "reed-launch",
+          "label": "Pond experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Shore only",
+            "Have launched"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "reed-launch",
+            "label": "Pond experience",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Shore only",
+              "Have launched"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-77310c2ae07",
+      "sourceVersion": 5,
+      "selectedSentence": "The new optional select for registration is “Pond experience” (reed-launch), offering Shore only before Have launched.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-14c946f7267",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 68137
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 68137
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "After netting off the returned microphone deposit, budget $681.37 in total for our birdsong workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-1835ce94113",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 106430
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 106430
+        }
+      ],
+      "originalSource": "ref-fe0679c71ed",
+      "sourceVersion": 2,
+      "selectedSentence": "The final session plan allows $1,064.30 in total expenses for teaching infrared portraits.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-1868e544061",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "whistle-type",
+          "label": "Preferred whistle",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Short whistle",
+            "Long whistle"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "whistle-type",
+            "label": "Preferred whistle",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Short whistle",
+              "Long whistle"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We need an optional selection called “Preferred whistle” on signup, field ID whistle-type.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-1b8b4d308dd",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 11
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 11
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Reserve 11 of our kombucha workshop places for people attending without a fee.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-1d6af668d83",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 77318
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 77318
+        }
+      ],
+      "originalSource": "ref-2f9ddc3ec88",
+      "sourceVersion": 4,
+      "selectedSentence": "Our approved full cost for lino printing has landed at $773.18.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-1dac33432dc",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 86320
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 86320
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the lantern workshop's cost plan, carry $863.20 in total now that cable freight is in.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2284318b759",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "pepper-mill",
+          "label": "Grinder style",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Hand mill",
+            "Mortar"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "pepper-mill",
+            "label": "Grinder style",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Hand mill",
+              "Mortar"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Put an optional dropdown named “Grinder style” onto workshop signup with ID pepper-mill; its choices are Hand mill, then Mortar.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-23a52e951e9",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "whistle-comfort",
+          "label": "Whistle familiarity",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Never handled",
+            "Tried once",
+            "Regular user"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "whistle-comfort",
+            "label": "Whistle familiarity",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Never handled",
+              "Tried once",
+              "Regular user"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add an optional dropdown labeled “Whistle familiarity” to workshop signup.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-25806e300bb",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 8
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 8
+        }
+      ],
+      "originalSource": "ref-3c7f4cbc794",
+      "sourceVersion": 3,
+      "selectedSentence": "Of the sketch workshop places aboard the ferry, 8 are to be free registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-27e8a1fdf62",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 70590
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 70590
+        }
+      ],
+      "originalSource": "ref-a2c2154ffe6",
+      "sourceVersion": 5,
+      "selectedSentence": "Revision two fixes the workshop's entire planned cost at $705.90.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-28f992b5e8a",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6000
+        }
+      ],
+      "originalSource": "ref-a192778768b",
+      "sourceVersion": 1,
+      "selectedSentence": "For mural stenciling the general workshop fee is now sixty dollars per paid seat.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2b57a0719ec",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spindle-practice",
+          "label": "Spindle experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First spin",
+            "Have spun cotton"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle-practice",
+            "label": "Spindle experience",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First spin",
+              "Have spun cotton"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-b0f50773545",
+      "sourceVersion": 5,
+      "selectedSentence": "The spinning tutor's new optional registration field is “Spindle experience” (spindle-practice).",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2c4dea614c1",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spindle-practice",
+          "label": "Spindle experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First spin",
+            "Have spun cotton"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle-practice",
+            "label": "Spindle experience",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First spin",
+              "Have spun cotton"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "On the signup form add the optional dropdown “Spindle experience”, ID spindle-practice, with First spin followed by Have spun cotton.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2caca912b49",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spindle-hand",
+          "label": "Hand used",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Left",
+            "Right",
+            "Either"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle-hand",
+            "label": "Hand used",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Left",
+              "Right",
+              "Either"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-1b65efd2aac",
+      "sourceVersion": 4,
+      "selectedSentence": "For cotton spinning add optional single-select “Hand used”, ID spindle-hand, to the workshop form.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2d7a23f4d1e",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 41
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 41
+        }
+      ],
+      "originalSource": "ref-1a9049b0f8c",
+      "sourceVersion": 5,
+      "selectedSentence": "Everyone counts toward the workshop headcount of 41 registered participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2f12d879480",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spindle-hand",
+          "label": "Hand used",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Left",
+            "Right",
+            "Either"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle-hand",
+            "label": "Hand used",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Left",
+              "Right",
+              "Either"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add an optional “Hand used” dropdown (spindle-hand) for signing up to spin cotton.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-2f6a703e1cc",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Waiting for the Lacquer"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Waiting for the Lacquer"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Change the workshop's enrollment title to “Waiting for the Lacquer” for our lacquer-drying session.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-33353bf6e13",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "wick-paper",
+          "label": "Paper choice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Blotter",
+            "Filter"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "wick-paper",
+            "label": "Paper choice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Blotter",
+              "Filter"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add the optional single-select “Paper choice” (wick-paper) to registration for the dye workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-35126688b56",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spindle-practice",
+          "label": "Spindle experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First spin",
+            "Have spun cotton"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle-practice",
+            "label": "Spindle experience",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First spin",
+              "Have spun cotton"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "On the signup form add the optional dropdown “Spindle experience”, ID spindle-practice, with First spin followed by Have spun cotton.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-37211b6888c",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 53
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 53
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We once debated a cap of 46 or 57 for rice paper; the final drying-rack vote fixed the workshop at 53 participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-386936860c6",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Waiting for the Lacquer"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Waiting for the Lacquer"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Change the workshop's enrollment title to “Waiting for the Lacquer” for our lacquer-drying session.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-38ec1870ef1",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 41
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 41
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Allow 41 people altogether to book the puppet voice workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-3b0c40a1fd9",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2615
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2615
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Quote USD 26.15 a head for paid places in the accordion tuning workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-3f9c77028be",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Sifting the Harvest"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Sifting the Harvest"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Use “Sifting the Harvest” as the new workshop title for seed sieving.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-3fa6cef1137",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 86320
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 86320
+        }
+      ],
+      "originalSource": "ref-b7c11f99718",
+      "sourceVersion": 4,
+      "selectedSentence": "Freight closes the planning account for the lantern workshop at $863.20 total expense.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-3fe7e708dc5",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2940
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2940
+        }
+      ],
+      "originalSource": "ref-68ef4385252",
+      "sourceVersion": 1,
+      "selectedSentence": "Use $29.40 per seat.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-405fc965aa8",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2485
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2485
+        }
+      ],
+      "originalSource": "ref-d55dbf5dd4d",
+      "sourceVersion": 1,
+      "selectedSentence": "We signed off on $24.85 as the regular paid registration price for citrus grafting.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4221bb3ba4d",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 14
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 14
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "The binders voted to hold 14 workshop places for free attendance.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-435d5b48d92",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 15
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 15
+        }
+      ],
+      "originalSource": "ref-e05d3f1c972",
+      "sourceVersion": 4,
+      "selectedSentence": "For our nesting-box workshop, reserve 15 of the seats for free attendance.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-44411fc18ac",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 92245
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 92245
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the entire workshop expense for leather punching to USD 922.45, including the matched dies.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-448a739a6f2",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 13
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 13
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Keep 13 workshop places at zero charge for visitors joining the sound walk.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-44dfce40069",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3275
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3275
+        }
+      ],
+      "originalSource": "ref-24f155daf3d",
+      "sourceVersion": 1,
+      "selectedSentence": "Once the old tubs are gone the regular signup fee for this workshop is $32.75.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-465569dfeda",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 15
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 15
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the no-charge share of the nesting-box class to 15 seats; the remaining people can still buy tickets.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-48a96f75b3c",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 51942
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 51942
+        }
+      ],
+      "originalSource": "ref-8fc57aa289a",
+      "sourceVersion": 4,
+      "selectedSentence": "The event cost to use for bokashi mixing, buckets included, is $519.42.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-48ab54a00c8",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "wick-paper",
+          "label": "Paper choice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Blotter",
+            "Filter"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "wick-paper",
+            "label": "Paper choice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Blotter",
+              "Filter"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add the optional single-select “Paper choice” (wick-paper) to registration for the dye workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-48cde67c907",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 58
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 58
+        }
+      ],
+      "originalSource": "ref-cab6a3647cf",
+      "sourceVersion": 2,
+      "selectedSentence": "The contour-room workshop is approved for 58 participants across all registration types.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4992aeec739",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 49
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 49
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Open the whole class to 49 people, paid and free combined.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4a9f3636704",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 52
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 52
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Make the workshop registration limit 52 total participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4c1a8dd6c7c",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 9
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 9
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Hold 9 of the mosaic-cutting places as free workshop registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4c98c8a6bbd",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 84500
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 84500
+        }
+      ],
+      "originalSource": "ref-580939ae1d4",
+      "sourceVersion": 1,
+      "selectedSentence": "The planned expenditure for the whole pastry-fold workshop is 845 dollars.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4dd09fe6c3b",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3800
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Reheeling covers the tools now, so set the standard workshop admission at 38 US dollars.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4e3d17231d0",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 8
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 8
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the ferry-sketch workshop, reserve 8 workshop seats for people joining free.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4e7dc28c2c8",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Behind the Paper Moon"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Behind the Paper Moon"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Show “Behind the Paper Moon” as the name of our cut-paper shadow workshop on signup.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4e9b203de1d",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "What Falls Through"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "What Falls Through"
+        }
+      ],
+      "originalSource": "ref-4674fabdd4b",
+      "sourceVersion": 1,
+      "selectedSentence": "Print the workshop name as “What Falls Through” in the registration header.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-4fc32e05607",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Towpath Impressions"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Towpath Impressions"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Let's put “Towpath Impressions” at the top of the canal workshop signup as its new name.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-50c1aa65cc2",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 53
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 53
+        }
+      ],
+      "originalSource": "ref-c6ecefbdf3e",
+      "sourceVersion": 3,
+      "selectedSentence": "Our adopted total headcount limit for the rice-paper class is 53.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-51b78a7e5bc",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 16
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 16
+        }
+      ],
+      "originalSource": "ref-2350a1008a5",
+      "sourceVersion": 5,
+      "selectedSentence": "The extra kombucha bottles let us make 16 of the existing workshop seats free.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-55434777ba5",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 12
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 12
+        }
+      ],
+      "originalSource": "ref-075c26e3b75",
+      "sourceVersion": 1,
+      "selectedSentence": "We have funding for 12 free registrations in the milk paint workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-584f70dc1a7",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 13
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 13
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Keep 13 workshop places at zero charge for visitors joining the sound walk.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-5d2ddc19959",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "wick-paper",
+          "label": "Paper choice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Blotter",
+            "Filter"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "wick-paper",
+            "label": "Paper choice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Blotter",
+              "Filter"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-fc4f3106ea9",
+      "sourceVersion": 5,
+      "selectedSentence": "For the dye workshop signup create “Paper choice”, an optional dropdown with ID wick-paper.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-5dcc23311be",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4800
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please make every new paid stool-weaving registration $48 even.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-624800c4a2b",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 106430
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 106430
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "We'll run infrared portraits with $1,064.30 as the workshop's overall planned expense.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-64679fbecbd",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 51942
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 51942
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Our entire bokashi-mixing workshop should now carry a planned cost of $519.42.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-64b3f7c5d1e",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "pepper-mill",
+          "label": "Grinder style",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Hand mill",
+            "Mortar"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "pepper-mill",
+            "label": "Grinder style",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Hand mill",
+              "Mortar"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-799a464db7f",
+      "sourceVersion": 5,
+      "selectedSentence": "Create optional workshop signup select “Grinder style” (pepper-mill).",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-673e5b23719",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 84500
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 84500
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For teaching pastry folds, enter 845 dollars as our total planned cost after allowing for breakage.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-6a5bec39349",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 68137
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 68137
+        }
+      ],
+      "originalSource": "ref-05acb282a70",
+      "sourceVersion": 5,
+      "selectedSentence": "Our final gross workshop cost after that adjustment is $681.37.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-734bb389253",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Reading the Roofline"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Reading the Roofline"
+        }
+      ],
+      "originalSource": "ref-99cf314390b",
+      "sourceVersion": 5,
+      "selectedSentence": "Our settled public workshop title is “Reading the Roofline”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-7561b16ff26",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "came-practice",
+          "label": "Glass practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First pane",
+            "Several panes"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "came-practice",
+            "label": "Glass practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First pane",
+              "Several panes"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Give registrants an optional dropdown named “Glass practice”, ID came-practice.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-781207538fb",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "whistle-comfort",
+          "label": "Whistle familiarity",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Never handled",
+            "Tried once",
+            "Regular user"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "whistle-comfort",
+            "label": "Whistle familiarity",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Never handled",
+              "Tried once",
+              "Regular user"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-99c5761fb87",
+      "sourceVersion": 5,
+      "selectedSentence": "On the signup form add an optional single-choice field, “Whistle familiarity” (whistle-comfort).",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-791d0b7c109",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 47
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 47
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Close pinhole-camera registration at 47 people including the free seats.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-7b9be7e919c",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 51942
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 51942
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Our entire bokashi-mixing workshop should now carry a planned cost of $519.42.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-7f62763aeb1",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 44
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 44
+        }
+      ],
+      "originalSource": "ref-d666a10950c",
+      "sourceVersion": 5,
+      "selectedSentence": "The combined headcount for all paid and free participants is now 44.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-8064ec42c69",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 58
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 58
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please stop enrollment for the glacial-mapping class at 58 registrants in total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-8068b01fd11",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Behind the Paper Moon"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Behind the Paper Moon"
+        }
+      ],
+      "originalSource": "ref-40ab1f23bf2",
+      "sourceVersion": 4,
+      "selectedSentence": "The shadow group's final registration title reads “Behind the Paper Moon”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-81b96b130c9",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3800
+        }
+      ],
+      "originalSource": "ref-1a271abf46d",
+      "sourceVersion": 1,
+      "selectedSentence": "New paid seats in our shoe-last class carry a charge of 38 US dollars apiece.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-85d98df0d44",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2940
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2940
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the regular workshop ticket to $29.40 for the remaining sales.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-868ea6a0dc1",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 70590
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 70590
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Replace the lantern workshop's total planned expense with $705.90.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-8ad26dc5315",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Sifting the Harvest"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Sifting the Harvest"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Use “Sifting the Harvest” as the new workshop title for seed sieving.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-8f3b0565c1e",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3275
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3275
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Charge $32.75 per paid workshop ticket from here on.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-95bd6b9308c",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 52
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 52
+        }
+      ],
+      "originalSource": "ref-9783709bbba",
+      "sourceVersion": 3,
+      "selectedSentence": "A layout check gives us room for 52 people in the walking-loom workshop altogether.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-96a968e8151",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2615
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2615
+        }
+      ],
+      "originalSource": "ref-6441a1b03c9",
+      "sourceVersion": 5,
+      "selectedSentence": "The enrollment charge for accordion tuning is confirmed at USD 26.15 per paid attendee.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-9769fb8a1a4",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3275
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3275
+        }
+      ],
+      "originalSource": "ref-aff1d716655",
+      "sourceVersion": 3,
+      "selectedSentence": "Once the old tubs are gone the regular signup fee for this workshop is $32.75.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-99c8661065f",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Reading the Roofline"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Reading the Roofline"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "The workshop should now be called “Reading the Roofline”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-9d5d17d10f1",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 44
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 44
+        }
+      ],
+      "originalSource": "ref-5460bc98064",
+      "sourceVersion": 3,
+      "selectedSentence": "The combined headcount for all paid and free participants is now 44.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-9d84cd1375c",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4160
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4160
+        }
+      ],
+      "originalSource": "ref-03a1749e203",
+      "sourceVersion": 2,
+      "selectedSentence": "Our pond sampling workshop will quote $41.60 for a paid reservation once booking resumes.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-9da79d20d4f",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 53
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 53
+        }
+      ],
+      "originalSource": "ref-0dc292c3bdc",
+      "sourceVersion": 1,
+      "selectedSentence": "Our adopted total headcount limit for the rice-paper class is 53.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-9dc82f88e4d",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 16
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 16
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Another club donated bottles, so give 16 workshop places in total to people who won't pay.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-a1cbe944574",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 9
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 9
+        }
+      ],
+      "originalSource": "ref-f42b3d64773",
+      "sourceVersion": 2,
+      "selectedSentence": "There will be 9 places reserved for no-fee mosaic workshop participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-a86efe4b5ad",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 92245
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 92245
+        }
+      ],
+      "originalSource": "ref-a06c855c8fc",
+      "sourceVersion": 5,
+      "selectedSentence": "All our leather-punching cost lines have been reconciled to USD 922.45 in total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-aba94f71c3f",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4800
+        }
+      ],
+      "originalSource": "ref-4bba63770f8",
+      "sourceVersion": 4,
+      "selectedSentence": "Prospective paying participants in rush-seat weaving should now see $48 even when they enroll.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-ac5f86d1ce1",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4160
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4160
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "When the pond group next opens registration, use $41.60 for each paying participant.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-acc426500a7",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "What Falls Through"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "What Falls Through"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Retitle the seed-sieving workshop “What Falls Through”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-afafe368751",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Behind the Paper Moon"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Behind the Paper Moon"
+        }
+      ],
+      "originalSource": "ref-cfefbc7ec6f",
+      "sourceVersion": 2,
+      "selectedSentence": "The shadow group's final registration title reads “Behind the Paper Moon”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-b0a7d9b615b",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 14
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 14
+        }
+      ],
+      "originalSource": "ref-69084d54e51",
+      "sourceVersion": 3,
+      "selectedSentence": "We decided that 14 of the book-cloth registrations will have no ticket charge.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-b4b4752ae6f",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 58
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 58
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Please stop enrollment for the glacial-mapping class at 58 registrants in total.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-b5957bad814",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 15
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 15
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the no-charge share of the nesting-box class to 15 seats; the remaining people can still buy tickets.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-b7a9ed4ced0",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 49
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 49
+        }
+      ],
+      "originalSource": "ref-9620ec42e0e",
+      "sourceVersion": 3,
+      "selectedSentence": "The sash-cord rig inspection clears a combined class size of 49.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-ba7285a85e4",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "spindle-hand",
+          "label": "Hand used",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Left",
+            "Right",
+            "Either"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle-hand",
+            "label": "Hand used",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Left",
+              "Right",
+              "Either"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Add an optional “Hand used” dropdown (spindle-hand) for signing up to spin cotton.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-baf029fe44c",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 16
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 16
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Another club donated bottles, so give 16 workshop places in total to people who won't pay.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c07fd94f179",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 36
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 36
+        }
+      ],
+      "originalSource": "ref-0e127d991a7",
+      "sourceVersion": 3,
+      "selectedSentence": "The station lead signed for 36 workshop participants in all after the washroom count.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c0d451515fa",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 84500
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 84500
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For teaching pastry folds, enter 845 dollars as our total planned cost after allowing for breakage.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c1eab79603c",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "whistle-type",
+          "label": "Preferred whistle",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Short whistle",
+            "Long whistle"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "whistle-type",
+            "label": "Preferred whistle",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Short whistle",
+              "Long whistle"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-b5a9b2db7f5",
+      "sourceVersion": 3,
+      "selectedSentence": "Add the optional dropdown “Preferred whistle” (whistle-type) to registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c35f7bf1829",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Reading the Roofline"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Reading the Roofline"
+        }
+      ],
+      "originalSource": "ref-b2cc24630fe",
+      "sourceVersion": 4,
+      "selectedSentence": "Our settled public workshop title is “Reading the Roofline”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c510bcfb213",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 12
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 12
+        }
+      ],
+      "originalSource": "ref-a2a82e806d2",
+      "sourceVersion": 3,
+      "selectedSentence": "We have funding for 12 free registrations in the milk paint workshop.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c676ea000e6",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 14
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 14
+        }
+      ],
+      "originalSource": "ref-924e130ceea",
+      "sourceVersion": 4,
+      "selectedSentence": "We decided that 14 of the book-cloth registrations will have no ticket charge.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c6bd7c06815",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4160
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4160
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "When the pond group next opens registration, use $41.60 for each paying participant.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-c7aef13542f",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 92245
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 92245
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the entire workshop expense for leather punching to USD 922.45, including the matched dies.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-cee6a6738e9",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4800
+        }
+      ],
+      "originalSource": "ref-bd30a14015f",
+      "sourceVersion": 5,
+      "selectedSentence": "Prospective paying participants in rush-seat weaving should now see $48 even when they enroll.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-d03d6826740",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 44
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 44
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Cap the whole workshop at 44 people.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-d2262ce0533",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2485
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2485
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Change the full-price grafting workshop ticket to $24.85 so we can keep a few knives in reserve.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-d2fdcbcc970",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "pepper-mill",
+          "label": "Grinder style",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Hand mill",
+            "Mortar"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "pepper-mill",
+            "label": "Grinder style",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Hand mill",
+              "Mortar"
+            ]
+          }
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Put an optional dropdown named “Grinder style” onto workshop signup with ID pepper-mill; its choices are Hand mill, then Mortar.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-d7bd193755b",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "came-practice",
+          "label": "Glass practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First pane",
+            "Several panes"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "came-practice",
+            "label": "Glass practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First pane",
+              "Several panes"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-0cd3da8c823",
+      "sourceVersion": 3,
+      "selectedSentence": "Add optional select “Glass practice” to our workshop form under came-practice.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-d8429679269",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "whistle-type",
+          "label": "Preferred whistle",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Short whistle",
+            "Long whistle"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "whistle-type",
+            "label": "Preferred whistle",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Short whistle",
+              "Long whistle"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-f89d082394b",
+      "sourceVersion": 3,
+      "selectedSentence": "Add the optional dropdown “Preferred whistle” (whistle-type) to registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "wrong operation"
+    },
+    {
+      "id": "note-dc1e28d48ef",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 77318
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 77318
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set the total expense we should plan for the lino class to $773.18, including the new brayers.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-dd8988bbb11",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "What Falls Through"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "What Falls Through"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Retitle the seed-sieving workshop “What Falls Through”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-de38e5e0927",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 68137
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 68137
+        }
+      ],
+      "originalSource": "ref-cd5f06dec7d",
+      "sourceVersion": 3,
+      "selectedSentence": "Our final gross workshop cost after that adjustment is $681.37.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-ded8e641744",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 36
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 36
+        }
+      ],
+      "originalSource": "ref-6189dc79cc4",
+      "sourceVersion": 2,
+      "selectedSentence": "The station lead signed for 36 workshop participants in all after the washroom count.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-df7d0abbefb",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Letters Along the Cut"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Letters Along the Cut"
+        }
+      ],
+      "originalSource": "ref-d89d4e0b8eb",
+      "sourceVersion": 4,
+      "selectedSentence": "The team's agreed workshop name for enrollment is “Letters Along the Cut”.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-e555bc1aa2f",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 11
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 11
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Reserve 11 of our kombucha workshop places for people attending without a fee.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-e5642be05ef",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6000
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Make a normal paid place in the mural stencil workshop sixty dollars.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-e618c4b6ead",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 13
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 13
+        }
+      ],
+      "originalSource": "ref-6c3901df6b2",
+      "sourceVersion": 3,
+      "selectedSentence": "The listening group settled on 13 free workshop registrations.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-e8cfa610da3",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "On the Glass Shelf"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "On the Glass Shelf"
+        }
+      ],
+      "originalSource": "ref-0810befb9fa",
+      "sourceVersion": 2,
+      "selectedSentence": "“On the Glass Shelf” is the approved title for the jar workshop's registration listing.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-e8eea89903b",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 36
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 36
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Limit all mushroom-rinsing registrations together to 36 people, on the wash lead's signoff.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-e95711f6008",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 52
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 52
+        }
+      ],
+      "originalSource": "ref-c22d87afab8",
+      "sourceVersion": 5,
+      "selectedSentence": "A layout check gives us room for 52 people in the walking-loom workshop altogether.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-f17b6a6b673",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2940
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2940
+        }
+      ],
+      "originalSource": "ref-5e6009dc8c0",
+      "sourceVersion": 4,
+      "selectedSentence": "Use $29.40 per seat.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-f1b5a2cdab2",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2485
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2485
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Change the full-price grafting workshop ticket to $24.85 so we can keep a few knives in reserve.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-f2ce431e6d3",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3800
+        }
+      ],
+      "originalSource": "ref-457d36cd1d5",
+      "sourceVersion": 1,
+      "selectedSentence": "New paid seats in our shoe-last class carry a charge of 38 US dollars apiece.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-f5de1206d36",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2615
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2615
+        }
+      ],
+      "originalSource": "ref-ae91410e33a",
+      "sourceVersion": 5,
+      "selectedSentence": "The enrollment charge for accordion tuning is confirmed at USD 26.15 per paid attendee.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-f6eaaaa49a8",
+      "family": "price",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6000
+        }
+      ],
+      "originalSource": "ref-a423be5670d",
+      "sourceVersion": 5,
+      "selectedSentence": "For mural stenciling the general workshop fee is now sixty dollars per paid seat.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-f85fcfdcc77",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 12
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 12
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Set aside 12 free seats in our milk paint workshop now that the chalk was donated.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fbcb4bf7f9f",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 86320
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 86320
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the lantern workshop's cost plan, carry $863.20 in total now that cable freight is in.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fbf91f0810b",
+      "family": "field",
+      "expectedOperation": {
+        "op": "addField",
+        "field": {
+          "id": "came-practice",
+          "label": "Glass practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First pane",
+            "Several panes"
+          ]
+        }
+      },
+      "actualOperations": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "came-practice",
+            "label": "Glass practice",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "First pane",
+              "Several panes"
+            ]
+          }
+        }
+      ],
+      "originalSource": "ref-e512ef14ba3",
+      "sourceVersion": 1,
+      "selectedSentence": "Add optional select “Glass practice” to our workshop form under came-practice.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fc8ad48604f",
+      "family": "free",
+      "expectedOperation": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 8
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "freePlaces",
+          "value": 8
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "For the ferry-sketch workshop, reserve 8 workshop seats for people joining free.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fca8446ea85",
+      "family": "capacity",
+      "expectedOperation": {
+        "op": "set",
+        "target": "capacity",
+        "value": 47
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "capacity",
+          "value": 47
+        }
+      ],
+      "originalSource": "ref-d57a04bfd03",
+      "sourceVersion": 3,
+      "selectedSentence": "The approved combined registration ceiling for pinhole cameras is 47 participants.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fe661e35f62",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Waiting for the Lacquer"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Waiting for the Lacquer"
+        }
+      ],
+      "originalSource": "ref-3620481b7b3",
+      "sourceVersion": 4,
+      "selectedSentence": "The class registration should show “Waiting for the Lacquer” as its official workshop title from now on.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fe80f505332",
+      "family": "expense",
+      "expectedOperation": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 70590
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "expenseCents",
+          "value": 70590
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Replace the lantern workshop's total planned expense with $705.90.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    },
+    {
+      "id": "note-fedb8c6b871",
+      "family": "title",
+      "expectedOperation": {
+        "op": "set",
+        "target": "title",
+        "value": "Letters Along the Cut"
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Letters Along the Cut"
+        }
+      ],
+      "originalSource": "request",
+      "sourceVersion": 1,
+      "selectedSentence": "Call the canal rubbing workshop “Letters Along the Cut” wherever participants see its name in registration.",
+      "typedPending": true,
+      "wholeSentenceAndVersion": true,
+      "acceptedStateAndEarlierRecordsPreserved": true,
+      "status": 200,
+      "reason": null,
+      "automaticGrade": "no proposal"
+    }
+  ]
+}

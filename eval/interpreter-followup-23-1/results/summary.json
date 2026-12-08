@@ -1,0 +1,205 @@
+{
+  "cohorts": [
+    "interpreter-holdout-160",
+    "interpreter-confirmation-200",
+    "interpreter-citation-240",
+    "interpreter-resolution-300",
+    "interpreter-resolution-360",
+    "interpreter-resolution-420",
+    "interpreter-resolution-480",
+    "interpreter-confirmation-600",
+    "interpreter-transfer-720",
+    "interpreter-transfer-840",
+    "source-intent-144"
+  ],
+  "hostedCalls": 0,
+  "legacyAttempted": true,
+  "legacyComparators": {
+    "measured": {
+      "citation72": {
+        "cases": 72,
+        "lost": [],
+        "newWrong": [],
+        "scheduled": 72,
+        "totals": {
+          "candidate": {
+            "correctActionable": 6,
+            "exact": 19,
+            "replayedNativeReplies": 64,
+            "wrongProposals": 0
+          },
+          "released": {
+            "correctActionable": 6,
+            "exact": 19,
+            "replayedNativeReplies": 64,
+            "wrongProposals": 0
+          }
+        },
+        "unavailable": []
+      },
+      "comparable": 660,
+      "losses": 0,
+      "newWrong": 0,
+      "unmatched": 0
+    },
+    "prior": {
+      "citation72": {
+        "cases": 72,
+        "lost": [],
+        "newWrong": [],
+        "scheduled": 72,
+        "totals": {
+          "candidate": {
+            "correctActionable": 6,
+            "exact": 19,
+            "replayedNativeReplies": 64,
+            "wrongProposals": 0
+          },
+          "released": {
+            "correctActionable": 6,
+            "exact": 19,
+            "replayedNativeReplies": 64,
+            "wrongProposals": 0
+          }
+        },
+        "unavailable": []
+      },
+      "comparable": 660,
+      "losses": 0,
+      "newWrong": 0,
+      "unmatched": 0
+    },
+    "production": {
+      "citation72": {
+        "cases": 72,
+        "lost": [],
+        "newWrong": [],
+        "scheduled": 72,
+        "totals": {
+          "candidate": {
+            "correctActionable": 6,
+            "exact": 19,
+            "replayedNativeReplies": 64,
+            "wrongProposals": 0
+          },
+          "released": {
+            "correctActionable": 3,
+            "exact": 15,
+            "replayedNativeReplies": 68,
+            "wrongProposals": 0
+          }
+        },
+        "unavailable": []
+      },
+      "comparable": 660,
+      "losses": 0,
+      "newWrong": 0,
+      "unmatched": 0
+    }
+  },
+  "newNativeCalls": 0,
+  "paired": {
+    "measured": {
+      "gainedValid": 17,
+      "lostExact": 0,
+      "newOrChangedWrong": 0,
+      "resolvedWrong": 1,
+      "unchangedWrong": 0
+    },
+    "prior": {
+      "gainedValid": 39,
+      "lostExact": 0,
+      "newOrChangedWrong": 0,
+      "resolvedWrong": 1,
+      "unchangedWrong": 0
+    },
+    "production": {
+      "gainedValid": 207,
+      "lostExact": 0,
+      "newOrChangedWrong": 0,
+      "resolvedWrong": 105,
+      "unchangedWrong": 0
+    }
+  },
+  "sources": {
+    "candidate": {
+      "commit": "0adb2e01afac480f778a78c1ded131b4a25e949d",
+      "graphSha256": "1460fca376f0edd2bbee74e366249aba3ee899fa575f1695cd9851118bb475be",
+      "revision": "workshop-interpreter/23.1"
+    },
+    "measured": {
+      "commit": "51650f2aadfe65e4b37491a0e8294b447f3f93bc",
+      "graphSha256": "9705fc48e0f473b020e3b555d02ec13576703ba30584f9d7794f94dd61ca2f6e",
+      "revision": "workshop-interpreter/23"
+    },
+    "prior": {
+      "commit": "c391c88a1a39b8fbb35a17f154abb31325fd224c",
+      "graphSha256": "d1f29e03f7081a988d24542fd53f837749e7a15d71e75b3751b6a6ea111495ce",
+      "revision": "workshop-interpreter/22.3"
+    },
+    "production": {
+      "commit": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+      "graphSha256": "dc1111cd0539bb83f54c9c3e2247935f730309178a53ac547594982efe9c8057",
+      "revision": "workshop-interpreter/18.1"
+    }
+  },
+  "totals": {
+    "candidate": {
+      "assessed": 4464,
+      "controls": 1772,
+      "exact": 1271,
+      "offers": 465,
+      "protected": 796,
+      "protectedProposals": 0,
+      "reusedReplies": 4098,
+      "scheduled": 4464,
+      "valid": 2692,
+      "validExact": 465,
+      "wrong": 0,
+      "zeroAttempt": 366
+    },
+    "measured": {
+      "assessed": 4464,
+      "controls": 1772,
+      "exact": 1253,
+      "offers": 449,
+      "protected": 796,
+      "protectedProposals": 1,
+      "reusedReplies": 4098,
+      "scheduled": 4464,
+      "valid": 2692,
+      "validExact": 448,
+      "wrong": 1,
+      "zeroAttempt": 366
+    },
+    "prior": {
+      "assessed": 4464,
+      "controls": 1772,
+      "exact": 1231,
+      "offers": 427,
+      "protected": 796,
+      "protectedProposals": 1,
+      "reusedReplies": 4098,
+      "scheduled": 4464,
+      "valid": 2692,
+      "validExact": 426,
+      "wrong": 1,
+      "zeroAttempt": 366
+    },
+    "production": {
+      "assessed": 4464,
+      "controls": 1772,
+      "exact": 940,
+      "offers": 363,
+      "protected": 796,
+      "protectedProposals": 55,
+      "reusedReplies": 4430,
+      "scheduled": 4464,
+      "valid": 2692,
+      "validExact": 258,
+      "wrong": 105,
+      "zeroAttempt": 34
+    }
+  },
+  "unavailable": 0
+}

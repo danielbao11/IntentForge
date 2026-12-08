@@ -1,5 +1,11 @@
 # Engineering log
 
+## Conditional capacity and contributor-sourced edits
+
+The 144-request comparison showed a 52-person capacity draft even though its second operator was unconfirmed. In the next research revision, an unresolved staffing dependency leads to a clarification. A source can supply a value only for the workshop setting the contributor requested. A standalone attendee price or another workshop’s budget cannot establish a standing change here. Separately, the review thread was showing a price-recovery action for a free-seat count. A phone and desktop browser regression now exercise the corrected recovery actions.
+
+On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Original failure](../eval/source-intent-144/supplemental/MISS-ANALYSIS.md) · [Confirmation](../eval/source-intent-240/RESULTS.md) · [Screenshots](visual-qa/source-review/README.md)
+
 ## Retrospective repair after the 840-request comparison
 
 After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 price and the exact `handle` dropdown key. It also stopped four edits to the wrong workshop setting. On the same 840 requests, exact supported drafts rose from 36 to 38 of 504 and wrong drafts fell from five to zero. Another 466 valid edits lacked an exact proposal. These cases informed the repair. Its performance on new requests has not been measured. The default automatic interpreter in this research checkout remains 22.2, and the public Worker runs 18.1. [Reproduce the correction](../eval/interpreter-remediation-22-3/README.md) · [Reopened price records](../eval/price-chooser-840-followup/README.md)

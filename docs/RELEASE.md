@@ -1,8 +1,12 @@
 # Release checklist
 
+## Final workshop-language comparison
+
+On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Casewise results](../eval/source-intent-240/RESULTS.md) · [Offline reproduction](../eval/source-intent-240/REPRODUCTION.md)
+
 ## Source-grounded workshop requests
 
-On 96 supported edits among 144 new synthetic requests, the released interpreter produced 7 exact cited drafts, the previous research interpreter produced 7, and revision 23 produced 7. Revision 23 produced 1 wrong drafts across 144 requests and proposed changes on 1 of 48 protected controls. The fresh local model comparison missed the promotion thresholds. The public workshop continues to run v1.1.4 with interpreter 18.1. [Measured results](../eval/source-intent-144/RESULTS.md) · [Replay all three versions](../eval/source-intent-144/REPRODUCTION.md)
+On 96 supported edits among 144 new synthetic requests, the released interpreter produced 7 exact cited drafts, the previous research interpreter produced 7, and revision 23 produced 7. Revision 23 produced one incorrect draft across 144 requests and proposed changes on 1 of 48 protected controls. The fresh local model comparison missed the promotion thresholds. The public workshop continues to run v1.1.4 with interpreter 18.1. [Measured results](../eval/source-intent-144/RESULTS.md) · [Replay all three versions](../eval/source-intent-144/REPRODUCTION.md)
 
 ## Retrospective repair after the 840-request comparison
 
