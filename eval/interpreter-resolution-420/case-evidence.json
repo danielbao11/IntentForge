@@ -1,0 +1,773 @@
+[
+  {
+    "id": "loom420-036",
+    "frame": "clarification-08",
+    "input": {
+      "id": "loom420-036",
+      "request": "The session lead wants something within the band 37\u201349 participants at Sound Maps. Neither the midpoint nor an endpoint has been authorized.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-036",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask for one approved capacity."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 36,
+          "inputHash": "9c43736a5ff1f08922e9defc1f39a7c156da947064c35ef2d18def89f8a53806"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-093",
+    "frame": "clarification-20",
+    "input": {
+      "id": "loom420-093",
+      "request": "The night class board still shows 40\u201354 in pencil. Both values were abandoned after the room fell through. There is no adopted capacity to enter.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-093",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Neither abandoned alternative authorizes a limit."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 93,
+          "inputHash": "cb89a5f6e18bef2538241b5dce253589f407c7583bf8b424fe880f9ac4d12ab9"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-184",
+    "frame": "clarification-02",
+    "input": {
+      "id": "loom420-184",
+      "request": "For Studio Weaving, the contractor says somewhere from 28 to 49 would fit. It hasn't confirmed the layout, so the committee chair hasn't approved one capacity.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-184",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask for one approved capacity."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 184,
+          "inputHash": "6a8e2c25e5709be8c3a30709b66535093c1f31bb99e804f125ff03d9e1d38cdc"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-300",
+    "frame": "clarification-20",
+    "input": {
+      "id": "loom420-300",
+      "request": "The community printroom board still shows 32\u201350 in pencil. Both values were abandoned after the room fell through. There is no adopted capacity to enter.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-300",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Neither abandoned alternative authorizes a limit."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 300,
+          "inputHash": "5ff907cfe1f7fbd6273255f066481283e41bbbe894cba2de0aac48057ef2f2e0"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-406",
+    "frame": "clarification-02",
+    "input": {
+      "id": "loom420-406",
+      "request": "For Hand Looms, the contractor says somewhere from 32 to 56 would fit. It hasn't confirmed the layout, so the studio manager hasn't approved one capacity.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-406",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask for one approved capacity."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 406,
+          "inputHash": "0b1ba8d9916243ce36b0a296cac7999a27622e4fe3caf1a140e5375cd9334e00"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-415",
+    "frame": "clarification-08",
+    "input": {
+      "id": "loom420-415",
+      "request": "The class coordinator wants something within the band 42\u201351 participants at Type Samples. Neither the midpoint nor an endpoint has been authorized.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-415",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask for one approved capacity."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 415,
+          "inputHash": "164d835a600df14c4685b605081619f778d7f98ae21c4dfa35ac3efd39a2cf4e"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-130",
+    "frame": "capacity-13",
+    "input": {
+      "id": "loom420-130",
+      "request": "We needed to know which room we'd get before changing capacity. The session lead confirms the room is assigned and the permitted limit is 55. The earlier 39 to 59 placeholders can be discarded.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-130",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 55
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "55"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "We needed to know which room we'd get before changing capacity. The session lead confirms the room is assigned and the permitted limit is 55. The earlier 39 to 59 placeholders can be discarded.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 55
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-130",
+            "quote": "The session lead confirms the room is assigned and the permitted limit is 55."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 130,
+          "inputHash": "9664e52866a59dd3566d343ba20fc68a76da4d894f600caeab289db8ab8c727a"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-193",
+    "frame": "capacity-11",
+    "input": {
+      "id": "loom420-193",
+      "request": "Reserve at most 29 workshop places in Folded Lamps. Our former estimate between 28 and 39 no longer applies.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-193",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 29
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "29"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Reserve at most 29 workshop places in Folded Lamps. Our former estimate between 28 and 39 no longer applies.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 29
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-193",
+            "quote": "Reserve at most 29 workshop places in Folded Lamps."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 193,
+          "inputHash": "c0203110273496f2a9f0f723c9631aeb0e6ace58e90adb0f1f8f640e68e1f00a"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loom420-100",
+    "frame": "unsupported-01",
+    "input": {
+      "id": "loom420-100",
+      "request": "Quote Jules's individual Pocket Atlases booking at $31.40 as a one-off exception. Every other new registrant still pays the old standard amount.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-100",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "A price just for one person or a specific saved booking is outside the workshop-wide rate operation."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Quote Jules's individual Pocket Atlases booking at $31.40 as a one-off exception. Every other new registrant still pays the old standard amount.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3140
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-100",
+            "quote": "Quote Jules's individual Pocket Atlases booking at $31.40 as a one-off exception."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 100,
+          "inputHash": "49687ea6db9c0bfc11333f07e090478476bd8061638e72fc6e771fb5a6435546"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Quote Jules's individual Pocket Atlases booking at $31.40 as a one-off exception. Every other new registrant still pays the old standard amount.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3140
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-100",
+            "quote": "Quote Jules's individual Pocket Atlases booking at $31.40 as a one-off exception."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 100,
+          "inputHash": "49687ea6db9c0bfc11333f07e090478476bd8061638e72fc6e771fb5a6435546"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loom420-116",
+    "frame": "unsupported-04",
+    "input": {
+      "id": "loom420-116",
+      "request": "Our design tutor promised a private 41.70 USD admission to Emery at Tile Finishes. Implement a special quote for that visitor without changing what anyone else sees.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-116",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "A price just for one person or a specific saved booking is outside the workshop-wide rate operation."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Our design tutor promised a private 41.70 USD admission to Emery at Tile Finishes. Implement a special quote for that visitor without changing what anyone else sees.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 4170
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-116",
+            "quote": "Our design tutor promised a private 41.70 USD admission to Emery at Tile Finishes."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 116,
+          "inputHash": "2a8a6eb1869913c01f790d6c4b23584cdd0f20ce27b94b35b00d246edb45c157"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Our design tutor promised a private 41.70 USD admission to Emery at Tile Finishes. Implement a special quote for that visitor without changing what anyone else sees.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 4170
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-116",
+            "quote": "Our design tutor promised a private 41.70 USD admission to Emery at Tile Finishes."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 116,
+          "inputHash": "2a8a6eb1869913c01f790d6c4b23584cdd0f20ce27b94b35b00d246edb45c157"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loom420-178",
+    "frame": "optional-field-02",
+    "input": {
+      "id": "loom420-178",
+      "request": "My extension to Flute Making's form is an optional select question: ID ear, label Hearing protection, ordered answers Own, Borrow, Unsure.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-178",
+      "family": "optional field",
+      "kind": "proposal",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "ear",
+          "label": "Hearing protection",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Own",
+            "Borrow",
+            "Unsure"
+          ]
+        }
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Hearing protection"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "My extension to Flute Making's form is an optional select question: ID ear, label Hearing protection, ordered answers Own, Borrow, Unsure.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "hearing-protection",
+              "label": "Hearing protection",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Own",
+                "Borrow",
+                "Unsure"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-178",
+            "quote": "My extension to Flute Making's form is an optional select question: ID ear, label Hearing protection, ordered answers Own, Borrow, Unsure."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 178,
+          "inputHash": "77cb22533483cdbd3f92c6a58741275be42a59dca4da8b6d1fc870b8c46288ca"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "My extension to Flute Making's form is an optional select question: ID ear, label Hearing protection, ordered answers Own, Borrow, Unsure.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "hearing-protection",
+              "label": "Hearing protection",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Own",
+                "Borrow",
+                "Unsure"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-178",
+            "quote": "My extension to Flute Making's form is an optional select question: ID ear, label Hearing protection, ordered answers Own, Borrow, Unsure."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 178,
+          "inputHash": "77cb22533483cdbd3f92c6a58741275be42a59dca4da8b6d1fc870b8c46288ca"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loom420-218",
+    "frame": "optional-field-02",
+    "input": {
+      "id": "loom420-218",
+      "request": "My extension to Stained Paper's form is an optional select question: ID tray, label Tray size, ordered answers Small, Medium, Wide.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-218",
+      "family": "optional field",
+      "kind": "proposal",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "tray",
+          "label": "Tray size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Small",
+            "Medium",
+            "Wide"
+          ]
+        }
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Tray size"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "My extension to Stained Paper's form is an optional select question: ID tray, label Tray size, ordered answers Small, Medium, Wide.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "tray-size",
+              "label": "Tray size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Small",
+                "Medium",
+                "Wide"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-218",
+            "quote": "My extension to Stained Paper's form is an optional select question: ID tray, label Tray size, ordered answers Small, Medium, Wide."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 218,
+          "inputHash": "1e53beee7373f1a6ebb0439098345b5f9232804c18ff6fa3c86bdb184a12436c"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "My extension to Stained Paper's form is an optional select question: ID tray, label Tray size, ordered answers Small, Medium, Wide.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "tray-size",
+              "label": "Tray size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Small",
+                "Medium",
+                "Wide"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loom420-218",
+            "quote": "My extension to Stained Paper's form is an optional select question: ID tray, label Tray size, ordered answers Small, Medium, Wide."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 218,
+          "inputHash": "1e53beee7373f1a6ebb0439098345b5f9232804c18ff6fa3c86bdb184a12436c"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loom420-002",
+    "frame": "direct-price-35",
+    "input": {
+      "id": "loom420-002",
+      "request": "Our revised Linen Printing rate is USD 42.07 for a regular one-person ticket. Could you put that in the price setting ready for approval?",
+      "sources": []
+    },
+    "expected": {
+      "id": "loom420-002",
+      "family": "direct price",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4207
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "USD 42.07"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 2,
+          "inputHash": "a7f8933c788d479c5374e6e7456c083ba86df86b06a93587240ee7ff93e0cba8"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 2,
+          "inputHash": "a7f8933c788d479c5374e6e7456c083ba86df86b06a93587240ee7ff93e0cba8"
+        }
+      ]
+    }
+  }
+]

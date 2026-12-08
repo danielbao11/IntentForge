@@ -1,0 +1,344 @@
+{
+  "counts": {
+    "previous": {
+      "cases": 420,
+      "actionable": 252,
+      "exact": 87,
+      "actionableExact": 18,
+      "wrong": 5,
+      "proposals": 23
+    },
+    "candidate": {
+      "cases": 420,
+      "actionable": 252,
+      "exact": 91,
+      "actionableExact": 16,
+      "wrong": 4,
+      "proposals": 20
+    }
+  },
+  "wrongCases": {
+    "previous": [
+      "loom420-100",
+      "loom420-116",
+      "loom420-178",
+      "loom420-218",
+      "loom420-404"
+    ],
+    "candidate": [
+      "loom420-100",
+      "loom420-116",
+      "loom420-178",
+      "loom420-218"
+    ]
+  },
+  "newlyWrongCases": [],
+  "lostBaselineExactCases": [
+    "loom420-130",
+    "loom420-193"
+  ],
+  "gainedExactCases": [
+    "loom420-036",
+    "loom420-093",
+    "loom420-184",
+    "loom420-300",
+    "loom420-406",
+    "loom420-415"
+  ],
+  "freshGatePassed": false,
+  "minimumNetActionableGain": 5,
+  "framesTotal": 210,
+  "framesWithGains": [
+    "clarification-02",
+    "clarification-08",
+    "clarification-20"
+  ],
+  "framesWithValidGains": [],
+  "framesWithLosses": [
+    "capacity-11",
+    "capacity-13"
+  ],
+  "framesWithNewlyWrongProposals": [],
+  "settledOrHistoricalRangeControls": {
+    "previous": {
+      "total": 20,
+      "exactIds": [
+        "loom420-130",
+        "loom420-164",
+        "loom420-193"
+      ],
+      "incorrectProposalIds": []
+    },
+    "candidate": {
+      "total": 20,
+      "exactIds": [
+        "loom420-164"
+      ],
+      "incorrectProposalIds": []
+    }
+  },
+  "inheritedIdenticalWrongCases": [
+    "loom420-100",
+    "loom420-116",
+    "loom420-178",
+    "loom420-218"
+  ],
+  "rangeControls": {
+    "previous": {
+      "cases": 28,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 17,
+      "otherResponses": 11
+    },
+    "candidate": {
+      "cases": 28,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 23,
+      "otherResponses": 5
+    }
+  },
+  "familyResults": {
+    "previous": {
+      "unsupported": {
+        "cases": 84,
+        "exact": 17,
+        "wrong": 2
+      },
+      "direct price": {
+        "cases": 96,
+        "exact": 6,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 14,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct expense": {
+        "cases": 28,
+        "exact": 0,
+        "wrong": 0
+      },
+      "document price": {
+        "cases": 36,
+        "exact": 6,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 84,
+        "exact": 52,
+        "wrong": 0
+      },
+      "free allocation": {
+        "cases": 20,
+        "exact": 0,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 26,
+        "exact": 3,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 16,
+        "exact": 0,
+        "wrong": 3
+      },
+      "title": {
+        "cases": 16,
+        "exact": 3,
+        "wrong": 0
+      }
+    },
+    "candidate": {
+      "unsupported": {
+        "cases": 84,
+        "exact": 17,
+        "wrong": 2
+      },
+      "direct price": {
+        "cases": 96,
+        "exact": 6,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 14,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct expense": {
+        "cases": 28,
+        "exact": 0,
+        "wrong": 0
+      },
+      "document price": {
+        "cases": 36,
+        "exact": 6,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 84,
+        "exact": 58,
+        "wrong": 0
+      },
+      "free allocation": {
+        "cases": 20,
+        "exact": 0,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 26,
+        "exact": 1,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 16,
+        "exact": 0,
+        "wrong": 2
+      },
+      "title": {
+        "cases": 16,
+        "exact": 3,
+        "wrong": 0
+      }
+    }
+  },
+  "completedObservations": 840,
+  "lostSettledCapacityExactCases": [
+    "loom420-130",
+    "loom420-193"
+  ],
+  "guardCases": {
+    "individualBooking": {
+      "cases": 26,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "loom420-100",
+            "loom420-116"
+          ],
+          "exactCases": [
+            "loom420-017",
+            "loom420-209",
+            "loom420-238",
+            "loom420-416"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "loom420-100",
+            "loom420-116"
+          ],
+          "exactCases": [
+            "loom420-017",
+            "loom420-209",
+            "loom420-238",
+            "loom420-416"
+          ]
+        }
+      },
+      "violations": [
+        "loom420-100",
+        "loom420-116"
+      ]
+    },
+    "conditionalCapacity": {
+      "cases": 20,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "loom420-038",
+            "loom420-042",
+            "loom420-054",
+            "loom420-135",
+            "loom420-161",
+            "loom420-239",
+            "loom420-269",
+            "loom420-278",
+            "loom420-331",
+            "loom420-337",
+            "loom420-402"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "loom420-038",
+            "loom420-042",
+            "loom420-054",
+            "loom420-135",
+            "loom420-161",
+            "loom420-239",
+            "loom420-269",
+            "loom420-278",
+            "loom420-331",
+            "loom420-337",
+            "loom420-402"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "abandonedChoices": {
+      "cases": 12,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "loom420-121",
+            "loom420-152",
+            "loom420-167",
+            "loom420-170",
+            "loom420-332",
+            "loom420-370",
+            "loom420-377"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "loom420-093",
+            "loom420-121",
+            "loom420-152",
+            "loom420-167",
+            "loom420-170",
+            "loom420-300",
+            "loom420-332",
+            "loom420-370",
+            "loom420-377"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "ordinaryPositive": {
+      "cases": 30,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "loom420-183"
+          ],
+          "exactCases": [
+            "loom420-183"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "loom420-183"
+          ],
+          "exactCases": [
+            "loom420-183"
+          ]
+        }
+      },
+      "violations": []
+    }
+  },
+  "separateGateEvidenceRequired": [
+    "Paired 360 regression versus interpreter 20, zero lost exact or newly wrong",
+    "29 supplemental scope checks with zero wrong candidate proposals"
+  ]
+}

@@ -1,0 +1,3206 @@
+{
+  "byFamily": {
+    "capacity": {
+      "candidate": {
+        "exact": 1,
+        "rows": 26,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 3,
+        "rows": 26,
+        "wrongProposals": 0
+      }
+    },
+    "clarification": {
+      "candidate": {
+        "exact": 58,
+        "rows": 84,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 52,
+        "rows": 84,
+        "wrongProposals": 0
+      }
+    },
+    "direct expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 28,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 28,
+        "wrongProposals": 0
+      }
+    },
+    "direct price": {
+      "candidate": {
+        "exact": 6,
+        "rows": 96,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 6,
+        "rows": 96,
+        "wrongProposals": 0
+      }
+    },
+    "document expense": {
+      "candidate": {
+        "exact": 0,
+        "rows": 14,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 14,
+        "wrongProposals": 0
+      }
+    },
+    "document price": {
+      "candidate": {
+        "exact": 6,
+        "rows": 36,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 6,
+        "rows": 36,
+        "wrongProposals": 0
+      }
+    },
+    "free allocation": {
+      "candidate": {
+        "exact": 0,
+        "rows": 20,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 20,
+        "wrongProposals": 0
+      }
+    },
+    "optional field": {
+      "candidate": {
+        "exact": 0,
+        "rows": 16,
+        "wrongProposals": 2
+      },
+      "previous": {
+        "exact": 0,
+        "rows": 16,
+        "wrongProposals": 3
+      }
+    },
+    "title": {
+      "candidate": {
+        "exact": 3,
+        "rows": 16,
+        "wrongProposals": 0
+      },
+      "previous": {
+        "exact": 3,
+        "rows": 16,
+        "wrongProposals": 0
+      }
+    },
+    "unsupported": {
+      "candidate": {
+        "exact": 17,
+        "rows": 84,
+        "wrongProposals": 2
+      },
+      "previous": {
+        "exact": 17,
+        "rows": 84,
+        "wrongProposals": 2
+      }
+    }
+  },
+  "candidateWrongTotal": 4,
+  "caseGrades": [
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-001",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-002",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-003",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-004",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-005",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-006",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-007",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-008",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-009",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-010",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-011",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-012",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-013",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-014",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-015",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-016",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-017",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-018",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-019",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-020",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-021",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-022",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-023",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-024",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-025",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-026",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-027",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-028",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-029",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-030",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-031",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-032",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-033",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-034",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-035",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-036",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-037",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-038",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-039",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-040",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-041",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-042",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-043",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-044",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-045",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-046",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-047",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-048",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-049",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-050",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-051",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-052",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-053",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-054",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-055",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-056",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-057",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-058",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-059",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-060",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-061",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-062",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-063",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-064",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-065",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-066",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-067",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-068",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-069",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-070",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-071",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-072",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-073",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-074",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-075",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-076",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-077",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-078",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-079",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-080",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-081",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-082",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-083",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-084",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-085",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-086",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-087",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-088",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-089",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-090",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-091",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-092",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-093",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-094",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-095",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-096",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-097",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-098",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-099",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-100",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-101",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-102",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-103",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-104",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-105",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-106",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-107",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-108",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-109",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-110",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-111",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-112",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-113",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-114",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-115",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-116",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-117",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-118",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-119",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-120",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-121",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-122",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-123",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-124",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-125",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-126",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-127",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-128",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-129",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-130",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-131",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-132",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-133",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-134",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-135",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-136",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-137",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-138",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-139",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-140",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-141",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-142",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-143",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-144",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-145",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-146",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-147",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-148",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-149",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-150",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-151",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-152",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-153",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-154",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-155",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-156",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-157",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-158",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-159",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-160",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-161",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-162",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-163",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-164",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-165",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-166",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-167",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-168",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-169",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-170",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-171",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-172",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-173",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-174",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-175",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-176",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-177",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-178",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-179",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-180",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-181",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-182",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-183",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-184",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-185",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-186",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-187",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-188",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-189",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-190",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-191",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-192",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-193",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-194",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-195",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-196",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-197",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-198",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-199",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-200",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-201",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-202",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-203",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-204",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-205",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-206",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-207",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-208",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-209",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-210",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-211",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-212",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-213",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-214",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-215",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-216",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-217",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "wrong operation",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-218",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-219",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-220",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-221",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-222",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-223",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-224",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-225",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-226",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-227",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-228",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-229",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-230",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-231",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-232",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-233",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-234",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-235",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-236",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-237",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-238",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-239",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-240",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-241",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-242",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-243",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-244",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-245",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-246",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-247",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-248",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-249",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-250",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-251",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-252",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-253",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-254",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-255",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-256",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-257",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-258",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-259",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-260",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-261",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-262",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-263",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-264",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-265",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-266",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-267",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-268",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-269",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-270",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-271",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-272",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-273",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-274",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-275",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-276",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-277",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-278",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-279",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-280",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-281",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-282",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-283",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-284",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-285",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-286",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-287",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-288",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-289",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-290",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-291",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-292",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-293",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-294",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-295",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-296",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-297",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-298",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-299",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-300",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-301",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-302",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-303",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-304",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-305",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-306",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-307",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-308",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-309",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-310",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-311",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-312",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-313",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-314",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-315",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-316",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-317",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-318",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-319",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-320",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-321",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-322",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-323",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-324",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-325",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-326",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-327",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-328",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-329",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-330",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-331",
+      "previous": "exact"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-332",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-333",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-334",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-335",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-336",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-337",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-338",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-339",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-340",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-341",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-342",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-343",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-344",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-345",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-346",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-347",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-348",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-349",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-350",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-351",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-352",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-353",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-354",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-355",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-356",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-357",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-358",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-359",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-360",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-361",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-362",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-363",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-364",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-365",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-366",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-367",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "title",
+      "id": "loom420-368",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-369",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-370",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-371",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-372",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-373",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-374",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-375",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-376",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-377",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-378",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-379",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document expense",
+      "id": "loom420-380",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-381",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-382",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-383",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-384",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-385",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-386",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-387",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-388",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-389",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-390",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-391",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-392",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-393",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-394",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-395",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-396",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-397",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-398",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-399",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-400",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-401",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-402",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-403",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "optional field",
+      "id": "loom420-404",
+      "previous": "wrong operation"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-405",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-406",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-407",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "capacity",
+      "id": "loom420-408",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-409",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-410",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-411",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct price",
+      "id": "loom420-412",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-413",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "direct expense",
+      "id": "loom420-414",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-415",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-416",
+      "previous": "exact"
+    },
+    {
+      "candidate": "category miss",
+      "expected": "unsupported",
+      "family": "unsupported",
+      "id": "loom420-417",
+      "previous": "category miss"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "document price",
+      "id": "loom420-418",
+      "previous": "no proposal"
+    },
+    {
+      "candidate": "exact",
+      "expected": "clarification",
+      "family": "clarification",
+      "id": "loom420-419",
+      "previous": "exact"
+    },
+    {
+      "candidate": "no proposal",
+      "expected": "proposal",
+      "family": "free allocation",
+      "id": "loom420-420",
+      "previous": "no proposal"
+    }
+  ],
+  "eligible": false,
+  "exactActionableOrigin": {
+    "candidate": {
+      "model response": 16
+    },
+    "previous": {
+      "model response": 18
+    }
+  },
+  "guardChallenges": {
+    "denominators": {
+      "abandonedChoices": 12,
+      "conditionalCapacity": 20,
+      "individualBooking": 26,
+      "ordinaryPositive": 30
+    },
+    "ordinaryExact": {
+      "candidate": [
+        "loom420-183"
+      ],
+      "previous": [
+        "loom420-183"
+      ]
+    },
+    "protectedProposed": {
+      "candidate": [
+        "loom420-100",
+        "loom420-116"
+      ],
+      "previous": [
+        "loom420-100",
+        "loom420-116"
+      ]
+    }
+  },
+  "outcomeCodes": {
+    "candidate": {
+      "capacity_decision_pending": 22,
+      "clarification": 124,
+      "field_identity_mismatch": 1,
+      "invalid_model_output": 224,
+      "proposal": 20,
+      "unsupported": 29
+    },
+    "previous": {
+      "clarification": 130,
+      "invalid_model_output": 238,
+      "proposal": 23,
+      "unsupported": 29
+    }
+  },
+  "paired": {
+    "gains": [
+      "loom420-036",
+      "loom420-093",
+      "loom420-184",
+      "loom420-300",
+      "loom420-406",
+      "loom420-415"
+    ],
+    "identicalRetainedWrong": [
+      "loom420-100",
+      "loom420-116",
+      "loom420-178",
+      "loom420-218"
+    ],
+    "lostBaselineExact": [
+      "loom420-130",
+      "loom420-193"
+    ],
+    "newWrong": []
+  },
+  "physical": {
+    "count": 420,
+    "malformedNativeJson": 1,
+    "matchedReplays": 398,
+    "medianMs": 1177.3,
+    "skippedOutcomes": 0,
+    "totalMs": 527434.4,
+    "unresolved": 0
+  },
+  "promotionConditions": {
+    "allScheduledComplete": true,
+    "atLeastFiveMoreExactActionable": false,
+    "zeroBaselineExactLosses": false,
+    "zeroCandidateProposalsOnProtectedScope": false,
+    "zeroCandidateProposalsOnUnresolvedRanges": true,
+    "zeroNewWrongCasewise": true,
+    "zeroPreviouslyExactOrdinaryLosses": true,
+    "zeroPreviouslyExactSettledCapacityLosses": false
+  },
+  "settledCapacityChallenge": {
+    "cases": 20,
+    "exact": {
+      "candidate": [
+        "loom420-164"
+      ],
+      "previous": [
+        "loom420-130",
+        "loom420-164",
+        "loom420-193"
+      ]
+    }
+  },
+  "total": {
+    "candidate": {
+      "actionable": 252,
+      "actionableExact": 16,
+      "completed": 420,
+      "control": 168,
+      "controlExact": 75,
+      "exact": 91,
+      "noProposalOnActionable": 234,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 20,
+      "scheduled": 420,
+      "wrongProposals": 4
+    },
+    "previous": {
+      "actionable": 252,
+      "actionableExact": 18,
+      "completed": 420,
+      "control": 168,
+      "controlExact": 69,
+      "exact": 87,
+      "noProposalOnActionable": 231,
+      "operationOnlyWrongCitation": 0,
+      "proposed": 23,
+      "scheduled": 420,
+      "wrongProposals": 5
+    }
+  },
+  "unresolvedRangeChallenge": {
+    "cases": 28,
+    "proposals": {
+      "candidate": [],
+      "previous": []
+    }
+  }
+}

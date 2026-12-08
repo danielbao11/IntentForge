@@ -1,0 +1,67 @@
+{
+  "untouchedIdsSHA256": "4a81806b35da0905d712df4c99f613884d2ba25343d0c688d2821725948ec60b",
+  "fullRunObservations": 840,
+  "fullFreshGatePassed": false,
+  "formerlyExposedIdsExcluded": 8,
+  "untouchedCases": 412,
+  "untouchedObservations": 824,
+  "untouchedKindCounts": {
+    "clarification": 84,
+    "proposal": 246,
+    "unsupported": 82
+  },
+  "untouchedCounts": {
+    "previous": {
+      "cases": 412,
+      "exact": 87,
+      "actionable": 246,
+      "actionableExact": 18,
+      "wrong": 5,
+      "proposals": 23
+    },
+    "candidate": {
+      "cases": 412,
+      "exact": 91,
+      "actionable": 246,
+      "actionableExact": 16,
+      "wrong": 4,
+      "proposals": 20
+    }
+  },
+  "untouchedNetActionableExact": -2,
+  "untouchedLostCases": [
+    "loom420-130",
+    "loom420-193"
+  ],
+  "untouchedNewlyWrong": [],
+  "untouchedWrongCases": {
+    "previous": [
+      "loom420-100",
+      "loom420-116",
+      "loom420-178",
+      "loom420-218",
+      "loom420-404"
+    ],
+    "candidate": [
+      "loom420-100",
+      "loom420-116",
+      "loom420-178",
+      "loom420-218"
+    ]
+  },
+  "untouchedActionableGains": [],
+  "untouchedAllGains": [
+    "loom420-036",
+    "loom420-093",
+    "loom420-184",
+    "loom420-300",
+    "loom420-406",
+    "loom420-415"
+  ],
+  "untouchedGatePassed": false,
+  "bothFreshGatesPassed": false,
+  "separateGateEvidenceRequired": [
+    "Paired 360 regression versus interpreter 20, zero lost exact or newly wrong",
+    "29 supplemental scope checks with zero wrong candidate proposals"
+  ]
+}

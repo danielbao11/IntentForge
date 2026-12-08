@@ -1,0 +1,88 @@
+{
+  "condition": "Unconditional full replication after host sleep, plus independent prespecified grade on the 412 requests never entered by the original collector.",
+  "originalPrimary": {
+    "planned": 840,
+    "outcomes": 15,
+    "completedPhysicalReplies": 7,
+    "physicalReservations": 8,
+    "unresolved": 1,
+    "eligible": false
+  },
+  "repeat": {
+    "startedUtc": "2026-12-08T04:56:59.394Z",
+    "finishedUtc": "2026-12-08T05:05:47.700Z",
+    "stopped": null,
+    "planned": 840,
+    "completed": 840,
+    "physical": 420,
+    "unresolved": 0,
+    "matchedReplays": 398,
+    "zeroAttemptOutcomes": 22
+  },
+  "unexposed412": {
+    "denominators": {
+      "actionable": 246,
+      "clarification": 84,
+      "unsupported": 82
+    },
+    "byArm": {
+      "previous": {
+        "cases": 412,
+        "actionable": 246,
+        "control": 166,
+        "exact": 87,
+        "actionableExact": 18,
+        "controlsExact": 69,
+        "proposed": 23,
+        "wrong": 5
+      },
+      "candidate": {
+        "cases": 412,
+        "actionable": 246,
+        "control": 166,
+        "exact": 91,
+        "actionableExact": 16,
+        "controlsExact": 75,
+        "proposed": 20,
+        "wrong": 4
+      }
+    },
+    "netExactActionable": -2,
+    "casewise": {
+      "lostExact": [
+        "loom420-130",
+        "loom420-193"
+      ],
+      "newWrong": [],
+      "retainedWrong": [
+        "loom420-100",
+        "loom420-116",
+        "loom420-178",
+        "loom420-218"
+      ],
+      "newlyExactActionable": [],
+      "protectedProposals": [
+        "loom420-100",
+        "loom420-116"
+      ]
+    }
+  },
+  "combinedResourceAccounting": {
+    "physicalReservations": 428,
+    "nativeRepliesReceived": 427,
+    "originalUnresolved": 1,
+    "knownPromptTokens": 217968,
+    "knownCompletionTokens": 10096,
+    "unresolvedAttemptUsage": "Unavailable; no token quantity imputed."
+  },
+  "recoveryConditions": {
+    "completeRepeat840": true,
+    "allFourOriginalCriteriaOnRepeat": false,
+    "atLeastFiveMoreValidOn412": false,
+    "zeroExactLossOn412": false,
+    "zeroNewOrChangedWrongOn412": true,
+    "zeroProtectedProposalsOn412": false,
+    "powerPreventionVerified": true
+  },
+  "eligible": false
+}

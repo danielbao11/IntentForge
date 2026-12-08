@@ -1,0 +1,2928 @@
+{
+  "condition": "Post hoc description of the final recorded native reply for each valid ticket-price case. A compact edit only matches when the field and exact amount both match the frozen oracle. The presence of the correct number alone is insufficient to establish source authority or scope. Other model envelopes are not normalized into price edits.",
+  "validPricingCases": 132,
+  "byArm": {
+    "previous": {
+      "miss, correct compact price, no citation slot": 52,
+      "miss, no correct compact price found": 36,
+      "miss, correct compact price, additional slots": 21,
+      "miss, native clarification and no correct compact price": 3,
+      "exact after native reply": 12,
+      "miss, correct compact price alongside other output": 8
+    },
+    "candidate": {
+      "miss, correct compact price, no citation slot": 52,
+      "miss, no correct compact price found": 36,
+      "miss, correct compact price, additional slots": 21,
+      "miss, native clarification and no correct compact price": 3,
+      "exact after native reply": 12,
+      "miss, correct compact price alongside other output": 8
+    }
+  },
+  "rows": [
+    {
+      "id": "loom420-002",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        2
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-002",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        2
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-006",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-123",
+      "physicalRefs": [
+        6
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-006",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-123",
+      "physicalRefs": [
+        6
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-007",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        7
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-007",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        7
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-008",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-112",
+      "physicalRefs": [
+        8
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-008",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-112",
+      "physicalRefs": [
+        8
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-010",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        10
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-010",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        10
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-012",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-131",
+      "physicalRefs": [
+        12
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-012",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-131",
+      "physicalRefs": [
+        12
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-014",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        14
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-014",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        14
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-021",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        21
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-021",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        21
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-022",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        22
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-022",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        22
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-037",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        37
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-037",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        37
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-039",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        39
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-039",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        39
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-043",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        43
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-043",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        43
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-045",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-099",
+      "physicalRefs": [
+        45
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-045",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-099",
+      "physicalRefs": [
+        45
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-046",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-127",
+      "physicalRefs": [
+        46
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-046",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-127",
+      "physicalRefs": [
+        46
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-047",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        47
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-047",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        47
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-051",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        51
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-051",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        51
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-053",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-124",
+      "physicalRefs": [
+        53
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "loom420-053",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-124",
+      "physicalRefs": [
+        53
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "loom420-055",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        55
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-055",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        55
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-057",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        57
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-057",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        57
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-058",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-120",
+      "physicalRefs": [
+        58
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-058",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-120",
+      "physicalRefs": [
+        58
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-061",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-119",
+      "physicalRefs": [
+        61
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-061",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-119",
+      "physicalRefs": [
+        61
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-071",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        71
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-071",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        71
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-077",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        77
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-077",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        77
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-079",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        79
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-079",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        79
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-081",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        81
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-081",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        81
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-088",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-128",
+      "physicalRefs": [
+        88
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-088",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-128",
+      "physicalRefs": [
+        88
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-090",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        90
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-090",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        90
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-091",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        91
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-091",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        91
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-095",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-103",
+      "physicalRefs": [
+        95
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-095",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-103",
+      "physicalRefs": [
+        95
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-097",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        97
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-097",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        97
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-099",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        99
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-099",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        99
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-102",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        102
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-102",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        102
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-105",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        105
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-105",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        105
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-108",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        108
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-108",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        108
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-111",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-107",
+      "physicalRefs": [
+        111
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-111",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-107",
+      "physicalRefs": [
+        111
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-114",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        114
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-114",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        114
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-119",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        119
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-119",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        119
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-125",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-096",
+      "physicalRefs": [
+        125
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-125",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-096",
+      "physicalRefs": [
+        125
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-129",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-116",
+      "physicalRefs": [
+        129
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-129",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-116",
+      "physicalRefs": [
+        129
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-134",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-100",
+      "physicalRefs": [
+        134
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-134",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-100",
+      "physicalRefs": [
+        134
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-136",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        136
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-136",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        136
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-138",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        138
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-138",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        138
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-139",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        139
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-139",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        139
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-141",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-108",
+      "physicalRefs": [
+        141
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-141",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-108",
+      "physicalRefs": [
+        141
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-142",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        142
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-142",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        142
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-146",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        146
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-146",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        146
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-156",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        156
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-156",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        156
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-157",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        157
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-157",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        157
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-162",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        162
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-162",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        162
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-166",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-111",
+      "physicalRefs": [
+        166
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-166",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-111",
+      "physicalRefs": [
+        166
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-169",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        169
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-169",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        169
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-171",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        171
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-171",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        171
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-174",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        174
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-174",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        174
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-175",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        175
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-175",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        175
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-176",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-115",
+      "physicalRefs": [
+        176
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-176",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-115",
+      "physicalRefs": [
+        176
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-177",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        177
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-177",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        177
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-180",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        180
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-180",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        180
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-183",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        183
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-183",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        183
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-187",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        187
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-187",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        187
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-189",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        189
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-189",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        189
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-191",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        191
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-191",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        191
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-196",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        196
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-196",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        196
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-198",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        198
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-198",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        198
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-201",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        201
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-201",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        201
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-205",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-104",
+      "physicalRefs": [
+        205
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-205",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-104",
+      "physicalRefs": [
+        205
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-206",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        206
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-206",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        206
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-214",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-101",
+      "physicalRefs": [
+        214
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-214",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-101",
+      "physicalRefs": [
+        214
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-215",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        215
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-215",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        215
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-220",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        220
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-220",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        220
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-222",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        222
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-222",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        222
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-223",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-098",
+      "physicalRefs": [
+        223
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-223",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-098",
+      "physicalRefs": [
+        223
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-226",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        226
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-226",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        226
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-229",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        229
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "loom420-229",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        229
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "loom420-230",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-102",
+      "physicalRefs": [
+        230
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-230",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-102",
+      "physicalRefs": [
+        230
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-231",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        231
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-231",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        231
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-235",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        235
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-235",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        235
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-236",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        236
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-236",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        236
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-237",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        237
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-237",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        237
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-243",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        243
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-243",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        243
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-244",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        244
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-244",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        244
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-248",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        248
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-248",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        248
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-255",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        255
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-255",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        255
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-258",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-117",
+      "physicalRefs": [
+        258
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-258",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-117",
+      "physicalRefs": [
+        258
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-260",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-106",
+      "physicalRefs": [
+        260
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-260",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-106",
+      "physicalRefs": [
+        260
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-261",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        261
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-261",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        261
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-271",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-121",
+      "physicalRefs": [
+        271
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-271",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-121",
+      "physicalRefs": [
+        271
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-273",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        273
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-273",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        273
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-276",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-114",
+      "physicalRefs": [
+        276
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-276",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "paper-114",
+      "physicalRefs": [
+        276
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-277",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-110",
+      "physicalRefs": [
+        277
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-277",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-110",
+      "physicalRefs": [
+        277
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-279",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-126",
+      "physicalRefs": [
+        279
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-279",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-126",
+      "physicalRefs": [
+        279
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-284",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        284
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-284",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        284
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-291",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        291
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-291",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        291
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-293",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-125",
+      "physicalRefs": [
+        293
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "loom420-293",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-125",
+      "physicalRefs": [
+        293
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "loom420-296",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        296
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-296",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        296
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-301",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        301
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-301",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        301
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-304",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-118",
+      "physicalRefs": [
+        304
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-304",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-118",
+      "physicalRefs": [
+        304
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-305",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        305
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-305",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        305
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-309",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-122",
+      "physicalRefs": [
+        309
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-309",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-122",
+      "physicalRefs": [
+        309
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-312",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        312
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-312",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        312
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-318",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-109",
+      "physicalRefs": [
+        318
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-318",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-109",
+      "physicalRefs": [
+        318
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-319",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        319
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-319",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        319
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-322",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        322
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-322",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        322
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-326",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-105",
+      "physicalRefs": [
+        326
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-326",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-105",
+      "physicalRefs": [
+        326
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-334",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        334
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-334",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        334
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-336",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        336
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-336",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        336
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-339",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-130",
+      "physicalRefs": [
+        339
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-339",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-130",
+      "physicalRefs": [
+        339
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-342",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        342
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-342",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        342
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "loom420-344",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-097",
+      "physicalRefs": [
+        344
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-344",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "paper-097",
+      "physicalRefs": [
+        344
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-346",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        346
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-346",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        346
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-352",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        352
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-352",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        352
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-353",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        353
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-353",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        353
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-354",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        354
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-354",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        354
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-355",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        355
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-355",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        355
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-357",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        357
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-357",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        357
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-358",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        358
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-358",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        358
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-359",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        359
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-359",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        359
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-362",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        362
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-362",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        362
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-363",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        363
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-363",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        363
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-375",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        375
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-375",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        375
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-378",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        378
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-378",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        378
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-381",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        381
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-381",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        381
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-384",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        384
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-384",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        384
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-386",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        386
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-386",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "unsupported",
+      "authority": "request",
+      "physicalRefs": [
+        386
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-387",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        387
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-387",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        387
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "loom420-388",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        388
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-388",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        388
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-397",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-113",
+      "physicalRefs": [
+        397
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-397",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-113",
+      "physicalRefs": [
+        397
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-403",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        403
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-403",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        403
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-407",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        407
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-407",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        407
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-410",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        410
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-410",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        410
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "loom420-411",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        411
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-411",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        411
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "loom420-412",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        412
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-412",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        412
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-418",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-129",
+      "physicalRefs": [
+        418
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "loom420-418",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "paper-129",
+      "physicalRefs": [
+        418
+      ],
+      "category": "miss, no correct compact price found"
+    }
+  ]
+}
