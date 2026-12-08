@@ -1,0 +1,9 @@
+# Explicit human price selection on 135 fresh requests
+
+This supplemental comparison takes **all 135 valid price assignments** in the independent 600-request manifest. The corpus, the shipped implementation, and the corrected price reader were frozen before this analysis. This method was written after the corpus counts were known and before running either chooser on those cases. It does not contribute to the automatic interpreter’s release decision.
+
+An oracle supplies the intended source, price and beneficiary. The test enumerates the rendered chooser’s currency options from that source. An option must have the expected integer-cent value and contain the complete expected currency literal. As in the earlier 124-case audit, a standalone dollar-sign literal can match an oracle literal with an additional US prefix. The test submits an offered choice to the ordinary SQLite-backed confirmation command, pins the current source versions, and explicitly assigns a group quote to an individual when the ticket-unit control requires it. Both arms start each successful selection in a fresh workshop with the $25 accepted price. Exact success requires a pending draft with the original request, expected operation and matching source passage, with accepted price, head and record count unchanged.
+
+Publish the denominator, missing options, rejected selections, direct and document-based results, the number of cases showing multiple monetary values, and every gain and loss. This tests whether a knowledgeable contributor *can* confirm an intended amount. It does not measure whether a person finds the control, chooses the right source or understands all alternatives. No native model call or hosted request is part of the comparison.
+
+From a full clone of the research branch, run `node eval/price-choice-recovery/fresh.mjs --verify`. The runner extracts both exact source trees from Git. [Original 124-case method](README.md)
