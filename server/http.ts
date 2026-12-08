@@ -48,6 +48,7 @@ import {
 import { prepare } from "./review.ts";
 import {
   freezeContext,
+  prepareInterpretationContext,
   interpret,
   requestPreflight,
   readExplicitOutcome,
@@ -58,6 +59,7 @@ import {
   SOURCE_AUTHORITY_REVISION,
   WORKSHOP_ASSIGNMENT_REVISION,
   WORKSHOP_AUTHORITY_REVISION,
+  NAMED_FIELD_DECLARATION_REVISION,
   NAMED_DROPDOWN_REVISION,
   WORKSHOP_DECISION_SUBJECT_REVISION,
   CALENDAR_SCOPE_REVISION,
@@ -76,6 +78,7 @@ import {
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
+    | typeof NAMED_FIELD_DECLARATION_REVISION
     | typeof NAMED_DROPDOWN_REVISION
     | typeof WORKSHOP_DECISION_SUBJECT_REVISION
     | typeof WORKSHOP_AUTHORITY_REVISION
@@ -619,18 +622,28 @@ export function createApp(store: Store, options: Options = {}) {
           selected = s.sources.filter((x) =>
             Object.hasOwn(sourceVersions, x.id),
           );
-        const context = freezeContext(s, actor, request, selected, parent?.id);
         const sourceTitles = new Map(
           selected.map((item) => [item.id, item.title]),
         );
+        const frozen = prepareInterpretationContext(
+          s,
+          actor,
+          request,
+          selected,
+          parent?.id,
+          options.interpreterRevision,
+          sourceTitles,
+        );
+        const context = frozen.context;
         const candidateReading =
           scopeRefusal || options.interpreterRevision === SCOPE_PATCH_REVISION
             ? undefined
-            : readExplicitOutcome(
+            : (frozen.reading ??
+              readExplicitOutcome(
                 context,
                 options.interpreterRevision,
                 sourceTitles,
-              );
+              ));
         const reading = candidateReading?.output;
         if (
           candidateReading?.code === "source_verified_edit" ||

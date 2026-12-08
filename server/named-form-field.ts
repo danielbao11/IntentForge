@@ -80,7 +80,7 @@ const declaration = new RegExp(
   String.raw`^(?:(?:add|create|introduce) )?(?:an? |the )?optional ${fieldKind}(?: labeled| labelled| named| called)? ${quoteValue}\s*[,;]\s*(?:field |storage )?(?:id|key)\s*[:=]?\s*([A-Za-z][\w-]{0,47})\s*[,;]\s*(?:(ordered) )?(?:options|choices)(?: are)?\s*:?\s+(.+?)(?:,?\s+(in (?:this |that |the listed |the stated )?order|from first to last))?[.!]?$`,
   "iu",
 );
-function orderedValues(text: string): string[] | undefined {
+export function orderedValues(text: string): string[] | undefined {
   // Unquoted conjunctions separate two values or introduce the last comma item.
   // Multiple internal conjunctions require quoting to establish the boundaries.
   if (/^["“]/u.test(text)) {

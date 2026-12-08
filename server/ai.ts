@@ -1,3 +1,4 @@
+import { formDeclaration } from "./form-declaration.ts";
 import { namedFormField } from "./named-form-field.ts";
 import { retainedWorkshopSetting } from "./retained-workshop-setting.ts";
 import { workshopAuthority } from "./workshop-authority.ts";
@@ -144,6 +145,7 @@ export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
 export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
 export const SOURCE_AUTHORITY_REVISION = "workshop-interpreter/23.1";
+export const NAMED_FIELD_DECLARATION_REVISION = "workshop-interpreter/23.4.1";
 export const NAMED_DROPDOWN_REVISION = "workshop-interpreter/23.4";
 export const WORKSHOP_DECISION_SUBJECT_REVISION = "workshop-interpreter/23.3.1";
 export const WORKSHOP_AUTHORITY_REVISION = "workshop-interpreter/23.3";
@@ -232,6 +234,7 @@ export function requestPreflight(
   revision: string = PROMPT_REVISION,
 ) {
   if (
+    revision === NAMED_FIELD_DECLARATION_REVISION ||
     revision === NAMED_DROPDOWN_REVISION ||
     revision === WORKSHOP_DECISION_SUBJECT_REVISION ||
     revision === WORKSHOP_AUTHORITY_REVISION ||
@@ -469,7 +472,7 @@ function numericSettings(spec: State["spec"]) {
   return { ...settings, customFieldCount: fields.length };
 }
 
-export function freezeContext(
+function snapshotContext(
   s: State,
   actor: Actor,
   request: string,
@@ -485,7 +488,7 @@ export function freezeContext(
   const previous = parentId
     ? s.proposals.find((x) => x.id === parentId)
     : undefined;
-  const context = {
+  return {
     ...(previous
       ? {
           previousRequest: previous.request.slice(0, 200),
@@ -518,16 +521,22 @@ export function freezeContext(
     })),
     thread,
   };
+}
+
+function budgetModelContext(context: ReturnType<typeof snapshotContext>) {
   const fits = (value: unknown) =>
     new TextEncoder().encode(policy + JSON.stringify(value)).length <= 2450;
   if (fits(context)) return context;
-  // For an explicit numeric change, unrelated dropdown choices can crowd out
-  // the request. Keep the full immutable form in the draft's audit context.
+  // Numeric inference can omit option lists from the model payload. The
+  // original field schema remains in the revision's saved audit context.
   const numeric =
-    !thread.length &&
-    s.spec.fields.length > 0 &&
-    ((!previous && numericRequest(request)) ||
-      (context.offeredReply && previous && numericRequest(previous.request)));
+    !context.thread.length &&
+    context.spec.fields.length > 0 &&
+    ((context.previousRequest === undefined &&
+      numericRequest(context.request)) ||
+      (context.offeredReply &&
+        context.previousRequest &&
+        numericRequest(context.previousRequest)));
   const compact = { ...context, inputProfile: "numeric-settings/1" as const };
   demand(
     numeric && fits({ ...compact, spec: numericSettings(context.spec) }),
@@ -536,6 +545,29 @@ export function freezeContext(
     "Narrow the request or choose fewer sources.",
   );
   return compact;
+}
+
+export function freezeContext(...args: Parameters<typeof snapshotContext>) {
+  return budgetModelContext(snapshotContext(...args));
+}
+
+export function prepareInterpretationContext(
+  state: State,
+  actor: Actor,
+  request: string,
+  sources: BoundSource[],
+  parentId: string | undefined,
+  revision: string | undefined,
+  titles: ReadonlyMap<string, string>,
+) {
+  const context = snapshotContext(state, actor, request, sources, parentId);
+  // A verified local result ends the request here. All model-bound paths
+  // still pass the original byte limit before a proposal or reservation exists.
+  const reading =
+    revision === NAMED_FIELD_DECLARATION_REVISION
+      ? checkedNamedForm(context, titles, revision)
+      : undefined;
+  return { context: reading ? context : budgetModelContext(context), reading };
 }
 export interface Provider {
   model: string;
@@ -946,11 +978,15 @@ function nominationVeto(
   );
 }
 
-function checkedNamedForm(
+export function checkedNamedForm(
   context: ReturnType<typeof freezeContext>,
   sourceTitles?: ReadonlyMap<string, string>,
+  revision: string = NAMED_DROPDOWN_REVISION,
 ): { output: Output; code: string } | undefined {
-  const proof = namedFormField(context, sourceTitles);
+  const proof =
+    (revision === NAMED_FIELD_DECLARATION_REVISION
+      ? formDeclaration(context, sourceTitles)
+      : undefined) ?? namedFormField(context, sourceTitles);
   if (!proof) return;
   if (proof.kind !== "proposal")
     return {
@@ -987,9 +1023,12 @@ export function readExplicitOutcome(
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ): { output: Output; code: string } | undefined {
-  if (revision === NAMED_DROPDOWN_REVISION)
+  if (
+    revision === NAMED_DROPDOWN_REVISION ||
+    revision === NAMED_FIELD_DECLARATION_REVISION
+  )
     return (
-      checkedNamedForm(context, sourceTitles) ??
+      checkedNamedForm(context, sourceTitles, revision) ??
       readExplicitOutcome(
         context,
         WORKSHOP_DECISION_SUBJECT_REVISION,
@@ -2038,10 +2077,14 @@ export async function interpret(
     | typeof WORKSHOP_ASSIGNMENT_REVISION
     | typeof WORKSHOP_AUTHORITY_REVISION
     | typeof WORKSHOP_DECISION_SUBJECT_REVISION
-    | typeof NAMED_DROPDOWN_REVISION = PROMPT_REVISION,
+    | typeof NAMED_DROPDOWN_REVISION
+    | typeof NAMED_FIELD_DECLARATION_REVISION = PROMPT_REVISION,
   sourceTitles?: ReadonlyMap<string, string>,
 ): Promise<Awaited<ReturnType<typeof interpretWithRevision>>> {
-  if (revision === NAMED_DROPDOWN_REVISION) {
+  if (
+    revision === NAMED_DROPDOWN_REVISION ||
+    revision === NAMED_FIELD_DECLARATION_REVISION
+  ) {
     const preflight = requestPreflight(
       context.request,
       context.previousRequest || context.thread.length
@@ -2049,7 +2092,8 @@ export async function interpret(
         : context.spec,
       revision,
     );
-    const direct = preflight ?? checkedNamedForm(context, sourceTitles);
+    const direct =
+      preflight ?? checkedNamedForm(context, sourceTitles, revision);
     if (direct) return { ...direct, attempts: [] };
     return interpret(
       provider,
