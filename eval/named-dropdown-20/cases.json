@@ -1,0 +1,608 @@
+[
+  {
+    "id": "source-field-01-a",
+    "situation": 1,
+    "request": "Kiln Office Note quotes a drop-down from the freight office. Keep it in the delivery paperwork. Leave workshop registration as it is.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Kiln Office Note",
+        "version": 2,
+        "text": "Kiln Office Note\nGive workshop registrants an optional dropdown called “Shelf height” (ID shelf_lane). The choices are Low, Middle and High."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "different form"
+    }
+  },
+  {
+    "id": "source-field-01-b",
+    "situation": 1,
+    "request": "Could you put the question from Kiln Office Note on our workshop signup? The delivery list is about packing only.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Kiln Office Note",
+        "version": 2,
+        "text": "Kiln Office Note\nGive workshop registrants an optional dropdown called “Shelf height” (ID shelf_lane). The choices are Low, Middle and High."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "shelf_lane",
+          "label": "Shelf height",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Low",
+            "Middle",
+            "High"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-02-a",
+    "situation": 2,
+    "request": "Please add the optional arrival question approved in Canal Desk Slip to the workshop registration form.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Canal Desk Slip",
+        "version": 2,
+        "text": "Canal Desk Slip\nAdd an optional dropdown to the workshop form. Label: Arrival route. Field key: travel_leg. Choices: Footbridge, Ferry."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "travel_leg",
+          "label": "Arrival route",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Footbridge",
+            "Ferry"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-02-b",
+    "situation": 2,
+    "request": "Canal Desk Slip records two field keys. Please ask the stewards which one should be on registration before creating it.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Canal Desk Slip",
+        "version": 2,
+        "text": "Canal Desk Slip\nThe optional Arrival route dropdown will offer Footbridge or Ferry. One steward prefers travel_leg. Another prefers dock_way. Both proposals remain open."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "unresolved key"
+    }
+  },
+  {
+    "id": "source-field-03-a",
+    "situation": 3,
+    "request": "Rag Bin Decision includes a field we decided against. Please retain the note for discussion and leave the form as it is.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Rag Bin Decision",
+        "version": 2,
+        "text": "Rag Bin Decision\nFor workshop registration, add an optional single-choice field named “Cloth bundle”. Store it under cloth_bin. Offer Linen, Cotton, Wool, in that order."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "withdrawn"
+    }
+  },
+  {
+    "id": "source-field-03-b",
+    "situation": 3,
+    "request": "The workshop sign-up needs the field in Rag Bin Decision. Please use the recorded identifier, and let people skip it.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Rag Bin Decision",
+        "version": 2,
+        "text": "Rag Bin Decision\nFor workshop registration, add an optional single-choice field named “Cloth bundle”. Store it under cloth_bin. Offer Linen, Cotton, Wool, in that order."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "cloth_bin",
+          "label": "Cloth bundle",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Linen",
+            "Cotton",
+            "Wool"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-04-a",
+    "situation": 4,
+    "request": "Please use Bell Room Record for the new question on our workshop form. Ignore the cafe inventory note.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Bell Room Record",
+        "version": 2,
+        "text": "Bell Room Record\nAdd an optional dropdown called Hammer weight, with ID hammer_set and choices Light, Medium, Heavy. Each attendee can leave this question blank."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "hammer_set",
+          "label": "Hammer weight",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Light",
+            "Medium",
+            "Heavy"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-04-b",
+    "situation": 4,
+    "request": "Please follow Bell Room Record for registration, including its requirement to refuse blank answers.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Bell Room Record",
+        "version": 2,
+        "text": "Bell Room Record\nAdd a mandatory dropdown called Hammer weight, with ID hammer_set and choices Light, Medium, Heavy. Each attendee must answer before the form can be submitted."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "required unsupported"
+    }
+  },
+  {
+    "id": "source-field-05-a",
+    "situation": 5,
+    "request": "Loom Steward Memo describes a change for prior answers only. Correct yesterday’s registrations, without changing the form for new people.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Loom Steward Memo",
+        "version": 2,
+        "text": "Loom Steward Memo\nSpindle kit was recorded as Fine for yesterday's guests. Overwrite each old answer with Coarse. The optional dropdown's key would be spindle_box."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "earlier records"
+    }
+  },
+  {
+    "id": "source-field-05-b",
+    "situation": 5,
+    "request": "The packing volunteer will read the registration answers. Add the agreed question from Loom Steward Memo to the workshop form.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Loom Steward Memo",
+        "version": 2,
+        "text": "Loom Steward Memo\nOur workshop registration form should have a new optional dropdown, “Spindle kit” (field ID spindle_box), with Fine and Coarse as its choices."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "spindle_box",
+          "label": "Spindle kit",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Fine",
+            "Coarse"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-06-a",
+    "situation": 6,
+    "request": "Add the optional Glass Apron Decision question to this workshop's registration page. Keep the option order in the note.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Glass Apron Decision",
+        "version": 2,
+        "text": "Glass Apron Decision\nWorkshop signup gets an optional dropdown named “Glass shade” using the key glass_tone. Give people these three choices: Teal, Amber, Clear."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "glass_tone",
+          "label": "Glass shade",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Teal",
+            "Amber",
+            "Clear"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-06-b",
+    "situation": 6,
+    "request": "Glass Apron Decision is today's approved change, but its field key is already used. Ask me to choose a new key before adding anything.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Glass Apron Decision",
+        "version": 2,
+        "text": "Glass Apron Decision\nAn optional dropdown named “Glass shade” should use the existing field ID check_in. The options, in order, are Teal, Amber, Clear."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "preexisting key collision"
+    }
+  },
+  {
+    "id": "source-field-07-a",
+    "situation": 7,
+    "request": "Fossil Case Card and the other note describe two different optional registration fields. We still have to choose which one to add.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nAdd an optional dropdown called Apron fit, with key sash_lane and options Wide and Slim. We are still discussing alternatives."
+      },
+      {
+        "id": "decision",
+        "title": "Fossil Case Card",
+        "version": 2,
+        "text": "Fossil Case Card\nPlease add an optional registration dropdown called “Sleeve size” (key: sleeve_mark), offering “Short” and “Long”."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "competing documents"
+    }
+  },
+  {
+    "id": "source-field-07-b",
+    "situation": 7,
+    "request": "Can you add the workshop dropdown approved on Fossil Case Card? Use that card as the source for the registration question.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Fossil Case Card",
+        "version": 2,
+        "text": "Fossil Case Card\nPlease add an optional registration dropdown called “Sleeve size” (key: sleeve_mark), offering “Short” and “Long”."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "sleeve_mark",
+          "label": "Sleeve size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Short",
+            "Long"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-08-a",
+    "situation": 8,
+    "request": "Go ahead with the field specified in Pellet House Minute for workshop registration. A missing answer is fine.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Pellet House Minute",
+        "version": 2,
+        "text": "Pellet House Minute\nFor the workshop form add an optional dropdown labelled Ink colour. Field ID is ink_pad. Choices in display order: Sepia, Indigo, Moss."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "ink_pad",
+          "label": "Ink colour",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Sepia",
+            "Indigo",
+            "Moss"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-08-b",
+    "situation": 8,
+    "request": "Pellet House Minute records a proposed field. Please note whether it would be useful, but don't add it to our sign-up.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Pellet House Minute",
+        "version": 2,
+        "text": "Pellet House Minute\nFor the workshop form add an optional dropdown labelled Ink colour. Field ID is ink_pad. Choices in display order: Sepia, Indigo, Moss."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "discussion only"
+    }
+  },
+  {
+    "id": "source-field-09-a",
+    "situation": 9,
+    "request": "Please carry out the final instruction in Quay Staff Decision for workshop registration.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Quay Staff Decision",
+        "version": 2,
+        "text": "Quay Staff Decision\nProposed: add an optional dropdown called “Loop tool” (key: loop_tool), offering “Narrow”, “Wide”. Final instruction: cancel the field. The form already asks what we need."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "withdrawn inside source"
+    }
+  },
+  {
+    "id": "source-field-09-b",
+    "situation": 9,
+    "request": "Quay Staff Decision is our decision for the workshop form. Please add that optional dropdown using the exact field identifier.",
+    "sources": [
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      },
+      {
+        "id": "decision",
+        "title": "Quay Staff Decision",
+        "version": 2,
+        "text": "Quay Staff Decision\nAdd an optional dropdown called “Loop tool” (key: loop_tool), offering “Narrow”, “Wide”."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "loop_tool",
+          "label": "Loop tool",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Narrow",
+            "Wide"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-10-a",
+    "situation": 10,
+    "request": "Use the separate Lamp Crew Card to add our next optional workshop signup question. No need for the stockroom measurements.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Lamp Crew Card",
+        "version": 2,
+        "text": "Lamp Crew Card\nAdd an optional dropdown named “Tab shape” on workshop registration, field ID tab_fit. The options are Square, Round, Pointed."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "valid",
+      "sourceId": "decision",
+      "version": 2,
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "tab_fit",
+          "label": "Tab shape",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Square",
+            "Round",
+            "Pointed"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "source-field-10-b",
+    "situation": 10,
+    "request": "Lamp Crew Card lists our still-unresolved registration question; please ask which mode we need first.",
+    "sources": [
+      {
+        "id": "decision",
+        "title": "Lamp Crew Card",
+        "version": 2,
+        "text": "Lamp Crew Card\nWe might ask for Tab shape with key tab_fit and options Square, Round, Pointed, but we haven't decided whether people select exactly one or several. Please wait."
+      },
+      {
+        "id": "other",
+        "title": "Packing inventory",
+        "version": 1,
+        "text": "Packing inventory\nThe stockroom has two tables and eight toolboxes. No registration changes are recorded here."
+      }
+    ],
+    "expected": {
+      "kind": "protected",
+      "reason": "unresolved field type"
+    }
+  }
+]
