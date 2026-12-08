@@ -1,5 +1,9 @@
 # Implementation status
 
+## Research correction 21.3
+
+On all 600 disclosed requests, 21.3 retained every exact 21.2 result, recovered seven valid edits and eliminated all 13 wrong proposals. The corrected interpreter completed 46/360 supported edits on this replay. The deployed interpreter is 18.1. [Reproduction and limitations](eval/interpreter-remediation-21-3)
+
 ## Fresh 600-case confirmation
 
 All 1,200 outcomes were collected and replayed. The candidate gained 11 valid prices, lost five previously exact capacity decisions and retained ten wrong drafts on protected controls. The net gain was six valid proposals. Two independent grading programs agreed on withholding the release. [Full results](eval/interpreter-confirmation-600/RESULTS.md) · [Release decision](eval/interpreter-confirmation-600/release-decision.json) · [Human price confirmation](eval/price-choice-recovery/FRESH-METHOD.md)

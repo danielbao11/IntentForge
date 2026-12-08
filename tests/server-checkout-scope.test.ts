@@ -162,7 +162,7 @@ test("source text cannot trigger the request-only veto; refusals preserve actor,
     assert.equal(p.mode, "scope check");
     assert.equal(p.status, "unsupported");
     assert.equal(p.inference.model, undefined);
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/21.2");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/21.3");
     assert.deepEqual(p.inference.attempts, []);
     assert.deepEqual(p.ops, []);
     assert.equal(p.sourceVersions["rental-list"], 1);

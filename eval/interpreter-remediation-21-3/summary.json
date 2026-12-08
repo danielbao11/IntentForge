@@ -1,0 +1,108 @@
+{
+  "design": "Post-study replay of disclosed synthetic examples",
+  "cost": {
+    "newInferenceCalls": 0,
+    "hostedCalls": 0
+  },
+  "unmatchedCases": 0,
+  "revisions": {
+    "18.1": {
+      "cases": 600,
+      "validRequests": 360,
+      "exact": 117,
+      "exactValid": 33,
+      "wrongProposals": 19,
+      "nativeRepliesReplayed": 599
+    },
+    "21.2": {
+      "cases": 600,
+      "validRequests": 360,
+      "exact": 132,
+      "exactValid": 39,
+      "wrongProposals": 13,
+      "nativeRepliesReplayed": 565
+    },
+    "21.3": {
+      "cases": 600,
+      "validRequests": 360,
+      "exact": 148,
+      "exactValid": 46,
+      "wrongProposals": 0,
+      "nativeRepliesReplayed": 564
+    }
+  },
+  "changesComparedWith": {
+    "18.1": {
+      "gainedValid": [
+        "quarry600-116",
+        "quarry600-142",
+        "quarry600-169",
+        "quarry600-313",
+        "quarry600-348",
+        "quarry600-365",
+        "quarry600-393",
+        "quarry600-412",
+        "quarry600-414",
+        "quarry600-451",
+        "quarry600-488",
+        "quarry600-504",
+        "quarry600-591"
+      ],
+      "lostExact": [],
+      "newWrong": [],
+      "resolvedWrong": [
+        "quarry600-068",
+        "quarry600-085",
+        "quarry600-118",
+        "quarry600-124",
+        "quarry600-169",
+        "quarry600-179",
+        "quarry600-208",
+        "quarry600-212",
+        "quarry600-284",
+        "quarry600-285",
+        "quarry600-328",
+        "quarry600-363",
+        "quarry600-418",
+        "quarry600-451",
+        "quarry600-479",
+        "quarry600-482",
+        "quarry600-514",
+        "quarry600-583",
+        "quarry600-596"
+      ]
+    },
+    "21.2": {
+      "gainedValid": [
+        "quarry600-169",
+        "quarry600-188",
+        "quarry600-293",
+        "quarry600-392",
+        "quarry600-401",
+        "quarry600-451",
+        "quarry600-552"
+      ],
+      "lostExact": [],
+      "newWrong": [],
+      "resolvedWrong": [
+        "quarry600-068",
+        "quarry600-085",
+        "quarry600-118",
+        "quarry600-169",
+        "quarry600-179",
+        "quarry600-212",
+        "quarry600-328",
+        "quarry600-363",
+        "quarry600-418",
+        "quarry600-451",
+        "quarry600-479",
+        "quarry600-514",
+        "quarry600-583"
+      ]
+    }
+  },
+  "sourceStudy": "interpreter-confirmation-600",
+  "originalDecision": "withhold revision 21.2",
+  "independentOracle": "eval/interpreter-confirmation-600/independent.py:rate",
+  "casewiseSha256": "26e46dcf8c48207aff3bcc7c1e6c3ca21cdb8524ebb48465ebd3c7bcaba55c34"
+}

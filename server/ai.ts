@@ -1,3 +1,9 @@
+import { reviewProposalDestination } from "./proposal-destination.ts";
+import { approvedFieldIdentity, titleBoundary } from "./requested-identity.ts";
+import {
+  issuedCapacityDecision,
+  issuedCapacityDirective,
+} from "./issued-capacity.ts";
 import { nominatedFieldKey, scopeOfProposal } from "./target-scope.ts";
 import {
   requestedDestination,
@@ -103,9 +109,12 @@ export const VERIFIED_SELECTION_REVISION = "workshop-interpreter/20";
 export const DECISION_APPLICABILITY_REVISION = "workshop-interpreter/20.1";
 export const STANDING_RATE_REVISION = "workshop-interpreter/21";
 export const DESTINATION_REVISION = "workshop-interpreter/21.1";
-export const PROMPT_REVISION = "workshop-interpreter/21.2";
+export const TARGET_SCOPE_REVISION = "workshop-interpreter/21.2";
+export const PROMPT_REVISION = "workshop-interpreter/21.3";
+const usesTargetScope = (revision: string) =>
+  revision === TARGET_SCOPE_REVISION || revision === PROMPT_REVISION;
 const usesDestination = (revision: string) =>
-  revision === DESTINATION_REVISION || revision === PROMPT_REVISION;
+  revision === DESTINATION_REVISION || usesTargetScope(revision);
 const usesStandingRate = (revision: string) =>
   revision === STANDING_RATE_REVISION || usesDestination(revision);
 const usesDecisionApplicability = (revision: string) =>
@@ -201,17 +210,20 @@ export function requestPreflight(
       },
       code: "title_choice_pending",
     };
-  const capacityStatus = usesDestination(revision)
-    ? permittedCapacityDecision(request)
-    : usesStandingRate(revision)
-      ? settledCapacityDecision(request)
-      : usesDecisionApplicability(revision)
-        ? effectiveCapacityDecision(request)
-        : usesVerifiedSelection(revision)
-          ? currentCapacityDecision(request)
-          : revision === RATE_DIRECTIVE_REVISION
-            ? capacityDecision(request)
-            : undefined;
+  const capacityStatus =
+    revision === PROMPT_REVISION
+      ? issuedCapacityDecision(request)
+      : usesDestination(revision)
+        ? permittedCapacityDecision(request)
+        : usesStandingRate(revision)
+          ? settledCapacityDecision(request)
+          : usesDecisionApplicability(revision)
+            ? effectiveCapacityDecision(request)
+            : usesVerifiedSelection(revision)
+              ? currentCapacityDecision(request)
+              : revision === RATE_DIRECTIVE_REVISION
+                ? capacityDecision(request)
+                : undefined;
   if (
     capacityStatus &&
     capacityStatus.final === undefined &&
@@ -600,7 +612,12 @@ export function readExplicitDirective(
     ? readFieldSpecification(context.request, context.sources)
     : undefined;
   const fieldOp = originalField?.ops[0];
+  const issued =
+    revision === PROMPT_REVISION
+      ? issuedCapacityDirective(context.request, context.sources, sourceTitles)
+      : undefined;
   const proposal =
+    issued ??
     (fieldOp?.op === "addField" &&
     !context.spec.fields.some((f) => f.id === fieldOp.field.id)
       ? originalField
@@ -654,7 +671,7 @@ export function readExplicitDirective(
       : undefined);
   if (proposal) {
     if (
-      revision === PROMPT_REVISION &&
+      usesTargetScope(revision) &&
       scopeOfProposal(
         context.request,
         proposal.ops,
@@ -665,6 +682,7 @@ export function readExplicitDirective(
     )
       return;
     if (
+      !issued &&
       usesDecisionApplicability(revision) &&
       decisionApplicability(
         context.request,
@@ -701,6 +719,17 @@ export function readExplicitDirective(
   }
 }
 
+export function readExplicitDecision(
+  context: ReturnType<typeof freezeContext>,
+  revision = PROMPT_REVISION as string,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  const proposal = readExplicitDirective(context, revision, sourceTitles);
+  return proposal && revision === PROMPT_REVISION
+    ? reviewProposalDestination(context.request, proposal)
+    : proposal;
+}
+
 export async function interpret(
   provider: Provider,
   room: string,
@@ -708,6 +737,7 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | typeof PROMPT_REVISION
+    | typeof TARGET_SCOPE_REVISION
     | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
@@ -757,8 +787,16 @@ export async function interpret(
     );
     if (decision) return { ...decision, attempts };
     if (usesDirectives(revision)) {
-      const output = readExplicitDirective(context, revision, sourceTitles);
-      if (output) return { output, code: "explicit_directive", attempts };
+      const output = readExplicitDecision(context, revision, sourceTitles);
+      if (output)
+        return {
+          output,
+          code:
+            output.kind === "proposal"
+              ? "explicit_directive"
+              : "destination_mismatch",
+          attempts,
+        };
     }
   }
   const checksSharedAdmission =
@@ -1186,14 +1224,28 @@ export async function interpret(
       }
       if (output === priceSelectionMismatch)
         output = validatePriceSelection() ?? output;
-      if (revision === PROMPT_REVISION && output.kind === "proposal") {
-        const restriction = scopeOfProposal(
-          context.request,
-          output.ops,
-          output.refs,
-          context.sources,
-          sourceTitles,
-        );
+      if (usesTargetScope(revision) && output.kind === "proposal") {
+        const titleOp = output.ops.length === 1 ? output.ops[0] : undefined;
+        const uncertainTitle =
+          revision === PROMPT_REVISION &&
+          titleOp?.op === "set" &&
+          titleOp.target === "title"
+            ? titleBoundary(
+                context.request,
+                titleOp.value,
+                output.refs,
+                context.sources,
+              )
+            : undefined;
+        const restriction =
+          uncertainTitle ??
+          scopeOfProposal(
+            context.request,
+            output.ops,
+            output.refs,
+            context.sources,
+            sourceTitles,
+          );
         if (restriction) {
           const reason =
             restriction.kind === "clarification"
@@ -1218,12 +1270,38 @@ export async function interpret(
           !context.previousRequest &&
           !context.thread.length
         ) {
-          const key = nominatedFieldKey(
-            context.request,
-            op.field,
-            output.refs,
-            context.sources,
-          );
+          const identity =
+            revision === PROMPT_REVISION
+              ? approvedFieldIdentity(
+                  context.request,
+                  op.field,
+                  output.refs,
+                  context.sources,
+                )
+              : undefined;
+          if (identity?.question) {
+            const question = identity.question;
+            attempts.push({
+              time,
+              latencyMs: now() - time,
+              outcome: "semantic_mismatch",
+              reason: question,
+              usage: reply.usage,
+            });
+            return {
+              output: { kind: "clarification" as const, question, choices: [] },
+              attempts,
+              code: "field_identity_mismatch",
+            };
+          }
+          const key =
+            identity?.id ??
+            nominatedFieldKey(
+              context.request,
+              op.field,
+              output.refs,
+              context.sources,
+            );
           if (key && key !== op.field.id) {
             if (context.spec.fields.some((f) => f.id === key)) {
               const question =
@@ -1302,15 +1380,17 @@ export async function interpret(
           output.refs,
           context.sources,
           sourceTitles,
-          usesDestination(revision)
-            ? permittedCapacityDecision
-            : usesStandingRate(revision)
-              ? settledCapacityDecision
-              : usesDecisionApplicability(revision)
-                ? effectiveCapacityDecision
-                : usesVerifiedSelection(revision)
-                  ? currentCapacityDecision
-                  : capacityDecision,
+          revision === PROMPT_REVISION
+            ? issuedCapacityDecision
+            : usesDestination(revision)
+              ? permittedCapacityDecision
+              : usesStandingRate(revision)
+                ? settledCapacityDecision
+                : usesDecisionApplicability(revision)
+                  ? effectiveCapacityDecision
+                  : usesVerifiedSelection(revision)
+                    ? currentCapacityDecision
+                    : capacityDecision,
         )
       ) {
         attempts.push({
@@ -1495,6 +1575,22 @@ export async function interpret(
             attempts,
             code: numeric?.code ?? "money_clarification",
           };
+        }
+      }
+      if (revision === PROMPT_REVISION && output.kind === "proposal") {
+        const evaluated = reviewProposalDestination(context.request, output);
+        if (evaluated.kind !== "proposal") {
+          attempts.push({
+            time,
+            latencyMs: now() - time,
+            outcome: "semantic_mismatch",
+            reason:
+              evaluated.kind === "clarification"
+                ? evaluated.question
+                : evaluated.reason,
+            usage: reply.usage,
+          });
+          return { output: evaluated, attempts, code: "destination_mismatch" };
         }
       }
       attempts.push({

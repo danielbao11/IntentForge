@@ -333,15 +333,16 @@ const root = path.resolve(process.argv[2] ?? ".");
 const load = (file) => import(pathToFileURL(path.join(root, file)));
 const { createLocalStore: store } = await load("server/local-store.ts");
 const { createApp: app } = await load("server/http.ts");
-const { DESTINATION_REVISION, PROMPT_REVISION } = await load("server/ai.ts");
+const { DESTINATION_REVISION, TARGET_SCOPE_REVISION, PROMPT_REVISION } = await load("server/ai.ts");
+const measuredRevisions = [DESTINATION_REVISION, TARGET_SCOPE_REVISION ?? PROMPT_REVISION];
 const expected = json("casewise.json");
 const pairs = json("cases.json");
 assert.deepEqual(
-  [DESTINATION_REVISION, PROMPT_REVISION],
+  measuredRevisions,
   ["workshop-interpreter/21.1", "workshop-interpreter/21.2"],
 );
 const rows = [];
-for (const revision of [DESTINATION_REVISION, PROMPT_REVISION]) {
+for (const revision of measuredRevisions) {
   for (const pair of pairs)
     for (const fixture of pair.cases) {
       const observed = await runCase({ store, app, revision }, pair, fixture);

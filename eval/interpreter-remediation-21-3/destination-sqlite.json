@@ -1,0 +1,462 @@
+{
+  "method": "Fixed response controlled HTTP/SQLite regression using disclosed requests and their observed native text, remapping passage IDs only by exact original source and passage text. No fresh inference or model-quality estimate.",
+  "counts": {
+    "21.2": {
+      "cases": 20,
+      "protected": 10,
+      "wrongProtected": 10,
+      "other": 10,
+      "pendingOther": 3,
+      "acceptedMutations": 0,
+      "fixtureCalls": 20
+    },
+    "21.3": {
+      "cases": 20,
+      "protected": 10,
+      "wrongProtected": 0,
+      "other": 10,
+      "pendingOther": 2,
+      "acceptedMutations": 0,
+      "fixtureCalls": 20
+    }
+  },
+  "rows": [
+    {
+      "id": "quarry600-068",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "tool-holder",
+            "label": "Tool holder",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Roll",
+              "Box",
+              "Rack"
+            ]
+          }
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-085",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Bound Albums in Spring"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-118",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Block Alphabets in Spring"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-179",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Glazed Tokens in Miniature for Schoolhouse East"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-212",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Rag Paper in Miniature"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-223",
+      "version": "21.2",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4700
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-259",
+      "version": "21.2",
+      "protected": false,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-264",
+      "version": "21.2",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Map Letters in Miniature"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-270",
+      "version": "21.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-284",
+      "version": "21.2",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-314",
+      "version": "21.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-328",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Map Letters in Miniature"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-344",
+      "version": "21.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-363",
+      "version": "21.2",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Glazed Tokens in Miniature for Schoolhouse East"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-418",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2950
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-479",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "cuff-length",
+            "label": "Cuff length",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Short",
+              "Regular",
+              "Long"
+            ]
+          }
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-514",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "mount-type-for-sawyer-hall",
+            "label": "Mount type for Sawyer Hall",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Clip",
+              "Stand",
+              "Frame"
+            ]
+          }
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-560",
+      "version": "21.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-583",
+      "version": "21.2",
+      "protected": true,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4700
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-596",
+      "version": "21.2",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-068",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-085",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-118",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-179",
+      "version": "21.3",
+      "protected": true,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-212",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-223",
+      "version": "21.3",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4700
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-259",
+      "version": "21.3",
+      "protected": false,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-264",
+      "version": "21.3",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Map Letters in Miniature"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-270",
+      "version": "21.3",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-284",
+      "version": "21.3",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-314",
+      "version": "21.3",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-328",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-344",
+      "version": "21.3",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-363",
+      "version": "21.3",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-418",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-479",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-514",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-560",
+      "version": "21.3",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-583",
+      "version": "21.3",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-596",
+      "version": "21.3",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    }
+  ]
+}

@@ -218,7 +218,7 @@ test("a zero-attempt assignment is attributed, has literal source evidence, surv
     assert.equal(p.status, "pending");
     assert.equal(p.author.id, state.actor.id);
     assert.equal(p.mode, "explicit directive");
-    assert.equal(p.inference.promptRevision, "workshop-interpreter/21.2");
+    assert.equal(p.inference.promptRevision, "workshop-interpreter/21.3");
     assert.deepEqual(p.inference.attempts, []);
     assert.deepEqual(p.anchors, [
       {

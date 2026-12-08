@@ -124,5 +124,10 @@ jobs:
           python3 -B eval/interpreter-confirmation-600/report.py --verify
           python3 -B eval/interpreter-confirmation-600/price-diagnosis.py --verify
           python3 -B eval/interpreter-confirmation-600/diagnosis/diagnose.py --verify
+      - name: Replay the 21.3 corrections on disclosed inputs
+        run: |
+          python3 -B eval/interpreter-remediation-21-3/check.py
+          python3 -B eval/interpreter-remediation-21-3/earlier.py
+          python3 -B eval/interpreter-remediation-21-3/other-checks.py
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

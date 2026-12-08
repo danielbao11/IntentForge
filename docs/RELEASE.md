@@ -1,5 +1,9 @@
 # Release checklist
 
+## Research checkout 21.3
+
+The deployed release remains v1.1.4. The 600-case prospective comparison withheld 21.2. Its follow-up correction uses disclosed inputs. Verify that both original arms reproduce and inspect the development results with `python3 -B eval/interpreter-remediation-21-3/check.py` from a full checkout with Node 24. [Original release decision](../eval/interpreter-confirmation-600/release-decision.json) · [Correction evidence](../eval/interpreter-remediation-21-3)
+
 ## Fresh 600-case confirmation
 
 All 1,200 outcomes were collected and replayed. The candidate gained 11 valid prices, lost five previously exact capacity decisions and retained ten wrong drafts on protected controls. The net gain was six valid proposals. Two independent grading programs agreed on withholding the release. [Full results](../eval/interpreter-confirmation-600/RESULTS.md) · [Release decision](../eval/interpreter-confirmation-600/release-decision.json) · [Human price confirmation](../eval/price-choice-recovery/FRESH-METHOD.md)

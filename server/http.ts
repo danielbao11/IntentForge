@@ -50,7 +50,8 @@ import {
   freezeContext,
   interpret,
   requestPreflight,
-  readExplicitDirective,
+  readExplicitDecision,
+  TARGET_SCOPE_REVISION,
   PROMPT_REVISION,
   DECISION_APPLICABILITY_REVISION,
   STANDING_RATE_REVISION,
@@ -66,6 +67,7 @@ export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
     | typeof PROMPT_REVISION
+    | typeof TARGET_SCOPE_REVISION
     | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
@@ -578,8 +580,8 @@ export function createApp(store: Store, options: Options = {}) {
           b.parentId === undefined ? s.spec : undefined,
           options.interpreterRevision,
         );
-        const scopeRefusal = preflight?.output;
-        const scopeCode = preflight?.code;
+        let scopeRefusal = preflight?.output;
+        let scopeCode = preflight?.code;
         checkDraftContext(s, b, src);
         const parent =
           b.parentId === undefined ? undefined : lookup(s, b.parentId);
@@ -601,14 +603,19 @@ export function createApp(store: Store, options: Options = {}) {
         const sourceTitles = new Map(
           selected.map((item) => [item.id, item.title]),
         );
-        const direct =
+        const reading =
           scopeRefusal || options.interpreterRevision === SCOPE_PATCH_REVISION
             ? undefined
-            : readExplicitDirective(
+            : readExplicitDecision(
                 context,
                 options.interpreterRevision,
                 sourceTitles,
               );
+        const direct = reading?.kind === "proposal" ? reading : undefined;
+        if (reading && reading.kind !== "proposal") {
+          scopeRefusal = reading;
+          scopeCode = "destination_mismatch";
+        }
         demand(
           scopeRefusal || direct || provider,
           503,

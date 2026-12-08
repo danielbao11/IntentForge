@@ -1,5 +1,9 @@
 # Engineering log
 
+## Correcting proposal scope and identity after the 600-case study
+
+An issued capacity decision could be discarded as tentative. A nominated dropdown could use a derived key even when the contributor specified its storage key. An unquoted workshop title could absorb the venue. Other wrong drafts had the right literal but would edit a different destination, such as this room instead of a partner’s form. Revision 21.3 checks the requested destination, respects issued capacity evidence and explicit field identity, and asks about an ambiguous title boundary. Replay with the saved responses recovered seven exact supported edits and eliminated all 13 incorrect drafts. [Corrections and offline verification](../eval/interpreter-remediation-21-3) · [Original study](../eval/interpreter-confirmation-600/RESULTS.md)
+
 ## Fresh 600-case confirmation
 
 All 1,200 outcomes were collected and replayed. The candidate gained 11 valid prices, lost five previously exact capacity decisions and retained ten wrong drafts on protected controls. The net gain was six valid proposals. Two independent grading programs agreed on withholding the release. [Full results](../eval/interpreter-confirmation-600/RESULTS.md) · [Release decision](../eval/interpreter-confirmation-600/release-decision.json) · [Human price confirmation](../eval/price-choice-recovery/FRESH-METHOD.md)
