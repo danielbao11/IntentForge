@@ -82,6 +82,9 @@ test("a pinned document delegates one field; a comparison, second action or diff
     request + " Use Travel allowance.",
     "Use the approved enrollment limit from Signed minutes for the poster.",
     "Inspect the approved enrollment limit from Signed minutes.",
+    "Use the neighboring workshop's capacity from Signed minutes.",
+    "Use the grant application enrollment field from Signed minutes.",
+    "Set the capacity for another workshop from Signed minutes.",
     "Use the budget in Signed minutes.",
     "Use the capacity in Signed minutes and Travel allowance.",
     "Signed minutes covers a different activity. Use the enrollment limit from Signed minutes.",
@@ -222,6 +225,17 @@ test("the optional form control needs the requested field destination and a comp
     read("Follow the registration field instructions in Form sheet.", docs)
       ?.ops[0].op,
     "addField",
+  );
+  assert.equal(
+    read("Follow the staff survey field instructions in Form sheet.", docs),
+    undefined,
+  );
+  assert.equal(
+    read(
+      "Follow the neighboring workshop field instructions in Form sheet.",
+      docs,
+    ),
+    undefined,
   );
   assert.equal(
     read("Check the field instructions in Form sheet.", docs),
