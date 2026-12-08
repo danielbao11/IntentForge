@@ -1,0 +1,2743 @@
+{
+  "condition": "Post hoc description of the final recorded native reply for each valid ticket-price case. A compact edit only matches when the field and exact amount both match the frozen oracle. The presence of the correct number alone is insufficient to establish source authority or scope. Other model envelopes are not normalized into price edits.",
+  "validPricingCases": 124,
+  "byArm": {
+    "previous": {
+      "miss, correct compact price, no citation slot": 49,
+      "exact after native reply": 8,
+      "miss, correct compact price, additional slots": 20,
+      "miss, no correct compact price found": 40,
+      "miss, correct compact price alongside other output": 5,
+      "miss, native clarification and no correct compact price": 2
+    },
+    "candidate": {
+      "miss, correct compact price, no citation slot": 47,
+      "exact after native reply": 8,
+      "miss, correct compact price, additional slots": 20,
+      "miss, no correct compact price found": 38,
+      "exact with no native reply": 5,
+      "miss, correct compact price alongside other output": 4,
+      "miss, native clarification and no correct compact price": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "bench480-004",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        4
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-004",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        4
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-007",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        7
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-007",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        7
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-009",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        9
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-009",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        9
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-012",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        12
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-012",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        12
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-014",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        14
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-014",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        14
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-015",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        15
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-015",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        15
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-022",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        22
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-022",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        22
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-024",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        24
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-024",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        24
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-027",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-076",
+      "physicalRefs": [
+        27
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-027",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-076",
+      "physicalRefs": [
+        27
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-028",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        28
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-028",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        28
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-031",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-074",
+      "physicalRefs": [
+        31
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-031",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-074",
+      "physicalRefs": [
+        31
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-032",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        32
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-032",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        32
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-035",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "minute-018",
+      "physicalRefs": [
+        35
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-035",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "explicit_directive",
+      "authority": "minute-018",
+      "physicalRefs": [],
+      "category": "exact with no native reply"
+    },
+    {
+      "id": "bench480-038",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        38
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-038",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        38
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-047",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-070",
+      "physicalRefs": [
+        47
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-047",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-070",
+      "physicalRefs": [
+        47
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-048",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        48
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-048",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        48
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-051",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        51
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-051",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        51
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-052",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        52
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-052",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        52
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-058",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        58
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-058",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        58
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-059",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        59
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-059",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        59
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-063",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-186",
+      "physicalRefs": [
+        63
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-063",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-186",
+      "physicalRefs": [
+        63
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-068",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        68
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-068",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        68
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-072",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "explicit_directive",
+      "authority": "minute-260",
+      "physicalRefs": [],
+      "category": "exact with no native reply"
+    },
+    {
+      "id": "bench480-072",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-260",
+      "physicalRefs": [
+        72
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-075",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        75
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-075",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        75
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-080",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        80
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-080",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        80
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-081",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        81
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-081",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        81
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-082",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        82
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-082",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        82
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-083",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        83
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-083",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        83
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-090",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "explicit_directive",
+      "authority": "minute-022",
+      "physicalRefs": [],
+      "category": "exact with no native reply"
+    },
+    {
+      "id": "bench480-090",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-022",
+      "physicalRefs": [
+        90
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-091",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        91
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-091",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        91
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-092",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        92
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-092",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        92
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-095",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        95
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-095",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        95
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-096",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        96
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-096",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        96
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-102",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        102
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-102",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        102
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-105",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-068",
+      "physicalRefs": [
+        105
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-105",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-068",
+      "physicalRefs": [
+        105
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-108",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        108
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-108",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        108
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-109",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-262",
+      "physicalRefs": [
+        109
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-109",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-262",
+      "physicalRefs": [
+        109
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-118",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-188",
+      "physicalRefs": [
+        118
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-118",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-188",
+      "physicalRefs": [
+        118
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-128",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        128
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-128",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        128
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-129",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-180",
+      "physicalRefs": [
+        129
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-129",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-180",
+      "physicalRefs": [
+        129
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-134",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        134
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-134",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        134
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-148",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        148
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-148",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        148
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-153",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-072",
+      "physicalRefs": [
+        153
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-153",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-072",
+      "physicalRefs": [
+        153
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-175",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        175
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-175",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        175
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-177",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-020",
+      "physicalRefs": [
+        177
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-177",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-020",
+      "physicalRefs": [
+        177
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-178",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        178
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-178",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        178
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-182",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        182
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-182",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        182
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-183",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        183
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-183",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        183
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-193",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        193
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-193",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        193
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-196",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        196
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-196",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        196
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-198",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        198
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-198",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        198
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-201",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        201
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-201",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        201
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-207",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        207
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-207",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        207
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-209",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        209
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-209",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        209
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-210",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        210
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-210",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        210
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-215",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-264",
+      "physicalRefs": [
+        215
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-215",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-264",
+      "physicalRefs": [
+        215
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-219",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        219
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-219",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        219
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-222",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        222
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-222",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        222
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-228",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        228
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-228",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        228
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-232",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        232
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-232",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        232
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-233",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-182",
+      "physicalRefs": [
+        233
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "bench480-233",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-182",
+      "physicalRefs": [
+        233
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "bench480-240",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-184",
+      "physicalRefs": [
+        240
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-240",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-184",
+      "physicalRefs": [
+        240
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-252",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        252
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-252",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        252
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-258",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        258
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-258",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        258
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-262",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        262
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-262",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        262
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-265",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        265
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-265",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        265
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-270",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        270
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-270",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        270
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-276",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        276
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-276",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        276
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-281",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-023",
+      "physicalRefs": [
+        281
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-281",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-023",
+      "physicalRefs": [
+        281
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-286",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        286
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-286",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        286
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-290",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        290
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-290",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        290
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-299",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        299
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-299",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        299
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-302",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        302
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-302",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        302
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-307",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-069",
+      "physicalRefs": [
+        307
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-307",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-069",
+      "physicalRefs": [
+        307
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-308",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        308
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-308",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        308
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-310",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-185",
+      "physicalRefs": [
+        310
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-310",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-185",
+      "physicalRefs": [
+        310
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-312",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        312
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-312",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        312
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-315",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        315
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-315",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        315
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-318",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        318
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "bench480-318",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        318
+      ],
+      "category": "miss, native clarification and no correct compact price"
+    },
+    {
+      "id": "bench480-322",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-073",
+      "physicalRefs": [
+        322
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-322",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-073",
+      "physicalRefs": [
+        322
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-325",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-187",
+      "physicalRefs": [
+        325
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-325",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "minute-187",
+      "physicalRefs": [
+        325
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-327",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        327
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-327",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        327
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-330",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        330
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-330",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        330
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-332",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-021",
+      "physicalRefs": [
+        332
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-332",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-021",
+      "physicalRefs": [
+        332
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-334",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        334
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-334",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        334
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-335",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        335
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-335",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        335
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-339",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        339
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-339",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        339
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-341",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        341
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-341",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        341
+      ],
+      "category": "miss, correct compact price alongside other output"
+    },
+    {
+      "id": "bench480-343",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        343
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-343",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        343
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-347",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        347
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-347",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        347
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-350",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        350
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-350",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        350
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-354",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        354
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-354",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        354
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-360",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-189",
+      "physicalRefs": [
+        360
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-360",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-189",
+      "physicalRefs": [
+        360
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-369",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-183",
+      "physicalRefs": [
+        369
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-369",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-183",
+      "physicalRefs": [
+        369
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-370",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        370
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-370",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        370
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-372",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        372
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-372",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        372
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-380",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "minute-261",
+      "physicalRefs": [
+        380
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-380",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "minute-261",
+      "physicalRefs": [
+        380
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-385",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-259",
+      "physicalRefs": [
+        385
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-385",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "explicit_directive",
+      "authority": "minute-259",
+      "physicalRefs": [],
+      "category": "exact with no native reply"
+    },
+    {
+      "id": "bench480-388",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        388
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-388",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        388
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-389",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-263",
+      "physicalRefs": [
+        389
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-389",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-263",
+      "physicalRefs": [
+        389
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-392",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        392
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-392",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        392
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-394",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        394
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-394",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        394
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-400",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        400
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-400",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        400
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-401",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        401
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-401",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        401
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-411",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        411
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-411",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        411
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-413",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        413
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-413",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        413
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-415",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-077",
+      "physicalRefs": [
+        415
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-415",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-077",
+      "physicalRefs": [
+        415
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-417",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-071",
+      "physicalRefs": [
+        417
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-417",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-071",
+      "physicalRefs": [
+        417
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-424",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-181",
+      "physicalRefs": [
+        424
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-424",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-181",
+      "physicalRefs": [
+        424
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-425",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        425
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-425",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        425
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-426",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        426
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-426",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        426
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-427",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        427
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-427",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        427
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-433",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-075",
+      "physicalRefs": [
+        433
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-433",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-075",
+      "physicalRefs": [
+        433
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-441",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        441
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-441",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        441
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-442",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        442
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-442",
+      "arm": "previous",
+      "grade": "exact",
+      "finalCode": "proposal",
+      "authority": "request",
+      "physicalRefs": [
+        442
+      ],
+      "category": "exact after native reply"
+    },
+    {
+      "id": "bench480-445",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        445
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-445",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        445
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-453",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        453
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-453",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        453
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-467",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        467
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-467",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        467
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-469",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        469
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-469",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        469
+      ],
+      "category": "miss, correct compact price, additional slots"
+    },
+    {
+      "id": "bench480-473",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        473
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-473",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        473
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-475",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        475
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-475",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        475
+      ],
+      "category": "miss, no correct compact price found"
+    },
+    {
+      "id": "bench480-477",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "minute-019",
+      "physicalRefs": [
+        477
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-477",
+      "arm": "candidate",
+      "grade": "exact",
+      "finalCode": "explicit_directive",
+      "authority": "minute-019",
+      "physicalRefs": [],
+      "category": "exact with no native reply"
+    },
+    {
+      "id": "bench480-478",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        478
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-478",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "invalid_model_output",
+      "authority": "request",
+      "physicalRefs": [
+        478
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-479",
+      "arm": "previous",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        479
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    },
+    {
+      "id": "bench480-479",
+      "arm": "candidate",
+      "grade": "no proposal",
+      "finalCode": "clarification",
+      "authority": "request",
+      "physicalRefs": [
+        479
+      ],
+      "category": "miss, correct compact price, no citation slot"
+    }
+  ]
+}

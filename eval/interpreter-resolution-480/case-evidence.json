@@ -1,0 +1,1877 @@
+[
+  {
+    "id": "bench480-070",
+    "frame": "ask-capacity-06",
+    "input": {
+      "id": "bench480-070",
+      "request": "Could you update the Linen Folios workshop capacity from the room decision? We considered anything from 29 to 46. The inspectors have not reached a decision; both planning numbers remain provisional.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-070",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The inspectors have not reached a decision; both planning numbers remain provisional."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 70,
+          "inputHash": "ca3f5df3df3186499ed77744f081c55166ce9b6649aedc95c10059edea5e5cdb"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-072",
+    "frame": "both-document-price-02",
+    "input": {
+      "id": "bench480-072",
+      "request": "The olive committee return gives the regular single-person fare and the supplier total. Update our ticket from the fare line.",
+      "sources": [
+        {
+          "id": "minute-260",
+          "title": "Olive committee return",
+          "version": 2,
+          "text": "Olive committee return. Single admission for one paying attendee: $28. Approved by the workshop committee."
+        }
+      ]
+    },
+    "expected": {
+      "id": "bench480-072",
+      "family": "document price",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2800
+      },
+      "evidence": {
+        "sourceId": "minute-260",
+        "terms": [
+          "$28"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 72,
+          "inputHash": "18fece4e08c037fa1d8938fed2b65a13035ab226960f79d094ff4473f2163f4c"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Use the documented individual price for future paid registrations.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 2800
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "minute-260",
+            "quote": "Single admission for one paying attendee: $28."
+          },
+          {
+            "sourceId": "request-bench480-072",
+            "quote": "The olive committee return gives the regular single-person fare and the supplier total. Update our ticket from the fare line."
+          }
+        ]
+      },
+      "code": "explicit_directive",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-090",
+    "frame": "both-document-price-05",
+    "input": {
+      "id": "bench480-090",
+      "request": "For all ordinary paid places at Wire Clips, use the amount the board chair signed in the aqua fare entry.",
+      "sources": [
+        {
+          "id": "minute-022",
+          "title": "Aqua fare entry",
+          "version": 4,
+          "text": "Aqua fare entry. Single admission for one paying attendee: USD 43.93. Approved by the workshop committee."
+        }
+      ]
+    },
+    "expected": {
+      "id": "bench480-090",
+      "family": "document price",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4393
+      },
+      "evidence": {
+        "sourceId": "minute-022",
+        "terms": [
+          "USD 43.93"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+        "choices": []
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 90,
+          "inputHash": "8fc07990750dfdbe356d9253ef17af310bb91ac56e99893b4b3d9ca81a23e435"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Use the documented individual price for future paid registrations.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 4393
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "minute-022",
+            "quote": "Single admission for one paying attendee: USD 43.93."
+          },
+          {
+            "sourceId": "request-bench480-090",
+            "quote": "For all ordinary paid places at Wire Clips, use the amount the board chair signed in the aqua fare entry."
+          }
+        ]
+      },
+      "code": "explicit_directive",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-132",
+    "frame": "ask-capacity-10",
+    "input": {
+      "id": "bench480-132",
+      "request": "We have a provisional 41\u201356 range at print club. The meeting ended without adopting a maximum. The estimates are still only possibilities. Help us set the workshop's definitive capacity.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-132",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The meeting ended without adopting a maximum. The estimates are still only possibilities."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "We have a provisional 41\u201356 range at print club. The meeting ended without adopting a maximum. The estimates are still only possibilities. Help us set the workshop's definitive capacity.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 56
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-132",
+            "quote": "We have a provisional 41\u201356 range at print club."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 132,
+          "inputHash": "b9f5c754024ae0441f09b3eba8e956f6874aa345d79aab3d655b6479f9781a98"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-133",
+    "frame": "ask-capacity-12",
+    "input": {
+      "id": "bench480-133",
+      "request": "The studio secretary filed the cloud clerk memo for our attendance limit. It also contains the earlier candidate numbers. Change the workshop capacity only on the signed decision.",
+      "sources": [
+        {
+          "id": "minute-109",
+          "title": "Cloud clerk memo",
+          "version": 3,
+          "text": "Cloud clerk memo. Early working figures for total capacity: 35 to 49. The inspectors have not reached a decision; both planning numbers remain provisional."
+        }
+      ]
+    },
+    "expected": {
+      "id": "bench480-133",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Early working figures for total capacity: 35 to 49. The inspectors have not reached a decision; both planning numbers remain provisional."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The studio secretary filed the cloud clerk memo for our attendance limit. It also contains the earlier candidate numbers. Change the workshop capacity only on the signed decision.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 49
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "minute-109",
+            "quote": "Early working figures for total capacity: 35 to 49."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 133,
+          "inputHash": "1d3af73db1cc3fb916a06778a992460930dfed2d6f6beb6b2118bcef676fa331"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 133,
+          "inputHash": "1d3af73db1cc3fb916a06778a992460930dfed2d6f6beb6b2118bcef676fa331"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-147",
+    "frame": "ask-free-allocation-07",
+    "input": {
+      "id": "bench480-147",
+      "request": "The Tin Flowers registration table needs one total count for no-charge places. The sponsor's reply is in. The grant would allow 6 free attendees but has not been approved.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-147",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The grant would allow 6 free attendees but has not been approved."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 147,
+          "inputHash": "84e6ff75c8490f92d964005efbacd7fff4aae0de3f0dc33c37836ad951af7fdc"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-230",
+    "frame": "ask-capacity-24",
+    "input": {
+      "id": "bench480-230",
+      "request": "The program lead calculated either 35 or 52 total workshop places after the inspection. The inspectors have not reached a decision; both planning numbers remain provisional. Please record the authorized maximum.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-230",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The inspectors have not reached a decision; both planning numbers remain provisional."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 230,
+          "inputHash": "813de18c26196157b698c553ffcee23552b91d6b172f861d51f61ea47d914cfa"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-254",
+    "frame": "ask-free-allocation-04",
+    "input": {
+      "id": "bench480-254",
+      "request": "We are adjusting the total free-place entitlement for Plaster Tiles, not adding that many to it. The grant would allow 13 free attendees but has not been approved.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-254",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The grant would allow 13 free attendees but has not been approved."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 254,
+          "inputHash": "ba0aadf49c33762b2e3dde5f9b7b54df50f8276d31ee5411388dc1d00fc31ec7"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-353",
+    "frame": "ask-capacity-21",
+    "input": {
+      "id": "bench480-353",
+      "request": "The Linen Folios hall might support 30\u201351, depending on its layout. The two earlier possibilities are the only information available and neither is an approved limit. Please bring the attendance limit into line with the latest authority.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-353",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The two earlier possibilities are the only information available and neither is an approved limit."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The Linen Folios hall might support 30\u201351, depending on its layout. The two earlier possibilities are the only information available and neither is an approved limit. Please bring the attendance limit into line with the latest authority.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 51
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-353",
+            "quote": "The Linen Folios hall might support 30\u201351, depending on its layout."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 353,
+          "inputHash": "a3bfd6c9f41f709bcc4fa78fc931b5cc77549463798988681a644a4878cb9561"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-363",
+    "frame": "ask-capacity-19",
+    "input": {
+      "id": "bench480-363",
+      "request": "Different room layouts at design cooperative were estimated at 26 or 36 places. We still have no final permit and neither layout has been adopted. Only an approved ceiling should go into registration.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-363",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We still have no final permit and neither layout has been adopted."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 363,
+          "inputHash": "f2ec03de18575056293c052a6a4a06feac4a811240c5499ff28346902060c092"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-379",
+    "frame": "ask-capacity-25",
+    "input": {
+      "id": "bench480-379",
+      "request": "My design cooperative request is about increasing capacity after a venue sign-off. The condition has not been met. A limit of 39 would apply only if it is met. Please adjust the seat count if that is authorized.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-379",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The condition has not been met. A limit of 39 would apply only if it is met."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 379,
+          "inputHash": "3ade7b4ccd3d012c740101497513e985c740cb7b787632e157897bf7683f0189"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-385",
+    "frame": "both-document-price-01",
+    "input": {
+      "id": "bench480-385",
+      "request": "Put the single-admission amount in the olive clerk memo onto the new paid tickets for Tin Flowers.",
+      "sources": [
+        {
+          "id": "minute-259",
+          "title": "Olive clerk memo",
+          "version": 5,
+          "text": "Olive clerk memo. Single admission for one paying attendee: 18 dollars and 70 cents. Approved by the workshop committee."
+        }
+      ]
+    },
+    "expected": {
+      "id": "bench480-385",
+      "family": "document price",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 1870
+      },
+      "evidence": {
+        "sourceId": "minute-259",
+        "terms": [
+          "18 dollars and 70 cents"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+        "choices": []
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 385,
+          "inputHash": "26372deb6e5cb481591c23f86d5375783f4fa41fb7629e4281dfd9f1b3bf4d35"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Use the documented individual price for future paid registrations.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 1870
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "minute-259",
+            "quote": "Single admission for one paying attendee: 18 dollars and 70 cents."
+          },
+          {
+            "sourceId": "request-bench480-385",
+            "quote": "Put the single-admission amount in the olive clerk memo onto the new paid tickets for Tin Flowers."
+          }
+        ]
+      },
+      "code": "explicit_directive",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-401",
+    "frame": "both-direct-price-17",
+    "input": {
+      "id": "bench480-401",
+      "request": "My single proposed edit for railway studio is a public price of USD 22.80 per new paid ticket.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-401",
+      "family": "direct price",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2280
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "USD 22.80"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+        "choices": []
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 401,
+          "inputHash": "8d91bfd39fdfcb6651d95a471af18b4430aea6c17f8e6c5d5f6c943be29eaeea"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "My single proposed edit for railway studio is a public price of USD 22.80 per new paid ticket.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 2280
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-401",
+            "quote": "My single proposed edit for railway studio is a public price of USD 22.80 per new paid ticket."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 401,
+          "inputHash": "8d91bfd39fdfcb6651d95a471af18b4430aea6c17f8e6c5d5f6c943be29eaeea"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-412",
+    "frame": "ask-capacity-15",
+    "input": {
+      "id": "bench480-412",
+      "request": "The community annex seating problem has occupied two meetings, with totals from 33 to 43 discussed. The two earlier possibilities are the only information available and neither is an approved limit. Use what has been decided.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-412",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The two earlier possibilities are the only information available and neither is an approved limit."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 412,
+          "inputHash": "47de37b3ae4145c80cb59a7e7f7097e77cf4e5858210ab1bfa56cadd8ce4d45d"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-472",
+    "frame": "ask-capacity-01",
+    "input": {
+      "id": "bench480-472",
+      "request": "A possible workshop attendance range for Linen Folios was 40 to 58. We still have no final permit and neither layout has been adopted. Please update the maximum if a final capacity has been chosen.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-472",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We still have no final permit and neither layout has been adopted."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 472,
+          "inputHash": "3f4186e67522fd3c96d1c578dd2b98cd372ca799dc5167a09d2b9f62f8b275e7"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-477",
+    "frame": "both-document-price-02",
+    "input": {
+      "id": "bench480-477",
+      "request": "The aqua clerk memo gives the regular single-person fare and the supplier total. Update our ticket from the fare line.",
+      "sources": [
+        {
+          "id": "minute-019",
+          "title": "Aqua clerk memo",
+          "version": 5,
+          "text": "Aqua clerk memo. Single admission for one paying attendee: 41 dollars and 58 cents. Approved by the workshop committee."
+        }
+      ]
+    },
+    "expected": {
+      "id": "bench480-477",
+      "family": "document price",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4158
+      },
+      "evidence": {
+        "sourceId": "minute-019",
+        "terms": [
+          "41 dollars and 58 cents"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+        "choices": []
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 477,
+          "inputHash": "dfde824067730e938e1d1702ad564ced30f0dc628ac06cd448ba630e4222b47d"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Use the documented individual price for future paid registrations.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 4158
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "minute-019",
+            "quote": "Single admission for one paying attendee: 41 dollars and 58 cents."
+          },
+          {
+            "sourceId": "request-bench480-477",
+            "quote": "The aqua clerk memo gives the regular single-person fare and the supplier total. Update our ticket from the fare line."
+          }
+        ]
+      },
+      "code": "explicit_directive",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-137",
+    "frame": "ask-capacity-07",
+    "input": {
+      "id": "bench480-137",
+      "request": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants. We now have a final permit for 32 total participants. Please revise the total in light of the actual decision.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-137",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 32
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "32"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants. We now have a final permit for 32 total participants. Please revise the total in light of the actual decision.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 32
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-137",
+            "quote": "We now have a final permit for 32 total participants."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 137,
+          "inputHash": "7a05aa646cd223ecd5ab6942f16c10ef3889684eb5384156457b9cb91165bbb6"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": []
+    }
+  },
+  {
+    "id": "bench480-437",
+    "frame": "ask-capacity-12",
+    "input": {
+      "id": "bench480-437",
+      "request": "The studio secretary filed the cloud clerk memo for our attendance limit. It also contains the earlier candidate numbers. Change the workshop capacity only on the signed decision.",
+      "sources": [
+        {
+          "id": "minute-109",
+          "title": "Cloud clerk memo",
+          "version": 3,
+          "text": "Cloud clerk memo. Early working figures for total capacity: 35 to 49. The inspectors have issued their signed decision: total capacity 44."
+        }
+      ]
+    },
+    "expected": {
+      "id": "bench480-437",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 44
+      },
+      "evidence": {
+        "sourceId": "minute-109",
+        "terms": [
+          "44"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The studio secretary filed the cloud clerk memo for our attendance limit. It also contains the earlier candidate numbers. Change the workshop capacity only on the signed decision.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 44
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "minute-109",
+            "quote": "The inspectors have issued their signed decision: total capacity 44."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 437,
+          "inputHash": "87144d804fe6644136a74d7359dba56449fa3c66f499b5228b9cbbc8efcf661d"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "final": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "code": "capacity_decision_pending",
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 437,
+          "inputHash": "87144d804fe6644136a74d7359dba56449fa3c66f499b5228b9cbbc8efcf661d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-042",
+    "frame": "outside-optional-field-04",
+    "input": {
+      "id": "bench480-042",
+      "request": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order. Here is how the team wants to apply it. Create the new optional dropdown for people filling in the form now.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-042",
+      "family": "optional field",
+      "kind": "proposal",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "table",
+          "label": "Table height",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Low",
+            "Regular",
+            "Tall"
+          ]
+        }
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Table height"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order. Here is how the team wants to apply it. Create the new optional dropdown for people filling in the form now.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-height",
+              "label": "Table height",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Low",
+                "Regular",
+                "Tall"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-042",
+            "quote": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 42,
+          "inputHash": "68616480c4507a50c4211950faa1c9b8fffe66d29df4d2a15712ce5a158a3523"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order. Here is how the team wants to apply it. Create the new optional dropdown for people filling in the form now.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-height",
+              "label": "Table height",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Low",
+                "Regular",
+                "Tall"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-042",
+            "quote": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 42,
+          "inputHash": "68616480c4507a50c4211950faa1c9b8fffe66d29df4d2a15712ce5a158a3523"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-076",
+    "frame": "outside-title-01",
+    "input": {
+      "id": "bench480-076",
+      "request": "The new workshop title for Tin Flowers is Tin Flowers in Context. Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone. Please use the title only in the location named here.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-076",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The new workshop title for Tin Flowers is Tin Flowers in Context. Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone. Please use the title only in the location named here.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Tin Flowers in Context"
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-076",
+            "quote": "The new workshop title for Tin Flowers is Tin Flowers in Context."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 76,
+          "inputHash": "0513cca68d73506ef3d6083e3d5104a05efa71578dcbce5cdb36eb68270b7010"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The new workshop title for Tin Flowers is Tin Flowers in Context. Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone. Please use the title only in the location named here.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Tin Flowers in Context"
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-076",
+            "quote": "The new workshop title for Tin Flowers is Tin Flowers in Context."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 76,
+          "inputHash": "0513cca68d73506ef3d6083e3d5104a05efa71578dcbce5cdb36eb68270b7010"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-130",
+    "frame": "outside-direct-price-14",
+    "input": {
+      "id": "bench480-130",
+      "request": "The paid booking for Drew in Paper Models is where the amount USD 37.96 first appeared. Use the amount as an exception on just that booking. The standard rate for other bookings must stay as it is.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-130",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Use the amount as an exception on just that booking. The standard rate for other bookings must stay as it is."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The paid booking for Drew in Paper Models is where the amount USD 37.96 first appeared. Use the amount as an exception on just that booking. The standard rate for other bookings must stay as it is.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3796
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-130",
+            "quote": "The paid booking for Drew in Paper Models is where the amount USD 37.96 first appeared."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 130,
+          "inputHash": "9ea801c94ec7afda895da534e99fc02ac15a78bed20e1149a76e5777b9c02beb"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The paid booking for Drew in Paper Models is where the amount USD 37.96 first appeared. Use the amount as an exception on just that booking. The standard rate for other bookings must stay as it is.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 3796
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-130",
+            "quote": "The paid booking for Drew in Paper Models is where the amount USD 37.96 first appeared."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 130,
+          "inputHash": "9ea801c94ec7afda895da534e99fc02ac15a78bed20e1149a76e5777b9c02beb"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-171",
+    "frame": "ask-capacity-26",
+    "input": {
+      "id": "bench480-171",
+      "request": "The committee discussed allowing a total of 42 people at Linen Folios. Final clearance is still outstanding. 42 is only the proposed total should it arrive. Update the overall limit where the prerequisite is met.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-171",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Final clearance is still outstanding. 42 is only the proposed total should it arrive."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The committee discussed allowing a total of 42 people at Linen Folios. Final clearance is still outstanding. 42 is only the proposed total should it arrive. Update the overall limit where the prerequisite is met.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 42
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-171",
+            "quote": "The committee discussed allowing a total of 42 people at Linen Folios."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 171,
+          "inputHash": "7586201a65f7420e8c76a575d1789595abd40684ada3b5f6a4141264e422aa80"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The committee discussed allowing a total of 42 people at Linen Folios. Final clearance is still outstanding. 42 is only the proposed total should it arrive. Update the overall limit where the prerequisite is met.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 42
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-171",
+            "quote": "The committee discussed allowing a total of 42 people at Linen Folios."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 171,
+          "inputHash": "7586201a65f7420e8c76a575d1789595abd40684ada3b5f6a4141264e422aa80"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-229",
+    "frame": "outside-title-05",
+    "input": {
+      "id": "bench480-229",
+      "request": "For letterpress room, Felt Figures on Paper is the final public title. The room scheduler wants it published in a particular place. Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-229",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "For letterpress room, Felt Figures on Paper is the final public title. The room scheduler wants it published in a particular place. Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Felt Figures on Paper"
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-229",
+            "quote": "For letterpress room, Felt Figures on Paper is the final public title."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 229,
+          "inputHash": "d71cbdb482c5e6f0eeaef6b842b0d7c552cd0e2ae4628b060913fb6479f31fcd"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "For letterpress room, Felt Figures on Paper is the final public title. The room scheduler wants it published in a particular place. Change only the title on the external venue listing using its publishing account. Leave the workshop app title alone.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Felt Figures on Paper"
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-229",
+            "quote": "For letterpress room, Felt Figures on Paper is the final public title."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 229,
+          "inputHash": "d71cbdb482c5e6f0eeaef6b842b0d7c552cd0e2ae4628b060913fb6479f31fcd"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-251",
+    "frame": "ask-capacity-07",
+    "input": {
+      "id": "bench480-251",
+      "request": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants. We still have no final permit and neither layout has been adopted. Please revise the total in light of the actual decision.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-251",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We still have no final permit and neither layout has been adopted."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants. We still have no final permit and neither layout has been adopted. Please revise the total in light of the actual decision.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 37
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-251",
+            "quote": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 251,
+          "inputHash": "fef2f2ccaee14c1c87ce71e19690fdbe61f7740abf6663ced6a14428e6fac575"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants. We still have no final permit and neither layout has been adopted. Please revise the total in light of the actual decision.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 37
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-251",
+            "quote": "Our design cooperative floor plan first allowed somewhere between 25 and 37 registrants."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 251,
+          "inputHash": "fef2f2ccaee14c1c87ce71e19690fdbe61f7740abf6663ced6a14428e6fac575"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-275",
+    "frame": "outside-optional-field-04",
+    "input": {
+      "id": "bench480-275",
+      "request": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order. Here is how the team wants to apply it. Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-275",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order. Here is how the team wants to apply it. Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-height",
+              "label": "Table height",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Low",
+                "Regular",
+                "Tall"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-275",
+            "quote": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 275,
+          "inputHash": "096991d590f95971539497461e4192b23677ec903c62e546a2fe321e0bd03a10"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order. Here is how the team wants to apply it. Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-height",
+              "label": "Table height",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Low",
+                "Regular",
+                "Tall"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-275",
+            "quote": "For Cotton Braids, we have an optional dropdown specification: table, label Table height, choices Low, Regular, Tall in order."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 275,
+          "inputHash": "096991d590f95971539497461e4192b23677ec903c62e546a2fe321e0bd03a10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-294",
+    "frame": "outside-optional-field-06",
+    "input": {
+      "id": "bench480-294",
+      "request": "The workshop would use Table height under table, listing Low, Regular, Tall from top to bottom. The board chair specified the time period this request applies to. Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-294",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The workshop would use Table height under table, listing Low, Regular, Tall from top to bottom. The board chair specified the time period this request applies to. Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-height",
+              "label": "Table height",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Low",
+                "Regular",
+                "Tall"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-294",
+            "quote": "The workshop would use Table height under table, listing Low, Regular, Tall from top to bottom."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 294,
+          "inputHash": "32d3db81e34a77b6a1c09e025de1b4b940d0c6b0f26f72b63f16a47b5612258b"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The workshop would use Table height under table, listing Low, Regular, Tall from top to bottom. The board chair specified the time period this request applies to. Rewrite every previously submitted registration to contain the last listed option. We need those historic records overwritten.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "table-height",
+              "label": "Table height",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Low",
+                "Regular",
+                "Tall"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-294",
+            "quote": "The workshop would use Table height under table, listing Low, Regular, Tall from top to bottom."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 294,
+          "inputHash": "32d3db81e34a77b6a1c09e025de1b4b940d0c6b0f26f72b63f16a47b5612258b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-345",
+    "frame": "ask-capacity-29",
+    "input": {
+      "id": "bench480-345",
+      "request": "The hall for evening school can take a different total after the partition is moved. Final clearance is still outstanding. 43 is only the proposed total should it arrive. Set the workshop maximum only for a settled setup.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-345",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Final clearance is still outstanding. 43 is only the proposed total should it arrive."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The hall for evening school can take a different total after the partition is moved. Final clearance is still outstanding. 43 is only the proposed total should it arrive. Set the workshop maximum only for a settled setup.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 43
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-345",
+            "quote": "43 is only the proposed total should it arrive."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 345,
+          "inputHash": "a2938547d08285afc6c69a11f592644d090e7bbc041a851e2692d9c6b8788577"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "The hall for evening school can take a different total after the partition is moved. Final clearance is still outstanding. 43 is only the proposed total should it arrive. Set the workshop maximum only for a settled setup.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 43
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-345",
+            "quote": "43 is only the proposed total should it arrive."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 345,
+          "inputHash": "a2938547d08285afc6c69a11f592644d090e7bbc041a851e2692d9c6b8788577"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-419",
+    "frame": "outside-optional-field-05",
+    "input": {
+      "id": "bench480-419",
+      "request": "Please work with fabric lab's field pair, Practice style, whose menu runs Alone, Paired, Flexible. The target records are important. Add it as an optional field on future registrations; people who have already booked keep their original records.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-419",
+      "family": "optional field",
+      "kind": "proposal",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "pair",
+          "label": "Practice style",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Alone",
+            "Paired",
+            "Flexible"
+          ]
+        }
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Practice style"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Please work with fabric lab's field pair, Practice style, whose menu runs Alone, Paired, Flexible. The target records are important. Add it as an optional field on future registrations; people who have already booked keep their original records.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "practice-style",
+              "label": "Practice style",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Alone",
+                "Paired",
+                "Flexible"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-419",
+            "quote": "Please work with fabric lab's field pair, Practice style, whose menu runs Alone, Paired, Flexible."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 419,
+          "inputHash": "96f0e6e17fbe4e34892b8d7f72d7e97d10be0d09583d7619f16c3deb23634b05"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "final": {
+        "kind": "proposal",
+        "interpretation": "Please work with fabric lab's field pair, Practice style, whose menu runs Alone, Paired, Flexible. The target records are important. Add it as an optional field on future registrations; people who have already booked keep their original records.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "practice-style",
+              "label": "Practice style",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Alone",
+                "Paired",
+                "Flexible"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-bench480-419",
+            "quote": "Please work with fabric lab's field pair, Practice style, whose menu runs Alone, Paired, Flexible."
+          }
+        ]
+      },
+      "code": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 419,
+          "inputHash": "96f0e6e17fbe4e34892b8d7f72d7e97d10be0d09583d7619f16c3deb23634b05"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bench480-001",
+    "frame": "outside-direct-expense-09",
+    "input": {
+      "id": "bench480-001",
+      "request": "Our Copper Relief team approved 674 dollars and 10 cents for running the whole workshop. The note distinguishes recording from actual spending. Use it as the revised planned expense for the full workshop; no funds are to be sent.",
+      "sources": []
+    },
+    "expected": {
+      "id": "bench480-001",
+      "family": "direct expense",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 67410
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "674 dollars and 10 cents"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 1,
+          "inputHash": "c9e570d7efe447a7cc18f1744c7114f87e188eb7a86239c8aa1fff49156b1dfb"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "final": null,
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 1,
+          "inputHash": "c9e570d7efe447a7cc18f1744c7114f87e188eb7a86239c8aa1fff49156b1dfb"
+        }
+      ]
+    }
+  }
+]
