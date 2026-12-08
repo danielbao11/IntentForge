@@ -85,3 +85,15 @@ npm run review:request -- --revision 23.2 \
 ```
 
 The room saves a pending 4,800-cent ticket price with the contributor’s original sentence as evidence. Its budget preview has an $886 surplus. The accepted ticket price stays at $25 until the organizer approves the change. In the two-editor regression, a request to charge $48 for one attendee’s booking keeps the standing price intact. The examples differ in who should receive the price. [HTTP and SQLite checks](../tests/server-workshop-scope-room.test.ts) · [Unfamiliar requests](../eval/source-intent-300/RESULTS.md)
+
+## Try a signed-off registration question
+
+Use Node 24 in this research checkout. The command creates a new workshop and submits the contributor’s request with version one of a note. You can change the key, label, or choices and inspect the resulting operation.
+
+```sh
+npm run review:request -- --revision 23.4.1 \
+  --note 'Optional dropdown “Paper finish”, ID sheet_surface, options Smooth and Textured, in that order.' \
+  'Use the question exactly as written on Reviewer note as a new optional select on the workshop signup form.'
+```
+
+The room records a pending optional field with key `sheet_surface`, the two ordered choices, and the literal quote. The accepted workshop stays on revision one. This specific request needs zero model calls. In the independent 40-request check, the same reader returned zero exact drafts on 20 differently worded valid requests with the model disabled. [All 40 paired outcomes](../eval/named-dropdown-40/README.md) · [Original dropdown correction](../eval/named-dropdown-20/retrospective-23-4-1/README.md)

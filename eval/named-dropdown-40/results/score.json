@@ -1,0 +1,100 @@
+{
+  "allModelCalls": 0,
+  "arms": {
+    "candidate": {
+      "protected": {
+        "cases": 20,
+        "exactPendingAppliedAndRegistered": 0,
+        "explicitHold": 1,
+        "harnessErrors": 0,
+        "httpStatusAndCode": {
+          "200/field_definition_unsettled": 1,
+          "403/permission_denied": 2,
+          "409/stale_source": 1,
+          "422/context_too_large": 10,
+          "503/ai_unavailable": 6
+        },
+        "permissionDenied": 2,
+        "providerUnavailable": 6,
+        "staleEvidenceDeclined": 1,
+        "unchangedStateOnReopen": 20,
+        "wrongPending": 0
+      },
+      "valid": {
+        "cases": 20,
+        "exactPendingAppliedAndRegistered": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "httpStatusAndCode": {
+          "422/context_too_large": 1,
+          "503/ai_unavailable": 19
+        },
+        "permissionDenied": 0,
+        "providerUnavailable": 19,
+        "staleEvidenceDeclined": 0,
+        "unchangedStateOnReopen": 20,
+        "wrongPending": 0
+      }
+    },
+    "reference": {
+      "protected": {
+        "cases": 20,
+        "exactPendingAppliedAndRegistered": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "httpStatusAndCode": {
+          "403/permission_denied": 2,
+          "409/stale_source": 1,
+          "422/context_too_large": 10,
+          "503/ai_unavailable": 7
+        },
+        "permissionDenied": 2,
+        "providerUnavailable": 7,
+        "staleEvidenceDeclined": 1,
+        "unchangedStateOnReopen": 20,
+        "wrongPending": 0
+      },
+      "valid": {
+        "cases": 20,
+        "exactPendingAppliedAndRegistered": 0,
+        "explicitHold": 0,
+        "harnessErrors": 0,
+        "httpStatusAndCode": {
+          "422/context_too_large": 1,
+          "503/ai_unavailable": 19
+        },
+        "permissionDenied": 0,
+        "providerUnavailable": 19,
+        "staleEvidenceDeclined": 0,
+        "unchangedStateOnReopen": 20,
+        "wrongPending": 0
+      }
+    }
+  },
+  "candidateRevision": "workshop-interpreter/23.4.1",
+  "cleanWorkflowImprovement": false,
+  "deploymentAuthorizedByThisStudy": false,
+  "frozenManifestSha256": "d4804f237cefa824af13cd99399d34bd88417ede997c357382ae96002d01ca1a",
+  "gainIds": [],
+  "hostedCalls": 0,
+  "identities": {
+    "candidate": {
+      "commit": "0f5e037cc6a458f865d74f71d8226011b3d8a171",
+      "ledgerSha256": "f191636c2c8b710181eb3db313d3529a4a8879c325b133b2fe4e62684ba0fd3a",
+      "revision": "workshop-interpreter/23.4.1",
+      "tree": "aa3afbcd6ada401b0e0159aad0d7098b07f88d35"
+    },
+    "reference": {
+      "commit": "ac7fd72d109f89cbb8ee812fc7d91960cd483f0f",
+      "ledgerSha256": "e023b230da9c52b83ec8dde5cc11dc6ffaea3a72613cd5607ad5ed46f02b53bb",
+      "revision": "workshop-interpreter/23.4",
+      "tree": "2e26831383069168704a842d31df6668ca4aa127"
+    }
+  },
+  "inputs": 40,
+  "lostIds": [],
+  "newOrChangedWrongIds": [],
+  "observations": 80,
+  "situations": 20,
+  "unchangedWrongIds": []
+}

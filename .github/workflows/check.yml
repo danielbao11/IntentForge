@@ -250,3 +250,10 @@ jobs:
           python3 -B eval/named-dropdown-20/verify.py --verify
           python3 -B eval/named-dropdown-20/diagnose.py --verify
           python3 -B eval/named-dropdown-20/disclosed-64/replay.py --verify
+      - name: Reproduce the field-declaration follow-up on historical cases
+        run: python3 -B eval/interpreter-followup-23-4-1/verify.py
+      - name: Verify revised source declarations against previously disclosed and fresh rooms
+        run: |
+          python3 -B eval/named-dropdown-20/retrospective-23-4-1/replay.py --verify
+          python3 -B eval/named-dropdown-40/freeze.py . --verify
+          python3 -B eval/named-dropdown-40/reproduce.py --verify

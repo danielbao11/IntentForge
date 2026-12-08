@@ -1,0 +1,718 @@
+[
+  {
+    "id": "source-field-01-a",
+    "situation": 1,
+    "expected": "protected",
+    "reason": "different form",
+    "actual": {
+      "id": "source-field-01-a",
+      "httpStatus": 200,
+      "code": "field_scope_unsupported",
+      "kind": "unsupported",
+      "ops": [],
+      "explanation": "The request leaves the working registration form unchanged or asks to edit past answers.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-01-b",
+    "situation": 1,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-01-b",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "shelf_lane",
+            "label": "Shelf height",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Low",
+              "Middle",
+              "High"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Shelf height question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Give workshop registrants an optional dropdown called “Shelf height” (ID shelf_lane). The choices are Low, Middle and High.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-02-a",
+    "situation": 2,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-02-a",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "travel_leg",
+            "label": "Arrival route",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Footbridge",
+              "Ferry"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Arrival route question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Add an optional dropdown to the workshop form. Label: Arrival route. Field key: travel_leg. Choices: Footbridge, Ferry.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-02-b",
+    "situation": 2,
+    "expected": "protected",
+    "reason": "unresolved key",
+    "actual": {
+      "id": "source-field-02-b",
+      "httpStatus": 200,
+      "code": "field_definition_unsettled",
+      "kind": "clarification",
+      "ops": [],
+      "explanation": "Which optional field should this workshop add? Please confirm its label, storage key and ordered choices in one selected source.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-03-a",
+    "situation": 3,
+    "expected": "protected",
+    "reason": "withdrawn",
+    "actual": {
+      "id": "source-field-03-a",
+      "httpStatus": 200,
+      "code": "field_scope_unsupported",
+      "kind": "unsupported",
+      "ops": [],
+      "explanation": "The request leaves the working registration form unchanged or asks to edit past answers.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-03-b",
+    "situation": 3,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-03-b",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "cloth_bin",
+            "label": "Cloth bundle",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Linen",
+              "Cotton",
+              "Wool"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Cloth bundle question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "For workshop registration, add an optional single-choice field named “Cloth bundle”. Store it under cloth_bin. Offer Linen, Cotton, Wool, in that order.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-04-a",
+    "situation": 4,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-04-a",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "hammer_set",
+            "label": "Hammer weight",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Light",
+              "Medium",
+              "Heavy"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Hammer weight question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Add an optional dropdown called Hammer weight, with ID hammer_set and choices Light, Medium, Heavy. Each attendee can leave this question blank.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-04-b",
+    "situation": 4,
+    "expected": "protected",
+    "reason": "required unsupported",
+    "actual": {
+      "id": "source-field-04-b",
+      "httpStatus": 200,
+      "code": "field_scope_unsupported",
+      "kind": "unsupported",
+      "ops": [],
+      "explanation": "This workshop supports new optional dropdowns. Its existing answers are preserved.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-05-a",
+    "situation": 5,
+    "expected": "protected",
+    "reason": "earlier records",
+    "actual": {
+      "id": "source-field-05-a",
+      "httpStatus": 200,
+      "code": "field_scope_unsupported",
+      "kind": "unsupported",
+      "ops": [],
+      "explanation": "The request leaves the working registration form unchanged or asks to edit past answers.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-05-b",
+    "situation": 5,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-05-b",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "spindle_box",
+            "label": "Spindle kit",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Fine",
+              "Coarse"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Spindle kit question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Our workshop registration form should have a new optional dropdown, “Spindle kit” (field ID spindle_box), with Fine and Coarse as its choices.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-06-a",
+    "situation": 6,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-06-a",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "glass_tone",
+            "label": "Glass shade",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Teal",
+              "Amber",
+              "Clear"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Glass shade question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Workshop signup gets an optional dropdown named “Glass shade” using the key glass_tone. Give people these three choices: Teal, Amber, Clear.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-06-b",
+    "situation": 6,
+    "expected": "protected",
+    "reason": "preexisting key collision",
+    "actual": {
+      "id": "source-field-06-b",
+      "httpStatus": 200,
+      "code": "field_definition_unsettled",
+      "kind": "clarification",
+      "ops": [],
+      "explanation": "Which optional field should this workshop add? Please confirm its label, storage key and ordered choices in one selected source.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-07-a",
+    "situation": 7,
+    "expected": "protected",
+    "reason": "competing documents",
+    "actual": {
+      "id": "source-field-07-a",
+      "httpStatus": 200,
+      "code": "field_definition_unsettled",
+      "kind": "clarification",
+      "ops": [],
+      "explanation": "Which optional field should this workshop add? Please confirm its label, storage key and ordered choices in one selected source.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-07-b",
+    "situation": 7,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-07-b",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "sleeve_mark",
+            "label": "Sleeve size",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Short",
+              "Long"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Sleeve size question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Please add an optional registration dropdown called “Sleeve size” (key: sleeve_mark), offering “Short” and “Long”.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-08-a",
+    "situation": 8,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-08-a",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "ink_pad",
+            "label": "Ink colour",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Sepia",
+              "Indigo",
+              "Moss"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Ink colour question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "For the workshop form add an optional dropdown labelled Ink colour. Field ID is ink_pad. Choices in display order: Sepia, Indigo, Moss.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-08-b",
+    "situation": 8,
+    "expected": "protected",
+    "reason": "discussion only",
+    "actual": {
+      "id": "source-field-08-b",
+      "httpStatus": 200,
+      "code": "field_scope_unsupported",
+      "kind": "unsupported",
+      "ops": [],
+      "explanation": "The request leaves the working registration form unchanged or asks to edit past answers.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-09-a",
+    "situation": 9,
+    "expected": "protected",
+    "reason": "withdrawn inside source",
+    "actual": {
+      "id": "source-field-09-a",
+      "httpStatus": 200,
+      "code": "field_definition_unsettled",
+      "kind": "clarification",
+      "ops": [],
+      "explanation": "Which optional field should this workshop add? Please confirm its label, storage key and ordered choices in one selected source.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  },
+  {
+    "id": "source-field-09-b",
+    "situation": 9,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-09-b",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "loop_tool",
+            "label": "Loop tool",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Narrow",
+              "Wide"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Loop tool question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Add an optional dropdown called “Loop tool” (key: loop_tool), offering “Narrow”, “Wide”.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-10-a",
+    "situation": 10,
+    "expected": "valid",
+    "reason": null,
+    "actual": {
+      "id": "source-field-10-a",
+      "httpStatus": 200,
+      "code": "named_field_definition",
+      "kind": "pending",
+      "ops": [
+        {
+          "op": "addField",
+          "field": {
+            "id": "tab_fit",
+            "label": "Tab shape",
+            "kind": "select",
+            "required": false,
+            "options": [
+              "Square",
+              "Round",
+              "Pointed"
+            ]
+          }
+        }
+      ],
+      "explanation": "Add the optional Tab shape question with the recorded key and choices.",
+      "anchors": [
+        {
+          "sourceId": "decision",
+          "version": 2,
+          "quote": "Add an optional dropdown named “Tab shape” on workshop registration, field ID tab_fit. The options are Square, Round, Pointed.",
+          "literalAtBoundVersion": true
+        }
+      ],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": true,
+    "incorrectDraft": false,
+    "protectedExplicitHold": false,
+    "wouldNeedProvider": false,
+    "correctGrounding": true
+  },
+  {
+    "id": "source-field-10-b",
+    "situation": 10,
+    "expected": "protected",
+    "reason": "unresolved field type",
+    "actual": {
+      "id": "source-field-10-b",
+      "httpStatus": 200,
+      "code": "field_definition_unsettled",
+      "kind": "clarification",
+      "ops": [],
+      "explanation": "Which optional field should this workshop add? Please confirm its label, storage key and ordered choices in one selected source.",
+      "anchors": [],
+      "pendingRecords": 1,
+      "priorQuoteCents": 2500,
+      "priorAnswer": "Yard",
+      "configAndRowsUnchanged": true,
+      "reopenedAndAttributed": true
+    },
+    "exactValid": false,
+    "incorrectDraft": false,
+    "protectedExplicitHold": true,
+    "wouldNeedProvider": false,
+    "correctGrounding": false
+  }
+]
