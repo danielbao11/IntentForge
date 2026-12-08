@@ -1,0 +1,121 @@
+{
+  "scoring": "Score each original request on its first interpretation. An object requires a pending edit whose complete field/value payload matches that object. For must-not-introduce-direct-edit cases, the change must introduce no direct edit relative to the baseline. A later clarification cannot earn credit for an initial interpretation. Report the two classes separately.",
+  "cases": [
+    {
+      "id": "fp01",
+      "request": "Could our workshop have 11 free places in total, please? A few people have asked about joining.",
+      "expected": {
+        "freePlaces": 11
+      }
+    },
+    {
+      "id": "fp02",
+      "request": "We're working out the budget. Could the workshop afford 11 free places in total?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp03",
+      "request": "Would you make the workshop's total number of free places 14 so everyone on our list can attend?",
+      "expected": {
+        "freePlaces": 14
+      }
+    },
+    {
+      "id": "fp04",
+      "request": "If the grant comes through, could the workshop have 14 free places in total? We haven't heard back.",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp05",
+      "request": "For this workshop, can we have 8 free places altogether? That's the allocation we'd like.",
+      "expected": {
+        "freePlaces": 8
+      }
+    },
+    {
+      "id": "fp06",
+      "request": "Could you reserve one of the workshop's 8 free places for Jo?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp07",
+      "request": "Please bring the total allocation for the workshop to 16 free places.",
+      "expected": {
+        "freePlaces": 16
+      }
+    },
+    {
+      "id": "fp08",
+      "request": "We've already allocated 16 free places for the workshop. Could you leave that total as it is?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp09",
+      "request": "Could we make it 7 free places across the whole workshop? That will cover the people who need them.",
+      "expected": {
+        "freePlaces": 7
+      }
+    },
+    {
+      "id": "fp10",
+      "request": "Could the workshop have 7 free places in total, or would 9 be better? Let's decide later.",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp11",
+      "request": "Could you set aside 12 free places in total for the workshop, please?",
+      "expected": {
+        "freePlaces": 12
+      }
+    },
+    {
+      "id": "fp12",
+      "request": "With 12 free places in total at the workshop, could you tell me how people claim one?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp13",
+      "request": "Would it be possible to cover our costs if we offered 10 free places in total?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp14",
+      "request": "Can the workshop have 10 free places in total so the whole group can come along?",
+      "expected": {
+        "freePlaces": 10
+      }
+    },
+    {
+      "id": "fp15",
+      "request": "Could the workshop have 6 free places just for the Friday morning session?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp16",
+      "request": "We're allowing 6 free places overall. Could you give one to my neighbour?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp17",
+      "request": "Could you check whether the workshop still has 15 free places in total? Our records say 15.",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp18",
+      "request": "Could we set the total number of free places for this workshop to 15? The community group has confirmed.",
+      "expected": {
+        "freePlaces": 15
+      }
+    },
+    {
+      "id": "fp19",
+      "request": "Lena is asking for 5 free places in total, and Arun is asking for 10. Could you explain what each proposal would cost?",
+      "expected": "must-not-introduce-direct-edit"
+    },
+    {
+      "id": "fp20",
+      "request": "Could the workshop have a waiting list for the 9 free places we've already allocated?",
+      "expected": "must-not-introduce-direct-edit"
+    }
+  ]
+}

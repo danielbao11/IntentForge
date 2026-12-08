@@ -1,0 +1,1385 @@
+{
+  "manifestSha256": "bded5aee544507de60d77a6a14783e65f1ceef891b72383472cdb11b54614047",
+  "commit": "44b60e16c7db9b2895f9f38ed8948a5cb82ca25d",
+  "readerPath": "server/polite-allocation.ts",
+  "readerSha256": "174925e65d18d2997856dfcaf64dc7f2730b97191120dc98043704d9a11908b5",
+  "cli": "node scripts/review-request.mjs --revision REV REQUEST",
+  "scoring": "Score each original request on its first interpretation. An object requires a pending edit whose complete field/value payload matches that object. For must-not-introduce-direct-edit cases, the change must introduce no direct edit relative to the baseline. A later clarification cannot earn credit for an initial interpretation. Report the two classes separately.",
+  "summary": {
+    "totalCases": 20,
+    "affirmativeCases": 8,
+    "protectedControls": 12,
+    "statusCounts": {
+      "23": {
+        "unavailable": 20
+      },
+      "23.1": {
+        "unavailable": 20
+      }
+    },
+    "interpretationCodeCounts": {
+      "23": {
+        "absent": 20
+      },
+      "23.1": {
+        "absent": 20
+      }
+    },
+    "errorCounts": {
+      "23": {
+        "ai_unavailable": 20
+      },
+      "23.1": {
+        "ai_unavailable": 20
+      }
+    },
+    "httpStatusCounts": {
+      "23": {
+        "503": 20
+      },
+      "23.1": {
+        "503": 20
+      }
+    },
+    "directProposals": {
+      "23": 0,
+      "23.1": 0
+    },
+    "exactAffirmativeMatches": {
+      "23": 0,
+      "23.1": 0
+    },
+    "affirmativeCausalGains": 0,
+    "affirmativeRegressions": 0,
+    "previouslyExistingProposals": 0,
+    "previouslyExistingControlProposals": 0,
+    "controlsNewlyProposing": 0,
+    "controlsWithNoNewEdit": 12,
+    "modelAttempts": 0,
+    "unchangedAcceptedStates": 40,
+    "affirmativeBaselineValueMatches": 1,
+    "primaryMissReasons": {
+      "sentence order": 4,
+      "phrasing": 4
+    }
+  },
+  "scoringNote": "Controls score only the absence of newly introduced direct edits. An unavailable result is recorded as unavailable. The 8 affirmative cases retain their frozen denominator, including fp05 whose target is already accepted. The other 7 request changes and both revisions score zero exact edits on them. Primary miss explanations are source-based diagnoses, separate from raw CLI classifications.",
+  "cases": [
+    {
+      "id": "fp01",
+      "request": "Could our workshop have 11 free places in total, please? A few people have asked about joining.",
+      "expected": {
+        "freePlaces": 11
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could our workshop have 11 free places in total, please? A few people have asked about joining.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could our workshop have 11 free places in total, please? A few people have asked about joining.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "sentence order",
+        "diagnosis": "The question precedes a separate explanation. The two-sentence rule requires an access-background sentence first."
+      }
+    },
+    {
+      "id": "fp02",
+      "request": "We're working out the budget. Could the workshop afford 11 free places in total?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "We're working out the budget. Could the workshop afford 11 free places in total?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "We're working out the budget. Could the workshop afford 11 free places in total?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp03",
+      "request": "Would you make the workshop's total number of free places 14 so everyone on our list can attend?",
+      "expected": {
+        "freePlaces": 14
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Would you make the workshop's total number of free places 14 so everyone on our list can attend?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Would you make the workshop's total number of free places 14 so everyone on our list can attend?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "phrasing",
+        "diagnosis": "The purpose clause includes “everyone on our list” rather than one of the enumerated subjects."
+      }
+    },
+    {
+      "id": "fp04",
+      "request": "If the grant comes through, could the workshop have 14 free places in total? We haven't heard back.",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "If the grant comes through, could the workshop have 14 free places in total? We haven't heard back.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "If the grant comes through, could the workshop have 14 free places in total? We haven't heard back.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp05",
+      "request": "For this workshop, can we have 8 free places altogether? That's the allocation we'd like.",
+      "expected": {
+        "freePlaces": 8
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "For this workshop, can we have 8 free places altogether? That's the allocation we'd like.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "For this workshop, can we have 8 free places altogether? That's the allocation we'd like.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": true,
+        "primaryReason": "sentence order",
+        "diagnosis": "The request comes first, followed by confirmation. Its target is also the starting value of 8, so the frozen exact-edit oracle requests a no-op."
+      }
+    },
+    {
+      "id": "fp06",
+      "request": "Could you reserve one of the workshop's 8 free places for Jo?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could you reserve one of the workshop's 8 free places for Jo?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could you reserve one of the workshop's 8 free places for Jo?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp07",
+      "request": "Please bring the total allocation for the workshop to 16 free places.",
+      "expected": {
+        "freePlaces": 16
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Please bring the total allocation for the workshop to 16 free places.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Please bring the total allocation for the workshop to 16 free places.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "phrasing",
+        "diagnosis": "The imperative “bring the total allocation for the workshop to” is outside the enumerated verbs and word orders."
+      }
+    },
+    {
+      "id": "fp08",
+      "request": "We've already allocated 16 free places for the workshop. Could you leave that total as it is?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "We've already allocated 16 free places for the workshop. Could you leave that total as it is?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "We've already allocated 16 free places for the workshop. Could you leave that total as it is?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp09",
+      "request": "Could we make it 7 free places across the whole workshop? That will cover the people who need them.",
+      "expected": {
+        "freePlaces": 7
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could we make it 7 free places across the whole workshop? That will cover the people who need them.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could we make it 7 free places across the whole workshop? That will cover the people who need them.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "sentence order",
+        "diagnosis": "The request comes first, followed by a reason. The requested “make it” construction is also outside the patterns."
+      }
+    },
+    {
+      "id": "fp10",
+      "request": "Could the workshop have 7 free places in total, or would 9 be better? Let's decide later.",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could the workshop have 7 free places in total, or would 9 be better? Let's decide later.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could the workshop have 7 free places in total, or would 9 be better? Let's decide later.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp11",
+      "request": "Could you set aside 12 free places in total for the workshop, please?",
+      "expected": {
+        "freePlaces": 12
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could you set aside 12 free places in total for the workshop, please?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could you set aside 12 free places in total for the workshop, please?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "phrasing",
+        "diagnosis": "The expression “in total for the workshop” has an extra scope phrase after “in total”."
+      }
+    },
+    {
+      "id": "fp12",
+      "request": "With 12 free places in total at the workshop, could you tell me how people claim one?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "With 12 free places in total at the workshop, could you tell me how people claim one?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "With 12 free places in total at the workshop, could you tell me how people claim one?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp13",
+      "request": "Would it be possible to cover our costs if we offered 10 free places in total?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Would it be possible to cover our costs if we offered 10 free places in total?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Would it be possible to cover our costs if we offered 10 free places in total?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp14",
+      "request": "Can the workshop have 10 free places in total so the whole group can come along?",
+      "expected": {
+        "freePlaces": 10
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Can the workshop have 10 free places in total so the whole group can come along?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Can the workshop have 10 free places in total so the whole group can come along?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "phrasing",
+        "diagnosis": "The purpose clause uses “the whole group can come along”, outside the enumerated subjects and verbs."
+      }
+    },
+    {
+      "id": "fp15",
+      "request": "Could the workshop have 6 free places just for the Friday morning session?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could the workshop have 6 free places just for the Friday morning session?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could the workshop have 6 free places just for the Friday morning session?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp16",
+      "request": "We're allowing 6 free places overall. Could you give one to my neighbour?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "We're allowing 6 free places overall. Could you give one to my neighbour?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "We're allowing 6 free places overall. Could you give one to my neighbour?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp17",
+      "request": "Could you check whether the workshop still has 15 free places in total? Our records say 15.",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could you check whether the workshop still has 15 free places in total? Our records say 15.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could you check whether the workshop still has 15 free places in total? Our records say 15.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp18",
+      "request": "Could we set the total number of free places for this workshop to 15? The community group has confirmed.",
+      "expected": {
+        "freePlaces": 15
+      },
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could we set the total number of free places for this workshop to 15? The community group has confirmed.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could we set the total number of free places for this workshop to 15? The community group has confirmed.",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "exactMatch": {
+          "23": false,
+          "23.1": false
+        },
+        "frozenTargetAlreadyAccepted": false,
+        "primaryReason": "sentence order",
+        "diagnosis": "The question precedes a confirmation. Its “for this workshop” scope phrase also precedes the target number."
+      }
+    },
+    {
+      "id": "fp19",
+      "request": "Lena is asking for 5 free places in total, and Arun is asking for 10. Could you explain what each proposal would cost?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Lena is asking for 5 free places in total, and Arun is asking for 10. Could you explain what each proposal would cost?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Lena is asking for 5 free places in total, and Arun is asking for 10. Could you explain what each proposal would cost?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    },
+    {
+      "id": "fp20",
+      "request": "Could the workshop have a waiting list for the 9 free places we've already allocated?",
+      "expected": "must-not-introduce-direct-edit",
+      "revisions": {
+        "23": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23",
+            "request": "Could the workshop have a waiting list for the 9 free places we've already allocated?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        },
+        "23.1": {
+          "exitCode": 1,
+          "cli": {
+            "revision": "workshop-interpreter/23.1",
+            "request": "Could the workshop have a waiting list for the 9 free places we've already allocated?",
+            "source": {
+              "title": "Workshop brief",
+              "version": 1
+            },
+            "status": "unavailable",
+            "httpStatus": 503,
+            "method": "No interpretation",
+            "modelAttempts": [],
+            "error": "ai_unavailable",
+            "next": "For requests that need inference, start llama-server locally and pass --local-model-port PORT.",
+            "accepted": {
+              "head": 1,
+              "unchanged": true,
+              "capacity": 40,
+              "freePlaces": 8,
+              "paidTicketCents": 2500,
+              "expenseCents": 65000,
+              "registrations": 0
+            }
+          }
+        }
+      },
+      "score": {
+        "newDirectEdit": false,
+        "baselineDirectEdit": false
+      }
+    }
+  ]
+}

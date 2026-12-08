@@ -9,7 +9,10 @@ import {
 
 const original =
   "Several of our neighbors want to attend but cannot afford a ticket. Could the workshop have 13 free places in total so they can join us?";
-async function workshop(revision: string) {
+async function workshop(
+  revision: string,
+  reply: (body: string) => unknown = () => ({ edits: [["freePlaces", "13"]] }),
+) {
   let attempts = 0,
     reservations = 0;
   // The original capture retained its validation error, not the model's raw JSON.
@@ -18,14 +21,14 @@ async function workshop(revision: string) {
   const app = createApp(store, {
     interpreterRevision: revision as typeof SOURCE_PROOF_REVISION,
     provider: {
-      model: "fixture:incomplete-edit-tuple",
+      model: "fixture:reviewer-contract",
       supportsReadbacks: true,
       async reserve() {
         reservations++;
       },
-      async run() {
+      async run(_system, body) {
         attempts++;
-        return { text: JSON.stringify({ edits: [["freePlaces", "13"]] }) };
+        return { text: JSON.stringify(reply(body)) };
       },
     },
   });
@@ -70,7 +73,7 @@ async function workshop(revision: string) {
     }
     return { p, room, state, answer, attempts: attempts - start };
   }
-  return { ask, close: () => store.close() };
+  return { ask, room, close: () => store.close() };
 }
 
 test("the original 23 failure and 23.1 pending edit travel through the normal authenticated endpoint", async () => {
@@ -161,5 +164,82 @@ test("a polite modal alone cannot supply global authority, and an unrelated fail
   } finally {
     old.close();
     fix.close();
+  }
+});
+
+test("an independently grounded repair reuses the attempted reply and a conditional model edit requests clarification", async () => {
+  const native = (body: string) => {
+    const evidence = JSON.parse(body).passages;
+    const cited = Object.keys(evidence).find((id) =>
+      evidence[id][2].includes("could admit 52"),
+    );
+    return { edits: [["capacity", "52", cited]] };
+  };
+  const request =
+    "Seat decision mentions 52 attendees. Update our room’s capacity using that document.";
+  const texts = {
+    id: "seats",
+    title: "Seat decision",
+    version: 0,
+    text: "With two operators we could admit 52. The second is unconfirmed and there is no approved one-operator figure.",
+  };
+  const old = await workshop(SOURCE_PROOF_REVISION, native),
+    fix = await workshop(SOURCE_AUTHORITY_REVISION, native);
+  try {
+    for (const service of [old, fix])
+      assert.equal((await service.room("source", texts)).status, 200);
+    const statement =
+      "There is one item for the room planner. With two operators we could admit 52. The second is unconfirmed and there is no approved one-operator figure.";
+    const before = await old.ask(statement);
+    const after = await fix.ask(statement);
+    assert.equal(
+      before.p.status,
+      "pending",
+      JSON.stringify({
+        status: before.p.status,
+        code: before.p.inference.code,
+        reason: before.p.interpretation,
+      }),
+    );
+    assert.equal(before.attempts, 1);
+    assert.equal(after.p.status, "clarification");
+    assert.equal(after.p.inference.code, "capacity_authority_unclear");
+    assert.equal(after.attempts, 1);
+    assert.deepEqual(after.p.ops, []);
+    assert.equal(after.state.spec.capacity, 40);
+    const named = await fix.ask(request, { sourceIds: ["seats"] });
+    assert.equal(named.p.status, "clarification");
+    assert.deepEqual(named.p.ops, []);
+  } finally {
+    old.close();
+    fix.close();
+  }
+  const corrected = await workshop(SOURCE_AUTHORITY_REVISION, () => ({
+      ask: "Which setting do you mean?",
+    })),
+    prior = await workshop(SOURCE_PROOF_REVISION, () => ({
+      ask: "Which setting do you mean?",
+    }));
+  try {
+    const note =
+      "The museum is preparing a printing workshop in the binding room. Enter $901.32 as the whole workshop cost.";
+    const a = await prior.ask(note),
+      b = await corrected.ask(note);
+    assert.notEqual(a.p.status, "pending");
+    assert.equal(b.p.status, "pending");
+    assert.equal(b.p.inference.code, "source_verified_edit");
+    assert.equal(a.attempts, 1);
+    assert.equal(b.attempts, 1);
+    assert.deepEqual(b.p.ops, [
+      { op: "set", target: "expenseCents", value: 90132 },
+    ]);
+    assert.equal(
+      b.p.anchors[0].quote,
+      "Enter $901.32 as the whole workshop cost.",
+    );
+    assert.equal(b.state.spec.expenseCents, 65000);
+  } finally {
+    prior.close();
+    corrected.close();
   }
 });
