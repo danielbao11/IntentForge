@@ -1,0 +1,102 @@
+{
+  "ceiling": 1440,
+  "createdUtc": "2026-12-08T09:56:19.615595+00:00",
+  "frozenHashes": {
+    "DESIGN.md": "44ecf77791104ab3b569cbb78ad94595c30fc832f9bfc6c59df504199849dc51",
+    "REPRODUCTION.md": "69bdb92fabfdc335bbb107879884d1ceea1c9ce7f3efaa1d71ad45d71f1ae948",
+    "author.py": "4b7241f1d07d5496492c7f63633363e352d9395a37a17b7cf673843a57eab6e5",
+    "collect.mjs": "1813899a22c04c4003ec2a023831d8997bb00f3bb6b217397d47840dda8eca8b",
+    "collect.py": "f460c3a146fa13c555747abfeb39a56f0d2bbcb89a3502401c215c72efb63b17",
+    "expected.json": "d4d2ed2e0f7a73f373941c7869ddda9c004bbb128bc862b289193c4c9379507f",
+    "freeze.py": "43f7ca53fb0e3a8ec84e2f20fdd7f8bb1f6981491ed16beef6c5c99da6f6e645",
+    "grade.py": "c4e3d959036ced4e5bf30569e1b052f2f8d6a5228931dc27a394934e2235e3f9",
+    "groups.json": "bf77051b53e030e5b6ab227bb04e9e7a53df48b5e76457f4ce5aca257e2011f3",
+    "guard-ids.json": "e01ba814a10228cac19baa2fa166d5b369082a9a48df24346c6722a8682e4f6e",
+    "historical.json": "8a994bd882c42382f6ef1bbfa0a7b5afd42f5a0775462ffab08954b459442a1c",
+    "independent.py": "56e66aa03b8e1ba89c4aa47f1d0ad1d42e55a4e4a8b22242b41aac99de8829df",
+    "inputs.json": "fb6723655f9698636d1483854b706202be4772d49bcca698dba4645fb56cf4ae",
+    "lock.py": "64cce83a964e431c245e4ae4c9ca16ef2c2c1c346f230c15dc844b0a44230705",
+    "manifest.json": "f226e2630cd323963dd204c5496234956612c3f7761838c4e6ad2676bd78fdc1",
+    "replay.mjs": "349301f0f5f5543f04b9b3abf83505c87211b13ed3adb56c291f21b5a0c87801",
+    "report.py": "38817f52fcadb2892bb66660f9785210cab55a6559a7dc2e0ecdef371e788b51",
+    "runner.mjs": "79be243d886bff4841c28e3e5b272175d5873f2d15bfb3f33b334439e6e49ac3",
+    "situations.txt": "e7fd743d178239c2cfe086e55243fd998de652176247ade58730d32f17446ce8",
+    "study.mjs": "67992670cbd4f81c48d81a251e01e26fc04c7feec9191efd777020ad1d00081a",
+    "test_scorer.py": "5e73d1edfa0ed18a3017610890bd54e0032b917ebcb5160ce4b0303b759ea5c5",
+    "verify.py": "fac14cf1dd13fa1e315aea29c28113457f72a6d613fbc4e060c5fc85422fa16a"
+  },
+  "historicalReceiptSha256": "8a994bd882c42382f6ef1bbfa0a7b5afd42f5a0775462ffab08954b459442a1c",
+  "manifestSha256": "f226e2630cd323963dd204c5496234956612c3f7761838c4e6ad2676bd78fdc1",
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "perArmCaseMaximum": 2,
+  "preregistration": "241388d3054733b3065114744419452667e36143",
+  "revisions": {
+    "candidate": "workshop-interpreter/23.1",
+    "previous": "workshop-interpreter/18.1",
+    "retained": "workshop-interpreter/23"
+  },
+  "runtime": {
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "modelFamily": "Qwen2.5-7B-Instruct",
+    "modelFiles": [
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+        "size": 3993201344
+      },
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+        "size": 689872288
+      }
+    ],
+    "modelSourceRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "platform": "macOS arm64",
+    "quantization": "Q4_K_M",
+    "runtimeArchiveSha256": "59f83eb1d6ca44da1df84a7d7cd4f36f7cb42a3769ac3bdc5dc737be133303d8",
+    "runtimeVersion": "b13043",
+    "seed": 2026120703,
+    "serverBinarySha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "settings": {
+    "context": 4096,
+    "max_tokens": 512,
+    "parallel": 1,
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 2026120703,
+    "stream": false,
+    "temperature": 0
+  },
+  "sharedHashes": {
+    "eval/interpreter-holdout-160/resources.py": "b1b61153b510004532c10dfed46dbef885ca7169ef1304f4dec490e125a89d68",
+    "eval/interpreter-resolution-300/collect.mjs": "affe7f2a94d2a14d62741742e2381832922e404e63abff2535c2a8e51f31ecda",
+    "eval/interpreter-resolution-300/grade.py": "1892008c9376a2bc936d38db5fd4117936d94384c97d761bf05345ae9a82adf4",
+    "eval/interpreter-resolution-300/replay.mjs": "216c97f7814f56870b586d5b915d7b2986ddc9aa995e5355af36253b00fc3806",
+    "eval/interpreter-resolution-300/study.mjs": "c7b2694021cbd7f349c42263a853d8b95f7662828ee0265a6c93fd95cba81938",
+    "eval/interpreter-resolution-480/independent-score-480.py": "1834e036636438ed6bafeb0aa3009b31c2bac084511c24614f725db52402c1ee",
+    "eval/price-transfer-17/local.mjs": "fb96377311d7206de0b768f4fcc7de928ef45d1e7babdd52d56c98a2632f2c8b",
+    "eval/source-intent-144/identity.json": "3f4dfc64c520e0845a0ae184ce1c928c005e0b5850e3bc12cbed10253ad446cc",
+    "eval/source-intent-144/outcomes.ndjson": "a8d4bcdde315336224437c4fbf129c60dacc7f452b4e278c3f980b6335217417",
+    "eval/source-intent-144/physical-responses.ndjson": "8c1a4b32576ddf4cd02328b8a183c1e83d23a3738228ae3975a57bdef343b828",
+    "eval/source-intent-144/result-hashes.json": "eea9a6a7c02251b1a7457778e37add124387f19fa2b9b0db19252329ca666af5"
+  },
+  "sourceCommits": {
+    "candidate": "0adb2e01afac480f778a78c1ded131b4a25e949d",
+    "previous": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+    "retained": "51650f2aadfe65e4b37491a0e8294b447f3f93bc"
+  },
+  "sourceGraphs": {
+    "candidate": "1460fca376f0edd2bbee74e366249aba3ee899fa575f1695cd9851118bb475be",
+    "previous": "dc1111cd0539bb83f54c9c3e2247935f730309178a53ac547594982efe9c8057",
+    "retained": "9705fc48e0f473b020e3b555d02ec13576703ba30584f9d7794f94dd61ca2f6e"
+  },
+  "sourceTrees": {
+    "candidate": "b61bc80b0fdd0bae8ec6cb9195cba4cc1f9af8f5",
+    "previous": "4c8d1ce1eeffa7ef7818edba8e50f405b2c2fdad",
+    "retained": "f51591e6bbecc9fbd3fe09d329f735de164a45eb"
+  },
+  "study": "source-intent-240/v1",
+  "studyCommit": "68f2c704876e7725c00671c9f36a3fbc84e95dec"
+}
