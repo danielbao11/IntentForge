@@ -130,7 +130,7 @@ function declaration(source: Source, title?: string) {
   return quote;
 }
 
-function readField(quote: string): Field | undefined {
+export function readField(quote: string): Field | undefined {
   const statement = quote
     .replace(directive, "")
     .replace(/[.!]$/u, "")
