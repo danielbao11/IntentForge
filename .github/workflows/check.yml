@@ -123,5 +123,6 @@ jobs:
           diff -u eval/interpreter-confirmation-600/independent-600.json "$RUNNER_TEMP/independent-600.json"
           python3 -B eval/interpreter-confirmation-600/report.py --verify
           python3 -B eval/interpreter-confirmation-600/price-diagnosis.py --verify
+          python3 -B eval/interpreter-confirmation-600/diagnosis/diagnose.py --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

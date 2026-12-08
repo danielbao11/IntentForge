@@ -10,7 +10,7 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-The public workshop runs v1.1.4 with interpreter 18.1. On 600 fresh synthetic requests, research interpreter 21.2 increased valid, sourced proposals from 33/360 to 39/360 with zero newly wrong proposals. It also lost five settled-capacity answers and retained ten wrong drafts on protected controls. The release decision was to withhold 21.2. Separately, the corrected human workflow saved the exact price for 135/135 fresh pricing requests, up from 109/135, when an oracle chose the source and amount. [600-case comparison](eval/interpreter-confirmation-600/RESULTS.md) · [Human workflow evidence](eval/price-choice-recovery/FRESH-METHOD.md) · [Watch the research recording](docs/visual-qa/recording-21-2)
+The public workshop runs v1.1.4 with interpreter 18.1. On 600 fresh synthetic requests, research interpreter 21.2 increased valid, sourced proposals from 33/360 to 39/360 with zero newly wrong proposals. It also lost five settled-capacity answers and retained ten wrong drafts on protected controls. The release decision was to withhold 21.2. Separately, the corrected human workflow saved the exact price for 135/135 fresh pricing requests, up from 109/135, when an oracle chose the source and amount. [600-case comparison](eval/interpreter-confirmation-600/RESULTS.md) · [Why 321 valid requests missed](eval/interpreter-confirmation-600/diagnosis) · [Human workflow evidence](eval/price-choice-recovery/FRESH-METHOD.md) · [Watch the research recording](docs/visual-qa/recording-21-2)
 
 ## Try the decision
 

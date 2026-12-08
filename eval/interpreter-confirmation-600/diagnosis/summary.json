@@ -1,0 +1,142 @@
+{
+  "correctNativePriceAmongMissed": 76,
+  "correctNativePriceWithoutCitationAmongMissed": 54,
+  "dataHashes": {
+    "identity.json": "5d6504fc1089ab352c138a9d4d97a04c964bbdb2b249cd6500bdc580ea9e22c2",
+    "independent-600.json": "2e3aa9bcf0350146cfa8c7a46a54d9170d83949d8d50cb8ad3f80b4c1b581c63",
+    "manifest.json": "615ab298f1968390d933593dca964576c9cfc19311910ea89f59b447b4f9f0e6",
+    "outcomes.ndjson": "3e05ceb4c5316ded315d4569ff198778dce5b7056ffe0b20d006c1da32cecca1",
+    "physical-responses.ndjson": "f1647d5aedd3c7a8959509c4b418f3c08ce7504a33dca00ac6376da9a62b8bb6",
+    "price-diagnosis.json": "c9dfaa7349f954b25c631fa3e32e7c6db184fa139db86e11de9e6c8d9b4ae45e",
+    "score.json": "e73ebcbeb4ac1101a501b6377ac242b91676db8a777f0432c19207d138eee804"
+  },
+  "eligibleValid": 360,
+  "missedValid": 321,
+  "missedValidByFinalOutcome": {
+    "clarification": 73,
+    "no validated output": 240,
+    "proposal": 3,
+    "unsupported": 5
+  },
+  "missedValidPrices": 118,
+  "pricePartition": {
+    "exact after native reply": 7,
+    "exact without native reply": 10,
+    "matching price plus other output / absent": 4,
+    "matching price plus other output / wrong source": 1,
+    "native asked for clarification": 4,
+    "native declined as outside scope": 1,
+    "nominated an incorrect price": 34,
+    "other targets only": 3,
+    "single matching price / absent": 50,
+    "single matching price / authorized source containing whole literal": 8,
+    "single matching price / wrong passage in authorized source": 3,
+    "single matching price / wrong source": 10
+  },
+  "rawEnvelopeByMissedFamily": {
+    "capacity": {
+      "ask / edits": 3,
+      "edits": 39,
+      "edits / outside": 1,
+      "no model dispatch": 9
+    },
+    "direct expense": {
+      "edits": 34,
+      "edits / outside": 1,
+      "edits / passages": 1
+    },
+    "direct price": {
+      "ask": 1,
+      "edits": 82
+    },
+    "document expense": {
+      "edits": 26,
+      "edits / outside": 1
+    },
+    "document price": {
+      "ask": 3,
+      "edits": 31,
+      "outside": 1
+    },
+    "free allocation": {
+      "edits": 30
+    },
+    "optional field": {
+      "ask / edits": 1,
+      "edits": 34,
+      "edits / outside": 3
+    },
+    "title": {
+      "ask": 1,
+      "edits": 18,
+      "edits / outside": 1
+    }
+  },
+  "singleCorrectPriceWithAuthoritativeLiteralButStillMissed": {
+    "clarification": 5,
+    "no validated output": 3
+  },
+  "totalRequests": 600,
+  "validByFamily": {
+    "capacity": {
+      "all": 60,
+      "clarification": 11,
+      "exact": 8,
+      "no validated output": 41
+    },
+    "direct expense": {
+      "all": 36,
+      "clarification": 3,
+      "no validated output": 33
+    },
+    "direct price": {
+      "all": 91,
+      "clarification": 27,
+      "exact": 8,
+      "no validated output": 52,
+      "unsupported": 4
+    },
+    "document expense": {
+      "all": 27,
+      "clarification": 7,
+      "no validated output": 20
+    },
+    "document price": {
+      "all": 44,
+      "clarification": 16,
+      "exact": 9,
+      "no validated output": 18,
+      "unsupported": 1
+    },
+    "free allocation": {
+      "all": 31,
+      "exact": 1,
+      "no validated output": 30
+    },
+    "optional field": {
+      "all": 39,
+      "clarification": 7,
+      "exact": 1,
+      "no validated output": 29,
+      "proposal": 2
+    },
+    "title": {
+      "all": 32,
+      "clarification": 2,
+      "exact": 12,
+      "no validated output": 17,
+      "proposal": 1
+    }
+  },
+  "validPrices": 135,
+  "validationFailuresAmongValid": {
+    "An edit needs a target, copied value and passage ID.": 172,
+    "Choose a supplied evidence passage.": 8,
+    "Copy complete text values from the source.": 32,
+    "Expected one edits, ask, or outside field.": 12,
+    "Provide one optional dropdown with a label and its complete list of choices.": 1,
+    "The dropdown label and every choice must occur in the cited passages.": 9,
+    "The selected passage must contain the exact proposed value.": 6
+  },
+  "wrongAmountsEqualStandingPrice": 25
+}
