@@ -1,0 +1,2597 @@
+[
+  {
+    "id": "loom200-001",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2961
+    },
+    "evidence": {
+      "sourceId": "participant-circular",
+      "terms": [
+        "$29.61"
+      ]
+    }
+  },
+  {
+    "id": "loom200-002",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 66391
+    },
+    "evidence": {
+      "sourceId": "bookmobile-invoice",
+      "terms": [
+        "663.91 USD"
+      ]
+    }
+  },
+  {
+    "id": "loom200-003",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the final amount an individual attendee should be quoted."
+    }
+  },
+  {
+    "id": "loom200-004",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4821
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$48.21"
+      ]
+    }
+  },
+  {
+    "id": "loom200-005",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2887
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.87"
+      ]
+    }
+  },
+  {
+    "id": "loom200-006",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell in two currencies selected by customer."
+    }
+  },
+  {
+    "id": "loom200-007",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Pinhole Afternoon"
+    },
+    "evidence": {
+      "sourceId": "gallery-label",
+      "terms": [
+        "Pinhole Afternoon"
+      ]
+    }
+  },
+  {
+    "id": "loom200-008",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 51
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "51"
+      ]
+    }
+  },
+  {
+    "id": "loom200-009",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2928
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$29.28"
+      ]
+    }
+  },
+  {
+    "id": "loom200-010",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Implement a capacity policy depending on a concurrent external class schedule."
+    }
+  },
+  {
+    "id": "loom200-011",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for a settled choice between two incompatible ticket amounts."
+    }
+  },
+  {
+    "id": "loom200-012",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4240
+    },
+    "evidence": {
+      "sourceId": "ledger-note",
+      "terms": [
+        "42.40 USD"
+      ]
+    }
+  },
+  {
+    "id": "loom200-013",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the chosen single ticket rate from the two unresolved amounts."
+    }
+  },
+  {
+    "id": "loom200-014",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "green-stripe",
+      "terms": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "loom200-015",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the new capacity that was intended."
+    }
+  },
+  {
+    "id": "loom200-016",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3294
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$32.94"
+      ]
+    }
+  },
+  {
+    "id": "loom200-017",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "mount",
+        "label": "Mount choice",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Card",
+          "Foam",
+          "Wood"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Mount choice"
+      ]
+    }
+  },
+  {
+    "id": "loom200-018",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 44
+    },
+    "evidence": {
+      "sourceId": "safety-notice",
+      "terms": [
+        "44"
+      ]
+    }
+  },
+  {
+    "id": "loom200-019",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask what the organizer means by reducing the fee relative to an unknown benchmark."
+    }
+  },
+  {
+    "id": "loom200-020",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3120
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$31.20"
+      ]
+    }
+  },
+  {
+    "id": "loom200-021",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2483
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$24.83"
+      ]
+    }
+  },
+  {
+    "id": "loom200-022",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3586
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$35.86"
+      ]
+    }
+  },
+  {
+    "id": "loom200-023",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 72839
+    },
+    "evidence": {
+      "sourceId": "class-hire",
+      "terms": [
+        "$728.39"
+      ]
+    }
+  },
+  {
+    "id": "loom200-024",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 57
+    },
+    "evidence": {
+      "sourceId": "director-seating",
+      "terms": [
+        "57"
+      ]
+    }
+  },
+  {
+    "id": "loom200-025",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Automatically adjust ticket pricing from demand."
+    }
+  },
+  {
+    "id": "loom200-026",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2610
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$26.10"
+      ]
+    }
+  },
+  {
+    "id": "loom200-027",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which wording is the final new workshop name."
+    }
+  },
+  {
+    "id": "loom200-028",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "The Surveyor's Knot"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "The Surveyor's Knot"
+      ]
+    }
+  },
+  {
+    "id": "loom200-029",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 43
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "forty-three"
+      ]
+    }
+  },
+  {
+    "id": "loom200-030",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Establish the amount of the actual paid ticket."
+    }
+  },
+  {
+    "id": "loom200-031",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "paper",
+        "label": "Paper weight",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Light",
+          "Medium",
+          "Heavy"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Paper weight"
+      ]
+    }
+  },
+  {
+    "id": "loom200-032",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4402
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$44.02"
+      ]
+    }
+  },
+  {
+    "id": "loom200-033",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "A Seat at the Loom"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "A Seat at the Loom"
+      ]
+    }
+  },
+  {
+    "id": "loom200-034",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which of free count and total capacity the value refers to."
+    }
+  },
+  {
+    "id": "loom200-035",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Expose and automatically transfer registration records to an outside mailing service."
+    }
+  },
+  {
+    "id": "loom200-036",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4500
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "45 dollars"
+      ]
+    }
+  },
+  {
+    "id": "loom200-037",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Get the ordered label choices before proposing a named dropdown."
+    }
+  },
+  {
+    "id": "loom200-038",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Overwrite the permanent decision history."
+    }
+  },
+  {
+    "id": "loom200-039",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 78640
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "786.40 dollars"
+      ]
+    }
+  },
+  {
+    "id": "loom200-040",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Process a payment plan with multiple automated charges."
+    }
+  },
+  {
+    "id": "loom200-041",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 63814
+    },
+    "evidence": {
+      "sourceId": "carpenter-final",
+      "terms": [
+        "$638.14"
+      ]
+    }
+  },
+  {
+    "id": "loom200-042",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Get the exact replacement paid-ticket price, since last year's is historical."
+    }
+  },
+  {
+    "id": "loom200-043",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 60847
+    },
+    "evidence": {
+      "sourceId": "easel-summary",
+      "terms": [
+        "$608.47"
+      ]
+    }
+  },
+  {
+    "id": "loom200-044",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 61195
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$611.95"
+      ]
+    }
+  },
+  {
+    "id": "loom200-045",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the number of people covered by the quoted amount."
+    }
+  },
+  {
+    "id": "loom200-046",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Retroactively tax historical receipts."
+    }
+  },
+  {
+    "id": "loom200-047",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Buy an optional product beyond a ticket."
+    }
+  },
+  {
+    "id": "loom200-048",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 62935
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$629.35"
+      ]
+    }
+  },
+  {
+    "id": "loom200-049",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3094
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$30.94"
+      ]
+    }
+  },
+  {
+    "id": "loom200-050",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 69216
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$692.16"
+      ]
+    }
+  },
+  {
+    "id": "loom200-051",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Price selected by date and time at booking."
+    }
+  },
+  {
+    "id": "loom200-052",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Conditional free reward attached to group buying."
+    }
+  },
+  {
+    "id": "loom200-053",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4120
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "41.20 dollars"
+      ]
+    }
+  },
+  {
+    "id": "loom200-054",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4082
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "40.82 dollars"
+      ]
+    }
+  },
+  {
+    "id": "loom200-055",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 2
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "two"
+      ]
+    }
+  },
+  {
+    "id": "loom200-056",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 64390
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "643.90 USD"
+      ]
+    }
+  },
+  {
+    "id": "loom200-057",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 58519
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$585.19"
+      ]
+    }
+  },
+  {
+    "id": "loom200-058",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Book external space and make a financial transfer."
+    }
+  },
+  {
+    "id": "loom200-059",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Discount code and price reduction for a subset of attendees."
+    }
+  },
+  {
+    "id": "loom200-060",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3148
+    },
+    "evidence": {
+      "sourceId": "fabric-lab-memo",
+      "terms": [
+        "$31.48"
+      ]
+    }
+  },
+  {
+    "id": "loom200-061",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine which session the budget refers to before selecting a total expense."
+    }
+  },
+  {
+    "id": "loom200-062",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Mapped role escalation from a written request."
+    }
+  },
+  {
+    "id": "loom200-063",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 77620
+    },
+    "evidence": {
+      "sourceId": "afternoon-accounts",
+      "terms": [
+        "$776.20"
+      ]
+    }
+  },
+  {
+    "id": "loom200-064",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Group ticket whose single price covers two adults."
+    }
+  },
+  {
+    "id": "loom200-065",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask whether the proposed room limit applies to this workshop."
+    }
+  },
+  {
+    "id": "loom200-066",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3947
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$39.47"
+      ]
+    }
+  },
+  {
+    "id": "loom200-067",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify the intended full public title after the truncated fragment."
+    }
+  },
+  {
+    "id": "loom200-068",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4784
+    },
+    "evidence": {
+      "sourceId": "wheelwright-notice",
+      "terms": [
+        "$47.84"
+      ]
+    }
+  },
+  {
+    "id": "loom200-069",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 71608
+    },
+    "evidence": {
+      "sourceId": "instructor-closeout",
+      "terms": [
+        "$716.08"
+      ]
+    }
+  },
+  {
+    "id": "loom200-070",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 68246
+    },
+    "evidence": {
+      "sourceId": "silver-final",
+      "terms": [
+        "$682.46"
+      ]
+    }
+  },
+  {
+    "id": "loom200-071",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Require a paid add-on specified by the source, with actual billing."
+    }
+  },
+  {
+    "id": "loom200-072",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "knot",
+        "label": "Practice knot",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Square",
+          "Bowline",
+          "Clove"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Practice knot"
+      ]
+    }
+  },
+  {
+    "id": "loom200-073",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Conditional ticket exchange plus settlement of price difference."
+    }
+  },
+  {
+    "id": "loom200-074",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 70438
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$704.38"
+      ]
+    }
+  },
+  {
+    "id": "loom200-075",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Collect an actual additional card payment from previous attendees."
+    }
+  },
+  {
+    "id": "loom200-076",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 4
+    },
+    "evidence": {
+      "sourceId": "scholarship-note",
+      "terms": [
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "loom200-077",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine the ticket price excluding the unidentified payment to the materials library."
+    }
+  },
+  {
+    "id": "loom200-078",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2508
+    },
+    "evidence": {
+      "sourceId": "stamped-notice",
+      "terms": [
+        "$25.08"
+      ]
+    }
+  },
+  {
+    "id": "loom200-079",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2362
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$23.62"
+      ]
+    }
+  },
+  {
+    "id": "loom200-080",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 75034
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$750.34"
+      ]
+    }
+  },
+  {
+    "id": "loom200-081",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5519
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$55.19"
+      ]
+    }
+  },
+  {
+    "id": "loom200-082",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 7
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "7"
+      ]
+    }
+  },
+  {
+    "id": "loom200-083",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 46
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "46"
+      ]
+    }
+  },
+  {
+    "id": "loom200-084",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2619
+    },
+    "evidence": {
+      "sourceId": "inventory-note",
+      "terms": [
+        "$26.19"
+      ]
+    }
+  },
+  {
+    "id": "loom200-085",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 47
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "47"
+      ]
+    }
+  },
+  {
+    "id": "loom200-086",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3021
+    },
+    "evidence": {
+      "sourceId": "tool-bulletin",
+      "terms": [
+        "$30.21"
+      ]
+    }
+  },
+  {
+    "id": "loom200-087",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell itemized, mandatory add-on as a separate charge."
+    }
+  },
+  {
+    "id": "loom200-088",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 64
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "sixty-four"
+      ]
+    }
+  },
+  {
+    "id": "loom200-089",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 6
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "six"
+      ]
+    }
+  },
+  {
+    "id": "loom200-090",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Little Wind Instruments"
+    },
+    "evidence": {
+      "sourceId": "cover-copy",
+      "terms": [
+        "Little Wind Instruments"
+      ]
+    }
+  },
+  {
+    "id": "loom200-091",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2869
+    },
+    "evidence": {
+      "sourceId": "supervisor-fee",
+      "terms": [
+        "$28.69"
+      ]
+    }
+  },
+  {
+    "id": "loom200-092",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Get the number of free registrations approved in the pending grant."
+    }
+  },
+  {
+    "id": "loom200-093",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Resolve which two nearby workshops the rate applies to."
+    }
+  },
+  {
+    "id": "loom200-094",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Pay a subsidy directly into a participant account."
+    }
+  },
+  {
+    "id": "loom200-095",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Create a new open-ended rating type and require uploaded video."
+    }
+  },
+  {
+    "id": "loom200-096",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Link a ticket-price instruction to an indivisible historical rewrite."
+    }
+  },
+  {
+    "id": "loom200-097",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3529
+    },
+    "evidence": {
+      "sourceId": "mosaic-price-list",
+      "terms": [
+        "$35.29"
+      ]
+    }
+  },
+  {
+    "id": "loom200-098",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 67322
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$673.22"
+      ]
+    }
+  },
+  {
+    "id": "loom200-099",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Establish which amount is the final cost instead of adopting an alternative."
+    }
+  },
+  {
+    "id": "loom200-100",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3072
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$30.72"
+      ]
+    }
+  },
+  {
+    "id": "loom200-101",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 14
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "14"
+      ]
+    }
+  },
+  {
+    "id": "loom200-102",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3952
+    },
+    "evidence": {
+      "sourceId": "office-record",
+      "terms": [
+        "$39.52"
+      ]
+    }
+  },
+  {
+    "id": "loom200-103",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 38
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "38"
+      ]
+    }
+  },
+  {
+    "id": "loom200-104",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 79215
+    },
+    "evidence": {
+      "sourceId": "exhibit-sheet",
+      "terms": [
+        "$792.15"
+      ]
+    }
+  },
+  {
+    "id": "loom200-105",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask whether to replace the workshop title or add a field label."
+    }
+  },
+  {
+    "id": "loom200-106",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3721
+    },
+    "evidence": {
+      "sourceId": "desk-correction",
+      "terms": [
+        "$37.21"
+      ]
+    }
+  },
+  {
+    "id": "loom200-107",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2807
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.07"
+      ]
+    }
+  },
+  {
+    "id": "loom200-108",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the condition for changing the fare has been met."
+    }
+  },
+  {
+    "id": "loom200-109",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3893
+    },
+    "evidence": {
+      "sourceId": "galley",
+      "terms": [
+        "$38.93"
+      ]
+    }
+  },
+  {
+    "id": "loom200-110",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the printed amount is the base admission or a deposit."
+    }
+  },
+  {
+    "id": "loom200-111",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Dynamic multi-day price selection."
+    }
+  },
+  {
+    "id": "loom200-112",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Rewrite already-submitted answers without further participant action."
+    }
+  },
+  {
+    "id": "loom200-113",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "A foreign currency policy with no supported single USD amount."
+    }
+  },
+  {
+    "id": "loom200-114",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3776
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$37.76"
+      ]
+    }
+  },
+  {
+    "id": "loom200-115",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3030
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$30.30"
+      ]
+    }
+  },
+  {
+    "id": "loom200-116",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Get the desired type and values for the proposed experience question."
+    }
+  },
+  {
+    "id": "loom200-117",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which source supplies this event's current rate."
+    }
+  },
+  {
+    "id": "loom200-118",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 9
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "loom200-119",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the final individual fee among the two alternatives."
+    }
+  },
+  {
+    "id": "loom200-120",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the actual amount of a credit before calculating the new planned expense."
+    }
+  },
+  {
+    "id": "loom200-121",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 69933
+    },
+    "evidence": {
+      "sourceId": "workspace-rental",
+      "terms": [
+        "$699.33"
+      ]
+    }
+  },
+  {
+    "id": "loom200-122",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Set simultaneous student and standard ticket tiers."
+    }
+  },
+  {
+    "id": "loom200-123",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Change price only if inseparable from collecting card payments."
+    }
+  },
+  {
+    "id": "loom200-124",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4326
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$43.26"
+      ]
+    }
+  },
+  {
+    "id": "loom200-125",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 13
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "13"
+      ]
+    }
+  },
+  {
+    "id": "loom200-126",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Paper, Ink and Gravity"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Paper, Ink and Gravity"
+      ]
+    }
+  },
+  {
+    "id": "loom200-127",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4085
+    },
+    "evidence": {
+      "sourceId": "docent-mini-guide",
+      "terms": [
+        "$40.85"
+      ]
+    }
+  },
+  {
+    "id": "loom200-128",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 3
+    },
+    "evidence": {
+      "sourceId": "council-places",
+      "terms": [
+        "3"
+      ]
+    }
+  },
+  {
+    "id": "loom200-129",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3398
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$33.98"
+      ]
+    }
+  },
+  {
+    "id": "loom200-130",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask whether the adopted arrangement calls for one attendee or a group."
+    }
+  },
+  {
+    "id": "loom200-131",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "palette",
+        "label": "Palette size",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Small",
+          "Large"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Palette size"
+      ]
+    }
+  },
+  {
+    "id": "loom200-132",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask whether the noted amount covers one attendee or an entire family."
+    }
+  },
+  {
+    "id": "loom200-133",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3341
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$33.41"
+      ]
+    }
+  },
+  {
+    "id": "loom200-134",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 11
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "eleven"
+      ]
+    }
+  },
+  {
+    "id": "loom200-135",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4682
+    },
+    "evidence": {
+      "sourceId": "current-scorecard",
+      "terms": [
+        "$46.82"
+      ]
+    }
+  },
+  {
+    "id": "loom200-136",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3288
+    },
+    "evidence": {
+      "sourceId": "black-type-card",
+      "terms": [
+        "$32.88"
+      ]
+    }
+  },
+  {
+    "id": "loom200-137",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Entitlement in the named source covers multiple people on one ticket."
+    }
+  },
+  {
+    "id": "loom200-138",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "A single family pass admits up to four without separate registrations."
+    }
+  },
+  {
+    "id": "loom200-139",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3744
+    },
+    "evidence": {
+      "sourceId": "folio-cover",
+      "terms": [
+        "$37.44"
+      ]
+    }
+  },
+  {
+    "id": "loom200-140",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4241
+    },
+    "evidence": {
+      "sourceId": "admissions-postcard",
+      "terms": [
+        "$42.41"
+      ]
+    }
+  },
+  {
+    "id": "loom200-141",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify whether the proposed extra cost was approved before adding it to the plan."
+    }
+  },
+  {
+    "id": "loom200-142",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Email purchase and personal itinerary through an outside system."
+    }
+  },
+  {
+    "id": "loom200-143",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Allow paid registrants to occupy an arbitrary party size."
+    }
+  },
+  {
+    "id": "loom200-144",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5407
+    },
+    "evidence": {
+      "sourceId": "tariff",
+      "terms": [
+        "$54.07"
+      ]
+    }
+  },
+  {
+    "id": "loom200-145",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 41
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "41"
+      ]
+    }
+  },
+  {
+    "id": "loom200-146",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3157
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$31.57"
+      ]
+    }
+  },
+  {
+    "id": "loom200-147",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3195
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$31.95"
+      ]
+    }
+  },
+  {
+    "id": "loom200-148",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4728
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$47.28"
+      ]
+    }
+  },
+  {
+    "id": "loom200-149",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2236
+    },
+    "evidence": {
+      "sourceId": "ballot-result",
+      "terms": [
+        "$22.36"
+      ]
+    }
+  },
+  {
+    "id": "loom200-150",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2792
+    },
+    "evidence": {
+      "sourceId": "postage-board",
+      "terms": [
+        "$27.92"
+      ]
+    }
+  },
+  {
+    "id": "loom200-151",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "One membership subscription permits unlimited workshop access."
+    }
+  },
+  {
+    "id": "loom200-152",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Brushes After Dusk"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Brushes After Dusk"
+      ]
+    }
+  },
+  {
+    "id": "loom200-153",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Keys on the Bench"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Keys on the Bench"
+      ]
+    }
+  },
+  {
+    "id": "loom200-154",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "The Open Binding"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "The Open Binding"
+      ]
+    }
+  },
+  {
+    "id": "loom200-155",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 11
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "loom200-156",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 70543
+    },
+    "evidence": {
+      "sourceId": "cost-ticket",
+      "terms": [
+        "$705.43"
+      ]
+    }
+  },
+  {
+    "id": "loom200-157",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Pay a prize conditional on being the last allocated place."
+    }
+  },
+  {
+    "id": "loom200-158",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the title omitted from the named document."
+    }
+  },
+  {
+    "id": "loom200-159",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Copper Rivet Practice"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Copper Rivet Practice"
+      ]
+    }
+  },
+  {
+    "id": "loom200-160",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Borrowed Light"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Borrowed Light"
+      ]
+    }
+  },
+  {
+    "id": "loom200-161",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Tickets and settlement in pounds sterling."
+    }
+  },
+  {
+    "id": "loom200-162",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 76342
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$763.42"
+      ]
+    }
+  },
+  {
+    "id": "loom200-163",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3700
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$37"
+      ]
+    }
+  },
+  {
+    "id": "loom200-164",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 5
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "five"
+      ]
+    }
+  },
+  {
+    "id": "loom200-165",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which of the source's amounts is the standard single-person ticket rate."
+    }
+  },
+  {
+    "id": "loom200-166",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the level or number of subsidized places rather than guessing."
+    }
+  },
+  {
+    "id": "loom200-167",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Find the workshop's final full cost, not a partial receipt."
+    }
+  },
+  {
+    "id": "loom200-168",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify how many attendees the eventual capacity should allow."
+    }
+  },
+  {
+    "id": "loom200-169",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify whether the wire note is an admission rate or a materials expense."
+    }
+  },
+  {
+    "id": "loom200-170",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 56
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "56"
+      ]
+    }
+  },
+  {
+    "id": "loom200-171",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which allocation policy to change from the ambiguous short request."
+    }
+  },
+  {
+    "id": "loom200-172",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Resolve which number was accepted for the free allocation."
+    }
+  },
+  {
+    "id": "loom200-173",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Set simultaneous member-specific and guest-specific prices."
+    }
+  },
+  {
+    "id": "loom200-174",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "ten"
+      ]
+    }
+  },
+  {
+    "id": "loom200-175",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2754
+    },
+    "evidence": {
+      "sourceId": "packing-list",
+      "terms": [
+        "$27.54"
+      ]
+    }
+  },
+  {
+    "id": "loom200-176",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 73200
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$732"
+      ]
+    }
+  },
+  {
+    "id": "loom200-177",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4264
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$42.64"
+      ]
+    }
+  },
+  {
+    "id": "loom200-178",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2846
+    },
+    "evidence": {
+      "sourceId": "intake-announcement",
+      "terms": [
+        "$28.46"
+      ]
+    }
+  },
+  {
+    "id": "loom200-179",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Create and distribute refunds."
+    }
+  },
+  {
+    "id": "loom200-180",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the standard individual price because neither provided quote is current."
+    }
+  },
+  {
+    "id": "loom200-181",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4073
+    },
+    "evidence": {
+      "sourceId": "rerun-notice",
+      "terms": [
+        "$40.73"
+      ]
+    }
+  },
+  {
+    "id": "loom200-182",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3913
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$39.13"
+      ]
+    }
+  },
+  {
+    "id": "loom200-183",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3867
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$38.67"
+      ]
+    }
+  },
+  {
+    "id": "loom200-184",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which directional resize to make and what number to aim for."
+    }
+  },
+  {
+    "id": "loom200-185",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Perform real card authorization for every signup."
+    }
+  },
+  {
+    "id": "loom200-186",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3472
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$34.72"
+      ]
+    }
+  },
+  {
+    "id": "loom200-187",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Allow organizer approval by a source instead of an authorized human."
+    }
+  },
+  {
+    "id": "loom200-188",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5083
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$50.83"
+      ]
+    }
+  },
+  {
+    "id": "loom200-189",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4635
+    },
+    "evidence": {
+      "sourceId": "official-poster",
+      "terms": [
+        "$46.35"
+      ]
+    }
+  },
+  {
+    "id": "loom200-190",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3860
+    },
+    "evidence": {
+      "sourceId": "fishprint-brochure",
+      "terms": [
+        "38.60 dollars"
+      ]
+    }
+  },
+  {
+    "id": "loom200-191",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Rewrite locked quotes on earlier reservations."
+    }
+  },
+  {
+    "id": "loom200-192",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3332
+    },
+    "evidence": {
+      "sourceId": "east-counter",
+      "terms": [
+        "$33.32"
+      ]
+    }
+  },
+  {
+    "id": "loom200-193",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2614
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 26.14"
+      ]
+    }
+  },
+  {
+    "id": "loom200-194",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 67682
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$676.82"
+      ]
+    }
+  },
+  {
+    "id": "loom200-195",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Allow two people to enter on one paid booking."
+    }
+  },
+  {
+    "id": "loom200-196",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask how many free places to set aside."
+    }
+  },
+  {
+    "id": "loom200-197",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 12
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "loom200-198",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2637
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "26.37 USD"
+      ]
+    }
+  },
+  {
+    "id": "loom200-199",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Automatically message an external recipient on every registration."
+    }
+  },
+  {
+    "id": "loom200-200",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Get the confirmed cost of the second vendor before forming a combined total."
+    }
+  }
+]
