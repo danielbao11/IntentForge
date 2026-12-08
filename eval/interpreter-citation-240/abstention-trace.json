@@ -1,0 +1,206 @@
+{
+  "method": "Post hoc tracing of the first return from the frozen candidate price-recovery helper, limited to the 32 observed correct price tuples without a citation slot. Each call was run against the unchanged helper first and returned no proposal. A temporary instrumented copy labels the same return statement, preserving order and branch conditions. Additional downstream restrictions may also apply. No model calls.",
+  "candidateSourceSha256": "6e6646f252f03be60d2b43fbd2fb4abeef312a206e7cb24c0edbb3dd8790bb05",
+  "total": 32,
+  "counts": {
+    "future ticket scope missing or limited to one particular booking": 13,
+    "explicit ticket or paid-admission product term missing": 6,
+    "requires the original request alone with the standing brief": 6,
+    "could not locate exactly one recognized USD amount in the request": 4,
+    "complete amount and supporting clauses outside the recognized grammar": 3
+  },
+  "observations": [
+    {
+      "caseId": "shuttle240-002",
+      "physical": 2,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-032",
+      "physical": 29,
+      "guardLine": 178,
+      "firstGuard": "explicit ticket or paid-admission product term missing"
+    },
+    {
+      "caseId": "shuttle240-035",
+      "physical": 32,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-036",
+      "physical": 33,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-044",
+      "physical": 40,
+      "guardLine": 110,
+      "firstGuard": "requires the original request alone with the standing brief"
+    },
+    {
+      "caseId": "shuttle240-075",
+      "physical": 70,
+      "guardLine": 178,
+      "firstGuard": "explicit ticket or paid-admission product term missing"
+    },
+    {
+      "caseId": "shuttle240-077",
+      "physical": 71,
+      "guardLine": 112,
+      "firstGuard": "could not locate exactly one recognized USD amount in the request"
+    },
+    {
+      "caseId": "shuttle240-078",
+      "physical": 72,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-080",
+      "physical": 74,
+      "guardLine": 192,
+      "firstGuard": "complete amount and supporting clauses outside the recognized grammar"
+    },
+    {
+      "caseId": "shuttle240-093",
+      "physical": 85,
+      "guardLine": 178,
+      "firstGuard": "explicit ticket or paid-admission product term missing"
+    },
+    {
+      "caseId": "shuttle240-099",
+      "physical": 91,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-114",
+      "physical": 105,
+      "guardLine": 110,
+      "firstGuard": "requires the original request alone with the standing brief"
+    },
+    {
+      "caseId": "shuttle240-117",
+      "physical": 108,
+      "guardLine": 178,
+      "firstGuard": "explicit ticket or paid-admission product term missing"
+    },
+    {
+      "caseId": "shuttle240-122",
+      "physical": 113,
+      "guardLine": 112,
+      "firstGuard": "could not locate exactly one recognized USD amount in the request"
+    },
+    {
+      "caseId": "shuttle240-123",
+      "physical": 114,
+      "guardLine": 110,
+      "firstGuard": "requires the original request alone with the standing brief"
+    },
+    {
+      "caseId": "shuttle240-133",
+      "physical": 123,
+      "guardLine": 110,
+      "firstGuard": "requires the original request alone with the standing brief"
+    },
+    {
+      "caseId": "shuttle240-135",
+      "physical": 125,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-136",
+      "physical": 126,
+      "guardLine": 192,
+      "firstGuard": "complete amount and supporting clauses outside the recognized grammar"
+    },
+    {
+      "caseId": "shuttle240-149",
+      "physical": 138,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-153",
+      "physical": 141,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-172",
+      "physical": 160,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-173",
+      "physical": 161,
+      "guardLine": 178,
+      "firstGuard": "explicit ticket or paid-admission product term missing"
+    },
+    {
+      "caseId": "shuttle240-181",
+      "physical": 168,
+      "guardLine": 178,
+      "firstGuard": "explicit ticket or paid-admission product term missing"
+    },
+    {
+      "caseId": "shuttle240-186",
+      "physical": 173,
+      "guardLine": 112,
+      "firstGuard": "could not locate exactly one recognized USD amount in the request"
+    },
+    {
+      "caseId": "shuttle240-194",
+      "physical": 180,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-196",
+      "physical": 182,
+      "guardLine": 112,
+      "firstGuard": "could not locate exactly one recognized USD amount in the request"
+    },
+    {
+      "caseId": "shuttle240-213",
+      "physical": 198,
+      "guardLine": 110,
+      "firstGuard": "requires the original request alone with the standing brief"
+    },
+    {
+      "caseId": "shuttle240-215",
+      "physical": 200,
+      "guardLine": 192,
+      "firstGuard": "complete amount and supporting clauses outside the recognized grammar"
+    },
+    {
+      "caseId": "shuttle240-226",
+      "physical": 210,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-230",
+      "physical": 214,
+      "guardLine": 110,
+      "firstGuard": "requires the original request alone with the standing brief"
+    },
+    {
+      "caseId": "shuttle240-235",
+      "physical": 219,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    },
+    {
+      "caseId": "shuttle240-240",
+      "physical": 224,
+      "guardLine": 151,
+      "firstGuard": "future ticket scope missing or limited to one particular booking"
+    }
+  ]
+}
