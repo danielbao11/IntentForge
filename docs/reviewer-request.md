@@ -1,0 +1,31 @@
+# Try your own workshop request
+
+From this checkout, with Node 24, give the room a request of your own. Each invocation creates a fresh fictional workshop in memory and submits the request through its authenticated interpretation endpoint. A pending proposal includes the source passage, its version, the proposed operation and a budget preview. The final block shows the accepted workshop after interpretation. Closing the command discards that disposable room.
+
+```sh
+npm run review:request -- 'Set the planned workshop expense to $681.25.'
+```
+
+The original workshop has 40 places, including eight free places, and $25 paid tickets. For this example the pending expense is 68,125 cents, the modeled surplus is 11,875 cents and the accepted expense is still 65,000 cents. The receipt distinguishes a deterministic reading from a model attempt. To try an existing source, pass `--source access-note` or `--source cost-note`. To add your own fictional source, pass `--note 'Text of the source.'`.
+
+The command identifies its interpreter revision in every result. On a checkout that includes the research candidate, use `--revision 23` to select it explicitly. This option is rejected on older checkouts. The revision applies only to this invocation.
+
+## Run an inference-dependent request locally
+
+The first example requires only the repository and Node. For a request that needs inference, run your own llama.cpp server with a local GGUF file. The archived model reproduction instructions identify the Qwen model, expected files and runtime configuration. [Model reproduction](../eval/interpreter-resolution-300/REPRODUCE.md)
+
+```sh
+llama-server -m "$MODEL_SHARD_1" --alias qwen2.5-7b-instruct-q4_k_m \
+  --ctx-size 4096 --parallel 1 --host 127.0.0.1 --port 18819 --no-webui --offline
+```
+
+In a second terminal, send one request.
+
+```sh
+npm run review:request -- --local-model-port 18819 \
+  'Some attendees cannot afford a ticket. Could we hold 10 free places for them?'
+```
+
+The client connects to literal `127.0.0.1` on the supplied port, checks the single advertised model alias, and reserves each physical attempt. It uses the same bounded input construction and output validation as the room. A missing model produces an explicit unavailable result when inference is needed. The command has no hosted inference path, credentials or approval command. A local endpoint controls its reported model name. The alias alone cannot verify its weights. Use fictional text and a llama.cpp service you control.
+
+Run the regression and transport checks with `node --test tests/server-reviewer-request.test.ts`. The transport test uses a labeled HTTP test double and consumes no model quota.

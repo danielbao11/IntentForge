@@ -12,6 +12,7 @@
     "node": ">=24.0.0 <25"
   },
   "scripts": {
+    "review:request": "node scripts/review-request.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "start": "node server/local.ts",
