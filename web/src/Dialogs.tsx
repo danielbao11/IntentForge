@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import type { Op, Proposal, Room, Source, Spec, Target } from "./types";
+import type { Field, Op, Proposal, Room, Source, Spec, Target } from "./types";
 import {
   label,
   money,
@@ -12,7 +12,8 @@ import {
 import { Icon, Notice, Status } from "./ui";
 import { PriceConfirmation } from "./PriceConfirmation";
 import { requestedTicketUnit } from "../../packages/semantic-engine/ticket-unit";
-import { quotedPriceChoices } from "../../packages/semantic-engine/quoted-usd";
+import { humanPriceChoices } from "../../packages/semantic-engine/human-price";
+import { validateField } from "../../packages/semantic-engine/validation";
 import {
   groupRate,
   unsupportedPriceOperation,
@@ -57,7 +58,7 @@ function canChooseRequestPrice(request: string) {
   const labelsTicketPrice =
     /\b(?:new|future|next|updated|proposed|individual|single) (?:paid )?(?:tickets?|admission|registration|seat)\b|\b(?:set|change|raise|lower|update) (?:the |our )?(?:ticket|admission|entry|registration) (?:price|rate|fee)\b|\bper (?:paid )?(?:ticket|attendee|registrant)\b/i;
   return (
-    quotedPriceChoices(request).some(({ quote }) =>
+    humanPriceChoices(request).some(({ quote }) =>
       labelsTicketPrice.test(quote),
     ) &&
     !unsupportedPriceOperation(request) &&
@@ -92,26 +93,46 @@ export function Propose({
   const fieldPicker = useRef<HTMLSelectElement>(null);
   const [pickedField, setPickedField] = useState(false);
   const clarification = parent?.status === "clarification";
-  const priorEdit =
-    parent?.ops.length === 1 && parent.ops[0].op === "set"
-      ? parent.ops[0]
-      : undefined;
+  const priorOp = parent?.ops.length === 1 ? parent.ops[0] : undefined;
+  const priorEdit = priorOp?.op === "set" ? priorOp : undefined;
+  const priorDropdown = priorOp?.op === "addField" ? priorOp.field : undefined;
+  const [dropdownLabel, setDropdownLabel] = useState(
+    priorDropdown?.label ?? "",
+  );
+  const [dropdownChoices, setDropdownChoices] = useState(
+    priorDropdown?.options.join("\n") ?? "",
+  );
+  const [chosenKey, setChosenKey] = useState("");
+  const [fallbackKey] = useState(() => "question-" + crypto.randomUUID());
+  const suggestedKey = dropdownLabel
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const dropdownKey =
+    priorDropdown?.id ??
+    (chosenKey ||
+      (suggestedKey ? ("question-" + suggestedKey).slice(0, 48) : fallbackKey));
+  const suggestedTarget = !parent
+    ? "experience"
+    : priorDropdown
+      ? "dropdown"
+      : clarification && parent.mode === "curated"
+        ? "freePlaces"
+        : "";
   const inherited =
     parent?.sourceIds.filter((id) => !id.startsWith("request-")) || [];
   const [guided, setGuided] = useState("clarify");
-  const [mode, setMode] = useState(
-      (parent?.mode === "live" && room.ai.available) ||
-        parent?.mode === "explicit directive"
+  // Revising an interpreted request requires the provider to read its discussion.
+  const canInterpret = !parent || room.ai.available;
+  const [chosenMode, setMode] = useState(
+      room.ai.available &&
+        (parent?.mode === "live" || parent?.mode === "explicit directive")
         ? "live"
         : "structured",
     ),
-    [target, setTarget] = useState<Target | "experience" | "">(
-      priorEdit?.target ||
-        (clarification
-          ? parent.mode === "curated"
-            ? "freePlaces"
-            : ""
-          : "experience"),
+    [target, setTarget] = useState<Target | "experience" | "dropdown" | "">(
+      priorEdit?.target ?? suggestedTarget,
     ),
     [value, setValue] = useState(
       priorEdit
@@ -128,6 +149,8 @@ export function Propose({
     [source, setSource] = useState(
       inherited.length > 1 ? "inherited" : inherited[0] || "brief",
     );
+  const mode =
+    chosenMode === "live" && !canInterpret ? "structured" : chosenMode;
   const sourceIds = source === "inherited" ? inherited : [source];
   const relevant = room.sources.filter(
     (s) =>
@@ -196,7 +219,30 @@ export function Propose({
             request.trim() ||
             "Add an optional experience-level dropdown to registration.",
         };
-      else {
+      else if (target === "dropdown") {
+        const field: Field = {
+          id: dropdownKey,
+          kind: "select",
+          required: false,
+          label: dropdownLabel.trim(),
+          options: dropdownChoices
+            .split(/\r?\n/)
+            .map((choice) => choice.trim())
+            .filter(Boolean),
+        };
+        validateField(field);
+        if (room.spec.fields.some((entry) => entry.id === field.id))
+          throw Error(
+            "A registration question already uses this field key. Choose a different key.",
+          );
+        payload = {
+          ...payload,
+          ops: [{ op: "addField", field }],
+          request:
+            request.trim() ||
+            `${priorDropdown ? "Revise" : "Add"} the ${field.label} registration question.`,
+        };
+      } else {
         if (!target) throw Error("Choose the field this reply should change.");
         const v =
           target === "title"
@@ -262,7 +308,7 @@ export function Propose({
         {[
           ["structured", "Structured edit"],
           ["guided", "Guided question"],
-          ["live", "Interpret request"],
+          ...(canInterpret ? [["live", "Interpret request"]] : []),
         ].map(([id, s]) => (
           <button
             key={id}
@@ -303,6 +349,11 @@ export function Propose({
             >
               {!target && <option value="">Choose a field</option>}
               <option value="experience">Add experience-level dropdown</option>
+              <option value="dropdown">
+                {priorDropdown
+                  ? `Revise ${priorDropdown.label}`
+                  : "Add a custom optional dropdown"}
+              </option>
               {(Object.keys(label) as Target[]).map((k) => (
                 <option key={k} value={k}>
                   {label[k]}
@@ -310,7 +361,43 @@ export function Propose({
               ))}
             </select>
           </label>
-          {target === "experience" ? (
+          {target === "dropdown" ? (
+            <>
+              <label className="field">
+                Dropdown label
+                <input
+                  required
+                  maxLength={80}
+                  value={dropdownLabel}
+                  onChange={(e) => setDropdownLabel(e.target.value)}
+                />
+              </label>
+              <label className="field">
+                Choices, one per line
+                <textarea
+                  required
+                  rows={4}
+                  maxLength={1000}
+                  value={dropdownChoices}
+                  onChange={(e) => setDropdownChoices(e.target.value)}
+                />
+              </label>
+              {!priorDropdown && (
+                <details>
+                  <summary>Field key for saved answers</summary>
+                  <label className="field">
+                    Field key
+                    <input
+                      maxLength={48}
+                      value={chosenKey}
+                      placeholder={dropdownLabel.trim() ? dropdownKey : ""}
+                      onChange={(e) => setChosenKey(e.target.value)}
+                    />
+                  </label>
+                </details>
+              )}
+            </>
+          ) : target === "experience" ? (
             <div className="field-sample proposed-field">
               <b>
                 Experience level <small>Optional</small>
@@ -599,7 +686,11 @@ export function Thread({
       {p.ops.map((o, i) =>
         o.op === "set" ? (
           <div className="field-sample thread-change" key={i}>
-            <b>{label[o.target]}</b>
+            <b>
+              {o.target === "priceCents"
+                ? "Price for every new paid registration"
+                : label[o.target]}
+            </b>
             <span>{term(o.target, o.value)}</span>
           </div>
         ) : (

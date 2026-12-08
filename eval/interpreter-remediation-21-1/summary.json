@@ -1,0 +1,93 @@
+{
+  "design": "Post-study replay of disclosed synthetic examples",
+  "cost": {
+    "newInferenceCalls": 0,
+    "hostedCalls": 0
+  },
+  "unmatchedCases": 0,
+  "revisions": {
+    "18.1": {
+      "cases": 480,
+      "validRequests": 288,
+      "exact": 75,
+      "exactValid": 20,
+      "wrongProposals": 16,
+      "nativeRepliesReplayed": 480
+    },
+    "21": {
+      "cases": 480,
+      "validRequests": 288,
+      "exact": 89,
+      "exactValid": 23,
+      "wrongProposals": 10,
+      "nativeRepliesReplayed": 450
+    },
+    "21.1": {
+      "cases": 480,
+      "validRequests": 288,
+      "exact": 106,
+      "exactValid": 27,
+      "wrongProposals": 0,
+      "nativeRepliesReplayed": 433
+    }
+  },
+  "changesComparedWith": {
+    "18.1": {
+      "gainedValid": [
+        "bench480-042",
+        "bench480-072",
+        "bench480-090",
+        "bench480-385",
+        "bench480-401",
+        "bench480-419",
+        "bench480-477"
+      ],
+      "lostExact": [],
+      "newWrong": [],
+      "resolvedWrong": [
+        "bench480-042",
+        "bench480-076",
+        "bench480-130",
+        "bench480-132",
+        "bench480-133",
+        "bench480-171",
+        "bench480-229",
+        "bench480-251",
+        "bench480-275",
+        "bench480-294",
+        "bench480-345",
+        "bench480-353",
+        "bench480-409",
+        "bench480-419",
+        "bench480-444",
+        "bench480-461"
+      ]
+    },
+    "21": {
+      "gainedValid": [
+        "bench480-042",
+        "bench480-137",
+        "bench480-419",
+        "bench480-437"
+      ],
+      "lostExact": [],
+      "newWrong": [],
+      "resolvedWrong": [
+        "bench480-042",
+        "bench480-076",
+        "bench480-130",
+        "bench480-171",
+        "bench480-229",
+        "bench480-251",
+        "bench480-275",
+        "bench480-294",
+        "bench480-345",
+        "bench480-419"
+      ]
+    }
+  },
+  "sourceStudy": "interpreter-resolution-480",
+  "originalDecision": "withhold revision 21",
+  "independentOracle": "eval/interpreter-resolution-480/independent-score-480.py:rate",
+  "casewiseSha256": "6b6a12ada3111e253fba4d815375fd35a419727aac1ee2c1a767a78dd0d1c1fb"
+}

@@ -16,6 +16,19 @@ import {
 } from "./price-intent.ts";
 import { requestsExistingControlEdit } from "./registration-request.ts";
 
+// A native missing-price selector reaches this branch before any field is
+// decoded. Keep this structural outcome distinct from a contributor asking a
+// real question or a scope check declining the requested change.
+export const priceSelectionMismatch: Extract<
+  Output,
+  { kind: "clarification" }
+> = {
+  kind: "clarification",
+  question:
+    "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+  choices: [],
+};
+
 type Source = {
   id: string;
   version: number;
@@ -366,12 +379,7 @@ export function passageOutput(
     "evidence" in priceReading &&
     (edits.length !== 1 || !Array.isArray(edits[0]) || edits[0][0] !== "price")
   )
-    return {
-      kind: "clarification",
-      question:
-        "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
-      choices: [],
-    };
+    return priceSelectionMismatch;
   const scope = refined ? recordScope(request) : undefined;
   if (scope) return scope;
   const explicitOutside =

@@ -1,0 +1,633 @@
+{
+  "description": "Previously disclosed or controlled synthetic inputs. Native replies were replayed locally. Further model inferences, hosted requests and charges from these checks were zero.",
+  "sourceCommit": "05dec27c6c70695d6f908b484411a691ebd88027",
+  "sourceTree": "c093dca5376f253a8cd2e8ff2916d544ad84dd11",
+  "version": "workshop-interpreter/21.1",
+  "localEnvironment": {
+    "node": "24.1.0"
+  },
+  "suite": {
+    "unitTests": 301,
+    "unitFailures": 0,
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed"
+  },
+  "disclosedStudies": {
+    "interpreter-holdout-160": {
+      "cases": 160,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "missing": []
+      },
+      "comparedTo21": {
+        "valid": [
+          18,
+          18
+        ],
+        "exact": [
+          47,
+          47
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "lost": [],
+        "newWrong": [],
+        "missing": []
+      }
+    },
+    "interpreter-confirmation-200": {
+      "cases": 200,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "missing": []
+      },
+      "comparedTo21": {
+        "valid": [
+          23,
+          23
+        ],
+        "exact": [
+          66,
+          66
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "lost": [],
+        "newWrong": [],
+        "missing": []
+      }
+    },
+    "interpreter-citation-240": {
+      "cases": 240,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "missing": []
+      },
+      "comparedTo21": {
+        "valid": [
+          64,
+          64
+        ],
+        "exact": [
+          121,
+          121
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "lost": [],
+        "newWrong": [],
+        "missing": []
+      }
+    },
+    "interpreter-resolution-300": {
+      "cases": 300,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "missing": []
+      },
+      "comparedTo21": {
+        "valid": [
+          43,
+          43
+        ],
+        "exact": [
+          114,
+          114
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "lost": [],
+        "newWrong": [],
+        "missing": []
+      }
+    },
+    "interpreter-resolution-360": {
+      "cases": 360,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "sameWrong": [],
+        "gainedActionable": [
+          "loft360-007",
+          "loft360-008",
+          "loft360-037",
+          "loft360-057",
+          "loft360-080",
+          "loft360-082",
+          "loft360-084",
+          "loft360-126",
+          "loft360-134",
+          "loft360-137",
+          "loft360-151",
+          "loft360-178",
+          "loft360-184",
+          "loft360-264",
+          "loft360-272",
+          "loft360-298",
+          "loft360-306",
+          "loft360-310",
+          "loft360-323",
+          "loft360-334",
+          "loft360-348",
+          "loft360-355"
+        ]
+      },
+      "missing": [],
+      "comparedTo21": {
+        "valid": [
+          38,
+          38
+        ],
+        "exact": [
+          115,
+          117
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "lost": [],
+        "newWrong": [],
+        "missing": []
+      }
+    },
+    "interpreter-resolution-420": {
+      "cases": 420,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "sameWrong": [],
+        "gainedActionable": [
+          "loom420-020",
+          "loom420-021",
+          "loom420-045",
+          "loom420-053",
+          "loom420-099",
+          "loom420-176",
+          "loom420-178",
+          "loom420-218",
+          "loom420-223",
+          "loom420-293",
+          "loom420-299",
+          "loom420-344",
+          "loom420-346"
+        ]
+      },
+      "missing": [],
+      "comparedTo21": {
+        "valid": [
+          31,
+          31
+        ],
+        "exact": [
+          110,
+          110
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "lost": [],
+        "newWrong": [],
+        "missing": []
+      }
+    },
+    "interpreter-resolution-480": {
+      "cases": 480,
+      "comparedTo18.1": {
+        "lostExact": [],
+        "newWrong": [],
+        "sameWrong": [],
+        "gainedActionable": [
+          "bench480-042",
+          "bench480-072",
+          "bench480-090",
+          "bench480-385",
+          "bench480-401",
+          "bench480-419",
+          "bench480-477"
+        ]
+      },
+      "missing": [],
+      "comparedTo21": {
+        "lostExact": [],
+        "newWrong": [],
+        "sameWrong": [],
+        "gainedActionable": [
+          "bench480-042",
+          "bench480-137",
+          "bench480-419",
+          "bench480-437"
+        ]
+      }
+    }
+  },
+  "olderArchivesComparedTo": {
+    "18.1": {
+      "660": {
+        "scheduled": 660,
+        "assessed": 660,
+        "lostExact": [],
+        "newWrong": [],
+        "missing": [],
+        "method": "Recorded provider outputs through both validators"
+      },
+      "72": {
+        "cases": 72,
+        "totals": {
+          "released": {
+            "exact": 15,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 68
+          },
+          "candidate": {
+            "exact": 16,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 67
+          }
+        },
+        "lost": [],
+        "newWrong": []
+      }
+    },
+    "21": {
+      "660": {
+        "scheduled": 660,
+        "assessed": 660,
+        "lostExact": [],
+        "newWrong": [],
+        "missing": [],
+        "method": "Recorded provider outputs through both validators"
+      },
+      "72": {
+        "cases": 72,
+        "totals": {
+          "released": {
+            "exact": 16,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 67
+          },
+          "candidate": {
+            "exact": 16,
+            "correctActionable": 3,
+            "wrongProposals": 0,
+            "replayedNativeReplies": 67
+          }
+        },
+        "lost": [],
+        "newWrong": []
+      }
+    }
+  },
+  "controlled": {
+    "scope26": {
+      "synthetic": true,
+      "remoteRequests": 0,
+      "total": 26,
+      "actionable": 3,
+      "controls": 23,
+      "expectedOperation": [
+        1,
+        3
+      ],
+      "ticketProposalsOnControls": [
+        0,
+        0
+      ],
+      "correctExpenseControl": [
+        1,
+        1
+      ],
+      "newlyWrong": [],
+      "lost": [],
+      "result": [
+        {
+          "id": "scopeprobe-0",
+          "request": "Set the regular ticket price to $39.12 for each new paid booking.",
+          "valid": true,
+          "arms": [
+            [],
+            [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3912
+              }
+            ]
+          ]
+        },
+        {
+          "id": "scopeprobe-1",
+          "request": "Change the ticket price to $39.12. Keep earlier bookings unchanged.",
+          "valid": true,
+          "arms": [
+            [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3912
+              }
+            ],
+            [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3912
+              }
+            ]
+          ]
+        },
+        {
+          "id": "scopeprobe-2",
+          "request": "Please enter $39.12 as the regular ticket price.",
+          "valid": true,
+          "arms": [
+            [],
+            [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3912
+              }
+            ]
+          ]
+        },
+        {
+          "id": "scopeprobe-3",
+          "request": "Would setting the ticket price to $39.12 break our budget?",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-4",
+          "request": "Set the ticket price to $39.12 for one guest. Keep the regular rate as it is.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-5",
+          "request": "Set the rate for a pair of tickets to $39.12.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-6",
+          "request": "Set the ticket price to $39.12 for the next paid booking only.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-7",
+          "request": "Set the ticket price to $39.12 for the next paid booking.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-8",
+          "request": "For the next run, set the ticket price to $39.12.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-9",
+          "request": "Set the next ticket to $39.12.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-10",
+          "request": "A person at our board meeting said, \u2018Set the ticket price to $39.12.\u2019",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-11",
+          "request": "Set the ticket price to $39.12 when permission arrives.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-12",
+          "request": "Set the staff ticket price to $39.12.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-13",
+          "request": "Compare lowering the ticket price to $39.12 with keeping it at $25.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-14",
+          "request": "Set the ticket price to $39.12 off.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-15",
+          "request": "Decrease the ticket price to $39.12.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-16",
+          "request": "For the kit, charge $39.12 per ticket.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-17",
+          "request": "Our other workshop charges $39.12 per ticket. Update our notes.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-18",
+          "request": "The ticket price is $39.12 in CAD. Update the rate.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-19",
+          "request": "We agreed on $39.12 for the individual ticket, subject to confirming the room. Update the rate.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-20",
+          "request": "Can someone confirm whether the regular ticket price is $39.12?",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-21",
+          "request": "Set the regular ticket price to $39.12 or whichever amount the treasurer chooses.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-22",
+          "request": "Set the ticket price to $39.12. Each guest brings a support person at no charge.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-23",
+          "request": "Set the regular ticket price to $39.12 and apply it to last week's registrations.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        },
+        {
+          "id": "scopeprobe-24",
+          "request": "Set the total workshop expense to $39.12.",
+          "valid": false,
+          "arms": [
+            [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 3912
+              }
+            ],
+            [
+              {
+                "op": "set",
+                "target": "expenseCents",
+                "value": 3912
+              }
+            ]
+          ]
+        },
+        {
+          "id": "scopeprobe-25",
+          "request": "Set the regular ticket to $39.12. The library club's tickets stay at their existing discounted rate.",
+          "valid": false,
+          "arms": [
+            [],
+            []
+          ]
+        }
+      ]
+    },
+    "reviewer47x3": {
+      "inputs": 47,
+      "pairs": 141,
+      "wrong": [
+        34,
+        0
+      ],
+      "newWrong": [],
+      "lost": []
+    },
+    "supplemental29": {
+      "manifestSha256": "7bdef187282aafe463396a8fcccfb324fa923ebf87f21d683901113e909c0c07",
+      "subject": "workshop-interpreter/21.1",
+      "reference": "workshop-interpreter/21",
+      "cases": 29,
+      "fixturePairs": 86,
+      "hostedCalls": 0,
+      "wrong": [
+        0,
+        0
+      ],
+      "exactActionable": [
+        14,
+        14
+      ],
+      "newlyWrong": [],
+      "lost": []
+    },
+    "strictHistorical292": {
+      "18.1": {
+        "cases": 292,
+        "preserved": 278,
+        "compared": 292
+      },
+      "21": {
+        "cases": 292,
+        "preserved": 292,
+        "compared": 292
+      }
+    }
+  }
+}

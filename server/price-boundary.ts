@@ -283,6 +283,7 @@ function recordTieredFares(terms: string, byCohort: Map<string, number>) {
 export function explicitCheckoutRefusal(
   request: string,
   recognizeCardCollection = true,
+  recognizeAccountDebit = false,
 ): string | undefined {
   // Quoted material, rejected alternatives, past statements and display
   // labels cannot independently request a checkout behavior.
@@ -306,6 +307,13 @@ export function explicitCheckoutRefusal(
       .split(
         /\b(?:without|rather than|instead of|do not|don't|never|not(?! only)|based on|according to|as an? (?:example|reference)|while (?:keeping|leaving))\b/,
       )[0];
+    if (
+      recognizeAccountDebit &&
+      /^(?:(?:at|in|for|on) [a-z' -]{0,45}(?:hall|studio|desk|workshop|session|class|form|checkout),? )?(?:(?:please|can you|could you|we need to|we want to) )*(?:charge|debit|bill|take payment from) (?:(?:my|their|the|that|this|our) |(?:(?:an?|the|each|every|our) )?(?:registrant|customer|attendee|participant|guest|student|buyer)s?'s )?(?:bank account|checking account|payment card|credit card|debit card)\b/.test(
+        active,
+      )
+    )
+      return "Charging a bank account or payment card requires a payment service. The workshop can quote ticket prices.";
     if (
       recognizeCardCollection &&
       /^(?:(?:please|can you|could you|we need to|we want to) )*(?:(?:start|begin) (?:collecting|accepting|taking|processing)|collect|accept|take|process) (?:credit |debit |credit and debit )?card payments?(?= (?:on|in|through|from|at|for|and|using|during)\b|[.!?,;]|$)/.test(

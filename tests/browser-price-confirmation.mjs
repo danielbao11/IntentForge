@@ -26,6 +26,7 @@ export async function humanPriceUI(tab, base) {
   const quote = "One future paid ticket costs $32.74.";
   const request =
     "The counter slip is for supplies. For paid workshop seats use the amount on the blue sign.";
+  const groupQuote = "Household price 3,615 US cents.";
   const responses = [];
   const room = (route, payload) =>
     api("/api/rooms/" + owner.roomId + "/" + route, payload, owner);
@@ -46,6 +47,18 @@ export async function humanPriceUI(tab, base) {
       const body = await response.text();
       if (path === "/api/rooms" && req.method() === "POST" && response.ok) {
         owner = JSON.parse(body);
+        assert.equal(
+          (
+            await room("source", {
+              id: "cents-board",
+              title: "Admission unit",
+              text: groupQuote,
+              version: 0,
+            })
+          ).status,
+          200,
+        );
+
         assert.equal(
           (
             await room("source", {
@@ -186,6 +199,11 @@ export async function humanPriceUI(tab, base) {
     assert.equal(child.request, request);
     assert.equal(snapshot.spec.priceCents, 2500);
     assert.equal(child.inference, undefined);
+    const priceScope = dialog
+      .locator(".thread-change")
+      .filter({ hasText: "Price for every new paid registration" });
+    await priceScope.waitFor();
+    assert.match(await priceScope.innerText(), /\$32\.74/);
     await tab.setViewportSize({ width: 1440, height: 900 });
     await btn("Preview this request").click();
     await btn("Review ticket decision replacement").click();
@@ -299,6 +317,13 @@ export async function humanPriceUI(tab, base) {
     await dialog.getByRole("radio", { name: /\$37\.52/ }).check();
     await propose.click();
     await dialog.getByText(/Ticket price selected by/).waitFor();
+    assert.match(
+      await dialog
+        .locator(".thread-change")
+        .filter({ hasText: "Price for every new paid registration" })
+        .innerText(),
+      /\$37\.52/,
+    );
     const final = (await room("state")).body;
     const directProposal = final.proposals.find(
       (p) => p.id === responses.at(-1).proposalId,
@@ -322,6 +347,62 @@ export async function humanPriceUI(tab, base) {
     assert.equal(directProposal.status, "pending");
     assert.equal(final.head, settled.head);
     assert.equal(final.spec.priceCents, 3274);
+    // The displayed full amount must be the exact one the room persists.
+    await tab.setViewportSize({ width: 1440, height: 900 });
+    await btn("Close dialog").click();
+    await btn("Propose change").click();
+    await btn("Interpret request").click();
+    const printed = "My new ticket price is 36 dollars and 14 cents.";
+    await note.fill(printed);
+    await direct.click();
+    assert.equal(await dialog.getByRole("radio").count(), 1);
+    await dialog
+      .getByRole("radio", { name: /36 dollars and 14 cents/ })
+      .check();
+    await dialog.getByText(/proposed \$36\.14/).waitFor();
+    await propose.click();
+    await dialog.getByText(/Ticket price selected by/).waitFor();
+    const directExact = (await room("state")).body.proposals.find(
+      (p) => p.id === responses.at(-1).proposalId,
+    );
+    assert.equal(directExact.ops[0].value, 3614);
+    assert.equal(directExact.anchors[0].quote, printed);
+    assert.equal(
+      directExact.priceConfirmation.literal,
+      "36 dollars and 14 cents",
+    );
+    await btn("Close dialog").click();
+    await btn("Propose change").click();
+    await btn("Interpret request").click();
+    await note.fill(printed);
+    await direct.click();
+    await dialog.getByLabel("Price source").selectOption("cents-board");
+    await dialog.getByRole("radio", { name: /3,615 US cents/ }).check();
+    assert.ok(await propose.isDisabled());
+    await dialog
+      .getByRole("checkbox", {
+        name: "Propose $36.15 as a new price for one paid place",
+      })
+      .check();
+    await propose.click();
+    await dialog
+      .getByText(/proposed 3,615 US cents as a new individual rate/)
+      .waitFor();
+    const checked = (await room("state")).body;
+    const groupExact = checked.proposals.find(
+      (p) => p.id === responses.at(-1).proposalId,
+    );
+    assert.deepEqual(groupExact.ops, [
+      { op: "set", target: "priceCents", value: 3615 },
+    ]);
+    assert.deepEqual(groupExact.anchors, [
+      { sourceId: "cents-board", quote: groupQuote },
+    ]);
+    assert.equal(
+      groupExact.priceConfirmation.assignedIndividualRateFrom,
+      "group",
+    );
+    assert.equal(checked.spec.priceCents, 3274);
     assert.equal(reservations, 1);
     assert.equal(calls, 0);
   } finally {

@@ -1,5 +1,9 @@
 # Release checklist
 
+## Research revision 21.1
+
+The public application still runs v1.1.4. This checkout includes a post-study interpreter correction, explicit price selection and proposal revision fixes. The 480-case corrective replay uses disclosed inputs. A smaller independent diagnostic uses supplied nominations. Both approaches leave hosted generalization unmeasured. [Corrective replay](../eval/interpreter-remediation-21-1) · [Explicit-price results](../eval/price-choice-recovery)
+
 ## Interpreter release v1.1.4 · December 7, 2026
 
 On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Preregistered confirmation](../eval/interpreter-confirmation-200/RESULTS.md) · [Retained unsuccessful experiment](../eval/interpreter-holdout-160/RESULTS.md)

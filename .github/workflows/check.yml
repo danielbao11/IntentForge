@@ -102,5 +102,9 @@ jobs:
           node eval/interpreter-resolution-480/supplemental29/check.mjs
           python3 -B eval/interpreter-resolution-480/diagnose-valid.py --verify
           python3 -B eval/interpreter-resolution-480/price-diagnosis.py --verify
+      - name: Verify the corrective interpreter and human price-selection audits
+        run: |
+          python3 -B eval/interpreter-remediation-21-1/check.py
+          node eval/price-choice-recovery/replay.mjs --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

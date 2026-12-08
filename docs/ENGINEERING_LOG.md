@@ -1,5 +1,9 @@
 # Engineering log
 
+## Research revision 21.1
+
+The public application still runs v1.1.4. This checkout includes a post-study interpreter correction, explicit price selection and proposal revision fixes. The 480-case corrective replay uses disclosed inputs. A smaller independent diagnostic uses supplied nominations. Both approaches leave hosted generalization unmeasured. [Corrective replay](../eval/interpreter-remediation-21-1) · [Explicit-price results](../eval/price-choice-recovery)
+
 ## Interpreter 21 verification
 
 On 480 synthetic workshop requests, interpreter 21 produced the exact edit and a valid citation for 23/288 valid requests, compared with 20/288 for released interpreter 18.1. The candidate lost 2 previously correct responses and produced 0 newly wrong proposals. Across all 480 requests the two versions produced 16 and 10 incorrect proposals. The release criteria were not met. Version 18.1 remains deployed. [480-case paired study](../eval/interpreter-resolution-480/RESULTS.md) · [Casewise miss diagnosis](../eval/interpreter-resolution-480/valid-miss-diagnosis.json) · [420-case interrupted collection and repeat](../eval/interpreter-resolution-420/recovery/RESULTS.md) · [360-case study](../eval/interpreter-resolution-360/RESULTS.md) · [300-case study](../eval/interpreter-resolution-300/RESULTS.md)

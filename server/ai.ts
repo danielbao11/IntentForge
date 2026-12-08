@@ -1,14 +1,41 @@
 import {
+  requestedDestination,
+  readFieldSpecification,
+} from "./change-destination.ts";
+import { groundedWorkshopRate } from "./standing-ticket-rate.ts";
+import { namedTicketRate, writtenUsdRate } from "./named-ticket-rate.ts";
+import {
+  decisionApplicability,
+  individualRateRequest,
+} from "./decision-applicability.ts";
+import { adoptedRecordValue, namedFinalValue } from "./final-workshop-value.ts";
+import {
+  assignedWorkshopField,
+  conflictsWithRequestedField,
+} from "./field-assignment.ts";
+import { groundedPriceSelection } from "./grounded-price-selection.ts";
+import {
   citedTicketUnit,
   requestedTicketUnit,
 } from "../packages/semantic-engine/ticket-unit.ts";
+import { priceScopeClarification } from "./price-scope-review.ts";
+import { directRate } from "./rate-directive.ts";
+import {
+  capacityDecision,
+  currentCapacityDecision,
+  effectiveCapacityDecision,
+  settledCapacityDecision,
+  permittedCapacityDecision,
+  capacityQuestion,
+  unresolvedCapacityEdit,
+} from "./capacity-decision.ts";
 import { explicitDirective } from "./explicit-directive.ts";
 import { citedCentEdit } from "./cited-cent-edit.ts";
 import { confirmedExpense } from "./workshop-fields.ts";
 import { canonical } from "../packages/semantic-engine/index.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
 import { validateOp } from "../packages/semantic-engine/validation.ts";
-import { demand, id, now } from "./store.ts";
+import { demand, id, now, Problem } from "./store.ts";
 import type { Actor, BoundSource, State } from "./model.ts";
 import { dataSummary, reviewedRules } from "./model.ts";
 import {
@@ -17,6 +44,7 @@ import {
   prospectivePrice,
   passagePolicy,
   sourcePassages,
+  priceSelectionMismatch,
 } from "./passage-interpretation.ts";
 import {
   groundedTicketIntent,
@@ -68,9 +96,25 @@ export const UNIT_TRANSFER_REVISION = "workshop-interpreter/17";
 export const TICKET_UNIT_REVISION = "workshop-interpreter/17.1";
 export const CITED_CENT_REVISION = "workshop-interpreter/17.2";
 export const SCOPE_PATCH_REVISION = "workshop-interpreter/17.2.1";
-export const PROMPT_REVISION = "workshop-interpreter/18.1";
+export const DIRECTIVE_REVISION = "workshop-interpreter/18.1";
+export const RATE_DIRECTIVE_REVISION = "workshop-interpreter/19";
+export const VERIFIED_SELECTION_REVISION = "workshop-interpreter/20";
+export const DECISION_APPLICABILITY_REVISION = "workshop-interpreter/20.1";
+export const STANDING_RATE_REVISION = "workshop-interpreter/21";
+export const PROMPT_REVISION = "workshop-interpreter/21.1";
+const usesStandingRate = (revision: string) =>
+  revision === STANDING_RATE_REVISION || revision === PROMPT_REVISION;
+const usesDecisionApplicability = (revision: string) =>
+  revision === DECISION_APPLICABILITY_REVISION || usesStandingRate(revision);
+const usesVerifiedSelection = (revision: string) =>
+  revision === VERIFIED_SELECTION_REVISION ||
+  usesDecisionApplicability(revision);
+const scopeAwareRate = (revision: string) =>
+  revision === RATE_DIRECTIVE_REVISION || usesVerifiedSelection(revision);
+const usesDirectives = (revision: string) =>
+  revision === DIRECTIVE_REVISION || scopeAwareRate(revision);
 function usesScopePatch(revision: string) {
-  return revision === SCOPE_PATCH_REVISION || revision === PROMPT_REVISION;
+  return revision === SCOPE_PATCH_REVISION || usesDirectives(revision);
 }
 function usesCitedCents(revision: string) {
   return revision === CITED_CENT_REVISION || usesScopePatch(revision);
@@ -105,7 +149,21 @@ export function requestScopeRefusal(
     (usesCitedCents(revision) ||
       revision === TICKET_UNIT_REVISION ||
       revision === UNIT_TRANSFER_REVISION) &&
-    explicitCheckoutRefusal(request, usesScopePatch(revision));
+    explicitCheckoutRefusal(
+      request,
+      usesScopePatch(revision),
+      usesDecisionApplicability(revision),
+    );
+  if (revision === PROMPT_REVISION) {
+    const destination = requestedDestination(request);
+    if (destination) return { kind: "unsupported", reason: destination };
+  }
+  if (usesStandingRate(revision) && individualRateRequest(request))
+    return {
+      kind: "unsupported",
+      reason:
+        "This request sets a private booking quote. The workshop price applies to all new individual paid registrations.",
+    };
   if (reason) return { kind: "unsupported", reason };
 }
 // A fresh standalone allocation request can already match the accepted room.
@@ -126,7 +184,7 @@ export function requestPreflight(
     };
   if (!usesScopePatch(revision) || !spec) return;
   if (
-    revision === PROMPT_REVISION &&
+    usesDirectives(revision) &&
     /^(?:please )?(?:rename (?:the |our )?(?:workshop|session|event)|(?:change|set|update) (?:the |our )?(?:workshop |session |event )?(?:title|name)) to one of (?:the |our )?(?:two|several) (?:options|names|titles)(?: from (?:the |our )?[\w -]{1,70})?[.!] (?:we |the organizer )(?:still (?:have|has) to (?:pick|choose|decide) between them|(?:have|has) not (?:picked|chosen|decided) (?:which|yet))[.!]?$/i.test(
       request,
     )
@@ -139,6 +197,26 @@ export function requestPreflight(
       },
       code: "title_choice_pending",
     };
+  const capacityStatus =
+    revision === PROMPT_REVISION
+      ? permittedCapacityDecision(request)
+      : usesStandingRate(revision)
+        ? settledCapacityDecision(request)
+        : usesDecisionApplicability(revision)
+          ? effectiveCapacityDecision(request)
+          : usesVerifiedSelection(revision)
+            ? currentCapacityDecision(request)
+            : revision === RATE_DIRECTIVE_REVISION
+              ? capacityDecision(request)
+              : undefined;
+  if (
+    capacityStatus &&
+    capacityStatus.final === undefined &&
+    !/\b(?:tickets?|price|expenses?|dropdown|registration field|workshop title)\b/i.test(
+      request,
+    )
+  )
+    return { output: capacityQuestion, code: "capacity_decision_pending" };
   const fixedCapacity =
     /,\s*(?:keeping|holding|leaving) (?:the )?(?:total )?capacity (?:fixed )?at (0|[1-9]\d{0,4})[.!]?$/i.exec(
       request,
@@ -511,14 +589,94 @@ function readbackResult(
 // same bounded output validation as any language-model proposal.
 export function readExplicitDirective(
   context: ReturnType<typeof freezeContext>,
+  revision: string = PROMPT_REVISION,
+  sourceTitles?: ReadonlyMap<string, string>,
 ) {
   if (context.previousRequest || context.thread.length) return;
-  const proposal = explicitDirective(
-    context.request,
-    context.sources,
-    context.spec,
-  );
+  const originalField =
+    revision === PROMPT_REVISION
+      ? readFieldSpecification(context.request, context.sources)
+      : undefined;
+  const fieldOp = originalField?.ops[0];
+  const proposal =
+    (fieldOp?.op === "addField" &&
+    !context.spec.fields.some((f) => f.id === fieldOp.field.id)
+      ? originalField
+      : undefined) ??
+    (usesVerifiedSelection(revision)
+      ? namedFinalValue(
+          context.request,
+          context.sources,
+          context.spec,
+          sourceTitles,
+        )
+      : undefined) ??
+    (usesVerifiedSelection(revision)
+      ? assignedWorkshopField(
+          context.request,
+          context.sources,
+          context.spec,
+          usesStandingRate(revision),
+        )
+      : undefined) ??
+    (usesDecisionApplicability(revision)
+      ? writtenUsdRate(context.request, context.sources, context.spec)
+      : undefined) ??
+    explicitDirective(context.request, context.sources, context.spec) ??
+    (scopeAwareRate(revision)
+      ? directRate(context.request, context.sources, context.spec.priceCents)
+      : undefined) ??
+    (usesDecisionApplicability(revision)
+      ? adoptedRecordValue(
+          context.request,
+          context.sources,
+          context.spec,
+          sourceTitles,
+        )
+      : undefined) ??
+    (usesDecisionApplicability(revision)
+      ? namedTicketRate(
+          context.request,
+          context.sources,
+          context.spec.priceCents,
+          sourceTitles,
+        )
+      : undefined) ??
+    (usesStandingRate(revision)
+      ? groundedWorkshopRate(
+          context.request,
+          context.sources,
+          context.spec,
+          sourceTitles,
+        )
+      : undefined);
   if (proposal) {
+    if (
+      usesDecisionApplicability(revision) &&
+      decisionApplicability(
+        context.request,
+        proposal.ops,
+        proposal.refs,
+        context.sources,
+        usesStandingRate(revision),
+      )
+    )
+      return;
+    const price = proposal.ops.find(
+      (op) => op.op === "set" && op.target === "priceCents",
+    );
+    if (
+      scopeAwareRate(revision) &&
+      price?.op === "set" &&
+      typeof price.value === "number" &&
+      priceScopeClarification(
+        context.request,
+        price.value,
+        proposal.refs,
+        context.sources,
+      )
+    )
+      return;
     try {
       validateOutput(proposal, context.sources);
       return proposal;
@@ -537,6 +695,11 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | typeof PROMPT_REVISION
+    | typeof STANDING_RATE_REVISION
+    | typeof DECISION_APPLICABILITY_REVISION
+    | typeof DIRECTIVE_REVISION
+    | typeof RATE_DIRECTIVE_REVISION
+    | typeof VERIFIED_SELECTION_REVISION
     | typeof SCOPE_PATCH_REVISION
     | typeof CITED_CENT_REVISION
     | typeof TICKET_UNIT_REVISION
@@ -579,8 +742,8 @@ export async function interpret(
       revision,
     );
     if (decision) return { ...decision, attempts };
-    if (revision === PROMPT_REVISION) {
-      const output = readExplicitDirective(context);
+    if (usesDirectives(revision)) {
+      const output = readExplicitDirective(context, revision, sourceTitles);
       if (output) return { output, code: "explicit_directive", attempts };
     }
   }
@@ -749,6 +912,15 @@ export async function interpret(
         (op) => op.op === "set" && op.target === "priceCents",
       );
       const cents = price?.op === "set" ? price.value : undefined;
+      if (scopeAwareRate(revision) && typeof cents === "number") {
+        const question = priceScopeClarification(
+          context.request,
+          cents,
+          output.refs,
+          context.sources,
+        );
+        if (question) return { kind: "clarification", question, choices: [] };
+      }
       if (
         typeof cents === "number" &&
         output.refs.some((ref) => {
@@ -930,7 +1102,173 @@ export async function interpret(
     }
     try {
       const parsed: unknown = JSON.parse(reply.text);
-      const output = validate(parsed);
+      // Recover only the structural refusal for this exact native tuple. A
+      // disclosure, scope check, native question or unsupported reply is final.
+      // Run the ordinary passage decoder again with the verified native shape:
+      // this keeps all source, role and semantic checks on the same path.
+      const validatePriceSelection = () => {
+        if (
+          !usesVerifiedSelection(revision) ||
+          !passages ||
+          repair ||
+          context.previousRequest ||
+          context.thread.length ||
+          !priorPriceReading ||
+          !("evidence" in priorPriceReading)
+        )
+          return;
+        const fact = groundedPriceSelection(
+          parsed,
+          context.request,
+          context.sources,
+          context.spec.priceCents,
+          priorPriceReading,
+        );
+        if (!fact) return;
+        const entry = Object.entries(passages).find(
+          ([, p]) =>
+            p.sourceId === fact.sourceId &&
+            p.quote === priorPriceReading.evidence.quote,
+        );
+        if (!entry) return;
+        const checked = validate({
+          edits: [["price", fact.literal, entry[0]]],
+        });
+        if (checked.kind !== "proposal") return checked;
+        const [op] = checked.ops;
+        const cited = context.sources.find((s) => s.id === fact.sourceId);
+        if (
+          !cited ||
+          checked.ops.length !== 1 ||
+          op.op !== "set" ||
+          op.target !== "priceCents" ||
+          op.value !== fact.cents ||
+          !checked.refs.some(
+            (ref) =>
+              ref.sourceId === fact.sourceId &&
+              citedMoney(cited.text, ref.quote).some(
+                (amount) =>
+                  amount.literal === fact.literal &&
+                  amount.cents === fact.cents,
+              ),
+          )
+        )
+          return;
+        if (checked.refs.every((ref) => ref.quote !== fact.quote)) {
+          checked.refs.push({ sourceId: fact.sourceId, quote: fact.quote });
+        }
+        return validateFull(checked);
+      };
+      let output: Output;
+      try {
+        output = validate(parsed);
+      } catch (error) {
+        const recovered =
+          error instanceof Problem && error.code === "invalid_model_output"
+            ? validatePriceSelection()
+            : undefined;
+        if (!recovered) throw error;
+        output = recovered;
+      }
+      if (output === priceSelectionMismatch)
+        output = validatePriceSelection() ?? output;
+      if (usesVerifiedSelection(revision) && output.kind === "proposal") {
+        const declared =
+          revision === PROMPT_REVISION &&
+          !context.previousRequest &&
+          !context.thread.length
+            ? readFieldSpecification(context.request, context.sources)?.ops[0]
+            : undefined;
+        if (
+          output.ops.some(
+            (op) =>
+              op.op === "addField" &&
+              ((declared?.op === "addField" &&
+                canonical(op.field) !== canonical(declared.field)) ||
+                conflictsWithRequestedField(
+                  context.request,
+                  op.field,
+                  usesStandingRate(revision),
+                )),
+          )
+        ) {
+          const question =
+            "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.";
+          attempts.push({
+            time,
+            latencyMs: now() - time,
+            outcome: "semantic_mismatch",
+            reason: question,
+            usage: reply.usage,
+          });
+          return {
+            output: { kind: "clarification" as const, question, choices: [] },
+            attempts,
+            code: "field_identity_mismatch",
+          };
+        }
+      }
+      const capacity =
+        output.kind === "proposal"
+          ? output.ops.find((op) => op.op === "set" && op.target === "capacity")
+          : undefined;
+      if (
+        scopeAwareRate(revision) &&
+        output.kind === "proposal" &&
+        capacity?.op === "set" &&
+        unresolvedCapacityEdit(
+          context.request,
+          capacity.value,
+          output.refs,
+          context.sources,
+          sourceTitles,
+          revision === PROMPT_REVISION
+            ? permittedCapacityDecision
+            : usesStandingRate(revision)
+              ? settledCapacityDecision
+              : usesDecisionApplicability(revision)
+                ? effectiveCapacityDecision
+                : usesVerifiedSelection(revision)
+                  ? currentCapacityDecision
+                  : capacityDecision,
+        )
+      ) {
+        attempts.push({
+          time,
+          latencyMs: now() - time,
+          outcome: "semantic_mismatch",
+          reason: capacityQuestion.question,
+          usage: reply.usage,
+        });
+        return {
+          output: capacityQuestion,
+          attempts,
+          code: "capacity_decision_pending",
+        };
+      }
+      if (usesDecisionApplicability(revision) && output.kind === "proposal") {
+        const question = decisionApplicability(
+          context.request,
+          output.ops,
+          output.refs,
+          context.sources,
+          usesStandingRate(revision),
+        );
+        if (question) {
+          attempts.push({
+            time,
+            latencyMs: now() - time,
+            outcome: "semantic_mismatch",
+            reason: question,
+            usage: reply.usage,
+          });
+          return {
+            output: { kind: "clarification" as const, question, choices: [] },
+            attempts,
+            code: "decision_scope_mismatch",
+          };
+        }
+      }
       demand(
         !repair || canonical(output) === repair.expected,
         422,

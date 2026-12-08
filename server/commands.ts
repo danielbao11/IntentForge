@@ -14,8 +14,10 @@ import {
 } from "./model.ts";
 import { prepare, type ReviewSelection } from "./review.ts";
 
-import { citedTicketUnit } from "../packages/semantic-engine/ticket-unit.ts";
-import { quotedPriceChoices } from "../packages/semantic-engine/quoted-usd.ts";
+import {
+  humanPriceChoices,
+  humanTicketUnit,
+} from "../packages/semantic-engine/human-price.ts";
 
 export type Body = Record<string, unknown>;
 export function keys(b: Body, allowed: string[]) {
@@ -324,7 +326,7 @@ export function command(
             );
       const selected =
         evidence &&
-        quotedPriceChoices(evidence.text).find(
+        humanPriceChoices(evidence.text).find(
           (option) => option.quote === b.quote && option.literal === b.literal,
         );
       demand(
@@ -333,7 +335,7 @@ export function command(
         "unquoted_price",
         "Select a complete USD amount and passage from the reviewed source.",
       );
-      const sourceUnit = citedTicketUnit(
+      const sourceUnit = humanTicketUnit(
         evidence.text,
         selected.quote,
         selected.cents,

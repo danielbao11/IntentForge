@@ -19,7 +19,13 @@ import {
 } from "./browser-review-integrity.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
 import { humanPriceUI } from "./browser-price-confirmation.mjs";
-import { interpretationUI } from "./browser-interpretation.mjs";
+import {
+  interpretationUI,
+  revisionTargetUI,
+  reviseDropdownUI,
+  customDropdownRecovery,
+  reviseOfflineDirective,
+} from "./browser-interpretation.mjs";
 import { reviewFromPhone, reviewFromRequest } from "./browser-design.mjs";
 
 const listener = createServer();
@@ -499,6 +505,22 @@ try {
   await humanPriceUI(await page(), base);
   ok(
     "A quota refusal becomes a cited human proposal, survives a lost reply, and changes future tickets after explicit approval",
+  );
+  await revisionTargetUI(await page(), base, click);
+  ok(
+    "Revising an unsupported request requires choosing its actual field and preserves the parent request",
+  );
+  await reviseDropdownUI(await page(), base, click, command);
+  ok(
+    "A revised optional dropdown preserves its field identity, label and choice order",
+  );
+  await customDropdownRecovery(await page(), base, click);
+  ok(
+    "A contributor can recover a custom dropdown manually, correct invalid choices and persist its answer without changing older records",
+  );
+  await reviseOfflineDirective(await page(), base, click);
+  ok(
+    "Offline revisions of explicit requests preserve the field and submit through an available method",
   );
   assert.deepEqual(errors, []);
   console.log(

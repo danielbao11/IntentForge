@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
   GROUNDED_PROMPT_REVISION,
+  DECISION_APPLICABILITY_REVISION,
+  PROMPT_REVISION,
   interpret,
   PREVIOUS_PROMPT_REVISION,
   SCOPE_PATCH_REVISION,
@@ -525,26 +527,29 @@ test("the five archived pricing failures produce exactly the requested amount wi
         return { text: row.physical[0].rawText };
       },
     };
-    const result = await interpret(
-      provider,
-      "generalization-evaluation",
-      "study-operator",
-      freshContext(id),
-    );
-    assert.equal(calls, 1);
-    assert.deepEqual(
-      result.output?.kind === "proposal" && result.output.ops,
-      [{ op: "set", target: "priceCents", value: cents }],
-      id,
-    );
-    assert.equal(
-      result.output?.kind === "proposal" && result.output.refs[0].sourceId,
-      source,
-    );
-    assert.equal(
-      result.output?.kind === "proposal" && result.output.refs.length,
-      1,
-    );
+    for (const revision of [DECISION_APPLICABILITY_REVISION, PROMPT_REVISION]) {
+      const result = await interpret(
+        provider,
+        "generalization-evaluation",
+        "study-operator",
+        freshContext(id),
+        revision,
+      );
+      if (revision === DECISION_APPLICABILITY_REVISION) assert.equal(calls, 1);
+      assert.deepEqual(
+        result.output?.kind === "proposal" && result.output.ops,
+        [{ op: "set", target: "priceCents", value: cents }],
+        id,
+      );
+      assert.equal(
+        result.output?.kind === "proposal" && result.output.refs[0].sourceId,
+        source,
+      );
+      assert.equal(
+        result.output?.kind === "proposal" && result.output.refs.length,
+        1,
+      );
+    }
   }
 });
 
@@ -827,18 +832,21 @@ test("published price clarifications recover their exact source on replay; relea
     ] as const;
     const previous = await interpret(...args, "workshop-interpreter/13");
     assert.equal(previous.output?.kind, "clarification", id);
-    const next = (await interpret(...args)).output;
-    assert.equal(calls, 2, id);
-    assert.deepEqual(
-      next?.kind === "proposal" && next.ops,
-      [{ op: "set", target: "priceCents", value: cents }],
-      id,
-    );
-    assert.deepEqual(
-      next?.kind === "proposal" && next.refs.map((r) => r.sourceId),
-      [source],
-      id,
-    );
+    for (const revision of [DECISION_APPLICABILITY_REVISION, PROMPT_REVISION]) {
+      const next = (await interpret(...args, revision)).output;
+      if (revision === DECISION_APPLICABILITY_REVISION)
+        assert.equal(calls, 2, id);
+      assert.deepEqual(
+        next?.kind === "proposal" && next.ops,
+        [{ op: "set", target: "priceCents", value: cents }],
+        id,
+      );
+      assert.deepEqual(
+        next?.kind === "proposal" && next.refs.map((r) => r.sourceId),
+        [source],
+        id,
+      );
+    }
   }
 });
 

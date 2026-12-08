@@ -1,6 +1,8 @@
 import { useId, useState } from "react";
-import { citedTicketUnit } from "../../packages/semantic-engine/ticket-unit";
-import { quotedPriceChoices } from "../../packages/semantic-engine/quoted-usd";
+import {
+  humanPriceChoices,
+  humanTicketUnit,
+} from "../../packages/semantic-engine/human-price";
 import type { Proposal, Room } from "./types";
 import { money } from "./types";
 import { Notice } from "./ui";
@@ -62,12 +64,12 @@ export function PriceConfirmation({
     );
   const chosenDoc = docs.find((s) => s.id === source);
   const evidenceText = source === "@request" ? note : (chosenDoc?.text ?? "");
-  const choices = quotedPriceChoices(evidenceText);
+  const choices = humanPriceChoices(evidenceText);
   const chosen = choices.find(
     (c) => JSON.stringify([c.quote, c.literal]) === picked,
   );
   const sourceUnit =
-    chosen && citedTicketUnit(evidenceText, chosen.quote, chosen.cents);
+    chosen && humanTicketUnit(evidenceText, chosen.quote, chosen.cents);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (

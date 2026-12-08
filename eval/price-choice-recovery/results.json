@@ -1,0 +1,2280 @@
+{
+  "previous": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+  "cases": "Original 480-study oracle, explicit human choice, no model",
+  "baseline": {
+    "all": {
+      "cases": 124,
+      "exactPending": 99,
+      "missingChoice": 25,
+      "rejected": 0
+    },
+    "automaticMisses": {
+      "cases": 111,
+      "exactPending": 88,
+      "missingChoice": 23,
+      "rejected": 0
+    },
+    "missingNativeCitation": {
+      "cases": 47,
+      "exactPending": 36,
+      "missingChoice": 11,
+      "rejected": 0
+    },
+    "rows": [
+      {
+        "id": "bench480-004",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4706,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-007",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3764,
+        "selectedLiteral": "37.64 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-009",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4761,
+        "selectedLiteral": "USD 47.61",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-012",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5629,
+        "selectedLiteral": "USD 56.29",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-014",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4200,
+        "selectedLiteral": "$42",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-015",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4138,
+        "selectedLiteral": "41.38 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-022",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5100,
+        "selectedLiteral": "$51",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-024",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2885,
+        "selectedLiteral": "USD 28.85",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-027",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-076",
+        "expectedCents": 3254,
+        "selectedLiteral": "32.54 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-028",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4395,
+        "selectedLiteral": "43.95 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-031",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-074",
+        "expectedCents": 1896,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-032",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5000,
+        "selectedLiteral": "$50",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-035",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-018",
+        "expectedCents": 5318,
+        "selectedLiteral": "53.18 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-038",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4738,
+        "selectedLiteral": "47.38 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-047",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-070",
+        "expectedCents": 3200,
+        "selectedLiteral": "$32",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-048",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4832,
+        "selectedLiteral": "48.32 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-051",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4714,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-052",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4449,
+        "selectedLiteral": "44.49 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-058",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4731,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-059",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3538,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-063",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-186",
+        "expectedCents": 3933,
+        "selectedLiteral": "39.33 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-068",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3700,
+        "selectedLiteral": "$37",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-072",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-260",
+        "expectedCents": 2800,
+        "selectedLiteral": "$28",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-075",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4097,
+        "selectedLiteral": "40.97 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-080",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5194,
+        "selectedLiteral": "51.94 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-081",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3003,
+        "selectedLiteral": "USD 30.03",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-082",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3042,
+        "selectedLiteral": "30.42 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-083",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3788,
+        "selectedLiteral": "USD 37.88",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-090",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-022",
+        "expectedCents": 4393,
+        "selectedLiteral": "USD 43.93",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-091",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3156,
+        "selectedLiteral": "31.56 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-092",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3315,
+        "selectedLiteral": "USD 33.15",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-095",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4430,
+        "selectedLiteral": "44.30 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-096",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4900,
+        "selectedLiteral": "$49",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-102",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4200,
+        "selectedLiteral": "$42",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-105",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-068",
+        "expectedCents": 4951,
+        "selectedLiteral": "49.51 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-108",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5611,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-109",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-262",
+        "expectedCents": 3235,
+        "selectedLiteral": "USD 32.35",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-118",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-188",
+        "expectedCents": 3181,
+        "selectedLiteral": "31.81 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-128",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4760,
+        "selectedLiteral": "47.60 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-129",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-180",
+        "expectedCents": 4300,
+        "selectedLiteral": "$43",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-134",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4079,
+        "selectedLiteral": "USD 40.79",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-148",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4260,
+        "selectedLiteral": "42.60 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-153",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-072",
+        "expectedCents": 4394,
+        "selectedLiteral": "USD 43.94",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-175",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4015,
+        "selectedLiteral": "40.15 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-177",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-020",
+        "expectedCents": 3200,
+        "selectedLiteral": "$32",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-178",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3810,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-182",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4348,
+        "selectedLiteral": "43.48 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-183",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5400,
+        "selectedLiteral": "$54",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-193",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5280,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-196",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4430,
+        "selectedLiteral": "44.30 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-198",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5693,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-201",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4204,
+        "selectedLiteral": "42.04 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-207",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5253,
+        "selectedLiteral": "52.53 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-209",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4556,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-210",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3233,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-215",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-264",
+        "expectedCents": 3321,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-219",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3260,
+        "selectedLiteral": "USD 32.60",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-222",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5082,
+        "selectedLiteral": "USD 50.82",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-228",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 1950,
+        "selectedLiteral": "19.50 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-232",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2800,
+        "selectedLiteral": "$28",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-233",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-182",
+        "expectedCents": 2340,
+        "selectedLiteral": "USD 23.40",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-240",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-184",
+        "expectedCents": 3880,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-252",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2680,
+        "selectedLiteral": "26.80 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-258",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2800,
+        "selectedLiteral": "$28",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-262",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4063,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-265",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3538,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-270",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2280,
+        "selectedLiteral": "22.80 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-276",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4121,
+        "selectedLiteral": "41.21 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-281",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-023",
+        "expectedCents": 5531,
+        "selectedLiteral": "55.31 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-286",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5100,
+        "selectedLiteral": "$51",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-290",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2253,
+        "selectedLiteral": "22.53 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-299",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 1800,
+        "selectedLiteral": "$18",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-302",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5248,
+        "selectedLiteral": "USD 52.48",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-307",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-069",
+        "expectedCents": 4264,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-308",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3485,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-310",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-185",
+        "expectedCents": 4000,
+        "selectedLiteral": "$40",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-312",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3491,
+        "selectedLiteral": "34.91 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-315",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3768,
+        "selectedLiteral": "USD 37.68",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-318",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3084,
+        "selectedLiteral": "30.84 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-322",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-073",
+        "expectedCents": 2195,
+        "selectedLiteral": "21.95 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-325",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-187",
+        "expectedCents": 3798,
+        "selectedLiteral": "USD 37.98",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-327",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2053,
+        "selectedLiteral": "20.53 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-330",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5400,
+        "selectedLiteral": "$54",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-332",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-021",
+        "expectedCents": 5700,
+        "selectedLiteral": "57 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-334",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5470,
+        "selectedLiteral": "USD 54.70",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-335",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3800,
+        "selectedLiteral": "$38",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-339",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4823,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-341",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3891,
+        "selectedLiteral": "USD 38.91",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-343",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3790,
+        "selectedLiteral": "37.90 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-347",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3257,
+        "selectedLiteral": "USD 32.57",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-350",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2667,
+        "selectedLiteral": "$26.67",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-354",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4235,
+        "selectedLiteral": "42.35 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-360",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-189",
+        "expectedCents": 5240,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-369",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-183",
+        "expectedCents": 5403,
+        "selectedLiteral": "54.03 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-370",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3592,
+        "selectedLiteral": "35.92 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-372",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5711,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-380",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-261",
+        "expectedCents": 5693,
+        "selectedLiteral": "56.93 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-385",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-259",
+        "expectedCents": 1870,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-388",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4500,
+        "selectedLiteral": "$45",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-389",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-263",
+        "expectedCents": 1937,
+        "selectedLiteral": "19.37 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-392",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4910,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-394",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2350,
+        "selectedLiteral": "23.50 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-400",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2262,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-401",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2280,
+        "selectedLiteral": "USD 22.80",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-411",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3794,
+        "selectedLiteral": "37.94 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-413",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3703,
+        "selectedLiteral": "37.03 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-415",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-077",
+        "expectedCents": 3240,
+        "selectedLiteral": "USD 32.40",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-417",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-071",
+        "expectedCents": 2940,
+        "selectedLiteral": "29.40 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-424",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-181",
+        "expectedCents": 4180,
+        "selectedLiteral": "41.80 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-425",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4958,
+        "selectedLiteral": "49.58 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-426",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3302,
+        "selectedLiteral": "33.02 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-427",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2400,
+        "selectedLiteral": "$24",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-433",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-075",
+        "expectedCents": 3600,
+        "selectedLiteral": "$36",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-441",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5565,
+        "selectedLiteral": "55.65 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-442",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3796,
+        "selectedLiteral": "USD 37.96",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-445",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3800,
+        "selectedLiteral": "$38",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-453",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3609,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-467",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2371,
+        "selectedLiteral": "USD 23.71",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-469",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3100,
+        "selectedLiteral": "$31",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-473",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2993,
+        "selectedLiteral": "29.93 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-475",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 1962,
+        "selectedLiteral": "USD 19.62",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-477",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-019",
+        "expectedCents": 4158,
+        "selectedLiteral": null,
+        "status": "missing choice"
+      },
+      {
+        "id": "bench480-478",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2985,
+        "selectedLiteral": "29.85 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-479",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2570,
+        "selectedLiteral": "USD 25.70",
+        "status": "pending exact price"
+      }
+    ]
+  },
+  "reviewed": {
+    "all": {
+      "cases": 124,
+      "exactPending": 124,
+      "missingChoice": 0,
+      "rejected": 0
+    },
+    "automaticMisses": {
+      "cases": 111,
+      "exactPending": 111,
+      "missingChoice": 0,
+      "rejected": 0
+    },
+    "missingNativeCitation": {
+      "cases": 47,
+      "exactPending": 47,
+      "missingChoice": 0,
+      "rejected": 0
+    },
+    "rows": [
+      {
+        "id": "bench480-004",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4706,
+        "selectedLiteral": "47 dollars and 6 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-007",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3764,
+        "selectedLiteral": "37.64 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-009",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4761,
+        "selectedLiteral": "USD 47.61",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-012",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5629,
+        "selectedLiteral": "USD 56.29",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-014",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4200,
+        "selectedLiteral": "$42",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-015",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4138,
+        "selectedLiteral": "41.38 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-022",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5100,
+        "selectedLiteral": "$51",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-024",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2885,
+        "selectedLiteral": "USD 28.85",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-027",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-076",
+        "expectedCents": 3254,
+        "selectedLiteral": "32.54 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-028",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4395,
+        "selectedLiteral": "43.95 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-031",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-074",
+        "expectedCents": 1896,
+        "selectedLiteral": "18 dollars and 96 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-032",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5000,
+        "selectedLiteral": "$50",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-035",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-018",
+        "expectedCents": 5318,
+        "selectedLiteral": "53.18 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-038",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4738,
+        "selectedLiteral": "47.38 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-047",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-070",
+        "expectedCents": 3200,
+        "selectedLiteral": "$32",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-048",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4832,
+        "selectedLiteral": "48.32 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-051",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4714,
+        "selectedLiteral": "47 dollars and 14 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-052",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4449,
+        "selectedLiteral": "44.49 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-058",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4731,
+        "selectedLiteral": "47 dollars and 31 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-059",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3538,
+        "selectedLiteral": "35 dollars and 38 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-063",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-186",
+        "expectedCents": 3933,
+        "selectedLiteral": "39.33 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-068",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3700,
+        "selectedLiteral": "$37",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-072",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-260",
+        "expectedCents": 2800,
+        "selectedLiteral": "$28",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-075",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4097,
+        "selectedLiteral": "40.97 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-080",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5194,
+        "selectedLiteral": "51.94 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-081",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3003,
+        "selectedLiteral": "USD 30.03",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-082",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3042,
+        "selectedLiteral": "30.42 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-083",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3788,
+        "selectedLiteral": "USD 37.88",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-090",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-022",
+        "expectedCents": 4393,
+        "selectedLiteral": "USD 43.93",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-091",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3156,
+        "selectedLiteral": "31.56 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-092",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3315,
+        "selectedLiteral": "USD 33.15",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-095",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4430,
+        "selectedLiteral": "44.30 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-096",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4900,
+        "selectedLiteral": "$49",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-102",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4200,
+        "selectedLiteral": "$42",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-105",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-068",
+        "expectedCents": 4951,
+        "selectedLiteral": "49.51 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-108",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5611,
+        "selectedLiteral": "56 dollars and 11 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-109",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-262",
+        "expectedCents": 3235,
+        "selectedLiteral": "USD 32.35",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-118",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-188",
+        "expectedCents": 3181,
+        "selectedLiteral": "31.81 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-128",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4760,
+        "selectedLiteral": "47.60 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-129",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-180",
+        "expectedCents": 4300,
+        "selectedLiteral": "$43",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-134",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4079,
+        "selectedLiteral": "USD 40.79",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-148",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4260,
+        "selectedLiteral": "42.60 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-153",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-072",
+        "expectedCents": 4394,
+        "selectedLiteral": "USD 43.94",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-175",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4015,
+        "selectedLiteral": "40.15 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-177",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "minute-020",
+        "expectedCents": 3200,
+        "selectedLiteral": "$32",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-178",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3810,
+        "selectedLiteral": "38 dollars and 10 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-182",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4348,
+        "selectedLiteral": "43.48 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-183",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5400,
+        "selectedLiteral": "$54",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-193",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5280,
+        "selectedLiteral": "52 dollars and 80 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-196",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4430,
+        "selectedLiteral": "44.30 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-198",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5693,
+        "selectedLiteral": "56 dollars and 93 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-201",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4204,
+        "selectedLiteral": "42.04 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-207",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5253,
+        "selectedLiteral": "52.53 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-209",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4556,
+        "selectedLiteral": "45 dollars and 56 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-210",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3233,
+        "selectedLiteral": "32 dollars and 33 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-215",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-264",
+        "expectedCents": 3321,
+        "selectedLiteral": "33 dollars and 21 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-219",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3260,
+        "selectedLiteral": "USD 32.60",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-222",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5082,
+        "selectedLiteral": "USD 50.82",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-228",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 1950,
+        "selectedLiteral": "19.50 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-232",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2800,
+        "selectedLiteral": "$28",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-233",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-182",
+        "expectedCents": 2340,
+        "selectedLiteral": "USD 23.40",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-240",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-184",
+        "expectedCents": 3880,
+        "selectedLiteral": "38 dollars and 80 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-252",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2680,
+        "selectedLiteral": "26.80 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-258",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2800,
+        "selectedLiteral": "$28",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-262",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4063,
+        "selectedLiteral": "40 dollars and 63 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-265",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3538,
+        "selectedLiteral": "35 dollars and 38 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-270",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2280,
+        "selectedLiteral": "22.80 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-276",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4121,
+        "selectedLiteral": "41.21 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-281",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-023",
+        "expectedCents": 5531,
+        "selectedLiteral": "55.31 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-286",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5100,
+        "selectedLiteral": "$51",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-290",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2253,
+        "selectedLiteral": "22.53 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-299",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 1800,
+        "selectedLiteral": "$18",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-302",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5248,
+        "selectedLiteral": "USD 52.48",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-307",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-069",
+        "expectedCents": 4264,
+        "selectedLiteral": "42 dollars and 64 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-308",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3485,
+        "selectedLiteral": "34 dollars and 85 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-310",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-185",
+        "expectedCents": 4000,
+        "selectedLiteral": "$40",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-312",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3491,
+        "selectedLiteral": "34.91 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-315",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3768,
+        "selectedLiteral": "USD 37.68",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-318",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3084,
+        "selectedLiteral": "30.84 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-322",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-073",
+        "expectedCents": 2195,
+        "selectedLiteral": "21.95 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-325",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-187",
+        "expectedCents": 3798,
+        "selectedLiteral": "USD 37.98",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-327",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2053,
+        "selectedLiteral": "20.53 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-330",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5400,
+        "selectedLiteral": "$54",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-332",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-021",
+        "expectedCents": 5700,
+        "selectedLiteral": "57 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-334",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5470,
+        "selectedLiteral": "USD 54.70",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-335",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3800,
+        "selectedLiteral": "$38",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-339",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4823,
+        "selectedLiteral": "48 dollars and 23 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-341",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3891,
+        "selectedLiteral": "USD 38.91",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-343",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3790,
+        "selectedLiteral": "37.90 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-347",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3257,
+        "selectedLiteral": "USD 32.57",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-350",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2667,
+        "selectedLiteral": "$26.67",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-354",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4235,
+        "selectedLiteral": "42.35 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-360",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-189",
+        "expectedCents": 5240,
+        "selectedLiteral": "52 dollars and 40 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-369",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-183",
+        "expectedCents": 5403,
+        "selectedLiteral": "54.03 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-370",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3592,
+        "selectedLiteral": "35.92 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-372",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 5711,
+        "selectedLiteral": "57 dollars and 11 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-380",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-261",
+        "expectedCents": 5693,
+        "selectedLiteral": "56.93 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-385",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-259",
+        "expectedCents": 1870,
+        "selectedLiteral": "18 dollars and 70 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-388",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 4500,
+        "selectedLiteral": "$45",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-389",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-263",
+        "expectedCents": 1937,
+        "selectedLiteral": "19.37 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-392",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4910,
+        "selectedLiteral": "49 dollars and 10 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-394",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2350,
+        "selectedLiteral": "23.50 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-400",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2262,
+        "selectedLiteral": "22 dollars and 62 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-401",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2280,
+        "selectedLiteral": "USD 22.80",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-411",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3794,
+        "selectedLiteral": "37.94 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-413",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3703,
+        "selectedLiteral": "37.03 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-415",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-077",
+        "expectedCents": 3240,
+        "selectedLiteral": "USD 32.40",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-417",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-071",
+        "expectedCents": 2940,
+        "selectedLiteral": "29.40 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-424",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-181",
+        "expectedCents": 4180,
+        "selectedLiteral": "41.80 USD",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-425",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 4958,
+        "selectedLiteral": "49.58 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-426",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 3302,
+        "selectedLiteral": "33.02 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-427",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2400,
+        "selectedLiteral": "$24",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-433",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "minute-075",
+        "expectedCents": 3600,
+        "selectedLiteral": "$36",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-441",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 5565,
+        "selectedLiteral": "55.65 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-442",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3796,
+        "selectedLiteral": "USD 37.96",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-445",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3800,
+        "selectedLiteral": "$38",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-453",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3609,
+        "selectedLiteral": "36 dollars and 9 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-467",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 2371,
+        "selectedLiteral": "USD 23.71",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-469",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 3100,
+        "selectedLiteral": "$31",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-473",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2993,
+        "selectedLiteral": "29.93 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-475",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": false,
+        "source": "request",
+        "expectedCents": 1962,
+        "selectedLiteral": "USD 19.62",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-477",
+        "automaticGrade": "exact",
+        "missingNativeCitation": false,
+        "source": "minute-019",
+        "expectedCents": 4158,
+        "selectedLiteral": "41 dollars and 58 cents",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-478",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2985,
+        "selectedLiteral": "29.85 dollars",
+        "status": "pending exact price"
+      },
+      {
+        "id": "bench480-479",
+        "automaticGrade": "no proposal",
+        "missingNativeCitation": true,
+        "source": "request",
+        "expectedCents": 2570,
+        "selectedLiteral": "USD 25.70",
+        "status": "pending exact price"
+      }
+    ]
+  }
+}

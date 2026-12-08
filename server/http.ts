@@ -52,13 +52,25 @@ import {
   requestPreflight,
   readExplicitDirective,
   PROMPT_REVISION,
+  DECISION_APPLICABILITY_REVISION,
+  STANDING_RATE_REVISION,
   SCOPE_PATCH_REVISION,
+  DIRECTIVE_REVISION,
+  RATE_DIRECTIVE_REVISION,
+  VERIFIED_SELECTION_REVISION,
   type Provider,
 } from "./ai.ts";
 
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
-  interpreterRevision?: typeof PROMPT_REVISION | typeof SCOPE_PATCH_REVISION;
+  interpreterRevision?:
+    | typeof PROMPT_REVISION
+    | typeof STANDING_RATE_REVISION
+    | typeof DECISION_APPLICABILITY_REVISION
+    | typeof SCOPE_PATCH_REVISION
+    | typeof DIRECTIVE_REVISION
+    | typeof RATE_DIRECTIVE_REVISION
+    | typeof VERIFIED_SELECTION_REVISION;
   mode?: "local" | "hosted";
   provider?: Provider;
   onChange?: (room: string, seq: number) => void;
@@ -590,7 +602,11 @@ export function createApp(store: Store, options: Options = {}) {
         const direct =
           scopeRefusal || options.interpreterRevision === SCOPE_PATCH_REVISION
             ? undefined
-            : readExplicitDirective(context);
+            : readExplicitDirective(
+                context,
+                options.interpreterRevision,
+                sourceTitles,
+              );
         demand(
           scopeRefusal || direct || provider,
           503,
