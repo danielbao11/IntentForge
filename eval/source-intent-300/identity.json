@@ -1,0 +1,107 @@
+{
+  "ceiling": 1800,
+  "createdUtc": "2026-12-08T10:12:56.428315+00:00",
+  "frozenHashes": {
+    "DESIGN.md": "b5c461601985db7a98cdd959cc8a53b5cc055b9a4c38b17e95d624e6d41dd912",
+    "REPRODUCTION.md": "abae698ad6e5cab6870f57abf13e73e439a2280871a08a967bfa73fb56561036",
+    "author.py": "621e0f814c0f56c590fb6e1aa97061f18854ca160de21bc9e75b9256aef4bce0",
+    "collect.mjs": "1813899a22c04c4003ec2a023831d8997bb00f3bb6b217397d47840dda8eca8b",
+    "collect.py": "32ad981e9e6484c665da8e6765b33d0ee2eddc790b7374f1bb7430188ea784a1",
+    "expected.json": "699b20f384739409f0c470c473efb648d277c52acc1e3e3306cc7656ad30926d",
+    "freeze.py": "2270bd11968a60b7812097211458de40f4c101adb1fa3934a2fe904e59a38666",
+    "grade.py": "1ad70ab93bfdd037ca0fdbdf72a650586cb898b147ee5e4eb159a15fa6bc064e",
+    "groups.json": "fc51796404cb075c7ee22c3f6630ead70cf083286f626dd84580d4acb920e71f",
+    "guard-ids.json": "6643b8e05b017dc945047719f3ac30415784409cdcbcd213fe34f3fffb0b3456",
+    "historical.json": "18a39bc251ec96fa9e980456a22db37650ba02b906eeb3d66d66cd764cc1364b",
+    "independent.py": "d99a23882deaf7e8f6572a1a96d217318a22df040c2c65a946a55bcdd83bc9c8",
+    "inputs.json": "a3b8e1d940585542c04b42e5071dd6261774cd9ceaba8a2f87a91d7adbc763e3",
+    "lock.py": "53d7a8b41164b838f1cc27999ff4c28e34235ffa1ace986b9937692e2228a24c",
+    "manifest.json": "c1bfe3aa8dfa51c9447f6d13cfad419e111dcfe5ab67179a186c6fc12b33ea6d",
+    "replay.mjs": "349301f0f5f5543f04b9b3abf83505c87211b13ed3adb56c291f21b5a0c87801",
+    "report.py": "2e85833eeebd62ca5a0b172aeea0e3fa423f1fac07b5123bfe9fb2e58b85f7d4",
+    "runner.mjs": "79be243d886bff4841c28e3e5b272175d5873f2d15bfb3f33b334439e6e49ac3",
+    "situations.txt": "79f4264e30291417b0197140f8f9b342b72f469031be022eb304aa1e08ae542c",
+    "study.mjs": "e8d4f3eceed9712b26aed14debd05c855d8191c7057283216262846269c2788b",
+    "test_scorer.py": "3410646fccc198b4c46a3082b72e271f01dd814276a73514ea10cc58578e6238",
+    "verify.py": "fe99e7e42996a0c7e74dd6dcb4a4ca25a70c4e0966d84c6cb6f49b735813a2b4"
+  },
+  "historicalReceiptSha256": "18a39bc251ec96fa9e980456a22db37650ba02b906eeb3d66d66cd764cc1364b",
+  "manifestSha256": "c1bfe3aa8dfa51c9447f6d13cfad419e111dcfe5ab67179a186c6fc12b33ea6d",
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "perArmCaseMaximum": 2,
+  "preregistration": "b697e38a69940c1b74be6937c88eea7f477e0140",
+  "previousResultsCommit": "cf9f2f6813c0f70315809605ffa732b18df804ef",
+  "revisions": {
+    "candidate": "workshop-interpreter/23.2",
+    "previous": "workshop-interpreter/18.1",
+    "retained": "workshop-interpreter/23.1"
+  },
+  "runtime": {
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "modelFamily": "Qwen2.5-7B-Instruct",
+    "modelFiles": [
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+        "size": 3993201344
+      },
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+        "size": 689872288
+      }
+    ],
+    "modelSourceRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "platform": "macOS arm64",
+    "quantization": "Q4_K_M",
+    "runtimeArchiveSha256": "59f83eb1d6ca44da1df84a7d7cd4f36f7cb42a3769ac3bdc5dc737be133303d8",
+    "runtimeVersion": "b13043",
+    "seed": 2026120703,
+    "serverBinarySha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "settings": {
+    "context": 4096,
+    "max_tokens": 512,
+    "parallel": 1,
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 2026120703,
+    "stream": false,
+    "temperature": 0
+  },
+  "sharedHashes": {
+    "eval/interpreter-holdout-160/resources.py": "b1b61153b510004532c10dfed46dbef885ca7169ef1304f4dec490e125a89d68",
+    "eval/interpreter-resolution-300/collect.mjs": "affe7f2a94d2a14d62741742e2381832922e404e63abff2535c2a8e51f31ecda",
+    "eval/interpreter-resolution-300/grade.py": "1892008c9376a2bc936d38db5fd4117936d94384c97d761bf05345ae9a82adf4",
+    "eval/interpreter-resolution-300/replay.mjs": "216c97f7814f56870b586d5b915d7b2986ddc9aa995e5355af36253b00fc3806",
+    "eval/interpreter-resolution-300/study.mjs": "c7b2694021cbd7f349c42263a853d8b95f7662828ee0265a6c93fd95cba81938",
+    "eval/interpreter-resolution-480/independent-score-480.py": "1834e036636438ed6bafeb0aa3009b31c2bac084511c24614f725db52402c1ee",
+    "eval/price-transfer-17/local.mjs": "fb96377311d7206de0b768f4fcc7de928ef45d1e7babdd52d56c98a2632f2c8b",
+    "eval/source-intent-144/identity.json": "3f4dfc64c520e0845a0ae184ce1c928c005e0b5850e3bc12cbed10253ad446cc",
+    "eval/source-intent-144/outcomes.ndjson": "a8d4bcdde315336224437c4fbf129c60dacc7f452b4e278c3f980b6335217417",
+    "eval/source-intent-144/physical-responses.ndjson": "8c1a4b32576ddf4cd02328b8a183c1e83d23a3738228ae3975a57bdef343b828",
+    "eval/source-intent-144/result-hashes.json": "eea9a6a7c02251b1a7457778e37add124387f19fa2b9b0db19252329ca666af5",
+    "eval/source-intent-240/identity.json": "2418d144d22753d303f771d7bb3a6cbd8b55868d1541e28a4f77ab834878dc2f",
+    "eval/source-intent-240/outcomes.ndjson": "bf6aab4ca94ffedc495a64600383313309608502f880fb60f3c29621f95facc5",
+    "eval/source-intent-240/physical-responses.ndjson": "99668478372cd787391dfe5f886982ad9aa5857575cba0567208dbb2b4597d2b",
+    "eval/source-intent-240/result-hashes.json": "486006a2e03dd57d3070f5e43375b749add0cac66d254abb247faabeef3e1058"
+  },
+  "sourceCommits": {
+    "candidate": "eb7927a5d201ac9542033968fb818bac871fc672",
+    "previous": "0f875bbb6fe11d8189fc02d7d8dad0e31529e8f8",
+    "retained": "0adb2e01afac480f778a78c1ded131b4a25e949d"
+  },
+  "sourceGraphs": {
+    "candidate": "19fc4d6191699204831fb87b908b19fecccf1f28095fd3f521b9fe1651fc6c55",
+    "previous": "dc1111cd0539bb83f54c9c3e2247935f730309178a53ac547594982efe9c8057",
+    "retained": "1460fca376f0edd2bbee74e366249aba3ee899fa575f1695cd9851118bb475be"
+  },
+  "sourceTrees": {
+    "candidate": "76349102d64dbff592dcf122c91cbe89a4b5dc4b",
+    "previous": "4c8d1ce1eeffa7ef7818edba8e50f405b2c2fdad",
+    "retained": "b61bc80b0fdd0bae8ec6cb9195cba4cc1f9af8f5"
+  },
+  "study": "source-intent-300/v1",
+  "studyCommit": "e41bbd7500aacbb3c70b2818383cc75237b11a55"
+}
