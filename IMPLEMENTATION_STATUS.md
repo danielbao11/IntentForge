@@ -1,5 +1,9 @@
 # Implementation status
 
+## Interpreter 21 verification
+
+On 480 synthetic workshop requests, interpreter 21 produced the exact edit and a valid citation for 23/288 valid requests, compared with 20/288 for released interpreter 18.1. The candidate lost 2 previously correct responses and produced 0 newly wrong proposals. Across all 480 requests the two versions produced 16 and 10 incorrect proposals. The release criteria were not met. Version 18.1 remains deployed. [480-case paired study](eval/interpreter-resolution-480/RESULTS.md) · [Casewise miss diagnosis](eval/interpreter-resolution-480/valid-miss-diagnosis.json) · [420-case interrupted collection and repeat](eval/interpreter-resolution-420/recovery/RESULTS.md) · [360-case study](eval/interpreter-resolution-360/RESULTS.md) · [300-case study](eval/interpreter-resolution-300/RESULTS.md)
+
 ## Missing ticket-price citations · December 7, 2026
 
 On 240 fresh synthetic requests, the released 18.1 interpreter returned the exact edit and citation on 27/144 valid requests. The 18.2 candidate returned 27/144. Both versions made the same incorrect proposal on one case. The candidate introduced zero new wrong proposals and preserved every previously correct outcome. The candidate missed the preregistered release criteria. Version 18.1 remains the production interpreter. [240-request comparison, failures and replay](eval/interpreter-citation-240/RESULTS.md)

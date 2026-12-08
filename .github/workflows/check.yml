@@ -72,5 +72,35 @@ jobs:
           python3 -B eval/interpreter-citation-240/regressions/check.py
           python3 -B eval/interpreter-citation-240/pricing-misses.py > "$RUNNER_TEMP/pricing-misses.json"
           diff -u eval/interpreter-citation-240/pricing-misses.json "$RUNNER_TEMP/pricing-misses.json"
+      - name: Reproduce four archived interpreter release decisions
+        run: |
+          git fetch --no-tags --depth=1 origin 80f7b4c9d5c2de252a8a9c48d0fbdeb5c356e76a
+          git fetch --no-tags --depth=1 origin eb8042d4336a0e33d61f3311d14773ac28cb0527
+          git fetch --no-tags --depth=1 origin 17fbba9e0b966e93e0ce388e2be052fa87c59ab7
+          git fetch --no-tags --depth=1 origin 0a68e949dbfe505b28c292011eb300248d1d5c5f
+          git fetch --no-tags --depth=1 origin 84b423a3610bf8f577e97a4cf2a52e8e296f8eed
+          node eval/interpreter-resolution-300/replay.mjs
+          python3 -B eval/interpreter-resolution-300/test_grade.py
+          python3 -B eval/interpreter-resolution-300/report.py --verify
+          python3 -B eval/interpreter-resolution-300/regressions/check.py
+          node eval/interpreter-resolution-360/replay.mjs
+          python3 -B eval/interpreter-resolution-360/test_grade.py
+          python3 -B eval/interpreter-resolution-360/report.py --verify
+          python3 -B eval/interpreter-resolution-360/regressions.py
+          node eval/interpreter-resolution-420/replay.mjs
+          python3 -B eval/interpreter-resolution-420/test_grade.py
+          python3 -B eval/interpreter-resolution-420/report.py --verify
+          python3 -B eval/interpreter-resolution-420/regressions.py
+          python3 -B eval/interpreter-resolution-420/compare360.py
+          node eval/interpreter-resolution-420/supplemental29/check.mjs
+          python3 -B eval/interpreter-resolution-420/recovery/check.py
+          node eval/interpreter-resolution-480/replay.mjs
+          python3 -B eval/interpreter-resolution-480/test_grade.py
+          python3 -B eval/interpreter-resolution-480/report.py --verify
+          python3 -B eval/interpreter-resolution-480/regressions.py
+          python3 -B eval/interpreter-resolution-480/archives.py
+          node eval/interpreter-resolution-480/supplemental29/check.mjs
+          python3 -B eval/interpreter-resolution-480/diagnose-valid.py --verify
+          python3 -B eval/interpreter-resolution-480/price-diagnosis.py --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo
