@@ -18,6 +18,7 @@ import {
   staleFieldDiff,
 } from "./browser-review-integrity.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
+import { recoverFailedRequest } from "./browser-failed-request.mjs";
 import { humanPriceUI } from "./browser-price-confirmation.mjs";
 import {
   interpretationUI,
@@ -501,6 +502,10 @@ try {
   await interpretationUI(await page(), base);
   ok(
     "Pinned citations, read-only request sources and an editable keyboard clarification reply with zero provider calls",
+  );
+  await recoverFailedRequest(await page(), base);
+  ok(
+    "A persisted model failure becomes a sourced human revision without a second inference",
   );
   await humanPriceUI(await page(), base);
   ok(

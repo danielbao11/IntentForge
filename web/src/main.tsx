@@ -8,7 +8,7 @@ import "./style.css";
 import { Workshop } from "./Workshop";
 import { ReviewPane } from "./ReviewPane";
 import { History, Knowledge, Propose, Share, Thread } from "./Dialogs";
-import type { Send } from "./Dialogs";
+import type { RecoveryMethod, Send } from "./Dialogs";
 import { Brand, Dialog, Icon, Notice, Status, download } from "./ui";
 import type { Preview, Room, Rules, Selection, Review, Target } from "./types";
 import {
@@ -38,7 +38,7 @@ type Sheet = {
   id?: string;
   version?: number;
   reply?: string;
-  priceRecovery?: boolean;
+  recovery?: RecoveryMethod;
 } | null;
 type Surface = "app" | "requests" | "review";
 type Props = {
@@ -677,7 +677,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               done={done}
               parent={chosen}
               reply={sheet.reply}
-              priceRecovery={sheet.priceRecovery}
+              recovery={sheet.recovery}
             />
           )}
           {sheet.kind === "thread" && chosen && (
@@ -697,8 +697,8 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
                 p={chosen}
                 preview={(id) => preview({ proposalIds: [id] })}
                 source={(id) => source(id, chosen.sourceVersions[id])}
-                revise={(reply, priceRecovery) =>
-                  open({ kind: "new", id: chosen.id, reply, priceRecovery })
+                revise={(reply, recovery) =>
+                  open({ kind: "new", id: chosen.id, reply, recovery })
                 }
                 done={done}
               />

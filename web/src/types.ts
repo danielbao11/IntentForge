@@ -66,7 +66,11 @@ export type Proposal = {
     previousCents: number;
     assignedIndividualRateFrom?: "group" | "unclear";
   };
-  inference?: { choices?: string[]; attempts?: { readback?: string }[] };
+  inference?: {
+    code?: string | null;
+    choices?: string[];
+    attempts?: { readback?: string }[];
+  };
   rationale?: string;
   createdAt: number;
 };

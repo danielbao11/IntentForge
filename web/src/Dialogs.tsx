@@ -1,3 +1,4 @@
+import { CitationPicker, type Citation } from "./CitationPicker";
 import { useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Field, Op, Proposal, Room, Source, Spec, Target } from "./types";
@@ -20,6 +21,7 @@ import {
 } from "../../server/price-intent";
 import { RoomError } from "./room";
 import "./dialog-review.css";
+export type RecoveryMethod = "price" | "structured";
 export type Send = <T>(path: string, data: object) => Promise<T>;
 type Common = { room: Room; send: Send; busy: boolean };
 function useFormAction() {
@@ -73,17 +75,17 @@ export function Propose({
   done,
   parent,
   reply,
-  priceRecovery,
+  recovery,
 }: {
   room: Room;
   send: Send;
   done: (id: string) => void;
   parent?: Proposal;
   reply?: string;
-  priceRecovery?: boolean;
+  recovery?: RecoveryMethod;
 }) {
   const [priceSource, setPriceSource] = useState<"choose" | "request" | null>(
-    priceRecovery ? "choose" : null,
+    recovery === "price" ? "choose" : null,
   );
   const [recoveryId, setRecoveryId] = useState<string>();
   const [reviewed, setReviewed] = useState(() => draftContext(room));
@@ -92,6 +94,7 @@ export function Propose({
   const valueLabel = useId();
   const fieldPicker = useRef<HTMLSelectElement>(null);
   const [pickedField, setPickedField] = useState(false);
+  const [citation, setCitation] = useState<Citation>();
   const clarification = parent?.status === "clarification";
   const priorOp = parent?.ops.length === 1 ? parent.ops[0] : undefined;
   const priorEdit = priorOp?.op === "set" ? priorOp : undefined;
@@ -126,13 +129,14 @@ export function Propose({
   // Revising an interpreted request requires the provider to read its discussion.
   const canInterpret = !parent || room.ai.available;
   const [chosenMode, setMode] = useState(
-      room.ai.available &&
+      recovery !== "structured" &&
+        room.ai.available &&
         (parent?.mode === "live" || parent?.mode === "explicit directive")
         ? "live"
         : "structured",
     ),
     [target, setTarget] = useState<Target | "experience" | "dropdown" | "">(
-      priorEdit?.target ?? suggestedTarget,
+      recovery === "structured" ? "" : (priorEdit?.target ?? suggestedTarget),
     ),
     [value, setValue] = useState(
       priorEdit
@@ -263,6 +267,7 @@ export function Propose({
               ".",
         };
       }
+      if (mode === "structured" && citation) payload.citation = citation;
       if (mode !== "live" && recoveryId) payload.parentId = recoveryId;
       try {
         const result = await send<{ proposalId: string }>(route, payload);
@@ -321,7 +326,7 @@ export function Propose({
           </button>
         ))}
       </div>
-      {parent && (
+      {parent && (recovery !== "structured" || request !== parent.request) && (
         <section className="revision-context">
           <h3>Original request</h3>
           <p>{parent.request}</p>
@@ -339,9 +344,11 @@ export function Propose({
             What should change?
             <select
               ref={fieldPicker}
+              data-dialog-focus={recovery === "structured" || undefined}
               required
               value={target}
               onChange={(e) => {
+                setCitation(undefined);
                 setPickedField(true);
                 setTarget(e.target.value as typeof target);
                 setValue("");
@@ -478,7 +485,10 @@ export function Propose({
                 : "Describe the change you want."
           }
           value={request}
-          onChange={(e) => setRequest(e.target.value)}
+          onChange={(e) => {
+            if (citation?.sourceId === "@request") setCitation(undefined);
+            setRequest(e.target.value);
+          }}
         />
       </label>
       <label className="field">
@@ -486,7 +496,10 @@ export function Propose({
         <select
           aria-labelledby={sourceLabel}
           value={source}
-          onChange={(e) => setSource(e.target.value)}
+          onChange={(e) => {
+            setCitation(undefined);
+            setSource(e.target.value);
+          }}
         >
           {inherited.length > 1 && (
             <option value="inherited">
@@ -506,6 +519,20 @@ export function Propose({
             ))}
         </select>
       </label>
+      {mode === "structured" &&
+        !needsReview &&
+        (target || recovery === "structured") && (
+          <CitationPicker
+            sources={room.sources.filter(
+              (doc) =>
+                sourceIds.includes(doc.id) && !doc.id.startsWith("request-"),
+            )}
+            request={request}
+            citation={citation}
+            choose={setCitation}
+            expanded={recovery === "structured"}
+          />
+        )}
       {needsReview && (
         <section
           className="revision-context"
@@ -534,6 +561,7 @@ export function Propose({
             type="button"
             onClick={() => {
               clearError();
+              setCitation(undefined);
               setReviewed(draftContext(room));
             }}
           >
@@ -608,7 +636,7 @@ export function Thread({
   p: Proposal;
   preview: (id: string) => void;
   source: (s: string) => void;
-  revise: (reply?: string, priceRecovery?: boolean) => void;
+  revise: (reply?: string, recovery?: RecoveryMethod) => void;
   done: (id: string) => void;
 }) {
   const { run, working, error } = useFormAction(),
@@ -616,6 +644,22 @@ export function Thread({
     [kind, setKind] = useState("comment"),
     [rejecting, setRejecting] = useState(false),
     [why, setWhy] = useState("");
+  const interpretationError =
+    p.mode === "live" && p.status === "error" && !p.ops.length;
+  const invalidReply =
+    interpretationError && p.inference?.code === "invalid_model_output";
+  const ticketLanguage =
+    /\b(?:tickets?|admission|fares?|registration (?:fee|price)|paid (?:place|seat)|per (?:attendee|participant))\b/i;
+  const relevantPrice =
+    !interpretationError ||
+    ticketLanguage.test(p.request) ||
+    room.sourceHistory.some(
+      (doc) =>
+        doc.id !== "brief" &&
+        p.sourceIds.includes(doc.id) &&
+        doc.version === p.sourceVersions[doc.id] &&
+        ticketLanguage.test(doc.text),
+    );
   const canEdit = room.actor.role !== "viewer";
   const canRevise =
     canEdit &&
@@ -625,7 +669,10 @@ export function Thread({
   const needsRefresh =
     p.baseHead !== room.head || p.status === "stale" || sourceChanged;
   const needsNewInterpretation =
-    (p.mode === "live" || p.mode === "explicit directive") && sourceChanged;
+    (p.mode === "live" ||
+      p.mode === "explicit directive" ||
+      Boolean(p.anchors?.length)) &&
+    sourceChanged;
   const stale = needsRefresh && ["pending", "stale"].includes(p.status);
   const canCarryForward =
     (p.ops.length > 0 || p.restoreHead !== undefined) &&
@@ -643,11 +690,22 @@ export function Thread({
         </span>
       </div>
       <div className="thread-summary">
-        <h3>{shortTitle(p)}</h3>
+        <h3>
+          {invalidReply
+            ? "This request needs a field and value"
+            : shortTitle(p)}
+        </h3>
         <blockquote>{p.request}</blockquote>
-        {p.interpretation && p.interpretation !== p.request && (
-          <p className="request-reading">{p.interpretation}</p>
-        )}
+        {p.interpretation &&
+          p.interpretation !== p.request &&
+          (invalidReply ? (
+            <details className="source-excerpt">
+              <summary>Interpretation details</summary>
+              <p>{p.interpretation}</p>
+            </details>
+          ) : (
+            <p className="request-reading">{p.interpretation}</p>
+          ))}
       </div>
       {p.mode === "explicit directive" && (
         <p className="fine">
@@ -777,6 +835,14 @@ export function Thread({
       )}
       {canRevise && (
         <div className="thread-actions">
+          {interpretationError && (
+            <button
+              className="btn primary"
+              onClick={() => revise(undefined, "structured")}
+            >
+              Choose the field and value
+            </button>
+          )}
           <button
             className={
               p.status === "clarification" || needsNewInterpretation
@@ -797,7 +863,7 @@ export function Thread({
             p.priceConfirmation) && (
             <button
               className="btn secondary"
-              onClick={() => revise(undefined, true)}
+              onClick={() => revise(undefined, "price")}
             >
               Choose a quoted ticket price
             </button>

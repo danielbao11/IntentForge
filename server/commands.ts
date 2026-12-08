@@ -1,3 +1,4 @@
+import { citationPassages } from "../packages/semantic-engine/citation-passages.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
 import { id, now, hash, derived, demand, type Store } from "./store.ts";
 import {
@@ -157,6 +158,55 @@ function newProposal(
   s.proposals.push(p);
   return p;
 }
+function contributorCitation(
+  s: State,
+  b: Body,
+  src: string[],
+  request: string,
+  parent?: Proposal,
+) {
+  demand(
+    b.citation && typeof b.citation === "object" && !Array.isArray(b.citation),
+    422,
+    "invalid_citation",
+    "Select a source passage.",
+  );
+  demand(
+    Number.isSafeInteger(b.baseHead) &&
+      b.sourceVersions &&
+      typeof b.sourceVersions === "object",
+    422,
+    "missing_context",
+    "A citation needs the reviewed workshop and source versions.",
+  );
+  const citation = b.citation as Body;
+  keys(citation, ["sourceId", "quote"]);
+  const fromRequest = citation.sourceId === "@request";
+  const doc = s.sources.find(
+    (item) => src.includes(item.id) && item.id === citation.sourceId,
+  );
+  const content = fromRequest ? request : doc?.text;
+  demand(
+    content &&
+      typeof citation.quote === "string" &&
+      citationPassages(content).includes(citation.quote),
+    422,
+    "invalid_citation",
+    "Choose a complete passage from the request or a linked source.",
+  );
+  if (doc) return { sourceId: doc.id, quote: citation.quote };
+  const pinned = parent?.sourceIds
+    .map((id) => s.sources.find((item) => item.id === id))
+    .find((item) => item?.id.startsWith("request-") && item.text === request);
+  const original =
+    pinned ?? source("request-" + id(), 1, "Original request", request);
+  if (!pinned) {
+    s.sources.push(original);
+    s.sourceHistory.push(original);
+  }
+  return { sourceId: original.id, quote: citation.quote };
+}
+
 export function closedVersion(p: Proposal) {
   return ["applied", "rejected", "superseded"].includes(p.status);
 }
@@ -406,6 +456,7 @@ export function command(
         "preset",
         "baseHead",
         "sourceVersions",
+        "citation",
       ]);
       const src =
         b.sourceIds === undefined ? ["brief"] : strings(b.sourceIds, 6);
@@ -457,11 +508,22 @@ export function command(
       const parent =
         b.parentId === undefined ? undefined : lookup(s, b.parentId);
       if (parent) mayRevise(s, actor, parent);
+      demand(
+        b.citation === undefined || status === "pending",
+        422,
+        "invalid_citation",
+        "Only a pending workshop edit can carry a contributor citation.",
+      );
+      const cited =
+        b.citation === undefined
+          ? undefined
+          : contributorCitation(s, b, src, request, parent);
       const p = newProposal(s, actor, {
         request,
         interpretation: interpretation ?? request,
         ops,
-        sourceIds: src,
+        sourceIds: cited ? [...new Set([...src, cited.sourceId])] : src,
+        ...(cited ? { anchors: [cited] } : {}),
         status,
         mode: b.preset ? "curated" : "structured",
         ...(parent ? { parentId: parent.id } : {}),
@@ -491,7 +553,11 @@ export function command(
         "price_review_required",
         "Choose the cited price again against the current workshop and sources.",
       );
-      if (old.mode === "live" || old.mode === "explicit directive")
+      if (
+        old.anchors?.length ||
+        old.mode === "live" ||
+        old.mode === "explicit directive"
+      )
         demand(
           fingerprint(old.sourceVersions) ===
             fingerprint(versions(s, old.sourceIds)),
@@ -506,6 +572,9 @@ export function command(
           actor.name +
           " from an earlier request.",
         sourceIds: old.sourceIds,
+        ...(old.mode === "structured" && old.anchors?.length
+          ? { anchors: old.anchors }
+          : {}),
         ops: old.ops,
         parentId: old.id,
         mode: "structured",
