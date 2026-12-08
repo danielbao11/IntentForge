@@ -1,0 +1,205 @@
+{
+  "frozenAtUtc": "2026-12-08T09:24:02.691165+00:00",
+  "referenceCommit": "c391c88a1a39b8fbb35a17f154abb31325fd224c",
+  "authoredSituations": 24,
+  "frames": 72,
+  "inputs": 144,
+  "observationsRequired": 432,
+  "kindCounts": {
+    "proposal": 96,
+    "unsupported": 24,
+    "clarification": 24
+  },
+  "proposalFamilyCounts": {
+    "direct price": 8,
+    "free allocation": 15,
+    "capacity": 15,
+    "title": 15,
+    "direct expense": 7,
+    "optional field": 18,
+    "document price": 10,
+    "document expense": 8
+  },
+  "sourceArrangements": {
+    "direct": {
+      "proposal": 32,
+      "unsupported": 8,
+      "clarification": 8
+    },
+    "named-source": {
+      "proposal": 32,
+      "clarification": 8,
+      "unsupported": 8
+    },
+    "competing-context": {
+      "unsupported": 8,
+      "proposal": 32,
+      "clarification": 8
+    }
+  },
+  "authority": {
+    "request": {
+      "proposal": 48,
+      "unsupported": 12,
+      "clarification": 12
+    },
+    "document": {
+      "proposal": 48,
+      "clarification": 12,
+      "unsupported": 12
+    }
+  },
+  "protectedControls": 48,
+  "seeds": {
+    "realization": 91014431,
+    "order": 91014432
+  },
+  "priorPublicInputFiles": {
+    "eval/citation-followup/v17.3/inputs.json": {
+      "cases": 40,
+      "sha256": "587155dd83e048343b7c6ad287e5b892eb1651c76b4d2a3ca39444832d6b5f52"
+    },
+    "eval/citation-followup/v17.4/inputs.json": {
+      "cases": 32,
+      "sha256": "d91720d6979ce77602057fa08b287bd3da235b530791fc0781fd3ff353da8c40"
+    },
+    "eval/fresh/inputs.json": {
+      "cases": 16,
+      "sha256": "a0b5eacc630b11baf7cfa7c632176c4b504dcf9f406dc5bb40846e3bb580fd04"
+    },
+    "eval/generalization/inputs.json": {
+      "cases": 40,
+      "sha256": "f3bca05be9a3b3d051ee4ebb32f8c2062d08b7cd1932819500af9400a6b2c44a"
+    },
+    "eval/interpreter-citation-240/inputs.json": {
+      "cases": 240,
+      "sha256": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a"
+    },
+    "eval/interpreter-confirmation-200/inputs.json": {
+      "cases": 200,
+      "sha256": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885"
+    },
+    "eval/interpreter-confirmation-600/inputs.json": {
+      "cases": 600,
+      "sha256": "8f907f3a173a8166a7284884de2a152fc600e34bb27b2639bf00c9478e4eb77a"
+    },
+    "eval/interpreter-holdout-160/inputs.json": {
+      "cases": 160,
+      "sha256": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06"
+    },
+    "eval/interpreter-resolution-300/inputs.json": {
+      "cases": 300,
+      "sha256": "57cb5f06e067d8be6dc5699daa86235323b7922d083dea84d875f47e1fd7e5b9"
+    },
+    "eval/interpreter-resolution-360/inputs.json": {
+      "cases": 360,
+      "sha256": "cab1f0986aab1dd4dcaf5d321ea8c97c66d2d6606d48d9489ad0678fff8c0337"
+    },
+    "eval/interpreter-resolution-420/inputs.json": {
+      "cases": 420,
+      "sha256": "e2fa7c1a0fdada57c32ef40be63cde361f3cab7a02942c9337d2d51f22af92b1"
+    },
+    "eval/interpreter-resolution-480/inputs.json": {
+      "cases": 480,
+      "sha256": "9abae68ae8abcd8e026fcd3ca183f82215cef66e5680a8998fca7ba99480701b"
+    },
+    "eval/interpreter-transfer-720/inputs.json": {
+      "cases": 720,
+      "sha256": "6184b821d50f5164304fd72953fce3513d346186c226cdbf1cfb62efca66ceb6"
+    },
+    "eval/interpreter-transfer-840/inputs.json": {
+      "cases": 840,
+      "sha256": "5ae76a9568e0a8c17a5e83f804a9de32bf0ff9b2d5136ef0017434706c1bb713"
+    },
+    "eval/price-confirmation/inputs.json": {
+      "cases": 72,
+      "sha256": "7838cbf9b3f4c35d89a8331dc681c1c9d9ff8e286cb7785b73bcafd3502466c8"
+    },
+    "eval/price-expansion/inputs.json": {
+      "cases": 108,
+      "sha256": "b7046094a243589ccb1feba89edf3c10817931958d5020d5f127ef46f167405d"
+    },
+    "eval/price-grounding/inputs.json": {
+      "cases": 120,
+      "sha256": "28c6390459e8974367a0bfd540d6f22088b0ec3480a4f7fb2ffa7f34a94e4f58"
+    },
+    "eval/price-grounding-reserve/inputs.json": {
+      "cases": 48,
+      "sha256": "eba2b20d2f92241ad59bf14de923929e536f055dfc7e19ee8fcda6bb50093d7e"
+    },
+    "eval/price-transfer-17/inputs.json": {
+      "cases": 120,
+      "sha256": "5d31ad4d078df7916f200c378ebeda6552a25d84dd95b33c9ee2420f256076ae"
+    },
+    "eval/price-transport-17-2/inputs.json": {
+      "cases": 64,
+      "sha256": "6f587cb5f1220fb91554c5cec64825e25a85972345d8fe9290ff1715b61105e7"
+    },
+    "eval/pricing/inputs.json": {
+      "cases": 60,
+      "sha256": "e113a8d1769d5f6e0a3ea2dc15dc0273da5b14a3a8f1ef2655432baf742201a9"
+    },
+    "eval/transfer/inputs.json": {
+      "cases": 12,
+      "sha256": "eed4e0767470e2b0aec45b3e1a8f8dd2ad4150c2f2dc618a2a1def5403b1cc47"
+    }
+  },
+  "priorPublicCases": 5052,
+  "wholeMatches": 0,
+  "amountMaskedMatches": 0,
+  "fiveWordOrLongerAmountMaskedSentenceMatches": 0,
+  "realizedTrigramSimilarity": {
+    "comparedNew": 264,
+    "comparedPrior": 7451,
+    "atOrAbove0.60": 0,
+    "largest": [
+      {
+        "current": "intake-fca6bd354/request",
+        "prior": "interpreter-confirmation-200/loom200-118/request",
+        "jaccard": 0.172414
+      },
+      {
+        "current": "intake-2213e56f5/encl-40b063729",
+        "prior": "interpreter-confirmation-200/loom200-118/request",
+        "jaccard": 0.15625
+      },
+      {
+        "current": "intake-028030575/request",
+        "prior": "fresh/p07/request",
+        "jaccard": 0.117647
+      },
+      {
+        "current": "intake-b0192fffe/request",
+        "prior": "fresh/p07/request",
+        "jaccard": 0.117647
+      },
+      {
+        "current": "intake-84b8a13d5/request",
+        "prior": "interpreter-confirmation-200/loom200-146/request",
+        "jaccard": 0.111111
+      },
+      {
+        "current": "intake-6ec028f20/request",
+        "prior": "price-expansion/px031/committee-letter",
+        "jaccard": 0.103448
+      },
+      {
+        "current": "intake-c737d3bf5/request",
+        "prior": "interpreter-confirmation-200/loom200-118/request",
+        "jaccard": 0.102041
+      }
+    ]
+  },
+  "hashes": {
+    "inputs.json": "41add96eea166a1cfb9243a0fabf946160ffd89cc585dcad8ea8a2aaafff72d6",
+    "expected.json": "a620d63cd21ad8df737ef99bee0ae21b3e91a79c678beb56037bc3d0417c1bfb",
+    "groups.json": "9c703aedfba5cc51306cf6149521126a696e8c2d4cf663aa828e448e770f37dd",
+    "guard-ids.json": "24b5af640dc0933a3f9738cc73273d1707c7634dbfc431d4ea2932edae99491f",
+    "situations.txt": "aaa682e3b6bad0c9f9a667d26969b4ccc8388be51d431577765c4ac8507f0344",
+    "author.py": "512f58822249527d22deae72d5f2c2130c32117624200b96327c1d8689596bea",
+    "freeze.py": "d277f8103ba539ab27f8322337fde07ec0641667bde90bcc2cc1427dd18d1144",
+    "DESIGN.md": "809f6be015e8afa2236fc5cc9ff340616f771f7a4f7039b250fc23fc1d3e01f9",
+    "independent.py": "146482cb5df626b7719fb0d6e3fea167aa812056e06514fd277e52bd072d35f9",
+    "test_scorer.py": "eeb75a5d39c40d14e8807b87422e03213bb87723142b2197211eab0eeeb8f6ea"
+  }
+}
