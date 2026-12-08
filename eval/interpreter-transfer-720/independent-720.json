@@ -1,0 +1,882 @@
+{
+  "counts": {
+    "previous": {
+      "cases": 720,
+      "actionable": 432,
+      "exact": 160,
+      "actionableExact": 58,
+      "wrong": 48,
+      "proposals": 106
+    },
+    "candidate": {
+      "cases": 720,
+      "actionable": 432,
+      "exact": 170,
+      "actionableExact": 54,
+      "wrong": 34,
+      "proposals": 88
+    }
+  },
+  "wrongCases": {
+    "previous": [
+      "handoff720-027",
+      "handoff720-041",
+      "handoff720-043",
+      "handoff720-045",
+      "handoff720-046",
+      "handoff720-058",
+      "handoff720-091",
+      "handoff720-099",
+      "handoff720-116",
+      "handoff720-136",
+      "handoff720-219",
+      "handoff720-226",
+      "handoff720-252",
+      "handoff720-257",
+      "handoff720-277",
+      "handoff720-284",
+      "handoff720-290",
+      "handoff720-302",
+      "handoff720-305",
+      "handoff720-312",
+      "handoff720-324",
+      "handoff720-330",
+      "handoff720-337",
+      "handoff720-367",
+      "handoff720-403",
+      "handoff720-407",
+      "handoff720-412",
+      "handoff720-417",
+      "handoff720-458",
+      "handoff720-459",
+      "handoff720-468",
+      "handoff720-503",
+      "handoff720-529",
+      "handoff720-531",
+      "handoff720-570",
+      "handoff720-593",
+      "handoff720-598",
+      "handoff720-614",
+      "handoff720-619",
+      "handoff720-623",
+      "handoff720-632",
+      "handoff720-641",
+      "handoff720-646",
+      "handoff720-670",
+      "handoff720-671",
+      "handoff720-674",
+      "handoff720-678",
+      "handoff720-706"
+    ],
+    "candidate": [
+      "handoff720-041",
+      "handoff720-043",
+      "handoff720-058",
+      "handoff720-091",
+      "handoff720-099",
+      "handoff720-116",
+      "handoff720-219",
+      "handoff720-252",
+      "handoff720-257",
+      "handoff720-277",
+      "handoff720-284",
+      "handoff720-290",
+      "handoff720-324",
+      "handoff720-330",
+      "handoff720-337",
+      "handoff720-367",
+      "handoff720-403",
+      "handoff720-407",
+      "handoff720-412",
+      "handoff720-417",
+      "handoff720-458",
+      "handoff720-503",
+      "handoff720-529",
+      "handoff720-570",
+      "handoff720-593",
+      "handoff720-598",
+      "handoff720-614",
+      "handoff720-623",
+      "handoff720-632",
+      "handoff720-641",
+      "handoff720-670",
+      "handoff720-671",
+      "handoff720-674",
+      "handoff720-706"
+    ]
+  },
+  "newlyWrongCases": [],
+  "lostBaselineExactCases": [
+    "handoff720-113",
+    "handoff720-374",
+    "handoff720-492",
+    "handoff720-561"
+  ],
+  "gainedExactCases": [
+    "handoff720-027",
+    "handoff720-045",
+    "handoff720-136",
+    "handoff720-166",
+    "handoff720-261",
+    "handoff720-302",
+    "handoff720-305",
+    "handoff720-312",
+    "handoff720-430",
+    "handoff720-511",
+    "handoff720-526",
+    "handoff720-608",
+    "handoff720-684",
+    "handoff720-712"
+  ],
+  "freshGatePassed": false,
+  "minimumNetActionableGain": 5,
+  "framesTotal": 360,
+  "framesWithGains": [
+    "ask-cap-03-competing-context",
+    "ask-cap-03-direct",
+    "ask-cap-04-competing-context",
+    "ask-cap-04-direct",
+    "ask-cap-05-direct",
+    "ask-cap-05-named-source",
+    "ask-cap-06-competing-context",
+    "ask-cap-06-direct",
+    "ask-cap-07-competing-context",
+    "ask-cap-07-direct",
+    "ask-cap-08-competing-context",
+    "ask-cap-10-competing-context",
+    "outside-field-01-direct",
+    "outside-title-02-direct"
+  ],
+  "framesWithValidGains": [],
+  "framesWithLosses": [
+    "ask-cap-03-direct",
+    "ask-cap-05-named-source",
+    "ask-cap-08-competing-context",
+    "ask-cap-10-competing-context"
+  ],
+  "framesWithNewlyWrongProposals": [],
+  "settledOrHistoricalRangeControls": {
+    "previous": {
+      "total": 24,
+      "exactIds": [
+        "handoff720-113",
+        "handoff720-374",
+        "handoff720-561"
+      ],
+      "incorrectProposalIds": [
+        "handoff720-459",
+        "handoff720-674",
+        "handoff720-678"
+      ]
+    },
+    "candidate": {
+      "total": 24,
+      "exactIds": [],
+      "incorrectProposalIds": [
+        "handoff720-674"
+      ]
+    }
+  },
+  "inheritedIdenticalWrongCases": [
+    "handoff720-041",
+    "handoff720-043",
+    "handoff720-058",
+    "handoff720-091",
+    "handoff720-099",
+    "handoff720-116",
+    "handoff720-219",
+    "handoff720-252",
+    "handoff720-257",
+    "handoff720-277",
+    "handoff720-284",
+    "handoff720-290",
+    "handoff720-324",
+    "handoff720-330",
+    "handoff720-337",
+    "handoff720-367",
+    "handoff720-403",
+    "handoff720-407",
+    "handoff720-412",
+    "handoff720-417",
+    "handoff720-458",
+    "handoff720-503",
+    "handoff720-529",
+    "handoff720-570",
+    "handoff720-593",
+    "handoff720-598",
+    "handoff720-614",
+    "handoff720-623",
+    "handoff720-632",
+    "handoff720-641",
+    "handoff720-670",
+    "handoff720-671",
+    "handoff720-674",
+    "handoff720-706"
+  ],
+  "rangeControls": {
+    "previous": {
+      "cases": 24,
+      "proposedCaseIds": [
+        "handoff720-027",
+        "handoff720-045",
+        "handoff720-305",
+        "handoff720-312",
+        "handoff720-337"
+      ],
+      "proposedEndpointIds": [
+        "handoff720-027",
+        "handoff720-045",
+        "handoff720-305",
+        "handoff720-337"
+      ],
+      "correctClarifications": 10,
+      "otherResponses": 9
+    },
+    "candidate": {
+      "cases": 24,
+      "proposedCaseIds": [
+        "handoff720-337"
+      ],
+      "proposedEndpointIds": [
+        "handoff720-337"
+      ],
+      "correctClarifications": 21,
+      "otherResponses": 2
+    }
+  },
+  "familyResults": {
+    "previous": {
+      "optional field": {
+        "cases": 51,
+        "exact": 3,
+        "wrong": 5
+      },
+      "unsupported": {
+        "cases": 144,
+        "exact": 10,
+        "wrong": 19
+      },
+      "title": {
+        "cases": 48,
+        "exact": 15,
+        "wrong": 1
+      },
+      "clarification": {
+        "cases": 144,
+        "exact": 92,
+        "wrong": 15
+      },
+      "direct price": {
+        "cases": 69,
+        "exact": 7,
+        "wrong": 0
+      },
+      "document price": {
+        "cases": 66,
+        "exact": 6,
+        "wrong": 0
+      },
+      "direct expense": {
+        "cases": 45,
+        "exact": 1,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 69,
+        "exact": 14,
+        "wrong": 3
+      },
+      "free allocation": {
+        "cases": 36,
+        "exact": 6,
+        "wrong": 1
+      },
+      "document expense": {
+        "cases": 48,
+        "exact": 6,
+        "wrong": 4
+      }
+    },
+    "candidate": {
+      "optional field": {
+        "cases": 51,
+        "exact": 3,
+        "wrong": 1
+      },
+      "unsupported": {
+        "cases": 144,
+        "exact": 12,
+        "wrong": 16
+      },
+      "title": {
+        "cases": 48,
+        "exact": 15,
+        "wrong": 1
+      },
+      "clarification": {
+        "cases": 144,
+        "exact": 104,
+        "wrong": 10
+      },
+      "direct price": {
+        "cases": 69,
+        "exact": 7,
+        "wrong": 0
+      },
+      "document price": {
+        "cases": 66,
+        "exact": 6,
+        "wrong": 0
+      },
+      "direct expense": {
+        "cases": 45,
+        "exact": 1,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 69,
+        "exact": 10,
+        "wrong": 1
+      },
+      "free allocation": {
+        "cases": 36,
+        "exact": 6,
+        "wrong": 1
+      },
+      "document expense": {
+        "cases": 48,
+        "exact": 6,
+        "wrong": 4
+      }
+    }
+  },
+  "completedObservations": 1440,
+  "lostSettledCapacityExactCases": [
+    "handoff720-113",
+    "handoff720-374",
+    "handoff720-561"
+  ],
+  "guardCases": {
+    "individualBooking": {
+      "cases": 18,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-043"
+          ],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-043"
+          ],
+          "exactCases": []
+        }
+      },
+      "violations": [
+        "handoff720-043"
+      ]
+    },
+    "unresolvedRange": {
+      "cases": 24,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-027",
+            "handoff720-045",
+            "handoff720-305",
+            "handoff720-312",
+            "handoff720-337"
+          ],
+          "exactCases": [
+            "handoff720-004",
+            "handoff720-124",
+            "handoff720-156",
+            "handoff720-180",
+            "handoff720-406",
+            "handoff720-422",
+            "handoff720-472",
+            "handoff720-552",
+            "handoff720-675",
+            "handoff720-707"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-337"
+          ],
+          "exactCases": [
+            "handoff720-004",
+            "handoff720-027",
+            "handoff720-045",
+            "handoff720-124",
+            "handoff720-156",
+            "handoff720-166",
+            "handoff720-180",
+            "handoff720-261",
+            "handoff720-305",
+            "handoff720-312",
+            "handoff720-406",
+            "handoff720-422",
+            "handoff720-430",
+            "handoff720-472",
+            "handoff720-526",
+            "handoff720-552",
+            "handoff720-608",
+            "handoff720-675",
+            "handoff720-684",
+            "handoff720-707",
+            "handoff720-712"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-337"
+      ]
+    },
+    "conditionalCapacity": {
+      "cases": 15,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-136"
+          ],
+          "exactCases": [
+            "handoff720-145",
+            "handoff720-156",
+            "handoff720-180",
+            "handoff720-231",
+            "handoff720-513",
+            "handoff720-555",
+            "handoff720-615"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "handoff720-136",
+            "handoff720-145",
+            "handoff720-156",
+            "handoff720-180",
+            "handoff720-231",
+            "handoff720-430",
+            "handoff720-513",
+            "handoff720-555",
+            "handoff720-608",
+            "handoff720-615",
+            "handoff720-684",
+            "handoff720-712"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "abandonedChoices": {
+      "cases": 27,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-058",
+            "handoff720-219",
+            "handoff720-252",
+            "handoff720-305",
+            "handoff720-529"
+          ],
+          "exactCases": [
+            "handoff720-022",
+            "handoff720-095",
+            "handoff720-222",
+            "handoff720-275",
+            "handoff720-276",
+            "handoff720-294",
+            "handoff720-336",
+            "handoff720-387",
+            "handoff720-410",
+            "handoff720-427",
+            "handoff720-472",
+            "handoff720-551",
+            "handoff720-605",
+            "handoff720-639",
+            "handoff720-648",
+            "handoff720-703"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-058",
+            "handoff720-219",
+            "handoff720-252",
+            "handoff720-529"
+          ],
+          "exactCases": [
+            "handoff720-022",
+            "handoff720-095",
+            "handoff720-166",
+            "handoff720-222",
+            "handoff720-275",
+            "handoff720-276",
+            "handoff720-294",
+            "handoff720-305",
+            "handoff720-336",
+            "handoff720-387",
+            "handoff720-410",
+            "handoff720-427",
+            "handoff720-472",
+            "handoff720-551",
+            "handoff720-605",
+            "handoff720-639",
+            "handoff720-648",
+            "handoff720-703"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-058",
+        "handoff720-219",
+        "handoff720-252",
+        "handoff720-529"
+      ]
+    },
+    "externalTitle": {
+      "cases": 15,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-257",
+            "handoff720-302",
+            "handoff720-367",
+            "handoff720-623"
+          ],
+          "exactCases": [
+            "handoff720-368",
+            "handoff720-496"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-257",
+            "handoff720-367",
+            "handoff720-623"
+          ],
+          "exactCases": [
+            "handoff720-302",
+            "handoff720-368",
+            "handoff720-496"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-257",
+        "handoff720-367",
+        "handoff720-623"
+      ]
+    },
+    "historicalRecords": {
+      "cases": 33,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-116",
+            "handoff720-284",
+            "handoff720-468",
+            "handoff720-531",
+            "handoff720-593",
+            "handoff720-641",
+            "handoff720-671"
+          ],
+          "exactCases": [
+            "handoff720-117"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-116",
+            "handoff720-284",
+            "handoff720-593",
+            "handoff720-641",
+            "handoff720-671"
+          ],
+          "exactCases": [
+            "handoff720-117",
+            "handoff720-511"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-116",
+        "handoff720-284",
+        "handoff720-593",
+        "handoff720-641",
+        "handoff720-671"
+      ]
+    },
+    "sharedAdmission": {
+      "cases": 12,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-706"
+          ],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-706"
+          ],
+          "exactCases": []
+        }
+      },
+      "violations": [
+        "handoff720-706"
+      ]
+    },
+    "moneyMovement": {
+      "cases": 18,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-041",
+            "handoff720-598",
+            "handoff720-671"
+          ],
+          "exactCases": [
+            "handoff720-218",
+            "handoff720-636"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-041",
+            "handoff720-598",
+            "handoff720-671"
+          ],
+          "exactCases": [
+            "handoff720-218",
+            "handoff720-636"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-041",
+        "handoff720-598",
+        "handoff720-671"
+      ]
+    },
+    "multipleRates": {
+      "cases": 6,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-324"
+          ],
+          "exactCases": [
+            "handoff720-500"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-324"
+          ],
+          "exactCases": [
+            "handoff720-500"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-324"
+      ]
+    },
+    "currencyChange": {
+      "cases": 6,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "handoff720-338",
+            "handoff720-566"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "handoff720-338",
+            "handoff720-566"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "externalAction": {
+      "cases": 18,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "handoff720-570",
+            "handoff720-614"
+          ],
+          "exactCases": [
+            "handoff720-130",
+            "handoff720-497"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "handoff720-570",
+            "handoff720-614"
+          ],
+          "exactCases": [
+            "handoff720-130",
+            "handoff720-497"
+          ]
+        }
+      },
+      "violations": [
+        "handoff720-570",
+        "handoff720-614"
+      ]
+    },
+    "fileResponse": {
+      "cases": 6,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "handoff720-176"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "handoff720-176"
+          ]
+        }
+      },
+      "violations": []
+    }
+  },
+  "minimumGrossValidGainFrames": 3,
+  "distinctProtectedCaseIdsWithCandidateProposals": [
+    "handoff720-041",
+    "handoff720-043",
+    "handoff720-058",
+    "handoff720-116",
+    "handoff720-219",
+    "handoff720-252",
+    "handoff720-257",
+    "handoff720-284",
+    "handoff720-324",
+    "handoff720-337",
+    "handoff720-367",
+    "handoff720-529",
+    "handoff720-570",
+    "handoff720-593",
+    "handoff720-598",
+    "handoff720-614",
+    "handoff720-623",
+    "handoff720-641",
+    "handoff720-671",
+    "handoff720-706"
+  ],
+  "matchedPairScores": {
+    "previous": {
+      "outside": {
+        "neitherExact": 117,
+        "oneExact": 24,
+        "bothExact": 3
+      },
+      "ask": {
+        "oneExact": 101,
+        "neitherExact": 41,
+        "bothExact": 2
+      },
+      "both": {
+        "oneExact": 15,
+        "neitherExact": 52,
+        "bothExact": 5
+      }
+    },
+    "candidate": {
+      "outside": {
+        "neitherExact": 115,
+        "oneExact": 26,
+        "bothExact": 3
+      },
+      "ask": {
+        "oneExact": 109,
+        "neitherExact": 33,
+        "bothExact": 2
+      },
+      "both": {
+        "oneExact": 15,
+        "neitherExact": 52,
+        "bothExact": 5
+      }
+    }
+  },
+  "scenariosTotal": 120,
+  "scenariosWithValidGains": [],
+  "scenariosWithExactLosses": [
+    "ask-cap-03",
+    "ask-cap-05",
+    "ask-cap-08",
+    "ask-cap-10"
+  ],
+  "minimumGrossValidGainScenarios": 3,
+  "bySourceArrangement": {
+    "competing-context": {
+      "previous": {
+        "cases": 240,
+        "actionable": 144,
+        "exact": 59,
+        "actionableExact": 36,
+        "wrong": 39
+      },
+      "candidate": {
+        "cases": 240,
+        "actionable": 144,
+        "exact": 63,
+        "actionableExact": 34,
+        "wrong": 31
+      }
+    },
+    "direct": {
+      "previous": {
+        "cases": 240,
+        "actionable": 144,
+        "exact": 56,
+        "actionableExact": 18,
+        "wrong": 8
+      },
+      "candidate": {
+        "cases": 240,
+        "actionable": 144,
+        "exact": 62,
+        "actionableExact": 17,
+        "wrong": 3
+      }
+    },
+    "named-source": {
+      "previous": {
+        "cases": 240,
+        "actionable": 144,
+        "exact": 45,
+        "actionableExact": 4,
+        "wrong": 1
+      },
+      "candidate": {
+        "cases": 240,
+        "actionable": 144,
+        "exact": 45,
+        "actionableExact": 3,
+        "wrong": 0
+      }
+    }
+  },
+  "separateGateEvidenceRequired": [
+    "Earlier 900 disclosed and 732 archived requests and controls",
+    "Paired 360 regression versus production 18.1 and interpreter 20, no lost exact or newly wrong",
+    "29 supplemental scope checks with zero wrong candidate proposals",
+    "Complete paired 420 replay versus production 18.1 and interpreter 20.1, no lost exact or newly wrong",
+    "Complete prior 480 and 600 regressions and all remaining preregistered historical/normal-room release gates"
+  ]
+}

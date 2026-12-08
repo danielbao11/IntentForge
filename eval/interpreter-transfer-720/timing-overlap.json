@@ -1,0 +1,35 @@
+{
+  "method": "A completed physical call is counted once if its start/end interval intersects any recorded local film task. The workloads were not randomized. Request length, output length, and other machine activity also vary; these descriptive medians cannot estimate the causal effect of the recording or support comparisons of performance between revisions.",
+  "documentedConcurrentTasks": [
+    {
+      "task": "Local browser recording",
+      "startUtc": "2026-12-08T07:32:00.582Z",
+      "endUtc": "2026-12-08T07:33:34.057Z"
+    },
+    {
+      "task": "FFmpeg H.264 encoding (2 threads)",
+      "startUtc": "2026-12-08T07:33:34.260Z",
+      "endUtc": "2026-12-08T07:33:42.977Z"
+    },
+    {
+      "task": "Serial frame extraction and OCR (1 OCR thread)",
+      "startUtc": "2026-12-08T07:34:52.981000+00:00",
+      "endUtc": "2026-12-08T07:35:03.498495+00:00"
+    },
+    {
+      "task": "Local Chromium playback",
+      "startUtc": "2026-12-08T07:34:55.880Z",
+      "endUtc": "2026-12-08T07:36:29.947Z"
+    }
+  ],
+  "observedPhysicalCalls": {
+    "overlap": {
+      "count": 116,
+      "medianMs": 1422.8
+    },
+    "outsideDocumentedWindows": {
+      "count": 602,
+      "medianMs": 1384.9
+    }
+  }
+}

@@ -10,11 +10,11 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-The public workshop runs v1.1.4 with interpreter 18.1. In a fresh comparison on 600 synthetic requests, 21.2 produced 39/360 exact supported edits, up from 33/360. It lost five previously correct capacity decisions and still drafted ten out-of-scope changes. We withheld it. [Fresh study and release decision](eval/interpreter-confirmation-600/RESULTS.md) · [Why the interpreter missed 321 valid requests](eval/interpreter-confirmation-600/diagnosis)
+On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](eval/interpreter-transfer-720/RESULTS.md) · [Why valid requests were missed](eval/interpreter-transfer-720/DIAGNOSIS.md)
 
-This branch runs the subsequent 21.3 correction. Replaying the same saved replies restored the five capacity decisions and two explicit field keys. All 13 incorrect drafts disappeared, bringing the result to 46/360 exact supported edits and zero incorrect drafts across 600 cases. Those examples were known during the repair. [Case-by-case corrective replay](eval/interpreter-remediation-21-3)
+The research editor also lets a contributor recover a failed request by choosing the field, value and passage. Given the intended choices, it saved the pending edit and exact citation on all 314 previously missed requests. Both editors stored the supplied typed operation on 314/314. This measures storage and provenance after a person supplies the answer. [Human-edit measurements](eval/structured-recovery-314) · [Desktop and phone workflow](docs/visual-qa/structured-recovery)
 
-A contributor can also select a quoted price and its source explicitly. When the intended source and amount were supplied by the test oracle, this workflow saved 135/135 fresh prices exactly, up from 109/135. It leaves the accepted ticket price in place until the organizer approves a revision. [Human-selection evidence](eval/price-choice-recovery/FRESH-METHOD.md) · [Watch the 21.2 research recording](docs/visual-qa/recording-21-2)
+A separate pre-collection test exposed a calendar error. Candidate 22 drafted a standing price from a request for a Monday rate. We withdrew it before running this study. Revision 22.1 rejected all three time-limited settings and preserved both standing edits. [Preserved candidate and controls](eval/interpreter-remediation-22-1) · [Earlier 600-case comparison](eval/interpreter-confirmation-600/RESULTS.md) · [93-second research recording](docs/visual-qa/recording-22-1)
 
 ## Try the decision
 
@@ -42,9 +42,9 @@ The first two commands recompute the −$50 and −$2 witnesses. The experiment 
 | --- | --- |
 | Can a structurally compatible pair break an accepted decision? | Of 506 synthetic inputs, 138 distinct-field pairs passed individually. Both arms accepted all 73 valid combinations. The structural baseline accepted all 65 violating combinations. The full checker blocked all 65. [Case ledger and exclusions](eval/results/interaction-cases.ndjson) |
 | Does the original approval survive later bookings? | The candidate stayed identical in eight paid-booking cases. The room rejected all eight old approvals. Three of the eight still met the funding rule, illustrating the cost of asking for review again. [Approval comparison](eval/experiment/REPORT.md#the-candidate-stayed-the-same-the-evidence-changed) |
-| How often does ordinary language produce an exact, sourced proposal? | The shipped interpreter completed 33/360 valid requests in the 600-case comparison. Candidate 21.2 completed 39/360. [Frozen comparison and case counts](eval/interpreter-confirmation-600/RESULTS.md) |
+| How often does ordinary language produce an exact, sourced proposal? | On 432 supported requests, the deployed 18.1 interpreter completed 58 and candidate 22.1 completed 54. [Frozen local comparison](eval/interpreter-transfer-720/RESULTS.md) |
 
-The language comparison used a local model. Replay both arms from a full clone with Node 24 and Python 3 using `node eval/interpreter-confirmation-600/replay.mjs`. Hosted accuracy and real-user performance on these inputs remain unmeasured. [Earlier 480-request study](eval/interpreter-resolution-480/RESULTS.md)
+From a full clone with Node 24 and Python 3, `node eval/interpreter-transfer-720/replay.mjs` replays both arms without credentials. The 720 synthetic inputs represent 120 underlying situations. Hosted accuracy and real-user performance on these requests remain unmeasured. [Full reproduction instructions](eval/interpreter-transfer-720/REPRODUCE.md)
 
 <details>
 <summary>Earlier interpreter studies and the original systems evaluation</summary>

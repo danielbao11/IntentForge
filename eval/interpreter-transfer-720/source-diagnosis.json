@@ -1,0 +1,101 @@
+{
+  "byArm": {
+    "candidate": {
+      "pairedForms": {
+        "direct / competing-context": {
+          "both exact": 6,
+          "left only": 11,
+          "neither exact": 99,
+          "right only": 28
+        },
+        "direct / named-source": {
+          "both exact": 2,
+          "left only": 15,
+          "neither exact": 126,
+          "right only": 1
+        },
+        "named-source / competing-context": {
+          "both exact": 1,
+          "left only": 2,
+          "neither exact": 108,
+          "right only": 33
+        }
+      },
+      "siblingPatterns": {
+        "competing-context": 27,
+        "direct": 9,
+        "direct, competing-context": 6,
+        "direct, named-source": 2,
+        "named-source, competing-context": 1,
+        "none": 99
+      },
+      "validMissFinalCodeByRequiredSource": {
+        "document": {
+          "capacity_decision_pending": 4,
+          "clarification": 66,
+          "decision_scope_mismatch": 3,
+          "invalid_model_output": 102,
+          "money_clarification": 10,
+          "proposal": 8
+        },
+        "request": {
+          "capacity_decision_pending": 9,
+          "clarification": 19,
+          "field_identity_mismatch": 4,
+          "invalid_model_output": 139,
+          "money_clarification": 11,
+          "unsupported": 3
+        }
+      }
+    },
+    "previous": {
+      "pairedForms": {
+        "direct / competing-context": {
+          "both exact": 6,
+          "left only": 12,
+          "neither exact": 96,
+          "right only": 30
+        },
+        "direct / named-source": {
+          "both exact": 2,
+          "left only": 16,
+          "neither exact": 124,
+          "right only": 2
+        },
+        "named-source / competing-context": {
+          "both exact": 1,
+          "left only": 3,
+          "neither exact": 105,
+          "right only": 35
+        }
+      },
+      "siblingPatterns": {
+        "competing-context": 29,
+        "direct": 10,
+        "direct, competing-context": 6,
+        "direct, named-source": 2,
+        "named-source": 1,
+        "named-source, competing-context": 1,
+        "none": 95
+      },
+      "validMissFinalCodeByRequiredSource": {
+        "document": {
+          "clarification": 66,
+          "invalid_model_output": 102,
+          "money_clarification": 12,
+          "proposal": 10
+        },
+        "request": {
+          "clarification": 19,
+          "invalid_model_output": 147,
+          "money_clarification": 11,
+          "proposal": 4,
+          "unsupported": 3
+        }
+      }
+    }
+  },
+  "method": "Post hoc descriptive comparison. For every supported situation variant the suite contains three authored requests, one per source arrangement. These are related synthetic formulations. Their text, numeric values or surrounding documents can also change, so differences between siblings do not isolate a causal effect of the source alone. Final codes describe what the software returned; they do not diagnose a single internal cause.",
+  "supportedObservationsPerArm": 432,
+  "supportedThreeFormGroups": 144
+}

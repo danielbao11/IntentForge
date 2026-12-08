@@ -1,5 +1,11 @@
 # Release checklist
 
+## The 720-request transfer study
+
+On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Machine-readable release decision](../eval/interpreter-transfer-720/release-decision.json)
+
+The two public snapshots can be checked with `python3 -B eval/interpreter-transfer-720/verify-lock.py`. The offline replay, independent grading, and SQLite regressions run in CI. [Reproduction](../eval/interpreter-transfer-720/REPRODUCE.md) · [Archived controls](../eval/interpreter-remediation-22-1)
+
 ## Research checkout 21.3
 
 The deployed release remains v1.1.4. The 600-case prospective comparison withheld 21.2. Its follow-up correction uses disclosed inputs. Verify that both original arms reproduce and inspect the development results with `python3 -B eval/interpreter-remediation-21-3/check.py` from a full checkout with Node 24. [Original release decision](../eval/interpreter-confirmation-600/release-decision.json) · [Correction evidence](../eval/interpreter-remediation-21-3)

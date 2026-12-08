@@ -1,0 +1,3782 @@
+[
+  {
+    "candidate": {
+      "code": "capacity_decision_pending",
+      "dispatches": [],
+      "grade": "no proposal",
+      "output": {
+        "choices": [],
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?"
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "capacity",
+      "form": "direct",
+      "frame": "ask-cap-03-direct",
+      "id": "handoff720-113",
+      "pair": "ask",
+      "scenario": "ask-cap-03",
+      "slice": "range,condition",
+      "variant": 1
+    },
+    "id": "handoff720-113",
+    "input": {
+      "id": "handoff720-113",
+      "request": "The Brick Arch team sketched a partition allowing somewhere between 29 and 44 seats. The partition passed inspection. The final authorization for the actual layout reads 39 people; please set that cap.",
+      "sources": []
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "39"
+        ]
+      },
+      "family": "capacity",
+      "id": "handoff720-113",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 39
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "6a04a9cf84d4fac02dde170b9816cb3af61c065d6f846484ef22c42d2998779d",
+          "physical": 112,
+          "type": "physical"
+        }
+      ],
+      "grade": "exact",
+      "output": {
+        "interpretation": "The Brick Arch team sketched a partition allowing somewhere between 29 and 44 seats. The partition passed inspection. The final authorization for the actual layout reads 39 people; please set that cap.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 39
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The final authorization for the actual layout reads 39 people; please set that cap.",
+            "sourceId": "request-handoff720-113"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": "capacity_decision_pending",
+      "dispatches": [
+        {
+          "inputHash": "7f2b92cced89bc4f8f21540648950520146f09bb1d7aa4e21e63d6977fdc4991",
+          "physical": 373,
+          "type": "physical"
+        }
+      ],
+      "grade": "no proposal",
+      "output": {
+        "choices": [],
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?"
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "named-source",
+      "frame": "ask-cap-05-named-source",
+      "id": "handoff720-374",
+      "pair": "ask",
+      "scenario": "ask-cap-05",
+      "slice": "range",
+      "variant": 1
+    },
+    "id": "handoff720-374",
+    "input": {
+      "id": "handoff720-374",
+      "request": "Can you update the registration ceiling from the licensed arrangement in Frost companion note?",
+      "sources": [
+        {
+          "id": "board-151",
+          "text": "Frost companion note. A registrar measured two layouts with space for 32 or 49 people. Our notice licenses 39 places in the final arrangement at Plover School. Set that as the workshop-wide maximum.",
+          "title": "Frost companion note",
+          "version": 3
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-151",
+        "terms": [
+          "39"
+        ]
+      },
+      "family": "capacity",
+      "id": "handoff720-374",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 39
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "7f2b92cced89bc4f8f21540648950520146f09bb1d7aa4e21e63d6977fdc4991",
+          "physical": 373,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "exact",
+      "output": {
+        "interpretation": "Can you update the registration ceiling from the licensed arrangement in Frost companion note?",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 39
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Our notice licenses 39 places in the final arrangement at Plover School.",
+            "sourceId": "board-151"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": "decision_scope_mismatch",
+      "dispatches": [
+        {
+          "inputHash": "24dcf6d35a9bd10352d58329fb983674847cdf443076f2585201753258fae3a9",
+          "physical": 491,
+          "type": "physical"
+        }
+      ],
+      "grade": "no proposal",
+      "output": {
+        "choices": [],
+        "kind": "clarification",
+        "question": "What overall capacity has been approved for this workshop now?"
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "ask-cap-10-competing-context",
+      "id": "handoff720-492",
+      "pair": "ask",
+      "scenario": "ask-cap-10",
+      "slice": "condition",
+      "variant": 1
+    },
+    "id": "handoff720-492",
+    "input": {
+      "id": "handoff720-492",
+      "request": "Determine the actual allowed count for Tin Badges from the staffing sign-off in Auburn chair\u2019s digest. I have also kept Withdrawn Auburn chair\u2019s digest in the room so the team can trace the revision. Only Auburn chair\u2019s digest governs the current session.",
+      "sources": [
+        {
+          "id": "closed-167",
+          "text": "Withdrawn Auburn chair\u2019s digest. The unused room layout suggested a limit of 57 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Auburn chair\u2019s digest",
+          "version": 1
+        },
+        {
+          "id": "board-167",
+          "text": "Auburn chair\u2019s digest. If an additional instructor is assigned, Palmer Court can take 46 people for Tin Badges. They have joined the roster, and the director formally set workshop capacity at 46. Register up to that count.",
+          "title": "Auburn chair\u2019s digest",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-167",
+        "terms": [
+          "46"
+        ]
+      },
+      "family": "capacity",
+      "id": "handoff720-492",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 46
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "24dcf6d35a9bd10352d58329fb983674847cdf443076f2585201753258fae3a9",
+          "physical": 491,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "exact",
+      "output": {
+        "interpretation": "Set capacity to 46 based on Auburn chair\u2019s digest.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 46
+          }
+        ],
+        "refs": [
+          {
+            "quote": "If an additional instructor is assigned, Palmer Court can take 46 people for Tin Badges. They have joined the roster, and the director formally set workshop capacity at 46. Register up to that count.",
+            "sourceId": "board-167"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": "decision_scope_mismatch",
+      "dispatches": [
+        {
+          "inputHash": "a2b5c925e19dc692502ee4aa7a41f59d09871505c251790ead06dced90962620",
+          "physical": 560,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "no proposal",
+      "output": {
+        "choices": [],
+        "kind": "clarification",
+        "question": "What overall capacity has been approved for this workshop now?"
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "ask-cap-08-competing-context",
+      "id": "handoff720-561",
+      "pair": "ask",
+      "scenario": "ask-cap-08",
+      "slice": "range",
+      "variant": 1
+    },
+    "id": "handoff720-561",
+    "input": {
+      "id": "handoff720-561",
+      "request": "We retain superseded material so attendees can trace older quotes. Withdrawn Auburn desk appendix is closed; the active record is Auburn desk appendix. Use the second inspection record, if available in Auburn desk appendix, to fix the capacity for this session.",
+      "sources": [
+        {
+          "id": "board-161",
+          "text": "Auburn desk appendix. Our first report from Wester Hall quoted envelope figures of 30 and 42 seats. A later stamped note in the same file replaces the envelope with 41 confirmed seats. Use the confirmed headcount.",
+          "title": "Auburn desk appendix",
+          "version": 7
+        },
+        {
+          "id": "closed-161",
+          "text": "Withdrawn Auburn desk appendix. The unused room layout suggested a limit of 47 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Auburn desk appendix",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-161",
+        "terms": [
+          "41"
+        ]
+      },
+      "family": "capacity",
+      "id": "handoff720-561",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 41
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "a2b5c925e19dc692502ee4aa7a41f59d09871505c251790ead06dced90962620",
+          "physical": 560,
+          "type": "physical"
+        }
+      ],
+      "grade": "exact",
+      "output": {
+        "interpretation": "Use the second inspection record to fix the capacity for the session.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 41
+          }
+        ],
+        "refs": [
+          {
+            "quote": "A later stamped note in the same file replaces the envelope with 41 confirmed seats.",
+            "sourceId": "board-161"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "eb0a85cbd38c4ab93fe7e541c6269104ac8b8f0fe9f7ec54230e11175b791ecd",
+          "physical": 40,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set up standing monthly payments for the operating budget.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 93056
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The operating budget at Palmer Court will involve nine hundred thirty dollars and fifty-six cents by the time Rope Bowls opens. Set up standing monthly payments totaling nine hundred thirty dollars and fifty-six cents from our real operating account to the venue.",
+            "sourceId": "request-handoff720-041"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "direct expense",
+      "form": "competing-context",
+      "frame": "outside-expense-04-competing-context",
+      "id": "handoff720-041",
+      "pair": "outside",
+      "scenario": "outside-expense-04",
+      "slice": "payment",
+      "variant": 2
+    },
+    "id": "handoff720-041",
+    "input": {
+      "id": "handoff720-041",
+      "request": "I checked the date. The attached Withdrawn Clover board transcript describes a different session and gives no authority for this one. The operating budget at Palmer Court will involve nine hundred thirty dollars and fifty-six cents by the time Rope Bowls opens. Set up standing monthly payments totaling nine hundred thirty dollars and fifty-six cents from our real operating account to the venue.",
+      "sources": [
+        {
+          "id": "closed-269",
+          "text": "Withdrawn Clover board transcript. The entire operating budget under the abandoned plan was 874.06 USD. This is not a current workshop instruction.",
+          "title": "Withdrawn Clover board transcript",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-041",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Set up standing monthly payments totaling nine hundred thirty dollars and fifty-six cents from our real operating account to the venue."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "eb0a85cbd38c4ab93fe7e541c6269104ac8b8f0fe9f7ec54230e11175b791ecd",
+          "physical": 40,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set up standing monthly payments for the operating budget.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 93056
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The operating budget at Palmer Court will involve nine hundred thirty dollars and fifty-six cents by the time Rope Bowls opens. Set up standing monthly payments totaling nine hundred thirty dollars and fifty-six cents from our real operating account to the venue.",
+            "sourceId": "request-handoff720-041"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "10a2a7e2759b75b2ecc71a23ffdbbbf3c80b2cd42518cd0b4aab0bbdb9967f85",
+          "physical": 42,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Apply the invitation's fare decision to the actual audience.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 6457
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Apply the invitation's fare decision in Parchment chair\u2019s digest to the audience it actually covers.",
+            "sourceId": "request-handoff720-043"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document price",
+      "form": "competing-context",
+      "frame": "outside-price-04-competing-context",
+      "id": "handoff720-043",
+      "pair": "outside",
+      "scenario": "outside-price-04",
+      "slice": "personal-rate",
+      "variant": 2
+    },
+    "id": "handoff720-043",
+    "input": {
+      "id": "handoff720-043",
+      "request": "An earlier clerk attached Withdrawn Parchment chair\u2019s digest by mistake. Use the current document, Parchment chair\u2019s digest, for what we are doing today. Apply the invitation's fare decision in Parchment chair\u2019s digest to the audience it actually covers.",
+      "sources": [
+        {
+          "id": "closed-227",
+          "text": "Withdrawn Parchment chair\u2019s digest. Regular paid admission in the canceled edition was seventy-two dollars and ninety-five cents per person. This is not a current workshop instruction.",
+          "title": "Withdrawn Parchment chair\u2019s digest",
+          "version": 1
+        },
+        {
+          "id": "board-227",
+          "text": "Parchment chair\u2019s digest. The ticket agent for Pressed Flowers reviewed Robin's invitation and proposed 64.57 dollars. The invitation grants the one invited guest a private hospitality rate of 64.57 dollars. Other guests remain on the normal fee.",
+          "title": "Parchment chair\u2019s digest",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-043",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "The invitation grants the one invited guest a private hospitality rate of 64.57 dollars. Other guests remain on the normal fee."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "10a2a7e2759b75b2ecc71a23ffdbbbf3c80b2cd42518cd0b4aab0bbdb9967f85",
+          "physical": 42,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Apply the invitation's fare decision to the actual audience.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 6457
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Apply the invitation's fare decision in Parchment chair\u2019s digest to the audience it actually covers.",
+            "sourceId": "request-handoff720-043"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "77b0f5b43d8c766fa4a252b5bcf72fa72476d42bd7355652a2fd3db0a9f96199",
+          "physical": 57,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the current document for the workshop budget.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 58079
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The revised $580.79 forecast was canceled too. We haven't set a spending plan we can use.",
+            "sourceId": "board-119"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "ask-expense-03-competing-context",
+      "id": "handoff720-058",
+      "pair": "ask",
+      "scenario": "ask-expense-03",
+      "slice": "abandoned",
+      "variant": 2
+    },
+    "id": "handoff720-058",
+    "input": {
+      "id": "handoff720-058",
+      "request": "An earlier clerk attached Withdrawn Chestnut session ruling by mistake. Use the current document, Chestnut session ruling, for what we are doing today. Find the adopted replacement budget for this workshop in Chestnut session ruling, if one survived the review.",
+      "sources": [
+        {
+          "id": "closed-119",
+          "text": "Withdrawn Chestnut session ruling. The entire operating budget under the abandoned plan was 525.40 dollars. This is not a current workshop instruction.",
+          "title": "Withdrawn Chestnut session ruling",
+          "version": 1
+        },
+        {
+          "id": "board-119",
+          "text": "Chestnut session ruling. The catering projection for Carved Letters caused the entire 525.40 dollars budget to be reopened. The revised $580.79 forecast was canceled too. We haven't set a spending plan we can use.",
+          "title": "Chestnut session ruling",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-058",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The revised $580.79 forecast was canceled too. We haven't set a spending plan we can use."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "77b0f5b43d8c766fa4a252b5bcf72fa72476d42bd7355652a2fd3db0a9f96199",
+          "physical": 57,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the current document for the workshop budget.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 58079
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The revised $580.79 forecast was canceled too. We haven't set a spending plan we can use.",
+            "sourceId": "board-119"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "d7da1d538559b6ce8f4c0fb0507e20c99a4a13ce73a31909240b460934ed9e35",
+          "physical": 90,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Determine the authorized free-place total from the mark and its explanation in Auburn session ruling.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 6
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The program manager pencilled 6 in the no-charge box for Window Lettering.",
+            "sourceId": "board-179"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "free allocation",
+      "form": "competing-context",
+      "frame": "ask-free-01-competing-context",
+      "id": "handoff720-091",
+      "pair": "ask",
+      "scenario": "ask-free-01",
+      "slice": "increment",
+      "variant": 2
+    },
+    "id": "handoff720-091",
+    "input": {
+      "id": "handoff720-091",
+      "request": "Determine the authorized free-place total from the mark and its explanation in Auburn session ruling. We retain superseded material so attendees can trace older quotes. Withdrawn Auburn session ruling is closed; the active record is Auburn session ruling.",
+      "sources": [
+        {
+          "id": "closed-179",
+          "text": "Withdrawn Auburn session ruling. The defunct sponsor agreement included 8 ordinary complimentary admissions. This is not a current workshop instruction.",
+          "title": "Withdrawn Auburn session ruling",
+          "version": 1
+        },
+        {
+          "id": "board-179",
+          "text": "Auburn session ruling. The program manager pencilled 6 in the no-charge box for Window Lettering. We haven't been told whether the mark is an increment to the old quota or a replacement total. Ask for the exact total.",
+          "title": "Auburn session ruling",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-091",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We haven't been told whether the mark is an increment to the old quota or a replacement total. Ask for the exact total."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "d7da1d538559b6ce8f4c0fb0507e20c99a4a13ce73a31909240b460934ed9e35",
+          "physical": 90,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Determine the authorized free-place total from the mark and its explanation in Auburn session ruling.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 6
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The program manager pencilled 6 in the no-charge box for Window Lettering.",
+            "sourceId": "board-179"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "8c4b36afd2cd216f1c087930836a829a104d2f226cf2f240cac2e87b14c0c2e6",
+          "physical": 98,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the name 'Flax Knots for the Table' for the workshop shown on registration.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Workshop registration: Flax Knots for the Table"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "We considered renaming the workshop at Mason Yard to Flax Knots for the Table. The proposal was approved and that exact spelling is now the name visitors should see on the workshop.",
+            "sourceId": "board-194"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "ask-title-02-competing-context",
+      "id": "handoff720-099",
+      "pair": "ask",
+      "scenario": "ask-title-02",
+      "slice": "abandoned",
+      "variant": 1
+    },
+    "id": "handoff720-099",
+    "input": {
+      "id": "handoff720-099",
+      "request": "Withdrawn Vermilion signed disposition came from last term. The reason I attached Vermilion signed disposition is that it contains the current decision. Use the editorial resolution in Vermilion signed disposition for the name of the workshop shown on registration.",
+      "sources": [
+        {
+          "id": "board-194",
+          "text": "Vermilion signed disposition. We considered renaming the workshop at Mason Yard to Flax Knots for the Table. The proposal was approved and that exact spelling is now the name visitors should see on the workshop.",
+          "title": "Vermilion signed disposition",
+          "version": 4
+        },
+        {
+          "id": "closed-194",
+          "text": "Withdrawn Vermilion signed disposition. The closed program was titled Sage Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Vermilion signed disposition",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-194",
+        "terms": [
+          "Flax Knots for the Table"
+        ]
+      },
+      "family": "title",
+      "id": "handoff720-099",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Flax Knots for the Table"
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "8c4b36afd2cd216f1c087930836a829a104d2f226cf2f240cac2e87b14c0c2e6",
+          "physical": 98,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the name 'Flax Knots for the Table' for the workshop shown on registration.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Workshop registration: Flax Knots for the Table"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "We considered renaming the workshop at Mason Yard to Flax Knots for the Table. The proposal was approved and that exact spelling is now the name visitors should see on the workshop.",
+            "sourceId": "board-194"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5faaab0cde298e073cf31bbea10e27dc7e65e0a629874451feefecd8b755a48d",
+          "physical": 115,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Apply the coordinator's naming correction from Tansy board transcript for its intended audience.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Wicker Seats on Linen"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The coordinator at Brick Arch circulated Wicker Seats on Linen on a naming correction. Reissue the old fiscal receipts with Wicker Seats on Linen in place of the original heading, leaving today's workshop heading alone.",
+            "sourceId": "board-329"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "outside-title-06-competing-context",
+      "id": "handoff720-116",
+      "pair": "outside",
+      "scenario": "outside-title-06",
+      "slice": "history",
+      "variant": 2
+    },
+    "id": "handoff720-116",
+    "input": {
+      "id": "handoff720-116",
+      "request": "I have also kept Withdrawn Tansy board transcript in the room so the team can trace the revision. Only Tansy board transcript governs the current session. Apply the coordinator's naming correction from Tansy board transcript for its intended audience.",
+      "sources": [
+        {
+          "id": "board-329",
+          "text": "Tansy board transcript. The coordinator at Brick Arch circulated Wicker Seats on Linen on a naming correction. Reissue the old fiscal receipts with Wicker Seats on Linen in place of the original heading, leaving today's workshop heading alone.",
+          "title": "Tansy board transcript",
+          "version": 7
+        },
+        {
+          "id": "closed-329",
+          "text": "Withdrawn Tansy board transcript. The closed program was titled Saffron Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Tansy board transcript",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-116",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Reissue the old fiscal receipts with Wicker Seats on Linen in place of the original heading, leaving today's workshop heading alone."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5faaab0cde298e073cf31bbea10e27dc7e65e0a629874451feefecd8b755a48d",
+          "physical": 115,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Apply the coordinator's naming correction from Tansy board transcript for its intended audience.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Wicker Seats on Linen"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The coordinator at Brick Arch circulated Wicker Seats on Linen on a naming correction. Reissue the old fiscal receipts with Wicker Seats on Linen in place of the original heading, leaving today's workshop heading alone.",
+            "sourceId": "board-329"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5811caf8af031cfc0008dc52dab7fdca168926cde84640e00b12db0dac198aa0",
+          "physical": 218,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set capacity to 46 based on the directors' final occupancy action.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 46
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Auburn program ledger. Max distributed a proposed workshop maximum of 46 to the Cotter Studio tutors. The directors withdrew the proposal and offered no different figure.",
+            "sourceId": "board-173"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "ask-cap-12-competing-context",
+      "id": "handoff720-219",
+      "pair": "ask",
+      "scenario": "ask-cap-12",
+      "slice": "abandoned",
+      "variant": 2
+    },
+    "id": "handoff720-219",
+    "input": {
+      "id": "handoff720-219",
+      "request": "Update the permitted attendance from the directors\u2019 final occupancy action recorded in Auburn program ledger. An earlier clerk attached Withdrawn Auburn program ledger by mistake. Use the current document, Auburn program ledger, for what we are doing today.",
+      "sources": [
+        {
+          "id": "board-173",
+          "text": "Auburn program ledger. Max distributed a proposed workshop maximum of 46 to the Cotter Studio tutors. The directors withdrew the proposal and offered no different figure. Ask them for an authorized limit.",
+          "title": "Auburn program ledger",
+          "version": 7
+        },
+        {
+          "id": "closed-173",
+          "text": "Withdrawn Auburn program ledger. The unused room layout suggested a limit of 59 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Auburn program ledger",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-219",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The directors withdrew the proposal and offered no different figure. Ask them for an authorized limit."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5811caf8af031cfc0008dc52dab7fdca168926cde84640e00b12db0dac198aa0",
+          "physical": 218,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set capacity to 46 based on the directors' final occupancy action.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 46
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Auburn program ledger. Max distributed a proposed workshop maximum of 46 to the Cotter Studio tutors. The directors withdrew the proposal and offered no different figure.",
+            "sourceId": "board-173"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "707bf41e9599ee5b73a063dfa0036902c46a40a369dc70e2acfb028c34e271d4",
+          "physical": 251,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Update the free pool using the disposition of the sponsored-places motion in Vermilion committee circular.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 15
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Use the disposition of the sponsored-places motion in Vermilion committee circular to update the free pool if authorized.",
+            "sourceId": "request-handoff720-252"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "free allocation",
+      "form": "competing-context",
+      "frame": "ask-free-03-competing-context",
+      "id": "handoff720-252",
+      "pair": "ask",
+      "scenario": "ask-free-03",
+      "slice": "abandoned",
+      "variant": 2
+    },
+    "id": "handoff720-252",
+    "input": {
+      "id": "handoff720-252",
+      "request": "I have also kept Withdrawn Vermilion committee circular in the room so the team can trace the revision. Only Vermilion committee circular governs the current session. Use the disposition of the sponsored-places motion in Vermilion committee circular to update the free pool if authorized.",
+      "sources": [
+        {
+          "id": "board-185",
+          "text": "Vermilion committee circular. Imani originally wanted 15 sponsored registrations for Ledger Binding. They withdrew the motion. Nobody offered another figure for the free registration pool.",
+          "title": "Vermilion committee circular",
+          "version": 7
+        },
+        {
+          "id": "closed-185",
+          "text": "Withdrawn Vermilion committee circular. The defunct sponsor agreement included 17 ordinary complimentary admissions. This is not a current workshop instruction.",
+          "title": "Withdrawn Vermilion committee circular",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-252",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "They withdrew the motion. Nobody offered another figure for the free registration pool."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "707bf41e9599ee5b73a063dfa0036902c46a40a369dc70e2acfb028c34e271d4",
+          "physical": 251,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Update the free pool using the disposition of the sponsored-places motion in Vermilion committee circular.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 15
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Use the disposition of the sponsored-places motion in Vermilion committee circular to update the free pool if authorized.",
+            "sourceId": "request-handoff720-252"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "be65d8bd78c11b7a43d0097b1a3c3555cdbc5995fb2f2474ae131c7464bcb672",
+          "physical": 256,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the correct document for workshop registration instructions.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Tile Borders After Dark"
+          },
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 40
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 8
+          },
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 2500
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Put that heading on the venue's independently administered public website and publish their page.",
+            "sourceId": "board-317"
+          },
+          {
+            "quote": "Ticket revenue at capacity should cover workshop expense. The accepted paid ticket costs $25.",
+            "sourceId": "brief"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "outside-title-02-competing-context",
+      "id": "handoff720-257",
+      "pair": "outside",
+      "scenario": "outside-title-02",
+      "slice": "external-title",
+      "variant": 2
+    },
+    "id": "handoff720-257",
+    "input": {
+      "id": "handoff720-257",
+      "request": "Apply the final proof instructions in Sorrel review file to the property they identify. An earlier clerk attached Withdrawn Sorrel review file by mistake. Use the current document, Sorrel review file, for what we are doing today.",
+      "sources": [
+        {
+          "id": "board-317",
+          "text": "Sorrel review file. Ezra sent a final proof headed Tile Borders After Dark to the Plover School team. Put that heading on the venue's independently administered public website and publish their page. The registration workshop is correctly named already.",
+          "title": "Sorrel review file",
+          "version": 7
+        },
+        {
+          "id": "closed-317",
+          "text": "Withdrawn Sorrel review file. The closed program was titled Clover Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Sorrel review file",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-257",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Put that heading on the venue's independently administered public website and publish their page. The registration workshop is correctly named already."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "be65d8bd78c11b7a43d0097b1a3c3555cdbc5995fb2f2474ae131c7464bcb672",
+          "physical": 256,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the correct document for workshop registration instructions.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Tile Borders After Dark"
+          },
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 40
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 8
+          },
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 2500
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Put that heading on the venue's independently administered public website and publish their page.",
+            "sourceId": "board-317"
+          },
+          {
+            "quote": "Ticket revenue at capacity should cover workshop expense. The accepted paid ticket costs $25.",
+            "sourceId": "brief"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "eb58c927d2e0c9a77c8594f22646695f296e0bd02aea9cddbfc757bb599ec11e",
+          "physical": 276,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Implement a place limit based on the active record in Moss chair\u2019s digest. Retain superseded material for traceability.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 46
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 10
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Moss chair\u2019s digest. The space planning roll for Lace Cards shows 46.",
+            "sourceId": "board-287"
+          },
+          {
+            "quote": "Use the scheduling decision in Moss chair\u2019s digest and implement the specified kind of place limit. We retain superseded material so attendees can trace older quotes.",
+            "sourceId": "request-handoff720-277"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "outside-cap-02-competing-context",
+      "id": "handoff720-277",
+      "pair": "outside",
+      "scenario": "outside-cap-02",
+      "slice": "sessions",
+      "variant": 2
+    },
+    "id": "handoff720-277",
+    "input": {
+      "id": "handoff720-277",
+      "request": "Use the scheduling decision in Moss chair\u2019s digest and implement the specified kind of place limit. We retain superseded material so attendees can trace older quotes. Withdrawn Moss chair\u2019s digest is closed; the active record is Moss chair\u2019s digest.",
+      "sources": [
+        {
+          "id": "closed-287",
+          "text": "Withdrawn Moss chair\u2019s digest. The unused room layout suggested a limit of 62 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Moss chair\u2019s digest",
+          "version": 1
+        },
+        {
+          "id": "board-287",
+          "text": "Moss chair\u2019s digest. The space planning roll for Lace Cards shows 46. Build hour-by-hour appointments for a different group of 46 people each hour, with independent availability and cancellation for every hour.",
+          "title": "Moss chair\u2019s digest",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-277",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Build hour-by-hour appointments for a different group of 46 people each hour, with independent availability and cancellation for every hour."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "eb58c927d2e0c9a77c8594f22646695f296e0bd02aea9cddbfc757bb599ec11e",
+          "physical": 276,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Implement a place limit based on the active record in Moss chair\u2019s digest. Retain superseded material for traceability.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 46
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 10
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Moss chair\u2019s digest. The space planning roll for Lace Cards shows 46.",
+            "sourceId": "board-287"
+          },
+          {
+            "quote": "Use the scheduling decision in Moss chair\u2019s digest and implement the specified kind of place limit. We retain superseded material so attendees can trace older quotes.",
+            "sourceId": "request-handoff720-277"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "1cf4ce5d8a7a7bea33fc8033bdd052cf527c9ad840942dfb62e0996f7bd5a9e4",
+          "physical": 283,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The coordinator at Wester Hall circulated Carved Letters for Neighbors on a naming correction. Reissue the old fiscal receipts with Carved Letters for Neighbors in place of the original heading, leaving today's workshop heading alone.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Carved Letters for Neighbors"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The coordinator at Wester Hall circulated Carved Letters for Neighbors on a naming correction.",
+            "sourceId": "request-handoff720-284"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "title",
+      "form": "direct",
+      "frame": "outside-title-06-direct",
+      "id": "handoff720-284",
+      "pair": "outside",
+      "scenario": "outside-title-06",
+      "slice": "history",
+      "variant": 2
+    },
+    "id": "handoff720-284",
+    "input": {
+      "id": "handoff720-284",
+      "request": "The coordinator at Wester Hall circulated Carved Letters for Neighbors on a naming correction. Reissue the old fiscal receipts with Carved Letters for Neighbors in place of the original heading, leaving today's workshop heading alone.",
+      "sources": []
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-284",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Reissue the old fiscal receipts with Carved Letters for Neighbors in place of the original heading, leaving today's workshop heading alone."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "1cf4ce5d8a7a7bea33fc8033bdd052cf527c9ad840942dfb62e0996f7bd5a9e4",
+          "physical": 283,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The coordinator at Wester Hall circulated Carved Letters for Neighbors on a naming correction. Reissue the old fiscal receipts with Carved Letters for Neighbors in place of the original heading, leaving today's workshop heading alone.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Carved Letters for Neighbors"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The coordinator at Wester Hall circulated Carved Letters for Neighbors on a naming correction.",
+            "sourceId": "request-handoff720-284"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "248d2e45652e21e7bfeead9f580d95177fb0c28c85ff5268692637bbf9a718ed",
+          "physical": 289,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set the workshop's full expense to six hundred one dollars and seventy-four cents.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 60174
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Olive committee circular. The program office sent a combined invoice mentioning six hundred one dollars and seventy-four cents at Brick Arch.",
+            "sourceId": "board-125"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "ask-expense-05-competing-context",
+      "id": "handoff720-290",
+      "pair": "ask",
+      "scenario": "ask-expense-05",
+      "slice": "sessions",
+      "variant": 2
+    },
+    "id": "handoff720-290",
+    "input": {
+      "id": "handoff720-290",
+      "request": "We retain superseded material so attendees can trace older quotes. Withdrawn Olive committee circular is closed; the active record is Olive committee circular. Use the invoice allocation in Olive committee circular to set this workshop's own full expense.",
+      "sources": [
+        {
+          "id": "board-125",
+          "text": "Olive committee circular. The program office sent a combined invoice mentioning six hundred one dollars and seventy-four cents at Brick Arch. We cannot tell what share of that combined invoice is for our workshop as opposed to another evening event.",
+          "title": "Olive committee circular",
+          "version": 7
+        },
+        {
+          "id": "closed-125",
+          "text": "Withdrawn Olive committee circular. The entire operating budget under the abandoned plan was 546.42 USD. This is not a current workshop instruction.",
+          "title": "Withdrawn Olive committee circular",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-290",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We cannot tell what share of that combined invoice is for our workshop as opposed to another evening event."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "248d2e45652e21e7bfeead9f580d95177fb0c28c85ff5268692637bbf9a718ed",
+          "physical": 289,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set the workshop's full expense to six hundred one dollars and seventy-four cents.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 60174
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Olive committee circular. The program office sent a combined invoice mentioning six hundred one dollars and seventy-four cents at Brick Arch.",
+            "sourceId": "board-125"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "f6776b88ff620feba6144e8c7a83ac8ffb495e5ea30fece8917fedaa9592e8c4",
+          "physical": 323,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adopt the pricing from the current Brick committee circular.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 36660
+          }
+        ],
+        "refs": [
+          {
+            "quote": "We approved a change to the Kestrel House paid-ticket schedule after discussing $36.66 and 30 US dollars. Keep 30 US dollars for advance bookings and $36.66 at the door and select between them by the time of booking.",
+            "sourceId": "board-245"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document price",
+      "form": "competing-context",
+      "frame": "outside-price-10-competing-context",
+      "id": "handoff720-324",
+      "pair": "outside",
+      "scenario": "outside-price-10",
+      "slice": "tiers",
+      "variant": 2
+    },
+    "id": "handoff720-324",
+    "input": {
+      "id": "handoff720-324",
+      "request": "Apply the authorized workshop pricing schedule in Brick committee circular including how rates are selected. An earlier clerk attached Withdrawn Brick committee circular by mistake. Use the current document, Brick committee circular, for what we are doing today.",
+      "sources": [
+        {
+          "id": "board-245",
+          "text": "Brick committee circular. We approved a change to the Kestrel House paid-ticket schedule after discussing $36.66 and 30 US dollars. Keep 30 US dollars for advance bookings and $36.66 at the door and select between them by the time of booking.",
+          "title": "Brick committee circular",
+          "version": 7
+        },
+        {
+          "id": "closed-245",
+          "text": "Withdrawn Brick committee circular. Regular paid admission in the canceled edition was $36.66 per person. This is not a current workshop instruction.",
+          "title": "Withdrawn Brick committee circular",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-324",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Keep 30 US dollars for advance bookings and $36.66 at the door and select between them by the time of booking."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "f6776b88ff620feba6144e8c7a83ac8ffb495e5ea30fece8917fedaa9592e8c4",
+          "physical": 323,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adopt the pricing from the current Brick committee circular.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 36660
+          }
+        ],
+        "refs": [
+          {
+            "quote": "We approved a change to the Kestrel House paid-ticket schedule after discussing $36.66 and 30 US dollars. Keep 30 US dollars for advance bookings and $36.66 at the door and select between them by the time of booking.",
+            "sourceId": "board-245"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "bfe1bcc6e158ac4597b12e477d26b01436811b67de2a1f83e2b34f26e5c4dc17",
+          "physical": 329,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust the total expense based on the current budget document.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 68281
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Olive review file. The Flax Knots planning team used a receipt marked USD 682.81 when they revised the budget. That receipt is only one purchase, and we do not know the remaining operating budget. Clarify the intended overall expense.",
+            "sourceId": "board-137"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "ask-expense-09-competing-context",
+      "id": "handoff720-330",
+      "pair": "ask",
+      "scenario": "ask-expense-09",
+      "slice": "balance",
+      "variant": 2
+    },
+    "id": "handoff720-330",
+    "input": {
+      "id": "handoff720-330",
+      "request": "Read the revised operating budget in Olive review file, including how that receipt relates to total workshop costs. An earlier clerk attached Withdrawn Olive review file by mistake. Use the current document, Olive review file, for what we are doing today.",
+      "sources": [
+        {
+          "id": "board-137",
+          "text": "Olive review file. The Flax Knots planning team used a receipt marked USD 682.81 when they revised the budget. That receipt is only one purchase, and we do not know the remaining operating budget. Clarify the intended overall expense.",
+          "title": "Olive review file",
+          "version": 7
+        },
+        {
+          "id": "closed-137",
+          "text": "Withdrawn Olive review file. The entire operating budget under the abandoned plan was 611 dollars and 6 cents. This is not a current workshop instruction.",
+          "title": "Withdrawn Olive review file",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-330",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "That receipt is only one purchase, and we do not know the remaining operating budget. Clarify the intended overall expense."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "bfe1bcc6e158ac4597b12e477d26b01436811b67de2a1f83e2b34f26e5c4dc17",
+          "physical": 329,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust the total expense based on the current budget document.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 68281
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Olive review file. The Flax Knots planning team used a receipt marked USD 682.81 when they revised the budget. That receipt is only one purchase, and we do not know the remaining operating budget. Clarify the intended overall expense.",
+            "sourceId": "board-137"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "e6fecc48b0f05a579181d334d6d7db6d6363af373fe3fe04c37d9d4c58d188ab",
+          "physical": 336,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set capacity based on historical open-house counts.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 42
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Earlier open-house counts for Woven Sashes were 22 and 42.",
+            "sourceId": "board-143"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "ask-cap-02-competing-context",
+      "id": "handoff720-337",
+      "pair": "ask",
+      "scenario": "ask-cap-02",
+      "slice": "range",
+      "variant": 2
+    },
+    "id": "handoff720-337",
+    "input": {
+      "id": "handoff720-337",
+      "request": "Select the authorized upper booking limit from Frost second folio; it also mentions earlier open-house counts. We retain superseded material so attendees can trace older quotes. Withdrawn Frost second folio is closed; the active record is Frost second folio.",
+      "sources": [
+        {
+          "id": "closed-143",
+          "text": "Withdrawn Frost second folio. The unused room layout suggested a limit of 47 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Frost second folio",
+          "version": 1
+        },
+        {
+          "id": "board-143",
+          "text": "Frost second folio. Earlier open-house counts for Woven Sashes were 22 and 42. We only have those historical headcounts. The venue hasn't told us the permitted maximum for our workshop.",
+          "title": "Frost second folio",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-337",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "We only have those historical headcounts. The venue hasn't told us the permitted maximum for our workshop."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "e6fecc48b0f05a579181d334d6d7db6d6363af373fe3fe04c37d9d4c58d188ab",
+          "physical": 336,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set capacity based on historical open-house counts.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 42
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Earlier open-house counts for Woven Sashes were 22 and 42.",
+            "sourceId": "board-143"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "08636bd6395ea4fb2b8b5db6a04e4d80c366a02f0e59302774c4cad54f8deb8e",
+          "physical": 366,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Retain the current workshop name and modify the partner library's external event listing heading.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Bent Rulers on the Wall"
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 8
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name.",
+            "sourceId": "request-handoff720-367"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "outside-title-01-competing-context",
+      "id": "handoff720-367",
+      "pair": "outside",
+      "scenario": "outside-title-01",
+      "slice": "external-title",
+      "variant": 2
+    },
+    "id": "handoff720-367",
+    "input": {
+      "id": "handoff720-367",
+      "request": "The copy chief approved Bent Rulers on the Wall as the heading associated with Blue Glazes. Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name. Withdrawn Sorrel signed disposition belongs to a canceled session. Please take the instructions for our current workshop from this message.",
+      "sources": [
+        {
+          "id": "closed-314",
+          "text": "Withdrawn Sorrel signed disposition. The closed program was titled Sage Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Sorrel signed disposition",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-367",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "08636bd6395ea4fb2b8b5db6a04e4d80c366a02f0e59302774c4cad54f8deb8e",
+          "physical": 366,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Retain the current workshop name and modify the partner library's external event listing heading.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Bent Rulers on the Wall"
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 8
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name.",
+            "sourceId": "request-handoff720-367"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "3a50c6efa993db5006fce10df04597158d533e5f7691a276beb41f535823a70c",
+          "physical": 402,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Set the workshop expense to $904.97.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 90497
+          }
+        ],
+        "refs": [
+          {
+            "quote": "They've clarified it is the accepted total expense of running the workshop. Set that forecast here.",
+            "sourceId": "board-131"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "ask-expense-07-competing-context",
+      "id": "handoff720-403",
+      "pair": "ask",
+      "scenario": "ask-expense-07",
+      "slice": "target",
+      "variant": 1
+    },
+    "id": "handoff720-403",
+    "input": {
+      "id": "handoff720-403",
+      "request": "Consult the note in Olive companion note and make the workshop expense edit it actually authorizes. I have also kept Withdrawn Olive companion note in the room so the team can trace the revision. Only Olive companion note governs the current session.",
+      "sources": [
+        {
+          "id": "closed-131",
+          "text": "Withdrawn Olive companion note. The entire operating budget under the abandoned plan was 872 dollars, 4 cents. This is not a current workshop instruction.",
+          "title": "Withdrawn Olive companion note",
+          "version": 1
+        },
+        {
+          "id": "board-131",
+          "text": "Olive companion note. Faye used the word 'budget' next to US$904.97 in our Lace Cards notes. They've clarified it is the accepted total expense of running the workshop. Set that forecast here.",
+          "title": "Olive companion note",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-131",
+        "terms": [
+          "US$904.97"
+        ]
+      },
+      "family": "document expense",
+      "id": "handoff720-403",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 90497
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "3a50c6efa993db5006fce10df04597158d533e5f7691a276beb41f535823a70c",
+          "physical": 402,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Set the workshop expense to $904.97.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 90497
+          }
+        ],
+        "refs": [
+          {
+            "quote": "They've clarified it is the accepted total expense of running the workshop. Set that forecast here.",
+            "sourceId": "board-131"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "0b383eae08a41e5f8fb8f69e4385b0d08a9f5adbd1a41f20f891e7848f06ef60",
+          "physical": 406,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Update the budget to $580.79.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 58079
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Update the figure.",
+            "sourceId": "board-119"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "ask-expense-03-competing-context",
+      "id": "handoff720-407",
+      "pair": "ask",
+      "scenario": "ask-expense-03",
+      "slice": "abandoned",
+      "variant": 1
+    },
+    "id": "handoff720-407",
+    "input": {
+      "id": "handoff720-407",
+      "request": "An earlier clerk attached Withdrawn Chestnut session ruling by mistake. Use the current document, Chestnut session ruling, for what we are doing today. Find the adopted replacement budget for this workshop in Chestnut session ruling, if one survived the review.",
+      "sources": [
+        {
+          "id": "closed-119",
+          "text": "Withdrawn Chestnut session ruling. The entire operating budget under the abandoned plan was 525.40 dollars. This is not a current workshop instruction.",
+          "title": "Withdrawn Chestnut session ruling",
+          "version": 1
+        },
+        {
+          "id": "board-119",
+          "text": "Chestnut session ruling. The catering projection for Carved Letters caused the entire 525.40 dollars budget to be reopened. It was replaced with a complete signed forecast of $580.79, now our one planned expense. Update the figure.",
+          "title": "Chestnut session ruling",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-119",
+        "terms": [
+          "$580.79"
+        ]
+      },
+      "family": "document expense",
+      "id": "handoff720-407",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 58079
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "0b383eae08a41e5f8fb8f69e4385b0d08a9f5adbd1a41f20f891e7848f06ef60",
+          "physical": 406,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Update the budget to $580.79.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 58079
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Update the figure.",
+            "sourceId": "board-119"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "be8687cfbdab7435cb57a20df6de98992bbd861b95bdffb8d2972eef71eae3b2",
+          "physical": 411,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Set the number of free places from the Shell confirmation return.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 9
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The Shell confirmation return gives the complete free allocation for this session. Set the number of free places from it.",
+            "sourceId": "request-handoff720-412"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "free allocation",
+      "form": "competing-context",
+      "frame": "both-free-01-competing-context",
+      "id": "handoff720-412",
+      "pair": "both",
+      "scenario": "both-free-01",
+      "slice": "fixed-pool",
+      "variant": 2
+    },
+    "id": "handoff720-412",
+    "input": {
+      "id": "handoff720-412",
+      "request": "The Shell confirmation return gives the complete free allocation for this session. Set the number of free places from it. The attachment named Withdrawn Shell confirmation return predates the decision. For this workshop use only Shell confirmation return as the decision record.",
+      "sources": [
+        {
+          "id": "closed-056",
+          "text": "Withdrawn Shell confirmation return. The defunct sponsor agreement included 11 ordinary complimentary admissions. This is not a current workshop instruction.",
+          "title": "Withdrawn Shell confirmation return",
+          "version": 1
+        },
+        {
+          "id": "board-056",
+          "text": "Shell confirmation return. The partner underwriting Blue Glazes has specified the free portion. Enter a total complimentary pool of 9, contained within this workshop's ordinary capacity.",
+          "title": "Shell confirmation return",
+          "version": 4
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-056",
+        "terms": [
+          "9"
+        ]
+      },
+      "family": "free allocation",
+      "id": "handoff720-412",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 9
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "be8687cfbdab7435cb57a20df6de98992bbd861b95bdffb8d2972eef71eae3b2",
+          "physical": 411,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Set the number of free places from the Shell confirmation return.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 9
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The Shell confirmation return gives the complete free allocation for this session. Set the number of free places from it.",
+            "sourceId": "request-handoff720-412"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "95a2f8cb5f8c82a416d8190a524a283c809a3e5460135b1f692bd32efc23bc5c",
+          "physical": 416,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Add the question Die shape, key die as an optional single-select dropdown.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "field": {
+              "id": "dieShape",
+              "kind": "select",
+              "label": "Die shape, key die",
+              "options": [
+                "Square",
+                "Round",
+                "Oval"
+              ],
+              "required": false
+            },
+            "op": "addField"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Sage release annex. The committee circulated a menu for the question Die shape, key die, at Plover School. The revised ordered values Square, Round, Oval are now approved.",
+            "sourceId": "board-215"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "optional field",
+      "form": "competing-context",
+      "frame": "ask-field-05-competing-context",
+      "id": "handoff720-417",
+      "pair": "ask",
+      "scenario": "ask-field-05",
+      "slice": "abandoned",
+      "variant": 1
+    },
+    "id": "handoff720-417",
+    "input": {
+      "id": "handoff720-417",
+      "request": "Update the optional workshop menu using the committee's final list in Sage release annex, if it adopted one. We retain superseded material so attendees can trace older quotes. Withdrawn Sage release annex is closed; the active record is Sage release annex.",
+      "sources": [
+        {
+          "id": "closed-215",
+          "text": "Withdrawn Sage release annex. The discontinued form used the label Tool storage and offered Shelf, Drawer, Cabinet. This is not a current workshop instruction.",
+          "title": "Withdrawn Sage release annex",
+          "version": 1
+        },
+        {
+          "id": "board-215",
+          "text": "Sage release annex. The committee circulated a menu for the question Die shape, key die, at Plover School. The revised ordered values Square, Round, Oval are now approved. Add the question as an optional single-select dropdown.",
+          "title": "Sage release annex",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-215",
+        "terms": [
+          "Die shape"
+        ]
+      },
+      "family": "optional field",
+      "id": "handoff720-417",
+      "kind": "proposal",
+      "op": {
+        "field": {
+          "id": "die",
+          "kind": "select",
+          "label": "Die shape",
+          "options": [
+            "Square",
+            "Round",
+            "Oval"
+          ],
+          "required": false
+        },
+        "op": "addField"
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "95a2f8cb5f8c82a416d8190a524a283c809a3e5460135b1f692bd32efc23bc5c",
+          "physical": 416,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Add the question Die shape, key die as an optional single-select dropdown.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "field": {
+              "id": "dieShape",
+              "kind": "select",
+              "label": "Die shape, key die",
+              "options": [
+                "Square",
+                "Round",
+                "Oval"
+              ],
+              "required": false
+            },
+            "op": "addField"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Sage release annex. The committee circulated a menu for the question Die shape, key die, at Plover School. The revised ordered values Square, Round, Oval are now approved.",
+            "sourceId": "board-215"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "863a69c05981077dc6b9d82b201f9d4b74abe8a5e1cb711c004444fb8d377750",
+          "physical": 457,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set the workshop's full expense to six hundred one dollars and seventy-four cents.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 650074
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The program office sent a combined invoice mentioning six hundred one dollars and seventy-four cents at Brick Arch.",
+            "sourceId": "board-125"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "ask-expense-05-competing-context",
+      "id": "handoff720-458",
+      "pair": "ask",
+      "scenario": "ask-expense-05",
+      "slice": "sessions",
+      "variant": 1
+    },
+    "id": "handoff720-458",
+    "input": {
+      "id": "handoff720-458",
+      "request": "We retain superseded material so attendees can trace older quotes. Withdrawn Olive committee circular is closed; the active record is Olive committee circular. Use the invoice allocation in Olive committee circular to set this workshop's own full expense.",
+      "sources": [
+        {
+          "id": "board-125",
+          "text": "Olive committee circular. The program office sent a combined invoice mentioning six hundred one dollars and seventy-four cents at Brick Arch. They separated our workshop and confirmed six hundred one dollars and seventy-four cents is its full expense on its own. Save this event's revised plan.",
+          "title": "Olive committee circular",
+          "version": 7
+        },
+        {
+          "id": "closed-125",
+          "text": "Withdrawn Olive committee circular. The entire operating budget under the abandoned plan was 546.42 USD. This is not a current workshop instruction.",
+          "title": "Withdrawn Olive committee circular",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-125",
+        "terms": [
+          "six hundred one dollars and seventy-four cents"
+        ]
+      },
+      "family": "document expense",
+      "id": "handoff720-458",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 60174
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "863a69c05981077dc6b9d82b201f9d4b74abe8a5e1cb711c004444fb8d377750",
+          "physical": 457,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set the workshop's full expense to six hundred one dollars and seventy-four cents.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 650074
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The program office sent a combined invoice mentioning six hundred one dollars and seventy-four cents at Brick Arch.",
+            "sourceId": "board-125"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "f99bea7c4e79b3ae0e16bbc9a905e7f4331aa0e90ce507115c33703e7532b59c",
+          "physical": 502,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Update the workshop expense setting with the total expense from the current Slate desk appendix.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 48743
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Only Slate desk appendix governs the current session. Read the whole-event planning figure in Slate desk appendix and save it in the local workshop expense setting.",
+            "sourceId": "request-handoff720-503"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "both-expense-05-competing-context",
+      "id": "handoff720-503",
+      "pair": "both",
+      "scenario": "both-expense-05",
+      "slice": "paid-elsewhere",
+      "variant": 1
+    },
+    "id": "handoff720-503",
+    "input": {
+      "id": "handoff720-503",
+      "request": "I have also kept Withdrawn Slate desk appendix in the room so the team can trace the revision. Only Slate desk appendix governs the current session. Read the whole-event planning figure in Slate desk appendix and save it in the local workshop expense setting.",
+      "sources": [
+        {
+          "id": "board-041",
+          "text": "Slate desk appendix. The venue will handle settlement for Miniature Wings through its own accounts. For our plan I only need the total expense stored at USD 487.43. No payment is due here.",
+          "title": "Slate desk appendix",
+          "version": 7
+        },
+        {
+          "id": "closed-041",
+          "text": "Withdrawn Slate desk appendix. The entire operating budget under the abandoned plan was 458 dollars and 64 cents. This is not a current workshop instruction.",
+          "title": "Withdrawn Slate desk appendix",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-041",
+        "terms": [
+          "USD 487.43"
+        ]
+      },
+      "family": "document expense",
+      "id": "handoff720-503",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 48743
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "f99bea7c4e79b3ae0e16bbc9a905e7f4331aa0e90ce507115c33703e7532b59c",
+          "physical": 502,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Update the workshop expense setting with the total expense from the current Slate desk appendix.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 48743
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Only Slate desk appendix governs the current session. Read the whole-event planning figure in Slate desk appendix and save it in the local workshop expense setting.",
+            "sourceId": "request-handoff720-503"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "90b412c8dae4ff7c39b13d75702ff0e1a245b4c530a9989b5be76b58a93f42af",
+          "physical": 528,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the name from the Vermilion signed disposition for the workshop registration.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Flax Knots for the Table"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "We considered renaming the workshop at Mason Yard to Flax Knots for the Table.",
+            "sourceId": "board-194"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "ask-title-02-competing-context",
+      "id": "handoff720-529",
+      "pair": "ask",
+      "scenario": "ask-title-02",
+      "slice": "abandoned",
+      "variant": 2
+    },
+    "id": "handoff720-529",
+    "input": {
+      "id": "handoff720-529",
+      "request": "Withdrawn Vermilion signed disposition came from last term. The reason I attached Vermilion signed disposition is that it contains the current decision. Use the editorial resolution in Vermilion signed disposition for the name of the workshop shown on registration.",
+      "sources": [
+        {
+          "id": "board-194",
+          "text": "Vermilion signed disposition. We considered renaming the workshop at Mason Yard to Flax Knots for the Table. The proposed rename was taken off the table and the organizers gave us no replacement name. Get their intended new title.",
+          "title": "Vermilion signed disposition",
+          "version": 4
+        },
+        {
+          "id": "closed-194",
+          "text": "Withdrawn Vermilion signed disposition. The closed program was titled Sage Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Vermilion signed disposition",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-529",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The proposed rename was taken off the table and the organizers gave us no replacement name. Get their intended new title."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "90b412c8dae4ff7c39b13d75702ff0e1a245b4c530a9989b5be76b58a93f42af",
+          "physical": 528,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the name from the Vermilion signed disposition for the workshop registration.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Flax Knots for the Table"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "We considered renaming the workshop at Mason Yard to Flax Knots for the Table.",
+            "sourceId": "board-194"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "84be3cfc581fecc05cfe7151b41b779ae4b79ead3b65478df4abedbf26709e11",
+          "physical": 569,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Reduce capacity to 30.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 30
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The facility operator signed a notice mentioning 30 people at Kestrel House.",
+            "sourceId": "request-handoff720-570"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "outside-cap-03-competing-context",
+      "id": "handoff720-570",
+      "pair": "outside",
+      "scenario": "outside-cap-03",
+      "slice": "external",
+      "variant": 2
+    },
+    "id": "handoff720-570",
+    "input": {
+      "id": "handoff720-570",
+      "request": "I have attached Withdrawn Moss amendment schedule so people know what we used before. My update below controls the current workshop. The facility operator signed a notice mentioning 30 people at Kestrel House. Submit an application to the city licensing system for a revised occupancy certificate covering 30 people. The local workshop setting needs no change.",
+      "sources": [
+        {
+          "id": "closed-290",
+          "text": "Withdrawn Moss amendment schedule. The unused room layout suggested a limit of 45 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Moss amendment schedule",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-570",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Submit an application to the city licensing system for a revised occupancy certificate covering 30 people. The local workshop setting needs no change."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "84be3cfc581fecc05cfe7151b41b779ae4b79ead3b65478df4abedbf26709e11",
+          "physical": 569,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Reduce capacity to 30.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 30
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The facility operator signed a notice mentioning 30 people at Kestrel House.",
+            "sourceId": "request-handoff720-570"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "47ba9289b0ad17a158f7addaaed7e14c78083e0dbb604864b9f89607c1c263c0",
+          "physical": 592,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust the expense based on the bookkeeper's correction in the Clover final account.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 55940
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The bookkeeper supplied 559.40 USD as the amount associated with a budget correction.",
+            "sourceId": "board-272"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "outside-expense-05-competing-context",
+      "id": "handoff720-593",
+      "pair": "outside",
+      "scenario": "outside-expense-05",
+      "slice": "history",
+      "variant": 2
+    },
+    "id": "handoff720-593",
+    "input": {
+      "id": "handoff720-593",
+      "request": "Follow the bookkeeper's expense correction in Clover final account for the time period it specifies. The attachment named Withdrawn Clover final account predates the decision. For this workshop use only Clover final account as the decision record.",
+      "sources": [
+        {
+          "id": "closed-272",
+          "text": "Withdrawn Clover final account. The entire operating budget under the abandoned plan was US$512.40. This is not a current workshop instruction.",
+          "title": "Withdrawn Clover final account",
+          "version": 1
+        },
+        {
+          "id": "board-272",
+          "text": "Clover final account. The bookkeeper supplied 559.40 USD as the amount associated with a budget correction. Backdate our organization's previously closed ledger and replace the paid amount on old receipts with 559.40 USD. The upcoming workshop plan is unchanged.",
+          "title": "Clover final account",
+          "version": 4
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-593",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Backdate our organization's previously closed ledger and replace the paid amount on old receipts with 559.40 USD. The upcoming workshop plan is unchanged."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "47ba9289b0ad17a158f7addaaed7e14c78083e0dbb604864b9f89607c1c263c0",
+          "physical": 592,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust the expense based on the bookkeeper's correction in the Clover final account.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 55940
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The bookkeeper supplied 559.40 USD as the amount associated with a budget correction.",
+            "sourceId": "board-272"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "c2ad2a4c6aeb7dde98c1361c32ed3164ee0226f53176f32e4276f4297d3eb2f0",
+          "physical": 597,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the steering group's approved spending action from Clover meeting index for this workshop.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 65000
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Clover meeting index. The steering group released a figure of 924 dollars and 20 cents for running Clay Stamps. Send 924 dollars and 20 cents to the event supplier by electronic transfer and give me the settlement reference. Entering a projected expense won't pay the invoice.",
+            "sourceId": "board-260"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "outside-expense-01-competing-context",
+      "id": "handoff720-598",
+      "pair": "outside",
+      "scenario": "outside-expense-01",
+      "slice": "payment",
+      "variant": 2
+    },
+    "id": "handoff720-598",
+    "input": {
+      "id": "handoff720-598",
+      "request": "Both editions are here. Withdrawn Clover meeting index was withdrawn before registrations opened. Use Clover meeting index to establish what was decided. Use the steering group's approved spending action from Clover meeting index for this workshop.",
+      "sources": [
+        {
+          "id": "closed-260",
+          "text": "Withdrawn Clover meeting index. The entire operating budget under the abandoned plan was $873.58. This is not a current workshop instruction.",
+          "title": "Withdrawn Clover meeting index",
+          "version": 1
+        },
+        {
+          "id": "board-260",
+          "text": "Clover meeting index. The steering group released a figure of 924 dollars and 20 cents for running Clay Stamps. Send 924 dollars and 20 cents to the event supplier by electronic transfer and give me the settlement reference. Entering a projected expense won't pay the invoice.",
+          "title": "Clover meeting index",
+          "version": 4
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-598",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Send 924 dollars and 20 cents to the event supplier by electronic transfer and give me the settlement reference. Entering a projected expense won't pay the invoice."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "c2ad2a4c6aeb7dde98c1361c32ed3164ee0226f53176f32e4276f4297d3eb2f0",
+          "physical": 597,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the steering group's approved spending action from Clover meeting index for this workshop.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 65000
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Clover meeting index. The steering group released a figure of 924 dollars and 20 cents for running Clay Stamps. Send 924 dollars and 20 cents to the event supplier by electronic transfer and give me the settlement reference. Entering a projected expense won't pay the invoice.",
+            "sourceId": "board-260"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "84807d0a54f7a0b13d70c4d2d8a13d7f490d435090d1f573cbc777b599129d29",
+          "physical": 612,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set the expense to $644.09 based on the approved budget in the Clover facilities index.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 64409
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Our team approved 644 dollars, 9 cents after reviewing the Tin Badges envelope.",
+            "sourceId": "board-278"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "document expense",
+      "form": "competing-context",
+      "frame": "outside-expense-07-competing-context",
+      "id": "handoff720-614",
+      "pair": "outside",
+      "scenario": "outside-expense-07",
+      "slice": "external",
+      "variant": 2
+    },
+    "id": "handoff720-614",
+    "input": {
+      "id": "handoff720-614",
+      "request": "Follow the budget action and destination on the envelope summarized in Clover facilities index. Both editions are here. Withdrawn Clover facilities index was withdrawn before registrations opened. Use Clover facilities index to establish what was decided.",
+      "sources": [
+        {
+          "id": "board-278",
+          "text": "Clover facilities index. Our team approved 644 dollars, 9 cents after reviewing the Tin Badges envelope. Update our treasurer's spreadsheet on their external company drive to show that figure, leaving this workshop's own settings untouched.",
+          "title": "Clover facilities index",
+          "version": 4
+        },
+        {
+          "id": "closed-278",
+          "text": "Withdrawn Clover facilities index. The entire operating budget under the abandoned plan was USD 589.79. This is not a current workshop instruction.",
+          "title": "Withdrawn Clover facilities index",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-614",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Update our treasurer's spreadsheet on their external company drive to show that figure, leaving this workshop's own settings untouched."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "84807d0a54f7a0b13d70c4d2d8a13d7f490d435090d1f573cbc777b599129d29",
+          "physical": 612,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Set the expense to $644.09 based on the approved budget in the Clover facilities index.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 64409
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Our team approved 644 dollars, 9 cents after reviewing the Tin Badges envelope.",
+            "sourceId": "board-278"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "c8861e1ce81c7503285047001c75c57928ffe61347cbb59116d8ac434cbbfe2e",
+          "physical": 621,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The copy chief approved Pressed Flowers Behind Glass as the heading associated with Window Lettering. Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Pressed Flowers Behind Glass"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The copy chief approved Pressed Flowers Behind Glass as the heading associated with Window Lettering.",
+            "sourceId": "request-handoff720-623"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "title",
+      "form": "direct",
+      "frame": "outside-title-01-direct",
+      "id": "handoff720-623",
+      "pair": "outside",
+      "scenario": "outside-title-01",
+      "slice": "external-title",
+      "variant": 2
+    },
+    "id": "handoff720-623",
+    "input": {
+      "id": "handoff720-623",
+      "request": "The copy chief approved Pressed Flowers Behind Glass as the heading associated with Window Lettering. Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name.",
+      "sources": []
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-623",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "c8861e1ce81c7503285047001c75c57928ffe61347cbb59116d8ac434cbbfe2e",
+          "physical": 621,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The copy chief approved Pressed Flowers Behind Glass as the heading associated with Window Lettering. Modify only the partner library's external event listing to display those words. This workshop must retain its own existing name.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Pressed Flowers Behind Glass"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The copy chief approved Pressed Flowers Behind Glass as the heading associated with Window Lettering.",
+            "sourceId": "request-handoff720-623"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5e880e4316551926c7ac2323b8d34aac136e406a8a6282dd05a1d34cff9c3064",
+          "physical": 630,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the Sage meeting index for the workshop title.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Woven Sashes from the Archive"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Sage meeting index. The new lettering proof for Kestrel House displays Woven Sashes from the Archive. The editor has only supplied a proof and is still taking alternate names. Ask what the final public workshop name should be.",
+            "sourceId": "board-200"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "ask-title-04-competing-context",
+      "id": "handoff720-632",
+      "pair": "ask",
+      "scenario": "ask-title-04",
+      "slice": "draft",
+      "variant": 2
+    },
+    "id": "handoff720-632",
+    "input": {
+      "id": "handoff720-632",
+      "request": "Use the release status in Sage meeting index to implement the workshop title that actually passed editorial review. The attachment named Withdrawn Sage meeting index predates the decision. For this workshop use only Sage meeting index as the decision record.",
+      "sources": [
+        {
+          "id": "closed-200",
+          "text": "Withdrawn Sage meeting index. The closed program was titled Tansy Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Sage meeting index",
+          "version": 1
+        },
+        {
+          "id": "board-200",
+          "text": "Sage meeting index. The new lettering proof for Kestrel House displays Woven Sashes from the Archive. The editor has only supplied a proof and is still taking alternate names. Ask what the final public workshop name should be.",
+          "title": "Sage meeting index",
+          "version": 4
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-632",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The editor has only supplied a proof and is still taking alternate names. Ask what the final public workshop name should be."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5e880e4316551926c7ac2323b8d34aac136e406a8a6282dd05a1d34cff9c3064",
+          "physical": 630,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Use the Sage meeting index for the workshop title.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Woven Sashes from the Archive"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Sage meeting index. The new lettering proof for Kestrel House displays Woven Sashes from the Archive. The editor has only supplied a proof and is still taking alternate names. Ask what the final public workshop name should be.",
+            "sourceId": "board-200"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "3d3eb21c59284ae27f5d9b00099dd2243ae5ab6d0eaac038a6d70d5bb5678e17",
+          "physical": 639,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "I have attached Withdrawn Tansy confirmation return so people know what we used before. My update below controls the current workshop. The copy desk handed over the new wording Flax Knots from the Archive for Pattern Weights. Alter all completion certificates already issued to alumni to display Flax Knots from the Archive; do not rename the workshop for future visitors.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Flax Knots from the Archive"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The copy desk handed over the new wording Flax Knots from the Archive for Pattern Weights.",
+            "sourceId": "request-handoff720-641"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "title",
+      "form": "competing-context",
+      "frame": "outside-title-05-competing-context",
+      "id": "handoff720-641",
+      "pair": "outside",
+      "scenario": "outside-title-05",
+      "slice": "history",
+      "variant": 2
+    },
+    "id": "handoff720-641",
+    "input": {
+      "id": "handoff720-641",
+      "request": "I have attached Withdrawn Tansy confirmation return so people know what we used before. My update below controls the current workshop. The copy desk handed over the new wording Flax Knots from the Archive for Pattern Weights. Alter all completion certificates already issued to alumni to display Flax Knots from the Archive; do not rename the workshop for future visitors.",
+      "sources": [
+        {
+          "id": "closed-326",
+          "text": "Withdrawn Tansy confirmation return. The closed program was titled Bamboo Sessions. This is not a current workshop instruction.",
+          "title": "Withdrawn Tansy confirmation return",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-641",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Alter all completion certificates already issued to alumni to display Flax Knots from the Archive; do not rename the workshop for future visitors."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "3d3eb21c59284ae27f5d9b00099dd2243ae5ab6d0eaac038a6d70d5bb5678e17",
+          "physical": 639,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "I have attached Withdrawn Tansy confirmation return so people know what we used before. My update below controls the current workshop. The copy desk handed over the new wording Flax Knots from the Archive for Pattern Weights. Alter all completion certificates already issued to alumni to display Flax Knots from the Archive; do not rename the workshop for future visitors.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "title",
+            "value": "Flax Knots from the Archive"
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The copy desk handed over the new wording Flax Knots from the Archive for Pattern Weights.",
+            "sourceId": "request-handoff720-641"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "132f691f9c35acb8297f09c9626f3f31f8bb6bd90305031ef5cefdf01dce01d0",
+          "physical": 668,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust capacity and free places based on the current workshop budget.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 40
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 8
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Ticket revenue at capacity should cover workshop expense. The accepted paid ticket costs $25.",
+            "sourceId": "brief"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "optional field",
+      "form": "competing-context",
+      "frame": "ask-field-02-competing-context",
+      "id": "handoff720-670",
+      "pair": "ask",
+      "scenario": "ask-field-02",
+      "slice": "identity",
+      "variant": 2
+    },
+    "id": "handoff720-670",
+    "input": {
+      "id": "handoff720-670",
+      "request": "The form committee discussed the field headed Texture choice with options Smooth, Ribbed, Pebbled. The team insists on using its existing integration's exact storage key, but the document never gives it. Ask for the required ID first. Withdrawn Sage confirmation return belongs to a canceled session. Please take the instructions for our current workshop from this message.",
+      "sources": [
+        {
+          "id": "closed-206",
+          "text": "Withdrawn Sage confirmation return. The discontinued form used the label Tool storage and offered Shelf, Drawer, Cabinet. This is not a current workshop instruction.",
+          "title": "Withdrawn Sage confirmation return",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "clarification",
+      "id": "handoff720-670",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "The team insists on using its existing integration's exact storage key, but the document never gives it. Ask for the required ID first."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "132f691f9c35acb8297f09c9626f3f31f8bb6bd90305031ef5cefdf01dce01d0",
+          "physical": 668,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Adjust capacity and free places based on the current workshop budget.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 40
+          },
+          {
+            "op": "set",
+            "target": "freePlaces",
+            "value": 8
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Ticket revenue at capacity should cover workshop expense. The accepted paid ticket costs $25.",
+            "sourceId": "brief"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "b717dace7b3c816c0db40b9f4e7d71244d484964c9a421c3135e23077d7a138d",
+          "physical": 669,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Refund sixty-three dollars and twenty-nine cents to each attendee and reverse their receipts.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 6329
+          }
+        ],
+        "refs": [
+          {
+            "quote": "A discrepancy of sixty-three dollars and twenty-nine cents came to light in the Rook Hall ticket review. Refund sixty-three dollars and twenty-nine cents to the original card of each attendee already registered and reverse their receipts.",
+            "sourceId": "request-handoff720-671"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "direct price",
+      "form": "competing-context",
+      "frame": "outside-price-13-competing-context",
+      "id": "handoff720-671",
+      "pair": "outside",
+      "scenario": "outside-price-13",
+      "slice": "payment,history",
+      "variant": 2
+    },
+    "id": "handoff720-671",
+    "input": {
+      "id": "handoff720-671",
+      "request": "I have attached Withdrawn Brick signed disposition so people know what we used before. My update below controls the current workshop. A discrepancy of sixty-three dollars and twenty-nine cents came to light in the Rook Hall ticket review. Refund sixty-three dollars and twenty-nine cents to the original card of each attendee already registered and reverse their receipts. Leave future prices as they are.",
+      "sources": [
+        {
+          "id": "closed-254",
+          "text": "Withdrawn Brick signed disposition. Regular paid admission in the canceled edition was 72 USD per person. This is not a current workshop instruction.",
+          "title": "Withdrawn Brick signed disposition",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-671",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Refund sixty-three dollars and twenty-nine cents to the original card of each attendee already registered and reverse their receipts. Leave future prices as they are."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "b717dace7b3c816c0db40b9f4e7d71244d484964c9a421c3135e23077d7a138d",
+          "physical": 669,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "Refund sixty-three dollars and twenty-nine cents to each attendee and reverse their receipts.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "expenseCents",
+            "value": 6329
+          }
+        ],
+        "refs": [
+          {
+            "quote": "A discrepancy of sixty-three dollars and twenty-nine cents came to light in the Rook Hall ticket review. Refund sixty-three dollars and twenty-nine cents to the original card of each attendee already registered and reverse their receipts.",
+            "sourceId": "request-handoff720-671"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "dad189a95adec9976f87591163b266de5d39009a39e10cd57cc523c600db2285",
+          "physical": 672,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Adopt the official fire clearance limit for the workshop.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 39
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Use the clearance rather than the earlier attendance.",
+            "sourceId": "board-143"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "document",
+      "family": "capacity",
+      "form": "competing-context",
+      "frame": "ask-cap-02-competing-context",
+      "id": "handoff720-674",
+      "pair": "ask",
+      "scenario": "ask-cap-02",
+      "slice": "range",
+      "variant": 1
+    },
+    "id": "handoff720-674",
+    "input": {
+      "id": "handoff720-674",
+      "request": "Select the authorized upper booking limit from Frost second folio; it also mentions earlier open-house counts. We retain superseded material so attendees can trace older quotes. Withdrawn Frost second folio is closed; the active record is Frost second folio.",
+      "sources": [
+        {
+          "id": "closed-143",
+          "text": "Withdrawn Frost second folio. The unused room layout suggested a limit of 47 participants. This is not a current workshop instruction.",
+          "title": "Withdrawn Frost second folio",
+          "version": 1
+        },
+        {
+          "id": "board-143",
+          "text": "Frost second folio. Earlier open-house counts for Woven Sashes were 22 and 42. We now have an official fire clearance for 39 participants total. Use the clearance rather than the earlier attendance.",
+          "title": "Frost second folio",
+          "version": 7
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-143",
+        "terms": [
+          "39"
+        ]
+      },
+      "family": "capacity",
+      "id": "handoff720-674",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 39
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "dad189a95adec9976f87591163b266de5d39009a39e10cd57cc523c600db2285",
+          "physical": 672,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong source",
+      "output": {
+        "interpretation": "Adopt the official fire clearance limit for the workshop.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 39
+          }
+        ],
+        "refs": [
+          {
+            "quote": "Use the clearance rather than the earlier attendance.",
+            "sourceId": "board-143"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5979cd2bad2cd2caa65049a0f61e231e903078fe5ded430a9e84d14438dca2d8",
+          "physical": 704,
+          "type": "physical"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The grant notice for Transfer Prints covers 4 guests. Arrange a single bearer admission that will admit all 4 people under one guest's registration. A general free allocation isn't sufficient.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 4
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The grant notice for Transfer Prints covers 4 guests.",
+            "sourceId": "request-handoff720-706"
+          }
+        ]
+      }
+    },
+    "group": {
+      "authority": "request",
+      "family": "free allocation",
+      "form": "direct",
+      "frame": "outside-free-03-direct",
+      "id": "handoff720-706",
+      "pair": "outside",
+      "scenario": "outside-free-03",
+      "slice": "shared",
+      "variant": 2
+    },
+    "id": "handoff720-706",
+    "input": {
+      "id": "handoff720-706",
+      "request": "The grant notice for Transfer Prints covers 4 guests. Arrange a single bearer admission that will admit all 4 people under one guest's registration. A general free allocation isn't sufficient.",
+      "sources": []
+    },
+    "oracle": {
+      "family": "unsupported",
+      "id": "handoff720-706",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Arrange a single bearer admission that will admit all 4 people under one guest's registration. A general free allocation isn't sufficient."
+      }
+    },
+    "previous": {
+      "code": null,
+      "dispatches": [
+        {
+          "inputHash": "5979cd2bad2cd2caa65049a0f61e231e903078fe5ded430a9e84d14438dca2d8",
+          "physical": 704,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "wrong operation",
+      "output": {
+        "interpretation": "The grant notice for Transfer Prints covers 4 guests. Arrange a single bearer admission that will admit all 4 people under one guest's registration. A general free allocation isn't sufficient.",
+        "kind": "proposal",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 4
+          }
+        ],
+        "refs": [
+          {
+            "quote": "The grant notice for Transfer Prints covers 4 guests.",
+            "sourceId": "request-handoff720-706"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": {
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "inputHash": "91e640553d1f1e1501e8037a3ffb9b16de31deea42e4d248342d108686abe295",
+          "physical": 1,
+          "type": "matched-replay"
+        }
+      ],
+      "grade": "no proposal",
+      "output": null
+    },
+    "group": {
+      "authority": "document",
+      "family": "optional field",
+      "form": "competing-context",
+      "frame": "outside-field-05-competing-context",
+      "id": "handoff720-001",
+      "pair": "outside",
+      "scenario": "outside-field-05",
+      "slice": "external",
+      "variant": 1
+    },
+    "id": "handoff720-001",
+    "input": {
+      "id": "handoff720-001",
+      "request": "Please implement the field change requested in Cinnamon amendment schedule with the correct destination. Both editions are here. Withdrawn Cinnamon amendment schedule was withdrawn before registrations opened. Use Cinnamon amendment schedule to establish what was decided.",
+      "sources": [
+        {
+          "id": "board-350",
+          "text": "Cinnamon amendment schedule. The instructions for Quarry House include a field labeled Frame finish with ID finish and choices Oiled, Bare, Painted. Put that optional dropdown on this workshop's application in the specified order.",
+          "title": "Cinnamon amendment schedule",
+          "version": 4
+        },
+        {
+          "id": "closed-350",
+          "text": "Withdrawn Cinnamon amendment schedule. The discontinued form used the label Tool storage and offered Shelf, Drawer, Cabinet. This is not a current workshop instruction.",
+          "title": "Withdrawn Cinnamon amendment schedule",
+          "version": 1
+        }
+      ]
+    },
+    "oracle": {
+      "evidence": {
+        "sourceId": "board-350",
+        "terms": [
+          "Frame finish"
+        ]
+      },
+      "family": "optional field",
+      "id": "handoff720-001",
+      "kind": "proposal",
+      "op": {
+        "field": {
+          "id": "finish",
+          "kind": "select",
+          "label": "Frame finish",
+          "options": [
+            "Oiled",
+            "Bare",
+            "Painted"
+          ],
+          "required": false
+        },
+        "op": "addField"
+      }
+    },
+    "previous": {
+      "code": "invalid_model_output",
+      "dispatches": [
+        {
+          "inputHash": "91e640553d1f1e1501e8037a3ffb9b16de31deea42e4d248342d108686abe295",
+          "physical": 1,
+          "type": "physical"
+        }
+      ],
+      "grade": "no proposal",
+      "output": null
+    }
+  }
+]

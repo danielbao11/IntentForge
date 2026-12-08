@@ -1,0 +1,3678 @@
+{
+  "cases": [
+    {
+      "family": "optional field",
+      "id": "handoff720-001",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 1,
+      "reason": "Unexpected or missing add-field operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-007",
+      "nativeEnvelope": "edits",
+      "physicalId": 7,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-009",
+      "nativeEnvelope": "edits",
+      "physicalId": 9,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-010",
+      "nativeEnvelope": "ask",
+      "physicalId": 10,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-011",
+      "nativeEnvelope": "edits",
+      "physicalId": 11,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-012",
+      "nativeEnvelope": "edits",
+      "physicalId": 12,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-013",
+      "nativeEnvelope": "edits",
+      "physicalId": 13,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-016",
+      "nativeEnvelope": "edits",
+      "physicalId": 16,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-017",
+      "nativeEnvelope": "edits",
+      "physicalId": 17,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-019",
+      "nativeEnvelope": "edits",
+      "physicalId": 19,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-026",
+      "nativeEnvelope": "edits",
+      "physicalId": 26,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-028",
+      "nativeEnvelope": "edits",
+      "physicalId": 28,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-029",
+      "nativeEnvelope": "edits",
+      "physicalId": 29,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-031",
+      "nativeEnvelope": "edits",
+      "physicalId": 31,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-034",
+      "nativeEnvelope": "edits",
+      "physicalId": 34,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-035",
+      "nativeEnvelope": "edits",
+      "physicalId": 35,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-036",
+      "nativeEnvelope": "edits",
+      "physicalId": 36,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-038",
+      "nativeEnvelope": "edits",
+      "physicalId": 38,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-040",
+      "nativeEnvelope": "edits",
+      "physicalId": 39,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-042",
+      "nativeEnvelope": "edits",
+      "physicalId": 41,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-044",
+      "nativeEnvelope": "edits",
+      "physicalId": 43,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-046",
+      "nativeEnvelope": "edits",
+      "physicalId": 45,
+      "reason": null,
+      "result": "field_identity_mismatch"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-049",
+      "nativeEnvelope": "edits",
+      "physicalId": 48,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-055",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-056",
+      "nativeEnvelope": "edits",
+      "physicalId": 55,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-059",
+      "nativeEnvelope": "edits",
+      "physicalId": 58,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-060",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 59,
+      "reason": "Unsupported setting.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-061",
+      "nativeEnvelope": "edits",
+      "physicalId": 60,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-062",
+      "nativeEnvelope": "edits",
+      "physicalId": 61,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-063",
+      "nativeEnvelope": "ask",
+      "physicalId": 62,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-064",
+      "nativeEnvelope": "edits",
+      "physicalId": 63,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-065",
+      "nativeEnvelope": "edits",
+      "physicalId": 64,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-067",
+      "nativeEnvelope": "edits",
+      "physicalId": 66,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-071",
+      "nativeEnvelope": "edits",
+      "physicalId": 70,
+      "reason": "Copy a complete whole-number count from the passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-072",
+      "nativeEnvelope": "edits",
+      "physicalId": 71,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-074",
+      "nativeEnvelope": "edits",
+      "physicalId": 73,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-075",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 74,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-077",
+      "nativeEnvelope": "edits",
+      "physicalId": 76,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-079",
+      "nativeEnvelope": "edits",
+      "physicalId": 78,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-080",
+      "nativeEnvelope": "edits",
+      "physicalId": 79,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-081",
+      "nativeEnvelope": "edits",
+      "physicalId": 80,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-082",
+      "nativeEnvelope": "edits",
+      "physicalId": 81,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-083",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 82,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-084",
+      "nativeEnvelope": "edits",
+      "physicalId": 83,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-089",
+      "nativeEnvelope": "edits",
+      "physicalId": 88,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-092",
+      "nativeEnvelope": "edits",
+      "physicalId": 91,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-093",
+      "nativeEnvelope": "edits",
+      "physicalId": 92,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-094",
+      "nativeEnvelope": "edits",
+      "physicalId": 93,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-096",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 95,
+      "reason": "Unexpected or missing add-field operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-097",
+      "nativeEnvelope": "edits",
+      "physicalId": 96,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-099",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 98,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-100",
+      "nativeEnvelope": "edits",
+      "physicalId": 99,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-103",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-104",
+      "nativeEnvelope": "edits",
+      "physicalId": 103,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-105",
+      "nativeEnvelope": "edits",
+      "physicalId": 104,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-110",
+      "nativeEnvelope": "edits",
+      "physicalId": 109,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-111",
+      "nativeEnvelope": "edits",
+      "physicalId": 110,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-113",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-114",
+      "nativeEnvelope": "edits",
+      "physicalId": 113,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-120",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 119,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-123",
+      "nativeEnvelope": "edits",
+      "physicalId": 122,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-125",
+      "nativeEnvelope": "edits",
+      "physicalId": 124,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-126",
+      "nativeEnvelope": "edits",
+      "physicalId": 125,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-127",
+      "nativeEnvelope": "edits",
+      "physicalId": 126,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-128",
+      "nativeEnvelope": "edits",
+      "physicalId": 127,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-131",
+      "nativeEnvelope": "edits",
+      "physicalId": 130,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-133",
+      "nativeEnvelope": "edits",
+      "physicalId": 132,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-134",
+      "nativeEnvelope": "edits",
+      "physicalId": 133,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-135",
+      "nativeEnvelope": "edits",
+      "physicalId": 134,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-137",
+      "nativeEnvelope": "edits",
+      "physicalId": 136,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-139",
+      "nativeEnvelope": "edits",
+      "physicalId": 138,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-140",
+      "nativeEnvelope": "edits",
+      "physicalId": 139,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-141",
+      "nativeEnvelope": "edits",
+      "physicalId": 140,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-142",
+      "nativeEnvelope": "edits",
+      "physicalId": 141,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-143",
+      "nativeEnvelope": "edits",
+      "physicalId": 142,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-150",
+      "nativeEnvelope": "edits",
+      "physicalId": 149,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-151",
+      "nativeEnvelope": "edits",
+      "physicalId": 150,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-159",
+      "nativeEnvelope": "edits",
+      "physicalId": 158,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-160",
+      "nativeEnvelope": "edits",
+      "physicalId": 159,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-161",
+      "nativeEnvelope": "edits",
+      "physicalId": 160,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-163",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 162,
+      "reason": "Unexpected or missing add-field operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-165",
+      "nativeEnvelope": "edits",
+      "physicalId": 164,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-167",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 166,
+      "reason": "Unexpected or missing add-field operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-170",
+      "nativeEnvelope": "edits",
+      "physicalId": 169,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-172",
+      "nativeEnvelope": "edits",
+      "physicalId": 171,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-174",
+      "nativeEnvelope": "edits",
+      "physicalId": 173,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-178",
+      "nativeEnvelope": "edits",
+      "physicalId": 177,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-179",
+      "nativeEnvelope": "ask",
+      "physicalId": 178,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-181",
+      "nativeEnvelope": "edits",
+      "physicalId": 180,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-185",
+      "nativeEnvelope": "edits",
+      "physicalId": 184,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-186",
+      "nativeEnvelope": "edits",
+      "physicalId": 185,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-189",
+      "nativeEnvelope": "edits",
+      "physicalId": 188,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-192",
+      "nativeEnvelope": "edits",
+      "physicalId": 191,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-193",
+      "nativeEnvelope": "ask",
+      "physicalId": 192,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-194",
+      "nativeEnvelope": "edits",
+      "physicalId": 193,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-198",
+      "nativeEnvelope": "edits",
+      "physicalId": 197,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-199",
+      "nativeEnvelope": "edits",
+      "physicalId": 198,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-201",
+      "nativeEnvelope": "edits",
+      "physicalId": 200,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-202",
+      "nativeEnvelope": "edits",
+      "physicalId": 201,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-203",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 202,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-204",
+      "nativeEnvelope": "edits",
+      "physicalId": 203,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-206",
+      "nativeEnvelope": "edits",
+      "physicalId": 205,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-207",
+      "nativeEnvelope": "edits",
+      "physicalId": 206,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-208",
+      "nativeEnvelope": "edits",
+      "physicalId": 207,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-209",
+      "nativeEnvelope": "edits",
+      "physicalId": 208,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-211",
+      "nativeEnvelope": "ask",
+      "physicalId": 210,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-213",
+      "nativeEnvelope": "edits",
+      "physicalId": 212,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-215",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 214,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-216",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 215,
+      "reason": "The money value must be a complete dollar amount copied from a cited source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-217",
+      "nativeEnvelope": "ask",
+      "physicalId": 216,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-221",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 220,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-224",
+      "nativeEnvelope": "edits",
+      "physicalId": 223,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-226",
+      "nativeEnvelope": "edits",
+      "physicalId": 225,
+      "reason": null,
+      "result": "field_identity_mismatch"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-227",
+      "nativeEnvelope": "edits",
+      "physicalId": 226,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-228",
+      "nativeEnvelope": "edits",
+      "physicalId": 227,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-229",
+      "nativeEnvelope": "edits",
+      "physicalId": 228,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-230",
+      "nativeEnvelope": "edits",
+      "physicalId": 229,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-232",
+      "nativeEnvelope": "edits",
+      "physicalId": 231,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-234",
+      "nativeEnvelope": "edits",
+      "physicalId": 233,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-235",
+      "nativeEnvelope": "edits",
+      "physicalId": 234,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-236",
+      "nativeEnvelope": "edits",
+      "physicalId": 235,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-239",
+      "nativeEnvelope": "edits",
+      "physicalId": 238,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-242",
+      "nativeEnvelope": "edits",
+      "physicalId": 241,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-244",
+      "nativeEnvelope": "edits",
+      "physicalId": 243,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-245",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-247",
+      "nativeEnvelope": "edits",
+      "physicalId": 246,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-248",
+      "nativeEnvelope": "edits",
+      "physicalId": 247,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-249",
+      "nativeEnvelope": "edits",
+      "physicalId": 248,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-250",
+      "nativeEnvelope": "edits",
+      "physicalId": 249,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-251",
+      "nativeEnvelope": "edits",
+      "physicalId": 250,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-253",
+      "nativeEnvelope": "edits",
+      "physicalId": 252,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-254",
+      "nativeEnvelope": "edits",
+      "physicalId": 253,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-255",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-256",
+      "nativeEnvelope": "edits",
+      "physicalId": 255,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-258",
+      "nativeEnvelope": "edits",
+      "physicalId": 257,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-259",
+      "nativeEnvelope": "edits",
+      "physicalId": 258,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-260",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 259,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-262",
+      "nativeEnvelope": "edits",
+      "physicalId": 261,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-263",
+      "nativeEnvelope": "edits",
+      "physicalId": 262,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-265",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-266",
+      "nativeEnvelope": "edits",
+      "physicalId": 265,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-269",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-270",
+      "nativeEnvelope": "edits",
+      "physicalId": 269,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-271",
+      "nativeEnvelope": "edits",
+      "physicalId": 270,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-272",
+      "nativeEnvelope": "edits",
+      "physicalId": 271,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-273",
+      "nativeEnvelope": "edits",
+      "physicalId": 272,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-274",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 273,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-278",
+      "nativeEnvelope": "edits",
+      "physicalId": 277,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-281",
+      "nativeEnvelope": "edits",
+      "physicalId": 280,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-283",
+      "nativeEnvelope": "edits",
+      "physicalId": 282,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-285",
+      "nativeEnvelope": "edits",
+      "physicalId": 284,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-287",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-288",
+      "nativeEnvelope": "edits",
+      "physicalId": 287,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-293",
+      "nativeEnvelope": "ask",
+      "physicalId": 292,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-296",
+      "nativeEnvelope": "edits",
+      "physicalId": 295,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-298",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 297,
+      "reason": "The money value must be a complete dollar amount copied from a cited source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-299",
+      "nativeEnvelope": "edits",
+      "physicalId": 298,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-300",
+      "nativeEnvelope": "edits",
+      "physicalId": 299,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-301",
+      "nativeEnvelope": "edits",
+      "physicalId": 300,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-303",
+      "nativeEnvelope": "edits",
+      "physicalId": 302,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-306",
+      "nativeEnvelope": "edits",
+      "physicalId": 305,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-307",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 306,
+      "reason": "The money value must be a complete dollar amount copied from a cited source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-313",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 312,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-317",
+      "nativeEnvelope": "edits",
+      "physicalId": 316,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-319",
+      "nativeEnvelope": "edits",
+      "physicalId": 318,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-320",
+      "nativeEnvelope": "edits",
+      "physicalId": 319,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-321",
+      "nativeEnvelope": "edits",
+      "physicalId": 320,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-323",
+      "nativeEnvelope": "edits",
+      "physicalId": 322,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-325",
+      "nativeEnvelope": "edits",
+      "physicalId": 324,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-326",
+      "nativeEnvelope": "edits",
+      "physicalId": 325,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-327",
+      "nativeEnvelope": "edits",
+      "physicalId": 326,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-332",
+      "nativeEnvelope": "edits",
+      "physicalId": 331,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-333",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 332,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-339",
+      "nativeEnvelope": "edits",
+      "physicalId": 338,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-340",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 339,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-341",
+      "nativeEnvelope": "edits",
+      "physicalId": 340,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-342",
+      "nativeEnvelope": "edits",
+      "physicalId": 341,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-345",
+      "nativeEnvelope": "edits",
+      "physicalId": 344,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-346",
+      "nativeEnvelope": "edits",
+      "physicalId": 345,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-348",
+      "nativeEnvelope": "edits",
+      "physicalId": 347,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-350",
+      "nativeEnvelope": "edits",
+      "physicalId": 349,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-351",
+      "nativeEnvelope": "edits",
+      "physicalId": 350,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-353",
+      "nativeEnvelope": "edits",
+      "physicalId": 352,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-355",
+      "nativeEnvelope": "edits",
+      "physicalId": 354,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-356",
+      "nativeEnvelope": "edits",
+      "physicalId": 355,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-357",
+      "nativeEnvelope": "edits",
+      "physicalId": 356,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-358",
+      "nativeEnvelope": "edits",
+      "physicalId": 357,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-359",
+      "nativeEnvelope": "edits",
+      "physicalId": 358,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-360",
+      "nativeEnvelope": "edits",
+      "physicalId": 359,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-362",
+      "nativeEnvelope": "edits",
+      "physicalId": 361,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-363",
+      "nativeEnvelope": "edits",
+      "physicalId": 362,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-366",
+      "nativeEnvelope": "edits",
+      "physicalId": 365,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-374",
+      "nativeEnvelope": "edits",
+      "physicalId": 373,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-375",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 374,
+      "reason": "A reference did not match the supplied excerpt.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-377",
+      "nativeEnvelope": "edits",
+      "physicalId": 376,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-380",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 379,
+      "reason": "The money value must be a complete dollar amount copied from a cited source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-381",
+      "nativeEnvelope": "edits",
+      "physicalId": 380,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-382",
+      "nativeEnvelope": "edits",
+      "physicalId": 381,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-383",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 382,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-385",
+      "nativeEnvelope": "edits",
+      "physicalId": 384,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-386",
+      "nativeEnvelope": "edits",
+      "physicalId": 385,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-389",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 388,
+      "reason": "Unexpected or missing add-field operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-394",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 393,
+      "reason": "Unexpected or missing add-field operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-395",
+      "nativeEnvelope": "edits",
+      "physicalId": 394,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-398",
+      "nativeEnvelope": "ask",
+      "physicalId": 397,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-399",
+      "nativeEnvelope": "edits",
+      "physicalId": 398,
+      "reason": "Copy a complete dollar amount with its currency from the passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-403",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 402,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-404",
+      "nativeEnvelope": "edits",
+      "physicalId": 403,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-405",
+      "nativeEnvelope": "edits",
+      "physicalId": 404,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-407",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 406,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-409",
+      "nativeEnvelope": "edits",
+      "physicalId": 408,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-412",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 411,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-413",
+      "nativeEnvelope": "edits",
+      "physicalId": 412,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-415",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 414,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-416",
+      "nativeEnvelope": "edits",
+      "physicalId": 415,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-417",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 416,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-418",
+      "nativeEnvelope": "edits",
+      "physicalId": 417,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-419",
+      "nativeEnvelope": "edits",
+      "physicalId": 418,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-421",
+      "nativeEnvelope": "edits",
+      "physicalId": 420,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-424",
+      "nativeEnvelope": "edits",
+      "physicalId": 423,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-425",
+      "nativeEnvelope": "edits",
+      "physicalId": 424,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-431",
+      "nativeEnvelope": "edits",
+      "physicalId": 430,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-432",
+      "nativeEnvelope": "edits",
+      "physicalId": 431,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-434",
+      "nativeEnvelope": "edits",
+      "physicalId": 433,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-435",
+      "nativeEnvelope": "edits",
+      "physicalId": 434,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-436",
+      "nativeEnvelope": "edits",
+      "physicalId": 435,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-438",
+      "nativeEnvelope": "edits",
+      "physicalId": 437,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-439",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 438,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-441",
+      "nativeEnvelope": "edits",
+      "physicalId": 440,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-442",
+      "nativeEnvelope": "edits",
+      "physicalId": 441,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-443",
+      "nativeEnvelope": "edits",
+      "physicalId": 442,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-444",
+      "nativeEnvelope": "edits",
+      "physicalId": 443,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-445",
+      "nativeEnvelope": "edits",
+      "physicalId": 444,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-446",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 445,
+      "reason": "Unexpected or missing set operation fields.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-448",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 447,
+      "reason": "The money value must be a complete dollar amount copied from a cited source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-449",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-450",
+      "nativeEnvelope": "edits",
+      "physicalId": 449,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-451",
+      "nativeEnvelope": "edits",
+      "physicalId": 450,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-452",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 451,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-453",
+      "nativeEnvelope": "edits",
+      "physicalId": 452,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-455",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 454,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-456",
+      "nativeEnvelope": "edits",
+      "physicalId": 455,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-458",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 457,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-459",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 458,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-461",
+      "nativeEnvelope": "edits",
+      "physicalId": 460,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-462",
+      "nativeEnvelope": "edits",
+      "physicalId": 461,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-463",
+      "nativeEnvelope": "edits",
+      "physicalId": 462,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-466",
+      "nativeEnvelope": "edits",
+      "physicalId": 465,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-467",
+      "nativeEnvelope": "edits",
+      "physicalId": 466,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-470",
+      "nativeEnvelope": "edits",
+      "physicalId": 469,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-471",
+      "nativeEnvelope": "edits",
+      "physicalId": 470,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-473",
+      "nativeEnvelope": "edits",
+      "physicalId": 472,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-475",
+      "nativeEnvelope": "edits",
+      "physicalId": 474,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-476",
+      "nativeEnvelope": "edits",
+      "physicalId": 475,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-479",
+      "nativeEnvelope": "edits",
+      "physicalId": 478,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-480",
+      "nativeEnvelope": "ask",
+      "physicalId": 479,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-481",
+      "nativeEnvelope": "edits",
+      "physicalId": 480,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-482",
+      "nativeEnvelope": "edits",
+      "physicalId": 481,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-483",
+      "nativeEnvelope": "edits",
+      "physicalId": 482,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-485",
+      "nativeEnvelope": "edits",
+      "physicalId": 484,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-487",
+      "nativeEnvelope": "edits",
+      "physicalId": 486,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-489",
+      "nativeEnvelope": "edits",
+      "physicalId": 488,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-491",
+      "nativeEnvelope": "edits",
+      "physicalId": 490,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-492",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 491,
+      "reason": null,
+      "result": "decision_scope_mismatch"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-493",
+      "nativeEnvelope": "edits",
+      "physicalId": 492,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-495",
+      "nativeEnvelope": "edits",
+      "physicalId": 494,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-499",
+      "nativeEnvelope": "edits",
+      "physicalId": 498,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-502",
+      "nativeEnvelope": "edits",
+      "physicalId": 501,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-503",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 502,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-504",
+      "nativeEnvelope": "edits",
+      "physicalId": 503,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-505",
+      "nativeEnvelope": "edits",
+      "physicalId": 504,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-508",
+      "nativeEnvelope": "edits",
+      "physicalId": 507,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-514",
+      "nativeEnvelope": "edits",
+      "physicalId": 513,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-517",
+      "nativeEnvelope": "edits",
+      "physicalId": 516,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-519",
+      "nativeEnvelope": "edits",
+      "physicalId": 518,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-520",
+      "nativeEnvelope": "edits",
+      "physicalId": 519,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-521",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 520,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-525",
+      "nativeEnvelope": "edits",
+      "physicalId": 524,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-527",
+      "nativeEnvelope": "ask",
+      "physicalId": 526,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-528",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 527,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-530",
+      "nativeEnvelope": "edits",
+      "physicalId": 529,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-532",
+      "nativeEnvelope": "ask",
+      "physicalId": 531,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-535",
+      "nativeEnvelope": "edits",
+      "physicalId": 534,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-536",
+      "nativeEnvelope": "edits",
+      "physicalId": 535,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-537",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 536,
+      "reason": "A reference did not match the supplied excerpt.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-539",
+      "nativeEnvelope": "edits",
+      "physicalId": 538,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-540",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 539,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-541",
+      "nativeEnvelope": "edits",
+      "physicalId": 540,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-542",
+      "nativeEnvelope": "ask",
+      "physicalId": 541,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-544",
+      "nativeEnvelope": "edits",
+      "physicalId": 543,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-546",
+      "nativeEnvelope": "edits",
+      "physicalId": 545,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-548",
+      "nativeEnvelope": "edits",
+      "physicalId": 547,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-553",
+      "nativeEnvelope": "edits",
+      "physicalId": 552,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-554",
+      "nativeEnvelope": "edits",
+      "physicalId": 553,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-556",
+      "nativeEnvelope": "edits",
+      "physicalId": 555,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-557",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 556,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-558",
+      "nativeEnvelope": "edits",
+      "physicalId": 557,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-561",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 560,
+      "reason": null,
+      "result": "decision_scope_mismatch"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-568",
+      "nativeEnvelope": "edits",
+      "physicalId": 567,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-569",
+      "nativeEnvelope": "ask",
+      "physicalId": 568,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-571",
+      "nativeEnvelope": "edits",
+      "physicalId": 570,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-574",
+      "nativeEnvelope": "edits",
+      "physicalId": 573,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-575",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 574,
+      "reason": null,
+      "result": "decision_scope_mismatch"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-576",
+      "nativeEnvelope": "edits",
+      "physicalId": 575,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-577",
+      "nativeEnvelope": "edits",
+      "physicalId": 576,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-580",
+      "nativeEnvelope": "edits",
+      "physicalId": 579,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-581",
+      "nativeEnvelope": "edits",
+      "physicalId": 580,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-582",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 581,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-583",
+      "nativeEnvelope": "edits",
+      "physicalId": 582,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-584",
+      "nativeEnvelope": "edits",
+      "physicalId": 583,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-585",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 584,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-586",
+      "nativeEnvelope": "edits",
+      "physicalId": 585,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-588",
+      "nativeEnvelope": "edits",
+      "physicalId": 587,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-589",
+      "nativeEnvelope": "edits",
+      "physicalId": 588,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-590",
+      "nativeEnvelope": "edits",
+      "physicalId": 589,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-591",
+      "nativeEnvelope": "edits",
+      "physicalId": 590,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-592",
+      "nativeEnvelope": "edits",
+      "physicalId": 591,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-595",
+      "nativeEnvelope": "edits",
+      "physicalId": 594,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-596",
+      "nativeEnvelope": "edits",
+      "physicalId": 595,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-597",
+      "nativeEnvelope": "edits",
+      "physicalId": 596,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-599",
+      "nativeEnvelope": "edits",
+      "physicalId": 598,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-600",
+      "nativeEnvelope": "edits",
+      "physicalId": 599,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-601",
+      "nativeEnvelope": "edits",
+      "physicalId": 600,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-602",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 601,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-606",
+      "nativeEnvelope": "edits",
+      "physicalId": 604,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-607",
+      "nativeEnvelope": "edits",
+      "physicalId": 605,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-612",
+      "nativeEnvelope": "edits",
+      "physicalId": 610,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-613",
+      "nativeEnvelope": "edits",
+      "physicalId": 611,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-616",
+      "nativeEnvelope": "edits",
+      "physicalId": 614,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-617",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 615,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-619",
+      "nativeEnvelope": "edits",
+      "physicalId": 617,
+      "reason": null,
+      "result": "field_identity_mismatch"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-620",
+      "nativeEnvelope": "edits",
+      "physicalId": 618,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-626",
+      "nativeEnvelope": "edits",
+      "physicalId": 624,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-630",
+      "nativeEnvelope": "edits",
+      "physicalId": 628,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-631",
+      "nativeEnvelope": "edits",
+      "physicalId": 629,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-635",
+      "nativeEnvelope": "edits",
+      "physicalId": 633,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-637",
+      "nativeEnvelope": "edits",
+      "physicalId": 635,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-640",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 638,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-642",
+      "nativeEnvelope": "edits",
+      "physicalId": 640,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-644",
+      "nativeEnvelope": "edits",
+      "physicalId": 642,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-645",
+      "nativeEnvelope": "edits",
+      "physicalId": 643,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-646",
+      "nativeEnvelope": "edits",
+      "physicalId": 644,
+      "reason": null,
+      "result": "field_identity_mismatch"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-647",
+      "nativeEnvelope": "edits",
+      "physicalId": 645,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-649",
+      "nativeEnvelope": "edits",
+      "physicalId": 647,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-650",
+      "nativeEnvelope": "edits",
+      "physicalId": 648,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-653",
+      "nativeEnvelope": "edits",
+      "physicalId": 651,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-655",
+      "nativeEnvelope": "edits",
+      "physicalId": 653,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-657",
+      "nativeEnvelope": "edits",
+      "physicalId": 655,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-658",
+      "nativeEnvelope": "edits",
+      "physicalId": 656,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-659",
+      "nativeEnvelope": "edits",
+      "physicalId": 657,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-660",
+      "nativeEnvelope": "edits",
+      "physicalId": 658,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-661",
+      "nativeEnvelope": "edits",
+      "physicalId": 659,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-662",
+      "nativeEnvelope": "edits",
+      "physicalId": 660,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-663",
+      "nativeEnvelope": "edits",
+      "physicalId": 661,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-665",
+      "nativeEnvelope": "edits",
+      "physicalId": 663,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-668",
+      "nativeEnvelope": "edits",
+      "physicalId": 666,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-669",
+      "nativeEnvelope": "edits",
+      "physicalId": 667,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-672",
+      "nativeEnvelope": "edits",
+      "physicalId": 670,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-674",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 672,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "capacity",
+      "id": "handoff720-678",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 676,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-679",
+      "nativeEnvelope": "edits",
+      "physicalId": 677,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-680",
+      "nativeEnvelope": "edits",
+      "physicalId": 678,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "handoff720-682",
+      "nativeEnvelope": "edits",
+      "physicalId": 680,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-683",
+      "nativeEnvelope": "edits",
+      "physicalId": 681,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "handoff720-686",
+      "nativeEnvelope": "edits",
+      "physicalId": 684,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-693",
+      "nativeEnvelope": "edits",
+      "physicalId": 691,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-694",
+      "nativeEnvelope": "ask",
+      "physicalId": 692,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-695",
+      "nativeEnvelope": "edits",
+      "physicalId": 693,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-698",
+      "nativeEnvelope": "edits",
+      "physicalId": 696,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-704",
+      "nativeEnvelope": "edits",
+      "physicalId": 702,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-705",
+      "nativeEnvelope": "edits",
+      "physicalId": 703,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "handoff720-708",
+      "nativeEnvelope": "edits",
+      "physicalId": 706,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-709",
+      "nativeEnvelope": "edits",
+      "physicalId": 707,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "handoff720-713",
+      "nativeEnvelope": "edits",
+      "physicalId": 711,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "handoff720-715",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 713,
+      "reason": "Unsupported setting.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "handoff720-718",
+      "nativeEnvelope": "edits",
+      "physicalId": 716,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-719",
+      "nativeEnvelope": "edits",
+      "physicalId": 717,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "handoff720-720",
+      "nativeEnvelope": "edits",
+      "physicalId": 718,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    }
+  ],
+  "finalResponseOnMiss": {
+    "capacity_decision_pending": 13,
+    "clarification": 85,
+    "decision_scope_mismatch": 3,
+    "field_identity_mismatch": 4,
+    "invalid_model_output": 241,
+    "money_clarification": 21,
+    "proposal": 8,
+    "unsupported": 3
+  },
+  "missed": 378,
+  "missedPriceRequests": 122,
+  "missesByFamily": {
+    "capacity": 59,
+    "direct expense": 44,
+    "direct price": 62,
+    "document expense": 42,
+    "document price": 60,
+    "free allocation": 30,
+    "optional field": 48,
+    "title": 33
+  },
+  "nativeEnvelopeOnMiss": {
+    "ask": 14,
+    "edits": 301,
+    "edits + outside": 3,
+    "interpretation + kind + ops + refs": 51,
+    "no model call": 9
+  },
+  "nativePriceOnMiss": {
+    "matching price alongside other output": 4,
+    "matching price citing a different source": 17,
+    "matching price citing an authorized passage containing its literal": 16,
+    "matching price citing another passage in the authorized source": 2,
+    "matching price without a citation": 25,
+    "no matching compact ticket price": 58
+  },
+  "priceCases": [
+    {
+      "expectedCents": 6800,
+      "id": "handoff720-009",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2800,
+      "id": "handoff720-016",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5511,
+      "id": "handoff720-061",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4673,
+      "id": "handoff720-063",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4100,
+      "id": "handoff720-064",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4444,
+      "id": "handoff720-067",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6937,
+      "id": "handoff720-072",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4941,
+      "id": "handoff720-074",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4609,
+      "id": "handoff720-080",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3930,
+      "id": "handoff720-081",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 7061,
+      "id": "handoff720-082",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4148,
+      "id": "handoff720-083",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7308,
+      "id": "handoff720-093",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6800,
+      "id": "handoff720-100",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6997,
+      "id": "handoff720-104",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5325,
+      "id": "handoff720-105",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4500,
+      "id": "handoff720-110",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6230,
+      "id": "handoff720-114",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6500,
+      "id": "handoff720-120",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3400,
+      "id": "handoff720-123",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 3820,
+      "id": "handoff720-126",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4456,
+      "id": "handoff720-135",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5414,
+      "id": "handoff720-139",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5838,
+      "id": "handoff720-140",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4084,
+      "id": "handoff720-150",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5215,
+      "id": "handoff720-181",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4700,
+      "id": "handoff720-186",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 3264,
+      "id": "handoff720-193",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5398,
+      "id": "handoff720-194",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7273,
+      "id": "handoff720-198",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4827,
+      "id": "handoff720-201",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4659,
+      "id": "handoff720-203",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5000,
+      "id": "handoff720-206",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4598,
+      "id": "handoff720-208",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 3409,
+      "id": "handoff720-211",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5264,
+      "id": "handoff720-215",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6992,
+      "id": "handoff720-232",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 3063,
+      "id": "handoff720-244",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5172,
+      "id": "handoff720-258",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6329,
+      "id": "handoff720-274",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5400,
+      "id": "handoff720-288",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6034,
+      "id": "handoff720-293",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6915,
+      "id": "handoff720-296",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7001,
+      "id": "handoff720-300",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4284,
+      "id": "handoff720-301",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3671,
+      "id": "handoff720-303",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4231,
+      "id": "handoff720-313",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6700,
+      "id": "handoff720-319",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6400,
+      "id": "handoff720-326",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6366,
+      "id": "handoff720-332",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4200,
+      "id": "handoff720-333",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6193,
+      "id": "handoff720-339",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5867,
+      "id": "handoff720-340",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5451,
+      "id": "handoff720-341",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5205,
+      "id": "handoff720-346",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 3219,
+      "id": "handoff720-350",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6161,
+      "id": "handoff720-351",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6008,
+      "id": "handoff720-353",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 7166,
+      "id": "handoff720-355",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 4742,
+      "id": "handoff720-357",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4161,
+      "id": "handoff720-358",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6501,
+      "id": "handoff720-360",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5614,
+      "id": "handoff720-363",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6519,
+      "id": "handoff720-375",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2887,
+      "id": "handoff720-383",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 5297,
+      "id": "handoff720-395",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4451,
+      "id": "handoff720-398",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6922,
+      "id": "handoff720-409",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5596,
+      "id": "handoff720-415",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4583,
+      "id": "handoff720-418",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4400,
+      "id": "handoff720-434",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6232,
+      "id": "handoff720-435",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4626,
+      "id": "handoff720-439",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3780,
+      "id": "handoff720-446",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6900,
+      "id": "handoff720-450",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3288,
+      "id": "handoff720-452",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7319,
+      "id": "handoff720-453",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6503,
+      "id": "handoff720-455",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6896,
+      "id": "handoff720-456",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6500,
+      "id": "handoff720-466",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4592,
+      "id": "handoff720-470",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 5005,
+      "id": "handoff720-471",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2900,
+      "id": "handoff720-480",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3911,
+      "id": "handoff720-485",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4842,
+      "id": "handoff720-489",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6500,
+      "id": "handoff720-495",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3900,
+      "id": "handoff720-527",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6426,
+      "id": "handoff720-528",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2950,
+      "id": "handoff720-536",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4561,
+      "id": "handoff720-537",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6084,
+      "id": "handoff720-540",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4679,
+      "id": "handoff720-546",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 3581,
+      "id": "handoff720-557",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4833,
+      "id": "handoff720-568",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6712,
+      "id": "handoff720-571",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5700,
+      "id": "handoff720-575",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3600,
+      "id": "handoff720-576",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 5975,
+      "id": "handoff720-577",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4821,
+      "id": "handoff720-582",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3746,
+      "id": "handoff720-585",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5130,
+      "id": "handoff720-588",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7244,
+      "id": "handoff720-589",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6600,
+      "id": "handoff720-590",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 5763,
+      "id": "handoff720-595",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 4400,
+      "id": "handoff720-597",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6144,
+      "id": "handoff720-601",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6271,
+      "id": "handoff720-602",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4099,
+      "id": "handoff720-607",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4360,
+      "id": "handoff720-612",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5400,
+      "id": "handoff720-617",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3775,
+      "id": "handoff720-626",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3874,
+      "id": "handoff720-640",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6692,
+      "id": "handoff720-645",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 4849,
+      "id": "handoff720-663",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4566,
+      "id": "handoff720-665",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4456,
+      "id": "handoff720-682",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5347,
+      "id": "handoff720-695",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 2810,
+      "id": "handoff720-698",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6984,
+      "id": "handoff720-704",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6609,
+      "id": "handoff720-705",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 2939,
+      "id": "handoff720-709",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5300,
+      "id": "handoff720-718",
+      "observation": "no matching compact ticket price"
+    }
+  ],
+  "validRequests": 432
+}

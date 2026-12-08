@@ -1,5 +1,11 @@
 # Implementation status
 
+## The 720-request transfer study
+
+On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [Fresh comparison](eval/interpreter-transfer-720/RESULTS.md) · [Why valid requests were missed](eval/interpreter-transfer-720/DIAGNOSIS.md)
+
+The research editor also lets a contributor recover a failed request by choosing the field, value and passage. Given the intended choices, it saved the pending edit and exact citation on all 314 previously missed requests. Both editors stored the supplied typed operation on 314/314. This measures storage and provenance after a person supplies the answer. [Human-edit measurements](eval/structured-recovery-314) · [Desktop and phone workflow](docs/visual-qa/structured-recovery)
+
 ## Research correction 21.3
 
 On all 600 disclosed requests, 21.3 retained every exact 21.2 result, recovered seven valid edits and eliminated all 13 wrong proposals. The corrected interpreter completed 46/360 supported edits on this replay. The deployed interpreter is 18.1. [Reproduction and limitations](eval/interpreter-remediation-21-3)

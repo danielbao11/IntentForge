@@ -134,5 +134,26 @@ jobs:
           git fetch --no-tags --depth=1 origin d58dc0b5ad09831a5e36a453306911dd85b9098a
           git fetch --no-tags --depth=1 origin a1fd20d777222984335cd10ec86714264b7e6e9e
           node eval/structured-recovery-314/audit.mjs --repo . --verify
+      - name: Verify the archived calendar correction and the prospective transfer study
+        run: |
+          git fetch --no-tags --depth=1 origin 7070d923f7283efddef9756eb6c08bdb3b4cf4d3
+          python3 -B eval/interpreter-remediation-22-1/verify-frozen.py
+          study=eval/interpreter-transfer-720
+          git fetch --no-tags --depth=1 origin 3ba9d51210afcb256de0f2bf7ad8f8609a22846f
+          git fetch --no-tags --depth=1 origin 069dfbdafe2fca32e003561b28dee7698fb3b738
+          python3 -B "$study/verify-lock.py"
+          python3 -B "$study/freeze.py" . --verify
+          python3 -B "$study/test_grade.py"
+          node "$study/replay.mjs"
+          python3 -B "$study/grade.py" --verify
+          python3 -B "$study/independent.py" "$study" "$study/outcomes.ndjson" --output "$RUNNER_TEMP/independent-720.json" > /dev/null
+          diff -u "$study/independent-720.json" "$RUNNER_TEMP/independent-720.json"
+          python3 -B "$study/report.py" --verify
+          python3 -B "$study/price-diagnosis.py" --verify
+          python3 -B "$study/inspect-misses.py" --verify
+          python3 -B "$study/source-diagnosis.py" --verify
+          python3 -B "$study/timing-overlap.py" --verify
+          node eval/structured-recovery-378/audit.mjs --verify
+          node eval/structured-recovery-378/price-coverage.mjs --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

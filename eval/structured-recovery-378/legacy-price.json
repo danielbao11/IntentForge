@@ -1,0 +1,3818 @@
+{
+  "sourceCommit": "d58dc0b5ad09831a5e36a453306911dd85b9098a",
+  "corpusCommit": "7070d923f7283efddef9756eb6c08bdb3b4cf4d3",
+  "scoreSha256": "0106964601d79d01fc5caec11ef09f8ba7241ac39d4ddf97fd5be4edb8a3ed67",
+  "runtimeTreeHash": "a673180f72dd90924e43b895b0a4d3f65cbdecb5375f404c2123751e6ac07143",
+  "runtimeFiles": {
+    "packages/semantic-engine/engine.test.mjs": "f1a671de82267d3f99023389c66dd05be69ca3879f2a5ef2c2f29cd4e36d7194",
+    "packages/semantic-engine/expression.ts": "2cf1ba8fd619fc5f1d89b63d8ac78d57dccf5ddab942da335eb691866bc13876",
+    "packages/semantic-engine/human-price.ts": "e00312db06541c7a1e5730190be3a94edc800550c3251c30010e31607d3f58b0",
+    "packages/semantic-engine/index.ts": "f481f9b1f8cf59d6ce1a224055f428c0547259adbbc8fd017a4cab4d424d757c",
+    "packages/semantic-engine/package.json": "be720490e214b113e56241ffb37198c56f34a0077712f6b98d9ef9aa9ac30d20",
+    "packages/semantic-engine/quoted-usd.ts": "a8f97798866e6bc0eb73928a208bafa6d41a778bd593570443a81a86a3a8f5a7",
+    "packages/semantic-engine/rule-source.ts": "9aff2c09a003b88d5a1c5ddb835d6b3601cc56537c51644c5bac57697a6af02d",
+    "packages/semantic-engine/ticket-unit.ts": "bdc1e9b5a1fdb0137e8b7b33723191ae172730435325b43020403f97fc51b799",
+    "packages/semantic-engine/types.ts": "c7fd473e807124723e713ac4d4db945991ed694a0202b0028f2979b3aa59b09f",
+    "packages/semantic-engine/validation.ts": "1efe861d24b9490eb4545a02a6c13ac22fc977eb2567cba38ad0f58d17a1dbc6",
+    "server/ai.ts": "0ccaa4052156b534d07a49cb63313988795737ffaf5e3eca4982589c827584d6",
+    "server/api.md": "3a0d1e6607c757481a12c0f7ba6dd7be3ec37bfb373f044a82ada91008381cfd",
+    "server/capacity-decision.ts": "4b316adf02530a7effba543983f65bff1c6fc8b82df4e26cbef1bb983b47994e",
+    "server/change-destination.ts": "b710ef3b51261d50c9bbbd24d3dab93526a9750584eb9190f4833e7fba40a5f8",
+    "server/cited-cent-edit.ts": "e9d3e7cf46fb56b48e14a968754dbe5637246aaad964861876c7e0e0980d8f22",
+    "server/commands.ts": "761b1eb86fb39a4ce83d81d626a50dc69b65d3094c2dca055c4cd3a3b1fd58cf",
+    "server/decision-applicability.ts": "905306c482d187f11b05d4274482313fffc89c773f69d1508214a8203ec32396",
+    "server/explicit-directive.ts": "68bbb9f2faa0008594db53c0d88ed78ed1836097243df1b7293574f4af4a7415",
+    "server/field-assignment.ts": "4f05756e6ee8a7a1dae16d0ac0c24d9373fb5d70359da81b26fdafcc5b352a48",
+    "server/final-workshop-value.ts": "64b558e2284606f5c6131fae7762ad201539476b81491507ac0ab6e777a1908f",
+    "server/grounded-choices.ts": "7ac3d2630148a9b63cbfaa0889ae6dd40f2f41379c4dbb5bea94cdab8ac7674a",
+    "server/grounded-price-selection.ts": "33c6d52b1eac6f3c9bbb74c8751bf31718f505d9d146cd0606a4deb763772b13",
+    "server/http.ts": "bcefb797f3a89da0b7b10e935d292d425e5f45374a8681fc61869bfdd2a75e0b",
+    "server/issued-capacity.ts": "8275066ac9b0132e14d382565addc24596854b3061d886861a76123fad0a23ef",
+    "server/local-store.ts": "3ec3aeda1cb5dae8799a622a37ee16083f6a47c21a5290c42360e4142abb0d9c",
+    "server/local.ts": "dbffbbf211c2b126e97eb21fc45715a235e28f68a6e398c03d4d5782acf9d3be",
+    "server/model.ts": "17bb30083533263b34b562858ceffb39d704cc2263be96b016a765c91cbbf22e",
+    "server/money-request.ts": "048caea03a5fc4a90840ed5cb7661200a0405258ab8c9399a84a8d86ae129e00",
+    "server/named-ticket-rate.ts": "c0b8b3b8af984b3df45b9f736917ad23b5f8f4e672abb99b8cbbbcac0a4cf401",
+    "server/passage-interpretation.ts": "fd4111cf8179c3adae612426c0f9f7df9cd47a11126a308cb942311162e3ee9f",
+    "server/price-assignment.ts": "322de4904f7ded51d50d75defcee41fc931a62eb53b5ab4252011121d27ac8f0",
+    "server/price-boundary.ts": "06498d61cf6ef8c4b4c124d0ed6ba4931e4e98565884de48b38b2959b079020d",
+    "server/price-grounding.ts": "8867f34183e78a893867d2ad8c71b92b8570cee1f37a5467c31b80036a275b33",
+    "server/price-intent.ts": "2c05b3ed376a0f32f06f500edf22f2fd636d8b1dadced06296ebdbb628d4c2d6",
+    "server/price-language.ts": "8fd4635d40864891544f3aec83b27dae761973c3cc73118c8eb39571177c97d8",
+    "server/price-scope-review.ts": "78f82aaaff673909f13b91d33b987dce9debdf487b2bdae6c49fed2d78c435cd",
+    "server/proposal-destination.ts": "e100be6ab4b3d943a4f6527bdf452b95a02649cbe5ca01a735cc96428635d881",
+    "server/rate-directive.ts": "983751d37f646ba83da94037b8089aed2979cf6d538831f7859a0f4dc59bf8d7",
+    "server/registration-request.ts": "e84dd361754c400f7b4f2c428ee73e0a1206d0e9411ad7da4095b532c2a41228",
+    "server/requested-identity.ts": "a4e418a668488b479499ab29feeb588e6c362d05392236f39c3ad5a95c625f45",
+    "server/review.ts": "9c349613e5f7711a74db648cc88846cd043448edf5545f67faf4238190d6a35a",
+    "server/standing-ticket-rate.ts": "c0869fa6772d88899a4e2747e8f04ce498401e9f4557f45b85b32eb33ae2a4e4",
+    "server/store.ts": "83d677eab35839127d542d58e371e56e2911349c19aa675daa941801650b572c",
+    "server/target-scope.ts": "4f839763db0650e6b3c6cbf66fd1f42e44e3ab266d44d73123492d5fe50c5f80",
+    "server/ticket-price.ts": "ae8913307d195c23065f948ada10792872bcd25af4e301295334844ca98634ef",
+    "server/workshop-fields.ts": "649d63ccaaa9597818850263881b74057a71c06cda0c94e181bcbb5aa3f9ac0b"
+  },
+  "summary": {
+    "cases": 122,
+    "typed": 103,
+    "cited": 94,
+    "source": {
+      "document": {
+        "cases": 60,
+        "typed": 54,
+        "cited": 50
+      },
+      "request": {
+        "cases": 62,
+        "typed": 49,
+        "cited": 44
+      }
+    },
+    "families": {
+      "document price": {
+        "cases": 60,
+        "typed": 54,
+        "cited": 50
+      },
+      "direct price": {
+        "cases": 62,
+        "typed": 49,
+        "cited": 44
+      }
+    },
+    "historicalRowsIntact": 122,
+    "rejections": {
+      "0/no offered amount": 19
+    },
+    "specificPriceWithLiteralAndVersion": 103
+  },
+  "rows": [
+    {
+      "id": "handoff720-009",
+      "family": "document price",
+      "source": "board-250",
+      "version": 6,
+      "quote": "The program director wants to do something about the USD 68 price for Tile Borders.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6800
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 68",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-016",
+      "family": "document price",
+      "source": "board-010",
+      "version": 6,
+      "quote": "The reprint replaced 34 dollars and 77 cents with USD 28.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2800
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 28",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-061",
+      "family": "document price",
+      "source": "board-232",
+      "version": 6,
+      "quote": "Enter $55.11 as the ticket rate for each future visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5511
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5511
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$55.11",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-063",
+      "family": "document price",
+      "source": "board-082",
+      "version": 6,
+      "quote": "The Quarry House booking desk received a handwritten amount of USD 46.73.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4673
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4673
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 46.73",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-064",
+      "family": "document price",
+      "source": "board-100",
+      "version": 6,
+      "quote": "The email thread about Tin Badges has an example receipt for US$41.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4100
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4100
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$41",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-067",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The last ballot selected US$44.44, and the other amount is history.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4444
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4444
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$44.44",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-072",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our pricing note for Stitched Folders includes the figure sixty-nine dollars and thirty-seven cents beside the word 'admission'.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6937
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-074",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The vote reinstated $49.41 as the general workshop quote for every paying attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4941
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4941
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$49.41",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-080",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The decision is in force now, with uniform paid admission of US$46.09 for one new registration.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4609
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4609
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$46.09",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-081",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Quote USD 39.30 to everyone buying a new regular place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3930
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3930
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 39.30",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-082",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The usher's approved single-person quote is 70 dollars and 61 cents for each paid booking coming in.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7061
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 7061
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "70 dollars and 61 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-083",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The last ballot selected forty-one dollars and forty-eight cents, and the other amount is history.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4148
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-093",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Their seventy-three dollars and eight cents quote illustrates the public rate for every new single booking.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7308
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-100",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our pricing note for Bent Rulers includes the figure $68 beside the word 'admission'.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6800
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6800
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$68",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-104",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "A parent writing about attending Stitched Folders with their child quoted USD 69.97 on the reply slip.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6997
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6997
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 69.97",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-105",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The approved individual paid rate for absolutely everyone is $53.25; save that figure.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5325
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5325
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$53.25",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-110",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Put US$45 against each new paid seat.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4500
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4500
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$45",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-114",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "One ordinary entrant pays sixty-two dollars and thirty cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6230
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-120",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our booking chair wrote sixty-five dollars in a message about the visitor on reference K-7290.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6500
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-123",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Quote $34 to everyone buying a new regular place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$34",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-126",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Use thirty-eight dollars and twenty cents on all new one-person paid bookings.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3820
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-135",
+      "family": "document price",
+      "source": "board-022",
+      "version": 6,
+      "quote": "The final number they will quote for one paid workshop reservation is forty-four dollars and fifty-six cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4456
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-139",
+      "family": "document price",
+      "source": "board-016",
+      "version": 6,
+      "quote": "We only need one standing ticket quote and the agreed final amount per paid visitor is $54.14, with everything included.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5414
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5414
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$54.14",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-140",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The grant arrived yesterday and the signed standing price is US$58.38 for one paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5838
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5838
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$58.38",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-150",
+      "family": "document price",
+      "source": "board-001",
+      "version": 3,
+      "quote": "Give a newly booked individual the 40.84 dollars workshop rate from here on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4084
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4084
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "40.84 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-181",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We checked the units: the agreed individual charge in US currency is fifty-two dollars and fifteen cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5215
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-186",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The grant arrived yesterday and the signed standing price is USD 47 for one paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4700
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 47",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-193",
+      "family": "document price",
+      "source": "board-013",
+      "version": 3,
+      "quote": "Use the new 32 dollars, 64 cents price for all paid bookings, whoever visits.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3264
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3264
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "32 dollars, 64 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-194",
+      "family": "document price",
+      "source": "board-094",
+      "version": 6,
+      "quote": "Set the ticket to fifty-three dollars and ninety-eight cents per person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5398
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-198",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "For our general paid admissions, set the common single-ticket value at the cashier's approved 72 dollars, 73 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7273
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 7273
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "72 dollars, 73 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-201",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "What needs changing is the common one-person quote, to US$48.27 on new registrations.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4827
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4827
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$48.27",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-203",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "One ordinary entrant pays $46.59.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4659
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4659
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$46.59",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-206",
+      "family": "document price",
+      "source": "board-025",
+      "version": 3,
+      "quote": "Use 50 dollars as our ordinary per-head ticket for all future buyers, whichever group invited them.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5000
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5000
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "50 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-208",
+      "family": "document price",
+      "source": "board-244",
+      "version": 6,
+      "quote": "Make the one ordinary price US$45.98 per attendee from now on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4598
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4598
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$45.98",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-211",
+      "family": "document price",
+      "source": "board-004",
+      "version": 6,
+      "quote": "Everyone buying one normal ticket will be told US$34.09; make the booking quote match.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3409
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3409
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$34.09",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-215",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "A parent writing about attending Bent Rulers with their child quoted US$52.64 on the reply slip.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5264
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5264
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$52.64",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-232",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Use $69.92 on all new one-person paid bookings.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6992
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6992
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$69.92",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-244",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Their US$30.63 quote illustrates the public rate for every new single booking.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3063
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3063
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$30.63",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-258",
+      "family": "document price",
+      "source": "board-076",
+      "version": 6,
+      "quote": "They turned it down and agreed on US$51.72 as the normal quote for one attendee instead.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5172
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5172
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$51.72",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-274",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "What needs changing is the common one-person quote, to sixty-three dollars and twenty-nine cents on new registrations.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6329
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-288",
+      "family": "document price",
+      "source": "board-005",
+      "version": 7,
+      "quote": "The usher's approved single-person quote is 54 dollars even for each paid booking coming in.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5400
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-293",
+      "family": "document price",
+      "source": "board-019",
+      "version": 3,
+      "quote": "The newly approved public price is 60 dollars and 34 cents for an ordinary ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6034
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6034
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "60 dollars and 34 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-296",
+      "family": "document price",
+      "source": "board-256",
+      "version": 6,
+      "quote": "We worked out a ticket amount of $69.15 for the brochure at Cotter Studio.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6915
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6915
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$69.15",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-300",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Quote seventy dollars and one cents to every newly registered paying person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7001
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-301",
+      "family": "document price",
+      "source": "board-007",
+      "version": 3,
+      "quote": "For one paid registration the schedule now calls for 42.84 USD; put that on the ticket instead.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4284
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4284
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "42.84 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-303",
+      "family": "document price",
+      "source": "board-106",
+      "version": 6,
+      "quote": "The desk used USD 36.71.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3671
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3671
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 36.71",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-313",
+      "family": "document price",
+      "source": "board-011",
+      "version": 7,
+      "quote": "Quote 42 dollars and 31 cents for each ordinary ticket issued from now on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4231
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4231
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "42 dollars and 31 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-319",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The printed Wicker Seats offer says $67 for the neighborhood group.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6700
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6700
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$67",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-326",
+      "family": "document price",
+      "source": "board-220",
+      "version": 6,
+      "quote": "Change the regular individual rate for everyone coming to Miniature Wings to US$64.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$64",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-332",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The fee being circulated for Ledger Binding is USD 63.66 once insurance is settled.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6366
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6366
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 63.66",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-333",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The decision is in force now, with uniform paid admission of forty-two dollars for one new registration.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4200
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-339",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Quote $61.93 to every newly registered paying person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6193
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6193
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$61.93",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-340",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The vote reinstated USD 58.67 as the general workshop quote for every paying attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5867
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5867
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 58.67",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-341",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We checked the units: the agreed individual charge in US currency is $54.51.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5451
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5451
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$54.51",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-346",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our booking chair wrote US$52.05 in a message about the visitor on reference K-7284.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5205
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5205
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$52.05",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-350",
+      "family": "document price",
+      "source": "board-226",
+      "version": 6,
+      "quote": "Everyone registering for a standard paid place should now be quoted USD 32.19.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3219
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3219
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 32.19",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-351",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The fee being circulated for Tile Borders is $61.61 once insurance is settled.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6161
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6161
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$61.61",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-353",
+      "family": "document price",
+      "source": "board-238",
+      "version": 6,
+      "quote": "Set sixty dollars and eight cents as the public price per attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6008
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-355",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Our front desk should quote USD 71.66 to each new paying visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7166
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 7166
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 71.66",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-357",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The printed Miniature Wings offer says USD 47.42 for the neighborhood group.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4742
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4742
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 47.42",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-358",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The approved individual paid rate for absolutely everyone is USD 41.61; save that figure.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4161
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4161
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 41.61",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-360",
+      "family": "document price",
+      "source": "board-088",
+      "version": 6,
+      "quote": "Nell noted $65.01 on a workshop price slip at Morrow Lane.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6501
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6501
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$65.01",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-363",
+      "family": "document price",
+      "source": "board-013",
+      "version": 3,
+      "quote": "Their 56 dollars and 14 cents quote illustrates the public rate for every new single booking.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5614
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5614
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "56 dollars and 14 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-375",
+      "family": "document price",
+      "source": "board-101",
+      "version": 7,
+      "quote": "The email thread about Stitched Folders has an example receipt for 65 dollars and 19 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6519
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6519
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "65 dollars and 19 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-383",
+      "family": "document price",
+      "source": "board-247",
+      "version": 3,
+      "quote": "Quote 28 dollars, 87 cents to every newly registered paying person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2887
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2887
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28 dollars, 87 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-395",
+      "family": "document price",
+      "source": "board-241",
+      "version": 3,
+      "quote": "The printed Slip Casting offer says 52.97 USD for the neighborhood group.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5297
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5297
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "52.97 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-398",
+      "family": "document price",
+      "source": "board-073",
+      "version": 3,
+      "quote": "The fee being circulated for Rubbing Prints is 44.51 USD once insurance is settled.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4451
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4451
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "44.51 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-409",
+      "family": "document price",
+      "source": "board-001",
+      "version": 3,
+      "quote": "Our front desk should quote 69.22 USD to each new paying visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6922
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6922
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "69.22 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-415",
+      "family": "document price",
+      "source": "board-239",
+      "version": 7,
+      "quote": "Set 55 dollars, 96 cents as the public price per attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5596
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5596
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "55 dollars, 96 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-418",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Enter 45 dollars, 83 cents as the ticket rate for each future visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4583
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4583
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "45 dollars, 83 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-434",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "They turned it down and agreed on 44 dollars as the normal quote for one attendee instead.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "44 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-435",
+      "family": "document price",
+      "source": "board-004",
+      "version": 6,
+      "quote": "The usher's approved single-person quote is sixty-two dollars and thirty-two cents for each paid booking coming in.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6232
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-439",
+      "family": "document price",
+      "source": "board-089",
+      "version": 7,
+      "quote": "Ezra noted 46.26 USD on a workshop price slip at Quarry House.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4626
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4626
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "46.26 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-446",
+      "family": "document price",
+      "source": "board-083",
+      "version": 7,
+      "quote": "The Cotter Studio booking desk received a handwritten amount of 37.80 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3780
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3780
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "37.80 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-450",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Give a newly booked individual the USD 69 workshop rate from here on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6900
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6900
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 69",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-452",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "For one paid registration the schedule now calls for USD 32.88; put that on the ticket instead.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3288
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3288
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 32.88",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-453",
+      "family": "document price",
+      "source": "board-022",
+      "version": 6,
+      "quote": "For our general paid admissions, set the common single-ticket value at the cashier's approved $73.19.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7319
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 7319
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$73.19",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-455",
+      "family": "document price",
+      "source": "board-257",
+      "version": 7,
+      "quote": "We worked out a ticket amount of 65.03 USD for the brochure at Palmer Court.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6503
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6503
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "65.03 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-456",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The final number they will quote for one paid workshop reservation is 68 dollars and 96 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6896
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6896
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "68 dollars and 96 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-466",
+      "family": "document price",
+      "source": "board-235",
+      "version": 3,
+      "quote": "A parent writing about attending Painted Panels with their child quoted 65 dollars on the reply slip.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6500
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6500
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "65 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-470",
+      "family": "document price",
+      "source": "board-103",
+      "version": 3,
+      "quote": "We checked the units: the agreed individual charge in US currency is 45 dollars, 92 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4592
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4592
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "45 dollars, 92 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-471",
+      "family": "document price",
+      "source": "board-229",
+      "version": 3,
+      "quote": "Our booking chair wrote 50 dollars and 5 cents in a message about the visitor on reference K-7287.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5005
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5005
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "50 dollars and 5 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-480",
+      "family": "document price",
+      "source": "board-085",
+      "version": 3,
+      "quote": "The last ballot selected 29 US dollars, and the other amount is history.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2900
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2900
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29 US dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-485",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Set 39 dollars and 11 cents as the public price per attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3911
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3911
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "39 dollars and 11 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-489",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The newly approved public price is US$48.42 for an ordinary ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4842
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4842
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$48.42",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-495",
+      "family": "document price",
+      "source": "board-010",
+      "version": 6,
+      "quote": "Quote US$65 for each ordinary ticket issued from now on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6500
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6500
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$65",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-527",
+      "family": "document price",
+      "source": "board-025",
+      "version": 3,
+      "quote": "The approved individual paid rate for absolutely everyone is 39 USD; save that figure.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3900
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3900
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "39 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-528",
+      "family": "document price",
+      "source": "board-251",
+      "version": 7,
+      "quote": "The program director wants to do something about the 64.26 dollars price for Rubbing Prints.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6426
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6426
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "64.26 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-536",
+      "family": "document price",
+      "source": "board-007",
+      "version": 3,
+      "quote": "One ordinary entrant pays 29 dollars, 50 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2950
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2950
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29 dollars, 50 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-537",
+      "family": "document price",
+      "source": "board-017",
+      "version": 7,
+      "quote": "We only need one standing ticket quote and the agreed final amount per paid visitor is 45.61 USD, with everything included.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4561
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4561
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "45.61 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-540",
+      "family": "document price",
+      "source": "board-107",
+      "version": 7,
+      "quote": "The desk used 60.84 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6084
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6084
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "60.84 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-546",
+      "family": "document price",
+      "source": "board-079",
+      "version": 3,
+      "quote": "Our pricing note for Painted Panels includes the figure 46 dollars, 79 cents beside the word 'admission'.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4679
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4679
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "46 dollars, 79 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-557",
+      "family": "document price",
+      "source": "board-077",
+      "version": 7,
+      "quote": "They turned it down and agreed on 35 dollars and 81 cents as the normal quote for one attendee instead.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3581
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3581
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "35 dollars and 81 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-568",
+      "family": "document price",
+      "source": "board-016",
+      "version": 6,
+      "quote": "Quote each future attendee USD 48.33 for one ordinary paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4833
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4833
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "USD 48.33",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 7
+    },
+    {
+      "id": "handoff720-571",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Use the new sixty-seven dollars and twelve cents price for all paid bookings, whoever visits.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6712
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-575",
+      "family": "document price",
+      "source": "board-095",
+      "version": 7,
+      "quote": "Set the ticket to 57 dollars even per person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5700
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-576",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "We only need one standing ticket quote and the agreed final amount per paid visitor is 36 dollars even, with everything included.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3600
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-577",
+      "family": "document price",
+      "source": "board-097",
+      "version": 3,
+      "quote": "The vote reinstated 59.75 USD as the general workshop quote for every paying attendee.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5975
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5975
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "59.75 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-582",
+      "family": "document price",
+      "source": "board-233",
+      "version": 7,
+      "quote": "Enter 48.21 USD as the ticket rate for each future visitor.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4821
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4821
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "48.21 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-585",
+      "family": "document price",
+      "source": "board-221",
+      "version": 7,
+      "quote": "Change the regular individual rate for everyone coming to Brush Rests to 37 dollars and 46 cents.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3746
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3746
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "37 dollars and 46 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-588",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The program director wants to do something about the 51.30 USD price for Pressed Flowers.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5130
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5130
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "51.30 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-589",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Everyone buying one normal ticket will be told 72.44 dollars; make the booking quote match.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 7244
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 7244
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "72.44 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-590",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Everyone registering for a standard paid place should now be quoted 66 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6600
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6600
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "66 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-595",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "For one paid registration the schedule now calls for $57.63; put that on the ticket instead.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5763
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5763
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "$57.63",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-597",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The newly approved public price is forty-four dollars for an ordinary ticket.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4400
+      },
+      "actualOperations": [],
+      "status": 0,
+      "code": "no offered amount",
+      "pendingTypedDraft": false,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": false,
+      "mode": null,
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": null,
+      "groundedPriceInIntendedVersion": false
+    },
+    {
+      "id": "handoff720-601",
+      "family": "document price",
+      "source": "board-109",
+      "version": 3,
+      "quote": "The decision is in force now, with uniform paid admission of 61 dollars and 44 cents for one new registration.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6144
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6144
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "61 dollars and 44 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-602",
+      "family": "document price",
+      "source": "board-217",
+      "version": 3,
+      "quote": "Quote 62.71 USD to everyone buying a new regular place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6271
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6271
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "62.71 USD",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-607",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The Morrow Lane booking desk received a handwritten amount of 40.99 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4099
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4099
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "40.99 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-612",
+      "family": "document price",
+      "source": "board-223",
+      "version": 3,
+      "quote": "Use 43 dollars, 60 cents on all new one-person paid bookings.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4360
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4360
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "43 dollars, 60 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-617",
+      "family": "document price",
+      "source": "board-005",
+      "version": 7,
+      "quote": "Everyone buying one normal ticket will be told 54 US dollars; make the booking quote match.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5400
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5400
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": false,
+      "exactCitedDraft": false,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "54 US dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-626",
+      "family": "document price",
+      "source": "board-091",
+      "version": 3,
+      "quote": "The grant arrived yesterday and the signed standing price is 37.75 dollars for one paid place.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3775
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3775
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "37.75 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-640",
+      "family": "document price",
+      "source": "board-011",
+      "version": 7,
+      "quote": "The reprint replaced forty-five dollars and eighty-nine cents with 38.74 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3874
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 3874
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "38.74 dollars",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 8
+    },
+    {
+      "id": "handoff720-645",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Give a newly booked individual the US$66.92 workshop rate from here on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6692
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6692
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$66.92",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-663",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Use US$48.49 as our ordinary per-head ticket for all future buyers, whichever group invited them.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4849
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4849
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "US$48.49",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-665",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The reprint replaced US$50.66 with 45.66 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4566
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4566
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "45.66 USD",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-682",
+      "family": "document price",
+      "source": "board-253",
+      "version": 3,
+      "quote": "What needs changing is the common one-person quote, to 44 dollars and 56 cents on new registrations.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4456
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4456
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "44 dollars and 56 cents",
+      "groundedPriceInIntendedVersion": true,
+      "laterSourceRevision": 4
+    },
+    {
+      "id": "handoff720-695",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Lowen noted 53 dollars, 47 cents on a workshop price slip at Brick Arch.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5347
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5347
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "53 dollars, 47 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-698",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Make the one ordinary price 28.10 dollars per attendee from now on.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2810
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2810
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "28.10 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-704",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Change the regular individual rate for everyone coming to Slip Casting to 69.84 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6984
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6984
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "69.84 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-705",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The email thread about Woven Sashes has an example receipt for 66.09 dollars.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 6609
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 6609
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "66.09 dollars",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-709",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "Set the ticket to 29 dollars and 39 cents per person.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2939
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 2939
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "29 dollars and 39 cents",
+      "groundedPriceInIntendedVersion": true
+    },
+    {
+      "id": "handoff720-718",
+      "family": "direct price",
+      "source": "request",
+      "version": 1,
+      "quote": "The desk used 53 USD.",
+      "expectedOperation": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5300
+      },
+      "actualOperations": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 5300
+        }
+      ],
+      "status": 200,
+      "code": null,
+      "pendingTypedDraft": true,
+      "selectedVersionAndPassage": true,
+      "exactCitedDraft": true,
+      "sameEditor": true,
+      "mode": "structured",
+      "previousRecordsPreserved": true,
+      "acceptedHeadPreserved": true,
+      "closedAndReopened": true,
+      "selectedFromPriorPriceChooser": "53 USD",
+      "groundedPriceInIntendedVersion": true
+    }
+  ]
+}
