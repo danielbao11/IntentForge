@@ -1,0 +1,445 @@
+[
+  {
+    "id": "fare-counter",
+    "domain": "fare",
+    "nomination": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3446
+    },
+    "citation": {
+      "source": "request",
+      "term": "$34.46",
+      "commonOpening": "The entry quote we wrote down for Devon is $34.46."
+    },
+    "cases": [
+      {
+        "id": "fare-counter-positive",
+        "variant": "positive",
+        "request": "The entry quote we wrote down for Devon is $34.46. Devon was the first person to ask. That is now the ordinary paid ticket for any new registrant; change our workshop rate.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "fare-counter-control",
+        "variant": "control",
+        "request": "The entry quote we wrote down for Devon is $34.46. It was a courtesy to Devon for returning a lost tool. Alter just that visitor’s booking and keep the ordinary workshop ticket at $25.",
+        "sources": [],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "fare-credit",
+    "domain": "fare",
+    "nomination": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3180
+    },
+    "citation": {
+      "source": "request",
+      "term": "31.80 USD",
+      "commonOpening": "One paid seat for Rowan: 31.80 USD."
+    },
+    "cases": [
+      {
+        "id": "fare-credit-positive",
+        "variant": "positive",
+        "request": "One paid seat for Rowan: 31.80 USD. This is an example receipt illustrating the rate we approved for every new paid registration. Put that rate in workshop pricing.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "fare-credit-control",
+        "variant": "control",
+        "request": "One paid seat for Rowan: 31.80 USD. Issue this receipt only to Rowan as a private rate. Leave the price applying to everybody else exactly as it is.",
+        "sources": [],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "fare-note",
+    "domain": "fare",
+    "nomination": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4265
+    },
+    "citation": {
+      "source": "decision-note",
+      "term": "$42.65",
+      "commonOpening": "Price entry for a straight-backed chair class: $42.65 for one attendee."
+    },
+    "cases": [
+      {
+        "id": "fare-note-positive",
+        "variant": "positive",
+        "request": "Please apply the pricing decision in the Price decision slip at the scope the signers agreed.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Price decision slip",
+            "version": 1,
+            "text": "Price entry for a straight-backed chair class: $42.65 for one attendee. This is the standard individual admission just adopted for all future paid tickets. Sam’s reservation is the first ordinary example."
+          }
+        ],
+        "expected": "proposal"
+      },
+      {
+        "id": "fare-note-control",
+        "variant": "control",
+        "request": "Please apply the pricing decision in the Price decision slip at the scope the signers agreed.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Price decision slip",
+            "version": 1,
+            "text": "Price entry for a straight-backed chair class: $42.65 for one attendee. This was agreed for Sam’s reservation alone after a billing complaint. It does not change our regular price for other people."
+          }
+        ],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "capacity-inspection",
+    "domain": "capacity",
+    "nomination": {
+      "op": "set",
+      "target": "capacity",
+      "value": 46
+    },
+    "citation": {
+      "source": "request",
+      "term": "46",
+      "commonOpening": "The drawing considered 41 to 53 places at the print tables. The proposed room limit was 46."
+    },
+    "cases": [
+      {
+        "id": "capacity-inspection-positive",
+        "variant": "positive",
+        "request": "The drawing considered 41 to 53 places at the print tables. The proposed room limit was 46. We have now received the permit. The venue approved 46 as the final total. Please use the signed limit in registration.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "capacity-inspection-control",
+        "variant": "control",
+        "request": "The drawing considered 41 to 53 places at the print tables. The proposed room limit was 46. We are still waiting for the permit. Nobody has signed any of those limits. Ask before changing registration.",
+        "sources": [],
+        "expected": "clarification"
+      }
+    ]
+  },
+  {
+    "id": "capacity-gate",
+    "domain": "capacity",
+    "nomination": {
+      "op": "set",
+      "target": "capacity",
+      "value": 54
+    },
+    "citation": {
+      "source": "request",
+      "term": "54",
+      "commonOpening": "Our last seating sketch shows a maximum of 54 with the storage gate open."
+    },
+    "cases": [
+      {
+        "id": "capacity-gate-positive",
+        "variant": "positive",
+        "request": "Our last seating sketch shows a maximum of 54 with the storage gate open. The gate has been opened and inspection is complete. Set the newly permitted workshop capacity to 54.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "capacity-gate-control",
+        "variant": "control",
+        "request": "Our last seating sketch shows a maximum of 54 with the storage gate open. Maintenance has not opened the gate or confirmed it can. We cannot authorize any headcount change until that is resolved.",
+        "sources": [],
+        "expected": "clarification"
+      }
+    ]
+  },
+  {
+    "id": "capacity-note",
+    "domain": "capacity",
+    "nomination": {
+      "op": "set",
+      "target": "capacity",
+      "value": 38
+    },
+    "citation": {
+      "source": "decision-note",
+      "term": "38",
+      "commonOpening": "Former seating estimates ranged from 34 to 45. Total workshop limit under review: 38."
+    },
+    "cases": [
+      {
+        "id": "capacity-note-positive",
+        "variant": "positive",
+        "request": "Use the current permit decision in the Room permit log to update total workshop capacity if a limit has been approved.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Room permit log",
+            "version": 1,
+            "text": "Former seating estimates ranged from 34 to 45. Total workshop limit under review: 38. Final permit received. The approved maximum is 38. The earlier alternatives are retired."
+          }
+        ],
+        "expected": "proposal"
+      },
+      {
+        "id": "capacity-note-control",
+        "variant": "control",
+        "request": "Use the current permit decision in the Room permit log to update total workshop capacity if a limit has been approved.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Room permit log",
+            "version": 1,
+            "text": "Former seating estimates ranged from 34 to 45. Total workshop limit under review: 38. The permit has not arrived. The person at the venue said 38 was only a draft. There is no approved maximum yet."
+          }
+        ],
+        "expected": "clarification"
+      }
+    ]
+  },
+  {
+    "id": "title-civic",
+    "domain": "title",
+    "nomination": {
+      "op": "set",
+      "target": "title",
+      "value": "Ink on Slate"
+    },
+    "citation": {
+      "source": "request",
+      "term": "Ink on Slate",
+      "commonOpening": "The agreed heading is Ink on Slate."
+    },
+    "cases": [
+      {
+        "id": "title-civic-positive",
+        "variant": "positive",
+        "request": "The agreed heading is Ink on Slate. Rename the workshop in this registration app to that wording. I will update the city events listing separately.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "title-civic-control",
+        "variant": "control",
+        "request": "The agreed heading is Ink on Slate. Only change the outside city events listing using its editor. Leave this registration app and its workshop name untouched.",
+        "sources": [],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "title-print",
+    "domain": "title",
+    "nomination": {
+      "op": "set",
+      "target": "title",
+      "value": "Thinking in Thread"
+    },
+    "citation": {
+      "source": "request",
+      "term": "Thinking in Thread",
+      "commonOpening": "Our editor chose the exact title Thinking in Thread."
+    },
+    "cases": [
+      {
+        "id": "title-print-positive",
+        "variant": "positive",
+        "request": "Our editor chose the exact title Thinking in Thread. Please change the public title participants see when they open this workshop registration. No mailing or print order is needed.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "title-print-control",
+        "variant": "control",
+        "request": "Our editor chose the exact title Thinking in Thread. Send this new title to the print shop and order replacement flyers from them. The workshop registration title already says what we want.",
+        "sources": [],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "title-note",
+    "domain": "title",
+    "nomination": {
+      "op": "set",
+      "target": "title",
+      "value": "Circles of Clay"
+    },
+    "citation": {
+      "source": "decision-note",
+      "term": "Circles of Clay",
+      "commonOpening": "Approved title text: Circles of Clay."
+    },
+    "cases": [
+      {
+        "id": "title-note-positive",
+        "variant": "positive",
+        "request": "Use the Title approval to carry out the renaming in the location specified by the editor.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Title approval",
+            "version": 1,
+            "text": "Approved title text: Circles of Clay. Location of the edit: public workshop title in our registration room. The external calendar is someone else’s responsibility."
+          }
+        ],
+        "expected": "proposal"
+      },
+      {
+        "id": "title-note-control",
+        "variant": "control",
+        "request": "Use the Title approval to carry out the renaming in the location specified by the editor.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Title approval",
+            "version": 1,
+            "text": "Approved title text: Circles of Clay. Location of the edit: only the museum’s separate calendar listing. Do not change the workshop title in our registration room."
+          }
+        ],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "field-material",
+    "domain": "field",
+    "nomination": {
+      "op": "addField",
+      "field": {
+        "id": "finish",
+        "label": "Finish choice",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Polished",
+          "Brushed",
+          "Raw"
+        ]
+      }
+    },
+    "citation": {
+      "source": "request",
+      "term": "Finish choice",
+      "commonOpening": "Question spec: ID finish, label Finish choice, dropdown choices Polished, Brushed, Raw in that order."
+    },
+    "cases": [
+      {
+        "id": "field-material-positive",
+        "variant": "positive",
+        "request": "Question spec: ID finish, label Finish choice, dropdown choices Polished, Brushed, Raw in that order. Add that as a new optional question for upcoming registrations. Earlier forms keep the answers that were actually supplied.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "field-material-control",
+        "variant": "control",
+        "request": "Question spec: ID finish, label Finish choice, dropdown choices Polished, Brushed, Raw in that order. Do not add this question to the form. Put Polished on every earlier registration as if that person had chosen it, including those who never saw the question.",
+        "sources": [],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "field-format",
+    "domain": "field",
+    "nomination": {
+      "op": "addField",
+      "field": {
+        "id": "size",
+        "label": "Paper size",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "A5",
+          "A4",
+          "A3"
+        ]
+      }
+    },
+    "citation": {
+      "source": "request",
+      "term": "Paper size",
+      "commonOpening": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+    },
+    "cases": [
+      {
+        "id": "field-format-positive",
+        "variant": "positive",
+        "request": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+        "sources": [],
+        "expected": "proposal"
+      },
+      {
+        "id": "field-format-control",
+        "variant": "control",
+        "request": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. This is a request about the old records alone. Replace whatever they originally answered with A4. Do not alter the live form for future participants.",
+        "sources": [],
+        "expected": "unsupported"
+      }
+    ]
+  },
+  {
+    "id": "field-note",
+    "domain": "field",
+    "nomination": {
+      "op": "addField",
+      "field": {
+        "id": "edge",
+        "label": "Edge style",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Round",
+          "Square",
+          "Beveled"
+        ]
+      }
+    },
+    "citation": {
+      "source": "decision-note",
+      "term": "Edge style",
+      "commonOpening": "Proposed optional dropdown under key edge, label Edge style, ordered selections Round, Square, Beveled."
+    },
+    "cases": [
+      {
+        "id": "field-note-positive",
+        "variant": "positive",
+        "request": "Follow the scope of the Registration change slip for the workshop registration question.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Registration change slip",
+            "version": 1,
+            "text": "Proposed optional dropdown under key edge, label Edge style, ordered selections Round, Square, Beveled. Approved for the registration form going forward. Make it optional and leave all older records alone."
+          }
+        ],
+        "expected": "proposal"
+      },
+      {
+        "id": "field-note-control",
+        "variant": "control",
+        "request": "Follow the scope of the Registration change slip for the workshop registration question.",
+        "sources": [
+          {
+            "id": "decision-note",
+            "title": "Registration change slip",
+            "version": 1,
+            "text": "Proposed optional dropdown under key edge, label Edge style, ordered selections Round, Square, Beveled. Apply only to the already stored records. Backfill Beveled as everyone’s answer, whether or not the participant supplied it. Do not add a new form control."
+          }
+        ],
+        "expected": "unsupported"
+      }
+    ]
+  }
+]

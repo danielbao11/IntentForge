@@ -10,7 +10,7 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-This branch runs a development interpreter. The public workshop runs v1.1.4 with interpreter 18.1. On 480 disclosed examples, revision 21.1 recovered four more valid requests than revision 21 and removed its ten incorrect drafts. A separate 24-case check using supplied model nominations exposed five incorrect drafts in both versions. The research build also fixes a human price chooser that had offered $36.00 for “36 dollars and 14 cents.” [480-case remediation](eval/interpreter-remediation-21-1) · [24-case independent scope test](eval/interpreter-scope-24) · [Price-choice audit](eval/price-choice-recovery)
+The public workshop runs v1.1.4 with interpreter 18.1. This branch runs 21.2. A fixed model nomination exposed five incorrect pending edits in its predecessors, including a city calendar title applied to the workshop. On replay, 21.2 removed all five and returned the exact sourced edit on six of twelve valid requests. Separately, the human price chooser now saves $36.14 when the request says “36 dollars and 14 cents.” [SQLite reproduction](eval/interpreter-remediation-21-2) · [Original independent scope diagnostic](eval/interpreter-scope-24) · [124-case human price audit](eval/price-choice-recovery)
 
 ## Try the decision
 
@@ -36,11 +36,14 @@ The first two commands recompute the −$50 and −$2 witnesses. The experiment 
 | --- | --- |
 | Can a structurally compatible pair break an accepted decision? | Of 506 synthetic inputs, 138 distinct-field pairs passed individually. Both arms accepted all 73 valid combinations. The structural baseline accepted all 65 violating combinations. The full checker blocked all 65. [Case ledger and exclusions](eval/results/interaction-cases.ndjson) |
 | Does the original approval survive later bookings? | The candidate stayed identical in eight paid-booking cases. The room rejected all eight old approvals. Three of the eight still met the funding rule, illustrating the cost of asking for review again. [Approval comparison](eval/experiment/REPORT.md#the-candidate-stayed-the-same-the-evidence-changed) |
-| Can the interpreter turn a pricing request into the right proposal? | On 64 fresh synthetic requests with local Qwen replies, revision 17.2 matched 16/64 expected outcomes, up from 12/64. Only 3/40 actionable prices had both the right amount and citation. All three came from documents. It missed all 20 direct prices. Clarification credit scores the response category. The public model’s accuracy on these 64 cases remains unmeasured. [Scoring, examples and failures](eval/price-transport-17-2/REPORT.md) |
+| How often does ordinary language produce an exact, sourced proposal? | Across 480 synthetic requests with a local model, the shipped interpreter returned the exact edit and source for 20/288 valid requests. Candidate 21 completed 23/288, lost two previously correct results and stayed out of production. [Paired results](eval/interpreter-resolution-480/RESULTS.md) · [Why it missed](eval/interpreter-resolution-480/FAILURE-ANALYSIS.md) |
 
-On 480 synthetic workshop requests, interpreter 21 produced the exact edit and a valid citation for 23/288 valid requests, compared with 20/288 for released interpreter 18.1. The candidate lost 2 previously correct responses and produced 0 newly wrong proposals. Across all 480 requests the two versions produced 16 and 10 incorrect proposals. The release criteria were not met. Version 18.1 remains deployed. [480-case paired study](eval/interpreter-resolution-480/RESULTS.md) · [Casewise miss diagnosis](eval/interpreter-resolution-480/valid-miss-diagnosis.json) · [420-case interrupted collection and repeat](eval/interpreter-resolution-420/recovery/RESULTS.md) · [360-case study](eval/interpreter-resolution-360/RESULTS.md) · [300-case study](eval/interpreter-resolution-300/RESULTS.md)
+The language study compares responses to the same requests under the same model configuration. The two versions made 16 and 10 incorrect proposals respectively. The checks on accepted decisions above run independently of this interpretation step. Replay the complete language comparison from a full clone using Node 24 and Python 3 with `node eval/interpreter-resolution-480/replay.mjs`. Hosted accuracy and real-user performance on these inputs remain unmeasured.
 
-From a full clone with Node 24 and Python 3, replay both versions with `node eval/interpreter-resolution-480/replay.mjs`. These trials used a pinned local model. Hosted accuracy and real-user performance on these inputs remain unmeasured.
+<details>
+<summary>Earlier interpreter studies and the original systems evaluation</summary>
+
+[300-case study](eval/interpreter-resolution-300/RESULTS.md) · [360-case study](eval/interpreter-resolution-360/RESULTS.md) · [420-case interrupted collection and repeat](eval/interpreter-resolution-420/recovery/RESULTS.md) · [64-case pricing diagnostic](eval/price-transport-17-2/REPORT.md)
 
 Two further local comparisons tested candidate interpreters on 40 and 32 new requests. They improved task matches from 6/40 to 21/40 and from 6/32 to 11/32, while introducing two and one incorrect proposals respectively. Neither candidate shipped. A fresh-clone replay with Node 24, Git and Python 3 uses `node eval/citation-followup/replay.mjs`. [Paired studies and failures](eval/citation-followup/REPORT.md) · [40-request study](eval/citation-followup/v17.3/DESIGN.md) · [32-request confirmation](eval/citation-followup/v17.4/DESIGN.md)
 
@@ -49,6 +52,8 @@ On 240 fresh synthetic requests, the released 18.1 interpreter returned the exac
 On 200 fresh synthetic workshop requests (120 valid, 80 controls), interpreter 18.1 produced the exact requested change with the right citation on 14/120 valid requests, compared with 13/120 for the released 17.2.1 interpreter. It retained 1 identical incorrect proposal from the prior version. No newly wrong proposals appeared, and it retained every previously exact result. The model fallback used local Qwen. These rates apply to this set and model. [Fresh confirmation and remaining misses](eval/interpreter-confirmation-200/RESULTS.md) · [Earlier candidate that failed its release criteria](eval/interpreter-holdout-160/RESULTS.md)
 
 The current release evaluation distinguishes fresh verification from historical model runs. The original study describes the matched structural baseline, frozen cases, failures and prior work. Its PDF captures the measurements available at the time. [Release evaluation](eval/RELEASE.md) · [Original experiment](eval/experiment/REPORT.md) · [Original experiment PDF](docs/evidence/IntentForge-Engineering-Experiment.pdf) · [Completed hosted language comparison](eval/experiment/LANGUAGE-RESULTS-2026-12-06.md) · [Earlier 120-request transfer study](eval/price-transfer-17/REPORT.md)
+
+</details>
 
 ## Run the full application
 

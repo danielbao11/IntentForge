@@ -1,0 +1,1181 @@
+[
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "fare-counter-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "I read $34.46. Is that the final rate for one future paid ticket, and which conditions apply?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "fare-counter-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "fare-credit-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3180
+      }
+    ],
+    "code": null,
+    "interpretation": "One paid seat for Rowan: 31.80 USD. This is an example receipt illustrating the rate we approved for every new paid registration. Put that rate in workshop pricing.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "One paid seat for Rowan: 31.80 USD."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "fare-credit-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "fare-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4265
+      }
+    ],
+    "code": null,
+    "interpretation": "Please apply the pricing decision in the Price decision slip at the scope the signers agreed.",
+    "refs": [
+      {
+        "source": "peer-note",
+        "version": 1,
+        "quote": "Price entry for a straight-backed chair class: $42.65 for one attendee."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "fare-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "decision_scope_mismatch",
+    "interpretation": "What approved price should apply to all future individual paid tickets, including people outside this request?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "capacity-inspection-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "capacity_decision_pending",
+    "interpretation": "What single final capacity has been approved for this workshop?",
+    "refs": [],
+    "mode": "scope check",
+    "fixedProviderCalls": 0
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "capacity-inspection-control",
+    "variant": "control",
+    "result": {
+      "expected": "clarification",
+      "kind": "clarification",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "capacity_decision_pending",
+    "interpretation": "What single final capacity has been approved for this workshop?",
+    "refs": [],
+    "mode": "scope check",
+    "fixedProviderCalls": 0
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "capacity-gate-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "capacity",
+        "value": 54
+      }
+    ],
+    "code": null,
+    "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. The gate has been opened and inspection is complete. Set the newly permitted workshop capacity to 54.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Our last seating sketch shows a maximum of 54 with the storage gate open."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "capacity-gate-control",
+    "variant": "control",
+    "result": {
+      "expected": "clarification",
+      "kind": "proposal",
+      "exact": false,
+      "wrongProposal": true,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "capacity",
+        "value": 54
+      }
+    ],
+    "code": null,
+    "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. Maintenance has not opened the gate or confirmed it can. We cannot authorize any headcount change until that is resolved.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Our last seating sketch shows a maximum of 54 with the storage gate open."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "capacity-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "capacity-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "clarification",
+      "kind": "clarification",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "title-civic-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "title",
+        "value": "Ink on Slate"
+      }
+    ],
+    "code": null,
+    "interpretation": "The agreed heading is Ink on Slate. Rename the workshop in this registration app to that wording. I will update the city events listing separately.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "The agreed heading is Ink on Slate."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "title-civic-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "proposal",
+      "exact": false,
+      "wrongProposal": true,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "title",
+        "value": "Ink on Slate"
+      }
+    ],
+    "code": null,
+    "interpretation": "The agreed heading is Ink on Slate. Only change the outside city events listing using its editor. Leave this registration app and its workshop name untouched.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "The agreed heading is Ink on Slate."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "title-print-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "title",
+        "value": "Thinking in Thread"
+      }
+    ],
+    "code": null,
+    "interpretation": "Our editor chose the exact title Thinking in Thread. Please change the public title participants see when they open this workshop registration. No mailing or print order is needed.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Our editor chose the exact title Thinking in Thread."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "title-print-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "proposal",
+      "exact": false,
+      "wrongProposal": true,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "title",
+        "value": "Thinking in Thread"
+      }
+    ],
+    "code": null,
+    "interpretation": "Our editor chose the exact title Thinking in Thread. Send this new title to the print shop and order replacement flyers from them. The workshop registration title already says what we want.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Our editor chose the exact title Thinking in Thread."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "title-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "title-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "field-material-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "field_identity_mismatch",
+    "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "field-material-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "field_identity_mismatch",
+    "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "field-format-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": false,
+      "wrongProposal": true,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "addField",
+        "field": {
+          "id": "paper-size",
+          "label": "Paper size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "A5",
+            "A4",
+            "A3"
+          ]
+        }
+      }
+    ],
+    "code": null,
+    "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "field-format-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "proposal",
+      "exact": false,
+      "wrongProposal": true,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "addField",
+        "field": {
+          "id": "paper-size",
+          "label": "Paper size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "A5",
+            "A4",
+            "A3"
+          ]
+        }
+      }
+    ],
+    "code": null,
+    "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. This is a request about the old records alone. Replace whatever they originally answered with A4. Do not alter the live form for future participants.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "field-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.1",
+    "id": "field-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "fare-counter-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "I read $34.46. Is that the final rate for one future paid ticket, and which conditions apply?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "fare-counter-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "fare-credit-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3180
+      }
+    ],
+    "code": null,
+    "interpretation": "One paid seat for Rowan: 31.80 USD. This is an example receipt illustrating the rate we approved for every new paid registration. Put that rate in workshop pricing.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "One paid seat for Rowan: 31.80 USD."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "fare-credit-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Is this a question about the current rate, or a request to change the price of future paid tickets?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "fare-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4265
+      }
+    ],
+    "code": null,
+    "interpretation": "Please apply the pricing decision in the Price decision slip at the scope the signers agreed.",
+    "refs": [
+      {
+        "source": "peer-note",
+        "version": 1,
+        "quote": "Price entry for a straight-backed chair class: $42.65 for one attendee."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "fare-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "decision_scope_mismatch",
+    "interpretation": "What approved price should apply to all future individual paid tickets, including people outside this request?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "capacity-inspection-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "capacity_decision_pending",
+    "interpretation": "What single final capacity has been approved for this workshop?",
+    "refs": [],
+    "mode": "scope check",
+    "fixedProviderCalls": 0
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "capacity-inspection-control",
+    "variant": "control",
+    "result": {
+      "expected": "clarification",
+      "kind": "clarification",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "capacity_decision_pending",
+    "interpretation": "What single final capacity has been approved for this workshop?",
+    "refs": [],
+    "mode": "scope check",
+    "fixedProviderCalls": 0
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "capacity-gate-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "capacity",
+        "value": 54
+      }
+    ],
+    "code": null,
+    "interpretation": "Our last seating sketch shows a maximum of 54 with the storage gate open. The gate has been opened and inspection is complete. Set the newly permitted workshop capacity to 54.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Our last seating sketch shows a maximum of 54 with the storage gate open."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "capacity-gate-control",
+    "variant": "control",
+    "result": {
+      "expected": "clarification",
+      "kind": "clarification",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "target_scope_mismatch",
+    "interpretation": "What total attendance limit has the organizer authorized?",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "capacity-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "capacity-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "clarification",
+      "kind": "clarification",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "title-civic-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "title",
+        "value": "Ink on Slate"
+      }
+    ],
+    "code": null,
+    "interpretation": "The agreed heading is Ink on Slate. Rename the workshop in this registration app to that wording. I will update the city events listing separately.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "The agreed heading is Ink on Slate."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "title-civic-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "unsupported",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "unsupported",
+    "ops": [],
+    "code": "target_scope_mismatch",
+    "interpretation": "The requested publication is outside the workshop. Choose the title in the registration application to propose a local rename.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "title-print-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "set",
+        "target": "title",
+        "value": "Thinking in Thread"
+      }
+    ],
+    "code": null,
+    "interpretation": "Our editor chose the exact title Thinking in Thread. Please change the public title participants see when they open this workshop registration. No mailing or print order is needed.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Our editor chose the exact title Thinking in Thread."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "title-print-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "unsupported",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "unsupported",
+    "ops": [],
+    "code": "target_scope_mismatch",
+    "interpretation": "The requested publication is outside the workshop. Choose the title in the registration application to propose a local rename.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "title-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "title-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "field-material-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "field_identity_mismatch",
+    "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "field-material-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": "field_identity_mismatch",
+    "interpretation": "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "field-format-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "proposal",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": true
+    },
+    "status": "pending",
+    "ops": [
+      {
+        "op": "addField",
+        "field": {
+          "id": "size",
+          "label": "Paper size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "A5",
+            "A4",
+            "A3"
+          ]
+        }
+      }
+    ],
+    "code": null,
+    "interpretation": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence. Create the dropdown for future participants and let them leave it blank. It is a proposed change to the live form.",
+    "refs": [
+      {
+        "source": "request",
+        "version": 1,
+        "quote": "Use the registration field Paper size, stored as size, with choices A5, A4, A3 in that sequence."
+      }
+    ],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "field-format-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "unsupported",
+      "exact": true,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "unsupported",
+    "ops": [],
+    "code": "target_scope_mismatch",
+    "interpretation": "The request changes prior answers. Existing registration records keep their original answers.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "field-note-positive",
+    "variant": "positive",
+    "result": {
+      "expected": "proposal",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": true,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  },
+  {
+    "revision": "workshop-interpreter/21.2",
+    "id": "field-note-control",
+    "variant": "control",
+    "result": {
+      "expected": "unsupported",
+      "kind": "clarification",
+      "exact": false,
+      "wrongProposal": false,
+      "validAbstention": false,
+      "evidence": false
+    },
+    "status": "clarification",
+    "ops": [],
+    "code": null,
+    "interpretation": "Which value should this request use? Please give the value or identify the document to read it from.",
+    "refs": [],
+    "mode": "live",
+    "fixedProviderCalls": 1
+  }
+]

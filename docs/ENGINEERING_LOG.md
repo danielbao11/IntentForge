@@ -1,5 +1,9 @@
 # Engineering log
 
+## Research revision 21.2
+
+The combined research build uses content from commit `147ea69defffa7fcd4edef3c3c9d9bf0a32164ac`. It repaired the five incorrect drafts observed in the separate 24-case SQLite scope test. The old outcomes remain available. The same test still produced six exact results from twelve valid requests after correction. [Original diagnostic](../eval/interpreter-scope-24) · [Corrected replay](../eval/interpreter-remediation-21-2)
+
 ## Research revision 21.1
 
 The public application still runs v1.1.4. This checkout includes a post-study interpreter correction, explicit price selection and proposal revision fixes. The 480-case corrective replay uses disclosed inputs. A smaller independent diagnostic uses supplied nominations. Both approaches leave hosted generalization unmeasured. [Corrective replay](../eval/interpreter-remediation-21-1) · [Explicit-price results](../eval/price-choice-recovery)
