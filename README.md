@@ -10,7 +10,7 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ## Research build
 
-The public workshop runs v1.1.4 with interpreter 18.1. This branch runs 21.2. A fixed model nomination exposed five incorrect pending edits in its predecessors, including a city calendar title applied to the workshop. On replay, 21.2 removed all five and returned the exact sourced edit on six of twelve valid requests. Separately, the human price chooser now saves $36.14 when the request says “36 dollars and 14 cents.” [SQLite reproduction](eval/interpreter-remediation-21-2) · [Original independent scope diagnostic](eval/interpreter-scope-24) · [Human price audits](eval/price-choice-recovery) · [93-second recording of the research build](docs/visual-qa/recording-21-2)
+The public workshop runs v1.1.4 with interpreter 18.1. On 600 fresh synthetic requests, research interpreter 21.2 increased valid, sourced proposals from 33/360 to 39/360 with zero newly wrong proposals. It also lost five settled-capacity answers and retained ten wrong drafts on protected controls. The release decision was to withhold 21.2. Separately, the corrected human workflow saved the exact price for 135/135 fresh pricing requests, up from 109/135, when an oracle chose the source and amount. [600-case comparison](eval/interpreter-confirmation-600/RESULTS.md) · [Human workflow evidence](eval/price-choice-recovery/FRESH-METHOD.md) · [Watch the research recording](docs/visual-qa/recording-21-2)
 
 ## Try the decision
 

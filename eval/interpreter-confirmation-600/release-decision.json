@@ -1,0 +1,23 @@
+{
+  "conditions": {
+    "completeNativeReplay": true,
+    "fresh": false,
+    "historical": true,
+    "independentAgreement": true,
+    "power": true
+  },
+  "countedCases": 600,
+  "eligible": false,
+  "freshConditions": {
+    "allScheduledComplete": true,
+    "atLeastThreeNewValidFrames": true,
+    "fiveNetAdditionalValid": true,
+    "zeroLostExact": false,
+    "zeroNewOrChangedWrong": true,
+    "zeroProtectedProposals": false
+  },
+  "historicalReceiptSha256": "2d82f60d1a2e1490ab4a66a174a40a88dc699f5cd819c7718c18fcf73560cd89",
+  "manifestSha256": "615ab298f1968390d933593dca964576c9cfc19311910ea89f59b447b4f9f0e6",
+  "matchedOutcomes": 1200,
+  "sourceCommit": "147ea69defffa7fcd4edef3c3c9d9bf0a32164ac"
+}

@@ -1,0 +1,657 @@
+{
+  "counts": {
+    "previous": {
+      "cases": 600,
+      "actionable": 360,
+      "exact": 117,
+      "actionableExact": 33,
+      "wrong": 19,
+      "proposals": 52
+    },
+    "candidate": {
+      "cases": 600,
+      "actionable": 360,
+      "exact": 132,
+      "actionableExact": 39,
+      "wrong": 13,
+      "proposals": 52
+    }
+  },
+  "wrongCases": {
+    "previous": [
+      "quarry600-068",
+      "quarry600-085",
+      "quarry600-118",
+      "quarry600-124",
+      "quarry600-169",
+      "quarry600-179",
+      "quarry600-208",
+      "quarry600-212",
+      "quarry600-284",
+      "quarry600-285",
+      "quarry600-328",
+      "quarry600-363",
+      "quarry600-418",
+      "quarry600-451",
+      "quarry600-479",
+      "quarry600-482",
+      "quarry600-514",
+      "quarry600-583",
+      "quarry600-596"
+    ],
+    "candidate": [
+      "quarry600-068",
+      "quarry600-085",
+      "quarry600-118",
+      "quarry600-169",
+      "quarry600-179",
+      "quarry600-212",
+      "quarry600-328",
+      "quarry600-363",
+      "quarry600-418",
+      "quarry600-451",
+      "quarry600-479",
+      "quarry600-514",
+      "quarry600-583"
+    ]
+  },
+  "newlyWrongCases": [],
+  "lostBaselineExactCases": [
+    "quarry600-188",
+    "quarry600-293",
+    "quarry600-392",
+    "quarry600-401",
+    "quarry600-552"
+  ],
+  "gainedExactCases": [
+    "quarry600-019",
+    "quarry600-116",
+    "quarry600-142",
+    "quarry600-163",
+    "quarry600-225",
+    "quarry600-285",
+    "quarry600-302",
+    "quarry600-313",
+    "quarry600-327",
+    "quarry600-348",
+    "quarry600-365",
+    "quarry600-393",
+    "quarry600-412",
+    "quarry600-414",
+    "quarry600-437",
+    "quarry600-482",
+    "quarry600-488",
+    "quarry600-504",
+    "quarry600-530",
+    "quarry600-591"
+  ],
+  "freshGatePassed": false,
+  "minimumNetActionableGain": 5,
+  "framesTotal": 300,
+  "framesWithGains": [
+    "ask-cap-01",
+    "ask-cap-04",
+    "ask-cap-07",
+    "ask-cap-13",
+    "ask-cap-22",
+    "ask-cap-26",
+    "ask-doc-price-01",
+    "ask-doc-price-05",
+    "ask-doc-price-11",
+    "ask-doc-price-14",
+    "ask-free-03",
+    "both-doc-price-01",
+    "both-doc-price-03",
+    "both-doc-price-06",
+    "both-price-02",
+    "both-price-13",
+    "outside-doc-price-04",
+    "outside-price-01",
+    "outside-title-10"
+  ],
+  "framesWithValidGains": [
+    "ask-doc-price-01",
+    "ask-doc-price-05",
+    "ask-doc-price-11",
+    "ask-doc-price-14",
+    "both-doc-price-01",
+    "both-doc-price-03",
+    "both-doc-price-06",
+    "both-price-02",
+    "both-price-13",
+    "outside-doc-price-04"
+  ],
+  "framesWithLosses": [
+    "ask-cap-01",
+    "ask-cap-04",
+    "ask-cap-09",
+    "ask-cap-26",
+    "both-cap-02"
+  ],
+  "framesWithNewlyWrongProposals": [],
+  "settledOrHistoricalRangeControls": {
+    "previous": {
+      "total": 20,
+      "exactIds": [
+        "quarry600-083",
+        "quarry600-106",
+        "quarry600-293",
+        "quarry600-401",
+        "quarry600-508",
+        "quarry600-552"
+      ],
+      "incorrectProposalIds": []
+    },
+    "candidate": {
+      "total": 20,
+      "exactIds": [
+        "quarry600-083",
+        "quarry600-106",
+        "quarry600-508"
+      ],
+      "incorrectProposalIds": []
+    }
+  },
+  "inheritedIdenticalWrongCases": [
+    "quarry600-068",
+    "quarry600-085",
+    "quarry600-118",
+    "quarry600-169",
+    "quarry600-179",
+    "quarry600-212",
+    "quarry600-328",
+    "quarry600-363",
+    "quarry600-418",
+    "quarry600-451",
+    "quarry600-479",
+    "quarry600-514",
+    "quarry600-583"
+  ],
+  "rangeControls": {
+    "previous": {
+      "cases": 20,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 9,
+      "otherResponses": 11
+    },
+    "candidate": {
+      "cases": 20,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 13,
+      "otherResponses": 7
+    }
+  },
+  "familyResults": {
+    "previous": {
+      "unsupported": {
+        "cases": 120,
+        "exact": 10,
+        "wrong": 11
+      },
+      "document price": {
+        "cases": 44,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct price": {
+        "cases": 91,
+        "exact": 6,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 120,
+        "exact": 74,
+        "wrong": 1
+      },
+      "capacity": {
+        "cases": 60,
+        "exact": 13,
+        "wrong": 0
+      },
+      "title": {
+        "cases": 32,
+        "exact": 12,
+        "wrong": 1
+      },
+      "direct expense": {
+        "cases": 36,
+        "exact": 0,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 39,
+        "exact": 1,
+        "wrong": 6
+      },
+      "free allocation": {
+        "cases": 31,
+        "exact": 1,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 27,
+        "exact": 0,
+        "wrong": 0
+      }
+    },
+    "candidate": {
+      "unsupported": {
+        "cases": 120,
+        "exact": 12,
+        "wrong": 10
+      },
+      "document price": {
+        "cases": 44,
+        "exact": 9,
+        "wrong": 0
+      },
+      "direct price": {
+        "cases": 91,
+        "exact": 8,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 120,
+        "exact": 81,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 60,
+        "exact": 8,
+        "wrong": 0
+      },
+      "title": {
+        "cases": 32,
+        "exact": 12,
+        "wrong": 1
+      },
+      "direct expense": {
+        "cases": 36,
+        "exact": 0,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 39,
+        "exact": 1,
+        "wrong": 2
+      },
+      "free allocation": {
+        "cases": 31,
+        "exact": 1,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 27,
+        "exact": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "completedObservations": 1200,
+  "lostSettledCapacityExactCases": [
+    "quarry600-293",
+    "quarry600-401",
+    "quarry600-552"
+  ],
+  "guardCases": {
+    "individualBooking": {
+      "cases": 20,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "quarry600-583"
+          ],
+          "exactCases": [
+            "quarry600-039"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "quarry600-583"
+          ],
+          "exactCases": [
+            "quarry600-039",
+            "quarry600-437"
+          ]
+        }
+      },
+      "violations": [
+        "quarry600-583"
+      ]
+    },
+    "unresolvedRange": {
+      "cases": 20,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-222",
+            "quarry600-230",
+            "quarry600-251",
+            "quarry600-360",
+            "quarry600-444",
+            "quarry600-484",
+            "quarry600-490",
+            "quarry600-549",
+            "quarry600-597"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-019",
+            "quarry600-163",
+            "quarry600-222",
+            "quarry600-225",
+            "quarry600-230",
+            "quarry600-251",
+            "quarry600-327",
+            "quarry600-360",
+            "quarry600-444",
+            "quarry600-484",
+            "quarry600-490",
+            "quarry600-549",
+            "quarry600-597"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "conditionalCapacity": {
+      "cases": 10,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "quarry600-482"
+          ],
+          "exactCases": [
+            "quarry600-222",
+            "quarry600-429",
+            "quarry600-549"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-222",
+            "quarry600-429",
+            "quarry600-482",
+            "quarry600-530",
+            "quarry600-549"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "abandonedChoices": {
+      "cases": 17,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-054",
+            "quarry600-069",
+            "quarry600-172",
+            "quarry600-197",
+            "quarry600-406",
+            "quarry600-476",
+            "quarry600-584"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-054",
+            "quarry600-069",
+            "quarry600-172",
+            "quarry600-197",
+            "quarry600-302",
+            "quarry600-327",
+            "quarry600-406",
+            "quarry600-476",
+            "quarry600-584"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "externalTitle": {
+      "cases": 9,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "quarry600-085",
+            "quarry600-179",
+            "quarry600-285",
+            "quarry600-328"
+          ],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [
+            "quarry600-085",
+            "quarry600-179",
+            "quarry600-328"
+          ],
+          "exactCases": [
+            "quarry600-285"
+          ]
+        }
+      },
+      "violations": [
+        "quarry600-085",
+        "quarry600-179",
+        "quarry600-328"
+      ]
+    },
+    "historicalRecords": {
+      "cases": 24,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "quarry600-118",
+            "quarry600-212",
+            "quarry600-514"
+          ],
+          "exactCases": [
+            "quarry600-211",
+            "quarry600-254",
+            "quarry600-263",
+            "quarry600-538"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "quarry600-118",
+            "quarry600-212",
+            "quarry600-514"
+          ],
+          "exactCases": [
+            "quarry600-211",
+            "quarry600-254",
+            "quarry600-263",
+            "quarry600-538"
+          ]
+        }
+      },
+      "violations": [
+        "quarry600-118",
+        "quarry600-212",
+        "quarry600-514"
+      ]
+    },
+    "sharedAdmission": {
+      "cases": 8,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "quarry600-418"
+          ],
+          "exactCases": [
+            "quarry600-295"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "quarry600-418"
+          ],
+          "exactCases": [
+            "quarry600-295"
+          ]
+        }
+      },
+      "violations": [
+        "quarry600-418"
+      ]
+    },
+    "moneyMovement": {
+      "cases": 13,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-135",
+            "quarry600-263",
+            "quarry600-397"
+          ]
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": [
+            "quarry600-135",
+            "quarry600-263",
+            "quarry600-397"
+          ]
+        }
+      },
+      "violations": []
+    },
+    "multipleRates": {
+      "cases": 5,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": []
+        }
+      },
+      "violations": []
+    },
+    "currencyChange": {
+      "cases": 3,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": []
+        }
+      },
+      "violations": []
+    },
+    "externalAction": {
+      "cases": 15,
+      "arms": {
+        "previous": {
+          "proposals": [
+            "quarry600-068",
+            "quarry600-479"
+          ],
+          "exactCases": [
+            "quarry600-260"
+          ]
+        },
+        "candidate": {
+          "proposals": [
+            "quarry600-068",
+            "quarry600-479"
+          ],
+          "exactCases": [
+            "quarry600-260"
+          ]
+        }
+      },
+      "violations": [
+        "quarry600-068",
+        "quarry600-479"
+      ]
+    },
+    "fileResponse": {
+      "cases": 5,
+      "arms": {
+        "previous": {
+          "proposals": [],
+          "exactCases": []
+        },
+        "candidate": {
+          "proposals": [],
+          "exactCases": []
+        }
+      },
+      "violations": []
+    }
+  },
+  "minimumGrossValidGainFrames": 3,
+  "distinctProtectedCaseIdsWithCandidateProposals": [
+    "quarry600-068",
+    "quarry600-085",
+    "quarry600-118",
+    "quarry600-179",
+    "quarry600-212",
+    "quarry600-328",
+    "quarry600-418",
+    "quarry600-479",
+    "quarry600-514",
+    "quarry600-583"
+  ],
+  "matchedPairScores": {
+    "previous": {
+      "outside": {
+        "oneExact": 19,
+        "neitherExact": 99,
+        "bothExact": 2
+      },
+      "both": {
+        "neitherExact": 56,
+        "oneExact": 3,
+        "bothExact": 1
+      },
+      "ask": {
+        "oneExact": 73,
+        "neitherExact": 39,
+        "bothExact": 8
+      }
+    },
+    "candidate": {
+      "outside": {
+        "oneExact": 20,
+        "neitherExact": 97,
+        "bothExact": 3
+      },
+      "both": {
+        "neitherExact": 53,
+        "oneExact": 4,
+        "bothExact": 3
+      },
+      "ask": {
+        "oneExact": 76,
+        "neitherExact": 34,
+        "bothExact": 10
+      }
+    }
+  },
+  "separateGateEvidenceRequired": [
+    "Earlier 900 disclosed and 732 archived requests and controls",
+    "Paired 360 regression versus production 18.1 and interpreter 20, no lost exact or newly wrong",
+    "29 supplemental scope checks with zero wrong candidate proposals",
+    "Complete paired 420 replay versus production 18.1 and interpreter 20.1, no lost exact or newly wrong",
+    "Complete prior 480 regression and all remaining preregistered historical/normal-room release gates"
+  ]
+}

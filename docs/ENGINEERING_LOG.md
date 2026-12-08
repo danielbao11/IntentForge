@@ -1,5 +1,9 @@
 # Engineering log
 
+## Fresh 600-case confirmation
+
+All 1,200 outcomes were collected and replayed. The candidate gained 11 valid prices, lost five previously exact capacity decisions and retained ten wrong drafts on protected controls. The net gain was six valid proposals. Two independent grading programs agreed on withholding the release. [Full results](../eval/interpreter-confirmation-600/RESULTS.md) · [Release decision](../eval/interpreter-confirmation-600/release-decision.json) · [Human price confirmation](../eval/price-choice-recovery/FRESH-METHOD.md)
+
 ## Research revision 21.2
 
 The combined research build uses content from commit `147ea69defffa7fcd4edef3c3c9d9bf0a32164ac`. It repaired the five incorrect drafts observed in the separate 24-case SQLite scope test. The old outcomes remain available. The same test still produced six exact results from twelve valid requests after correction. [Original diagnostic](../eval/interpreter-scope-24) · [Corrected replay](../eval/interpreter-remediation-21-2)

@@ -113,5 +113,15 @@ jobs:
           diff -u eval/price-choice-recovery/independent-135.json "$RUNNER_TEMP/human-price-135.json"
           node eval/interpreter-scope-24/replay.mjs
           python3 -B eval/interpreter-scope-24/verify.py --check eval/interpreter-scope-24/summary.json
+      - name: Reproduce the 600-request release decision without inference
+        run: |
+          git fetch --no-tags --depth=1 origin 32ac2fd1334adb6952c1f82475aa30f5f45bbdac
+          python3 -B eval/interpreter-confirmation-600/freeze.py . --verify
+          python3 -B eval/interpreter-confirmation-600/test_grade.py
+          node eval/interpreter-confirmation-600/replay.mjs
+          python3 -B eval/interpreter-confirmation-600/independent.py eval/interpreter-confirmation-600 eval/interpreter-confirmation-600/outcomes.ndjson --output "$RUNNER_TEMP/independent-600.json"
+          diff -u eval/interpreter-confirmation-600/independent-600.json "$RUNNER_TEMP/independent-600.json"
+          python3 -B eval/interpreter-confirmation-600/report.py --verify
+          python3 -B eval/interpreter-confirmation-600/price-diagnosis.py --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo
