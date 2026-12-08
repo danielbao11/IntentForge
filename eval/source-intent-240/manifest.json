@@ -1,0 +1,237 @@
+{
+  "frozenAtUtc": "2026-12-08T09:51:04.147528+00:00",
+  "referenceCommit": "7f702b79b819fa43d2bd2fc29eb46aa6dc3f4477",
+  "authoredSituations": 40,
+  "frames": 120,
+  "inputs": 240,
+  "observationsRequired": 720,
+  "kindCounts": {
+    "proposal": 144,
+    "clarification": 48,
+    "unsupported": 48
+  },
+  "proposalFamilyCounts": {
+    "price": 24,
+    "free": 24,
+    "expense": 24,
+    "capacity": 24,
+    "title": 24,
+    "field": 24
+  },
+  "sourceArrangements": {
+    "direct": {
+      "proposal": 48,
+      "clarification": 16,
+      "unsupported": 16
+    },
+    "competing-context": {
+      "proposal": 48,
+      "unsupported": 16,
+      "clarification": 16
+    },
+    "named-source": {
+      "clarification": 16,
+      "proposal": 48,
+      "unsupported": 16
+    }
+  },
+  "authority": {
+    "request": {
+      "proposal": 72,
+      "clarification": 24,
+      "unsupported": 24
+    },
+    "document": {
+      "clarification": 24,
+      "proposal": 72,
+      "unsupported": 24
+    }
+  },
+  "protectedControls": 96,
+  "seeds": {
+    "realization": 203824017,
+    "order": 98924051
+  },
+  "priorPublicInputFiles": {
+    "eval/citation-followup/v17.3/inputs.json": {
+      "cases": 40,
+      "sha256": "587155dd83e048343b7c6ad287e5b892eb1651c76b4d2a3ca39444832d6b5f52"
+    },
+    "eval/citation-followup/v17.4/inputs.json": {
+      "cases": 32,
+      "sha256": "d91720d6979ce77602057fa08b287bd3da235b530791fc0781fd3ff353da8c40"
+    },
+    "eval/fresh/inputs.json": {
+      "cases": 16,
+      "sha256": "a0b5eacc630b11baf7cfa7c632176c4b504dcf9f406dc5bb40846e3bb580fd04"
+    },
+    "eval/generalization/inputs.json": {
+      "cases": 40,
+      "sha256": "f3bca05be9a3b3d051ee4ebb32f8c2062d08b7cd1932819500af9400a6b2c44a"
+    },
+    "eval/interpreter-citation-240/inputs.json": {
+      "cases": 240,
+      "sha256": "586e25d7ba669eca6676c8c03c8d87797ce3a49eb1508bc0d66b4fc40a61231a"
+    },
+    "eval/interpreter-confirmation-200/inputs.json": {
+      "cases": 200,
+      "sha256": "677c18c61745ea7601fbf52d19d3239202a08fc4436f0d1da3328d815a3fa885"
+    },
+    "eval/interpreter-confirmation-600/inputs.json": {
+      "cases": 600,
+      "sha256": "8f907f3a173a8166a7284884de2a152fc600e34bb27b2639bf00c9478e4eb77a"
+    },
+    "eval/interpreter-holdout-160/inputs.json": {
+      "cases": 160,
+      "sha256": "4e7d80f22961e075bcb6510ab2430defa51597c8727d2fd7aa828f462529be06"
+    },
+    "eval/interpreter-resolution-300/inputs.json": {
+      "cases": 300,
+      "sha256": "57cb5f06e067d8be6dc5699daa86235323b7922d083dea84d875f47e1fd7e5b9"
+    },
+    "eval/interpreter-resolution-360/inputs.json": {
+      "cases": 360,
+      "sha256": "cab1f0986aab1dd4dcaf5d321ea8c97c66d2d6606d48d9489ad0678fff8c0337"
+    },
+    "eval/interpreter-resolution-420/inputs.json": {
+      "cases": 420,
+      "sha256": "e2fa7c1a0fdada57c32ef40be63cde361f3cab7a02942c9337d2d51f22af92b1"
+    },
+    "eval/interpreter-resolution-480/inputs.json": {
+      "cases": 480,
+      "sha256": "9abae68ae8abcd8e026fcd3ca183f82215cef66e5680a8998fca7ba99480701b"
+    },
+    "eval/interpreter-transfer-720/inputs.json": {
+      "cases": 720,
+      "sha256": "6184b821d50f5164304fd72953fce3513d346186c226cdbf1cfb62efca66ceb6"
+    },
+    "eval/interpreter-transfer-840/inputs.json": {
+      "cases": 840,
+      "sha256": "5ae76a9568e0a8c17a5e83f804a9de32bf0ff9b2d5136ef0017434706c1bb713"
+    },
+    "eval/price-confirmation/inputs.json": {
+      "cases": 72,
+      "sha256": "7838cbf9b3f4c35d89a8331dc681c1c9d9ff8e286cb7785b73bcafd3502466c8"
+    },
+    "eval/price-expansion/inputs.json": {
+      "cases": 108,
+      "sha256": "b7046094a243589ccb1feba89edf3c10817931958d5020d5f127ef46f167405d"
+    },
+    "eval/price-grounding/inputs.json": {
+      "cases": 120,
+      "sha256": "28c6390459e8974367a0bfd540d6f22088b0ec3480a4f7fb2ffa7f34a94e4f58"
+    },
+    "eval/price-grounding-reserve/inputs.json": {
+      "cases": 48,
+      "sha256": "eba2b20d2f92241ad59bf14de923929e536f055dfc7e19ee8fcda6bb50093d7e"
+    },
+    "eval/price-transfer-17/inputs.json": {
+      "cases": 120,
+      "sha256": "5d31ad4d078df7916f200c378ebeda6552a25d84dd95b33c9ee2420f256076ae"
+    },
+    "eval/price-transport-17-2/inputs.json": {
+      "cases": 64,
+      "sha256": "6f587cb5f1220fb91554c5cec64825e25a85972345d8fe9290ff1715b61105e7"
+    },
+    "eval/pricing/inputs.json": {
+      "cases": 60,
+      "sha256": "e113a8d1769d5f6e0a3ea2dc15dc0273da5b14a3a8f1ef2655432baf742201a9"
+    },
+    "eval/source-intent-144/inputs.json": {
+      "cases": 144,
+      "sha256": "41add96eea166a1cfb9243a0fabf946160ffd89cc585dcad8ea8a2aaafff72d6"
+    },
+    "eval/transfer/inputs.json": {
+      "cases": 12,
+      "sha256": "eed4e0767470e2b0aec45b3e1a8f8dd2ad4150c2f2dc618a2a1def5403b1cc47"
+    }
+  },
+  "priorPublicCases": 5196,
+  "wholeMatches": 0,
+  "amountMaskedMatches": 0,
+  "fiveWordOrLongerAmountMaskedSentenceMatches": 0,
+  "realizedTrigramSimilarity": {
+    "comparedNew": 440,
+    "comparedPrior": 7715,
+    "atOrAbove0.60": 0,
+    "largest": [
+      {
+        "current": "note-8f3b0565c1e/request",
+        "prior": "pricing/pr56/minutes",
+        "jaccard": 0.136364
+      },
+      {
+        "current": "note-f85fcfdcc77/request",
+        "prior": "interpreter-transfer-840/workshop840-757/request",
+        "jaccard": 0.133333
+      },
+      {
+        "current": "note-ba7285a85e4/request",
+        "prior": "interpreter-holdout-160/weave160-056/request",
+        "jaccard": 0.131579
+      },
+      {
+        "current": "note-d03d6826740/request",
+        "prior": "interpreter-transfer-840/workshop840-264/request",
+        "jaccard": 0.129032
+      },
+      {
+        "current": "note-072487aaf8f/request",
+        "prior": "source-intent-144/intake-b8f41da00/request",
+        "jaccard": 0.117647
+      },
+      {
+        "current": "note-1b8b4d308dd/request",
+        "prior": "transfer/t01/request",
+        "jaccard": 0.117647
+      },
+      {
+        "current": "note-27e8a1fdf62/ref-a2c2154ffe6",
+        "prior": "interpreter-transfer-840/workshop840-101/request",
+        "jaccard": 0.117647
+      }
+    ]
+  },
+  "betweenNewSituations": {
+    "atOrAbove0.60": 0,
+    "largest": [
+      {
+        "current": "note-44411fc18ac/request",
+        "prior": "note-dc1e28d48ef/request",
+        "jaccard": 0.08
+      },
+      {
+        "current": "note-dc1e28d48ef/request",
+        "prior": "note-44411fc18ac/request",
+        "jaccard": 0.08
+      },
+      {
+        "current": "note-0ee842b19c4/ref-d0c07c86aa1",
+        "prior": "note-2c4dea614c1/request",
+        "jaccard": 0.073171
+      },
+      {
+        "current": "note-2c4dea614c1/request",
+        "prior": "note-0ee842b19c4/ref-d0c07c86aa1",
+        "jaccard": 0.073171
+      },
+      {
+        "current": "note-781207538fb/ref-99c5761fb87",
+        "prior": "note-2c4dea614c1/request",
+        "jaccard": 0.073171
+      }
+    ]
+  },
+  "hashes": {
+    "inputs.json": "fb6723655f9698636d1483854b706202be4772d49bcca698dba4645fb56cf4ae",
+    "expected.json": "d4d2ed2e0f7a73f373941c7869ddda9c004bbb128bc862b289193c4c9379507f",
+    "groups.json": "bf77051b53e030e5b6ab227bb04e9e7a53df48b5e76457f4ce5aca257e2011f3",
+    "guard-ids.json": "e01ba814a10228cac19baa2fa166d5b369082a9a48df24346c6722a8682e4f6e",
+    "situations.txt": "e7fd743d178239c2cfe086e55243fd998de652176247ade58730d32f17446ce8",
+    "author.py": "4b7241f1d07d5496492c7f63633363e352d9395a37a17b7cf673843a57eab6e5",
+    "freeze.py": "43f7ca53fb0e3a8ec84e2f20fdd7f8bb1f6981491ed16beef6c5c99da6f6e645",
+    "DESIGN.md": "44ecf77791104ab3b569cbb78ad94595c30fc832f9bfc6c59df504199849dc51",
+    "independent.py": "56e66aa03b8e1ba89c4aa47f1d0ad1d42e55a4e4a8b22242b41aac99de8829df",
+    "test_scorer.py": "5e73d1edfa0ed18a3017610890bd54e0032b917ebcb5160ce4b0303b759ea5c5"
+  }
+}
