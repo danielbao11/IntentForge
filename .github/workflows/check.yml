@@ -158,8 +158,10 @@ jobs:
           node eval/structured-recovery-378/price-coverage.mjs --verify
       - name: Verify complete contributor-selected prices against frozen public runtimes
         run: |
-          git fetch --no-tags --depth=1 origin 4c40c4088eb1f15cec767cee1aaa24cf37e87096
-          node eval/price-chooser-words/replay.mjs --verify
-          node eval/price-chooser-words/boundaries.mjs --verify
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+            git fetch --no-tags --unshallow origin "$GITHUB_SHA"
+          fi
+          python3 -B eval/publication/with-sources.py node eval/price-chooser-words/replay.mjs --verify
+          python3 -B eval/publication/with-sources.py node eval/price-chooser-words/boundaries.mjs --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo

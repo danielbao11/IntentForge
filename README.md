@@ -18,6 +18,8 @@ The research editor also lets a contributor recover a failed request by choosing
 
 A separate pre-collection test exposed a calendar error. Candidate 22 drafted a standing price from a request for a Monday rate. We withdrew it before running this study. Revision 22.1 rejected all three time-limited settings and preserved both standing edits. [Preserved candidate and controls](eval/interpreter-remediation-22-1) · [Earlier 600-case comparison](eval/interpreter-confirmation-600/RESULTS.md) · [93-second research recording](docs/visual-qa/recording-22-1)
 
+This branch preserves the 840-case study before collection. From the repository root, run `python3 -B eval/publication/with-sources.py python3 -B eval/interpreter-transfer-840/verify.py` to verify the original files and both interpreter versions against their public Git trees. The measured results are available in the [completed research report](https://github.com/danielbao11/IntentForge/blob/c391c88a1a39b8fbb35a17f154abb31325fd224c/eval/interpreter-transfer-840/RESULTS.md).
+
 ## Try the decision
 
 1. Open the workshop without creating an account. The room starts with 40 places, eight free tickets, a $25 paid ticket and $650 in planned costs. Maya’s and Leo’s requests are curated examples. Select **Compare 2 changes**. **Read source** opens the team’s accepted funding rule.
