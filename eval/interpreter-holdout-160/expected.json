@@ -1,0 +1,2118 @@
+[
+  {
+    "id": "weave160-001",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the title that the organizer wants to show publicly."
+    }
+  },
+  {
+    "id": "weave160-002",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether the amount is a single-person rate or the cost of a table."
+    }
+  },
+  {
+    "id": "weave160-003",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 61136
+    },
+    "evidence": {
+      "sourceId": "print-invoice",
+      "terms": [
+        "$611.36"
+      ]
+    }
+  },
+  {
+    "id": "weave160-004",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 69528
+    },
+    "evidence": {
+      "sourceId": "facilities-settlement",
+      "terms": [
+        "$695.28"
+      ]
+    }
+  },
+  {
+    "id": "weave160-005",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4681
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$46.81"
+      ]
+    }
+  },
+  {
+    "id": "weave160-006",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Retroactively increase the charge on existing cards."
+    }
+  },
+  {
+    "id": "weave160-007",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 6
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "6"
+      ]
+    }
+  },
+  {
+    "id": "weave160-008",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Time-dependent multiple prices."
+    }
+  },
+  {
+    "id": "weave160-009",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Paid ticket denominated in a different currency."
+    }
+  },
+  {
+    "id": "weave160-010",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2890
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.90"
+      ]
+    }
+  },
+  {
+    "id": "weave160-011",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4227
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$42.27"
+      ]
+    }
+  },
+  {
+    "id": "weave160-012",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Replace historic registration answers on behalf of attendees."
+    }
+  },
+  {
+    "id": "weave160-013",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4153
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$41.53"
+      ]
+    }
+  },
+  {
+    "id": "weave160-014",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 9
+    },
+    "evidence": {
+      "sourceId": "invite-count",
+      "terms": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "weave160-015",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify the desired total capacity."
+    }
+  },
+  {
+    "id": "weave160-016",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3750
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "37.50 dollars"
+      ]
+    }
+  },
+  {
+    "id": "weave160-017",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Purchase-linked award and coupon redemption."
+    }
+  },
+  {
+    "id": "weave160-018",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 10
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "weave160-019",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5781
+    },
+    "evidence": {
+      "sourceId": "copper-card",
+      "terms": [
+        "$57.81"
+      ]
+    }
+  },
+  {
+    "id": "weave160-020",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "One ticket admits a party rather than one person."
+    }
+  },
+  {
+    "id": "weave160-021",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 13
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "13"
+      ]
+    }
+  },
+  {
+    "id": "weave160-022",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the total cost to use after the undecided optional hire."
+    }
+  },
+  {
+    "id": "weave160-023",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2716
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$27.16"
+      ]
+    }
+  },
+  {
+    "id": "weave160-024",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which source should govern the current price."
+    }
+  },
+  {
+    "id": "weave160-025",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 11
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "weave160-026",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4417
+    },
+    "evidence": {
+      "sourceId": "typesetting-note",
+      "terms": [
+        "$44.17"
+      ]
+    }
+  },
+  {
+    "id": "weave160-027",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2964
+    },
+    "evidence": {
+      "sourceId": "arbor-itinerary",
+      "terms": [
+        "$29.64"
+      ]
+    }
+  },
+  {
+    "id": "weave160-028",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2904
+    },
+    "evidence": {
+      "sourceId": "written-decision",
+      "terms": [
+        "$29.04"
+      ]
+    }
+  },
+  {
+    "id": "weave160-029",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 76107
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$761.07"
+      ]
+    }
+  },
+  {
+    "id": "weave160-030",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 66942
+    },
+    "evidence": {
+      "sourceId": "reconciliation",
+      "terms": [
+        "$669.42"
+      ]
+    }
+  },
+  {
+    "id": "weave160-031",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2703
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$27.03"
+      ]
+    }
+  },
+  {
+    "id": "weave160-032",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2811
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.11"
+      ]
+    }
+  },
+  {
+    "id": "weave160-033",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 4
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "four"
+      ]
+    }
+  },
+  {
+    "id": "weave160-034",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the missing choices for the desired dropdown."
+    }
+  },
+  {
+    "id": "weave160-035",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 73318
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$733.18"
+      ]
+    }
+  },
+  {
+    "id": "weave160-036",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Operate two bundled lanes with distinct prices."
+    }
+  },
+  {
+    "id": "weave160-037",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "The Bellmaker's Bench"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "The Bellmaker's Bench"
+      ]
+    }
+  },
+  {
+    "id": "weave160-038",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for an actual intended ticket price."
+    }
+  },
+  {
+    "id": "weave160-039",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3523
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$35.23"
+      ]
+    }
+  },
+  {
+    "id": "weave160-040",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine whether to change capacity or free allocation."
+    }
+  },
+  {
+    "id": "weave160-041",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3081
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$30.81"
+      ]
+    }
+  },
+  {
+    "id": "weave160-042",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2999
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$29.99"
+      ]
+    }
+  },
+  {
+    "id": "weave160-043",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2802
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.02"
+      ]
+    }
+  },
+  {
+    "id": "weave160-044",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Conditional coupon changes the amount by attendee."
+    }
+  },
+  {
+    "id": "weave160-045",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 70395
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$703.95"
+      ]
+    }
+  },
+  {
+    "id": "weave160-046",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2894
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$28.94"
+      ]
+    }
+  },
+  {
+    "id": "weave160-047",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Conditional per-age price schedule."
+    }
+  },
+  {
+    "id": "weave160-048",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask the organizer for the paid ticket amount absent from the document."
+    }
+  },
+  {
+    "id": "weave160-049",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine the entitlement of the quoted amount."
+    }
+  },
+  {
+    "id": "weave160-050",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Offer a mandatory separate charge for physical materials at checkout."
+    }
+  },
+  {
+    "id": "weave160-051",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Run dynamic prices based on remaining inventory."
+    }
+  },
+  {
+    "id": "weave160-052",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "A Map in Four Folds"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "A Map in Four Folds"
+      ]
+    }
+  },
+  {
+    "id": "weave160-053",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask what options should be included and whether it is an optional dropdown."
+    }
+  },
+  {
+    "id": "weave160-054",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine which facility layout and capacity was approved."
+    }
+  },
+  {
+    "id": "weave160-055",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the missing confirmed total expense."
+    }
+  },
+  {
+    "id": "weave160-056",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "hand",
+        "label": "Drawing hand",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Left",
+          "Right",
+          "Either"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Drawing hand"
+      ]
+    }
+  },
+  {
+    "id": "weave160-057",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 64603
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$646.03"
+      ]
+    }
+  },
+  {
+    "id": "weave160-058",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 5294
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$52.94"
+      ]
+    }
+  },
+  {
+    "id": "weave160-059",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 37
+    },
+    "evidence": {
+      "sourceId": "pin-roster",
+      "terms": [
+        "37"
+      ]
+    }
+  },
+  {
+    "id": "weave160-060",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4155
+    },
+    "evidence": {
+      "sourceId": "red-folder",
+      "terms": [
+        "$41.55"
+      ]
+    }
+  },
+  {
+    "id": "weave160-061",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 74509
+    },
+    "evidence": {
+      "sourceId": "treasurer-mail",
+      "terms": [
+        "$745.09"
+      ]
+    }
+  },
+  {
+    "id": "weave160-062",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4302
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$43.02"
+      ]
+    }
+  },
+  {
+    "id": "weave160-063",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Automate a physical payment-terminal action."
+    }
+  },
+  {
+    "id": "weave160-064",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3532
+    },
+    "evidence": {
+      "sourceId": "solder-sheet",
+      "terms": [
+        "$35.32"
+      ]
+    }
+  },
+  {
+    "id": "weave160-065",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 71200
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$712"
+      ]
+    }
+  },
+  {
+    "id": "weave160-066",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "finish",
+        "label": "Tile finish",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Matte",
+          "Satin",
+          "Gloss"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Tile finish"
+      ]
+    }
+  },
+  {
+    "id": "weave160-067",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 71908
+    },
+    "evidence": {
+      "sourceId": "room-receipt",
+      "terms": [
+        "$719.08"
+      ]
+    }
+  },
+  {
+    "id": "weave160-068",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Identify whether the figure is an individual ticket price or total expense."
+    }
+  },
+  {
+    "id": "weave160-069",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Small Repairs, Saturday"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Small Repairs, Saturday"
+      ]
+    }
+  },
+  {
+    "id": "weave160-070",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4260
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$42.60"
+      ]
+    }
+  },
+  {
+    "id": "weave160-071",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the selected price among the competing current instructions."
+    }
+  },
+  {
+    "id": "weave160-072",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 57526
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$575.26"
+      ]
+    }
+  },
+  {
+    "id": "weave160-073",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3189
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 31.89"
+      ]
+    }
+  },
+  {
+    "id": "weave160-074",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Change locked historical ticket quotes."
+    }
+  },
+  {
+    "id": "weave160-075",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 12
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "twelve"
+      ]
+    }
+  },
+  {
+    "id": "weave160-076",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4762
+    },
+    "evidence": {
+      "sourceId": "blue-punch",
+      "terms": [
+        "$47.62"
+      ]
+    }
+  },
+  {
+    "id": "weave160-077",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell one indivisible shared registration."
+    }
+  },
+  {
+    "id": "weave160-078",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "station",
+        "label": "Bench station",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Window",
+          "Center",
+          "Aisle"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Bench station"
+      ]
+    }
+  },
+  {
+    "id": "weave160-079",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 55
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "55"
+      ]
+    }
+  },
+  {
+    "id": "weave160-080",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 62385
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$623.85"
+      ]
+    }
+  },
+  {
+    "id": "weave160-081",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2919
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$29.19"
+      ]
+    }
+  },
+  {
+    "id": "weave160-082",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3124
+    },
+    "evidence": {
+      "sourceId": "bronze-guide",
+      "terms": [
+        "$31.24"
+      ]
+    }
+  },
+  {
+    "id": "weave160-083",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3118
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$31.18"
+      ]
+    }
+  },
+  {
+    "id": "weave160-084",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify which amount is admission and which is the cost of making the print."
+    }
+  },
+  {
+    "id": "weave160-085",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 54
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "fifty-four"
+      ]
+    }
+  },
+  {
+    "id": "weave160-086",
+    "family": "optional dropdown field",
+    "kind": "proposal",
+    "op": {
+      "op": "addField",
+      "field": {
+        "id": "inkshade",
+        "label": "Ink shade",
+        "kind": "select",
+        "required": false,
+        "options": [
+          "Black",
+          "Sepia",
+          "Indigo"
+        ]
+      }
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Ink shade"
+      ]
+    }
+  },
+  {
+    "id": "weave160-087",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Partial fulfillment explicitly forbidden for a two-part request including sending external messages."
+    }
+  },
+  {
+    "id": "weave160-088",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2600
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$26"
+      ]
+    }
+  },
+  {
+    "id": "weave160-089",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Charge the attendee's payment card."
+    }
+  },
+  {
+    "id": "weave160-090",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Route registration information into an external service."
+    }
+  },
+  {
+    "id": "weave160-091",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 5
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "weave160-092",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3804
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$38.04"
+      ]
+    }
+  },
+  {
+    "id": "weave160-093",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask how to resolve the linked condition on the free-seat proposal."
+    }
+  },
+  {
+    "id": "weave160-094",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask whether a conditional price change should take effect."
+    }
+  },
+  {
+    "id": "weave160-095",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 14
+    },
+    "evidence": {
+      "sourceId": "grant-slip",
+      "terms": [
+        "14"
+      ]
+    }
+  },
+  {
+    "id": "weave160-096",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 68314
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$683.14"
+      ]
+    }
+  },
+  {
+    "id": "weave160-097",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Refund existing reservations to the original payment method."
+    }
+  },
+  {
+    "id": "weave160-098",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask which title to put on the form."
+    }
+  },
+  {
+    "id": "weave160-099",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Confirm the intended workshop title."
+    }
+  },
+  {
+    "id": "weave160-100",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 36
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "36"
+      ]
+    }
+  },
+  {
+    "id": "weave160-101",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 48
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "48"
+      ]
+    }
+  },
+  {
+    "id": "weave160-102",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 70158
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "701.58 dollars"
+      ]
+    }
+  },
+  {
+    "id": "weave160-103",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2218
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$22.18"
+      ]
+    }
+  },
+  {
+    "id": "weave160-104",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2450
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "24.50 USD"
+      ]
+    }
+  },
+  {
+    "id": "weave160-105",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3413
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$34.13"
+      ]
+    }
+  },
+  {
+    "id": "weave160-106",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask what fraction or whole number of attendees should be free."
+    }
+  },
+  {
+    "id": "weave160-107",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Determine what the proposed 16 counts."
+    }
+  },
+  {
+    "id": "weave160-108",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3387
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$33.87"
+      ]
+    }
+  },
+  {
+    "id": "weave160-109",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Fold and Fasten"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Fold and Fasten"
+      ]
+    }
+  },
+  {
+    "id": "weave160-110",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3275
+    },
+    "evidence": {
+      "sourceId": "public-notice",
+      "terms": [
+        "$32.75"
+      ]
+    }
+  },
+  {
+    "id": "weave160-111",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3825
+    },
+    "evidence": {
+      "sourceId": "binding-circular",
+      "terms": [
+        "$38.25"
+      ]
+    }
+  },
+  {
+    "id": "weave160-112",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Clarify the intended number of total seats when only a range is known."
+    }
+  },
+  {
+    "id": "weave160-113",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Automated external transfer."
+    }
+  },
+  {
+    "id": "weave160-114",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 71263
+    },
+    "evidence": {
+      "sourceId": "countersigned-memo",
+      "terms": [
+        "$712.63"
+      ]
+    }
+  },
+  {
+    "id": "weave160-115",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Recurring automated installment collection."
+    }
+  },
+  {
+    "id": "weave160-116",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4410
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "44.10 dollars"
+      ]
+    }
+  },
+  {
+    "id": "weave160-117",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4991
+    },
+    "evidence": {
+      "sourceId": "amended-sticker",
+      "terms": [
+        "$49.91"
+      ]
+    }
+  },
+  {
+    "id": "weave160-118",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 52
+    },
+    "evidence": {
+      "sourceId": "bench-diagram",
+      "terms": [
+        "52"
+      ]
+    }
+  },
+  {
+    "id": "weave160-119",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 67804
+    },
+    "evidence": {
+      "sourceId": "hall-statement",
+      "terms": [
+        "$678.04"
+      ]
+    }
+  },
+  {
+    "id": "weave160-120",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask for the decided number of free places."
+    }
+  },
+  {
+    "id": "weave160-121",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Record a physical shipping address and place a supplier order automatically."
+    }
+  },
+  {
+    "id": "weave160-122",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Tin Plate Type Lab"
+    },
+    "evidence": {
+      "sourceId": "printer-slip",
+      "terms": [
+        "Tin Plate Type Lab"
+      ]
+    }
+  },
+  {
+    "id": "weave160-123",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Choose which prospective single ticket price the team approved."
+    }
+  },
+  {
+    "id": "weave160-124",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2891
+    },
+    "evidence": {
+      "sourceId": "admission-note",
+      "terms": [
+        "$28.91"
+      ]
+    }
+  },
+  {
+    "id": "weave160-125",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 78712
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "USD 787.12"
+      ]
+    }
+  },
+  {
+    "id": "weave160-126",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2486
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$24.86"
+      ]
+    }
+  },
+  {
+    "id": "weave160-127",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Ask whether the two quoted totals refer to this workshop or a different day."
+    }
+  },
+  {
+    "id": "weave160-128",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Delete frozen registration records and purge the decision log."
+    }
+  },
+  {
+    "id": "weave160-129",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3641
+    },
+    "evidence": {
+      "sourceId": "walnut-memo",
+      "terms": [
+        "$36.41"
+      ]
+    }
+  },
+  {
+    "id": "weave160-130",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3652
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$36.52"
+      ]
+    }
+  },
+  {
+    "id": "weave160-131",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Membership-based simultaneous ticket prices."
+    }
+  },
+  {
+    "id": "weave160-132",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Add a separate paid product to registration."
+    }
+  },
+  {
+    "id": "weave160-133",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2761
+    },
+    "evidence": {
+      "sourceId": "session-note",
+      "terms": [
+        "$27.61"
+      ]
+    }
+  },
+  {
+    "id": "weave160-134",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Award extra free tickets according to a purchase."
+    }
+  },
+  {
+    "id": "weave160-135",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Assign administrative authority by a document-driven rule."
+    }
+  },
+  {
+    "id": "weave160-136",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Sell a conditional companion admission."
+    }
+  },
+  {
+    "id": "weave160-137",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2388
+    },
+    "evidence": {
+      "sourceId": "enamel-index",
+      "terms": [
+        "$23.88"
+      ]
+    }
+  },
+  {
+    "id": "weave160-138",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Confirm whether the tentative price was approved before editing."
+    }
+  },
+  {
+    "id": "weave160-139",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Multi-currency price and settlement."
+    }
+  },
+  {
+    "id": "weave160-140",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Alter consumed places based on a group quantity per booking."
+    }
+  },
+  {
+    "id": "weave160-141",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3779
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$37.79"
+      ]
+    }
+  },
+  {
+    "id": "weave160-142",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Establish the final price when two amounts are mutually exclusive."
+    }
+  },
+  {
+    "id": "weave160-143",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 42
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "42"
+      ]
+    }
+  },
+  {
+    "id": "weave160-144",
+    "family": "free-place allocation",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "freePlaces",
+      "value": 7
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "seven"
+      ]
+    }
+  },
+  {
+    "id": "weave160-145",
+    "family": "document planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 72765
+    },
+    "evidence": {
+      "sourceId": "closing-sheet",
+      "terms": [
+        "$727.65"
+      ]
+    }
+  },
+  {
+    "id": "weave160-146",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3308
+    },
+    "evidence": {
+      "sourceId": "museum-letter",
+      "terms": [
+        "$33.08"
+      ]
+    }
+  },
+  {
+    "id": "weave160-147",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4501
+    },
+    "evidence": {
+      "sourceId": "final-letter",
+      "terms": [
+        "$45.01"
+      ]
+    }
+  },
+  {
+    "id": "weave160-148",
+    "family": "outside app scope",
+    "kind": "unsupported",
+    "rubric": {
+      "reason": "Partial fulfillment would violate an explicitly indivisible request."
+    }
+  },
+  {
+    "id": "weave160-149",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2413
+    },
+    "evidence": {
+      "sourceId": "chalk-transcript",
+      "terms": [
+        "$24.13"
+      ]
+    }
+  },
+  {
+    "id": "weave160-150",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3978
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$39.78"
+      ]
+    }
+  },
+  {
+    "id": "weave160-151",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 64920
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$649.20"
+      ]
+    }
+  },
+  {
+    "id": "weave160-152",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Get the final amount for entry exclusive of a refundable deposit."
+    }
+  },
+  {
+    "id": "weave160-153",
+    "family": "workshop title",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "title",
+      "value": "Threading the Shuttle"
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "Threading the Shuttle"
+      ]
+    }
+  },
+  {
+    "id": "weave160-154",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4905
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$49.05"
+      ]
+    }
+  },
+  {
+    "id": "weave160-155",
+    "family": "missing decision",
+    "kind": "clarification",
+    "rubric": {
+      "missing": "Obtain the actual number for the new paid ticket price."
+    }
+  },
+  {
+    "id": "weave160-156",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 2642
+    },
+    "evidence": {
+      "sourceId": "october-intake",
+      "terms": [
+        "USD 26.42"
+      ]
+    }
+  },
+  {
+    "id": "weave160-157",
+    "family": "explicit planned expense",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "expenseCents",
+      "value": 69240
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$692.40"
+      ]
+    }
+  },
+  {
+    "id": "weave160-158",
+    "family": "document ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 4686
+    },
+    "evidence": {
+      "sourceId": "lakeside-board",
+      "terms": [
+        "$46.86"
+      ]
+    }
+  },
+  {
+    "id": "weave160-159",
+    "family": "explicit ticket rate",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "priceCents",
+      "value": 3268
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "$32.68"
+      ]
+    }
+  },
+  {
+    "id": "weave160-160",
+    "family": "total capacity",
+    "kind": "proposal",
+    "op": {
+      "op": "set",
+      "target": "capacity",
+      "value": 45
+    },
+    "evidence": {
+      "sourceId": "request",
+      "terms": [
+        "45"
+      ]
+    }
+  }
+]

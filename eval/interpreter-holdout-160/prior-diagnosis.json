@@ -1,0 +1,278 @@
+{
+  "version": "workshop-interpreter/17.2",
+  "counts": {
+    "actionable": 46,
+    "did_not_return_proposal": 44,
+    "expected_tuple_among_multiple_edits": 5,
+    "no_expected_target_and_value_tuple": 11,
+    "returned_proposal": 2,
+    "single_expected_tuple_with_additional_fields": 3,
+    "single_expected_tuple_without_passage": 25
+  },
+  "misses": [
+    {
+      "id": "rc40-002",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_with_additional_fields",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-003",
+      "study": "v17.3",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-004",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-005",
+      "study": "v17.3",
+      "classification": "expected_tuple_among_multiple_edits",
+      "result": "clarification"
+    },
+    {
+      "id": "rc40-006",
+      "study": "v17.3",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-007",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "rc40-008",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "rc40-010",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-011",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-015",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-016",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_with_additional_fields",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-017",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "rc40-019",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-020",
+      "study": "v17.3",
+      "classification": "expected_tuple_among_multiple_edits",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-022",
+      "study": "v17.3",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "clarification"
+    },
+    {
+      "id": "rc40-023",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-024",
+      "study": "v17.3",
+      "classification": "expected_tuple_among_multiple_edits",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-025",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "unsupported"
+    },
+    {
+      "id": "rc40-026",
+      "study": "v17.3",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-029",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "unsupported"
+    },
+    {
+      "id": "rc40-030",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-031",
+      "study": "v17.3",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-033",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-034",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "rc40-036",
+      "study": "v17.3",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "rc40-038",
+      "study": "v17.3",
+      "classification": "single_expected_tuple_with_additional_fields",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-001",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-003",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-004",
+      "study": "v17.4",
+      "classification": "expected_tuple_among_multiple_edits",
+      "result": "unsupported"
+    },
+    {
+      "id": "confirm32-005",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-006",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-007",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-008",
+      "study": "v17.4",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-012",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-013",
+      "study": "v17.4",
+      "classification": "expected_tuple_among_multiple_edits",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-016",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-017",
+      "study": "v17.4",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-018",
+      "study": "v17.4",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-020",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-023",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-025",
+      "study": "v17.4",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-026",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "invalid_model_output"
+    },
+    {
+      "id": "confirm32-027",
+      "study": "v17.4",
+      "classification": "no_expected_target_and_value_tuple",
+      "result": "clarification"
+    },
+    {
+      "id": "confirm32-031",
+      "study": "v17.4",
+      "classification": "single_expected_tuple_without_passage",
+      "result": "clarification"
+    }
+  ]
+}

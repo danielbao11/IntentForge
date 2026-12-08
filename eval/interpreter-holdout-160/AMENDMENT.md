@@ -1,0 +1,5 @@
+# Pre-dispatch clarification
+
+While preparing the study, a first local manifest was calculated using a stricter absolute-zero candidate-error criterion. Before releasing any inputs to the trial runner, the release owner clarified that deployment must introduce zero **new** wrong proposals on matched cases. The analysis retains each inherited error and reports the total for each arm. The scorer also restricts additional citations to the authorized source, request or standing brief. A selected but unrelated distractor cannot be credited merely because its text is real. These clarifications affect only the written scoring policy. The 160 inputs, 56 source texts, their versions and all expected outcomes stayed byte-identical. No trial output had been obtained or inspected.
+
+Draft manifest SHA-256 `20f91c4772d198cb09945b5b6731189c311e612b4f37665809df02744e013b75`. The draft protocol, checker and manifest are preserved under `pre-dispatch-draft/`. See the active `DESIGN.md` and `manifest.json` for the final registered criteria.
