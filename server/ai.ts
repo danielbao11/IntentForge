@@ -1,4 +1,7 @@
 import { selectedEditScope } from "./selected-edit-scope.ts";
+import { explicitDropdownProof } from "./explicit-dropdown-proof.ts";
+import { proofSource } from "./proof-source.ts";
+import { sourceBoundScalar } from "./source-proof.ts";
 import { citedPriceQuestion } from "./cited-price-question.ts";
 import {
   controllingSource,
@@ -52,7 +55,10 @@ import { citedCentEdit } from "./cited-cent-edit.ts";
 import { confirmedExpense } from "./workshop-fields.ts";
 import { canonical } from "../packages/semantic-engine/index.ts";
 import type { Op } from "../packages/semantic-engine/types.ts";
-import { validateOp } from "../packages/semantic-engine/validation.ts";
+import {
+  InvalidCandidate,
+  validateOp,
+} from "../packages/semantic-engine/validation.ts";
 import { demand, id, now, Problem } from "./store.ts";
 import type { Actor, BoundSource, State } from "./model.ts";
 import { dataSummary, reviewedRules } from "./model.ts";
@@ -126,6 +132,7 @@ export const SETTING_PROOF_REVISION = "workshop-interpreter/22";
 export const CALENDAR_SCOPE_REVISION = "workshop-interpreter/22.1";
 export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
+export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
 const usesDelegatedDecision = (revision: string) =>
   revision === PROMPT_REVISION || revision === SELECTED_EDIT_REVISION;
 const usesCalendarScope = (revision: string) =>
@@ -209,6 +216,7 @@ export function requestPreflight(
   spec: State["spec"] | undefined,
   revision: string = PROMPT_REVISION,
 ) {
+  if (revision === SOURCE_PROOF_REVISION) revision = SELECTED_EDIT_REVISION;
   const scope = requestScopeRefusal(request, revision);
   if (scope)
     return {
@@ -853,6 +861,7 @@ export function readExplicitOutcome(
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
+  if (revision === SOURCE_PROOF_REVISION) revision = SELECTED_EDIT_REVISION;
   const proposal = readExplicitDirective(context, revision, sourceTitles);
   if (!proposal) return;
   return usesIssuedDecision(revision)
@@ -868,7 +877,7 @@ export function readExplicitDecision(
   return readExplicitOutcome(context, revision, sourceTitles)?.output;
 }
 
-export async function interpret(
+async function interpretWithRevision(
   provider: Provider,
   room: string,
   actor: string,
@@ -1830,4 +1839,112 @@ export async function interpret(
     reason: failure,
     code: "invalid_model_output",
   };
+}
+
+// New reading is opt-in. Preserve a successful draft, an explicit scope veto,
+// provider failures, quotas and previously reserved attempts. The fallback
+// checks an independently stated edit only after the original reader declines.
+export async function interpret(
+  provider: Provider,
+  room: string,
+  actor: string,
+  context: ReturnType<typeof freezeContext>,
+  revision:
+    | Parameters<typeof interpretWithRevision>[4]
+    | typeof SOURCE_PROOF_REVISION = PROMPT_REVISION,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  const previous = await interpretWithRevision(
+    provider,
+    room,
+    actor,
+    context,
+    revision === SOURCE_PROOF_REVISION ? SELECTED_EDIT_REVISION : revision,
+    sourceTitles,
+  );
+  if (
+    revision !== SOURCE_PROOF_REVISION ||
+    previous.output?.kind === "proposal" ||
+    context.previousRequest ||
+    context.thread.length ||
+    !previous.attempts.length
+  )
+    return previous;
+  if (
+    previous.code &&
+    !["invalid_model_output", "price_source_question"].includes(previous.code)
+  )
+    return previous;
+  const selected = proofSource(context.request, context.sources, sourceTitles);
+  if (!selected) return previous;
+  const proposal =
+    sourceBoundScalar(selected, context.spec) ??
+    explicitDropdownProof(
+      context.request,
+      selected.source,
+      selected.title,
+      context.spec,
+    );
+  if (
+    !proposal ||
+    scopeOfProposal(
+      context.request,
+      proposal.ops,
+      proposal.refs,
+      context.sources,
+      sourceTitles,
+    ) ||
+    decisionApplicability(
+      context.request,
+      proposal.ops,
+      proposal.refs,
+      context.sources,
+      true,
+    )
+  )
+    return previous;
+  const [op] = proposal.ops;
+  if (
+    op.op === "set" &&
+    op.target === "priceCents" &&
+    priceScopeClarification(
+      context.request,
+      op.value,
+      proposal.refs,
+      context.sources,
+    )
+  )
+    return previous;
+  try {
+    const checked = validateOutput(proposal, context.sources);
+    const reviewed = reviewProposal(
+      context,
+      checked,
+      SELECTED_EDIT_REVISION,
+      sourceTitles,
+    );
+    const output = reviewed.output;
+    if (
+      output.kind !== "proposal" ||
+      canonical(output.ops) !== canonical(proposal.ops) ||
+      !proposal.refs.every((ref) =>
+        output.refs.some(
+          (kept) => kept.sourceId === ref.sourceId && kept.quote === ref.quote,
+        ),
+      )
+    )
+      return previous;
+    return {
+      output,
+      attempts: previous.attempts,
+      code: "source_verified_edit",
+    };
+  } catch (e) {
+    if (
+      !(e instanceof InvalidCandidate) &&
+      (!(e instanceof Problem) || e.code !== "invalid_model_output")
+    )
+      throw e;
+    return previous;
+  }
 }

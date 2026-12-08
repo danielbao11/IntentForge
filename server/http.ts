@@ -54,6 +54,7 @@ import {
   TARGET_SCOPE_REVISION,
   CORRECTIVE_SCOPE_REVISION,
   SELECTED_EDIT_REVISION,
+  SOURCE_PROOF_REVISION,
   CALENDAR_SCOPE_REVISION,
   SETTING_PROOF_REVISION,
   PROMPT_REVISION,
@@ -70,6 +71,7 @@ import {
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
+    | typeof SOURCE_PROOF_REVISION
     | typeof SELECTED_EDIT_REVISION
     | typeof CALENDAR_SCOPE_REVISION
     | typeof PROMPT_REVISION
