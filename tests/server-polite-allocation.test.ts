@@ -3,7 +3,7 @@ import test from "node:test";
 import { createApp } from "../server/http.ts";
 import { createLocalStore } from "../server/local-store.ts";
 import {
-  POLITE_ALLOCATION_REVISION,
+  SOURCE_AUTHORITY_REVISION,
   SOURCE_PROOF_REVISION,
 } from "../server/ai.ts";
 
@@ -75,7 +75,7 @@ async function workshop(revision: string) {
 
 test("the original 23 failure and 23.1 pending edit travel through the normal authenticated endpoint", async () => {
   const baseline = await workshop(SOURCE_PROOF_REVISION),
-    fix = await workshop(POLITE_ALLOCATION_REVISION);
+    fix = await workshop(SOURCE_AUTHORITY_REVISION);
   try {
     const old = await baseline.ask(original);
     assert.equal(old.attempts, 1);
@@ -107,7 +107,7 @@ test("the original 23 failure and 23.1 pending edit travel through the normal au
 });
 
 test("room-wide free-place requests derive a new amount; unchanged or oversized totals ask a question", async () => {
-  const fix = await workshop(POLITE_ALLOCATION_REVISION);
+  const fix = await workshop(SOURCE_AUTHORITY_REVISION);
   try {
     for (const [text, n] of [
       ["Could our workshop offer 17 complimentary seats overall?", 17],
@@ -138,7 +138,7 @@ test("room-wide free-place requests derive a new amount; unchanged or oversized 
 
 test("a polite modal alone cannot supply global authority, and an unrelated failure stays a failure", async () => {
   const old = await workshop(SOURCE_PROOF_REVISION),
-    fix = await workshop(POLITE_ALLOCATION_REVISION);
+    fix = await workshop(SOURCE_AUTHORITY_REVISION);
   try {
     for (const text of [
       "Could the workshop afford to have 13 free places in total?",
