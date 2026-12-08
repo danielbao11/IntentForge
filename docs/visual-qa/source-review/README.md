@@ -13,3 +13,5 @@ The updated desktop thread shows the original passage, its pinned version and th
 The screenshots show the real browser client. The stale and clarification states use synthetic proposal snapshots. The expense state was persisted through the normal room API with a deliberately malformed provider fixture. Keyboard focus, editable replies, manual recovery and confirmed-price submission were exercised by the browser suite. The fixtures used zero hosted model calls.
 
 From a local build, run `npm run test:browser`. [Clarification and citation assertions](../../../tests/browser-interpretation.mjs) · [Persisted error recovery](../../../tests/browser-failed-request.mjs) · [Working ticket-price recovery](../../../tests/browser-price-confirmation.mjs)
+
+[Watch the 93-second workshop walkthrough on local revision 23.1](recording/README.md).

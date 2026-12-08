@@ -1,0 +1,20 @@
+diff --git a/server/local.ts b/server/local.ts
+index 4fe4db1..71d4430 100644
+--- a/server/local.ts
++++ b/server/local.ts
+@@ -2,6 +2,7 @@ import { createServer } from "node:http";
+ import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
+ import { resolve, dirname, extname, sep } from "node:path";
+ import { fileURLToPath } from "node:url";
++import { SOURCE_AUTHORITY_REVISION } from "./ai.ts";
+ import { createApp } from "./http.ts";
+ import { createLocalStore } from "./local-store.ts";
+ import { purge } from "./store.ts";
+@@ -13,6 +14,7 @@ if (dbPath !== ":memory:")
+   mkdirSync(dirname(dbPath), { recursive: true, mode: 0o700 });
+ const store = createLocalStore(dbPath),
+   api = createApp(store, {
++    interpreterRevision: SOURCE_AUTHORITY_REVISION,
+     audit:
+       process.env.INTENTFORGE_LOG === "1"
+         ? (entry) => console.info(JSON.stringify(entry))

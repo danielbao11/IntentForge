@@ -1,0 +1,177 @@
+{
+  "kind": "local-research-recording",
+  "interpreter": "workshop-interpreter/23.1",
+  "publicBaseCommit": "355bdb38c43109dd647cbc596158588b99aaf293",
+  "webTree": "d91354b549e7a3c36073bcda0d3f2089ac845348",
+  "localServerSourceSha256": "e2e38f7d24915b7f908ed4726f036619171b849749b0a45b6bc7e1e5e38aaba1",
+  "localOverrideSha256": "c432f3f4bfc9c9d439dcc85b70a5249dc821f9f8ed7ddade262d2c46b3fa1218",
+  "rendererScriptSha256": "e74c47bf851b816219427afb96174cd2440b50159980b3d77eb40d6464fd49f9",
+  "packageLockSha256": "9fd2cefe5de0eef1e5e63363cc3e0952cb4321361101ae75555e5eb37c1fc4ae",
+  "captureStartUtc": "2026-12-08T10:00:06.833Z",
+  "captureEndUtc": "2026-12-08T10:01:40.334Z",
+  "fictionalData": true,
+  "source": "Local Node server, in-memory SQLite, separate interactive JavaScript proof sheet. The guided requests are curated examples.",
+  "media": {
+    "filename": "workshop-23.1.mp4",
+    "bytes": 3173477,
+    "sha256": "86e1172d35b5569ee6cd2661372bd63146063935ae19df1fa5368b97227f18ec",
+    "codec": "H.264",
+    "durationSeconds": 93,
+    "width": 1440,
+    "height": 994,
+    "framesPerSecond": 25,
+    "audioTracks": 0,
+    "captions": "workshop.vtt",
+    "captionCues": 15,
+    "captionSha256": "eb47eedc4e2059537dc00a581c41bf37b7ed5a999f500a9fbd00992cf62bd6b3",
+    "poster": "combined-preview.png",
+    "posterTimeSeconds": 34,
+    "posterSha256": "d01c1efc0b251f7a71d5f37497695d27b59120b0d16f1e655c78b1b53f51fabe"
+  },
+  "roomProof": {
+    "source": "Local SQLite room and standalone proof sheet; fictional workshop",
+    "accepted": {
+      "head": 2,
+      "capacity": 40,
+      "freePlaces": 12,
+      "priceCents": 2700,
+      "expenseCents": 75000,
+      "priceDecisionCents": 2700,
+      "registrations": [
+        {
+          "ticketTier": "paid",
+          "quotedPriceCents": 2700,
+          "creationRevision": 2
+        }
+      ]
+    },
+    "modelRequests": 0,
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "roomPostStatus": {
+      "rooms": [
+        201
+      ],
+      "preview": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "approve": [
+        200
+      ],
+      "apply": [
+        200
+      ],
+      "register": [
+        200
+      ]
+    },
+    "exportedWitness": {
+      "format": "intentforge-counterexample/v2",
+      "filename": "workshop-counterexample.json",
+      "balanceCents": -200
+    }
+  },
+  "independentBalanceChecksCents": {
+    "initialTicketCombinedCandidate": -5000,
+    "chosenFuturePrice": 600,
+    "fourEarlierQuotes": -200
+  },
+  "playback": {
+    "chromium": "151.0.7922.34",
+    "playbackStartUtc": "2026-12-08T10:02:01.020Z",
+    "playbackEndUtc": "2026-12-08T10:03:35.006Z",
+    "externalRequests": 0,
+    "continuousPlaybackEnded": true,
+    "playedSeconds": 93,
+    "decodedFrames": 2778,
+    "advancedSeconds": 0.70101,
+    "durationSeconds": 93,
+    "decodedWidth": 1440,
+    "decodedHeight": 994,
+    "samples": [
+      {
+        "time": 2,
+        "cue": "This fictional workshop has 40 places. The team agreed that ticket revenue at capacity must cover its costs.",
+        "pixelSampleSha256": "c85e8fc8cd195a6d0b904a316f84bf2563a6341c3fae3674c1c8c8512d2805a4"
+      },
+      {
+        "time": 34,
+        "cue": "Together they leave 28 paid places at $25. The $700 in modeled revenue falls $50 short.",
+        "pixelSampleSha256": "faa184c1b800f356d303f7c14395b75aa75fddf15340f2658909eb4a64fae847"
+      },
+      {
+        "time": 52,
+        "cue": "At $27, both requests fit with $6 to spare. Earlier registrations keep their original quotes.",
+        "pixelSampleSha256": "84862f132bbe186f7bd0be7ef1cf605110f054be745b52f8d63fba03f6635788"
+      },
+      {
+        "time": 71,
+        "cue": "The application and the price decision advance together to revision 2.",
+        "pixelSampleSha256": "ff4698859f391ab611bf05e39ed9cf6b19fd7b5ff76165bde9fbd4a3d0761cdb"
+      },
+      {
+        "time": 81,
+        "cue": "The new registration is stored at $27 with its creation revision.",
+        "pixelSampleSha256": "178dbb0134c0e655b4e61e8d995fb48bb166e8a1be87552e86d2e3c55abf8c37"
+      },
+      {
+        "time": 91,
+        "cue": "In the proof sheet, four older $25 quotes turn the $6 surplus into a $2 shortfall. Export the witness to replay it.",
+        "pixelSampleSha256": "31c483909105b3671640723af2fc55f8258824fc5faff1a2f711ca88575d657c"
+      }
+    ],
+    "captionCues": 15,
+    "movieSha256": "86e1172d35b5569ee6cd2661372bd63146063935ae19df1fa5368b97227f18ec",
+    "captionSha256": "eb47eedc4e2059537dc00a581c41bf37b7ed5a999f500a9fbd00992cf62bd6b3"
+  },
+  "visualReview": {
+    "sampledSeconds": [
+      2,
+      8,
+      14,
+      19,
+      23,
+      29,
+      34,
+      40,
+      47,
+      52,
+      61,
+      66,
+      71,
+      75,
+      81,
+      86,
+      91
+    ],
+    "frameSha256": {
+      "2": "a299b28dd575d60b966e559e22b8ab0200a34f00d224efef9d24725376710e3d",
+      "8": "2c0470d0194989fec1ef68b90fe380bd1f5b438441da3570503963736fb073de",
+      "14": "1310f59374147f690d6d101590651ee4d979c4fc352d0d73e5ae9789cc19cde9",
+      "19": "46cd7a84e3f13e957d0821d8dc8664571b4ee0e41eadfdb008a389c0c5795c47",
+      "23": "2af16543f9f9ba63997cac14433800eed165d8a71526283b97d2b79fe2374227",
+      "29": "fb443838921b5426afb67a6d73577be81052aa42ea56ae298f1e4f691bd8a94a",
+      "34": "d01c1efc0b251f7a71d5f37497695d27b59120b0d16f1e655c78b1b53f51fabe",
+      "40": "fdff6e748cf52ad9109eec9ae8dc21c5f1b89e49307b01a71f4095780b4ccc00",
+      "47": "0169e58da6983bb35058887ba00aa81b27b7814f352bdd5fe67c3c278c66b895",
+      "52": "931dbdc78964f918e473d7779af9f2e761a8b45d63142ad1a89f3d52056adb50",
+      "61": "8f6c86833e1fda17329e80c6ddd8f0fc63c2244dc9a519a71733664b9db57c45",
+      "66": "63d2f350f0335a1b3f833ee0627187a9a47c540d9f899b7c5f7860fcfc0edb94",
+      "71": "a3c7a04a8dc9ec0e4413b63d50daa20bb000d7b8012a05e848a056d16fc24eaf",
+      "75": "8ea90de07f873e07b33a65a624d23e59f1192f4f8956523949883b1f701eb561",
+      "81": "6292651b6e9c6ad36de6be7e8b4a277290bddfc442399c9b69739693bbddd154",
+      "86": "71f32d0261d96d21d69479c17c2160422e13944dea029516b89576f62def6624",
+      "91": "1fb4ae381619576a32b5db80b3758396fe8041caacef8884acdc1a2a0030c941"
+    },
+    "observations": [
+      "The $50 combined gap, prior $25 decision and available alternatives are visible in the working app at 34 seconds.",
+      "The organizer moves from reviewed terms and explicit approval to accepted revision 2, then registers a fictional attendee at $27.",
+      "The closing proof sheet displays four earlier $25 quotes, the $2 shortfall and the completed witness export."
+    ],
+    "scope": "17 sampled frames were inspected as contact sheets. Frames at 34 and 91 seconds were also inspected at original size."
+  }
+}
