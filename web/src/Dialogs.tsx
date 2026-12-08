@@ -726,12 +726,13 @@ export function Thread({
           revision {p.baseHead} was {money(p.priceConfirmation.previousCents)}.
         </p>
       )}
-      {p.inference?.code === "source_verified_edit" && (
-        <p className="fine">
-          The workshop matched this edit to the quoted instruction. Review the
-          source and preview the change before accepting it.
-        </p>
-      )}
+      {p.mode !== "explicit directive" &&
+        p.inference?.code === "source_verified_edit" && (
+          <p className="fine">
+            The workshop matched this edit to the quoted instruction. Review the
+            source and preview the change before accepting it.
+          </p>
+        )}
       {p.ops.length > 0 &&
         p.inference?.code !== "source_verified_edit" &&
         p.inference?.attempts?.some((attempt) => attempt.readback) && (

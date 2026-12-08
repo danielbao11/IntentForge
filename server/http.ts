@@ -56,6 +56,7 @@ import {
   SELECTED_EDIT_REVISION,
   SOURCE_PROOF_REVISION,
   SOURCE_AUTHORITY_REVISION,
+  WORKSHOP_ASSIGNMENT_REVISION,
   CALENDAR_SCOPE_REVISION,
   SETTING_PROOF_REVISION,
   PROMPT_REVISION,
@@ -72,6 +73,7 @@ import {
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
+    | typeof WORKSHOP_ASSIGNMENT_REVISION
     | typeof SOURCE_AUTHORITY_REVISION
     | typeof SOURCE_PROOF_REVISION
     | typeof SELECTED_EDIT_REVISION
@@ -624,6 +626,8 @@ export function createApp(store: Store, options: Options = {}) {
                 sourceTitles,
               );
         const reading = candidateReading?.output;
+        if (candidateReading?.code === "source_verified_edit")
+          scopeCode = candidateReading.code;
         const direct = reading?.kind === "proposal" ? reading : undefined;
         if (reading && reading.kind !== "proposal") {
           scopeRefusal = reading;

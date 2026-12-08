@@ -1,3 +1,5 @@
+import { proposedSettingScope } from "./proposed-setting-scope.ts";
+import { workshopAssignment } from "./workshop-assignment.ts";
 import {
   conditionalCapacityQuestion,
   settledSourceEdit,
@@ -139,6 +141,7 @@ export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
 export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
 export const SOURCE_AUTHORITY_REVISION = "workshop-interpreter/23.1";
+export const WORKSHOP_ASSIGNMENT_REVISION = "workshop-interpreter/23.2";
 const usesDelegatedDecision = (revision: string) =>
   revision === PROMPT_REVISION || revision === SELECTED_EDIT_REVISION;
 const usesCalendarScope = (revision: string) =>
@@ -223,6 +226,7 @@ export function requestPreflight(
   revision: string = PROMPT_REVISION,
 ) {
   if (
+    revision === WORKSHOP_ASSIGNMENT_REVISION ||
     revision === SOURCE_AUTHORITY_REVISION ||
     revision === SOURCE_PROOF_REVISION
   )
@@ -900,11 +904,47 @@ function checkCapacityAuthority<T extends { output: Output | null }>(
     : reading;
 }
 
+function checkedWorkshopAssignment(
+  context: ReturnType<typeof freezeContext>,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  if (context.previousRequest || context.thread.length) return;
+  const draft = checkedSourceEdit(
+    context,
+    workshopAssignment(context, sourceTitles),
+    sourceTitles,
+  );
+  if (!draft || proposedSettingScope(context.request, draft)) return;
+  return checkCapacityAuthority(
+    { output: draft, code: "source_verified_edit" },
+    context,
+    sourceTitles,
+  );
+}
+
 export function readExplicitOutcome(
   context: ReturnType<typeof freezeContext>,
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
-) {
+): { output: Output; code: string } | undefined {
+  if (revision === WORKSHOP_ASSIGNMENT_REVISION) {
+    const earlier = readExplicitOutcome(
+      context,
+      SOURCE_AUTHORITY_REVISION,
+      sourceTitles,
+    );
+    if (earlier?.output.kind === "proposal") {
+      const refused = proposedSettingScope(context.request, earlier.output);
+      if (refused)
+        return (
+          checkedWorkshopAssignment(context, sourceTitles) ?? {
+            output: refused,
+            code: "requested_setting_scope",
+          }
+        );
+    }
+    return earlier ?? checkedWorkshopAssignment(context, sourceTitles);
+  }
   const followup = revision === SOURCE_AUTHORITY_REVISION;
   if (followup) {
     const result = reviewedAllocation(context, sourceTitles);
@@ -1905,9 +1945,43 @@ export async function interpret(
   revision:
     | Parameters<typeof interpretWithRevision>[4]
     | typeof SOURCE_PROOF_REVISION
-    | typeof SOURCE_AUTHORITY_REVISION = PROMPT_REVISION,
+    | typeof SOURCE_AUTHORITY_REVISION
+    | typeof WORKSHOP_ASSIGNMENT_REVISION = PROMPT_REVISION,
   sourceTitles?: ReadonlyMap<string, string>,
 ): Promise<Awaited<ReturnType<typeof interpretWithRevision>>> {
+  if (revision === WORKSHOP_ASSIGNMENT_REVISION) {
+    const preflight = requestPreflight(
+      context.request,
+      context.previousRequest || context.thread.length
+        ? undefined
+        : context.spec,
+      revision,
+    );
+    if (preflight) return { ...preflight, attempts: [] };
+    const direct = readExplicitOutcome(context, revision, sourceTitles);
+    if (direct) return { ...direct, attempts: [] };
+    const earlier = await interpret(
+      provider,
+      room,
+      actor,
+      context,
+      SOURCE_AUTHORITY_REVISION,
+      sourceTitles,
+    );
+    const refused =
+      earlier.output?.kind === "proposal"
+        ? proposedSettingScope(context.request, earlier.output)
+        : undefined;
+    // Match the complete room context. Preserve explicit scope decisions,
+    // provider errors, quotas and conversational revisions.
+    return refused
+      ? {
+          attempts: earlier.attempts,
+          output: refused,
+          code: "requested_setting_scope",
+        }
+      : earlier;
+  }
   const followup = revision === SOURCE_AUTHORITY_REVISION;
   if (revision === SOURCE_AUTHORITY_REVISION) {
     const preflight = requestPreflight(
