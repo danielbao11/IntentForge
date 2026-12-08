@@ -1,0 +1,107 @@
+{
+  "study": "workshop-local-resolution-420/1",
+  "previousSha": "0a68e949dbfe505b28c292011eb300248d1d5c5f",
+  "priorCandidateCommit": "b4f3a83b2c7e2adbc04348ecfff601e47b5b0bb6",
+  "deployedRuntimeReference": "80f7b4c9d5c2de252a8a9c48d0fbdeb5c356e76a",
+  "candidatePatchBaseSha": "eb8042d4336a0e33d61f3311d14773ac28cb0527",
+  "candidateCommit": "99cc540bf9db11da6df629241d1f8c2cf08cba78",
+  "candidateTree": "5a1999563e8626b124c169eca6acaeb44b863d37",
+  "fullReleaseCandidatePatchSha256": "42b5683e79641478f03db3b21810a8687e2ad8505b318dece718c75e57a920f9",
+  "preregistrationCommit": "c9915c6ea8d1d40faad4a5c15aff05d111b42951",
+  "revisions": {
+    "previous": "workshop-interpreter/18.1",
+    "candidate": "workshop-interpreter/20.1"
+  },
+  "candidateFiles": {
+    "server/ai.ts": "b4ef63a59fc334d44ab920af18a358440be2ae4db01d8ee4146903a726e69661",
+    "server/capacity-decision.ts": "7a21f3c2ffbcf9d50884f3256edd68fa03614fb9e37f99149ddb2b97c6da7d12",
+    "server/decision-applicability.ts": "d265cf4729bc682574bec8f761b14d87429db46a89b4f1290315b014433b8d2f",
+    "server/field-assignment.ts": "5f8ac17cf59939e506da8e66031fa83fb55cdeedaee9a25a4fff713710624cec",
+    "server/final-workshop-value.ts": "64b558e2284606f5c6131fae7762ad201539476b81491507ac0ab6e777a1908f",
+    "server/grounded-price-selection.ts": "33c6d52b1eac6f3c9bbb74c8751bf31718f505d9d146cd0606a4deb763772b13",
+    "server/http.ts": "02d5edcbf7e506facc3e2c3727fa427df741a53cfb17e227f2077af245ec6376",
+    "server/named-ticket-rate.ts": "e0677de4c12832b3d6bdb2c95ab722de53b24e050f22d6ee1ac65ca7c952869d",
+    "server/passage-interpretation.ts": "fd4111cf8179c3adae612426c0f9f7df9cd47a11126a308cb942311162e3ee9f",
+    "server/price-boundary.ts": "06498d61cf6ef8c4b4c124d0ed6ba4931e4e98565884de48b38b2959b079020d",
+    "server/price-scope-review.ts": "78f82aaaff673909f13b91d33b987dce9debdf487b2bdae6c49fed2d78c435cd",
+    "server/rate-directive.ts": "983751d37f646ba83da94037b8089aed2979cf6d538831f7859a0f4dc59bf8d7",
+    "tests/server-ai.test.ts": "78fa08415d4683b089ed0edfa8a329c4f2a33ce088cfd329948faa2c194efd93",
+    "tests/server-capacity-decision.test.ts": "7be7b8e2bd7c90879a430c8a9be5098cd4f95f295781c3947bc9973ce267f153",
+    "tests/server-checkout-scope.test.ts": "5ff539ef290cc3b73817491b558f077ea4b1d076a7c242e868d81ae3f30bb1ac",
+    "tests/server-decision-applicability.test.ts": "2deca39af468df21e2c9d728431095c07dbdae976ef3e9e114133d630300c103",
+    "tests/server-field-assignment.test.ts": "8a2179e164746bbc68794d09d8a8dea4e03ad9a8b5345e300141bd9e1d5a0457",
+    "tests/server-grounded-price-selection.test.ts": "04f6fe3e174f4e7a7b60c29e7e0cd552c56bc099e8d3cf896a73dbd40645a83b",
+    "tests/server-named-ticket-rate.test.ts": "437c80aab713c08b1e61caf27ada31aaf3192cbe748fd212efb509060a2ba03e",
+    "tests/server-price-scope-review.test.ts": "aa680d90a31e29e66008060345b2a3d00dc3b6e23d1058cf763ddd24193bc2f9",
+    "tests/server-price-selector-integration.test.ts": "2e3cf6002dfdf52f4f38595287d3d1f6c258fca10c55c5cf926382e9abf4abff",
+    "tests/server-rate-directive.test.ts": "075bd00744570099be8e264c8f3f1cf2ac9ff418f62d24517209b3b7409f0559",
+    "tests/server-shared-admission.test.ts": "b331bef052813d3133a55dc84dadfbe938580d4771213da21b201ee26d00ef33"
+  },
+  "frozenHashes": {
+    "candidate.patch": "42b5683e79641478f03db3b21810a8687e2ad8505b318dece718c75e57a920f9",
+    "manifest.json": "fc7aec856726033c0e2173a895c74353fe593d6e971ec3517696e7eecfaa04f6",
+    "study.mjs": "02db66645b6500611fa13b3188541c8733b5bfb5c3a16cd3d351cb22a468b581",
+    "runner.mjs": "79be243d886bff4841c28e3e5b272175d5873f2d15bfb3f33b334439e6e49ac3",
+    "collect.mjs": "1813899a22c04c4003ec2a023831d8997bb00f3bb6b217397d47840dda8eca8b",
+    "replay.mjs": "349301f0f5f5543f04b9b3abf83505c87211b13ed3adb56c291f21b5a0c87801",
+    "grade.py": "90e76cc46370d360161514d09df8c2b7a7beda07fb2b467526974feeda171b6b",
+    "test_grade.py": "af1f6ebb68e73b2dae5fe01437c80ddfdf52f5604621c952f29189fff91de6cb",
+    "regressions.py": "7095ed8262070ab3f86f6ff1afa65cb6d8f9b184a98ef390fa9adc1bdb28cce6",
+    "report.py": "dedfdadca7a60bd631373b2c0a51896bbe752c05fc4a668b230547229db6e64a",
+    "prior360.mjs": "7500f31a1c17bb5599a329d6005109c56c34f5c663ae93a54dd261052c06ac36",
+    "compare360.py": "1a5ec138885792b16eb6a258c4950207a56880fb5cc8dad2f13f19eaa2fd15f8",
+    "supplemental29/check.mjs": "c3f01ae4e2b83c12dffb1281ec54d4bafb776b09fd58c2122b46f78dee545a64",
+    "supplemental29/cases.json": "7bdef187282aafe463396a8fcccfb324fa923ebf87f21d683901113e909c0c07"
+  },
+  "sharedHashes": {
+    "eval/interpreter-resolution-300/collect.mjs": "affe7f2a94d2a14d62741742e2381832922e404e63abff2535c2a8e51f31ecda",
+    "eval/interpreter-resolution-300/replay.mjs": "216c97f7814f56870b586d5b915d7b2986ddc9aa995e5355af36253b00fc3806",
+    "eval/interpreter-resolution-300/study.mjs": "c7b2694021cbd7f349c42263a853d8b95f7662828ee0265a6c93fd95cba81938",
+    "eval/interpreter-resolution-300/grade.py": "1892008c9376a2bc936d38db5fd4117936d94384c97d761bf05345ae9a82adf4",
+    "eval/interpreter-resolution-360/identity.json": "cb4b02a2c58d5cfd6fd2e1d9403faa1f52d91039c0ea833c20bace6fd4739641",
+    "eval/interpreter-resolution-360/candidate.patch": "37f50336e337ba1c8ca446da60430c60e5fe2ea18da4e60a2e0855933ec4039e",
+    "eval/interpreter-resolution-360/inputs.json": "cab1f0986aab1dd4dcaf5d321ea8c97c66d2d6606d48d9489ad0678fff8c0337",
+    "eval/interpreter-resolution-360/expected.json": "675317714771b7adcd4f6ac5126d97edc87ab7fdedfa34f92c134e1281d89510",
+    "eval/interpreter-resolution-360/outcomes.ndjson": "d20083bb76d6b1cc102e56f3810a0ef70a3d6b2cb0ae1e7b8b04fab0746e0809",
+    "eval/interpreter-resolution-360/physical-responses.ndjson": "b10044cb5d1bb68ef931b392a4c30c8fc3457a2ac57e9a641ad3062a84074a7b",
+    "eval/interpreter-resolution-360/run.json": "551e0e2ee7efdad3885238d4c14a23fb9589d47a4a8ca0994930045cc29b52a8"
+  },
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "runtime": {
+    "modelAlias": "qwen2.5-7b-instruct-q4_k_m",
+    "modelSourceRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "runtimeVersion": "b13043",
+    "runtimeArchiveSha256": "59f83eb1d6ca44da1df84a7d7cd4f36f7cb42a3769ac3bdc5dc737be133303d8",
+    "platform": "macOS arm64",
+    "modelFiles": [
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "size": 3993201344,
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+      },
+      {
+        "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "size": 689872288,
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      }
+    ],
+    "modelFamily": "Qwen2.5-7B-Instruct",
+    "quantization": "Q4_K_M",
+    "seed": 2026120703,
+    "serverBinarySha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "settings": {
+    "seed": 2026120703,
+    "temperature": 0,
+    "max_tokens": 512,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "context": 4096,
+    "parallel": 1
+  },
+  "perArmCaseMaximum": 2,
+  "ceiling": 1680,
+  "lockedUtc": "2026-12-08T04:00:23.868507+00:00"
+}
