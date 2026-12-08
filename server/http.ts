@@ -58,6 +58,7 @@ import {
   SOURCE_AUTHORITY_REVISION,
   WORKSHOP_ASSIGNMENT_REVISION,
   WORKSHOP_AUTHORITY_REVISION,
+  WORKSHOP_DECISION_SUBJECT_REVISION,
   CALENDAR_SCOPE_REVISION,
   SETTING_PROOF_REVISION,
   PROMPT_REVISION,
@@ -74,6 +75,7 @@ import {
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
+    | typeof WORKSHOP_DECISION_SUBJECT_REVISION
     | typeof WORKSHOP_AUTHORITY_REVISION
     | typeof WORKSHOP_ASSIGNMENT_REVISION
     | typeof SOURCE_AUTHORITY_REVISION

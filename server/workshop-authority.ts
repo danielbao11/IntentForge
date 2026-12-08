@@ -119,12 +119,36 @@ function activeTitle(text: string, value: string) {
     !candidates.test(line)
   );
 }
+// “Still open” also describes ordinary opening hours. A complete clock-time
+// predicate with an explicit non-decision subject is not a pending title vote.
+// Keep the original veto for pronouns, decisions, mixed statements and cases
+// where the remaining words do not establish what opens or when.
+const clockHour = String.raw`(?:[0-2]?\d(?::[0-5]\d)?(?:\s*[ap]\.?m\.?)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight)`;
+const ordinaryOpening = new RegExp(
+  String.raw`^\s*((?:the|our|both|these|those) [a-z][a-z '-]{0,55}?) (?:are |is |will |will be )?still opens? (?:at|from|until|by) ${clockHour}(?: (?:today|tomorrow|as usual|each day|in the (?:morning|afternoon|evening)))?[.!]?\s*$`,
+  "i",
+);
+function isTitleUncertainty(line: string, scopeSubject: boolean) {
+  if (!unsettled.test(line)) return false;
+  if (!scopeSubject) return true;
+  const opens = ordinaryOpening.exec(line);
+  if (!opens) return true;
+  const subject = opens[1];
+  return (
+    title.test(subject) ||
+    candidates.test(subject) ||
+    /\b(?:it|they|decision|selection|question|matter|discussion|debate|vote|choice|naming|poll|ballot|review|proposal|issue)\b/i.test(
+      subject,
+    )
+  );
+}
 function titleRefusal(
   ctx: Context,
   p: Draft,
   value: string,
   selected: Source[],
-  titles?: ReadonlyMap<string, string>,
+  titles: ReadonlyMap<string, string> | undefined,
+  scopeUncertaintySubject: boolean,
 ): Refusal | undefined {
   const cited = ctx.sources.filter((s) =>
     p.refs.some(
@@ -145,7 +169,7 @@ function titleRefusal(
   for (const text of facts) {
     const parts = fragments(text);
     const pending = parts.findLastIndex((s) =>
-      unsettled.test(asProposalTarget(s, value)),
+      isTitleUncertainty(asProposalTarget(s, value), scopeUncertaintySubject),
     );
     if (pending < 0) continue;
     const options = parts.some((s) => {
@@ -333,12 +357,20 @@ export function workshopAuthority(
   ctx: Context,
   p: Draft,
   titles?: ReadonlyMap<string, string>,
+  scopeUncertaintySubject = false,
 ): Refusal | undefined {
   const selected = namedDirective(ctx.request, ctx.sources, titles);
   for (const op of p.ops) {
     if (op.op !== "set") continue;
     if (op.target === "title" && typeof op.value === "string") {
-      const r = titleRefusal(ctx, p, op.value, selected, titles);
+      const r = titleRefusal(
+        ctx,
+        p,
+        op.value,
+        selected,
+        titles,
+        scopeUncertaintySubject,
+      );
       if (r) return r;
     }
     if (op.target === "priceCents" && typeof op.value === "number") {
