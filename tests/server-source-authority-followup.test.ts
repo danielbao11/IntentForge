@@ -110,6 +110,41 @@ test("unhandled conditions, secondary destinations and incomplete or ambiguous m
   ])
     assert.equal(read(text), undefined, text);
 });
+test("applying a cost to an unspecified other workshop or one person's rate does not change this room", () => {
+  for (const scope of [
+    "another workshop",
+    "the neighboring workshop",
+    "the partner's seminar",
+    "our host institution workshop",
+    "the visiting team workshop",
+  ]) {
+    assert.equal(
+      read("Set the total cost for " + scope + " to $980."),
+      undefined,
+      scope,
+    );
+  }
+  for (const scope of [
+    "this workshop",
+    "our whole workshop",
+    "the current event",
+  ]) {
+    assert.deepEqual(
+      read("Set the total cost for " + scope + " to $980.")?.ops,
+      [{ op: "set", target: "expenseCents", value: 98000 }],
+      scope,
+    );
+  }
+  assert.equal(
+    read("Use $31 as the rate for one registrant going forward."),
+    undefined,
+  );
+  assert.deepEqual(
+    read("Use $31 as the rate for every registrant going forward.")?.ops,
+    [{ op: "set", target: "priceCents", value: 3100 }],
+  );
+});
+
 test("an approved numeric citation cannot establish a still-unconfirmed capacity prerequisite", () => {
   function q(
     request: string,

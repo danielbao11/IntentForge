@@ -230,12 +230,12 @@ const description = String.raw`(?:[a-z]+(?:-[a-z]+)? ){0,2}`;
 const targetLocation = String.raw`(?:this |the |our )?(?:(?:whole|entire|current) )?(?:workshop|event|class)`;
 const escapedPattern = (str: string) => new RegExp("^(?:" + str + ")$", "i");
 const priceStatements = [
-  /^(?:please )?(?:record|set|use|adopt|enter) @ as (?:the )?(?:admission|entry charge|ticket price|fee|rate) for (?:each|every|one) (?:ordinary |new |paying |paid |individual )?(?:participant|attendee|registrant|person|ticket|registration)(?: registering)? (?:from (?:here|now) (?:on|forward)|going forward)$/,
+  /^(?:please )?(?:record|set|use|adopt|enter) @ as (?:the )?(?:admission|entry charge|ticket price|fee|rate) for (?:each|every) (?:ordinary |new |paying |paid |individual )?(?:participant|attendee|registrant|person|ticket|registration)(?: registering)? (?:from (?:here|now) (?:on|forward)|going forward)$/,
   /^(?:the |our )?(?:new |approved |standing |ordinary |regular )?(?:ticket price|admission charge|entry charge|fare|registration fee),? (?:per|for (?:each|every)) (?:new |paying |individual |ordinary )?(?:participant|attendee|ticket|registrant|registration|person)(?: from now on)?,? is (?:now )?@$/,
   /^(?:anyone|everyone) (?:paying|signing up) to register for (?:the|this|our) (?:workshop|event) pays @ for their own (?:new|future) (?:place|seat|ticket)$/,
   /^(?:the|our) (?:committee|organizers?|team|organiser) (?:chose|approved|set|adopted) @ for (?:each|every) new paid (?:ticket|place|seat|registration)$/,
 ];
-const costTarget = String.raw`(?:(?:total|whole|complete|overall|entire|full) (?:planned |forecast |projected |estimated )?(?:costs?|expense(?:s| estimate)?|spending|budget|expenditure)(?: (?:of|for) (?:the |our |this )?${description}(?:workshop|event|class))?|(?:this |the |our )?(?:whole|entire|complete) (?:workshop|event|class) (?:cost|expense|budget)|(?:the |our |this )?(?:workshop|event|class)'s (?:total|complete|entire) (?:cost|expense estimate|budget))`;
+const costTarget = String.raw`(?:(?:total|whole|complete|overall|entire|full) (?:planned |forecast |projected |estimated )?(?:costs?|expense(?:s| estimate)?|spending|budget|expenditure)(?: (?:of|for) (?:the |our |this )?(?:whole |entire |current )?(?:workshop|event|class))?|(?:this |the |our )?(?:whole|entire|complete) (?:workshop|event|class) (?:cost|expense|budget)|(?:the |our |this )?(?:workshop|event|class)'s (?:total|complete|entire) (?:cost|expense estimate|budget))`;
 const costStatements = [
   escapedPattern(
     String.raw`(?:please )?(?:set|update|change|revise|replace) (?:the |our )?${costTarget} (?:to|with) @`,
