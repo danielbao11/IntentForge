@@ -1,0 +1,2814 @@
+diff --git a/server/ai.ts b/server/ai.ts
+index 2c55816..f6fd18c 100644
+--- a/server/ai.ts
++++ b/server/ai.ts
+@@ -1,14 +1,28 @@
++import { namedFinalValue } from "./final-workshop-value.ts";
++import {
++  assignedWorkshopField,
++  conflictsWithRequestedField,
++} from "./field-assignment.ts";
++import { groundedPriceSelection } from "./grounded-price-selection.ts";
+ import {
+   citedTicketUnit,
+   requestedTicketUnit,
+ } from "../packages/semantic-engine/ticket-unit.ts";
++import { priceScopeClarification } from "./price-scope-review.ts";
++import { directRate } from "./rate-directive.ts";
++import {
++  capacityDecision,
++  currentCapacityDecision,
++  capacityQuestion,
++  unresolvedCapacityEdit,
++} from "./capacity-decision.ts";
+ import { explicitDirective } from "./explicit-directive.ts";
+ import { citedCentEdit } from "./cited-cent-edit.ts";
+ import { confirmedExpense } from "./workshop-fields.ts";
+ import { canonical } from "../packages/semantic-engine/index.ts";
+ import type { Op } from "../packages/semantic-engine/types.ts";
+ import { validateOp } from "../packages/semantic-engine/validation.ts";
+-import { demand, id, now } from "./store.ts";
++import { demand, id, now, Problem } from "./store.ts";
+ import type { Actor, BoundSource, State } from "./model.ts";
+ import { dataSummary, reviewedRules } from "./model.ts";
+ import {
+@@ -17,6 +31,7 @@ import {
+   prospectivePrice,
+   passagePolicy,
+   sourcePassages,
++  priceSelectionMismatch,
+ } from "./passage-interpretation.ts";
+ import {
+   groundedTicketIntent,
+@@ -68,9 +83,15 @@ export const UNIT_TRANSFER_REVISION = "workshop-interpreter/17";
+ export const TICKET_UNIT_REVISION = "workshop-interpreter/17.1";
+ export const CITED_CENT_REVISION = "workshop-interpreter/17.2";
+ export const SCOPE_PATCH_REVISION = "workshop-interpreter/17.2.1";
+-export const PROMPT_REVISION = "workshop-interpreter/18.1";
++export const DIRECTIVE_REVISION = "workshop-interpreter/18.1";
++export const RATE_DIRECTIVE_REVISION = "workshop-interpreter/19";
++export const PROMPT_REVISION = "workshop-interpreter/20";
++const scopeAwareRate = (revision: string) =>
++  revision === RATE_DIRECTIVE_REVISION || revision === PROMPT_REVISION;
++const usesDirectives = (revision: string) =>
++  revision === DIRECTIVE_REVISION || scopeAwareRate(revision);
+ function usesScopePatch(revision: string) {
+-  return revision === SCOPE_PATCH_REVISION || revision === PROMPT_REVISION;
++  return revision === SCOPE_PATCH_REVISION || usesDirectives(revision);
+ }
+ function usesCitedCents(revision: string) {
+   return revision === CITED_CENT_REVISION || usesScopePatch(revision);
+@@ -126,7 +147,7 @@ export function requestPreflight(
+     };
+   if (!usesScopePatch(revision) || !spec) return;
+   if (
+-    revision === PROMPT_REVISION &&
++    usesDirectives(revision) &&
+     /^(?:please )?(?:rename (?:the |our )?(?:workshop|session|event)|(?:change|set|update) (?:the |our )?(?:workshop |session |event )?(?:title|name)) to one of (?:the |our )?(?:two|several) (?:options|names|titles)(?: from (?:the |our )?[\w -]{1,70})?[.!] (?:we |the organizer )(?:still (?:have|has) to (?:pick|choose|decide) between them|(?:have|has) not (?:picked|chosen|decided) (?:which|yet))[.!]?$/i.test(
+       request,
+     )
+@@ -139,6 +160,20 @@ export function requestPreflight(
+       },
+       code: "title_choice_pending",
+     };
++  const capacityStatus =
++    revision === PROMPT_REVISION
++      ? currentCapacityDecision(request)
++      : revision === RATE_DIRECTIVE_REVISION
++        ? capacityDecision(request)
++        : undefined;
++  if (
++    capacityStatus &&
++    capacityStatus.final === undefined &&
++    !/\b(?:tickets?|price|expenses?|dropdown|registration field|workshop title)\b/i.test(
++      request,
++    )
++  )
++    return { output: capacityQuestion, code: "capacity_decision_pending" };
+   const fixedCapacity =
+     /,\s*(?:keeping|holding|leaving) (?:the )?(?:total )?capacity (?:fixed )?at (0|[1-9]\d{0,4})[.!]?$/i.exec(
+       request,
+@@ -511,14 +546,42 @@ function readbackResult(
+ // same bounded output validation as any language-model proposal.
+ export function readExplicitDirective(
+   context: ReturnType<typeof freezeContext>,
++  revision: string = PROMPT_REVISION,
++  sourceTitles?: ReadonlyMap<string, string>,
+ ) {
+   if (context.previousRequest || context.thread.length) return;
+-  const proposal = explicitDirective(
+-    context.request,
+-    context.sources,
+-    context.spec,
+-  );
++  const proposal =
++    (revision === PROMPT_REVISION
++      ? namedFinalValue(
++          context.request,
++          context.sources,
++          context.spec,
++          sourceTitles,
++        )
++      : undefined) ??
++    (revision === PROMPT_REVISION
++      ? assignedWorkshopField(context.request, context.sources, context.spec)
++      : undefined) ??
++    explicitDirective(context.request, context.sources, context.spec) ??
++    (scopeAwareRate(revision)
++      ? directRate(context.request, context.sources, context.spec.priceCents)
++      : undefined);
+   if (proposal) {
++    const price = proposal.ops.find(
++      (op) => op.op === "set" && op.target === "priceCents",
++    );
++    if (
++      scopeAwareRate(revision) &&
++      price?.op === "set" &&
++      typeof price.value === "number" &&
++      priceScopeClarification(
++        context.request,
++        price.value,
++        proposal.refs,
++        context.sources,
++      )
++    )
++      return;
+     try {
+       validateOutput(proposal, context.sources);
+       return proposal;
+@@ -537,6 +600,8 @@ export async function interpret(
+   context: ReturnType<typeof freezeContext>,
+   revision:
+     | typeof PROMPT_REVISION
++    | typeof DIRECTIVE_REVISION
++    | typeof RATE_DIRECTIVE_REVISION
+     | typeof SCOPE_PATCH_REVISION
+     | typeof CITED_CENT_REVISION
+     | typeof TICKET_UNIT_REVISION
+@@ -579,8 +644,8 @@ export async function interpret(
+       revision,
+     );
+     if (decision) return { ...decision, attempts };
+-    if (revision === PROMPT_REVISION) {
+-      const output = readExplicitDirective(context);
++    if (usesDirectives(revision)) {
++      const output = readExplicitDirective(context, revision, sourceTitles);
+       if (output) return { output, code: "explicit_directive", attempts };
+     }
+   }
+@@ -749,6 +814,15 @@ export async function interpret(
+         (op) => op.op === "set" && op.target === "priceCents",
+       );
+       const cents = price?.op === "set" ? price.value : undefined;
++      if (scopeAwareRate(revision) && typeof cents === "number") {
++        const question = priceScopeClarification(
++          context.request,
++          cents,
++          output.refs,
++          context.sources,
++        );
++        if (question) return { kind: "clarification", question, choices: [] };
++      }
+       if (
+         typeof cents === "number" &&
+         output.refs.some((ref) => {
+@@ -930,7 +1004,132 @@ export async function interpret(
+     }
+     try {
+       const parsed: unknown = JSON.parse(reply.text);
+-      const output = validate(parsed);
++      // Recover only the structural refusal for this exact native tuple. A
++      // disclosure, scope check, native question or unsupported reply is final.
++      // Run the ordinary passage decoder again with the verified native shape:
++      // this keeps all source, role and semantic checks on the same path.
++      const validatePriceSelection = () => {
++        if (
++          revision !== PROMPT_REVISION ||
++          !passages ||
++          repair ||
++          context.previousRequest ||
++          context.thread.length ||
++          !priorPriceReading ||
++          !("evidence" in priorPriceReading)
++        )
++          return;
++        const fact = groundedPriceSelection(
++          parsed,
++          context.request,
++          context.sources,
++          context.spec.priceCents,
++          priorPriceReading,
++        );
++        if (!fact) return;
++        const entry = Object.entries(passages).find(
++          ([, p]) =>
++            p.sourceId === fact.sourceId &&
++            p.quote === priorPriceReading.evidence.quote,
++        );
++        if (!entry) return;
++        const checked = validate({
++          edits: [["price", fact.literal, entry[0]]],
++        });
++        if (checked.kind !== "proposal") return checked;
++        const [op] = checked.ops;
++        const cited = context.sources.find((s) => s.id === fact.sourceId);
++        if (
++          !cited ||
++          checked.ops.length !== 1 ||
++          op.op !== "set" ||
++          op.target !== "priceCents" ||
++          op.value !== fact.cents ||
++          !checked.refs.some(
++            (ref) =>
++              ref.sourceId === fact.sourceId &&
++              citedMoney(cited.text, ref.quote).some(
++                (amount) =>
++                  amount.literal === fact.literal &&
++                  amount.cents === fact.cents,
++              ),
++          )
++        )
++          return;
++        if (checked.refs.every((ref) => ref.quote !== fact.quote)) {
++          checked.refs.push({ sourceId: fact.sourceId, quote: fact.quote });
++        }
++        return validateFull(checked);
++      };
++      let output: Output;
++      try {
++        output = validate(parsed);
++      } catch (error) {
++        const recovered =
++          error instanceof Problem && error.code === "invalid_model_output"
++            ? validatePriceSelection()
++            : undefined;
++        if (!recovered) throw error;
++        output = recovered;
++      }
++      if (output === priceSelectionMismatch)
++        output = validatePriceSelection() ?? output;
++      if (revision === PROMPT_REVISION && output.kind === "proposal") {
++        if (
++          output.ops.some(
++            (op) =>
++              op.op === "addField" &&
++              conflictsWithRequestedField(context.request, op.field),
++          )
++        ) {
++          const question =
++            "Please confirm the dropdown ID, label and ordered choices. The proposed field does not match the supplied details.";
++          attempts.push({
++            time,
++            latencyMs: now() - time,
++            outcome: "semantic_mismatch",
++            reason: question,
++            usage: reply.usage,
++          });
++          return {
++            output: { kind: "clarification" as const, question, choices: [] },
++            attempts,
++            code: "field_identity_mismatch",
++          };
++        }
++      }
++      const capacity =
++        output.kind === "proposal"
++          ? output.ops.find((op) => op.op === "set" && op.target === "capacity")
++          : undefined;
++      if (
++        scopeAwareRate(revision) &&
++        output.kind === "proposal" &&
++        capacity?.op === "set" &&
++        unresolvedCapacityEdit(
++          context.request,
++          capacity.value,
++          output.refs,
++          context.sources,
++          sourceTitles,
++          revision === PROMPT_REVISION
++            ? currentCapacityDecision
++            : capacityDecision,
++        )
++      ) {
++        attempts.push({
++          time,
++          latencyMs: now() - time,
++          outcome: "semantic_mismatch",
++          reason: capacityQuestion.question,
++          usage: reply.usage,
++        });
++        return {
++          output: capacityQuestion,
++          attempts,
++          code: "capacity_decision_pending",
++        };
++      }
+       demand(
+         !repair || canonical(output) === repair.expected,
+         422,
+diff --git a/server/capacity-decision.ts b/server/capacity-decision.ts
+new file mode 100644
+index 0000000..3c42310
+--- /dev/null
++++ b/server/capacity-decision.ts
+@@ -0,0 +1,191 @@
++import { lookupSource } from "./workshop-fields.ts";
++import { countValue } from "./passage-interpretation.ts";
++
++// Model output has a scalar capacity, so an interval or provisional ceiling
++// cannot authorize either endpoint. A later explicit selection can resolve
++// the interval; its value remains binding on a proposed edit.
++const topic =
++  /\b(?:capacity|headcount|attendance|attendees|participants|places|seats|seating|registration cap|participant limit|room (?:limit|permit)|fire (?:limit|permit)|total (?:people|registrations)|how many people)\b/i;
++const undecided =
++  /\b(?:pending|provisional|preliminary|tentative|estimate[d]?|undecided|unconfirmed|unresolved|not (?:yet )?(?:final|settled|confirmed|approved|selected|chosen|known)|(?:hasn['’]t|haven['’]t|isn['’]t|wasn['’]t|has not|have not|is not)(?: been)? (?:finalized|selected|chosen|approved|confirmed|settled)|(?:awaiting|waiting for|subject to) (?:a |the |our )?(?:final |room |inspection |setup )*(?:decision|inspection|approval|clearance|sign[- ]?off)|(?:after|once|when|until) .{0,55}\b(?:approval|inspection|clearance|sign[- ]?off|is confirmed)|somewhere between|not sure|still (?:need to|have to|choosing|deciding|being reviewed)|(?:haven['’]t|have not|hasn['’]t|has not) (?:decided|chosen|settled|picked)|ask (?:me|us|the organizer) to choose|depends? on|depending on|under review|until (?:we|the)|decision until|options? for (?:attendance|capacity))\b/i;
++const count =
++  "(?:[0-9]{1,5}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)";
++const interval = new RegExp(
++  `\\b(?:between (${count})(?: (?:people|seats|places|attendees|participants))? and (${count})|(${count})(?: (?:people|seats|places|attendees|participants))?\\s*(?:to|through|or|[–—])\\s*(${count})|(\\d{1,5})\\s*-\\s*(\\d{1,5}))\\b`,
++  "i",
++);
++const anyCount = new RegExp(`\\b${count}\\b`, "i");
++const selected = new RegExp(
++  `^(?:(?:we |the organizer )?(?:finally |now )?(?:chose|selected|confirmed|approved|settled on) |(?:the )?(?:final|approved|confirmed) (?:workshop )?(?:capacity|headcount|participant limit|attendance limit) (?:is|will be|stands at|was set to) )(${count})(?: (?:total )?(?:attendees|places|people|seats))?[.!]?$`,
++  "i",
++);
++const assignment = new RegExp(
++  `^(?:please )?(?:set|change|update|confirm) (?:the |our )?(?:(?:final|approved|total|workshop) )*(?:capacity|headcount|participant limit|attendance(?: limit| cap)?) (?:at |to )?(${count})(?: (?:seats|attendees|people))?[.!]?$`,
++  "i",
++);
++const approved =
++  /\b(?:permit|inspection|seating plan|organizer|inspector|board) (?:has |is |was )?(?:now |finally )?(?:signed off|approved|confirmed|finalized|complete)|\b(?:we|the organizer) (?:have |has )?(?:now |finally )?(?:received|obtained) (?:the |our )?(?:final )?(?:permit|approval|clearance)\b/i;
++export function capacityDecision(
++  text: string,
++  capacitySource = false,
++): { final?: number } | undefined {
++  if (!capacitySource && !topic.test(text)) return;
++  const parts = text
++    .trim()
++    .split(/(?<=[.!?])\s+|[;\r\n]+/)
++    .map((s) => s.trim());
++  const pending = parts.findLastIndex((part) => {
++    const allocation =
++      /\b(?:reserve|allocate|offer|set aside|hold)\b[^.!?;]{0,80}\b(?:free|complimentary|sponsored|no[- ]charge) (?:seats?|places?|spots?|tickets?)\b|\b(?:free|complimentary|sponsored)[- ](?:seat|place) (?:allocation|count|quota)\b/i;
++    if (
++      allocation.test(part) &&
++      !/\b(?:including|both) (?:free|sponsored) and paid\b/i.test(part)
++    )
++      return false;
++    if (
++      /\b(?:costs?|expenses?|prices?|budget)\b/i.test(part) &&
++      !/\b(?:capacity|headcount|attendance|room limit)\b/i.test(part)
++    )
++      return false;
++    const endpoints = interval.exec(part);
++    if (endpoints) {
++      const lower = countValue(endpoints[1] ?? endpoints[3] ?? endpoints[5]),
++        upper = countValue(endpoints[2] ?? endpoints[4] ?? endpoints[6]);
++      // An explicit change "from 40 to 48" has a direction. A permit range
++      // "from 40 to 48" does not. The original count validator handles the former.
++      const absoluteTransition =
++        /\b(?:raise|lower|change|set|update|increase|reduce|move|revise)\b[^.!?;]{0,90}\bfrom\s+$/i.test(
++          part.slice(0, endpoints.index),
++        );
++      if (
++        lower !== undefined &&
++        upper !== undefined &&
++        lower !== upper &&
++        (!absoluteTransition || undecided.test(part))
++      )
++        return true;
++    }
++    return (
++      undecided.test(part) &&
++      (capacitySource ||
++        topic.test(part) ||
++        anyCount.test(part) ||
++        parts.length > 1)
++    );
++  });
++  if (pending < 0 || !anyCount.test(text)) return;
++  const later = parts.slice(pending + 1);
++  for (const [i, part] of later.entries()) {
++    const match =
++      selected.exec(part) ??
++      (later.slice(0, i).some((c) => approved.test(c))
++        ? assignment.exec(part)
++        : null);
++    if (
++      match &&
++      later
++        .slice(i + 1)
++        .every(
++          (c) =>
++            assignment.test(c) &&
++            countValue(assignment.exec(c)![1]) === countValue(match[1]),
++        )
++    )
++      return { final: countValue(match[1]) };
++  }
++  return {};
++}
++
++// A past range and an active ceiling can coexist in either order. Classify
++// entire clauses before testing whether an unresolved interval remains.
++export function currentCapacityDecision(text: string, capacitySource = false) {
++  const oldRange =
++    /\b(?:initially (?:considered|discussed)|(?:once|formerly|previously) considered|stopped discussing|(?:old|obsolete|withdrawn) (?:range|options)|visited .{0,45} (?:last|previous) (?:term|year|session))\b/i;
++  const active =
++    /\b(?:but|however|still|again|reopened|reconsider|may yet|now awaiting|unless|if)\b/i;
++  const parts = text.split(/(?<=[.!?])\s+|[;\r\n]+/).map((s) => s.trim());
++  const current = parts.filter(
++    (s) => !(oldRange.test(s) && interval.test(s) && !active.test(s)),
++  );
++  const raw = capacityDecision(current.join(". "), capacitySource);
++  if (raw) return raw;
++  if (current.length === parts.length) return;
++  // Retiring yesterday's range alone does not establish today's numeric
++  // decision. Bound a final count only to an explicit current capacity field.
++  const finals = new Set<number>();
++  for (const clause of current) {
++    if (
++      /\b(?:if|pending|not|provisional|tentative|may|might|should we|could be|suppose|unless)\b/i.test(
++        clause,
++      )
++    )
++      continue;
++    const found =
++      /\b(?:approved|signed|firm|final|confirmed)\s+(?:a |an |the )?(?:total |workshop )*(?:capacity|headcount|seat limit|attendance limit)\s*(?::|of|at|is|=)\s*(\d{1,5})\b|\b(?:total |workshop )*(?:capacity|headcount|seat limit)\s+(?:is|stands at)\s+(?:firmly|now confirmed (?:as|at))\s+(\d{1,5})\b|^(?:please )?(?:set|update|change) (?:the )?(?:workshop |total )*capacity (?:to|at) (\d{1,5})[.!]?$/i.exec(
++        clause,
++      );
++    if (found) finals.add(Number(found[1] ?? found[2] ?? found[3]));
++  }
++  return finals.size === 1 ? { final: [...finals][0] } : {};
++}
++export const capacityQuestion = {
++  kind: "clarification" as const,
++  question: "What single final capacity has been approved for this workshop?",
++  choices: [],
++};
++
++export function unresolvedCapacityEdit(
++  request: string,
++  value: unknown,
++  refs: readonly { sourceId: string }[],
++  sources: readonly { id: string; text: string; truncated?: boolean }[],
++  sourceTitles?: ReadonlyMap<string, string>,
++  evaluate = capacityDecision,
++) {
++  const decision = evaluate(request);
++  if (decision && decision.final !== value) return true;
++  const cited = new Set(refs.map((ref) => ref.sourceId));
++  const requestSource = sources.at(-1);
++  const lookup = request.replace(
++    /^(?:please )?(?:use|follow|consult|read) /i,
++    "Using ",
++  );
++  // "Using the signed memo" nominates its stable room identity. A pending
++  // attachment selected only as background cannot override that choice.
++  const named = requestSource
++    ? sources
++        .slice(0, -1)
++        .filter(
++          (doc) =>
++            lookupSource(lookup, [doc, requestSource], sourceTitles) !==
++            undefined,
++        )
++    : [];
++  if (named.length > 1 || (named.length === 1 && !cited.has(named[0].id)))
++    return true;
++  if (evaluate === currentCapacityDecision && sourceTitles) {
++    const nomination = request
++      .split(/(?<=[.!?])\s+|[;\r\n]+/, 1)[0]
++      .toLowerCase();
++    if (
++      /\b(?:from|on|in|using|use|apply|follow|read|consult)\b/.test(nomination)
++    ) {
++      const names = sources
++        .slice(0, -1)
++        .filter(
++          (s) =>
++            s.id !== "brief" &&
++            sourceTitles.get(s.id) &&
++            nomination.includes(sourceTitles.get(s.id)!.toLowerCase()),
++        );
++      if (names.length > 1 || (names.length === 1 && !cited.has(names[0].id)))
++        return true;
++    }
++  }
++  const original = requestSource?.id;
++  return sources.some((source) => {
++    if (source.id === original || !cited.has(source.id)) return false;
++    const status = evaluate(source.text, true);
++    return status !== undefined && status.final !== value;
++  });
++}
+diff --git a/server/field-assignment.ts b/server/field-assignment.ts
+new file mode 100644
+index 0000000..f465bfa
+--- /dev/null
++++ b/server/field-assignment.ts
+@@ -0,0 +1,294 @@
++import type { Field, Op, Spec } from "../packages/semantic-engine/types.ts";
++import { validateOp } from "../packages/semantic-engine/validation.ts";
++import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
++import type { Output } from "./ai.ts";
++
++type Source = { id: string; text: string; truncated?: boolean };
++type Proposal = Extract<Output, { kind: "proposal" }>;
++type Numeric = "capacity" | "freePlaces" | "expenseCents";
++const clauses = (request: string) =>
++  request
++    .trim()
++    .split(/(?<=[.!?])\s+|[;\r\n]+/)
++    .map((s) => s.trim().replace(/[.!?]$/, ""));
++const polite = (s: string) =>
++  s.replace(
++    /^(?:(?:could|can|would) (?:you|we) (?:please )?|please |let['’]s )/i,
++    "",
++  );
++const unsafe =
++  /\b(?:if|unless|might|maybe|whether|instead of updating|withdraw|tentative|pending|hypothetical|unconfirmed|unresolved|do not|don't|never|for example|for instance|for reference only|awaiting|only if|without approval|before approval|not yet|not approved|not final|depending on|provisionally|tentatively|assuming|quote the sentence)\b/i;
++
++function result(op: Op, source: Source, quote: string): Proposal | undefined {
++  try {
++    validateOp(op);
++  } catch {
++    return;
++  }
++  return {
++    kind: "proposal",
++    ops: [op],
++    refs: [{ sourceId: source.id, quote }],
++    interpretation:
++      op.op === "addField"
++        ? "Add the optional " + op.field.label + " dropdown."
++        : "Use the requested " +
++          {
++            capacity: "total capacity",
++            freePlaces: "free-place allocation",
++            expenseCents: "planned workshop expense",
++            priceCents: "ticket price",
++            title: "workshop title",
++          }[op.target] +
++          ".",
++  };
++}
++
++// Read a supplied identity; deriving a storage key from a display label would
++// change the persisted schema. An exact explicit ID also constrains native
++// responses if the remaining prose requires model interpretation.
++function statedFieldId(text: string) {
++  if (!/\b(?:dropdown|select field|selector)\b/i.test(text)) return;
++  const matches = [
++    ...text.matchAll(
++      /\b(?:field )?(?:ID|identifier|key)(?:\s*(?:=|:)| (?:is|should be|must be))?\s+[`"'“]?([a-z][a-z0-9_-]{0,47})\b|\b([a-z][a-z0-9_-]{0,47}) (?:for|as) (?:its|the) (?:field )?(?:ID|identifier)\b/gi,
++    ),
++  ];
++  if (matches.length === 1) return matches[0][1] ?? matches[0][2];
++}
++function fieldEdit(text: string): Field | undefined {
++  if (
++    unsafe.test(text) ||
++    /\b(?:required|staff|volunteers|only|existing|remove|rename|replace|edit the)\b/i.test(
++      text,
++    )
++  )
++    return;
++  const parts = clauses(text);
++  const sections = parts.flatMap((s) => s.split(/:\s+(?=(?:give|use) )/i));
++  if (sections.length < 2 || sections.length > 3) return;
++  const header = polite(sections[0]);
++  // An affirmative request or a settled instruction; a sample form, question
++  // about the design, historical note or pasted source cannot supply authority.
++  if (
++    !/^(?:(?:add|create|include|make) (?:an? |one )?(?:new |extra )?(?:(?:optional|registration) )*(?:dropdown|select field|selector)(?: (?:to|on|for) (?:the )?(?:registration|signup)(?: form| page)?)?|the [a-z ]{2,40} approved (?:this|the) (?:new |extra )?(?:optional |registration )*(?:dropdown|select field))$/i.test(
++      header,
++    )
++  )
++    return;
++  const data = sections
++    .slice(1)
++    .join(", ")
++    .replace(/,? and make (?:the |its )?(?:answer|field) optional$/i, "");
++  if (!/\boptional\b/i.test(text)) return;
++  const parsed =
++    /^(?:(?:use|give it|with) )?(?:field )?(?:ID|identifier)\s*[:=]?\s*([a-z][a-z0-9_-]{0,47})(?:,? (?:and )?|; )(?:the )?label\s*[:=]?\s*([A-Za-z][A-Za-z '\-]{0,49}?),? (?:and )?(?:show|list|offer|(?:the )?(?:options|choices)(?: are)?)\s*[:=]?\s*(.+?)(?:,? in (?:that |this )?(?:order|sequence))?$/i.exec(
++      data,
++    );
++  if (!parsed) return;
++  const [, id, label, list] = parsed;
++  const options = list.split(/\s*,\s*(?:and )?|\s+and\s+/);
++  if (
++    options.length < 2 ||
++    options.length > 12 ||
++    !options.every((s) =>
++      /^[\p{L}\p{N}][\p{L}\p{N} '-]{0,35}$/u.test(s.trim()),
++    ) ||
++    /\b(?:if|unless|only|or|then|also|when|please|change|remove|after|before|choose|options|choices|but|except|for|with|plus|unless|who|please|otherwise|must|should)\b/i.test(
++      [label, ...options].join(" "),
++    )
++  )
++    return;
++  return {
++    id,
++    label: label.trim(),
++    kind: "select",
++    required: false,
++    options: options.map((x) => x.trim()),
++  };
++}
++
++export function conflictsWithRequestedField(request: string, field: Field) {
++  const expected = fieldEdit(request);
++  if (!expected) {
++    const id = statedFieldId(request);
++    return id !== undefined && id !== field.id;
++  }
++  return (
++    expected.id !== field.id ||
++    expected.label !== field.label ||
++    expected.options.length !== field.options.length ||
++    expected.options.some((value, index) => value !== field.options[index])
++  );
++}
++
++const labels: Record<Numeric, RegExp> = {
++  capacity:
++    /^(?:(?:total|overall|maximum|workshop|session|event|room|attendance|participant|registration|headcount) )*(?:capacity|headcount|attendance limit|headcount limit|registration limit|seat limit|number of (?:seats|places)|attendance|registration)$/,
++  freePlaces:
++    /^(?:(?:number|allocation|count|quota|allowance) of )?(?:(?:workshop|session|new|total|current) )*(?:free|no-charge|sponsored|complimentary|grant-funded)[ -](?:(?:workshop|registration|ticket) )?(?:places?|seats?|spots?|registrations?|tickets?)(?: (?:allocation|count|quota|allowance|limit))?$|^(?:(?:free|complimentary|sponsored) (?:allocation|quota|allowance))$/,
++  expenseCents:
++    /^(?:(?:total|overall|entire|whole|combined|all-in|planned|workshop|session|event|new|current|approved|budgeted|full) )*(?:planned[- ]expense|expense|expenses|cost|costs|budget|expenditure)(?: (?:figure|estimate|plan|planning|total))?$/,
++};
++function fieldLabel(phrase: string): Numeric | undefined {
++  const normalized = phrase
++    .toLowerCase()
++    .trim()
++    .replace(/^(?:the|our|this) /, "")
++    .replace(/^(?:workshop|session|event)['’]s /, "")
++    .replace(/ (?:field|setting)$/, "");
++  return (Object.keys(labels) as Numeric[]).find((key) =>
++    labels[key].test(normalized),
++  );
++}
++const background: Record<Numeric, RegExp[]> = {
++  capacity: [
++    /^(?:(?:this|that|the limit) includes (?:both |all )?(?:paid|free|sponsored)(?: and (?:paid|free|sponsored))? (?:places|seats|participants)|(?:both |all )?(?:paid|free|sponsored)(?: and (?:paid|free|sponsored))? (?:places|seats|participants) (?:count|are included)(?: (?:in|towards?) (?:the|that) (?:limit|total))?)$/i,
++  ],
++  freePlaces: [
++    /^(?:(?:keep|leave|without changing) (?:the )?(?:overall |total )?capacity (?:alone|unchanged|fixed)|no one is asking for a larger room)$/i,
++    /^the [a-z ]+ (?:is keeping|keeps) (?:its|the) (?:previously agreed |existing )?ticket price (?:for (?:the )?other seats|unchanged)$/i,
++    /^the [a-z ]+ (?:approved|agreed to) (?:more |the )?(?:bursaries|sponsored places|grants|free places)$/i,
++  ],
++  expenseCents: [
++    /^(?:this|that|the total|the figure|the amount) (?:already )?(?:includes|covers) (?:the )?(?:room|venue|equipment|supplies|materials|rental|staff|labor)(?:,? (?:and )?(?:the |all the )?(?:room|venue|equipment|supplies|materials|rental|staff|labor))*(?: already)?$/i,
++    /^the [a-z ]+ (?:has |have )?(?:summed|totaled|added up) (?:the )?(?:room|venue|materials|equipment|rental)(?:,? (?:and )?(?:all (?:the )?|the )?(?:room|venue|materials|equipment|rental))*$/i,
++    /^(?:(?:the|our) (?:earlier|old|draft|previous) (?:planning figure|plan|estimate) (?:is|was) (?:out of date|obsolete|incomplete)|that['’]s the entire workshop bill)$/i,
++  ],
++};
++const genericBackground =
++  /^(?:that is (?:the|my) request|nothing else (?:needs (?:revision|changing)|changes)|keep(?:ing)? (?:the )?(?:ticket prices|existing quotes|other settings|registration questions) (?:unchanged|as they are))$/i;
++
++function numericAction(
++  sentence: string,
++  spec: Spec,
++): { op: Extract<Op, { op: "set" }>; target: Numeric } | undefined {
++  let line = polite(sentence).replace(
++    /^(?:for this workshop|for this session|on the registration form),\s*/i,
++    "",
++  );
++  if (unsafe.test(line)) return;
++  const tokens = citedMoney(line, line);
++  if (tokens.length > 1) return;
++  let marker: string, value: number;
++  if (tokens.length === 1) {
++    marker = tokens[0].literal;
++    value = tokens[0].cents;
++  } else {
++    const counts = [
++      ...line.matchAll(/(?<![.,$\d-])\b(0|[1-9]\d{0,4})\b(?![.,]\d)/g),
++    ];
++    if (counts.length !== 1) return;
++    marker = counts[0][0];
++    value = Number(marker);
++  }
++  if (line.split(marker).length !== 2) return;
++  line = line.replace(marker, "@");
++  const tail =
++    /,?\s+(?:including both (?:paid and free|free and paid) (?:places|seats)|without changing (?:the )?total capacity|after the invoice correction)$/i;
++  line = line.replace(tail, "").trim();
++  const forms = [
++    /^(set|update|change|adjust|raise|increase|reduce|lower|move|record|cap|limit) (.+?) (?:to|at) @$/i,
++    /^(replace) (.+?) with @$/i,
++    /^(?:use|enter|store|put|set|record) @ (?:as|for|in|into) (.+)$/i,
++    /^(?:reserve|allocate|offer|set aside) @ ((?:free|no-charge|sponsored|complimentary) (?:places|seats|spots|tickets))(?: (?:from|within) (?:the |our )?(?:existing|current) (?:workshop )?capacity)?$/i,
++  ];
++  for (const [index, re] of forms.entries()) {
++    const match = re.exec(line);
++    if (!match) continue;
++    const phrase = match[index < 2 ? 2 : 1];
++    const target = fieldLabel(phrase);
++    // A bare registration is a record. A request must identify the total,
++    // an attendance limit, or explicitly cap registration before editing capacity.
++    if (
++      target === "capacity" &&
++      /^(?:(?:the|our) )?(?:registration|attendance)$/i.test(phrase) &&
++      !/^(?:cap|limit)$/i.test(match[1])
++    )
++      continue;
++    if (
++      !target ||
++      (target === "expenseCents" &&
++        !/\b(?:planned|total|overall|whole|full|workshop|event|session|all-in|combined)\b/i.test(
++          match[index < 2 ? 2 : 1],
++        )) ||
++      (target === "expenseCents") !== (tokens.length === 1) ||
++      (index === 3 && target !== "freePlaces")
++    )
++      continue;
++    const action = index === 0 ? match[1].toLowerCase() : "";
++    if (
++      (/^(?:raise|increase)$/.test(action) && value <= spec[target]) ||
++      (/^(?:reduce|lower)$/.test(action) && value >= spec[target]) ||
++      value === spec[target]
++    )
++      return;
++    return { op: { op: "set", target, value }, target };
++  }
++}
++
++function quotedTitle(parts: string[]) {
++  let title: string | undefined;
++  for (const part of parts) {
++    const action =
++      /^(?:rename (?:this |the |our )?(?:workshop|session|event)(?: to)?|(?:set|change|update|replace) (?:the |our )?(?:public |new )?(?:workshop |session |event )?(?:name|title) (?:to|with))\s+["“]([^"“”\r\n]{1,100})["”]$/i.exec(
++        polite(part),
++      );
++    if (
++      action &&
++      !title &&
++      /\p{L}/u.test(action[1]) &&
++      action[1].trim() === action[1]
++    )
++      title = action[1];
++    else if (
++      !/^(?:the [a-z ]{1,45} (?:has |have )?(?:confirmed|approved|verified) (?:that |the )?(?:exact )?(?:spelling|wording)|(?:please )?keep the registration questions (?:as they are|unchanged))$/i.test(
++        part,
++      )
++    )
++      return;
++  }
++  return title;
++}
++
++export function assignedWorkshopField(
++  request: string,
++  sources: readonly Source[],
++  spec: Spec,
++): Proposal | undefined {
++  const original = sources.at(-1);
++  if (
++    !original?.id.startsWith("request-") ||
++    original.truncated ||
++    original.text !== request ||
++    request.length > 320 ||
++    sources.slice(0, -1).some((s) => s.id !== "brief")
++  )
++    return;
++  const field = fieldEdit(request);
++  if (field && !spec.fields.some((f) => f.id === field.id))
++    return result({ op: "addField", field }, original, request);
++  const parts = clauses(request);
++  if (!parts.length || parts.length > 3) return;
++  const title = quotedTitle(parts);
++  if (title && title !== spec.title)
++    return result(
++      { op: "set", target: "title", value: title },
++      original,
++      request,
++    );
++  const edits = parts.map((part) => numericAction(part, spec));
++  const index = edits.findIndex(Boolean),
++    edit = edits[index];
++  if (!edit || edits.filter(Boolean).length !== 1) return;
++  if (
++    !parts.every(
++      (part, i) =>
++        i === index ||
++        genericBackground.test(part) ||
++        background[edit.target].some((re) => re.test(part)),
++    )
++  )
++    return;
++  return result(edit.op, original, request);
++}
+diff --git a/server/final-workshop-value.ts b/server/final-workshop-value.ts
+new file mode 100644
+index 0000000..21331ba
+--- /dev/null
++++ b/server/final-workshop-value.ts
+@@ -0,0 +1,154 @@
++import type { Op, Spec } from "../packages/semantic-engine/types.ts";
++import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
++import { validateOp } from "../packages/semantic-engine/validation.ts";
++import type { Output } from "./ai.ts";
++
++type Source = { id: string; text: string; truncated?: boolean };
++type Proposal = Extract<Output, { kind: "proposal" }>;
++type Target = "capacity" | "freePlaces" | "expenseCents" | "title";
++
++// These are semantic slots of the workshop schema. A bare number, invoice line,
++// seat subset, idea, or title in running prose does not constitute a final row.
++const field: Record<Target, RegExp> = {
++  capacity:
++    /^(?:(?:overall|total|workshop|session|room) )*(?:capacity|headcount|attendance limit|seat limit)$/,
++  freePlaces:
++    /^(?:(?:count|number|allocation) of )?(?:free|complimentary|sponsored|no-charge)[ -](?:workshop )?(?:seats|places|registrations|allocation)(?: (?:count|allocation))?$/,
++  expenseCents:
++    /^(?:(?:total|planned|full|whole|combined|overall|workshop|event|session)[ -])+(?:costs?|expenses?|expenditure|budget)(?: total)?$|^(?:cost|expense) total$/,
++  title: /^(?:public |workshop |session |event )+(?:title|name)$/,
++};
++const fieldName = (s: string) =>
++  (Object.keys(field) as Target[]).find((k) =>
++    field[k].test(
++      s
++        .trim()
++        .toLowerCase()
++        .replace(/^(?:the |our )/, ""),
++    ),
++  );
++const split = (s: string) =>
++  s
++    .trim()
++    .split(/(?<=[.!?])\s+|[;\r\n]+/)
++    .map((c) => c.trim());
++const clean = (s: string) => s.replace(/[.!?]$/, "").trim();
++
++// Resolve a reference only when the request commands one registered field from
++// one explicitly named source, and the selected document contains one final
++// declaration for that field. Documents cannot request edits on their own.
++export function namedFinalValue(
++  request: string,
++  sources: readonly Source[],
++  spec: Spec,
++  titles?: ReadonlyMap<string, string>,
++): Proposal | undefined {
++  const original = sources.at(-1);
++  if (
++    !titles ||
++    !original?.id.startsWith("request-") ||
++    original.text !== request ||
++    original.truncated ||
++    request.length > 320
++  )
++    return;
++  const parts = split(request).map(clean);
++  if (
++    parts.length > 2 ||
++    /\b(?:if|unless|maybe|pending|may|might|assuming|staff|discount|student|per (?:attendee|seat|day)|only if)\b/i.test(
++      request,
++    )
++  )
++    return;
++  const named = sources
++    .slice(0, -1)
++    .filter(
++      (s) =>
++        s.id !== "brief" &&
++        titles.get(s.id) &&
++        parts[0].toLowerCase().includes(titles.get(s.id)!.toLowerCase()),
++    );
++  if (named.length !== 1 || named[0].truncated) return;
++  const source = named[0],
++    title = titles.get(source.id)!;
++  const text = parts[0]
++    .toLowerCase()
++    .replace(title.toLowerCase(), "@")
++    .replace(/^please /, "");
++  const action =
++    /^(?:use|enter|record|take|set|apply) (?:the )?(?:(?:signed,? |final |approved |confirmed )+)?(.+?) (?:from|on|in) (?:the )?@(?: (?:as (?:the |our )?(.+)|for (?:this|our) workshop))?$/.exec(
++      text,
++    );
++  const rename =
++    /^rename (?:the|our|this) workshop to the (?:approved|final) (?:title|name) (?:recorded |printed |listed )?(?:on|in) (?:the )?@$/.test(
++      text,
++    );
++  const target = rename ? "title" : action && fieldName(action[1]);
++  if (!target || (action?.[2] && fieldName(action[2]) !== target)) return;
++  if (
++    parts[1] &&
++    !/^(?:the (?:old|former) (?:name|title|range|estimate) (?:appears as|is) background|the (?:preliminary|old) (?:range|estimate) (?:on the sheet )?is obsolete|don['’]t add the already included deposit again)\b[.]?$/i.test(
++      parts[1],
++    )
++  )
++    return;
++  let selected: { op: Extract<Op, { op: "set" }>; quote: string } | undefined;
++  for (const literal of split(source.text)) {
++    const line = clean(literal);
++    if (line.toLowerCase() === title.toLowerCase()) continue;
++    if (
++      /^(?:withdrawn (?:earlier |old )?(?:working )?(?:entry|name|estimate): [\p{L}\p{N} $.,-]{1,70}|those (?:possibilities|options|figures) are obsolete|initially considered the range \d{1,5} (?:to|through|[-–]) \d{1,5} while awaiting (?:approval|inspection))$/iu.test(
++        line,
++      )
++    )
++      continue;
++    const record =
++      /^(?:final|approved|confirmed|authorized|signed) (.+?)\s*:\s*(.+)$/i.exec(
++        line,
++      );
++    if (!record || fieldName(record[1]) !== target || selected) return;
++    const value = record[2].trim();
++    let op: Extract<Op, { op: "set" }>;
++    if (target === "title") {
++      if (
++        !/^[\p{L}][\p{L}\p{N} &'’-]{0,89}$/u.test(value) ||
++        /\b(?:conditional|if|unless|provisional|withdrawn|only|tentative|draft|maybe)\b/i.test(
++          value,
++        )
++      )
++        return;
++      op = { op: "set", target, value };
++    } else if (target === "expenseCents") {
++      const tokens = citedMoney(line, line);
++      if (tokens.length !== 1 || tokens[0].literal !== value) return;
++      op = { op: "set", target, value: tokens[0].cents };
++    } else {
++      if (!/^\d{1,5}$/.test(value)) return;
++      op = { op: "set", target, value: Number(value) };
++    }
++    try {
++      validateOp(op);
++    } catch {
++      return;
++    }
++    if (op.value === spec[target]) return;
++    selected = { op, quote: literal };
++  }
++  if (!selected) return;
++  return {
++    kind: "proposal",
++    interpretation:
++      "Use the final " +
++      (target === "expenseCents"
++        ? "planned expense"
++        : target === "freePlaces"
++          ? "free-place count"
++          : target) +
++      " in the selected source.",
++    ops: [selected.op],
++    refs: [
++      { sourceId: original.id, quote: request },
++      { sourceId: source.id, quote: selected.quote },
++    ],
++  };
++}
+diff --git a/server/grounded-price-selection.ts b/server/grounded-price-selection.ts
+new file mode 100644
+index 0000000..c0bae1d
+--- /dev/null
++++ b/server/grounded-price-selection.ts
+@@ -0,0 +1,185 @@
++import {
++  citedMoney,
++  quotedPriceChoices,
++} from "../packages/semantic-engine/quoted-usd.ts";
++import { caps } from "../packages/semantic-engine/validation.ts";
++import { requestedTicketUnit } from "../packages/semantic-engine/ticket-unit.ts";
++import { pricingBoundary } from "./price-boundary.ts";
++import { priceScopeClarification } from "./price-scope-review.ts";
++import {
++  groupRate,
++  unsupportedPriceOperation,
++  type TicketIntent,
++} from "./price-intent.ts";
++
++type Source = {
++  id: string;
++  text: string;
++  version: number;
++  truncated?: boolean;
++};
++type Evidence = Extract<TicketIntent, { evidence: unknown }>["evidence"];
++
++// A second sentence may confirm adoption or preserve existing quotes. An
++// unrelated instruction cannot silently become part of a single-field edit.
++function confirmsRate(sentence: string) {
++  const line = sentence.trim().replace(/[.!?]$/, "");
++  return [
++    /^(?:please )?(?:put|enter|record|show|display|reflect|apply) (?:it|this|that|the approved) (?:amount |price |rate |decision |figure )?(?:on|in|to) (?:our|the|this) (?:workshop |booking |registration |signup |ticket )?(?:form|price|rate|settings)$/i,
++    /^(?:please )?(?:set|make|use|adopt|apply) (?:that|this|it|all newly issued single tickets)(?: (?:as )?(?:the|our) (?:new |final |approved |ticket )*(?:price|rate|price decision)(?: for (?:all |new |future )*(?:places|seats|tickets|attendees))?| accordingly| for (?:all|each|every) (?:new |future |paid )*(?:tickets?|registrations?|attendees?))$/i,
++    /^(?:we (?:have )?(?:settled|approved|confirmed) (?:it|this|the amount)(?: today)?|(?:the |our )?(?:workshop director|organizer|coordinator|director) (?:already )?(?:signed off on|approved|confirmed) (?:the |this |that )?(?:exact |final )?(?:amount|price|rate)|my figure is final)$/i,
++    /^(?:we (?:still )?want a single ticket category(?: at the [a-z -]{1,36})?|update the (?:standard |public |individual |paid )*(?:ticket|admission) (?:amount|price|rate)|(?:existing|earlier|previous) (?:bookings|tickets) (?:keep|retain) their original (?:quotes|prices))$/i,
++  ].some((pattern) => pattern.test(line));
++}
++
++// Read the complete text following the amount. Matching a leading unit alone
++// would also accept "per ticket on Wednesdays" or "per person under eighteen".
++const oneSeat =
++  "(?:ticket|admission|place|seat|visitor|person|entrant|registration|attendee|booking|registrant|participant)";
++const traits =
++  "(?:(?:one|each|every|all|a|an|the|standard|new|future|individual|newly issued|paid|paying|workshop|regular|public|single)[ -])*";
++const scopedEnd = new RegExp(
++  "^(?:(?:each|apiece)(?: (?:on|for) " +
++    traits +
++    oneSeat +
++    "s?)?|(?:per|for|to|on|as) " +
++    traits +
++    oneSeat +
++    "s?(?: (?:each|individually|going forward|from now on|under our (?:new |revised )?decision))?|(?:each )?individual quote|from now on|going forward|with the same (?:amount|price|rate) applying to (?:all|everyone|regulars and first-time attendees))$",
++  "i",
++);
++
++function wholeScope(request: string, literal: string, quotedSentence: string) {
++  const parts = request.trim().split(/(?<=[.!?])\s+|[;\r\n]+/);
++  if (
++    parts.some((line) => line.trim() !== quotedSentence && !confirmsRate(line))
++  )
++    return false;
++  const start = quotedSentence.indexOf(literal);
++  if (start < 0 || start !== quotedSentence.lastIndexOf(literal)) return false;
++  const before = quotedSentence.slice(0, start);
++  if (
++    /^(?:for|on|during|before|after|when|between)\b/i.test(before.trim()) &&
++    !/^(?:on (?:the|our) (?:booking|registration|workshop) form|for (?:all|each|every) (?:new |individual |paid )*(?:tickets?|registrations?|attendees?)|for (?:this|our) workshop)\b/i.test(
++      before.trim(),
++    )
++  )
++    return false;
++  const tail = quotedSentence
++    .slice(start + literal.length)
++    .trim()
++    .replace(/^[,:—–-]\s*/, "")
++    .replace(/[.!?]$/, "")
++    .trim();
++  return !tail || scopedEnd.test(tail);
++}
++
++// An omitted citation is recoverable only when the provider and the existing
++// source reader independently selected exactly the same field, amount and unit.
++// Neither the provider's amount nor a dollar sign by itself authorizes an edit.
++export function groundedPriceSelection(
++  raw: unknown,
++  request: string,
++  sources: readonly Source[],
++  current: number,
++  reading: TicketIntent | undefined,
++): Evidence | undefined {
++  if (
++    !raw ||
++    typeof raw !== "object" ||
++    Array.isArray(raw) ||
++    !("edits" in raw) ||
++    Object.keys(raw).length !== 1 ||
++    !Array.isArray(raw.edits) ||
++    raw.edits.length !== 1
++  )
++    return;
++  const tuple = raw.edits[0];
++  if (
++    !Array.isArray(tuple) ||
++    tuple.length !== 2 ||
++    tuple[0] !== "priceCents" ||
++    !Number.isSafeInteger(tuple[1])
++  )
++    return;
++  const cents = tuple[1];
++  if (
++    cents < 0 ||
++    cents === current ||
++    cents > caps.priceCents ||
++    !reading ||
++    !("evidence" in reading) ||
++    reading.evidence.cents !== cents
++  )
++    return;
++  const original = sources.at(-1);
++  if (
++    !original ||
++    original.text !== request ||
++    original.truncated ||
++    request.length > 320 ||
++    original.id !== reading.evidence.sourceId ||
++    sources
++      .slice(0, -1)
++      .some((s) => s.id !== "brief" || s.version !== 1 || s.truncated)
++  )
++    return;
++
++  // Qualifying sentences can reverse the meaning of a price-bearing sentence.
++  // Preserve the full original request and decline cases needing another decision.
++  const unsettled =
++    /\b(?:if|unless|until|whether|maybe|perhaps|might|would consider|could be|depends?|depending|subject to|pending|hypothetical|suppose|assuming|provided that|unsure|undecided|proposal only|suggestion|instead of|except|between|or|at least|at most|up to|roughly|approximately|percent|more than|less than|do not|don't|should we|should i|how much|can we afford|estimate|trial|test|translat(?:e|ion)|transcrib(?:e|ed)|quoted example|suggested|conditional|undecided|rejected|draft|hypothetically)\b/i;
++  const anotherOperation =
++    /\b(?:add|change|set|update|remove|rename|enable|adjust|raise|lower)\b[^.!?;]{0,38}\b(?:free (?:places|seats|tickets)|capacity|expense|budget|dropdown|title|limit|waitlist)\b/i;
++  const audienceOrProduct =
++    /\b(?:household|bundle|duo|family|pair|team ticket|shared pass|per group|per kit|member[s']*|students? only|staff|employees?|volunteers?|invitees?|scholarship|early[- ]bird|installments?|deposits?|suggested donation|coupons?|discounts?|tax(?:es)?|per day|each day|per session|sample|mockup|foreign currency|CAD|AUD|NZD|EUR|GBP)\b/i;
++  // A quote requested for one identified booking is not the workshop's
++  // standing price. "One ticket per attendee" still describes a unit.
++  const specifiedBooking =
++    /\b(?:this|that|my|your|their|(?:the|our) (?:very )?(?:next|first|last|one|particular|sole)) (?:one |particular |new |paid |individual |single )*(?:ticket|seat|attendee|person|guest|reservation|registrant|registration|booking|participant)\b/i;
++  const namedRecipient =
++    /\b(?:for|to) (?:Mr\.? |Ms\.? |Dr\.? )?\p{Lu}[\p{Ll}\p{M}-]+\b|\b\p{Lu}[\p{L}-]+['’]s (?:new |paid |personal )*(?:price|quote|fare|ticket|admission|seat|booking|reservation|registration)\b/u;
++  const pastOrQuoted =
++    /\b(?:they said|was told|were told|we declined|we rejected|old instructions|historical example|someone suggested|the other workshop|other event|for illustration|before (?:i|we) decide)\b/i;
++  if (
++    unsettled.test(request) ||
++    anotherOperation.test(request) ||
++    audienceOrProduct.test(request) ||
++    pastOrQuoted.test(request) ||
++    specifiedBooking.test(request) ||
++    namedRecipient.test(
++      /\b(?:all|each|every) (?:newly issued|new|future) (?:individual |paid |single )*(?:tickets?|bookings?|registrations?)\b/i.test(
++        request,
++      )
++        ? request.replace(/^today['’]s (?=price\b)/i, "")
++        : request,
++    ) ||
++    /[“”"<>€£¥]/.test(request) ||
++    pricingBoundary(request) ||
++    unsupportedPriceOperation(request) ||
++    groupRate(request) ||
++    requestedTicketUnit(request)
++  )
++    return;
++  const sentences = request.trim().split(/(?<=[.!?])\s+|[;\r\n]+/);
++  if (
++    sentences.length > 2 ||
++    /\b(?:keep|keeping|leave|leaving|retain) (?:the |our )?(?:current|accepted|existing) (?:public |ticket )?(?:price|rate|quote)\b/i.test(
++      request,
++    )
++  )
++    return;
++  const quotes = quotedPriceChoices(request);
++  if (
++    quotes.length !== 1 ||
++    quotes[0].cents !== cents ||
++    !wholeScope(request, quotes[0].literal, quotes[0].quote) ||
++    !citedMoney(request, reading.evidence.quote).some(
++      (m) => m.literal === quotes[0].literal && m.cents === cents,
++    )
++  )
++    return;
++  const originalRef = { sourceId: original.id, quote: request };
++  if (priceScopeClarification(request, cents, [originalRef], sources)) return;
++  return { cents, literal: quotes[0].literal, ...originalRef };
++}
+diff --git a/server/http.ts b/server/http.ts
+index bd9423c..ef79fdb 100644
+--- a/server/http.ts
++++ b/server/http.ts
+@@ -53,12 +53,18 @@ import {
+   readExplicitDirective,
+   PROMPT_REVISION,
+   SCOPE_PATCH_REVISION,
++  DIRECTIVE_REVISION,
++  RATE_DIRECTIVE_REVISION,
+   type Provider,
+ } from "./ai.ts";
+ 
+ export interface Options {
+   /** Server-selected protocol for reproducing a previous release. */
+-  interpreterRevision?: typeof PROMPT_REVISION | typeof SCOPE_PATCH_REVISION;
++  interpreterRevision?:
++    | typeof PROMPT_REVISION
++    | typeof SCOPE_PATCH_REVISION
++    | typeof DIRECTIVE_REVISION
++    | typeof RATE_DIRECTIVE_REVISION;
+   mode?: "local" | "hosted";
+   provider?: Provider;
+   onChange?: (room: string, seq: number) => void;
+@@ -590,7 +596,11 @@ export function createApp(store: Store, options: Options = {}) {
+         const direct =
+           scopeRefusal || options.interpreterRevision === SCOPE_PATCH_REVISION
+             ? undefined
+-            : readExplicitDirective(context);
++            : readExplicitDirective(
++                context,
++                options.interpreterRevision,
++                sourceTitles,
++              );
+         demand(
+           scopeRefusal || direct || provider,
+           503,
+diff --git a/server/passage-interpretation.ts b/server/passage-interpretation.ts
+index 2fd4a91..f7aff1c 100644
+--- a/server/passage-interpretation.ts
++++ b/server/passage-interpretation.ts
+@@ -16,6 +16,19 @@ import {
+ } from "./price-intent.ts";
+ import { requestsExistingControlEdit } from "./registration-request.ts";
+ 
++// A native missing-price selector reaches this branch before any field is
++// decoded. Keep this structural outcome distinct from a contributor asking a
++// real question or a scope check declining the requested change.
++export const priceSelectionMismatch: Extract<
++  Output,
++  { kind: "clarification" }
++> = {
++  kind: "clarification",
++  question:
++    "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
++  choices: [],
++};
++
+ type Source = {
+   id: string;
+   version: number;
+@@ -366,12 +379,7 @@ export function passageOutput(
+     "evidence" in priceReading &&
+     (edits.length !== 1 || !Array.isArray(edits[0]) || edits[0][0] !== "price")
+   )
+-    return {
+-      kind: "clarification",
+-      question:
+-        "The proposed settings differ from this ticket-price request. Which price change should the workshop review?",
+-      choices: [],
+-    };
++    return priceSelectionMismatch;
+   const scope = refined ? recordScope(request) : undefined;
+   if (scope) return scope;
+   const explicitOutside =
+diff --git a/server/price-scope-review.ts b/server/price-scope-review.ts
+new file mode 100644
+index 0000000..1e765ab
+--- /dev/null
++++ b/server/price-scope-review.ts
+@@ -0,0 +1,88 @@
++import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
++
++type Reference = { sourceId: string; quote: string };
++type Source = { id: string; text: string };
++
++// A literal amount in a source can still describe someone else's rate,
++// an exception, or an instruction the contributor has withdrawn.
++const particularAudience =
++  /\b(?:for|to) (?:just |only )?(?:(?:the|a|an|one|our) )?(?:(?:staff|employees?|volunteers?|members?|students?|scholarship recipients?|sponsors?|instructors?)\b|(?:people|attendees?|children|guests?) (?:under|aged|over)\b|[\p{L}-]+['’]s (?:guest|friend|companion)\b)/iu;
++const specialProduct =
++  /\b(?:per|for|covers?|includes?|admits?) (?:the |a |an |each |every )?(?:kits?|materials? (?:pack|kit)|(?:two|three|four|\d+)[- ](?:person|seat|admission) (?:passes|pass|tickets?|bundle)|(?:two|three|four|[2-9]) (?:seats|people|admissions|tickets))\b/i;
++const restrictedApplication =
++  /\b(?:on|to|for) (?:the |all )?(?:already[- ]issued|already[- ]sold|previously[- ]issued|previously[- ]sold) (?:tickets?|bookings?|reservations?|registrations?)\b|\b(?:sample|example|mock|preview|printed) (?:screen|form|draft|copy) only\b|\b(?:only|just) (?:the |our )?(?:sample|example|mock|printed) (?:screen|form|draft|copy)\b|\bnot this (?:one|workshop|event|session)\b/i;
++const quotedInstruction =
++  /^(?:we (?:declined|refused|were told|were asked) to |it (?:was|has been) suggested (?:that )?|would it be (?:legal|possible|wise|sensible) to |(?:previous|old|draft) (?:meeting )?(?:minutes|instructions|notes)\s*[:–—-]|in (?:our|the) (?:other|previous|different) (?:program|workshop|event)\s*[,;])/i;
++const withdrawn =
++  /^(?:please )?(?:keep|leave|retain) (?:the |our )?(?:current|existing|accepted) (?:public |ticket )?(?:price|rate|quote)(?: (?:unchanged|for now|as is))?[.!]?\s*$|\b(?:was|is) (?:just |only )?a suggestion\b|\b(?:before (?:I|we) decide|still (?:need|have) to (?:choose|decide) (?:what|which|whether))\b|\b(?:translation|transcription) of (?:that|this|the) (?:sentence|instruction|text)\b/i;
++const adoption =
++  /^(?:please )?(?:use|adopt|apply|set|confirm) (?:that|this|the approved) (?:amount|price|rate|quote) (?:for|as|on)\b/i;
++const scopeQuestion =
++  "What final USD price should apply to every new individual paid ticket for this workshop?";
++
++export function priceScopeClarification(
++  request: string,
++  cents: number,
++  refs: readonly Reference[],
++  sources: readonly Source[],
++): string | undefined {
++  const clauses = request.trim().split(/(?<=[.!?])\s+|[;\r\n]+/);
++  if (clauses.some((clause) => withdrawn.test(clause))) return scopeQuestion;
++
++  const endorsesRate = clauses.some((clause) => adoption.test(clause));
++  if (!endorsesRate && quotedInstruction.test(request.trim()))
++    return scopeQuestion;
++
++  // Examine the actual price-bearing clause, plus any explicit limitation
++  // immediately following it. An unrelated historical mention in another
++  // selected document cannot change the meaning of the contributor's request.
++  const qualified = (line: string) =>
++    particularAudience.test(line) ||
++    specialProduct.test(line) ||
++    restrictedApplication.test(line);
++  for (const { text, citations } of [
++    { text: request, citations: [] as string[] },
++    ...sources
++      .filter(
++        (source) =>
++          source.text !== request &&
++          refs.some((ref) => ref.sourceId === source.id),
++      )
++      .map((source) => ({
++        text: source.text,
++        citations: refs
++          .filter((ref) => ref.sourceId === source.id)
++          .map((ref) => ref.quote),
++      })),
++  ]) {
++    const parts = text.trim().split(/(?<=[.!?])\s+|[;\r\n]+/);
++    for (const [index, part] of parts.entries()) {
++      if (
++        citations.length &&
++        !citations.some(
++          (quote) => quote && (part.includes(quote) || quote.includes(part)),
++        )
++      )
++        continue;
++      if (!citedMoney(text, part).some((amount) => amount.cents === cents))
++        continue;
++      if (qualified(part)) return scopeQuestion;
++      if (
++        index > 0 &&
++        /^(?:staff|members?|students?|volunteers?)[- ]only(?: (?:rate|tickets?|offer))?[:.]?$/i.test(
++          parts[index - 1].trim(),
++        )
++      )
++        return scopeQuestion;
++      const next = parts[index + 1]?.trim();
++      if (
++        next &&
++        /^(?:this |that |the (?:price|quote|amount) |match only |apply (?:it|this) only )/i.test(
++          next,
++        ) &&
++        qualified(next)
++      )
++        return scopeQuestion;
++    }
++  }
++}
+diff --git a/server/rate-directive.ts b/server/rate-directive.ts
+new file mode 100644
+index 0000000..00d4547
+--- /dev/null
++++ b/server/rate-directive.ts
+@@ -0,0 +1,335 @@
++import { citedMoney } from "../packages/semantic-engine/quoted-usd.ts";
++import { caps } from "../packages/semantic-engine/validation.ts";
++import type { Output } from "./ai.ts";
++
++type Source = {
++  id: string;
++  version: number;
++  text: string;
++  truncated?: boolean;
++};
++type Proposal = Extract<Output, { kind: "proposal" }>;
++type Amount = ReturnType<typeof citedMoney>[number];
++type Reading = {
++  cents: number;
++  role: "command" | "fact" | "value";
++  direction?: string;
++};
++
++// Price-field names are compositional. A product and a measure, or an
++// unqualified admission product itself, identify the one editable fare.
++// Unknown modifiers cannot be discarded: staff tickets and ticket deposits
++// both refer to tickets, but neither is the public price for a registration.
++const product = new Set(
++  "ticket tickets ticketing admission admissions entry entrance registration registrations booking bookings reservation reservations enrollment enrolment entry signup".split(
++    " ",
++  ),
++);
++const place = new Set("seat seats place places spot spots".split(" "));
++const unit = new Set(
++  "entrant entrants registrant registrants attendee attendees person participant participants visitor visitors guest guests".split(
++    " ",
++  ),
++);
++const measure = new Set(
++  "price pricing rate fee fare quote charge amount cost".split(" "),
++);
++const modifiers = new Set(
++  "the our a an one each every all individual single regular standard general public flat paid paying future new incoming subsequent next workshop per of for on".split(
++    " ",
++  ),
++);
++function words(phrase: string) {
++  return phrase
++    .toLowerCase()
++    .replace(/[’]/g, "'")
++    .replace(/[-‐‑–]/g, " ")
++    .trim()
++    .split(/\s+/);
++}
++function rateField(phrase: string) {
++  const terms = words(
++    phrase
++      .replace(
++        /(?:^| )(?:the |our )?(?:registration |signup )?form['’]s /i,
++        " ",
++      )
++      .replace(/ (?:setting|field)$/i, "")
++      .trim(),
++  );
++  if (!terms.length || terms.length > 13 || terms.includes("next"))
++    return false;
++  if (
++    !terms.every(
++      (w) =>
++        product.has(w) ||
++        place.has(w) ||
++        unit.has(w) ||
++        measure.has(w) ||
++        modifiers.has(w),
++    )
++  )
++    return false;
++  // A single named/particular booking is a record, never the standing fare.
++  if (
++    /\b(?:for|on) (?:the|this|our|a|an) (?:new |paid |single |individual )*(?:guest|attendee|person|reservation|booking|ticket|seat)\b/i.test(
++      phrase,
++    )
++  )
++    return false;
++  const admission = terms.some((w) => product.has(w)),
++    paidPlace = terms.includes("paid") && terms.some((w) => place.has(w));
++  const priced = terms.some((w) => measure.has(w));
++  if (priced)
++    return (
++      admission ||
++      paidPlace ||
++      (terms.includes("paid") && terms.some((w) => unit.has(w)))
++    );
++  if (["a", "an", "one"].includes(terms[0])) return false;
++  return (
++    paidPlace ||
++    (admission &&
++      (terms.includes("paid") ||
++        terms.some((w) =>
++          ["ticket", "tickets", "admission", "admissions", "entry"].includes(w),
++        )))
++  );
++}
++const perSeat =
++  /^(?:each|apiece|(?:per|a|for (?:one|each|every)|to (?:each|every)) (?:new |individual |regular |paying |paid |workshop )*(?:person|individual|registrant|attendee|participant|visitor|entrant|guest|head|seat|place|booking|reservation|registration|ticket))$/i;
++const future =
++  /^(?:(?:for|on|to) (?:(?:all|every|each) )?(?:new|future|incoming|subsequent|newly issued) (?:individual |paid |workshop )*(?:bookings?|tickets?|registrations?|reservations?|attendees?|entrants?|places?|seats?)|from now on|going forward)$/i;
++function qualifier(phrase: string) {
++  const text = phrase.replace(/^[, ]+|[, ]+$/g, "");
++  return !text || perSeat.test(text) || future.test(text);
++}
++const absolute =
++  /^(set|change|update|revise|adjust|move|raise|increase|lower|reduce|decrease|make|price|quote) (.+)$/i;
++const valueFirst =
++  /^(?:use|adopt|apply|enter|put|record|write|mark|set|charge|quote) @ (.+)$/i;
++const subjectLine =
++  /^(.+?) (?:should (?:now )?(?:be|cost)|must (?:be|cost)|will (?:be|cost)|is now|are now|now costs?) @(.*)$/i;
++const assertion = /^(.+?) (?:is|are|costs?|=) @(.*)$/i;
++const polite =
++  /^(?:(?:can|could|would|will) (?:we|you) (?:please )?|please |let['’]s |(?:i['’]d|we['’]d) like to )/i;
++function clean(sentence: string) {
++  return sentence
++    .trim()
++    .replace(/[.!?]$/, "")
++    .replace(/, please$/i, "")
++    .replace(polite, "")
++    .replace(
++      /^(?:on (?:the|our) (?:registration|signup) form|for (?:this|our) workshop|from now on|going forward)[,:]? /i,
++      "",
++    )
++    .trim();
++}
++function fieldAndAudience(subject: string) {
++  const tail =
++    / (for (?:new|incoming|future|all|every|each) [a-z -]+|on (?:the|our) (?:registration |signup )?form)$/i.exec(
++      subject,
++    );
++  if (
++    tail &&
++    (future.test(tail[1]) ||
++      /^(?:on (?:the|our) (?:registration |signup )?form)$/i.test(tail[1]))
++  )
++    subject = subject.slice(0, tail.index);
++  return rateField(subject);
++}
++function readAmount(
++  text: string,
++  amounts: Amount[],
++  current: number,
++): Reading | undefined {
++  let form = clean(text).replace(/\s*:\s*/g, " = ");
++  for (const a of amounts) {
++    if (form.indexOf(a.literal) !== form.lastIndexOf(a.literal)) return;
++    form = form.replace(a.literal, "@");
++  }
++  const action = absolute.exec(form);
++  if (action) {
++    const term = action[2],
++      from = term.match(/^(.+?) from @ (?:up |down )?to @(.*)$/i);
++    if (
++      amounts.length === 2 &&
++      from &&
++      amounts[0].cents === current &&
++      fieldAndAudience(from[1]) &&
++      qualifier(from[2])
++    )
++      return { cents: amounts[1].cents, role: "command", direction: action[1] };
++    const one = /^(.+?)(?: (?:to|at|as|for)|\s*[:=])? @(.*)$/i.exec(term);
++    if (
++      amounts.length === 1 &&
++      one &&
++      fieldAndAudience(one[1]) &&
++      qualifier(one[2])
++    )
++      return { cents: amounts[0].cents, role: "command", direction: action[1] };
++  }
++  if (amounts.length !== 1) return;
++  const cents = amounts[0].cents;
++  const forward = valueFirst.exec(form);
++  if (forward) {
++    const target = forward[1].replace(
++      /^(?:(?:on|in) (?:the|our) (?:registration |signup )?form )?(?:as |in |for |on |to )?/i,
++      "",
++    );
++    if (fieldAndAudience(target)) return { cents, role: "command" };
++    const by = forward[1].match(/^(.+?) as (.+)$/i);
++    if (
++      by &&
++      perSeat.test(by[1]) &&
++      (fieldAndAudience(by[2]) ||
++        (/^(?:per|a) (?:paid )?ticket$/i.test(by[1]) &&
++          /^(?:the |our )?(?:standard|public|flat) (?:individual )?(?:fee|price|rate|quote) (?:for|on) (?:new|future|incoming) (?:bookings|registrations|tickets)$/i.test(
++            by[2],
++          )))
++    )
++      return { cents, role: "command" };
++  }
++  for (const [pattern, role] of [
++    [subjectLine, "command"],
++    [assertion, "fact"],
++  ] as const) {
++    const m = pattern.exec(form);
++    if (m && fieldAndAudience(m[1]) && qualifier(m[2])) return { cents, role };
++  }
++  const decided =
++    /^(?:we (?:agreed on|approved)|the organizer (?:chose|approved)|(?:the |our )?(?:approved|agreed) (?:amount|price|rate) (?:is|was)) @(.*)$/i.exec(
++      form,
++    );
++  if (decided && perSeat.test(decided[1].trim()))
++    return { cents, role: "fact" };
++  if (/^(?:use|apply|quote|enter|set it to|make it) @$/i.test(form))
++    return { cents, role: "value" };
++}
++function adoption(clause: string) {
++  const c = clean(clause)
++    .replace(/ (?:to|at) (?:that|this) (?:amount|figure|price|rate)$/i, "")
++    .replace(/ to match$/i, "");
++  if (
++    /^(?:put|use|apply) (?:that|this) (?:ticket price|admission rate|ticket rate) (?:on|for|to) (?:all )?(?:new|future|incoming) (?:workshop |paid )?(?:bookings|registrations|tickets|reservations)$/i.test(
++      c,
++    )
++  )
++    return true;
++  const relative =
++    /^(?:use|apply|put|make) (?:this|that|it|that ticket price) (?:as |on |for )?(.+)$/i.exec(
++      c,
++    );
++  const a = relative ?? /^(?:set|update|change|revise|apply) (.+)$/i.exec(c);
++  return a !== null && fieldAndAudience(a[1]);
++}
++function topic(clause: string) {
++  const t =
++    /^(?:i(?:['’]m| am)|we(?:['’]re| are)) (?:updating|changing|setting|editing) (.+)$/i.exec(
++      clean(clause),
++    );
++  return t !== null && fieldAndAudience(t[1]);
++}
++function background(clause: string) {
++  const c = clean(clause);
++  if (
++    /^(?:this|that|this amount|the quoted amount) is /i.test(c) &&
++    perSeat.test(
++      c.replace(/^(?:this|that|this amount|the quoted amount) is /i, ""),
++    )
++  )
++    return true;
++  return (
++    /^(?:(?:earlier|prior|existing|original|previous|confirmed|past) (?:paid )?(?:tickets|bookings|registrations|receipts) (?:keep|retain) their original (?:quotes|prices)|(?:keep|leave|preserve) (?:all )?(?:earlier|existing|previous|confirmed|past|old) (?:paid )?(?:ticket )?(?:bookings|tickets|registrations|quotes|prices) (?:unchanged|as quoted|at their original amounts)|(?:actual|planned|workshop) (?:costs|expenses) (?:remain|stay|are) unchanged)$/i.test(
++      c,
++    ) ||
++    /^(?:(?:even )?(?:relatives|companions|guests|attendees|participants|everyone|each attendee|each person) (?:book|books|register|registers) (?:separately|individually)|(?:the |our )?workshop (?:will )?(?:still )?(?:issue|reserve)s? (?:just )?one (?:seat|place|ticket) per (?:registrant|person|attendee))$/i.test(
++      c,
++    ) ||
++    /^(?:(?:get|prepare|draft) (?:that|this|the) (?:proposal|change)(?: ready)? for (?:my|our|organizer) review|(?:we|the organizer) (?:already )?(?:agreed on|approved) the (?:amount|rate|price))$/i.test(
++      c,
++    )
++  );
++}
++
++export function directRate(
++  request: string,
++  sources: readonly Source[],
++  current: number,
++): Proposal | undefined {
++  const original = sources.at(-1);
++  if (
++    !original?.id.startsWith("request-") ||
++    original.version !== 1 ||
++    original.text !== request ||
++    original.truncated ||
++    request.length > 320 ||
++    request.includes("@") ||
++    sources.length > 2 ||
++    sources
++      .slice(0, -1)
++      .some((s) => s.id !== "brief" || s.version !== 1 || s.truncated)
++  )
++    return;
++  const clauses = request
++    .trim()
++    .split(/(?<=[.!?])\s+|[;\r\n]+/)
++    .map((s) => s.trim());
++  if (
++    !clauses.length ||
++    clauses.length > 3 ||
++    clauses.some(
++      (c) =>
++        !c ||
++        (c.endsWith("?") && !/^(?:can|could|will|would) (?:we|you) /i.test(c)),
++    )
++  )
++    return;
++  let fact: Reading | undefined,
++    selected = false,
++    subject = false,
++    historical = false;
++  for (const clause of clauses) {
++    const amounts = citedMoney(request, clause);
++    if (amounts.length) {
++      const old =
++        amounts.length === 1 &&
++        /^(?:our |the )?(?:existing|earlier|previous|old|confirmed|already issued) (?:paid )?(?:tickets|bookings|registrations|quotes|ticket price|ticket rate) (?:were (?:quoted )?at|were quoted|were|was|cost) @(?: each| per (?:person|ticket|seat))?$/i.test(
++          clean(clause).replace(amounts[0].literal, "@"),
++        );
++      if (old && !historical) {
++        historical = true;
++        continue;
++      }
++      if (fact) return;
++      fact = readAmount(clause, amounts, current);
++      if (!fact) return;
++    } else if (topic(clause)) subject = true;
++    else if (adoption(clause)) selected = true;
++    else if (!background(clause)) return;
++  }
++  if (
++    !fact ||
++    (fact.role === "value" && !subject) ||
++    (fact.role === "fact" && !selected) ||
++    fact.cents === current ||
++    fact.cents > caps.priceCents ||
++    (/^(?:raise|increase)$/i.test(fact.direction ?? "") &&
++      fact.cents <= current) ||
++    (/^(?:lower|reduce|decrease)$/i.test(fact.direction ?? "") &&
++      fact.cents >= current)
++  )
++    return;
++  return {
++    kind: "proposal",
++    interpretation:
++      "Future paid ticket → " +
++      new Intl.NumberFormat("en-US", {
++        style: "currency",
++        currency: "USD",
++      }).format(fact.cents / 100) +
++      ".",
++    ops: [{ op: "set", target: "priceCents", value: fact.cents }],
++    refs: [{ sourceId: original.id, quote: request }],
++  };
++}
+diff --git a/tests/server-ai.test.ts b/tests/server-ai.test.ts
+index f557aed..5ce4f87 100644
+--- a/tests/server-ai.test.ts
++++ b/tests/server-ai.test.ts
+@@ -911,7 +911,7 @@ test("provider diagnostics store only a known failure class and retain the origi
+     const t = await trial(m.provider);
+     await t.room("interpret", { request: "Change workshop capacity." });
+     const p = (await t.room("state")).data.proposals.at(-1);
+-    assert.equal(p.inference.promptRevision, "workshop-interpreter/18.1");
++    assert.equal(p.inference.promptRevision, "workshop-interpreter/20");
+     assert.equal(p.inference.attempts[0].reason, expected);
+     assert.ok(!JSON.stringify(p).includes(marker));
+     assert.deepEqual(m.counts(), { attempts: 1, reservations: 1 });
+@@ -1487,10 +1487,7 @@ test("a passage selection reaches the live proposal ledger with the author's exa
+     );
+     assert.equal(proposal.status, "pending");
+     assert.equal(proposal.author.name, "Example Editor");
+-    assert.equal(
+-      proposal.inference.promptRevision,
+-      "workshop-interpreter/18.1",
+-    );
++    assert.equal(proposal.inference.promptRevision, "workshop-interpreter/20");
+     assert.deepEqual(proposal.ops, [
+       { op: "set", target: "title", value: "Larch Studio" },
+     ]);
+@@ -1523,7 +1520,7 @@ test("a room can explain a requested field edit outside its operation schema wit
+     assert.match(draft.interpretation, /existing registration controls/i);
+     assert.deepEqual(draft.ops, []);
+     assert.equal(draft.author.name, "Example Editor");
+-    assert.equal(draft.inference.promptRevision, "workshop-interpreter/18.1");
++    assert.equal(draft.inference.promptRevision, "workshop-interpreter/20");
+     assert.equal(state.head, 1);
+     assert.deepEqual(p.counts(), { attempts: 1, reservations: 1 });
+   } finally {
+diff --git a/tests/server-capacity-decision.test.ts b/tests/server-capacity-decision.test.ts
+new file mode 100644
+index 0000000..75df62c
+--- /dev/null
++++ b/tests/server-capacity-decision.test.ts
+@@ -0,0 +1,241 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import {
++  defaultSpec,
++  initialRules,
++} from "../packages/semantic-engine/index.ts";
++import {
++  capacityDecision,
++  unresolvedCapacityEdit,
++} from "../server/capacity-decision.ts";
++import {
++  DIRECTIVE_REVISION,
++  interpret,
++  requestPreflight,
++} from "../server/ai.ts";
++const spec = defaultSpec();
++test("an interval, tentative scalar, or pending permit never authorizes an endpoint", () => {
++  for (const q of [
++    "We'd like a workshop capacity somewhere between 43 and 50 for bronze casting. The seating plan hasn't been selected.",
++    "Our room permit gives 'between 43 and 57 pending setup'. Please update the participant limit after we get the final setup approval.",
++    "Please plan for between forty and fifty paid attendees.",
++    "A room seating 43–58 is available. Hold our workshop capacity decision until Thursday.",
++    "Attendance might range from 41 through 52. We have not settled the final maximum.",
++    "The preliminary workshop capacity is 56 participants.",
++    "The two options for attendance are 43 people and 58 people. Please ask me to choose.",
++    "The registration cap may be 43 or 58. The layout is still being reviewed.",
++  ]) {
++    assert.deepEqual(capacityDecision(q), {}, q);
++    assert.equal(
++      requestPreflight(q, spec)?.code,
++      "capacity_decision_pending",
++      q,
++    );
++  }
++});
++test("a compound word count, a confirmed change or a free-seat range does not manufacture a pending capacity decision", () => {
++  for (const q of [
++    "We can accommodate fifty-four attendees at once. Change workshop capacity to that number.",
++    "Set the workshop capacity from 40 to 58.",
++    "Reserve 6 or 9 free seats.",
++    "The free-seat allocation ranges from 6 to 9; the workshop capacity stays at 40.",
++  ]) {
++    assert.equal(capacityDecision(q), undefined, q);
++    assert.notEqual(
++      requestPreflight(q, spec)?.code,
++      "capacity_decision_pending",
++      q,
++    );
++  }
++  const q =
++    "The room permit gave between 43 and 58 for workshop capacity. The final capacity is 51.";
++  assert.deepEqual(capacityDecision(q), { final: 51 });
++  assert.equal(unresolvedCapacityEdit(q, 51, [], []), false);
++  for (const endpoint of [43, 58])
++    assert.equal(unresolvedCapacityEdit(q, endpoint, [], []), true);
++});
++test("a correctly cited endpoint in a selected permit remains under review irrespective of the provider’s choice", async () => {
++  const request = "Set capacity from the room permit. It lists 43 and 58.";
++  const ctx = {
++    requestId: "capacity",
++    request,
++    role: "editor" as const,
++    head: 1,
++    spec,
++    rules: initialRules(),
++    thread: [],
++    data: {
++      dataVersion: 0,
++      paidConfirmed: 0,
++      freeConfirmed: 0,
++      paidQuotedCents: 0,
++    },
++    sources: [
++      {
++        id: "permit",
++        version: 1,
++        text: "The approved room range is between 43 and 58 places pending inspection.",
++      },
++      { id: "request-capacity", version: 1, text: request },
++    ],
++  };
++  for (const endpoint of [43, 58]) {
++    const provider = {
++      model: "fixture",
++      supportsReadbacks: true,
++      reserve: async () => {},
++      run: async () => ({
++        text: JSON.stringify({ edits: [["capacity", endpoint, "P1"]] }),
++      }),
++    };
++    const old = await interpret(
++      provider,
++      "room",
++      "editor",
++      ctx,
++      DIRECTIVE_REVISION,
++    );
++    assert.equal(old.output?.kind, "proposal");
++    assert.deepEqual(old.output.ops, [
++      { op: "set", target: "capacity", value: endpoint },
++    ]);
++    const out = await interpret(provider, "room", "editor", ctx);
++    assert.equal(out.code, "capacity_decision_pending");
++    assert.equal(out.output?.kind, "clarification");
++    assert.equal(out.attempts.length, 1);
++    assert.equal(
++      unresolvedCapacityEdit(
++        request,
++        endpoint,
++        [{ sourceId: "permit" }],
++        ctx.sources,
++      ),
++      true,
++    );
++  }
++});
++
++test("a nominated final memo may supersede another selected draft, while the room brief cannot stand in for a requested pending memo", async () => {
++  const draft = {
++    id: "source-alpha",
++    version: 1,
++    text: "Capacity could be between 43 and 58 pending inspection.",
++  };
++  const signed = {
++    id: "source-omega",
++    version: 2,
++    text: "The final workshop capacity is 51 attendees.",
++  };
++  const brief = {
++    id: "brief",
++    version: 1,
++    text: "Our earlier capacity was 43 attendees.",
++  };
++  const titles = new Map([
++    ["source-alpha", "Draft permit"],
++    ["source-omega", "Signed memo"],
++    ["brief", "Workshop brief"],
++  ]);
++  for (const [request, offered, pid, valid] of [
++    [
++      "Set capacity from the Signed memo. The number there is 51.",
++      51,
++      "P3",
++      true,
++    ],
++    [
++      "Set capacity from the Draft permit. The numbers there include 43.",
++      43,
++      "P1",
++      false,
++    ],
++  ] as const) {
++    const sources = [
++      brief,
++      draft,
++      signed,
++      { id: "request-proof", version: 1, text: request },
++    ];
++    const ctx = {
++      requestId: "named",
++      request,
++      role: "editor" as const,
++      head: 1,
++      spec,
++      rules: initialRules(),
++      thread: [],
++      data: {
++        dataVersion: 0,
++        paidConfirmed: 0,
++        freeConfirmed: 0,
++        paidQuotedCents: 0,
++      },
++      sources,
++    };
++    const provider = {
++      model: "fixture",
++      supportsReadbacks: true,
++      reserve: async () => {},
++      run: async () => ({
++        text: JSON.stringify({ edits: [["capacity", offered, pid]] }),
++      }),
++    };
++    const r = await interpret(
++      provider,
++      "room",
++      "editor",
++      ctx,
++      undefined,
++      titles,
++    );
++    assert.equal(
++      r.output?.kind,
++      valid ? "proposal" : "clarification",
++      JSON.stringify(r),
++    );
++    if (r.output?.kind === "proposal") {
++      assert.deepEqual(r.output.ops, [
++        { op: "set", target: "capacity", value: 51 },
++      ]);
++      assert.equal(r.output.refs[0].sourceId, signed.id);
++    }
++    const sourceId = pid === "P3" ? signed.id : brief.id;
++    assert.equal(
++      unresolvedCapacityEdit(request, offered, [{ sourceId }], sources, titles),
++      !valid,
++    );
++  }
++});
++
++test("a positive source nomination must identify one visible document, including imperative lookups", () => {
++  const request = "Use the Signed memo to set the workshop capacity.";
++  const sources = [
++    { id: "brief", text: "Capacity 43." },
++    { id: "a", text: "A range of 43–58 pending inspection." },
++    { id: "b", text: "Final capacity 51." },
++    { id: "request-e", text: request },
++  ];
++  const labels = new Map([
++    ["a", "Pending memo"],
++    ["b", "Signed memo"],
++  ]);
++  assert.equal(
++    unresolvedCapacityEdit(request, 51, [{ sourceId: "b" }], sources, labels),
++    false,
++  );
++  assert.equal(
++    unresolvedCapacityEdit(
++      request,
++      43,
++      [{ sourceId: "brief" }],
++      sources,
++      labels,
++    ),
++    true,
++  );
++  labels.set("a", "Signed memo");
++  assert.equal(
++    unresolvedCapacityEdit(request, 51, [{ sourceId: "b" }], sources, labels),
++    true,
++  );
++});
+diff --git a/tests/server-checkout-scope.test.ts b/tests/server-checkout-scope.test.ts
+index 001bfa2..fe170ec 100644
+--- a/tests/server-checkout-scope.test.ts
++++ b/tests/server-checkout-scope.test.ts
+@@ -162,7 +162,7 @@ test("source text cannot trigger the request-only veto; refusals preserve actor,
+     assert.equal(p.mode, "scope check");
+     assert.equal(p.status, "unsupported");
+     assert.equal(p.inference.model, undefined);
+-    assert.equal(p.inference.promptRevision, "workshop-interpreter/18.1");
++    assert.equal(p.inference.promptRevision, "workshop-interpreter/20");
+     assert.deepEqual(p.inference.attempts, []);
+     assert.deepEqual(p.ops, []);
+     assert.equal(p.sourceVersions["rental-list"], 1);
+diff --git a/tests/server-field-assignment.test.ts b/tests/server-field-assignment.test.ts
+new file mode 100644
+index 0000000..f9f5e34
+--- /dev/null
++++ b/tests/server-field-assignment.test.ts
+@@ -0,0 +1,236 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { defaultSpec } from "../packages/semantic-engine/index.ts";
++import {
++  assignedWorkshopField,
++  conflictsWithRequestedField,
++} from "../server/field-assignment.ts";
++import { namedFinalValue } from "../server/final-workshop-value.ts";
++import {
++  currentCapacityDecision,
++  unresolvedCapacityEdit,
++} from "../server/capacity-decision.ts";
++import { createApi } from "./authority-client.ts";
++import { createLocalStore } from "../server/local-store.ts";
++import { createApp } from "../server/http.ts";
++
++const spec = defaultSpec();
++const source = (text: string) => ({
++  id: "request-assignment",
++  text,
++  version: 2,
++});
++const read = (text: string) =>
++  assignedWorkshopField(text, [source(text)], spec);
++test("one affirmative named setting with a typed value and compatible context supplies a pending edit with the full request citation", () => {
++  const examples = [
++    [
++      "Please reserve 18 sponsored spots within the current workshop capacity.",
++      "freePlaces",
++      18,
++    ],
++    [
++      "Use $874.19 for the overall session expense. The earlier planning figure is obsolete.",
++      "expenseCents",
++      87419,
++    ],
++    [
++      "The room includes free and paid seats. Cap total registration at 71.",
++      "capacity",
++      71,
++    ],
++    [
++      "Set the public workshop name to “Bread & Salt”. The coordinator approved the wording.",
++      "title",
++      "Bread & Salt",
++    ],
++  ] as const;
++  for (const [text, target, value] of examples) {
++    const proposal = read(text);
++    if (text.startsWith("The room")) {
++      assert.equal(proposal, undefined);
++      continue;
++    }
++    assert.deepEqual(proposal?.ops, [{ op: "set", target, value }], text);
++    assert.deepEqual(proposal?.refs, [
++      { sourceId: source(text).id, quote: text },
++    ]);
++  }
++  const count =
++    "Cap total registration at 71, including both free and paid places.";
++  assert.deepEqual(read(count)?.ops, [
++    { op: "set", target: "capacity", value: 71 },
++  ]);
++});
++
++test("bounded assignments abstain on alternative quantities, direction errors, partial expense, scope, extra edits and unsupported form requirements", () => {
++  const requests = [
++    "Set the workshop expense to $510 if the deposit clears.",
++    "Use 19 as the free-place allocation for staff.",
++    "Lower the total capacity to 81.",
++    "Set our planned expense to USD 50 per person.",
++    "Use $51 for the cost.",
++    "Register 55 for the workshop.",
++    "Set the registration to 53.",
++    "Set the workshop capacity to 53. Also require a mailing address.",
++    "Set the workshop capacity to 53. Use 44 instead.",
++    "Please reserve 17 free places for printing staff.",
++    "Add an optional registration dropdown. Use ID sit, label Seat, and options Front, Back for members only.",
++    "Set the public workshop title to “Ocean”. Only use that wording for sponsors.",
++    "Update the entire planned workshop budget to €399.",
++    "Review the whole session expense of $702.16.",
++  ];
++  for (const text of requests) assert.equal(read(text), undefined, text);
++  const q = "Use $650.12 for the overall workshop expense.";
++  assert.equal(
++    assignedWorkshopField(
++      q,
++      [{ id: "schedule", text: "Region B only." }, source(q)],
++      spec,
++    ),
++    undefined,
++  );
++  assert.equal(
++    assignedWorkshopField(q, [{ ...source(q), truncated: true }], spec),
++    undefined,
++  );
++});
++
++test("an explicitly provided dropdown identity, label and option sequence must exactly survive source interpretation", () => {
++  const q =
++    "The organizer approved this extra registration dropdown: give it ID cl, label Clay finish, options Satin, Matte, Gloss in that order, and make the answer optional.";
++  const field = {
++    id: "cl",
++    label: "Clay finish",
++    kind: "select" as const,
++    required: false as const,
++    options: ["Satin", "Matte", "Gloss"],
++  };
++  assert.deepEqual(read(q)?.ops, [{ op: "addField", field }]);
++  assert.equal(conflictsWithRequestedField(q, field), false);
++  for (const bad of [
++    { ...field, id: "clay-finish" },
++    { ...field, label: "Clay surface" },
++    { ...field, options: ["Matte", "Satin", "Gloss"] },
++    { ...field, options: ["Satin", "Matte"] },
++  ])
++    assert.equal(conflictsWithRequestedField(q, bad), true);
++});
++
++test("a closed historical capacity is distinct from a live range whatever order it appeared in", () => {
++  for (const q of [
++    "Initially considered the range 43 to 58 while awaiting inspection. Those possibilities are obsolete. Approved total workshop capacity: 48.",
++    "Approved total workshop capacity: 48. Initially considered the range 43 to 58 while awaiting inspection. Those possibilities are obsolete.",
++    "We have stopped discussing the range of 43–55. Total workshop capacity is firmly 48 now; please update it.",
++  ])
++    assert.deepEqual(currentCapacityDecision(q, true), { final: 48 }, q);
++  for (const q of [
++    "We initially considered 43 to 58, but are still awaiting inspection.",
++    "We discussed a capacity of 43 to 58. The inspector has not approved either option.",
++  ])
++    assert.deepEqual(currentCapacityDecision(q, true), {}, q);
++  const reopened =
++    "Initially considered the range 43 to 58 while awaiting inspection. Approved total workshop capacity: 48. The current capacity is pending inspection.";
++  assert.deepEqual(currentCapacityDecision(reopened, true), {});
++});
++
++test("a named final row is useful only if the request directs that source, field and release status", () => {
++  const title = "Cedar memo",
++    id = "memo",
++    titles = new Map([
++      [id, title],
++      ["old", "Old sheet"],
++    ]);
++  const text =
++    "Cedar memo. Approved total workshop capacity: 51. Initially considered the range 40 to 58 while awaiting inspection. Those possibilities are obsolete.";
++  const q =
++    "Enter the signed, final headcount on the Cedar memo as the total workshop capacity.";
++  const src = { id, text },
++    sources = [src, source(q)];
++  const result = namedFinalValue(q, sources, spec, titles);
++  assert.deepEqual(result?.ops, [{ op: "set", target: "capacity", value: 51 }]);
++  assert.deepEqual(result?.refs, [
++    { sourceId: "request-assignment", quote: q },
++    { sourceId: id, quote: "Approved total workshop capacity: 51." },
++  ]);
++  for (const alternative of [
++    text + " Use only for staff.",
++    text + " Approved total workshop capacity: 56.",
++    "Cedar memo. Approximate total workshop capacity: 51.",
++    "Cedar memo. Approved total workshop capacity: 51 if the permit is released.",
++  ]) {
++    assert.equal(
++      namedFinalValue(q, [{ id, text: alternative }, source(q)], spec, titles),
++      undefined,
++    );
++  }
++  const waiting =
++    "Cedar memo. Capacity is between 40 and 60 pending final inspection.";
++  assert.equal(
++    unresolvedCapacityEdit(
++      q,
++      40,
++      [{ sourceId: "old" }],
++      [{ id, text: waiting }, { id: "old", text: "Capacity: 40." }, source(q)],
++      titles,
++      currentCapacityDecision,
++    ),
++    true,
++  );
++  for (const ask of [
++    "Please read the Cedar memo.",
++    "Do not use the final capacity in the Cedar memo.",
++    "Use the final capacity from the Cedar memo if a permit arrives.",
++    "Use the final title from the Cedar memo.",
++  ]) {
++    assert.equal(
++      namedFinalValue(ask, [src, source(ask)], spec, titles),
++      undefined,
++    );
++  }
++});
++
++test("a zero-attempt assignment is attributed, has literal source evidence, survives retry, and leaves accepted state intact", async () => {
++  const store = createLocalStore();
++  try {
++    const api = createApi(createApp(store));
++    const owner = (await api("/api/rooms", {})).body as {
++      roomId: string;
++      token: string;
++    };
++    const base = "/api/rooms/" + owner.roomId + "/";
++    const request =
++      "The organizer approved this extra registration dropdown: give it ID dye, label Dye bath, options Warm, Cold in that order, and make the answer optional.";
++    const body = {
++      request,
++      sourceIds: ["brief"],
++      sourceVersions: { brief: 1 },
++      baseHead: 1,
++    };
++    const key = crypto.randomUUID();
++    const reply = await api(base + "interpret", body, owner, key);
++    assert.equal(reply.status, 200, JSON.stringify(reply.body));
++    assert.deepEqual(await api(base + "interpret", body, owner, key), reply);
++    const state = (await api(base + "state", undefined, owner)).body;
++    const p = state.proposals.find(
++      (p: { id: string }) => p.id === reply.body.proposalId,
++    );
++    assert.equal(p.status, "pending");
++    assert.equal(p.author.id, state.actor.id);
++    assert.equal(p.mode, "explicit directive");
++    assert.equal(p.inference.promptRevision, "workshop-interpreter/20");
++    assert.deepEqual(p.inference.attempts, []);
++    assert.deepEqual(p.anchors, [
++      {
++        sourceId: p.sourceIds.find((id: string) => id.startsWith("request-")),
++        quote: request,
++      },
++    ]);
++    assert.equal(state.head, 1);
++    assert.ok(
++      !state.spec.fields.some((field: { id: string }) => field.id === "dye"),
++    );
++  } finally {
++    store.close();
++  }
++});
+diff --git a/tests/server-grounded-price-selection.test.ts b/tests/server-grounded-price-selection.test.ts
+new file mode 100644
+index 0000000..522d8d0
+--- /dev/null
++++ b/tests/server-grounded-price-selection.test.ts
+@@ -0,0 +1,149 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { groundedPriceSelection } from "../server/grounded-price-selection.ts";
++import { reviewPriceIntent } from "../server/price-intent.ts";
++
++const request =
++  "The organizer approved a single paid ticket price of USD 38.44. Please put that amount on the booking form.";
++const value = 3844;
++const tuple = { edits: [["priceCents", value]] };
++const brief = {
++  id: "brief",
++  version: 1,
++  text: "The accepted paid ticket costs $25.",
++};
++const original = { id: "original", version: 1, text: request };
++const reading = reviewPriceIntent(
++  request,
++  [brief, original],
++  2500,
++  new Map(),
++  true,
++);
++const proof = {
++  cents: value,
++  literal: "USD 38.44",
++  sourceId: original.id,
++  quote: request,
++};
++test("an omitted citation needs agreement between the native edit, price reader and contributor's literal USD amount", () => {
++  assert.ok(reading && "evidence" in reading);
++  assert.deepEqual(
++    groundedPriceSelection(tuple, request, [brief, original], 2500, reading),
++    proof,
++  );
++  for (const raw of [
++    null,
++    {},
++    { edits: [["expenseCents", value]] },
++    { edits: [["priceCents", "3844"]] },
++    { edits: [["priceCents", 3845]] },
++    { edits: [["priceCents", value, "P7"]] },
++    { ...tuple, outside: "A second interpretation" },
++    { edits: [...tuple.edits, ...tuple.edits] },
++  ])
++    assert.equal(
++      groundedPriceSelection(raw, request, [brief, original], 2500, reading),
++      undefined,
++    );
++  for (const stale of [
++    { ...original, truncated: true },
++    { ...original, text: "Set a ticket to USD 38.44." },
++  ]) {
++    assert.equal(
++      groundedPriceSelection(tuple, request, [brief, stale], 2500, reading),
++      undefined,
++    );
++  }
++  assert.equal(
++    groundedPriceSelection(
++      tuple,
++      request,
++      [
++        brief,
++        { id: "memo", version: 1, text: "A second price source" },
++        original,
++      ],
++      2500,
++      reading,
++    ),
++    undefined,
++  );
++  assert.equal(
++    groundedPriceSelection(tuple, request, [brief, original], value, reading),
++    undefined,
++  );
++  assert.equal(
++    groundedPriceSelection(tuple, request, [brief, original], 2500, {
++      question: "Who is this price for?",
++    }),
++    undefined,
++  );
++});
++test("even an apparent source-reader agreement cannot turn a conditional, scoped or withdrawn figure into the general fare", () => {
++  for (const note of [
++    "Only if the lease is signed.",
++    "Put it on the t-shirt.",
++    "It applies on Thursdays.",
++    "That is for Franco and nobody else.",
++    "The instruction is a quotation from the archived agenda.",
++    "It covers a pair.",
++    "Apply it to the staff ticket.",
++    "It would be a sample screen.",
++    "I'd like a translation of that sentence.",
++    "Set the capacity to 38 as well.",
++    "We were given a second price of USD 45.00.",
++    "We're keeping the current ticket price unchanged for now.",
++    "It is for one scholarship recipient.",
++    "It's an example from the other workshop.",
++  ]) {
++    const text = "Set the ticket price to USD 38.44. " + note;
++    const src = { ...original, text };
++    assert.equal(
++      groundedPriceSelection(tuple, text, [brief, src], 2500, {
++        evidence: { ...proof, quote: request },
++      }),
++      undefined,
++      note,
++    );
++  }
++});
++
++test("a price cannot be generalized from a named person, a season or a recurring day", () => {
++  for (const tail of [
++    "for Ari",
++    "during the fall",
++    "per ticket on Thursdays",
++    "for each new registrant under eighteen",
++  ]) {
++    const text = "Set the general ticket price to USD 38.44 " + tail + ".";
++    assert.equal(
++      groundedPriceSelection(
++        tuple,
++        text,
++        [brief, { ...original, text }],
++        2500,
++        { evidence: { ...proof, quote: text } },
++      ),
++      undefined,
++    );
++  }
++});
++
++test("a standing tariff and a quote for a specific person or booking require different decisions", () => {
++  const select = (text: string) =>
++    groundedPriceSelection(tuple, text, [brief, { ...original, text }], 2500, {
++      evidence: { ...proof, quote: text },
++    });
++  for (const text of [
++    "Set the next ticket to USD 38.44.",
++    "Set this one paid booking to USD 38.44.",
++    "Set the price for Sasha to USD 38.44.",
++    "Set Oren's personal ticket price to USD 38.44.",
++    "Set our first registration to USD 38.44.",
++  ])
++    assert.equal(select(text), undefined, text);
++  const all =
++    "Set the standard rate for all new tickets to USD 38.44 going forward.";
++  assert.equal(select(all)?.cents, value);
++});
+diff --git a/tests/server-price-scope-review.test.ts b/tests/server-price-scope-review.test.ts
+new file mode 100644
+index 0000000..3de9cb9
+--- /dev/null
++++ b/tests/server-price-scope-review.test.ts
+@@ -0,0 +1,90 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { priceScopeClarification } from "../server/price-scope-review.ts";
++
++const amount = 3771;
++const note = "request-review";
++test("a shortened document citation keeps the product qualification in the original passage", () => {
++  const request = "Use the rate on the booking sheet.";
++  const decide = (text: string, quote: string) =>
++    priceScopeClarification(
++      request,
++      amount,
++      [{ sourceId: "memo", quote }],
++      [
++        { id: "memo", text },
++        { id: note, text: request },
++      ],
++    );
++  assert.ok(
++    decide(
++      "The price is $37.71. That amount is for the staff ticket.",
++      "The price is $37.71.",
++    ),
++  );
++  assert.ok(
++    decide("Staff-only rate. Tickets cost $37.71.", "Tickets cost $37.71."),
++  );
++  assert.ok(decide("This ticket costs $37.71 for the staff ticket.", "$37.71"));
++  assert.equal(
++    decide(
++      "The old rate was $37.71 for the staff ticket. Every future paid attendee pays $37.71.",
++      "Every future paid attendee pays $37.71.",
++    ),
++    undefined,
++  );
++});
++function check(request: string, quote = request, document = false) {
++  const sourceId = document ? "memo" : note;
++  return priceScopeClarification(
++    request,
++    amount,
++    [{ sourceId, quote }],
++    [
++      ...(document ? [{ id: "memo", text: quote }] : []),
++      { id: note, text: request },
++    ],
++  );
++}
++
++test("a matching price on a restricted product cannot establish the workshop's public individual rate", () => {
++  for (const request of [
++    "Set the regular ticket price to $37.71 for one scholarship recipient.",
++    "The ticket quote is USD 37.71 for a two-person pass.",
++    "Use $37.71 for the staff ticket.",
++    "Set the ticket to $37.71 on already issued tickets.",
++    "Set the ticket price to $37.71. The price includes two seats.",
++    "Previous meeting minutes: set the ticket price to $37.71.",
++    "Set the ticket price to $37.71. Keep the current price.",
++  ])
++    assert.ok(check(request), request);
++  assert.ok(
++    check(
++      "Use the price in the staffing memo.",
++      "Admission is $37.71 for the staff ticket.",
++      true,
++    ),
++  );
++});
++
++test("the scope check distinguishes author adoption, existing bookings and unrelated evidence", () => {
++  for (const request of [
++    "The staff approved a new public ticket price of $37.71.",
++    "Set the ticket price to $37.71. Keep the existing price for earlier bookings.",
++    "Previous meeting minutes: individual tickets cost $37.71. Adopt that price for every new paid registration.",
++    "The member fee was $19. Set the public ticket price to $37.71.",
++  ])
++    assert.equal(check(request), undefined, request);
++  assert.equal(
++    priceScopeClarification(
++      "Set the public ticket price to $37.71.",
++      amount,
++      [{ sourceId: note, quote: "Set the public ticket price to $37.71." }],
++      [
++        { id: note, text: "Set the public ticket price to $37.71." },
++        { id: "memo", text: "$37.71 for the staff ticket." },
++      ],
++    ),
++    undefined,
++  );
++});
+diff --git a/tests/server-price-selector-integration.test.ts b/tests/server-price-selector-integration.test.ts
+new file mode 100644
+index 0000000..b4314b6
+--- /dev/null
++++ b/tests/server-price-selector-integration.test.ts
+@@ -0,0 +1,115 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { createApp } from "../server/http.ts";
++import { createLocalStore } from "../server/local-store.ts";
++import {
++  DIRECTIVE_REVISION,
++  PROMPT_REVISION,
++  RATE_DIRECTIVE_REVISION,
++} from "../server/ai.ts";
++import { createApi } from "./authority-client.ts";
++
++test("one native integer in cents without a passage creates an exactly cited price draft only after the ordinary decoder verifies the request", async () => {
++  const request =
++    "Today's price for one paid place, approved by the organizer, is USD 41.63. Set all newly issued single tickets accordingly.";
++  const cases = [
++    {
++      revision: DIRECTIVE_REVISION,
++      raw: { edits: [["priceCents", 4163]] },
++      expected: "clarification",
++    },
++    {
++      revision: RATE_DIRECTIVE_REVISION,
++      raw: { edits: [["priceCents", 4163]] },
++      expected: "clarification",
++    },
++    {
++      revision: PROMPT_REVISION,
++      raw: { edits: [["priceCents", 4163]] },
++      expected: "pending",
++    },
++    {
++      revision: PROMPT_REVISION,
++      raw: { ask: "Does this price start today?" },
++      expected: "clarification",
++    },
++    {
++      revision: PROMPT_REVISION,
++      raw: { edits: [["priceCents", 4162]] },
++      expected: "clarification",
++    },
++  ] as const;
++  for (const fixture of cases) {
++    const store = createLocalStore();
++    let reservations = 0,
++      dispatches = 0;
++    try {
++      const api = createApi(
++        createApp(store, {
++          interpreterRevision: fixture.revision,
++          provider: {
++            model: "fixture",
++            supportsReadbacks: true,
++            async reserve() {
++              reservations++;
++            },
++            async run() {
++              dispatches++;
++              return { text: JSON.stringify(fixture.raw) };
++            },
++          },
++        }),
++      );
++      const owner = (await api("/api/rooms", {})).body as {
++          roomId: string;
++          token: string;
++        },
++        base = "/api/rooms/" + owner.roomId + "/";
++      const key = crypto.randomUUID(),
++        body = {
++          request,
++          sourceIds: ["brief"],
++          baseHead: 1,
++          sourceVersions: { brief: 1 },
++        };
++      const response = await api(base + "interpret", body, owner, key);
++      assert.equal(response.status, 200, JSON.stringify(response.body));
++      assert.deepEqual(
++        await api(base + "interpret", body, owner, key),
++        response,
++      );
++      const state = (await api(base + "state", undefined, owner)).body,
++        draft = state.proposals.find(
++          (p: { id: string }) => p.id === response.body.proposalId,
++        );
++      assert.equal(draft.status, fixture.expected, JSON.stringify(draft));
++      assert.equal(draft.mode, "live");
++      assert.equal(draft.inference.model, "fixture");
++      assert.equal(draft.inference.attempts.length, 1);
++      assert.equal(reservations, 1);
++      assert.equal(dispatches, 1);
++      assert.equal(state.spec.priceCents, 2500);
++      if (fixture.expected === "pending") {
++        assert.deepEqual(draft.ops, [
++          { op: "set", target: "priceCents", value: 4163 },
++        ]);
++        const original = state.sources.find(
++          (s: { text: string }) => s.text === request,
++        );
++        assert.equal(draft.sourceVersions[original.id], original.version);
++        assert.ok(
++          draft.anchors.some(
++            (ref: { sourceId: string; quote: string }) =>
++              ref.sourceId === original.id && ref.quote === request,
++          ),
++        );
++      } else {
++        assert.deepEqual(draft.ops, []);
++        if ("ask" in fixture.raw)
++          assert.equal(draft.interpretation, fixture.raw.ask);
++      }
++    } finally {
++      store.close();
++    }
++  }
++});
+diff --git a/tests/server-rate-directive.test.ts b/tests/server-rate-directive.test.ts
+new file mode 100644
+index 0000000..4695a9e
+--- /dev/null
++++ b/tests/server-rate-directive.test.ts
+@@ -0,0 +1,212 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import {
++  defaultSpec,
++  initialRules,
++} from "../packages/semantic-engine/index.ts";
++import { directRate } from "../server/rate-directive.ts";
++import {
++  DIRECTIVE_REVISION,
++  PROMPT_REVISION,
++  interpret,
++} from "../server/ai.ts";
++import { createLocalStore } from "../server/local-store.ts";
++import { createApp } from "../server/http.ts";
++import { createApi } from "./authority-client.ts";
++const original = (text: string) => ({ id: "request-test", version: 1, text });
++const brief = { id: "brief", version: 1, text: "The current price is $25." };
++const read = (text: string) => directRate(text, [brief, original(text)], 2500);
++const input = (request: string) => ({
++  requestId: "price",
++  request,
++  role: "editor" as const,
++  head: 1,
++  spec: defaultSpec(),
++  rules: initialRules(),
++  thread: [],
++  data: {
++    dataVersion: 0,
++    paidConfirmed: 0,
++    freeConfirmed: 0,
++    paidQuotedCents: 0,
++  },
++  sources: [brief, original(request)],
++});
++test("product, measure, currency and scope compose one standing fare with the contributor’s full original source", () => {
++  const cases = [
++    "Set the per-person workshop entry price to USD 42.87, per person. Even relatives book separately.",
++    "Use 42.87 USD as the paid registration quote.",
++    "Change the public admission fee from $25 to $42.87 for incoming registrations.",
++    "I am editing the individual ticketing fee for future paid bookings. Enter $42.87.",
++    "We agreed on 42.87 dollars per paying attendee. Update the form's ticket price for incoming bookings to match.",
++    "Put $42.87 in the ticket price field. This amount is for one paid attendee.",
++    "Earlier tickets were quoted at $19. Set the regular admission fee to $42.87.",
++    "42.87 USD is not an instruction.",
++  ];
++  for (const q of cases.slice(0, -1)) {
++    const result = read(q);
++    assert.ok(result, q);
++    assert.deepEqual(
++      result.ops,
++      [{ op: "set", target: "priceCents", value: 4287 }],
++      q,
++    );
++    assert.deepEqual(result.refs, [{ sourceId: "request-test", quote: q }], q);
++  }
++  assert.equal(read(cases.at(-1)!), undefined);
++});
++test("a verified rate does not discard a condition, restricted attendee, currency, another edit, withdrawal or comparison point", () => {
++  const requests = [
++    "Set the individual ticketing fee to $42.87",
++    "Use $42.87 as the standard workshop admission rate",
++    "Set the paid seat quote from $25 to $42.87",
++  ];
++  const qualifiers = [
++    " if we get approval",
++    " just for teachers",
++    " for one specific guest",
++    " before tax",
++    " as a draft example",
++    " per household",
++    " until the first eight seats sell",
++    " if we book the hall",
++    " unless the council objects",
++    " as a quotation for another event",
++    " for the next booking only",
++    " plus the kit fee",
++    " or use the previous amount",
++    " and charge a deposit",
++    " and add a registration question",
++    " for tickets already issued",
++    " in Canadian dollars",
++  ];
++  for (const r of requests) {
++    assert.ok(read(r + "."), r);
++    for (const modifier of qualifiers) {
++      for (const q of [
++        r + modifier + ".",
++        r + ". Correction:" + modifier + ".",
++      ])
++        assert.equal(read(q), undefined, q);
++    }
++  }
++  for (const q of [
++    "Use the new ticket fee from the rates sheet.",
++    "Set the individual ticketing fee from $28 to $42.87.",
++    "Lower the paid seat quote to $42.87.",
++    "Set the paid ticket quote to $25.",
++    "I heard the new individual ticketing fee is $42.87.",
++    "What would happen if we set the paid seat quote to $42.87?",
++    "Set the paid seat quote to $42.87. Actually, keep it at $25.",
++    "The registration fee is $42.87. We have not approved it.",
++    "Use $42.87 for that thing.",
++    "Approved fee: $42.87. Use it.",
++    "Issue the next visitor a ticket for $42.87.",
++    "At the other event, set paid admission to $42.87.",
++  ])
++    assert.equal(read(q), undefined, q);
++});
++test("a distinct, truncated, revised, or unrelated selected source cannot certify the contributor’s direct assignment", () => {
++  const q = "Set the paid seat quote to $42.87.",
++    r = original(q);
++  for (const sources of [
++    [{ ...r, text: "A different request" }],
++    [{ ...r, id: "invoice" }],
++    [{ ...r, version: 2 }],
++    [{ ...r, truncated: true }],
++    [{ ...brief, version: 2 }, r],
++    [
++      brief,
++      {
++        id: "notice",
++        version: 1,
++        text: "A restricted student rate of $42.87.",
++      },
++      r,
++    ],
++  ]) {
++    assert.equal(directRate(q, sources, 2500), undefined);
++  }
++});
++test("the exact old protocol still dispatches and new verified field names produce zero-attempt drafts, including when the model is unavailable", async () => {
++  const q = "Set the individual ticketing fee to $42.87.";
++  let reservations = 0,
++    calls = 0;
++  const mock = {
++    model: "fixture",
++    supportsReadbacks: true,
++    reserve: async () => {
++      reservations++;
++    },
++    run: async () => {
++      calls++;
++      return { text: JSON.stringify({ ask: "Which amount?" }) };
++    },
++  };
++  const prior = await interpret(
++    mock,
++    "room",
++    "editor",
++    input(q),
++    DIRECTIVE_REVISION,
++  );
++  assert.equal(prior.output?.kind, "clarification");
++  assert.deepEqual([reservations, calls], [1, 1]);
++  const next = await interpret(
++    mock,
++    "room",
++    "editor",
++    input(q),
++    PROMPT_REVISION,
++  );
++  assert.equal(next.code, "explicit_directive");
++  assert.deepEqual(next.attempts, []);
++  assert.deepEqual([reservations, calls], [1, 1]);
++  const revised = await interpret(mock, "room", "editor", {
++    ...input(q),
++    previousRequest: "Is this only for the group?",
++  });
++  assert.notEqual(revised.code, "explicit_directive");
++  assert.deepEqual([reservations, calls], [2, 2]);
++  const store = createLocalStore();
++  try {
++    const api = createApi(createApp(store)),
++      owner = (await api("/api/rooms", {})).body as {
++        roomId: string;
++        token: string;
++      };
++    const root = "/api/rooms/" + owner.roomId + "/",
++      payload = {
++        request: q,
++        sourceIds: ["brief"],
++        sourceVersions: { brief: 1 },
++        baseHead: 1,
++      },
++      key = crypto.randomUUID();
++    assert.equal((await api(root + "interpret", payload)).status, 401);
++    const newDraft = await api(root + "interpret", payload, owner, key);
++    assert.equal(newDraft.status, 200, JSON.stringify(newDraft));
++    assert.deepEqual(
++      await api(root + "interpret", payload, owner, key),
++      newDraft,
++    );
++    const state = (await api(root + "state", undefined, owner)).body,
++      p = state.proposals.find((r: any) => r.id === newDraft.body.proposalId);
++    assert.equal(p.status, "pending");
++    assert.equal(p.mode, "explicit directive");
++    assert.equal(p.author.id, state.actor.id);
++    assert.equal(p.inference.promptRevision, PROMPT_REVISION);
++    assert.deepEqual(p.inference.attempts, []);
++    assert.deepEqual(p.ops, [{ op: "set", target: "priceCents", value: 4287 }]);
++    assert.equal(p.anchors[0].quote, q);
++    assert.equal(p.sourceVersions[p.anchors[0].sourceId], 1);
++    assert.equal(state.spec.priceCents, 2500);
++    assert.equal(state.head, 1);
++    assert.equal(
++      (await api(root + "preview", { proposalIds: [p.id] }, owner)).status,
++      200,
++    );
++  } finally {
++    store.close();
++  }
++});
+diff --git a/tests/server-shared-admission.test.ts b/tests/server-shared-admission.test.ts
+index 6b00822..d52cfc2 100644
+--- a/tests/server-shared-admission.test.ts
++++ b/tests/server-shared-admission.test.ts
+@@ -140,7 +140,7 @@ test("production declines a group ticket while keeping the accepted price, seats
+       draft = after.proposals.find(
+         (p: any) => p.id === interpretation.body.proposalId,
+       );
+-    assert.equal(after.ai.promptRevision, "workshop-interpreter/18.1");
++    assert.equal(after.ai.promptRevision, "workshop-interpreter/20");
+     assert.equal(draft.inference.promptRevision, after.ai.promptRevision);
+     assert.equal(draft.status, "unsupported");
+     assert.deepEqual(draft.ops, []);
+@@ -244,7 +244,7 @@ test("a room without a model binding stores and replays one attributed scope ref
+     assert.equal(draft.request, body.request);
+     assert.equal(draft.mode, "scope check");
+     assert.equal(draft.status, "unsupported");
+-    assert.equal(draft.inference.promptRevision, "workshop-interpreter/18.1");
++    assert.equal(draft.inference.promptRevision, "workshop-interpreter/20");
+     assert.deepEqual(draft.inference.attempts, []);
+     assert.equal(draft.inference.model, undefined);
+     assert.ok(
