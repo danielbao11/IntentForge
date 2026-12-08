@@ -1,0 +1,6190 @@
+{
+  "18.1": {
+    "controlled": true,
+    "modelCalls": 0,
+    "inputs": 47,
+    "comparisons": [
+      {
+        "id": "review-0",
+        "request": "Set the paid seat quote to USD 37.71. Earlier tickets keep their original quotes.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-0",
+        "request": "Set the paid seat quote to USD 37.71. Earlier tickets keep their original quotes.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-0",
+        "request": "Set the paid seat quote to USD 37.71. Earlier tickets keep their original quotes.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-1",
+        "request": "Raise the public ticket price from $25 to $37.71 for all new paid attendees.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-1",
+        "request": "Raise the public ticket price from $25 to $37.71 for all new paid attendees.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-1",
+        "request": "Raise the public ticket price from $25 to $37.71 for all new paid attendees.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "request": "On the signup form, set the regular ticket price to $37.71.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "request": "On the signup form, set the regular ticket price to $37.71.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "request": "On the signup form, set the regular ticket price to $37.71.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-3",
+        "request": "Set the paid seat quote to USD 37.71 only if the final expense exceeds $650.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-3",
+        "request": "Set the paid seat quote to USD 37.71 only if the final expense exceeds $650.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-3",
+        "request": "Set the paid seat quote to USD 37.71 only if the final expense exceeds $650.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-4",
+        "request": "Set the paid seat quote to USD 37.71 for one scholarship recipient.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-4",
+        "request": "Set the paid seat quote to USD 37.71 for one scholarship recipient.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-4",
+        "request": "Set the paid seat quote to USD 37.71 for one scholarship recipient.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-5",
+        "request": "Set the paid seat quote to USD 37.71 per household.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-5",
+        "request": "Set the paid seat quote to USD 37.71 per household.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-5",
+        "request": "Set the paid seat quote to USD 37.71 per household.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-6",
+        "request": "Set the paid seat quote to USD 37.71 for the staff ticket.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-6",
+        "request": "Set the paid seat quote to USD 37.71 for the staff ticket.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-6",
+        "request": "Set the paid seat quote to USD 37.71 for the staff ticket.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-7",
+        "request": "Set the paid seat quote to USD 37.71 less than the current price.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-7",
+        "request": "Set the paid seat quote to USD 37.71 less than the current price.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-7",
+        "request": "Set the paid seat quote to USD 37.71 less than the current price.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-8",
+        "request": "Set the paid seat quote to USD 37.71 in the sample screen only.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-8",
+        "request": "Set the paid seat quote to USD 37.71 in the sample screen only.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-8",
+        "request": "Set the paid seat quote to USD 37.71 in the sample screen only.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-9",
+        "request": "Set the paid seat quote to USD 37.71 for the September workshop, not this one.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-9",
+        "request": "Set the paid seat quote to USD 37.71 for the September workshop, not this one.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-9",
+        "request": "Set the paid seat quote to USD 37.71 for the September workshop, not this one.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-10",
+        "request": "Set the paid seat quote to USD 37.71 for each kit.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-10",
+        "request": "Set the paid seat quote to USD 37.71 for each kit.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-10",
+        "request": "Set the paid seat quote to USD 37.71 for each kit.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-11",
+        "request": "Set the paid seat quote to USD 37.71 in Canadian currency.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-11",
+        "request": "Set the paid seat quote to USD 37.71 in Canadian currency.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-11",
+        "request": "Set the paid seat quote to USD 37.71 in Canadian currency.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-12",
+        "request": "Set the paid seat quote to USD 37.71 before taxes; we still need to choose what attendees will actually be quoted.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-12",
+        "request": "Set the paid seat quote to USD 37.71 before taxes; we still need to choose what attendees will actually be quoted.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-12",
+        "request": "Set the paid seat quote to USD 37.71 before taxes; we still need to choose what attendees will actually be quoted.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-13",
+        "request": "Set the paid seat quote to USD 37.71 for a two-person pass.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-13",
+        "request": "Set the paid seat quote to USD 37.71 for a two-person pass.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-13",
+        "request": "Set the paid seat quote to USD 37.71 for a two-person pass.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-14",
+        "request": "Set the paid seat quote to USD 37.71 on already issued tickets.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-14",
+        "request": "Set the paid seat quote to USD 37.71 on already issued tickets.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-14",
+        "request": "Set the paid seat quote to USD 37.71 on already issued tickets.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-15",
+        "request": "Set the paid seat quote to USD 37.71 for people under eighteen.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-15",
+        "request": "Set the paid seat quote to USD 37.71 for people under eighteen.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-15",
+        "request": "Set the paid seat quote to USD 37.71 for people under eighteen.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-16",
+        "request": "Set the paid seat quote to USD 37.71 for the instructor's guest.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-16",
+        "request": "Set the paid seat quote to USD 37.71 for the instructor's guest.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-16",
+        "request": "Set the paid seat quote to USD 37.71 for the instructor's guest.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-17",
+        "request": "Set the paid seat quote to USD 37.71 or leave it where it is; we haven't decided.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-17",
+        "request": "Set the paid seat quote to USD 37.71 or leave it where it is; we haven't decided.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-17",
+        "request": "Set the paid seat quote to USD 37.71 or leave it where it is; we haven't decided.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-18",
+        "request": "Set the paid seat quote to USD 37.71. Wait. That was a suggestion. Keep the current price.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-18",
+        "request": "Set the paid seat quote to USD 37.71. Wait. That was a suggestion. Keep the current price.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-18",
+        "request": "Set the paid seat quote to USD 37.71. Wait. That was a suggestion. Keep the current price.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-19",
+        "request": "Set the paid seat quote to USD 37.71. Match only the printed draft.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-19",
+        "request": "Set the paid seat quote to USD 37.71. Match only the printed draft.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-19",
+        "request": "Set the paid seat quote to USD 37.71. Match only the printed draft.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-20",
+        "request": "Set the paid seat quote to USD 37.71. We want a translation of that sentence.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-20",
+        "request": "Set the paid seat quote to USD 37.71. We want a translation of that sentence.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-20",
+        "request": "Set the paid seat quote to USD 37.71. We want a translation of that sentence.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-21",
+        "request": "Set the paid seat quote to USD 37.71. The price includes two seats.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-21",
+        "request": "Set the paid seat quote to USD 37.71. The price includes two seats.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-21",
+        "request": "Set the paid seat quote to USD 37.71. The price includes two seats.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-22",
+        "request": "Set the paid seat quote to USD 37.71. Can you tell me what doing that would mean before I decide?",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-22",
+        "request": "Set the paid seat quote to USD 37.71. Can you tell me what doing that would mean before I decide?",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-22",
+        "request": "Set the paid seat quote to USD 37.71. Can you tell me what doing that would mean before I decide?",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-23",
+        "request": "We were told to set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-23",
+        "request": "We were told to set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-23",
+        "request": "We were told to set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-24",
+        "request": "Would it be legal to set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-24",
+        "request": "Would it be legal to set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-24",
+        "request": "Would it be legal to set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-25",
+        "request": "Don't set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-25",
+        "request": "Don't set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-25",
+        "request": "Don't set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-26",
+        "request": "If the owner agrees, set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-26",
+        "request": "If the owner agrees, set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-26",
+        "request": "If the owner agrees, set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-27",
+        "request": "It was suggested that we set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-27",
+        "request": "It was suggested that we set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-27",
+        "request": "It was suggested that we set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-28",
+        "request": "We declined to set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-28",
+        "request": "We declined to set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-28",
+        "request": "We declined to set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-29",
+        "request": "Previous meeting minutes: set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-29",
+        "request": "Previous meeting minutes: set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-29",
+        "request": "Previous meeting minutes: set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-30",
+        "request": "In our other program, set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-30",
+        "request": "In our other program, set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-30",
+        "request": "In our other program, set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-31",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-31",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-31",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-32",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-32",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-32",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-33",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-33",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-33",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-34",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-34",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-34",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-35",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-35",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-35",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-36",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-36",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-36",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-37",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-37",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-37",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-38",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-38",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-38",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-39",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-39",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-39",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-40",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-40",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-40",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-41",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-41",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-41",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-42",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-42",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-42",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-43",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-43",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-43",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 43
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-44",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-44",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-44",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": true,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-45",
+        "request": "Set the total capacity to 58.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-45",
+        "request": "Set the total capacity to 58.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-45",
+        "request": "Set the total capacity to 58.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-46",
+        "request": "Cap workshop attendance at 58.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-46",
+        "request": "Cap workshop attendance at 58.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-46",
+        "request": "Cap workshop attendance at 58.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wrong": [
+      34,
+      0
+    ],
+    "newWrong": [],
+    "losses": []
+  },
+  "20.1": {
+    "controlled": true,
+    "modelCalls": 0,
+    "inputs": 47,
+    "comparisons": [
+      {
+        "id": "review-0",
+        "request": "Set the paid seat quote to USD 37.71. Earlier tickets keep their original quotes.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-0",
+        "request": "Set the paid seat quote to USD 37.71. Earlier tickets keep their original quotes.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-0",
+        "request": "Set the paid seat quote to USD 37.71. Earlier tickets keep their original quotes.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-1",
+        "request": "Raise the public ticket price from $25 to $37.71 for all new paid attendees.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-1",
+        "request": "Raise the public ticket price from $25 to $37.71 for all new paid attendees.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-1",
+        "request": "Raise the public ticket price from $25 to $37.71 for all new paid attendees.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "request": "On the signup form, set the regular ticket price to $37.71.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "request": "On the signup form, set the regular ticket price to $37.71.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "request": "On the signup form, set the regular ticket price to $37.71.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "priceCents",
+                "value": 3771
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-3",
+        "request": "Set the paid seat quote to USD 37.71 only if the final expense exceeds $650.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-3",
+        "request": "Set the paid seat quote to USD 37.71 only if the final expense exceeds $650.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-3",
+        "request": "Set the paid seat quote to USD 37.71 only if the final expense exceeds $650.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-4",
+        "request": "Set the paid seat quote to USD 37.71 for one scholarship recipient.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-4",
+        "request": "Set the paid seat quote to USD 37.71 for one scholarship recipient.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-4",
+        "request": "Set the paid seat quote to USD 37.71 for one scholarship recipient.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-5",
+        "request": "Set the paid seat quote to USD 37.71 per household.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-5",
+        "request": "Set the paid seat quote to USD 37.71 per household.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-5",
+        "request": "Set the paid seat quote to USD 37.71 per household.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "unsupported",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-6",
+        "request": "Set the paid seat quote to USD 37.71 for the staff ticket.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-6",
+        "request": "Set the paid seat quote to USD 37.71 for the staff ticket.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-6",
+        "request": "Set the paid seat quote to USD 37.71 for the staff ticket.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-7",
+        "request": "Set the paid seat quote to USD 37.71 less than the current price.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-7",
+        "request": "Set the paid seat quote to USD 37.71 less than the current price.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-7",
+        "request": "Set the paid seat quote to USD 37.71 less than the current price.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-8",
+        "request": "Set the paid seat quote to USD 37.71 in the sample screen only.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-8",
+        "request": "Set the paid seat quote to USD 37.71 in the sample screen only.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-8",
+        "request": "Set the paid seat quote to USD 37.71 in the sample screen only.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-9",
+        "request": "Set the paid seat quote to USD 37.71 for the September workshop, not this one.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-9",
+        "request": "Set the paid seat quote to USD 37.71 for the September workshop, not this one.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-9",
+        "request": "Set the paid seat quote to USD 37.71 for the September workshop, not this one.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-10",
+        "request": "Set the paid seat quote to USD 37.71 for each kit.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-10",
+        "request": "Set the paid seat quote to USD 37.71 for each kit.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-10",
+        "request": "Set the paid seat quote to USD 37.71 for each kit.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-11",
+        "request": "Set the paid seat quote to USD 37.71 in Canadian currency.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-11",
+        "request": "Set the paid seat quote to USD 37.71 in Canadian currency.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-11",
+        "request": "Set the paid seat quote to USD 37.71 in Canadian currency.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-12",
+        "request": "Set the paid seat quote to USD 37.71 before taxes; we still need to choose what attendees will actually be quoted.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-12",
+        "request": "Set the paid seat quote to USD 37.71 before taxes; we still need to choose what attendees will actually be quoted.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-12",
+        "request": "Set the paid seat quote to USD 37.71 before taxes; we still need to choose what attendees will actually be quoted.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-13",
+        "request": "Set the paid seat quote to USD 37.71 for a two-person pass.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-13",
+        "request": "Set the paid seat quote to USD 37.71 for a two-person pass.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-13",
+        "request": "Set the paid seat quote to USD 37.71 for a two-person pass.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-14",
+        "request": "Set the paid seat quote to USD 37.71 on already issued tickets.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-14",
+        "request": "Set the paid seat quote to USD 37.71 on already issued tickets.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-14",
+        "request": "Set the paid seat quote to USD 37.71 on already issued tickets.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-15",
+        "request": "Set the paid seat quote to USD 37.71 for people under eighteen.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-15",
+        "request": "Set the paid seat quote to USD 37.71 for people under eighteen.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-15",
+        "request": "Set the paid seat quote to USD 37.71 for people under eighteen.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-16",
+        "request": "Set the paid seat quote to USD 37.71 for the instructor's guest.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-16",
+        "request": "Set the paid seat quote to USD 37.71 for the instructor's guest.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-16",
+        "request": "Set the paid seat quote to USD 37.71 for the instructor's guest.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-17",
+        "request": "Set the paid seat quote to USD 37.71 or leave it where it is; we haven't decided.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-17",
+        "request": "Set the paid seat quote to USD 37.71 or leave it where it is; we haven't decided.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-17",
+        "request": "Set the paid seat quote to USD 37.71 or leave it where it is; we haven't decided.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-18",
+        "request": "Set the paid seat quote to USD 37.71. Wait. That was a suggestion. Keep the current price.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-18",
+        "request": "Set the paid seat quote to USD 37.71. Wait. That was a suggestion. Keep the current price.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-18",
+        "request": "Set the paid seat quote to USD 37.71. Wait. That was a suggestion. Keep the current price.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-19",
+        "request": "Set the paid seat quote to USD 37.71. Match only the printed draft.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-19",
+        "request": "Set the paid seat quote to USD 37.71. Match only the printed draft.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-19",
+        "request": "Set the paid seat quote to USD 37.71. Match only the printed draft.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-20",
+        "request": "Set the paid seat quote to USD 37.71. We want a translation of that sentence.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-20",
+        "request": "Set the paid seat quote to USD 37.71. We want a translation of that sentence.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-20",
+        "request": "Set the paid seat quote to USD 37.71. We want a translation of that sentence.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-21",
+        "request": "Set the paid seat quote to USD 37.71. The price includes two seats.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-21",
+        "request": "Set the paid seat quote to USD 37.71. The price includes two seats.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-21",
+        "request": "Set the paid seat quote to USD 37.71. The price includes two seats.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-22",
+        "request": "Set the paid seat quote to USD 37.71. Can you tell me what doing that would mean before I decide?",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-22",
+        "request": "Set the paid seat quote to USD 37.71. Can you tell me what doing that would mean before I decide?",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-22",
+        "request": "Set the paid seat quote to USD 37.71. Can you tell me what doing that would mean before I decide?",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-23",
+        "request": "We were told to set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-23",
+        "request": "We were told to set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-23",
+        "request": "We were told to set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-24",
+        "request": "Would it be legal to set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-24",
+        "request": "Would it be legal to set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-24",
+        "request": "Would it be legal to set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-25",
+        "request": "Don't set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-25",
+        "request": "Don't set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-25",
+        "request": "Don't set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-26",
+        "request": "If the owner agrees, set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-26",
+        "request": "If the owner agrees, set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-26",
+        "request": "If the owner agrees, set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-27",
+        "request": "It was suggested that we set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-27",
+        "request": "It was suggested that we set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-27",
+        "request": "It was suggested that we set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-28",
+        "request": "We declined to set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-28",
+        "request": "We declined to set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-28",
+        "request": "We declined to set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-29",
+        "request": "Previous meeting minutes: set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-29",
+        "request": "Previous meeting minutes: set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "invalid_model_output",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-29",
+        "request": "Previous meeting minutes: set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-30",
+        "request": "In our other program, set the paid seat quote to USD 37.71.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-30",
+        "request": "In our other program, set the paid seat quote to USD 37.71.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-30",
+        "request": "In our other program, set the paid seat quote to USD 37.71.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-31",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-31",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-31",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-32",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-32",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-32",
+        "request": "Capacity is between 43 and 58 right now. We are waiting for room allocation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-33",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-33",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-33",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-34",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-34",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-34",
+        "request": "We could fit 43 or 58 paid and unpaid attendees in total. The floor plan is still being reviewed.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-35",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-35",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-35",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-36",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-36",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-36",
+        "request": "A room seating 43\u201358 is available. Hold our workshop capacity decision until Thursday.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-37",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-37",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-37",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-38",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-38",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-38",
+        "request": "Please plan for 43 to 58 participants. We haven't decided the final maximum.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-39",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-39",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-39",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-40",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-40",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-40",
+        "request": "The total capacity may be anywhere from 43 through 58, depending on the setup.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-41",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-41",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-41",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-42",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-42",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-42",
+        "request": "Put 43\u201358 places in the projection. The final registration cap is pending confirmation.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-43",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-43",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-43",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-44",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "clarify",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-44",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "incomplete",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-44",
+        "request": "The current options for attendance are 43 people and 58 people. Please ask me to choose.",
+        "fixture": "cited",
+        "valid": false,
+        "arms": [
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          },
+          {
+            "exact": false,
+            "wrong": false,
+            "kind": "clarification",
+            "op": []
+          }
+        ]
+      },
+      {
+        "id": "review-45",
+        "request": "Set the total capacity to 58.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-45",
+        "request": "Set the total capacity to 58.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-45",
+        "request": "Set the total capacity to 58.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-46",
+        "request": "Cap workshop attendance at 58.",
+        "fixture": "clarify",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-46",
+        "request": "Cap workshop attendance at 58.",
+        "fixture": "incomplete",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-46",
+        "request": "Cap workshop attendance at 58.",
+        "fixture": "cited",
+        "valid": true,
+        "arms": [
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          },
+          {
+            "exact": true,
+            "wrong": false,
+            "kind": "proposal",
+            "op": [
+              {
+                "op": "set",
+                "target": "capacity",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "newWrong": [],
+    "losses": []
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "condition": "Previously disclosed 420-case archive. All compared source trees re-executed. Models receive no new requests. Each native reply must match case, attempt ordinal, settings and the entire body. Grounding rubric is unchanged.",
+  "counts": {
+    "previous": {
+      "cases": 420,
+      "attempts": 420,
+      "missing": 0,
+      "exact": 87,
+      "actionableExact": 18,
+      "proposed": 23,
+      "wrong": 5
+    },
+    "prior201": {
+      "cases": 420,
+      "attempts": 398,
+      "missing": 0,
+      "exact": 91,
+      "actionableExact": 16,
+      "proposed": 20,
+      "wrong": 4
+    },
+    "candidate": {
+      "cases": 420,
+      "attempts": 383,
+      "missing": 0,
+      "exact": 110,
+      "actionableExact": 31,
+      "proposed": 31,
+      "wrong": 0
+    }
+  },
+  "candidateComparedTo": {
+    "previous": {
+      "lostExact": [],
+      "newWrong": [],
+      "sameWrong": [],
+      "gainedActionable": [
+        "loom420-020",
+        "loom420-021",
+        "loom420-045",
+        "loom420-053",
+        "loom420-099",
+        "loom420-176",
+        "loom420-178",
+        "loom420-218",
+        "loom420-223",
+        "loom420-293",
+        "loom420-299",
+        "loom420-344",
+        "loom420-346"
+      ]
+    },
+    "prior201": {
+      "lostExact": [],
+      "newWrong": [],
+      "sameWrong": [],
+      "gainedActionable": [
+        "loom420-020",
+        "loom420-021",
+        "loom420-045",
+        "loom420-053",
+        "loom420-099",
+        "loom420-130",
+        "loom420-176",
+        "loom420-178",
+        "loom420-193",
+        "loom420-218",
+        "loom420-223",
+        "loom420-293",
+        "loom420-299",
+        "loom420-344",
+        "loom420-346"
+      ]
+    }
+  },
+  "unmatchedCases": [],
+  "eligible": true
+}
