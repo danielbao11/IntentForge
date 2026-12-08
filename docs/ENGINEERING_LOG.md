@@ -2,7 +2,7 @@
 
 ## December 8 · Film the decision and its effect
 
-The earlier walkthrough opened on the registration form and reached the combined shortfall at 32 seconds. The new film starts with the team's problem and reveals the shortfall at 22.8 seconds. The organizer then approves the $27 ticket in the working room. A phone-size review led to a tighter final shot so viewers can read the new and earlier quotes side by side. The demo page offers English captions, the transcript and a captioned download. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Player regression](../scripts/check-demo.mjs)
+The earlier walkthrough opened on the registration form and reached the combined shortfall at 32 seconds. The new film starts with the team's problem and reveals the shortfall at 22.8 seconds. The organizer then approves the $27 ticket in the working room. A phone-size review led to a tighter final shot so viewers can read the new and earlier quotes side by side. During uninterrupted public playback, Chrome kept an expired caption when the next booking appeared. The player now selects the caption for the current media time. A regression crosses that transition at normal speed and checks the caption toggle. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Player regression](../scripts/check-demo.mjs)
 
 ## December 8 · Follow a proposed change through the figures
 

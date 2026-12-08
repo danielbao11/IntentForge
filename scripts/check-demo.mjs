@@ -207,6 +207,64 @@ try {
       captionBounds.y >= pictureBounds.y + pictureBounds.height - 1,
       "Inline captions stay out of the recorded application and its controls",
     );
+    const previous = cues.find((cue) => cue.text.includes("new booking"));
+    const jo = cues.find((cue) => cue.text.includes("earlier booking"));
+    assert.ok(
+      previous.end < jo.start,
+      "A gap separates adjacent native captions",
+    );
+    // Cross the handoff at 1× without seeking over it, as a first-time viewer does.
+    await film.evaluate((el, t) => {
+      el.currentTime = t;
+    }, previous.end - 0.55);
+    const rail = page.locator("#inline-caption");
+    await page.waitForFunction(
+      (text) => document.querySelector("#inline-caption").textContent === text,
+      previous.text,
+    );
+    await film.evaluate((el) => el.play());
+    await page.waitForFunction(
+      (t) => document.querySelector("#product-film").currentTime >= t,
+      jo.start + 0.5,
+    );
+    await film.evaluate((el) => el.pause());
+    assert.equal(await rail.textContent(), jo.text);
+    assert.deepEqual(
+      await film.evaluate((el) =>
+        Array.from(el.textTracks[0].activeCues, (cue) => cue.text),
+      ),
+      [jo.text],
+    );
+    // Reproduce an engine returning both expired and current entries at 52.1s.
+    await film.evaluate((el) => {
+      const track = el.textTracks[0];
+      Object.defineProperty(track, "activeCues", {
+        configurable: true,
+        value: Array.from(track.cues).filter((cue) =>
+          cue.text.includes("booking"),
+        ),
+      });
+      track.dispatchEvent(new Event("cuechange"));
+    });
+    assert.equal(
+      await rail.textContent(),
+      jo.text,
+      "Expired browser cues never repeat",
+    );
+    await film.evaluate((el) => {
+      delete el.textTracks[0].activeCues;
+      el.textTracks[0].mode = "disabled";
+    });
+    await page.waitForFunction(
+      () => !document.querySelector("#inline-caption").textContent,
+    );
+    await film.evaluate((el) => {
+      el.textTracks[0].mode = "showing";
+    });
+    await page.waitForFunction(
+      (text) => document.querySelector("#inline-caption").textContent === text,
+      jo.text,
+    );
     await film.evaluate((el) => {
       el.textTracks[0].mode = "disabled";
     });

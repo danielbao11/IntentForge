@@ -74,18 +74,26 @@ const narration = document.querySelector<HTMLTrackElement>("#narration")!;
 
 // Inline browser captions often float above their reserved strip to avoid native
 // controls. Render the selected track in that strip and keep the native CC menu.
+let displayedCue: VTTCue | undefined;
 function showActiveCaption() {
   const track = narration.track;
-  const active = track.mode === "showing" ? track.activeCues : null;
-  inlineCaption.textContent = active
-    ? Array.from(
-        active as TextTrackCueList,
-        (cue) => (cue as VTTCue).getCueAsHTML().textContent,
-      ).join("\n")
-    : "";
+  const time = film.currentTime;
+  // A browser can retain an expired entry in activeCues across a cue boundary.
+  const cues = track.mode === "showing" ? track.cues : null;
+  const current = cues
+    ? (Array.from(cues) as VTTCue[]).findLast(
+        (cue) => cue.startTime <= time && time < cue.endTime,
+      )
+    : undefined;
+  if (current === displayedCue) return;
+  displayedCue = current;
+  inlineCaption.textContent = current?.getCueAsHTML().textContent ?? "";
 }
 narration.track.addEventListener("cuechange", showActiveCaption);
+narration.addEventListener("load", showActiveCaption);
 film.textTracks.addEventListener("change", showActiveCaption);
+film.addEventListener("timeupdate", showActiveCaption);
+film.addEventListener("seeked", showActiveCaption);
 
 function useInlineLayout(enabled: boolean) {
   frame.classList.toggle("inline-playback", enabled && playButton.hidden);
