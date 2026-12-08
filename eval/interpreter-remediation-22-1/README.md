@@ -50,3 +50,5 @@ python3 -B "$REVIEW/archive.py"
 ```
 
 The first command recreates the 20 SQLite observations and compares them to the saved rows. The tests exercise all four numeric fields, cited versus unrelated records, issue dates, effective dates, recurrence, expiry, prior values and exact source citations. The three Python commands independently grade or compare archived outputs using the original study rubrics. The confirmation study’s prospective report, if subsequently completed, is separate from this evidence.
+
+From a full clone, `python3 -B eval/interpreter-remediation-22-1/verify-frozen.py` runs the historical comparisons above against the exact Git source that entered the 720-request study. It works even after the application code changes.

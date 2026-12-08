@@ -1,0 +1,47 @@
+{
+  "source": "Local SQLite room and standalone proof sheet; fictional workshop",
+  "accepted": {
+    "head": 2,
+    "capacity": 40,
+    "freePlaces": 12,
+    "priceCents": 2700,
+    "expenseCents": 75000,
+    "priceDecisionCents": 2700,
+    "registrations": [
+      {
+        "ticketTier": "paid",
+        "quotedPriceCents": 2700,
+        "creationRevision": 2
+      }
+    ]
+  },
+  "modelRequests": 0,
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "roomPostStatus": {
+    "rooms": [
+      201
+    ],
+    "preview": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "approve": [
+      200
+    ],
+    "apply": [
+      200
+    ],
+    "register": [
+      200
+    ]
+  },
+  "exportedWitness": {
+    "format": "intentforge-counterexample/v2",
+    "filename": "workshop-counterexample.json",
+    "balanceCents": -200
+  }
+}

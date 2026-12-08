@@ -1,5 +1,11 @@
 # Engineering log
 
+## A failed cost request and a time-limited ticket price
+
+A contributor had a $683.42 expense update in a named document. After an invalid model response, the earlier interface offered another attempt or a ticket-price action. The browser regression reproduced the missing field-and-value action. The revised discussion opens a structured edit with the original request and document in view. The contributor enters the value and selects a complete passage. The room validates that quotation against the reviewed source version. In the browser test, the draft projected $116.58 to spare and the accepted expense stayed at $650. [Authority test](../tests/server-contributor-citation.test.ts) · [Visual review at four sizes](visual-qa/structured-recovery) · [SQLite verification](../eval/structured-recovery-314)
+
+A separate check found that the proposed interpreter stored “$37 on Mondays” as the standing price. Revision 22 did the same for all three time-limited requests in the diagnostic. We withdrew it before collecting the prospective cases. Revision 22.1 checks when a setting applies, including in named documents. It declined all three time-limited settings and retained both standing changes in the ordinary room. The original 22 source, controls and zero-collection record remain in the study. [Amendment](../eval/interpreter-transfer-720/AMENDMENT.md) · [Runtime controls and archived results](../eval/interpreter-remediation-22-1)
+
 ## Correcting proposal scope and identity after the 600-case study
 
 An issued capacity decision could be discarded as tentative. A nominated dropdown could use a derived key even when the contributor specified its storage key. An unquoted workshop title could absorb the venue. Other wrong drafts had the right literal but would edit a different destination, such as this room instead of a partner’s form. Revision 21.3 checks the requested destination, respects issued capacity evidence and explicit field identity, and asks about an ambiguous title boundary. Replay with the saved responses recovered seven exact supported edits and eliminated all 13 incorrect drafts. [Corrections and offline verification](../eval/interpreter-remediation-21-3) · [Original study](../eval/interpreter-confirmation-600/RESULTS.md)
