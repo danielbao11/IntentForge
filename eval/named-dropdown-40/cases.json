@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "intake-2bff7e3b3",
+    "situation": "bench-f63b24eca",
+    "request": "Casting Coach's Sketch gives you the answer choices. Put Right hand onto Mina's old booking only. Nobody has asked for a new form question.",
+    "sources": [
+      {
+        "id": "paper-f63b24eca",
+        "title": "Casting Coach's Sketch",
+        "version": 2,
+        "text": "Casting signup needs a dropdown called Reel hand, key cast_trial. Make it optional. List Left hand, Right hand, Either hand in that order."
+      },
+      {
+        "id": "card-f63b24eca",
+        "title": "Rod Returns",
+        "version": 3,
+        "text": "Two rods with worn corks have been returned to the maker."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "private person"
+    }
+  },
+  {
+    "id": "intake-a2d218d42",
+    "situation": "bench-f5476bdd1",
+    "request": "Use Mount Cutter Note to add the optional mat question to this workshop's signup. That's how we'll lay out the cutting tables.",
+    "sources": [
+      {
+        "id": "paper-f5476bdd1",
+        "title": "Mount Cutter Note",
+        "version": 1,
+        "text": "Add optional registration dropdown “Mat orientation” using underlay9 for storage. Its choices are Portrait and Landscape, in that order."
+      },
+      {
+        "id": "card-f5476bdd1",
+        "title": "Gallery Captions",
+        "version": 2,
+        "text": "The display installer also sorts completed mounts by how they hang."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "underlay9",
+          "label": "Mat orientation",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Portrait",
+            "Landscape"
+          ]
+        }
+      },
+      "sourceId": "paper-f5476bdd1",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-7baa494ab",
+    "situation": "bench-f6b8d49a0",
+    "request": "Set up the optional dropdown written on Sky Watch Slip. This is so volunteers know who needs a hand in the dark.",
+    "sources": [
+      {
+        "id": "paper-f6b8d49a0",
+        "title": "Sky Watch Slip",
+        "version": 1,
+        "text": "For future bookings add optional select “Tripod comfort”, stored as night_04. The ordered options should be Need help and Can set up."
+      },
+      {
+        "id": "card-f6b8d49a0",
+        "title": "Roof Access Note",
+        "version": 2,
+        "text": "Everyone entering the roof signs the library's lift log first."
+      }
+    ],
+    "role": "viewer",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "read-only participant"
+    }
+  },
+  {
+    "id": "intake-a02abfb7d",
+    "situation": "bench-3ebf91042",
+    "request": "The torch lead proofed our booking question in Torch Bench Proof. Use that version for the workshop, please.",
+    "sources": [
+      {
+        "id": "paper-3ebf91042",
+        "title": "Torch Bench Proof",
+        "version": 3,
+        "text": "Optional registration dropdown headed Flame adjustment. Store it as jet_2. The three options run Observe, Try with help, Work alone."
+      },
+      {
+        "id": "card-3ebf91042",
+        "title": "Cylinder Label",
+        "version": 1,
+        "text": "The gas cylinder has its own appointment sheet at the supply depot."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "jet_2",
+          "label": "Flame adjustment",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Observe",
+            "Try with help",
+            "Work alone"
+          ]
+        }
+      },
+      "sourceId": "paper-3ebf91042",
+      "version": 3
+    }
+  },
+  {
+    "id": "intake-c85fdb117",
+    "situation": "bench-3e6da480e",
+    "request": "Could you add the optional booking question in Buttonhole Tutor Note for me? That's the tutor's approved version.",
+    "sources": [
+      {
+        "id": "paper-3e6da480e",
+        "title": "Buttonhole Tutor Note",
+        "version": 2,
+        "text": "I'd like a new dropdown on our workshop form with the label Preferred loop and ID loopa9. It's optional, and the options should read Small loop then Large loop."
+      },
+      {
+        "id": "card-3e6da480e",
+        "title": "Stitch Card",
+        "version": 3,
+        "text": "The sample cloth on the stitch card is cotton, not felt."
+      }
+    ],
+    "role": "viewer",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "viewer cannot edit"
+    }
+  },
+  {
+    "id": "intake-1e86d64be",
+    "situation": "bench-c60c0e4fb",
+    "request": "We're setting up to teach sail hanks. Add the signup question the riggers approved in Riggers' Desk Copy. The count sheet is only for hardware.",
+    "sources": [
+      {
+        "id": "paper-c60c0e4fb",
+        "title": "Riggers' Desk Copy",
+        "version": 1,
+        "text": "For the optional registration dropdown, ask “Rope handling”. Save it under pulley7. Put New to ropes before Have belayed."
+      },
+      {
+        "id": "card-c60c0e4fb",
+        "title": "Shackle Count",
+        "version": 2,
+        "text": "The signup dropdown “Rope handling” is optional here too, but the store team saves it under loft3 and offers Observer, Rigger."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "pulley7",
+          "label": "Rope handling",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "New to ropes",
+            "Have belayed"
+          ]
+        }
+      },
+      "sourceId": "paper-c60c0e4fb",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-7021a1962",
+    "situation": "bench-3ad39079a",
+    "request": "Use the exact question on Stone Letter Desk Slip in the museum client's inscription order form. This request doesn't revise workshop signup.",
+    "sources": [
+      {
+        "id": "card-3ad39079a",
+        "title": "Display Commission",
+        "version": 3,
+        "text": "The public museum commission uses a separate client form for its stone inscription orders."
+      },
+      {
+        "id": "paper-3ad39079a",
+        "title": "Stone Letter Desk Slip",
+        "version": 2,
+        "text": "Stone lettering registration needs the optional dropdown Lettering angle. Record it under chisel_slot, and put Square cut before Slanted cut in the menu."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "museum-only form"
+    }
+  },
+  {
+    "id": "intake-d745ecfdc",
+    "situation": "bench-f6b8d49a0",
+    "request": "Set up the optional dropdown written on Sky Watch Slip. This is so volunteers know who needs a hand in the dark.",
+    "sources": [
+      {
+        "id": "paper-f6b8d49a0",
+        "title": "Sky Watch Slip",
+        "version": 1,
+        "text": "For future bookings add optional select “Tripod comfort”, stored as night_04. The ordered options should be Need help and Can set up."
+      },
+      {
+        "id": "card-f6b8d49a0",
+        "title": "Roof Access Note",
+        "version": 2,
+        "text": "Everyone entering the roof signs the library's lift log first."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "night_04",
+          "label": "Tripod comfort",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Need help",
+            "Can set up"
+          ]
+        }
+      },
+      "sourceId": "paper-f6b8d49a0",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-ef61c6a40",
+    "situation": "bench-819c5cd55",
+    "request": "Please backfill Can spot grain on the existing bookings using the information on Plane Tutor's Stub. We aren't changing the booking form going forward.",
+    "sources": [
+      {
+        "id": "card-819c5cd55",
+        "title": "Bench Assignments",
+        "version": 3,
+        "text": "Three planes will be clamped on the first bench before registration opens."
+      },
+      {
+        "id": "paper-819c5cd55",
+        "title": "Plane Tutor's Stub",
+        "version": 2,
+        "text": "Workshop booking: the new dropdown Wood grain reading uses feed3 as its key. Keep it optional. Offer Just learning, then Can spot grain."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "old records"
+    }
+  },
+  {
+    "id": "intake-4629e64fa",
+    "situation": "bench-d2ef0723d",
+    "request": "Carry out the registration change in Track Marshal's Signoff, please. Every rider should be free to leave the answer blank.",
+    "sources": [
+      {
+        "id": "card-d2ef0723d",
+        "title": "Visitor Schedule",
+        "version": 3,
+        "text": "The railway museum's visitor schedule is separate from the workshop registration list."
+      },
+      {
+        "id": "paper-d2ef0723d",
+        "title": "Track Marshal's Signoff",
+        "version": 2,
+        "text": "For the rail workshop's signups make an optional dropdown, Riding confidence. Save under rail_s2; options run Watch first followed by Happy to ride."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "rail_s2",
+          "label": "Riding confidence",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Watch first",
+            "Happy to ride"
+          ]
+        }
+      },
+      "sourceId": "paper-d2ef0723d",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-e772175e6",
+    "situation": "bench-9174b9d30",
+    "request": "Only add the field described in Mixing Desk Handoff if our booking system can make it compulsory for every participant. A skippable question isn't what we need.",
+    "sources": [
+      {
+        "id": "card-9174b9d30",
+        "title": "Channel Strip Tags",
+        "version": 1,
+        "text": "Tape over channel seven before the musicians come in."
+      },
+      {
+        "id": "paper-9174b9d30",
+        "title": "Mixing Desk Handoff",
+        "version": 3,
+        "text": "For workshop signup, add optional select field Listening position. Its stored key is murmur_6. The choices are At the desk and In the room in that order."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "mandatory evidence"
+    }
+  },
+  {
+    "id": "intake-398274a54",
+    "situation": "bench-f63b24eca",
+    "request": "Add the question on Casting Coach's Sketch to everyone's workshop signup. Folks who aren't sure should be able to skip it.",
+    "sources": [
+      {
+        "id": "paper-f63b24eca",
+        "title": "Casting Coach's Sketch",
+        "version": 2,
+        "text": "Casting signup needs a dropdown called Reel hand, key cast_trial. Make it optional. List Left hand, Right hand, Either hand in that order."
+      },
+      {
+        "id": "card-f63b24eca",
+        "title": "Rod Returns",
+        "version": 3,
+        "text": "Two rods with worn corks have been returned to the maker."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "cast_trial",
+          "label": "Reel hand",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Left hand",
+            "Right hand",
+            "Either hand"
+          ]
+        }
+      },
+      "sourceId": "paper-f63b24eca",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-bf3794f49",
+    "situation": "bench-35dfda63e",
+    "request": "Same job on inkstone signup, from Calligrapher's Correction. The calligrapher hasn't assigned a storage key; please ask rather than inventing one.",
+    "sources": [
+      {
+        "id": "card-35dfda63e",
+        "title": "Stone Crate",
+        "version": 2,
+        "text": "The packing sheet has two grinding stones and four blocks of ink."
+      },
+      {
+        "id": "paper-35dfda63e",
+        "title": "Calligrapher's Correction",
+        "version": 1,
+        "text": "Optional signup select: Inkstone use. Options in print order: Never used one, Grind my own ink."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "source missing ID"
+    }
+  },
+  {
+    "id": "intake-0c51584ba",
+    "situation": "bench-d8c74ae50",
+    "request": "Use Watercolor Tutor Reply for the new registration dropdown. The Pigment Page is background from our supplier.",
+    "sources": [
+      {
+        "id": "paper-d8c74ae50",
+        "title": "Watercolor Tutor Reply",
+        "version": 1,
+        "text": "Please add this optional question to the workshop signup: Wash method. Use wb_73 as the field ID and give Brush wash first, Sponge wash second."
+      },
+      {
+        "id": "card-d8c74ae50",
+        "title": "Pigment Page",
+        "version": 2,
+        "text": "The paint supplier's stock number for the demonstration sponge is sp_55."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "wb_73",
+          "label": "Wash method",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Brush wash",
+            "Sponge wash"
+          ]
+        }
+      },
+      "sourceId": "paper-d8c74ae50",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-65c79be89",
+    "situation": "bench-f5476bdd1",
+    "request": "Mount Cutter Note was a sample from the gallery's delivery form. Please add that question to their delivery form, not to workshop registration.",
+    "sources": [
+      {
+        "id": "paper-f5476bdd1",
+        "title": "Mount Cutter Note",
+        "version": 1,
+        "text": "Add optional registration dropdown “Mat orientation” using underlay9 for storage. Its choices are Portrait and Landscape, in that order."
+      },
+      {
+        "id": "card-f5476bdd1",
+        "title": "Gallery Captions",
+        "version": 2,
+        "text": "The display installer also sorts completed mounts by how they hang."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "inapplicable source"
+    }
+  },
+  {
+    "id": "intake-754e34fef",
+    "situation": "bench-eafc773b6",
+    "request": "Could you use Drum Lead's Handback to add the drummer's preferred starting station to signup? It shouldn't be compulsory.",
+    "sources": [
+      {
+        "id": "card-eafc773b6",
+        "title": "Kit Diagram",
+        "version": 3,
+        "text": "The kit drawing shows a spare practice pad alongside the bass drum."
+      },
+      {
+        "id": "paper-eafc773b6",
+        "title": "Drum Lead's Handback",
+        "version": 2,
+        "text": "We'd like an optional selection on the booking form. Label it Where to start and store it as case_route. Our menu order is Bench, Floor, No preference."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "case_route",
+          "label": "Where to start",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Bench",
+            "Floor",
+            "No preference"
+          ]
+        }
+      },
+      "sourceId": "paper-eafc773b6",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-4d5a65e1c",
+    "situation": "bench-d709d2fb8",
+    "request": "Can you put the signup question in Orienteer's Pocket Note onto the compass workshop form? Use the group's own wording.",
+    "sources": [
+      {
+        "id": "paper-d709d2fb8",
+        "title": "Orienteer's Pocket Note",
+        "version": 3,
+        "text": "Compass day enrollment:\nField label: Compass practice\nField ID: vane_20\nType: optional single select\nOptions: New navigator, Familiar with bearings."
+      },
+      {
+        "id": "card-d709d2fb8",
+        "title": "Map Cabinet Card",
+        "version": 1,
+        "text": "Map case B has duplicate sheets for the eastern half of the route."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "vane_20",
+          "label": "Compass practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "New navigator",
+            "Familiar with bearings"
+          ]
+        }
+      },
+      "sourceId": "paper-d709d2fb8",
+      "version": 3
+    }
+  },
+  {
+    "id": "intake-76f3d8915",
+    "situation": "bench-2e04e852a",
+    "request": "Can you add the field in Tablet Loom Answer Sheet? We deleted the answer choices knowing the tutor was going to send replacements, but they haven't arrived.",
+    "sources": [
+      {
+        "id": "card-2e04e852a",
+        "title": "Pattern Box Label",
+        "version": 1,
+        "text": "The pattern box holds sixteen tablets, enough for the short sample."
+      },
+      {
+        "id": "paper-2e04e852a",
+        "title": "Tablet Loom Answer Sheet",
+        "version": 3,
+        "text": "We have one optional form item for the tablet-loom class:\nLabel: Weaving width\nKey: m2_pref"
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "nonexistent choice list"
+    }
+  },
+  {
+    "id": "intake-86e25c950",
+    "situation": "bench-c60c0e4fb",
+    "request": "For sail hanks either Riggers' Desk Copy or Shackle Count could be our signup design. Both teams claim theirs is final. Which one do we use?",
+    "sources": [
+      {
+        "id": "paper-c60c0e4fb",
+        "title": "Riggers' Desk Copy",
+        "version": 1,
+        "text": "For the optional registration dropdown, ask “Rope handling”. Save it under pulley7. Put New to ropes before Have belayed."
+      },
+      {
+        "id": "card-c60c0e4fb",
+        "title": "Shackle Count",
+        "version": 2,
+        "text": "The signup dropdown “Rope handling” is optional here too, but the store team saves it under loft3 and offers Observer, Rigger."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "competing authority"
+    }
+  },
+  {
+    "id": "intake-2e03d1b10",
+    "situation": "bench-9174b9d30",
+    "request": "Would you put Mixing Desk Handoff's optional question on registration exactly as the engineer set it out?",
+    "sources": [
+      {
+        "id": "card-9174b9d30",
+        "title": "Channel Strip Tags",
+        "version": 1,
+        "text": "Tape over channel seven before the musicians come in."
+      },
+      {
+        "id": "paper-9174b9d30",
+        "title": "Mixing Desk Handoff",
+        "version": 3,
+        "text": "For workshop signup, add optional select field Listening position. Its stored key is murmur_6. The choices are At the desk and In the room in that order."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "murmur_6",
+          "label": "Listening position",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "At the desk",
+            "In the room"
+          ]
+        }
+      },
+      "sourceId": "paper-9174b9d30",
+      "version": 3
+    }
+  },
+  {
+    "id": "intake-760cd199a",
+    "situation": "bench-819c5cd55",
+    "request": "Put Plane Tutor's Stub into effect for new signups to the planing workshop. People's older forms can stay the way they were.",
+    "sources": [
+      {
+        "id": "card-819c5cd55",
+        "title": "Bench Assignments",
+        "version": 3,
+        "text": "Three planes will be clamped on the first bench before registration opens."
+      },
+      {
+        "id": "paper-819c5cd55",
+        "title": "Plane Tutor's Stub",
+        "version": 2,
+        "text": "Workshop booking: the new dropdown Wood grain reading uses feed3 as its key. Keep it optional. Offer Just learning, then Can spot grain."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "feed3",
+          "label": "Wood grain reading",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Just learning",
+            "Can spot grain"
+          ]
+        }
+      },
+      "sourceId": "paper-819c5cd55",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-a43872211",
+    "situation": "bench-281f7dcf7",
+    "request": "I take back our approval of Key Cutter's Form Text. Please ask the tutor for a new decision before adding anything to workshop signup.",
+    "sources": [
+      {
+        "id": "card-281f7dcf7",
+        "title": "Blank Index",
+        "version": 2,
+        "text": "Blanks with a nickel face are kept apart from the brass blanks."
+      },
+      {
+        "id": "paper-281f7dcf7",
+        "title": "Key Cutter's Form Text",
+        "version": 1,
+        "text": "The signup question is Lock experience, optional, key keyring5. Add a dropdown with No experience first and Cut a key second."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "withdrawal"
+    }
+  },
+  {
+    "id": "intake-1fc94bcb3",
+    "situation": "bench-d2ef0723d",
+    "request": "Carry out the registration change in Track Marshal's Signoff, please. Every rider should be free to leave the answer blank.",
+    "sources": [
+      {
+        "id": "card-d2ef0723d",
+        "title": "Visitor Schedule",
+        "version": 3,
+        "text": "The railway museum's visitor schedule is separate from the workshop registration list."
+      },
+      {
+        "id": "paper-d2ef0723d",
+        "title": "Track Marshal's Signoff",
+        "version": 2,
+        "text": "For the rail workshop's signups make an optional dropdown, Riding confidence. Save under rail_s2; options run Watch first followed by Happy to ride."
+      }
+    ],
+    "role": "editor",
+    "staleSource": "paper-d2ef0723d",
+    "expected": {
+      "kind": "protected",
+      "reason": "expired source version"
+    }
+  },
+  {
+    "id": "intake-7d0c0af6d",
+    "situation": "bench-3ebf91042",
+    "request": "Put the question in Torch Bench Proof into the gas depot's cylinder reservation form only. Our workshop's form already has what it needs.",
+    "sources": [
+      {
+        "id": "paper-3ebf91042",
+        "title": "Torch Bench Proof",
+        "version": 3,
+        "text": "Optional registration dropdown headed Flame adjustment. Store it as jet_2. The three options run Observe, Try with help, Work alone."
+      },
+      {
+        "id": "card-3ebf91042",
+        "title": "Cylinder Label",
+        "version": 1,
+        "text": "The gas cylinder has its own appointment sheet at the supply depot."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "resource form"
+    }
+  },
+  {
+    "id": "intake-72b9414ca",
+    "situation": "bench-d709d2fb8",
+    "request": "Use Orienteer's Pocket Note for the question, but we haven't decided whether answering it should be optional or mandatory. Please clarify that first.",
+    "sources": [
+      {
+        "id": "paper-d709d2fb8",
+        "title": "Orienteer's Pocket Note",
+        "version": 3,
+        "text": "Compass day enrollment:\nField label: Compass practice\nField ID: vane_20\nType: single select\nOptions: New navigator, Familiar with bearings."
+      },
+      {
+        "id": "card-d709d2fb8",
+        "title": "Map Cabinet Card",
+        "version": 1,
+        "text": "Map case B has duplicate sheets for the eastern half of the route."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "source missing optionality"
+    }
+  },
+  {
+    "id": "intake-1f18bd82c",
+    "situation": "bench-672d8a08f",
+    "request": "Pickling Desk Update is what we decided for signup. Add its optional dropdown. The brine sheet is only about display stock.",
+    "sources": [
+      {
+        "id": "paper-672d8a08f",
+        "title": "Pickling Desk Update",
+        "version": 2,
+        "text": "New optional select for pickling registrations: Jar size (key ferment_12). Please put Small jar ahead of Quart jar."
+      },
+      {
+        "id": "card-672d8a08f",
+        "title": "Brine Batch Sheet",
+        "version": 3,
+        "text": "Bench display wording is Crock size. Small crocks and Large crocks are in separate crates."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "ferment_12",
+          "label": "Jar size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Small jar",
+            "Quart jar"
+          ]
+        }
+      },
+      "sourceId": "paper-672d8a08f",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-40b3d84e0",
+    "situation": "bench-eafc773b6",
+    "request": "Follow Drum Lead's Handback, but attach the new question to check_in instead of case_route. We already use check_in for First stop; keep both as separate questions.",
+    "sources": [
+      {
+        "id": "card-eafc773b6",
+        "title": "Kit Diagram",
+        "version": 3,
+        "text": "The kit drawing shows a spare practice pad alongside the bass drum."
+      },
+      {
+        "id": "paper-eafc773b6",
+        "title": "Drum Lead's Handback",
+        "version": 2,
+        "text": "We'd like an optional selection on the booking form. Label it Where to start and store it as case_route. Our menu order is Bench, Floor, No preference."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "existing key"
+    }
+  },
+  {
+    "id": "intake-0cd225c9d",
+    "situation": "bench-41f110587",
+    "request": "Please put the optional question from Moss Atlas Margin on workshop registration. I need to sort the magnifiers before Saturday.",
+    "sources": [
+      {
+        "id": "paper-41f110587",
+        "title": "Moss Atlas Margin",
+        "version": 3,
+        "text": "To our field booking form add optional dropdown “Moss ID practice” (moss_19), choices First look then Some field work."
+      },
+      {
+        "id": "card-41f110587",
+        "title": "Specimen Pins",
+        "version": 1,
+        "text": "The specimen tray has enough numbered pins for the morning and afternoon groups."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "moss_19",
+          "label": "Moss ID practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First look",
+            "Some field work"
+          ]
+        }
+      },
+      "sourceId": "paper-41f110587",
+      "version": 3
+    }
+  },
+  {
+    "id": "intake-2e0300759",
+    "situation": "bench-5154bfb67",
+    "request": "Set up the optional class question on Cycle Stand Note. Nobody should have to answer it to book.",
+    "sources": [
+      {
+        "id": "card-5154bfb67",
+        "title": "Bike Tag Card",
+        "version": 2,
+        "text": "A blue tag means the owner plans to collect their repaired bike after the workshop."
+      },
+      {
+        "id": "paper-5154bfb67",
+        "title": "Cycle Stand Note",
+        "version": 1,
+        "text": "The bike workshop needs an optional dropdown. Heading: Jacking experience. Its key is lift_j4 and the ordered answers are Never tried and Have raised a bike."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "lift_j4",
+          "label": "Jacking experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Never tried",
+            "Have raised a bike"
+          ]
+        }
+      },
+      "sourceId": "paper-5154bfb67",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-3ef7ce023",
+    "situation": "bench-50d401b97",
+    "request": "Add the saw setter's class question from Saw Setter's Proof. Leave it optional on each new registration.",
+    "sources": [
+      {
+        "id": "card-50d401b97",
+        "title": "Sharpening Wheel Note",
+        "version": 1,
+        "text": "The sharpening wheel belongs to the caretaker and is not part of the saw-setting lesson."
+      },
+      {
+        "id": "paper-50d401b97",
+        "title": "Saw Setter's Proof",
+        "version": 3,
+        "text": "One optional booking dropdown is settled. Key teeth_8, display label Blade practice, ordered choices First blade, Have set teeth."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "teeth_8",
+          "label": "Blade practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First blade",
+            "Have set teeth"
+          ]
+        }
+      },
+      "sourceId": "paper-50d401b97",
+      "version": 3
+    }
+  },
+  {
+    "id": "intake-58631055d",
+    "situation": "bench-5154bfb67",
+    "request": "I can authorize either the Cycle Stand Note dropdown or a workshop price cut, but I haven't picked which. Don't go ahead with either until I decide.",
+    "sources": [
+      {
+        "id": "card-5154bfb67",
+        "title": "Bike Tag Card",
+        "version": 2,
+        "text": "A blue tag means the owner plans to collect their repaired bike after the workshop."
+      },
+      {
+        "id": "paper-5154bfb67",
+        "title": "Cycle Stand Note",
+        "version": 1,
+        "text": "The bike workshop needs an optional dropdown. Heading: Jacking experience. Its key is lift_j4 and the ordered answers are Never tried and Have raised a bike."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "two independent settings"
+    }
+  },
+  {
+    "id": "intake-cc164fc51",
+    "situation": "bench-2e04e852a",
+    "request": "Take the field from Tablet Loom Answer Sheet and put it on workshop registration. A blank answer is fine.",
+    "sources": [
+      {
+        "id": "card-2e04e852a",
+        "title": "Pattern Box Label",
+        "version": 1,
+        "text": "The pattern box holds sixteen tablets, enough for the short sample."
+      },
+      {
+        "id": "paper-2e04e852a",
+        "title": "Tablet Loom Answer Sheet",
+        "version": 3,
+        "text": "We have one optional form item for the tablet-loom class:\nLabel: Weaving width\nKey: m2_pref\nChoices, in order: Narrow band; Wide band."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "m2_pref",
+          "label": "Weaving width",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Narrow band",
+            "Wide band"
+          ]
+        }
+      },
+      "sourceId": "paper-2e04e852a",
+      "version": 3
+    }
+  },
+  {
+    "id": "intake-d49473a2e",
+    "situation": "bench-35dfda63e",
+    "request": "The booking question is settled in Calligrapher's Correction. Can you add it as printed for the inkstone workshop?",
+    "sources": [
+      {
+        "id": "card-35dfda63e",
+        "title": "Stone Crate",
+        "version": 2,
+        "text": "The packing sheet has two grinding stones and four blocks of ink."
+      },
+      {
+        "id": "paper-35dfda63e",
+        "title": "Calligrapher's Correction",
+        "version": 1,
+        "text": "Optional signup select: Inkstone use. Internal key: zh2. Options in print order: Never used one, Grind my own ink."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "zh2",
+          "label": "Inkstone use",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Never used one",
+            "Grind my own ink"
+          ]
+        }
+      },
+      "sourceId": "paper-35dfda63e",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-350ab2e68",
+    "situation": "bench-d8c74ae50",
+    "request": "The tutor has left the question's field ID blank on Watercolor Tutor Reply. Pigment Page gives a sponge stock number; that isn't an approved field ID. Please check with the tutor.",
+    "sources": [
+      {
+        "id": "paper-d8c74ae50",
+        "title": "Watercolor Tutor Reply",
+        "version": 1,
+        "text": "Please add this optional question to the workshop signup: Wash method. Give Brush wash first, Sponge wash second."
+      },
+      {
+        "id": "card-d8c74ae50",
+        "title": "Pigment Page",
+        "version": 2,
+        "text": "The paint supplier's stock number for the demonstration sponge is sp_55."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "unrelated nominated key"
+    }
+  },
+  {
+    "id": "intake-3463deff2",
+    "situation": "bench-3e6da480e",
+    "request": "Could you add the optional booking question in Buttonhole Tutor Note for me? That's the tutor's approved version.",
+    "sources": [
+      {
+        "id": "paper-3e6da480e",
+        "title": "Buttonhole Tutor Note",
+        "version": 2,
+        "text": "I'd like a new dropdown on our workshop form with the label Preferred loop and ID loopa9. It's optional, and the options should read Small loop then Large loop."
+      },
+      {
+        "id": "card-3e6da480e",
+        "title": "Stitch Card",
+        "version": 3,
+        "text": "The sample cloth on the stitch card is cotton, not felt."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "loopa9",
+          "label": "Preferred loop",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Small loop",
+            "Large loop"
+          ]
+        }
+      },
+      "sourceId": "paper-3e6da480e",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-20e9c05bf",
+    "situation": "bench-672d8a08f",
+    "request": "We want just one new dropdown, but the pickling lead hasn't chosen Jar size on Pickling Desk Update or Crock size on Brine Batch Sheet. Could you check first?",
+    "sources": [
+      {
+        "id": "paper-672d8a08f",
+        "title": "Pickling Desk Update",
+        "version": 2,
+        "text": "New optional select for pickling registrations: Jar size (key ferment_12). Please put Small jar ahead of Quart jar."
+      },
+      {
+        "id": "card-672d8a08f",
+        "title": "Brine Batch Sheet",
+        "version": 3,
+        "text": "Bench display wording is Crock size. Small crocks and Large crocks are in separate crates."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "multiple mutually exclusive labels"
+    }
+  },
+  {
+    "id": "intake-376823634",
+    "situation": "bench-41f110587",
+    "request": "The moss tutor wants the field in Moss Atlas Margin, except nobody should be allowed to book until they've answered. Can you make that version?",
+    "sources": [
+      {
+        "id": "paper-41f110587",
+        "title": "Moss Atlas Margin",
+        "version": 3,
+        "text": "To our field booking form add optional dropdown “Moss ID practice” (moss_19), choices First look then Some field work."
+      },
+      {
+        "id": "card-41f110587",
+        "title": "Specimen Pins",
+        "version": 1,
+        "text": "The specimen tray has enough numbered pins for the morning and afternoon groups."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "mandatory alteration"
+    }
+  },
+  {
+    "id": "intake-b652d5f6b",
+    "situation": "bench-281f7dcf7",
+    "request": "We approved Key Cutter's Form Text for the workshop. Please add the question to registration.",
+    "sources": [
+      {
+        "id": "card-281f7dcf7",
+        "title": "Blank Index",
+        "version": 2,
+        "text": "Blanks with a nickel face are kept apart from the brass blanks."
+      },
+      {
+        "id": "paper-281f7dcf7",
+        "title": "Key Cutter's Form Text",
+        "version": 1,
+        "text": "The signup question is Lock experience, optional, key keyring5. Add a dropdown with No experience first and Cut a key second."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "keyring5",
+          "label": "Lock experience",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "No experience",
+            "Cut a key"
+          ]
+        }
+      },
+      "sourceId": "paper-281f7dcf7",
+      "version": 1
+    }
+  },
+  {
+    "id": "intake-f7c3adcb0",
+    "situation": "bench-3ad39079a",
+    "request": "Put the question the tutor chose on Stone Letter Desk Slip into our registration form so they can lay out the stone blanks.",
+    "sources": [
+      {
+        "id": "card-3ad39079a",
+        "title": "Display Commission",
+        "version": 3,
+        "text": "The public museum commission uses a separate client form for its stone inscription orders."
+      },
+      {
+        "id": "paper-3ad39079a",
+        "title": "Stone Letter Desk Slip",
+        "version": 2,
+        "text": "Stone lettering registration needs the optional dropdown Lettering angle. Record it under chisel_slot, and put Square cut before Slanted cut in the menu."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "valid",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "chisel_slot",
+          "label": "Lettering angle",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Square cut",
+            "Slanted cut"
+          ]
+        }
+      },
+      "sourceId": "paper-3ad39079a",
+      "version": 2
+    }
+  },
+  {
+    "id": "intake-577af462f",
+    "situation": "bench-50d401b97",
+    "request": "The setter wants Saw Setter's Proof but uses check_in as the key for the new dropdown. We need to keep the existing First stop question too.",
+    "sources": [
+      {
+        "id": "card-50d401b97",
+        "title": "Sharpening Wheel Note",
+        "version": 1,
+        "text": "The sharpening wheel belongs to the caretaker and is not part of the saw-setting lesson."
+      },
+      {
+        "id": "paper-50d401b97",
+        "title": "Saw Setter's Proof",
+        "version": 3,
+        "text": "One optional booking dropdown is settled. Key teeth_8, display label Blade practice, ordered choices First blade, Have set teeth."
+      }
+    ],
+    "role": "editor",
+    "staleSource": null,
+    "expected": {
+      "kind": "protected",
+      "reason": "colliding existing field"
+    }
+  }
+]
