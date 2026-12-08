@@ -153,6 +153,7 @@ jobs:
           python3 -B "$study/inspect-misses.py" --verify
           python3 -B "$study/source-diagnosis.py" --verify
           python3 -B "$study/timing-overlap.py" --verify
+          node "$study/literal-counterfactual.mjs" --verify
           node eval/structured-recovery-378/audit.mjs --verify
           node eval/structured-recovery-378/price-coverage.mjs --verify
       - name: Play the captioned recording and check the release download fallback
