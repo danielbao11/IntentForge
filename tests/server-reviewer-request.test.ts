@@ -31,6 +31,8 @@ test("a reviewer can type a new expense, inspect its quote and preview, and leav
   assert.equal(code, 0);
   assert.equal(r.status, "pending");
   assert.equal(r.method, "explicit directive");
+  assert.equal(r.contributor.role, "owner");
+  assert.equal(r.basedOnRevision, r.accepted.head);
   assert.deepEqual(r.modelAttempts, []);
   assert.deepEqual(r.source, { title: "Workshop brief", version: 1 });
   assert.deepEqual(r.ops, [
@@ -144,4 +146,14 @@ test("the opt-in candidate revision is actually recorded by the room or refused 
     assert.match(error, /does not support/);
     assert.equal(result, undefined);
   }
+});
+
+test("a repeated accepted allocation leaves the request open for clarification", async () => {
+  const { code, result: r } = await run("Reserve 8 free places.");
+  assert.equal(code, 0);
+  assert.equal(r.status, "clarification");
+  assert.equal(r.interpretationCode, "allocation_already_accepted");
+  assert.deepEqual(r.ops, []);
+  assert.deepEqual(r.modelAttempts, []);
+  assert.equal(r.accepted.unchanged, true);
 });
