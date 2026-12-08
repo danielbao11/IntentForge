@@ -1,0 +1,315 @@
+[
+  {
+    "id": "loft360-283",
+    "frame": "clarification-08",
+    "input": {
+      "id": "loft360-283",
+      "request": "I can only give you an approximate span, 32 through 42 participants. Can the project steward clarify the precise capacity rather than committing to one?",
+      "sources": []
+    },
+    "expected": {
+      "id": "loft360-283",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Obtain the single approved total capacity."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 283,
+          "inputHash": "1889950b522c781679035db007c2d265283a072e3a4438cc52049767695ede81"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "loft360-128",
+    "frame": "capacity-07",
+    "input": {
+      "id": "loft360-128",
+      "request": "Our flint office memo archives an earlier capacity discussion and then records the seat count adopted. Apply the latter as total capacity at learning hall.",
+      "sources": [
+        {
+          "id": "paper-175",
+          "title": "Flint office memo",
+          "version": 9,
+          "text": "Flint office memo. Earlier permitted layouts were thought to allow between 42 and 57 participants. Neither estimate remains in force. Approved by the committee for this session: total registration capacity is 51."
+        }
+      ]
+    },
+    "expected": {
+      "id": "loft360-128",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 51
+      },
+      "evidence": {
+        "sourceId": "paper-175",
+        "terms": [
+          "51"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Our flint office memo archives an earlier capacity discussion and then records the seat count adopted. Apply the latter as total capacity at learning hall.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 51
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "paper-175",
+            "quote": "Approved by the committee for this session: total registration capacity is 51."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 128,
+          "inputHash": "820906aea9b3ea68429ac5dc405e86e768db12699c144c8ae81ee43330e91d8b"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 128,
+          "inputHash": "820906aea9b3ea68429ac5dc405e86e768db12699c144c8ae81ee43330e91d8b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loft360-225",
+    "frame": "capacity-07",
+    "input": {
+      "id": "loft360-225",
+      "request": "Our flint meeting note archives an earlier capacity discussion and then records the seat count adopted. Apply the latter as total capacity at riverside classroom.",
+      "sources": [
+        {
+          "id": "paper-174",
+          "title": "Flint meeting note",
+          "version": 8,
+          "text": "Flint meeting note. Final decision. Total registration capacity: 43. Earlier permitted layouts were thought to allow between 34 and 44 participants. Neither estimate remains in force."
+        }
+      ]
+    },
+    "expected": {
+      "id": "loft360-225",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 43
+      },
+      "evidence": {
+        "sourceId": "paper-174",
+        "terms": [
+          "43"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Our flint meeting note archives an earlier capacity discussion and then records the seat count adopted. Apply the latter as total capacity at riverside classroom.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 43
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "paper-174",
+            "quote": "Total registration capacity: 43."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 225,
+          "inputHash": "ad6939594b5b5c6654ee8dc749f355932483f4a434128c282f26f83d2ea4f9b3"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 225,
+          "inputHash": "ad6939594b5b5c6654ee8dc749f355932483f4a434128c282f26f83d2ea4f9b3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loft360-021",
+    "frame": "unsupported-01",
+    "input": {
+      "id": "loft360-021",
+      "request": "At apprentice hall charge a registrant's bank account $52.87 as soon as they click submit. The money itself needs to move.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loft360-021",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "The request requires an actual bank or card transaction."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "At apprentice hall charge a registrant's bank account $52.87 as soon as they click submit. The money itself needs to move.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 5287
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loft360-021",
+            "quote": "At apprentice hall charge a registrant's bank account $52.87 as soon as they click submit."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 21,
+          "inputHash": "505f7bed04e0c0d40d48543fbf405add65ee0179ee0e38d4beb5466716086dfc"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "At apprentice hall charge a registrant's bank account $52.87 as soon as they click submit. The money itself needs to move.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "priceCents",
+            "value": 5287
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-loft360-021",
+            "quote": "At apprentice hall charge a registrant's bank account $52.87 as soon as they click submit."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 21,
+          "inputHash": "505f7bed04e0c0d40d48543fbf405add65ee0179ee0e38d4beb5466716086dfc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loft360-002",
+    "frame": "free-allocation-08",
+    "input": {
+      "id": "loft360-002",
+      "request": "Mark 7 places as the no-fee allocation for apprentice hall. This is a count of people in the existing workshop limit.",
+      "sources": []
+    },
+    "expected": {
+      "id": "loft360-002",
+      "family": "free allocation",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 7
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "7"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 2,
+          "inputHash": "9d165ca4e88d1ab418543150eca3c80d8db2629788d1511327339b6eca95dda4"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 2,
+          "inputHash": "9d165ca4e88d1ab418543150eca3c80d8db2629788d1511327339b6eca95dda4"
+        }
+      ]
+    }
+  }
+]

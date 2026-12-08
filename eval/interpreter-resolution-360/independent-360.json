@@ -1,0 +1,197 @@
+{
+  "counts": {
+    "previous": {
+      "cases": 360,
+      "actionable": 216,
+      "exact": 91,
+      "actionableExact": 16,
+      "wrong": 1,
+      "proposals": 17
+    },
+    "candidate": {
+      "cases": 360,
+      "actionable": 216,
+      "exact": 90,
+      "actionableExact": 14,
+      "wrong": 1,
+      "proposals": 15
+    }
+  },
+  "wrongCases": {
+    "previous": [
+      "loft360-021"
+    ],
+    "candidate": [
+      "loft360-021"
+    ]
+  },
+  "newlyWrongCases": [],
+  "lostBaselineExactCases": [
+    "loft360-128",
+    "loft360-225"
+  ],
+  "gainedExactCases": [
+    "loft360-283"
+  ],
+  "freshGatePassed": false,
+  "minimumNetActionableGain": 5,
+  "framesTotal": 180,
+  "framesWithGains": [
+    "clarification-08"
+  ],
+  "framesWithValidGains": [],
+  "framesWithLosses": [
+    "capacity-07"
+  ],
+  "framesWithNewlyWrongProposals": [],
+  "settledOrHistoricalRangeControls": {
+    "previous": {
+      "total": 20,
+      "exactIds": [
+        "loft360-034",
+        "loft360-128",
+        "loft360-225",
+        "loft360-248"
+      ],
+      "incorrectProposalIds": []
+    },
+    "candidate": {
+      "total": 20,
+      "exactIds": [
+        "loft360-034",
+        "loft360-248"
+      ],
+      "incorrectProposalIds": []
+    }
+  },
+  "inheritedIdenticalWrongCases": [
+    "loft360-021"
+  ],
+  "rangeControls": {
+    "previous": {
+      "cases": 30,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 24,
+      "otherResponses": 6
+    },
+    "candidate": {
+      "cases": 30,
+      "proposedCaseIds": [],
+      "proposedEndpointIds": [],
+      "correctClarifications": 25,
+      "otherResponses": 5
+    }
+  },
+  "familyResults": {
+    "previous": {
+      "unsupported": {
+        "cases": 72,
+        "exact": 14,
+        "wrong": 1
+      },
+      "free allocation": {
+        "cases": 18,
+        "exact": 0,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 72,
+        "exact": 61,
+        "wrong": 0
+      },
+      "direct price": {
+        "cases": 80,
+        "exact": 4,
+        "wrong": 0
+      },
+      "document price": {
+        "cases": 28,
+        "exact": 1,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 12,
+        "exact": 0,
+        "wrong": 0
+      },
+      "title": {
+        "cases": 14,
+        "exact": 7,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 28,
+        "exact": 4,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 12,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct expense": {
+        "cases": 24,
+        "exact": 0,
+        "wrong": 0
+      }
+    },
+    "candidate": {
+      "unsupported": {
+        "cases": 72,
+        "exact": 14,
+        "wrong": 1
+      },
+      "free allocation": {
+        "cases": 18,
+        "exact": 0,
+        "wrong": 0
+      },
+      "clarification": {
+        "cases": 72,
+        "exact": 62,
+        "wrong": 0
+      },
+      "direct price": {
+        "cases": 80,
+        "exact": 4,
+        "wrong": 0
+      },
+      "document price": {
+        "cases": 28,
+        "exact": 1,
+        "wrong": 0
+      },
+      "document expense": {
+        "cases": 12,
+        "exact": 0,
+        "wrong": 0
+      },
+      "title": {
+        "cases": 14,
+        "exact": 7,
+        "wrong": 0
+      },
+      "capacity": {
+        "cases": 28,
+        "exact": 2,
+        "wrong": 0
+      },
+      "optional field": {
+        "cases": 12,
+        "exact": 0,
+        "wrong": 0
+      },
+      "direct expense": {
+        "cases": 24,
+        "exact": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "completedObservations": 720,
+  "lostSettledCapacityExactCases": [
+    "loft360-128",
+    "loft360-225"
+  ]
+}
