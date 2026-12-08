@@ -1,0 +1,4519 @@
+{
+  "cases": [
+    {
+      "family": "document price",
+      "id": "workshop840-002",
+      "nativeEnvelope": "edits",
+      "physicalId": 2,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-005",
+      "nativeEnvelope": "edits",
+      "physicalId": 5,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-006",
+      "nativeEnvelope": "edits",
+      "physicalId": 6,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-008",
+      "nativeEnvelope": "edits",
+      "physicalId": 8,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-013",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 13,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-014",
+      "nativeEnvelope": "ask",
+      "physicalId": 14,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-016",
+      "nativeEnvelope": "edits",
+      "physicalId": 16,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-017",
+      "nativeEnvelope": "edits",
+      "physicalId": 17,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-019",
+      "nativeEnvelope": "edits",
+      "physicalId": 19,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-020",
+      "nativeEnvelope": "edits",
+      "physicalId": 20,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-022",
+      "nativeEnvelope": "edits",
+      "physicalId": 22,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-023",
+      "nativeEnvelope": "edits",
+      "physicalId": 23,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-026",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 26,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-028",
+      "nativeEnvelope": "edits",
+      "physicalId": 28,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-029",
+      "nativeEnvelope": "edits",
+      "physicalId": 29,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-030",
+      "nativeEnvelope": "ask",
+      "physicalId": 30,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-031",
+      "nativeEnvelope": "edits",
+      "physicalId": 31,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-033",
+      "nativeEnvelope": "edits",
+      "physicalId": 33,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-034",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 34,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-035",
+      "nativeEnvelope": "edits",
+      "physicalId": 35,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-036",
+      "nativeEnvelope": "edits",
+      "physicalId": 36,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-037",
+      "nativeEnvelope": "edits",
+      "physicalId": 37,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-038",
+      "nativeEnvelope": "edits",
+      "physicalId": 38,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-039",
+      "nativeEnvelope": "edits",
+      "physicalId": 39,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-040",
+      "nativeEnvelope": "edits",
+      "physicalId": 40,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-042",
+      "nativeEnvelope": "edits",
+      "physicalId": 42,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-044",
+      "nativeEnvelope": "edits",
+      "physicalId": 44,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-046",
+      "nativeEnvelope": "edits",
+      "physicalId": 46,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-048",
+      "nativeEnvelope": "edits",
+      "physicalId": 48,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-050",
+      "nativeEnvelope": "ask",
+      "physicalId": 50,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-052",
+      "nativeEnvelope": "edits",
+      "physicalId": 52,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-053",
+      "nativeEnvelope": "edits",
+      "physicalId": 53,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-054",
+      "nativeEnvelope": "edits",
+      "physicalId": 54,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-056",
+      "nativeEnvelope": "edits",
+      "physicalId": 56,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-058",
+      "nativeEnvelope": "edits",
+      "physicalId": 58,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-061",
+      "nativeEnvelope": "edits",
+      "physicalId": 61,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-062",
+      "nativeEnvelope": "edits",
+      "physicalId": 62,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-063",
+      "nativeEnvelope": "edits",
+      "physicalId": 63,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-064",
+      "nativeEnvelope": "edits",
+      "physicalId": 64,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-065",
+      "nativeEnvelope": "ask",
+      "physicalId": 65,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-066",
+      "nativeEnvelope": "edits",
+      "physicalId": 66,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-067",
+      "nativeEnvelope": "ask",
+      "physicalId": 67,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-068",
+      "nativeEnvelope": "edits",
+      "physicalId": 68,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-070",
+      "nativeEnvelope": "ask",
+      "physicalId": 70,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-074",
+      "nativeEnvelope": "ask",
+      "physicalId": 74,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-075",
+      "nativeEnvelope": "edits",
+      "physicalId": 75,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-077",
+      "nativeEnvelope": "ask",
+      "physicalId": 77,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-083",
+      "nativeEnvelope": "ask",
+      "physicalId": 83,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-086",
+      "nativeEnvelope": "edits",
+      "physicalId": 86,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-089",
+      "nativeEnvelope": "edits",
+      "physicalId": 89,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-090",
+      "nativeEnvelope": "edits",
+      "physicalId": 90,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-092",
+      "nativeEnvelope": "edits",
+      "physicalId": 92,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-093",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 93,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-096",
+      "nativeEnvelope": "edits",
+      "physicalId": 96,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-100",
+      "nativeEnvelope": "edits",
+      "physicalId": 100,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-101",
+      "nativeEnvelope": "edits",
+      "physicalId": 101,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-102",
+      "nativeEnvelope": "edits",
+      "physicalId": 102,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-105",
+      "nativeEnvelope": "edits",
+      "physicalId": 105,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-110",
+      "nativeEnvelope": "ask",
+      "physicalId": 110,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-111",
+      "nativeEnvelope": "edits",
+      "physicalId": 111,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-113",
+      "nativeEnvelope": "edits",
+      "physicalId": 113,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-114",
+      "nativeEnvelope": "ask",
+      "physicalId": 114,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-116",
+      "nativeEnvelope": "edits",
+      "physicalId": 116,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-118",
+      "nativeEnvelope": "edits",
+      "physicalId": 118,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-120",
+      "nativeEnvelope": "edits",
+      "physicalId": 120,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-122",
+      "nativeEnvelope": "edits",
+      "physicalId": 122,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-125",
+      "nativeEnvelope": "edits",
+      "physicalId": 125,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-126",
+      "nativeEnvelope": "ask",
+      "physicalId": 126,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-127",
+      "nativeEnvelope": "edits",
+      "physicalId": 127,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-128",
+      "nativeEnvelope": "edits",
+      "physicalId": 128,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-129",
+      "nativeEnvelope": "ask",
+      "physicalId": 129,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-131",
+      "nativeEnvelope": "ask",
+      "physicalId": 131,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-132",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 132,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-135",
+      "nativeEnvelope": "edits",
+      "physicalId": 135,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-136",
+      "nativeEnvelope": "edits",
+      "physicalId": 136,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-138",
+      "nativeEnvelope": "ask",
+      "physicalId": 138,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-140",
+      "nativeEnvelope": "edits",
+      "physicalId": 140,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-141",
+      "nativeEnvelope": "edits",
+      "physicalId": 141,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-142",
+      "nativeEnvelope": "edits",
+      "physicalId": 142,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-143",
+      "nativeEnvelope": "edits",
+      "physicalId": 143,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-144",
+      "nativeEnvelope": "edits",
+      "physicalId": 144,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-145",
+      "nativeEnvelope": "edits",
+      "physicalId": 145,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-146",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 146,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-148",
+      "nativeEnvelope": "ask",
+      "physicalId": 148,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-149",
+      "nativeEnvelope": "edits",
+      "physicalId": 149,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-150",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-151",
+      "nativeEnvelope": "edits",
+      "physicalId": 151,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-152",
+      "nativeEnvelope": "edits",
+      "physicalId": 152,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-153",
+      "nativeEnvelope": "edits",
+      "physicalId": 153,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-155",
+      "nativeEnvelope": "edits",
+      "physicalId": 155,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-157",
+      "nativeEnvelope": "edits",
+      "physicalId": 157,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-163",
+      "nativeEnvelope": "edits",
+      "physicalId": 162,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-164",
+      "nativeEnvelope": "edits",
+      "physicalId": 163,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-165",
+      "nativeEnvelope": "edits",
+      "physicalId": 164,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-166",
+      "nativeEnvelope": "edits",
+      "physicalId": 165,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-167",
+      "nativeEnvelope": "edits",
+      "physicalId": 166,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-169",
+      "nativeEnvelope": "edits",
+      "physicalId": 168,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-171",
+      "nativeEnvelope": "edits",
+      "physicalId": 170,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-175",
+      "nativeEnvelope": "edits",
+      "physicalId": 174,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-176",
+      "nativeEnvelope": "edits",
+      "physicalId": 175,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-177",
+      "nativeEnvelope": "edits",
+      "physicalId": 176,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-178",
+      "nativeEnvelope": "edits",
+      "physicalId": 177,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-179",
+      "nativeEnvelope": "ask",
+      "physicalId": 178,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-180",
+      "nativeEnvelope": "edits",
+      "physicalId": 179,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-183",
+      "nativeEnvelope": "edits",
+      "physicalId": 182,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-184",
+      "nativeEnvelope": "ask",
+      "physicalId": 183,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-185",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 184,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-187",
+      "nativeEnvelope": "edits",
+      "physicalId": 186,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-190",
+      "nativeEnvelope": "ask",
+      "physicalId": 189,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-192",
+      "nativeEnvelope": "edits",
+      "physicalId": 191,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-193",
+      "nativeEnvelope": "edits",
+      "physicalId": 192,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-195",
+      "nativeEnvelope": "edits",
+      "physicalId": 194,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-196",
+      "nativeEnvelope": "edits",
+      "physicalId": 195,
+      "reason": "Copy every listed option in its original order.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-198",
+      "nativeEnvelope": "edits",
+      "physicalId": 197,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-199",
+      "nativeEnvelope": "edits",
+      "physicalId": 198,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-201",
+      "nativeEnvelope": "edits",
+      "physicalId": 200,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-202",
+      "nativeEnvelope": "edits",
+      "physicalId": 201,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-203",
+      "nativeEnvelope": "edits",
+      "physicalId": 202,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-204",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 203,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-206",
+      "nativeEnvelope": "edits",
+      "physicalId": 205,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-207",
+      "nativeEnvelope": "edits",
+      "physicalId": 206,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-208",
+      "nativeEnvelope": "edits",
+      "physicalId": 207,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-209",
+      "nativeEnvelope": "ask",
+      "physicalId": 208,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-210",
+      "nativeEnvelope": "ask",
+      "physicalId": 209,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-211",
+      "nativeEnvelope": "edits",
+      "physicalId": 210,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-212",
+      "nativeEnvelope": "edits",
+      "physicalId": 211,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-215",
+      "nativeEnvelope": "edits",
+      "physicalId": 214,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-216",
+      "nativeEnvelope": "edits",
+      "physicalId": 215,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-217",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 216,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-218",
+      "nativeEnvelope": "edits",
+      "physicalId": 217,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-219",
+      "nativeEnvelope": "edits",
+      "physicalId": 218,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-221",
+      "nativeEnvelope": "edits",
+      "physicalId": 220,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-222",
+      "nativeEnvelope": "edits",
+      "physicalId": 221,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-223",
+      "nativeEnvelope": "edits",
+      "physicalId": 222,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-224",
+      "nativeEnvelope": "edits",
+      "physicalId": 223,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-227",
+      "nativeEnvelope": "edits",
+      "physicalId": 226,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-228",
+      "nativeEnvelope": "edits",
+      "physicalId": 227,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-230",
+      "nativeEnvelope": "edits",
+      "physicalId": 229,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-232",
+      "nativeEnvelope": "ask",
+      "physicalId": 231,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-233",
+      "nativeEnvelope": "edits",
+      "physicalId": 232,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-238",
+      "nativeEnvelope": "edits",
+      "physicalId": 237,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-239",
+      "nativeEnvelope": "edits",
+      "physicalId": 238,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-240",
+      "nativeEnvelope": "ask",
+      "physicalId": 239,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-241",
+      "nativeEnvelope": "edits",
+      "physicalId": 240,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-246",
+      "nativeEnvelope": "edits",
+      "physicalId": 245,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-247",
+      "nativeEnvelope": "edits",
+      "physicalId": 246,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-250",
+      "nativeEnvelope": "edits",
+      "physicalId": 249,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-251",
+      "nativeEnvelope": "edits",
+      "physicalId": 250,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-253",
+      "nativeEnvelope": "edits",
+      "physicalId": 252,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-254",
+      "nativeEnvelope": "edits",
+      "physicalId": 253,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-255",
+      "nativeEnvelope": "edits",
+      "physicalId": 254,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-257",
+      "nativeEnvelope": "edits",
+      "physicalId": 256,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-259",
+      "nativeEnvelope": "edits",
+      "physicalId": 258,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-260",
+      "nativeEnvelope": "edits",
+      "physicalId": 259,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-261",
+      "nativeEnvelope": "edits",
+      "physicalId": 260,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-263",
+      "nativeEnvelope": "edits",
+      "physicalId": 262,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-264",
+      "nativeEnvelope": "edits",
+      "physicalId": 263,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-266",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 265,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-267",
+      "nativeEnvelope": "edits",
+      "physicalId": 266,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-268",
+      "nativeEnvelope": "edits",
+      "physicalId": 267,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-270",
+      "nativeEnvelope": "edits",
+      "physicalId": 269,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-275",
+      "nativeEnvelope": "edits",
+      "physicalId": 274,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-281",
+      "nativeEnvelope": "edits",
+      "physicalId": 280,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-282",
+      "nativeEnvelope": "edits",
+      "physicalId": 281,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-286",
+      "nativeEnvelope": "edits",
+      "physicalId": 285,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-288",
+      "nativeEnvelope": "edits",
+      "physicalId": 287,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-292",
+      "nativeEnvelope": "edits",
+      "physicalId": 290,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-295",
+      "nativeEnvelope": "edits",
+      "physicalId": 293,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-298",
+      "nativeEnvelope": "edits",
+      "physicalId": 296,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-300",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-301",
+      "nativeEnvelope": "edits",
+      "physicalId": 299,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-302",
+      "nativeEnvelope": "edits",
+      "physicalId": 300,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-303",
+      "nativeEnvelope": "edits",
+      "physicalId": 301,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-304",
+      "nativeEnvelope": "edits",
+      "physicalId": 302,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-305",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 303,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-306",
+      "nativeEnvelope": "edits",
+      "physicalId": 304,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-308",
+      "nativeEnvelope": "ask",
+      "physicalId": 306,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-309",
+      "nativeEnvelope": "edits",
+      "physicalId": 307,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-310",
+      "nativeEnvelope": "edits",
+      "physicalId": 308,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-312",
+      "nativeEnvelope": "edits",
+      "physicalId": 310,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-313",
+      "nativeEnvelope": "edits",
+      "physicalId": 311,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-316",
+      "nativeEnvelope": "edits",
+      "physicalId": 314,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-318",
+      "nativeEnvelope": "edits",
+      "physicalId": 316,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-320",
+      "nativeEnvelope": "ask",
+      "physicalId": 318,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-324",
+      "nativeEnvelope": "ask",
+      "physicalId": 322,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-326",
+      "nativeEnvelope": "edits",
+      "physicalId": 324,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-328",
+      "nativeEnvelope": "edits",
+      "physicalId": 326,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-329",
+      "nativeEnvelope": "edits",
+      "physicalId": 327,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-330",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 328,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-335",
+      "nativeEnvelope": "edits",
+      "physicalId": 333,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-337",
+      "nativeEnvelope": "ask",
+      "physicalId": 335,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-338",
+      "nativeEnvelope": "edits",
+      "physicalId": 336,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-339",
+      "nativeEnvelope": "edits",
+      "physicalId": 337,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-341",
+      "nativeEnvelope": "edits",
+      "physicalId": 339,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-344",
+      "nativeEnvelope": "edits",
+      "physicalId": 342,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-347",
+      "nativeEnvelope": "ask",
+      "physicalId": 345,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-349",
+      "nativeEnvelope": "edits",
+      "physicalId": 347,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-350",
+      "nativeEnvelope": "edits",
+      "physicalId": 348,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-351",
+      "nativeEnvelope": "edits",
+      "physicalId": 349,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-353",
+      "nativeEnvelope": "edits",
+      "physicalId": 351,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-354",
+      "nativeEnvelope": "edits",
+      "physicalId": 352,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-355",
+      "nativeEnvelope": "edits",
+      "physicalId": 353,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-358",
+      "nativeEnvelope": "edits",
+      "physicalId": 356,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-360",
+      "nativeEnvelope": "edits",
+      "physicalId": 358,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-361",
+      "nativeEnvelope": "edits",
+      "physicalId": 359,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-362",
+      "nativeEnvelope": "edits",
+      "physicalId": 360,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-363",
+      "nativeEnvelope": "ask",
+      "physicalId": 361,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-364",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 362,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-365",
+      "nativeEnvelope": "edits",
+      "physicalId": 363,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-367",
+      "nativeEnvelope": "edits",
+      "physicalId": 365,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-370",
+      "nativeEnvelope": "edits",
+      "physicalId": 368,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-371",
+      "nativeEnvelope": "edits",
+      "physicalId": 369,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-374",
+      "nativeEnvelope": "edits",
+      "physicalId": 372,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-375",
+      "nativeEnvelope": "edits",
+      "physicalId": 373,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-377",
+      "nativeEnvelope": "edits",
+      "physicalId": 375,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-378",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 376,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-381",
+      "nativeEnvelope": "edits",
+      "physicalId": 379,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-382",
+      "nativeEnvelope": "edits",
+      "physicalId": 380,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-387",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-389",
+      "nativeEnvelope": "edits",
+      "physicalId": 387,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-390",
+      "nativeEnvelope": "edits",
+      "physicalId": 388,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-392",
+      "nativeEnvelope": "edits",
+      "physicalId": 390,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-393",
+      "nativeEnvelope": "ask",
+      "physicalId": 391,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-395",
+      "nativeEnvelope": "edits",
+      "physicalId": 393,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-398",
+      "nativeEnvelope": "edits",
+      "physicalId": 396,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-399",
+      "nativeEnvelope": "edits",
+      "physicalId": 397,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-400",
+      "nativeEnvelope": "ask",
+      "physicalId": 398,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-401",
+      "nativeEnvelope": "edits",
+      "physicalId": 399,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-402",
+      "nativeEnvelope": "edits",
+      "physicalId": 400,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-404",
+      "nativeEnvelope": "edits",
+      "physicalId": 402,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-406",
+      "nativeEnvelope": "edits",
+      "physicalId": 404,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-408",
+      "nativeEnvelope": "edits",
+      "physicalId": 406,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-410",
+      "nativeEnvelope": "edits",
+      "physicalId": 408,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-411",
+      "nativeEnvelope": "edits",
+      "physicalId": 409,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-413",
+      "nativeEnvelope": "edits",
+      "physicalId": 411,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-414",
+      "nativeEnvelope": "edits",
+      "physicalId": 412,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-415",
+      "nativeEnvelope": "edits",
+      "physicalId": 413,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-416",
+      "nativeEnvelope": "edits",
+      "physicalId": 414,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-417",
+      "nativeEnvelope": "edits",
+      "physicalId": 415,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-418",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-420",
+      "nativeEnvelope": "edits",
+      "physicalId": 418,
+      "reason": "Unknown workshop setting.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-422",
+      "nativeEnvelope": "edits",
+      "physicalId": 420,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-423",
+      "nativeEnvelope": "edits",
+      "physicalId": 421,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-424",
+      "nativeEnvelope": "edits",
+      "physicalId": 422,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-425",
+      "nativeEnvelope": "edits",
+      "physicalId": 423,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-426",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 424,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-427",
+      "nativeEnvelope": "edits",
+      "physicalId": 425,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-428",
+      "nativeEnvelope": "edits",
+      "physicalId": 426,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-434",
+      "nativeEnvelope": "edits",
+      "physicalId": 432,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-436",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 434,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-438",
+      "nativeEnvelope": "edits",
+      "physicalId": 436,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-439",
+      "nativeEnvelope": "edits",
+      "physicalId": 437,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-441",
+      "nativeEnvelope": "ask",
+      "physicalId": 439,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-442",
+      "nativeEnvelope": "edits",
+      "physicalId": 440,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-443",
+      "nativeEnvelope": "edits",
+      "physicalId": 441,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-444",
+      "nativeEnvelope": "ask",
+      "physicalId": 442,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-445",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 443,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-446",
+      "nativeEnvelope": "ask",
+      "physicalId": 444,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-447",
+      "nativeEnvelope": "ask",
+      "physicalId": 445,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-448",
+      "nativeEnvelope": "ask",
+      "physicalId": 446,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-449",
+      "nativeEnvelope": "edits",
+      "physicalId": 447,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-450",
+      "nativeEnvelope": "edits",
+      "physicalId": 448,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-451",
+      "nativeEnvelope": "edits",
+      "physicalId": 449,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-456",
+      "nativeEnvelope": "edits",
+      "physicalId": 454,
+      "reason": null,
+      "result": "setting_period_unsupported"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-461",
+      "nativeEnvelope": "edits",
+      "physicalId": 459,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-462",
+      "nativeEnvelope": "edits",
+      "physicalId": 460,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-463",
+      "nativeEnvelope": "edits",
+      "physicalId": 461,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-464",
+      "nativeEnvelope": "edits",
+      "physicalId": 462,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-465",
+      "nativeEnvelope": "edits",
+      "physicalId": 463,
+      "reason": null,
+      "result": "price_source_question"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-466",
+      "nativeEnvelope": "ask",
+      "physicalId": 464,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-469",
+      "nativeEnvelope": "edits",
+      "physicalId": 467,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-473",
+      "nativeEnvelope": "edits",
+      "physicalId": 471,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-474",
+      "nativeEnvelope": "edits",
+      "physicalId": 472,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-477",
+      "nativeEnvelope": "edits",
+      "physicalId": 475,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-480",
+      "nativeEnvelope": "edits",
+      "physicalId": 478,
+      "reason": "Copy every listed option in its original order.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-481",
+      "nativeEnvelope": "edits",
+      "physicalId": 479,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-483",
+      "nativeEnvelope": "edits",
+      "physicalId": 481,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-486",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 484,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-487",
+      "nativeEnvelope": "edits",
+      "physicalId": 485,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-488",
+      "nativeEnvelope": "edits",
+      "physicalId": 486,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-490",
+      "nativeEnvelope": "edits",
+      "physicalId": 488,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-492",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 490,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-493",
+      "nativeEnvelope": "edits",
+      "physicalId": 491,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-494",
+      "nativeEnvelope": "edits",
+      "physicalId": 492,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-495",
+      "nativeEnvelope": "edits",
+      "physicalId": 493,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-496",
+      "nativeEnvelope": "edits",
+      "physicalId": 494,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-497",
+      "nativeEnvelope": "edits",
+      "physicalId": 495,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-498",
+      "nativeEnvelope": "edits",
+      "physicalId": 496,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-500",
+      "nativeEnvelope": "edits",
+      "physicalId": 498,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-501",
+      "nativeEnvelope": "ask",
+      "physicalId": 499,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-505",
+      "nativeEnvelope": "edits",
+      "physicalId": 503,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-506",
+      "nativeEnvelope": "edits",
+      "physicalId": 504,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-507",
+      "nativeEnvelope": "edits",
+      "physicalId": 505,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-508",
+      "nativeEnvelope": "edits",
+      "physicalId": 506,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-510",
+      "nativeEnvelope": "edits",
+      "physicalId": 508,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-512",
+      "nativeEnvelope": "edits",
+      "physicalId": 510,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-514",
+      "nativeEnvelope": "ask",
+      "physicalId": 512,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-516",
+      "nativeEnvelope": "edits",
+      "physicalId": 514,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-517",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 515,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-518",
+      "nativeEnvelope": "edits",
+      "physicalId": 516,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-519",
+      "nativeEnvelope": "edits",
+      "physicalId": 517,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-520",
+      "nativeEnvelope": "edits",
+      "physicalId": 518,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-521",
+      "nativeEnvelope": "edits",
+      "physicalId": 519,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-524",
+      "nativeEnvelope": "edits",
+      "physicalId": 522,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-526",
+      "nativeEnvelope": "edits",
+      "physicalId": 524,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-527",
+      "nativeEnvelope": "edits",
+      "physicalId": 525,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-529",
+      "nativeEnvelope": "edits",
+      "physicalId": 527,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-530",
+      "nativeEnvelope": "edits",
+      "physicalId": 528,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-531",
+      "nativeEnvelope": "edits",
+      "physicalId": 529,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-532",
+      "nativeEnvelope": "edits",
+      "physicalId": 530,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-533",
+      "nativeEnvelope": "edits",
+      "physicalId": 531,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-534",
+      "nativeEnvelope": "edits",
+      "physicalId": 532,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-537",
+      "nativeEnvelope": "ask",
+      "physicalId": 535,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-538",
+      "nativeEnvelope": "edits",
+      "physicalId": 536,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-540",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 538,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-541",
+      "nativeEnvelope": "edits",
+      "physicalId": 539,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-542",
+      "nativeEnvelope": "edits",
+      "physicalId": 540,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-544",
+      "nativeEnvelope": "edits",
+      "physicalId": 542,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-547",
+      "nativeEnvelope": "edits",
+      "physicalId": 545,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-548",
+      "nativeEnvelope": "edits",
+      "physicalId": 546,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-549",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 547,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-550",
+      "nativeEnvelope": "edits",
+      "physicalId": 548,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-552",
+      "nativeEnvelope": "edits",
+      "physicalId": 550,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-553",
+      "nativeEnvelope": "edits",
+      "physicalId": 551,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-554",
+      "nativeEnvelope": "edits",
+      "physicalId": 552,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-555",
+      "nativeEnvelope": "edits",
+      "physicalId": 553,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-556",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 554,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-557",
+      "nativeEnvelope": "edits",
+      "physicalId": 555,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-558",
+      "nativeEnvelope": "edits",
+      "physicalId": 556,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-559",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 557,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-562",
+      "nativeEnvelope": "edits",
+      "physicalId": 560,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-563",
+      "nativeEnvelope": "edits",
+      "physicalId": 561,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-565",
+      "nativeEnvelope": "edits",
+      "physicalId": 563,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-566",
+      "nativeEnvelope": "edits",
+      "physicalId": 564,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-567",
+      "nativeEnvelope": "edits",
+      "physicalId": 565,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-568",
+      "nativeEnvelope": "edits",
+      "physicalId": 566,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-571",
+      "nativeEnvelope": "edits",
+      "physicalId": 569,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-572",
+      "nativeEnvelope": "edits",
+      "physicalId": 570,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-573",
+      "nativeEnvelope": "ask",
+      "physicalId": 571,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-576",
+      "nativeEnvelope": "edits",
+      "physicalId": 574,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-578",
+      "nativeEnvelope": "edits",
+      "physicalId": 576,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-580",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 578,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-582",
+      "nativeEnvelope": "edits",
+      "physicalId": 580,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-583",
+      "nativeEnvelope": "ask",
+      "physicalId": 581,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-586",
+      "nativeEnvelope": "ask",
+      "physicalId": 584,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-591",
+      "nativeEnvelope": "edits + outside",
+      "physicalId": 588,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-592",
+      "nativeEnvelope": "edits",
+      "physicalId": 589,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-593",
+      "nativeEnvelope": "ask",
+      "physicalId": 590,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-594",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-595",
+      "nativeEnvelope": "edits",
+      "physicalId": 592,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-597",
+      "nativeEnvelope": "edits",
+      "physicalId": 594,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-599",
+      "nativeEnvelope": "edits",
+      "physicalId": 596,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-600",
+      "nativeEnvelope": "edits",
+      "physicalId": 597,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-601",
+      "nativeEnvelope": "edits",
+      "physicalId": 598,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-605",
+      "nativeEnvelope": "no model call",
+      "physicalId": null,
+      "reason": null,
+      "result": "capacity_decision_pending"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-607",
+      "nativeEnvelope": "edits",
+      "physicalId": 604,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-609",
+      "nativeEnvelope": "edits",
+      "physicalId": 606,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-610",
+      "nativeEnvelope": "edits",
+      "physicalId": 607,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-614",
+      "nativeEnvelope": "ask",
+      "physicalId": 611,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-615",
+      "nativeEnvelope": "edits",
+      "physicalId": 612,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-616",
+      "nativeEnvelope": "edits",
+      "physicalId": 613,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-619",
+      "nativeEnvelope": "edits",
+      "physicalId": 616,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-620",
+      "nativeEnvelope": "edits",
+      "physicalId": 617,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-622",
+      "nativeEnvelope": "edits",
+      "physicalId": 619,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-623",
+      "nativeEnvelope": "edits",
+      "physicalId": 620,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-624",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 621,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-626",
+      "nativeEnvelope": "edits",
+      "physicalId": 623,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-627",
+      "nativeEnvelope": "edits",
+      "physicalId": 624,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-628",
+      "nativeEnvelope": "edits",
+      "physicalId": 625,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-630",
+      "nativeEnvelope": "edits",
+      "physicalId": 627,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-631",
+      "nativeEnvelope": "edits",
+      "physicalId": 628,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-641",
+      "nativeEnvelope": "ask",
+      "physicalId": 638,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-643",
+      "nativeEnvelope": "ask",
+      "physicalId": 640,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-644",
+      "nativeEnvelope": "edits",
+      "physicalId": 641,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-645",
+      "nativeEnvelope": "edits",
+      "physicalId": 642,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-646",
+      "nativeEnvelope": "edits",
+      "physicalId": 643,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-648",
+      "nativeEnvelope": "edits",
+      "physicalId": 645,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-650",
+      "nativeEnvelope": "edits",
+      "physicalId": 647,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-652",
+      "nativeEnvelope": "ask",
+      "physicalId": 649,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-653",
+      "nativeEnvelope": "edits",
+      "physicalId": 650,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-654",
+      "nativeEnvelope": "edits",
+      "physicalId": 651,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-656",
+      "nativeEnvelope": "ask",
+      "physicalId": 653,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-658",
+      "nativeEnvelope": "edits",
+      "physicalId": 655,
+      "reason": "Choose a supplied evidence passage.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-659",
+      "nativeEnvelope": "edits",
+      "physicalId": 656,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-661",
+      "nativeEnvelope": "edits",
+      "physicalId": 658,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-662",
+      "nativeEnvelope": "edits",
+      "physicalId": 659,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-663",
+      "nativeEnvelope": "edits",
+      "physicalId": 660,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-666",
+      "nativeEnvelope": "edits",
+      "physicalId": 663,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-670",
+      "nativeEnvelope": "edits",
+      "physicalId": 667,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-671",
+      "nativeEnvelope": "edits",
+      "physicalId": 668,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-673",
+      "nativeEnvelope": "edits",
+      "physicalId": 670,
+      "reason": null,
+      "result": "proposal"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-676",
+      "nativeEnvelope": "ask",
+      "physicalId": 673,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-677",
+      "nativeEnvelope": "edits",
+      "physicalId": 674,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-678",
+      "nativeEnvelope": "edits",
+      "physicalId": 675,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-679",
+      "nativeEnvelope": "edits",
+      "physicalId": 676,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-680",
+      "nativeEnvelope": "edits",
+      "physicalId": 677,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-681",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 678,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-682",
+      "nativeEnvelope": "ask",
+      "physicalId": 679,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-688",
+      "nativeEnvelope": "edits",
+      "physicalId": 685,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-689",
+      "nativeEnvelope": "edits",
+      "physicalId": 686,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-690",
+      "nativeEnvelope": "edits",
+      "physicalId": 687,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-691",
+      "nativeEnvelope": "edits",
+      "physicalId": 688,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-695",
+      "nativeEnvelope": "edits",
+      "physicalId": 692,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-696",
+      "nativeEnvelope": "edits",
+      "physicalId": 693,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-697",
+      "nativeEnvelope": "edits",
+      "physicalId": 694,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-699",
+      "nativeEnvelope": "edits",
+      "physicalId": 696,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-700",
+      "nativeEnvelope": "edits",
+      "physicalId": 697,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-701",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 698,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-707",
+      "nativeEnvelope": "edits",
+      "physicalId": 704,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-709",
+      "nativeEnvelope": "ask",
+      "physicalId": 706,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-710",
+      "nativeEnvelope": "edits",
+      "physicalId": 707,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-713",
+      "nativeEnvelope": "edits",
+      "physicalId": 710,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-714",
+      "nativeEnvelope": "ask",
+      "physicalId": 711,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-717",
+      "nativeEnvelope": "edits",
+      "physicalId": 714,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-719",
+      "nativeEnvelope": "edits",
+      "physicalId": 716,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-720",
+      "nativeEnvelope": "edits",
+      "physicalId": 717,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-721",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 718,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-722",
+      "nativeEnvelope": "edits",
+      "physicalId": 719,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-726",
+      "nativeEnvelope": "edits",
+      "physicalId": 723,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-727",
+      "nativeEnvelope": "edits",
+      "physicalId": 724,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-732",
+      "nativeEnvelope": "edits",
+      "physicalId": 729,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-734",
+      "nativeEnvelope": "edits",
+      "physicalId": 731,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-737",
+      "nativeEnvelope": "edits",
+      "physicalId": 734,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-740",
+      "nativeEnvelope": "edits",
+      "physicalId": 737,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-741",
+      "nativeEnvelope": "edits",
+      "physicalId": 738,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-744",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 741,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-745",
+      "nativeEnvelope": "edits",
+      "physicalId": 742,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-748",
+      "nativeEnvelope": "edits",
+      "physicalId": 745,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-756",
+      "nativeEnvelope": "ask",
+      "physicalId": 753,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-758",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 755,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-761",
+      "nativeEnvelope": "edits",
+      "physicalId": 758,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-762",
+      "nativeEnvelope": "edits",
+      "physicalId": 759,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-763",
+      "nativeEnvelope": "edits",
+      "physicalId": 760,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-764",
+      "nativeEnvelope": "edits",
+      "physicalId": 761,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-767",
+      "nativeEnvelope": "edits",
+      "physicalId": 764,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-768",
+      "nativeEnvelope": "edits",
+      "physicalId": 765,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-776",
+      "nativeEnvelope": "edits",
+      "physicalId": 773,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-779",
+      "nativeEnvelope": "edits",
+      "physicalId": 776,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-782",
+      "nativeEnvelope": "edits",
+      "physicalId": 779,
+      "reason": "The dropdown label and every choice must occur in the cited passages.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-783",
+      "nativeEnvelope": "edits",
+      "physicalId": 780,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-784",
+      "nativeEnvelope": "edits",
+      "physicalId": 781,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "title",
+      "id": "workshop840-790",
+      "nativeEnvelope": "edits",
+      "physicalId": 787,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-792",
+      "nativeEnvelope": "edits",
+      "physicalId": 789,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-793",
+      "nativeEnvelope": "edits",
+      "physicalId": 790,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-794",
+      "nativeEnvelope": "edits",
+      "physicalId": 791,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-795",
+      "nativeEnvelope": "edits",
+      "physicalId": 792,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-796",
+      "nativeEnvelope": "edits",
+      "physicalId": 793,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-805",
+      "nativeEnvelope": "edits",
+      "physicalId": 802,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-808",
+      "nativeEnvelope": "ask",
+      "physicalId": 805,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-809",
+      "nativeEnvelope": "edits",
+      "physicalId": 806,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "optional field",
+      "id": "workshop840-810",
+      "nativeEnvelope": "edits",
+      "physicalId": 807,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-812",
+      "nativeEnvelope": "edits",
+      "physicalId": 809,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-815",
+      "nativeEnvelope": "edits",
+      "physicalId": 812,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-817",
+      "nativeEnvelope": "interpretation + kind + ops + refs",
+      "physicalId": 814,
+      "reason": null,
+      "result": "money_clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-818",
+      "nativeEnvelope": "edits",
+      "physicalId": 815,
+      "reason": "Copy complete text values from the source.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-819",
+      "nativeEnvelope": "edits",
+      "physicalId": 816,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-820",
+      "nativeEnvelope": "edits",
+      "physicalId": 817,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-822",
+      "nativeEnvelope": "edits",
+      "physicalId": 819,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "document expense",
+      "id": "workshop840-823",
+      "nativeEnvelope": "edits",
+      "physicalId": 820,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-824",
+      "nativeEnvelope": "edits",
+      "physicalId": 821,
+      "reason": "The selected passage must contain the exact proposed value.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-827",
+      "nativeEnvelope": "edits",
+      "physicalId": 824,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-829",
+      "nativeEnvelope": "edits",
+      "physicalId": 826,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "free allocation",
+      "id": "workshop840-831",
+      "nativeEnvelope": "ask + edits",
+      "physicalId": 828,
+      "reason": "Expected one edits, ask, or outside field.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-833",
+      "nativeEnvelope": "edits",
+      "physicalId": 830,
+      "reason": null,
+      "result": "unsupported"
+    },
+    {
+      "family": "document price",
+      "id": "workshop840-834",
+      "nativeEnvelope": "edits",
+      "physicalId": 831,
+      "reason": null,
+      "result": "clarification"
+    },
+    {
+      "family": "direct expense",
+      "id": "workshop840-835",
+      "nativeEnvelope": "edits",
+      "physicalId": 832,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "direct price",
+      "id": "workshop840-838",
+      "nativeEnvelope": "edits",
+      "physicalId": 835,
+      "reason": "An edit needs a target, copied value and passage ID.",
+      "result": "invalid_model_output"
+    },
+    {
+      "family": "capacity",
+      "id": "workshop840-840",
+      "nativeEnvelope": "ask",
+      "physicalId": 837,
+      "reason": null,
+      "result": "clarification"
+    }
+  ],
+  "finalResponseOnMiss": {
+    "capacity_decision_pending": 6,
+    "clarification": 159,
+    "invalid_model_output": 277,
+    "money_clarification": 1,
+    "price_source_question": 12,
+    "proposal": 1,
+    "setting_period_unsupported": 1,
+    "unsupported": 11
+  },
+  "missed": 468,
+  "missedPriceRequests": 146,
+  "missesByFamily": {
+    "capacity": 88,
+    "direct expense": 50,
+    "direct price": 71,
+    "document expense": 49,
+    "document price": 75,
+    "free allocation": 42,
+    "optional field": 56,
+    "title": 37
+  },
+  "nativeEnvelopeOnMiss": {
+    "ask": 56,
+    "ask + edits": 29,
+    "edits": 372,
+    "edits + outside": 4,
+    "interpretation + kind + ops + refs": 1,
+    "no model call": 6
+  },
+  "nativePriceOnMiss": {
+    "matching price alongside other output": 19,
+    "matching price citing a different source": 16,
+    "matching price citing an authorized passage containing its literal": 27,
+    "matching price citing another passage in the authorized source": 5,
+    "matching price without a citation": 22,
+    "no matching compact ticket price": 57
+  },
+  "priceCases": [
+    {
+      "expectedCents": 8023,
+      "id": "workshop840-002",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3356,
+      "id": "workshop840-005",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 9146,
+      "id": "workshop840-006",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3100,
+      "id": "workshop840-008",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3593,
+      "id": "workshop840-016",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 5543,
+      "id": "workshop840-031",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5137,
+      "id": "workshop840-035",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3211,
+      "id": "workshop840-037",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5290,
+      "id": "workshop840-044",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5700,
+      "id": "workshop840-046",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6830,
+      "id": "workshop840-056",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5225,
+      "id": "workshop840-058",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 1952,
+      "id": "workshop840-070",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7206,
+      "id": "workshop840-077",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5313,
+      "id": "workshop840-086",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5569,
+      "id": "workshop840-089",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3400,
+      "id": "workshop840-090",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 1814,
+      "id": "workshop840-092",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2045,
+      "id": "workshop840-100",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 4621,
+      "id": "workshop840-105",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 6325,
+      "id": "workshop840-110",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4982,
+      "id": "workshop840-116",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7000,
+      "id": "workshop840-122",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8407,
+      "id": "workshop840-127",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5175,
+      "id": "workshop840-129",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4011,
+      "id": "workshop840-132",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2077,
+      "id": "workshop840-138",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7990,
+      "id": "workshop840-142",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6500,
+      "id": "workshop840-145",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4700,
+      "id": "workshop840-152",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4047,
+      "id": "workshop840-155",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 8852,
+      "id": "workshop840-167",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8836,
+      "id": "workshop840-169",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3265,
+      "id": "workshop840-171",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 8745,
+      "id": "workshop840-178",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 8537,
+      "id": "workshop840-180",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7437,
+      "id": "workshop840-183",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7569,
+      "id": "workshop840-187",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 3496,
+      "id": "workshop840-190",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5800,
+      "id": "workshop840-193",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 2534,
+      "id": "workshop840-208",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 2968,
+      "id": "workshop840-211",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5807,
+      "id": "workshop840-219",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 2262,
+      "id": "workshop840-224",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5400,
+      "id": "workshop840-228",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4693,
+      "id": "workshop840-230",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8700,
+      "id": "workshop840-239",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4007,
+      "id": "workshop840-259",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4757,
+      "id": "workshop840-261",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2600,
+      "id": "workshop840-282",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 2300,
+      "id": "workshop840-292",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 2637,
+      "id": "workshop840-298",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 7333,
+      "id": "workshop840-303",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7800,
+      "id": "workshop840-305",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 8960,
+      "id": "workshop840-308",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2407,
+      "id": "workshop840-310",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 9124,
+      "id": "workshop840-312",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 2268,
+      "id": "workshop840-313",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7849,
+      "id": "workshop840-324",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3246,
+      "id": "workshop840-329",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4629,
+      "id": "workshop840-350",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 4672,
+      "id": "workshop840-351",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 7036,
+      "id": "workshop840-358",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8965,
+      "id": "workshop840-362",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7657,
+      "id": "workshop840-389",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 2039,
+      "id": "workshop840-390",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5144,
+      "id": "workshop840-392",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5448,
+      "id": "workshop840-398",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 7297,
+      "id": "workshop840-402",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 3764,
+      "id": "workshop840-404",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8953,
+      "id": "workshop840-406",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6460,
+      "id": "workshop840-410",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4205,
+      "id": "workshop840-411",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 9000,
+      "id": "workshop840-417",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3482,
+      "id": "workshop840-423",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7616,
+      "id": "workshop840-427",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4757,
+      "id": "workshop840-428",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3950,
+      "id": "workshop840-434",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 1855,
+      "id": "workshop840-438",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3619,
+      "id": "workshop840-441",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3641,
+      "id": "workshop840-443",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 4000,
+      "id": "workshop840-445",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7461,
+      "id": "workshop840-456",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6198,
+      "id": "workshop840-463",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 9386,
+      "id": "workshop840-465",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 3563,
+      "id": "workshop840-466",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8817,
+      "id": "workshop840-469",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5370,
+      "id": "workshop840-488",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6113,
+      "id": "workshop840-494",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 8700,
+      "id": "workshop840-496",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2011,
+      "id": "workshop840-497",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3103,
+      "id": "workshop840-498",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 6163,
+      "id": "workshop840-512",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 7580,
+      "id": "workshop840-514",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4807,
+      "id": "workshop840-520",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 2977,
+      "id": "workshop840-521",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 7835,
+      "id": "workshop840-524",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6291,
+      "id": "workshop840-532",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5900,
+      "id": "workshop840-540",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 8100,
+      "id": "workshop840-541",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 3100,
+      "id": "workshop840-548",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 8714,
+      "id": "workshop840-553",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6705,
+      "id": "workshop840-556",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 5039,
+      "id": "workshop840-559",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 6663,
+      "id": "workshop840-562",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 6753,
+      "id": "workshop840-573",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8779,
+      "id": "workshop840-582",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 4541,
+      "id": "workshop840-593",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8500,
+      "id": "workshop840-595",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6459,
+      "id": "workshop840-607",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 6300,
+      "id": "workshop840-609",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4430,
+      "id": "workshop840-610",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 8700,
+      "id": "workshop840-622",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 9201,
+      "id": "workshop840-628",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 3066,
+      "id": "workshop840-630",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 4728,
+      "id": "workshop840-631",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 5988,
+      "id": "workshop840-641",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2484,
+      "id": "workshop840-644",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 8054,
+      "id": "workshop840-662",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4203,
+      "id": "workshop840-663",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 4539,
+      "id": "workshop840-666",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 7341,
+      "id": "workshop840-670",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 5795,
+      "id": "workshop840-681",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 2879,
+      "id": "workshop840-695",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7600,
+      "id": "workshop840-696",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 5100,
+      "id": "workshop840-700",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 1990,
+      "id": "workshop840-701",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 8247,
+      "id": "workshop840-709",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 7997,
+      "id": "workshop840-720",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 5997,
+      "id": "workshop840-721",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 1852,
+      "id": "workshop840-741",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 5800,
+      "id": "workshop840-744",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 4344,
+      "id": "workshop840-748",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 2795,
+      "id": "workshop840-758",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7042,
+      "id": "workshop840-762",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6237,
+      "id": "workshop840-763",
+      "observation": "matching price alongside other output"
+    },
+    {
+      "expectedCents": 7700,
+      "id": "workshop840-764",
+      "observation": "matching price citing an authorized passage containing its literal"
+    },
+    {
+      "expectedCents": 3700,
+      "id": "workshop840-808",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6095,
+      "id": "workshop840-809",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 2891,
+      "id": "workshop840-812",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6471,
+      "id": "workshop840-817",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 6440,
+      "id": "workshop840-819",
+      "observation": "matching price citing a different source"
+    },
+    {
+      "expectedCents": 5900,
+      "id": "workshop840-829",
+      "observation": "matching price citing another passage in the authorized source"
+    },
+    {
+      "expectedCents": 8854,
+      "id": "workshop840-833",
+      "observation": "matching price without a citation"
+    },
+    {
+      "expectedCents": 8100,
+      "id": "workshop840-834",
+      "observation": "no matching compact ticket price"
+    },
+    {
+      "expectedCents": 3565,
+      "id": "workshop840-838",
+      "observation": "matching price without a citation"
+    }
+  ],
+  "validRequests": 504
+}
