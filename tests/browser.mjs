@@ -216,7 +216,7 @@ try {
   assert.match(originalBrief, /Set paid tickets at \$25/);
   await click(fresh, "Revise source");
   const updatedBrief =
-    "Discuss sponsorship at the next workshop planning meeting.";
+    "Discuss sponsorship at the next workshop planning meeting.\n\nKeep the original ticket decision in the record.";
   await dialog.getByLabel("Revised source text").fill(updatedBrief);
   await click(fresh, "Save source version");
   await button(fresh, "View current source (v2)").waitFor();

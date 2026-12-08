@@ -1021,6 +1021,9 @@ legend {
   font-weight: 500;
 }
 blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
   margin: 0;
   border-left: 3px solid #92b3cd;
   padding: 5px 0 5px 14px;

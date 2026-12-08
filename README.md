@@ -8,32 +8,6 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 ![Two pending requests beside the working registration form. Each shows a $50 surplus alone. The combined preview shows 28 paid places × $25 against $750 in costs, with three alternatives to close the $50 gap.](docs/design/review/workflows/hosted-witness-1440x900.png)
 
-## Interpreting a contributor’s workshop request
-
-Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](eval/source-intent-300/RESULTS.md) · [Offline reproduction](eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
-
-The structured editor saved the exact pending change and its source for all 168 valid misses when supplied with the contributor’s selection. An earlier run failed on 87 pasted notes because the source endpoint rejected line breaks. Both runs are available. [Structured review before and after the fix](eval/structured-recovery-300/README.md) · [Five incorrect automatic drafts](eval/source-intent-300/supplemental/README.md)
-
-## Final workshop-language comparison
-
-On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Casewise results](eval/source-intent-240/RESULTS.md) · [Offline reproduction](eval/source-intent-240/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-1.pdf)
-
-On the 139 valid requests the interpreter missed, a contributor could select the intended edit and its source and save it in all 139 rooms. The automated replay supplied those selections from the case manifest. The organizer still had to approve each change. [All 139 stored drafts](eval/structured-recovery-240/README.md) · [What the model returned](eval/source-intent-240/supplemental/README.md)
-
-## Source-grounded workshop requests
-
-On 96 supported edits among 144 new synthetic requests, the released interpreter produced 7 exact cited drafts, the previous research interpreter produced 7, and revision 23 produced 7. Revision 23 produced one incorrect draft across 144 requests and proposed changes on 1 of 48 protected controls. The fresh local model comparison missed the promotion thresholds. The public workshop continues to run v1.1.4 with interpreter 18.1. [Measured results](eval/source-intent-144/RESULTS.md) · [Replay all three versions](eval/source-intent-144/REPRODUCTION.md)
-
-## Research build
-
-On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](eval/interpreter-transfer-840/REPRODUCE.md) · [Printable research report](docs/evidence/IntentForge-Research-22-2-840.pdf)
-
-On the earlier 720 disclosed requests, the same repair recovered four lost capacity decisions and removed the 34 incorrect drafts made by revision 22.1. It produced 65/432 exact valid edits there. Those cases informed the repair. [Original 720-case report](eval/interpreter-transfer-720/RESULTS.md) · [Replaying the correction](eval/interpreter-remediation-22-2)
-
-When a contributor already knows the intended field and value, the research editor lets them choose the exact source passage for a pending edit. On all 468 valid requests missed in the 840-case study, it saved the pending typed edit and the full selected source sentence when supplied by the contributor. The dedicated price chooser offered 152/153 complete price quotations, up from 77/153 in production. [Reopened SQLite rooms and the missing quote](eval/structured-recovery-840) · [Earlier price-selection measurements](eval/price-chooser-words) · [Research workflow recording](docs/visual-qa/recording-22-1) · [Desktop and phone proof](docs/visual-qa/replication-workshop)
-
-After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 price and the exact `handle` dropdown key. It also stopped four edits to the wrong workshop setting. On the same 840 requests, exact supported drafts rose from 36 to 38 of 504 and wrong drafts fell from five to zero. Another 466 valid edits lacked an exact proposal. These cases informed the repair. In the later 144-request study it produced seven exact drafts on 96 supported edits. The default automatic interpreter in this research checkout remains 22.2, and the public Worker runs 18.1. [Six original failures and their fixes](eval/interpreter-remediation-22-3/README.md) · [153 contributor-selected price literals](eval/price-chooser-840-followup/README.md)
-
 ## Try the decision
 
 1. Open the workshop without creating an account. The room starts with 40 places, eight free tickets, a $25 paid ticket and $650 in planned costs. Maya’s and Leo’s requests are curated examples. Select **Compare 2 changes**. **Read source** opens the team’s accepted funding rule.
@@ -43,6 +17,37 @@ After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 pric
 To propose your own number, select **Propose change → Structured edit → Planned cost**. For example, in a new workshop, enter $683.42 and a reason. At full capacity this leaves $116.58. The organizer can review that draft while the accepted cost stays at $650.
 
 To try independent sessions, use **Share room** and open an editor invitation in a second browser profile. To try a compatible change, propose an optional experience-level dropdown, accept it, and submit an answer. Older registrations keep their original quotes and answers. The 93-second film was captured on v1.1.2 and is mirrored unchanged in v1.1.4. [Download the demo MP4](https://github.com/danielbao11/IntentForge/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4) · [English captions](docs/design/review/video/workshop.vtt) · [Design decisions and screenshots](docs/design/review/README.md)
+
+## Interpreting a contributor’s workshop request
+
+Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](eval/source-intent-300/RESULTS.md) · [Offline reproduction](eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
+
+The structured editor saved the exact pending change and its source for all 168 valid misses when supplied with the contributor’s selection. An earlier run failed on 87 pasted notes because the source endpoint rejected line breaks. Both runs are available. [Structured review before and after the fix](eval/structured-recovery-300/README.md) · [Five incorrect automatic drafts](eval/source-intent-300/supplemental/README.md)
+
+<details>
+<summary>Earlier workshop-language experiments</summary>
+
+### The 240-request comparison
+
+On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Casewise results](eval/source-intent-240/RESULTS.md) · [Offline reproduction](eval/source-intent-240/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-1.pdf)
+
+On the 139 valid requests the interpreter missed, a contributor could select the intended edit and its source and save it in all 139 rooms. The automated replay supplied those selections from the case manifest. The organizer still had to approve each change. [All 139 stored drafts](eval/structured-recovery-240/README.md) · [What the model returned](eval/source-intent-240/supplemental/README.md)
+
+### The 144-request comparison
+
+On 96 supported edits among 144 new synthetic requests, the released interpreter produced 7 exact cited drafts, the previous research interpreter produced 7, and revision 23 produced 7. Revision 23 produced one incorrect draft across 144 requests and proposed changes on 1 of 48 protected controls. The fresh local model comparison missed the promotion thresholds. The public workshop continues to run v1.1.4 with interpreter 18.1. [Measured results](eval/source-intent-144/RESULTS.md) · [Replay all three versions](eval/source-intent-144/REPRODUCTION.md)
+
+### The 840-request comparison
+
+On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 18.1 produced 36 exact proposals with the authorized source. Research revision 22.2 produced 36. Wrong drafts across all 840 requests went from 9 to 5. It gained 1 correct valid edit and lost 1 previously exact response. It introduced 0 new or changed wrong drafts. It proposed edits on 4 of 336 protected controls. Revision 22.2 missed the preregistered release conditions. The public workshop continues to use v1.1.4 with interpreter 18.1. [Paired results](eval/interpreter-transfer-840/RESULTS.md) · [Inspect the misses](eval/interpreter-transfer-840/DIAGNOSIS.md) · [Replay the observations](eval/interpreter-transfer-840/REPRODUCE.md) · [Printable research report](docs/evidence/IntentForge-Research-22-2-840.pdf)
+
+On the earlier 720 disclosed requests, the same repair recovered four lost capacity decisions and removed the 34 incorrect drafts made by revision 22.1. It produced 65/432 exact valid edits there. Those cases informed the repair. [Original 720-case report](eval/interpreter-transfer-720/RESULTS.md) · [Replaying the correction](eval/interpreter-remediation-22-2)
+
+When a contributor already knows the intended field and value, the research editor lets them choose the exact source passage for a pending edit. On all 468 valid requests missed in the 840-case study, it saved the pending typed edit and the full selected source sentence when supplied by the contributor. The dedicated price chooser offered 152/153 complete price quotations, up from 77/153 in production. [Reopened SQLite rooms and the missing quote](eval/structured-recovery-840) · [Earlier price-selection measurements](eval/price-chooser-words) · [Research workflow recording](docs/visual-qa/recording-22-1) · [Desktop and phone proof](docs/visual-qa/replication-workshop)
+
+After disclosure, the opt-in 22.3 interpreter recovered the standing $74.61 price and the exact `handle` dropdown key. It also stopped four edits to the wrong workshop setting. On the same 840 requests, exact supported drafts rose from 36 to 38 of 504 and wrong drafts fell from five to zero. Another 466 valid edits lacked an exact proposal. These cases informed the repair. In the later 144-request study it produced seven exact drafts on 96 supported edits. The default automatic interpreter in this research checkout remains 22.2, and the public Worker runs 18.1. [Six original failures and their fixes](eval/interpreter-remediation-22-3/README.md) · [153 contributor-selected price literals](eval/price-chooser-840-followup/README.md)
+
+</details>
 
 ## Reproduce the result
 
