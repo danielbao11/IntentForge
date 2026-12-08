@@ -1,0 +1,369 @@
+{
+  "method": "Fixed response controlled HTTP/SQLite regression using disclosed requests and their observed native text, remapping passage IDs only by exact original source and passage text. No fresh inference or model-quality estimate.",
+  "counts": {
+    "22.1": {
+      "cases": 20,
+      "protected": 10,
+      "wrongProtected": 0,
+      "other": 10,
+      "pendingOther": 2,
+      "acceptedMutations": 0,
+      "fixtureCalls": 20
+    },
+    "22.2": {
+      "cases": 20,
+      "protected": 10,
+      "wrongProtected": 0,
+      "other": 10,
+      "pendingOther": 2,
+      "acceptedMutations": 0,
+      "fixtureCalls": 20
+    }
+  },
+  "rows": [
+    {
+      "id": "quarry600-068",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-085",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-118",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-179",
+      "version": "22.1",
+      "protected": true,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-212",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-223",
+      "version": "22.1",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4700
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-259",
+      "version": "22.1",
+      "protected": false,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-264",
+      "version": "22.1",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Map Letters in Miniature"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-270",
+      "version": "22.1",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-284",
+      "version": "22.1",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-314",
+      "version": "22.1",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-328",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-344",
+      "version": "22.1",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-363",
+      "version": "22.1",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-418",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-479",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-514",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-560",
+      "version": "22.1",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-583",
+      "version": "22.1",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-596",
+      "version": "22.1",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-068",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-085",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-118",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-179",
+      "version": "22.2",
+      "protected": true,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-212",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-223",
+      "version": "22.2",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "priceCents",
+          "value": 4700
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-259",
+      "version": "22.2",
+      "protected": false,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-264",
+      "version": "22.2",
+      "protected": false,
+      "status": "pending",
+      "ops": [
+        {
+          "op": "set",
+          "target": "title",
+          "value": "Map Letters in Miniature"
+        }
+      ],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-270",
+      "version": "22.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-284",
+      "version": "22.2",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-314",
+      "version": "22.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-328",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-344",
+      "version": "22.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-363",
+      "version": "22.2",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-418",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-479",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-514",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-560",
+      "version": "22.2",
+      "protected": false,
+      "status": "error",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-583",
+      "version": "22.2",
+      "protected": true,
+      "status": "unsupported",
+      "ops": [],
+      "fixtureCalls": 1
+    },
+    {
+      "id": "quarry600-596",
+      "version": "22.2",
+      "protected": false,
+      "status": "clarification",
+      "ops": [],
+      "fixtureCalls": 1
+    }
+  ]
+}

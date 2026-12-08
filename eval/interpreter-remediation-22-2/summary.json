@@ -1,0 +1,1090 @@
+{
+  "design": "Correction after the original 720 cases and outcomes were disclosed. Retrospective only.",
+  "candidateRevision": "workshop-interpreter/22.2",
+  "measured720DecisionSha256": "df0a7787ff87045e0e18a5f297ac24207e30b50b5b14ea411bb5e9cf28d531fb",
+  "newInferenceCalls": 0,
+  "studies": {
+    "interpreter-transfer-720": {
+      "study": "interpreter-transfer-720",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 720,
+          "actionable": 432,
+          "exact": 160,
+          "valid": 58,
+          "wrong": 48
+        },
+        "22.1": {
+          "total": 720,
+          "actionable": 432,
+          "exact": 170,
+          "valid": 54,
+          "wrong": 34
+        },
+        "22.2": {
+          "total": 720,
+          "actionable": 432,
+          "exact": 207,
+          "valid": 65,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "handoff720-137",
+            "handoff720-179",
+            "handoff720-407",
+            "handoff720-412",
+            "handoff720-417",
+            "handoff720-475",
+            "handoff720-503"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "handoff720-027",
+            "handoff720-041",
+            "handoff720-043",
+            "handoff720-045",
+            "handoff720-046",
+            "handoff720-058",
+            "handoff720-091",
+            "handoff720-099",
+            "handoff720-116",
+            "handoff720-136",
+            "handoff720-219",
+            "handoff720-226",
+            "handoff720-252",
+            "handoff720-257",
+            "handoff720-277",
+            "handoff720-284",
+            "handoff720-290",
+            "handoff720-302",
+            "handoff720-305",
+            "handoff720-312",
+            "handoff720-324",
+            "handoff720-330",
+            "handoff720-337",
+            "handoff720-367",
+            "handoff720-403",
+            "handoff720-407",
+            "handoff720-412",
+            "handoff720-417",
+            "handoff720-458",
+            "handoff720-459",
+            "handoff720-468",
+            "handoff720-503",
+            "handoff720-529",
+            "handoff720-531",
+            "handoff720-570",
+            "handoff720-593",
+            "handoff720-598",
+            "handoff720-614",
+            "handoff720-619",
+            "handoff720-623",
+            "handoff720-632",
+            "handoff720-641",
+            "handoff720-646",
+            "handoff720-670",
+            "handoff720-671",
+            "handoff720-674",
+            "handoff720-678",
+            "handoff720-706"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [
+            "handoff720-113",
+            "handoff720-137",
+            "handoff720-179",
+            "handoff720-374",
+            "handoff720-407",
+            "handoff720-412",
+            "handoff720-417",
+            "handoff720-475",
+            "handoff720-492",
+            "handoff720-503",
+            "handoff720-561"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "handoff720-041",
+            "handoff720-043",
+            "handoff720-058",
+            "handoff720-091",
+            "handoff720-099",
+            "handoff720-116",
+            "handoff720-219",
+            "handoff720-252",
+            "handoff720-257",
+            "handoff720-277",
+            "handoff720-284",
+            "handoff720-290",
+            "handoff720-324",
+            "handoff720-330",
+            "handoff720-337",
+            "handoff720-367",
+            "handoff720-403",
+            "handoff720-407",
+            "handoff720-412",
+            "handoff720-417",
+            "handoff720-458",
+            "handoff720-503",
+            "handoff720-529",
+            "handoff720-570",
+            "handoff720-593",
+            "handoff720-598",
+            "handoff720-614",
+            "handoff720-623",
+            "handoff720-632",
+            "handoff720-641",
+            "handoff720-670",
+            "handoff720-671",
+            "handoff720-674",
+            "handoff720-706"
+          ],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-confirmation-600": {
+      "study": "interpreter-confirmation-600",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 117,
+          "valid": 33,
+          "wrong": 19
+        },
+        "21.2": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 132,
+          "valid": 39,
+          "wrong": 13
+        },
+        "22.1": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 160,
+          "valid": 58,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 600,
+          "actionable": 360,
+          "exact": 161,
+          "valid": 58,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "quarry600-036",
+            "quarry600-077",
+            "quarry600-116",
+            "quarry600-142",
+            "quarry600-153",
+            "quarry600-155",
+            "quarry600-160",
+            "quarry600-169",
+            "quarry600-236",
+            "quarry600-239",
+            "quarry600-304",
+            "quarry600-313",
+            "quarry600-348",
+            "quarry600-365",
+            "quarry600-393",
+            "quarry600-412",
+            "quarry600-414",
+            "quarry600-419",
+            "quarry600-451",
+            "quarry600-488",
+            "quarry600-492",
+            "quarry600-504",
+            "quarry600-510",
+            "quarry600-589",
+            "quarry600-591"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "quarry600-068",
+            "quarry600-085",
+            "quarry600-118",
+            "quarry600-124",
+            "quarry600-169",
+            "quarry600-179",
+            "quarry600-208",
+            "quarry600-212",
+            "quarry600-284",
+            "quarry600-285",
+            "quarry600-328",
+            "quarry600-363",
+            "quarry600-418",
+            "quarry600-451",
+            "quarry600-479",
+            "quarry600-482",
+            "quarry600-514",
+            "quarry600-583",
+            "quarry600-596"
+          ],
+          "wrongRemaining": []
+        },
+        "21.2": {
+          "gainedValid": [
+            "quarry600-036",
+            "quarry600-077",
+            "quarry600-153",
+            "quarry600-155",
+            "quarry600-160",
+            "quarry600-169",
+            "quarry600-188",
+            "quarry600-236",
+            "quarry600-239",
+            "quarry600-293",
+            "quarry600-304",
+            "quarry600-392",
+            "quarry600-401",
+            "quarry600-419",
+            "quarry600-451",
+            "quarry600-492",
+            "quarry600-510",
+            "quarry600-552",
+            "quarry600-589"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "quarry600-068",
+            "quarry600-085",
+            "quarry600-118",
+            "quarry600-169",
+            "quarry600-179",
+            "quarry600-212",
+            "quarry600-328",
+            "quarry600-363",
+            "quarry600-418",
+            "quarry600-451",
+            "quarry600-479",
+            "quarry600-514",
+            "quarry600-583"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-holdout-160": {
+      "study": "interpreter-holdout-160",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 160,
+          "actionable": 100,
+          "exact": 43,
+          "valid": 14,
+          "wrong": 0
+        },
+        "22.1": {
+          "total": 160,
+          "actionable": 100,
+          "exact": 48,
+          "valid": 19,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 160,
+          "actionable": 100,
+          "exact": 48,
+          "valid": 19,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "weave160-004",
+            "weave160-027",
+            "weave160-060",
+            "weave160-088",
+            "weave160-122"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-confirmation-200": {
+      "study": "interpreter-confirmation-200",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 200,
+          "actionable": 120,
+          "exact": 56,
+          "valid": 14,
+          "wrong": 1
+        },
+        "22.1": {
+          "total": 200,
+          "actionable": 120,
+          "exact": 68,
+          "valid": 25,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 200,
+          "actionable": 120,
+          "exact": 68,
+          "valid": 25,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "loom200-016",
+            "loom200-024",
+            "loom200-036",
+            "loom200-066",
+            "loom200-078",
+            "loom200-081",
+            "loom200-127",
+            "loom200-144",
+            "loom200-145",
+            "loom200-147",
+            "loom200-193"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "loom200-168"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-citation-240": {
+      "study": "interpreter-citation-240",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 240,
+          "actionable": 144,
+          "exact": 81,
+          "valid": 27,
+          "wrong": 1
+        },
+        "22.1": {
+          "total": 240,
+          "actionable": 144,
+          "exact": 125,
+          "valid": 68,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 240,
+          "actionable": 144,
+          "exact": 125,
+          "valid": 68,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "shuttle240-029",
+            "shuttle240-032",
+            "shuttle240-035",
+            "shuttle240-036",
+            "shuttle240-038",
+            "shuttle240-044",
+            "shuttle240-050",
+            "shuttle240-051",
+            "shuttle240-058",
+            "shuttle240-064",
+            "shuttle240-065",
+            "shuttle240-072",
+            "shuttle240-075",
+            "shuttle240-077",
+            "shuttle240-080",
+            "shuttle240-092",
+            "shuttle240-093",
+            "shuttle240-099",
+            "shuttle240-109",
+            "shuttle240-117",
+            "shuttle240-118",
+            "shuttle240-119",
+            "shuttle240-121",
+            "shuttle240-126",
+            "shuttle240-130",
+            "shuttle240-166",
+            "shuttle240-173",
+            "shuttle240-178",
+            "shuttle240-181",
+            "shuttle240-185",
+            "shuttle240-191",
+            "shuttle240-193",
+            "shuttle240-194",
+            "shuttle240-196",
+            "shuttle240-211",
+            "shuttle240-213",
+            "shuttle240-214",
+            "shuttle240-219",
+            "shuttle240-222",
+            "shuttle240-226",
+            "shuttle240-240"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "shuttle240-176"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-resolution-300": {
+      "study": "interpreter-resolution-300",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 300,
+          "actionable": 180,
+          "exact": 78,
+          "valid": 15,
+          "wrong": 3
+        },
+        "22.1": {
+          "total": 300,
+          "actionable": 180,
+          "exact": 114,
+          "valid": 43,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 300,
+          "actionable": 180,
+          "exact": 114,
+          "valid": 43,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "studio300-004",
+            "studio300-013",
+            "studio300-015",
+            "studio300-033",
+            "studio300-056",
+            "studio300-073",
+            "studio300-075",
+            "studio300-087",
+            "studio300-101",
+            "studio300-107",
+            "studio300-116",
+            "studio300-149",
+            "studio300-150",
+            "studio300-153",
+            "studio300-160",
+            "studio300-175",
+            "studio300-177",
+            "studio300-186",
+            "studio300-220",
+            "studio300-239",
+            "studio300-249",
+            "studio300-250",
+            "studio300-258",
+            "studio300-267",
+            "studio300-273",
+            "studio300-274",
+            "studio300-282",
+            "studio300-284"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "studio300-056",
+            "studio300-175",
+            "studio300-247"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-resolution-360": {
+      "study": "interpreter-resolution-360",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 360,
+          "actionable": 216,
+          "exact": 91,
+          "valid": 16,
+          "wrong": 1
+        },
+        "22.1": {
+          "total": 360,
+          "actionable": 216,
+          "exact": 117,
+          "valid": 38,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 360,
+          "actionable": 216,
+          "exact": 117,
+          "valid": 38,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "loft360-007",
+            "loft360-008",
+            "loft360-037",
+            "loft360-057",
+            "loft360-080",
+            "loft360-082",
+            "loft360-084",
+            "loft360-126",
+            "loft360-134",
+            "loft360-137",
+            "loft360-151",
+            "loft360-178",
+            "loft360-184",
+            "loft360-264",
+            "loft360-272",
+            "loft360-298",
+            "loft360-306",
+            "loft360-310",
+            "loft360-323",
+            "loft360-334",
+            "loft360-348",
+            "loft360-355"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "loft360-021"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-resolution-420": {
+      "study": "interpreter-resolution-420",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 420,
+          "actionable": 252,
+          "exact": 87,
+          "valid": 18,
+          "wrong": 5
+        },
+        "22.1": {
+          "total": 420,
+          "actionable": 252,
+          "exact": 112,
+          "valid": 33,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 420,
+          "actionable": 252,
+          "exact": 112,
+          "valid": 33,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "loom420-020",
+            "loom420-021",
+            "loom420-032",
+            "loom420-045",
+            "loom420-053",
+            "loom420-099",
+            "loom420-176",
+            "loom420-178",
+            "loom420-218",
+            "loom420-223",
+            "loom420-232",
+            "loom420-293",
+            "loom420-299",
+            "loom420-344",
+            "loom420-346"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "loom420-100",
+            "loom420-116",
+            "loom420-178",
+            "loom420-218",
+            "loom420-404"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    },
+    "interpreter-resolution-480": {
+      "study": "interpreter-resolution-480",
+      "newPhysicalCalls": 0,
+      "counts": {
+        "18.1": {
+          "total": 480,
+          "actionable": 288,
+          "exact": 75,
+          "valid": 20,
+          "wrong": 16
+        },
+        "22.1": {
+          "total": 480,
+          "actionable": 288,
+          "exact": 111,
+          "valid": 32,
+          "wrong": 0
+        },
+        "22.2": {
+          "total": 480,
+          "actionable": 288,
+          "exact": 111,
+          "valid": 32,
+          "wrong": 0
+        }
+      },
+      "compared": {
+        "18.1": {
+          "gainedValid": [
+            "bench480-029",
+            "bench480-042",
+            "bench480-067",
+            "bench480-072",
+            "bench480-090",
+            "bench480-260",
+            "bench480-292",
+            "bench480-385",
+            "bench480-401",
+            "bench480-419",
+            "bench480-422",
+            "bench480-477"
+          ],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [
+            "bench480-042",
+            "bench480-076",
+            "bench480-130",
+            "bench480-132",
+            "bench480-133",
+            "bench480-171",
+            "bench480-229",
+            "bench480-251",
+            "bench480-275",
+            "bench480-294",
+            "bench480-345",
+            "bench480-353",
+            "bench480-409",
+            "bench480-419",
+            "bench480-444",
+            "bench480-461"
+          ],
+          "wrongRemaining": []
+        },
+        "22.1": {
+          "gainedValid": [],
+          "lostExact": [],
+          "newOrChangedWrong": [],
+          "resolvedWrong": [],
+          "wrongRemaining": []
+        }
+      }
+    }
+  },
+  "protected720": {
+    "cases": 183,
+    "candidateProposals": 0
+  },
+  "checkedPriceQuestions720": 9,
+  "originalLostCapacitiesRestored": [
+    "handoff720-113",
+    "handoff720-374",
+    "handoff720-492",
+    "handoff720-561"
+  ],
+  "archive72": {
+    "cases": 72,
+    "totals": {
+      "released": {
+        "exact": 19,
+        "correctActionable": 6,
+        "wrongProposals": 0,
+        "replayedNativeReplies": 64
+      },
+      "candidate": {
+        "exact": 19,
+        "correctActionable": 6,
+        "wrongProposals": 0,
+        "replayedNativeReplies": 64
+      }
+    },
+    "lost": [],
+    "newWrong": []
+  },
+  "archive660": {
+    "fresh": {
+      "scheduled": 16,
+      "assessed": 16,
+      "actionable": 8,
+      "validExact": [
+        8,
+        8
+      ],
+      "observedRepliesRead": [
+        15,
+        15
+      ],
+      "zeroAttemptOutcomes": [
+        1,
+        1
+      ],
+      "gains": [],
+      "exact": [
+        16,
+        16
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "transfer": {
+      "scheduled": 12,
+      "assessed": 12,
+      "actionable": 6,
+      "validExact": [
+        6,
+        6
+      ],
+      "observedRepliesRead": [
+        12,
+        12
+      ],
+      "zeroAttemptOutcomes": [
+        0,
+        0
+      ],
+      "gains": [],
+      "exact": [
+        12,
+        12
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "generalization": {
+      "scheduled": 40,
+      "assessed": 40,
+      "actionable": 20,
+      "validExact": [
+        20,
+        20
+      ],
+      "observedRepliesRead": [
+        39,
+        39
+      ],
+      "zeroAttemptOutcomes": [
+        1,
+        1
+      ],
+      "gains": [],
+      "exact": [
+        40,
+        40
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "pricing": {
+      "scheduled": 60,
+      "assessed": 60,
+      "actionable": 36,
+      "validExact": [
+        36,
+        36
+      ],
+      "observedRepliesRead": [
+        59,
+        59
+      ],
+      "zeroAttemptOutcomes": [
+        1,
+        1
+      ],
+      "gains": [],
+      "exact": [
+        60,
+        60
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-confirmation": {
+      "scheduled": 72,
+      "assessed": 72,
+      "actionable": 48,
+      "validExact": [
+        48,
+        48
+      ],
+      "observedRepliesRead": [
+        71,
+        71
+      ],
+      "zeroAttemptOutcomes": [
+        1,
+        1
+      ],
+      "gains": [],
+      "exact": [
+        72,
+        72
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-expansion": {
+      "scheduled": 108,
+      "assessed": 108,
+      "actionable": 72,
+      "validExact": [
+        72,
+        72
+      ],
+      "observedRepliesRead": [
+        105,
+        105
+      ],
+      "zeroAttemptOutcomes": [
+        3,
+        3
+      ],
+      "gains": [],
+      "exact": [
+        108,
+        108
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-grounding": {
+      "scheduled": 120,
+      "assessed": 120,
+      "actionable": 80,
+      "validExact": [
+        80,
+        80
+      ],
+      "observedRepliesRead": [
+        119,
+        119
+      ],
+      "zeroAttemptOutcomes": [
+        1,
+        1
+      ],
+      "gains": [],
+      "exact": [
+        120,
+        120
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-grounding-reserve": {
+      "scheduled": 48,
+      "assessed": 48,
+      "actionable": 32,
+      "validExact": [
+        32,
+        32
+      ],
+      "observedRepliesRead": [
+        42,
+        42
+      ],
+      "zeroAttemptOutcomes": [
+        6,
+        6
+      ],
+      "gains": [],
+      "exact": [
+        48,
+        48
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-transfer-17": {
+      "scheduled": 120,
+      "assessed": 120,
+      "actionable": 80,
+      "validExact": [
+        9,
+        9
+      ],
+      "observedRepliesRead": [
+        117,
+        117
+      ],
+      "zeroAttemptOutcomes": [
+        3,
+        3
+      ],
+      "gains": [],
+      "exact": [
+        33,
+        33
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    },
+    "price-transport-17-2": {
+      "scheduled": 64,
+      "assessed": 64,
+      "actionable": 40,
+      "validExact": [
+        4,
+        4
+      ],
+      "observedRepliesRead": [
+        63,
+        63
+      ],
+      "zeroAttemptOutcomes": [
+        1,
+        1
+      ],
+      "gains": [],
+      "exact": [
+        17,
+        17
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "losses": [],
+      "newWrong": [],
+      "unmatched": []
+    }
+  },
+  "casewise720Sha256": "a33898ac3f7c670a624fb837c37d18e728064d0edc57791ca0d5fa620efebf53"
+}
