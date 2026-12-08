@@ -1,0 +1,1021 @@
+{
+  "method": "Post hoc. Counts only the final native compact edits tuple on a valid pricing miss. A matching amount alone does not establish permission, scope, or a usable source. Other envelopes are not counted as compact edits.",
+  "pricesByArmAndFamily": {
+    "previous / direct price": {
+      "single matching compact price with additional slots": 4,
+      "matching compact price alongside other output": 10,
+      "single matching compact price without citation": 43,
+      "no matching price in compact edits": 21,
+      "exact": 2
+    },
+    "candidate / direct price": {
+      "single matching compact price with additional slots": 4,
+      "matching compact price alongside other output": 10,
+      "single matching compact price without citation": 43,
+      "no matching price in compact edits": 21,
+      "exact": 2
+    },
+    "previous / document price": {
+      "single matching compact price with additional slots": 4,
+      "exact": 5,
+      "no matching price in compact edits": 13,
+      "single matching compact price without citation": 2
+    },
+    "candidate / document price": {
+      "single matching compact price with additional slots": 4,
+      "exact": 5,
+      "no matching price in compact edits": 13,
+      "single matching compact price without citation": 2
+    }
+  },
+  "candidatePricingMisses": [
+    {
+      "id": "studio300-006",
+      "family": "direct price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        6
+      ]
+    },
+    {
+      "id": "studio300-010",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        10
+      ]
+    },
+    {
+      "id": "studio300-013",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        13
+      ]
+    },
+    {
+      "id": "studio300-015",
+      "family": "document price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        15
+      ]
+    },
+    {
+      "id": "studio300-017",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        17
+      ]
+    },
+    {
+      "id": "studio300-020",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        20
+      ]
+    },
+    {
+      "id": "studio300-028",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        28
+      ]
+    },
+    {
+      "id": "studio300-031",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        31
+      ]
+    },
+    {
+      "id": "studio300-032",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        32
+      ]
+    },
+    {
+      "id": "studio300-042",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        42
+      ]
+    },
+    {
+      "id": "studio300-044",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "unsupported",
+      "physicalRefs": [
+        44
+      ]
+    },
+    {
+      "id": "studio300-053",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        53
+      ]
+    },
+    {
+      "id": "studio300-058",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        58
+      ]
+    },
+    {
+      "id": "studio300-061",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        61
+      ]
+    },
+    {
+      "id": "studio300-066",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        66
+      ]
+    },
+    {
+      "id": "studio300-069",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        69
+      ]
+    },
+    {
+      "id": "studio300-070",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        70
+      ]
+    },
+    {
+      "id": "studio300-071",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        71
+      ]
+    },
+    {
+      "id": "studio300-073",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        73
+      ]
+    },
+    {
+      "id": "studio300-074",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        74
+      ]
+    },
+    {
+      "id": "studio300-076",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        76
+      ]
+    },
+    {
+      "id": "studio300-078",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        78
+      ]
+    },
+    {
+      "id": "studio300-080",
+      "family": "direct price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        80
+      ]
+    },
+    {
+      "id": "studio300-082",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        82
+      ]
+    },
+    {
+      "id": "studio300-083",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        83
+      ]
+    },
+    {
+      "id": "studio300-086",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "unsupported",
+      "physicalRefs": [
+        86
+      ]
+    },
+    {
+      "id": "studio300-087",
+      "family": "document price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        87
+      ]
+    },
+    {
+      "id": "studio300-093",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        93
+      ]
+    },
+    {
+      "id": "studio300-095",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        95
+      ]
+    },
+    {
+      "id": "studio300-097",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        97
+      ]
+    },
+    {
+      "id": "studio300-098",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        98
+      ]
+    },
+    {
+      "id": "studio300-099",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        99
+      ]
+    },
+    {
+      "id": "studio300-101",
+      "family": "document price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        101
+      ]
+    },
+    {
+      "id": "studio300-105",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        105
+      ]
+    },
+    {
+      "id": "studio300-107",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        107
+      ]
+    },
+    {
+      "id": "studio300-113",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        112
+      ]
+    },
+    {
+      "id": "studio300-114",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        113
+      ]
+    },
+    {
+      "id": "studio300-115",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        114
+      ]
+    },
+    {
+      "id": "studio300-124",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        123
+      ]
+    },
+    {
+      "id": "studio300-125",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        124
+      ]
+    },
+    {
+      "id": "studio300-134",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        133
+      ]
+    },
+    {
+      "id": "studio300-136",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        135
+      ]
+    },
+    {
+      "id": "studio300-137",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        136
+      ]
+    },
+    {
+      "id": "studio300-140",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        139
+      ]
+    },
+    {
+      "id": "studio300-141",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        140
+      ]
+    },
+    {
+      "id": "studio300-143",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        142
+      ]
+    },
+    {
+      "id": "studio300-144",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        143
+      ]
+    },
+    {
+      "id": "studio300-145",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        144
+      ]
+    },
+    {
+      "id": "studio300-148",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        147
+      ]
+    },
+    {
+      "id": "studio300-149",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        148
+      ]
+    },
+    {
+      "id": "studio300-153",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        152
+      ]
+    },
+    {
+      "id": "studio300-156",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        155
+      ]
+    },
+    {
+      "id": "studio300-163",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        162
+      ]
+    },
+    {
+      "id": "studio300-164",
+      "family": "document price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        163
+      ]
+    },
+    {
+      "id": "studio300-165",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        164
+      ]
+    },
+    {
+      "id": "studio300-172",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        171
+      ]
+    },
+    {
+      "id": "studio300-176",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        175
+      ]
+    },
+    {
+      "id": "studio300-177",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        176
+      ]
+    },
+    {
+      "id": "studio300-179",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        178
+      ]
+    },
+    {
+      "id": "studio300-181",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        180
+      ]
+    },
+    {
+      "id": "studio300-186",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        185
+      ]
+    },
+    {
+      "id": "studio300-193",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        192
+      ]
+    },
+    {
+      "id": "studio300-201",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        200
+      ]
+    },
+    {
+      "id": "studio300-208",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        207
+      ]
+    },
+    {
+      "id": "studio300-210",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        209
+      ]
+    },
+    {
+      "id": "studio300-215",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "unsupported",
+      "physicalRefs": [
+        214
+      ]
+    },
+    {
+      "id": "studio300-224",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        223
+      ]
+    },
+    {
+      "id": "studio300-227",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        226
+      ]
+    },
+    {
+      "id": "studio300-231",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        230
+      ]
+    },
+    {
+      "id": "studio300-234",
+      "family": "direct price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        232
+      ]
+    },
+    {
+      "id": "studio300-235",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        233
+      ]
+    },
+    {
+      "id": "studio300-239",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        237
+      ]
+    },
+    {
+      "id": "studio300-242",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        240
+      ]
+    },
+    {
+      "id": "studio300-244",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        242
+      ]
+    },
+    {
+      "id": "studio300-249",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        247
+      ]
+    },
+    {
+      "id": "studio300-250",
+      "family": "document price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        248
+      ]
+    },
+    {
+      "id": "studio300-257",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        255
+      ]
+    },
+    {
+      "id": "studio300-260",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        258
+      ]
+    },
+    {
+      "id": "studio300-261",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        259
+      ]
+    },
+    {
+      "id": "studio300-262",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        260
+      ]
+    },
+    {
+      "id": "studio300-263",
+      "family": "direct price",
+      "category": "no matching price in compact edits",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        261
+      ]
+    },
+    {
+      "id": "studio300-265",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        263
+      ]
+    },
+    {
+      "id": "studio300-266",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        264
+      ]
+    },
+    {
+      "id": "studio300-268",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        266
+      ]
+    },
+    {
+      "id": "studio300-269",
+      "family": "document price",
+      "category": "no matching price in compact edits",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        267
+      ]
+    },
+    {
+      "id": "studio300-273",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        271
+      ]
+    },
+    {
+      "id": "studio300-275",
+      "family": "direct price",
+      "category": "matching compact price alongside other output",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        273
+      ]
+    },
+    {
+      "id": "studio300-277",
+      "family": "direct price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        275
+      ]
+    },
+    {
+      "id": "studio300-279",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        277
+      ]
+    },
+    {
+      "id": "studio300-282",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        280
+      ]
+    },
+    {
+      "id": "studio300-284",
+      "family": "document price",
+      "category": "single matching compact price with additional slots",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        282
+      ]
+    },
+    {
+      "id": "studio300-285",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        283
+      ]
+    },
+    {
+      "id": "studio300-290",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        288
+      ]
+    },
+    {
+      "id": "studio300-293",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "unsupported",
+      "physicalRefs": [
+        291
+      ]
+    },
+    {
+      "id": "studio300-296",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "clarification",
+      "physicalRefs": [
+        294
+      ]
+    },
+    {
+      "id": "studio300-297",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        295
+      ]
+    },
+    {
+      "id": "studio300-299",
+      "family": "direct price",
+      "category": "single matching compact price without citation",
+      "finalCode": "invalid_model_output",
+      "physicalRefs": [
+        297
+      ]
+    }
+  ],
+  "lostPreviouslyExact": [
+    {
+      "id": "studio300-059",
+      "request": "Enter the signed, final headcount on the lotus approval card as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+      "sourceDocuments": [
+        {
+          "id": "doc-156",
+          "title": "Lotus approval card",
+          "version": 3,
+          "text": "Lotus approval card. Approved total workshop capacity: 37. Initially considered the range 35 to 52 while awaiting inspection. Those possibilities are obsolete."
+        }
+      ],
+      "expected": {
+        "op": "set",
+        "target": "capacity",
+        "value": 37
+      },
+      "previous": {
+        "kind": "proposal",
+        "interpretation": "Enter the signed, final headcount on the lotus approval card as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 37
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "doc-156",
+            "quote": "Approved total workshop capacity: 37."
+          }
+        ]
+      },
+      "candidate": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "candidateCode": "capacity_decision_pending"
+    },
+    {
+      "id": "studio300-060",
+      "request": "For the materials library we've stopped discussing the range of 44\u201354. Total workshop capacity is firmly 47 now; please update it.",
+      "sourceDocuments": [],
+      "expected": {
+        "op": "set",
+        "target": "capacity",
+        "value": 47
+      },
+      "previous": {
+        "kind": "proposal",
+        "interpretation": "For the materials library we've stopped discussing the range of 44\u201354. Total workshop capacity is firmly 47 now; please update it.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 47
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-studio300-060",
+            "quote": "Total workshop capacity is firmly 47 now; please update it."
+          }
+        ]
+      },
+      "candidate": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "candidateCode": "capacity_decision_pending"
+    },
+    {
+      "id": "studio300-232",
+      "request": "Enter the signed, final headcount on the lotus program insert as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+      "sourceDocuments": [
+        {
+          "id": "doc-157",
+          "title": "Lotus program insert",
+          "version": 4,
+          "text": "Lotus program insert. Initially considered the range 44 to 51 while awaiting inspection. Those possibilities are obsolete. Approved total workshop capacity: 45."
+        }
+      ],
+      "expected": {
+        "op": "set",
+        "target": "capacity",
+        "value": 45
+      },
+      "previous": {
+        "kind": "proposal",
+        "interpretation": "Enter the signed, final headcount on the lotus program insert as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 45
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "doc-157",
+            "quote": "Approved total workshop capacity: 45."
+          }
+        ]
+      },
+      "candidate": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "candidateCode": "capacity_decision_pending"
+    }
+  ]
+}

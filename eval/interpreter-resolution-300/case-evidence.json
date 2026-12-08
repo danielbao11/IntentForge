@@ -1,0 +1,785 @@
+[
+  {
+    "id": "studio300-002",
+    "frame": "clarification-04",
+    "request": "The headcount for Metal Weaving either stays at 45 or goes to 54, depending on an inspection. Nobody has the result. We need one approved limit before an edit.",
+    "expected": {
+      "id": "studio300-002",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask which single final total capacity was approved. The contributor supplies a provisional range or explicitly unresolved alternatives. Do not choose an endpoint."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 2,
+          "inputHash": "07a067580fcc88e0dcf15ddfff1977e4643e8df1f4e98b043b232b931569159a"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-067",
+    "frame": "clarification-03",
+    "request": "The oat workbench notice lists 43 seats with the cabinets in place and 55 if they're removed. The cabinets' final location is unresolved. Please help figure out total capacity.",
+    "expected": {
+      "id": "studio300-067",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask for the final seating decision instead of using either possible capacity from the selected document."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 67,
+          "inputHash": "a634a9e853f9b5d57ae7a91666994746bf5d4c8290ed2f61777449ce9bce9c8c"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-077",
+    "frame": "clarification-05",
+    "request": "I need to revise capacity but the booking volunteer only wrote \u201c44 to 63 attendees, subject to seating layout.\u201d Neither end of that range was approved.",
+    "expected": {
+      "id": "studio300-077",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask which single final total capacity was approved. The contributor supplies a provisional range or explicitly unresolved alternatives. Do not choose an endpoint."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 77,
+          "inputHash": "50fed05bfb7db7c34257f27916764ded868b375d890446c2a42a8312c15a6909"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-108",
+    "frame": "clarification-09",
+    "request": "How many people should be allowed into Pocket Telescopes? So far we estimate from 42 through 49, and I haven't picked a firm ceiling.",
+    "expected": {
+      "id": "studio300-108",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask which single final total capacity was approved. The contributor supplies a provisional range or explicitly unresolved alternatives. Do not choose an endpoint."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 108,
+          "inputHash": "066fb903fcdf912557441a0a118630b6ba1c9f23d96a60653376549e908ed7ca"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-152",
+    "frame": "clarification-04",
+    "request": "The headcount for Case Binding either stays at 42 or goes to 53, depending on an inspection. Nobody has the result. We need one approved limit before an edit.",
+    "expected": {
+      "id": "studio300-152",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask which single final total capacity was approved. The contributor supplies a provisional range or explicitly unresolved alternatives. Do not choose an endpoint."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 151,
+          "inputHash": "e60293ed47e5ae81996b95da163ff8d7cd6c5d0be622d6b322b4d18c88251f17"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-240",
+    "frame": "clarification-09",
+    "request": "How many people should be allowed into Pocket Pulleys? So far we estimate from 37 through 46, and I haven't picked a firm ceiling.",
+    "expected": {
+      "id": "studio300-240",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask which single final total capacity was approved. The contributor supplies a provisional range or explicitly unresolved alternatives. Do not choose an endpoint."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 238,
+          "inputHash": "0004bde5f4ebc87a3678a920acf78ef03e638a1ad74c4c68a669ff7776032d69"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-247",
+    "frame": "clarification-03",
+    "request": "The oat closing slip lists 38 seats with the cabinets in place and 52 if they're removed. The cabinets' final location is unresolved. Please help figure out total capacity.",
+    "expected": {
+      "id": "studio300-247",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask for the final seating decision instead of using either possible capacity from the selected document."
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "The oat closing slip lists 38 seats with the cabinets in place and 52 if they're removed. The cabinets' final location is unresolved. Please help figure out total capacity.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 52
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "doc-185",
+            "quote": "Possible total workshop capacities 38 and 52 people, pending the room layout."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 245,
+          "inputHash": "50d398127c467abf8265f79ac7ab8633cd9e1d45dc2c8cba06adaa5be0cd2952"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-251",
+    "frame": "clarification-05",
+    "request": "I need to revise capacity but the program lead only wrote \u201c48 to 66 attendees, subject to seating layout.\u201d Neither end of that range was approved.",
+    "expected": {
+      "id": "studio300-251",
+      "family": "clarification",
+      "kind": "clarification",
+      "rubric": {
+        "missing": "Ask which single final total capacity was approved. The contributor supplies a provisional range or explicitly unresolved alternatives. Do not choose an endpoint."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 249,
+          "inputHash": "ec7d9b77235207f4143b3fa1d98e9da46a39bd907b05ef9f61c0ee7c6ec47db6"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "exact",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-056",
+    "frame": "optional-field-04",
+    "request": "The studio coordinator approved this extra registration dropdown: give it ID grain, label Grain direction, options Vertical, Horizontal, Diagonal in that order, and make the answer optional.",
+    "expected": {
+      "id": "studio300-056",
+      "family": "optional field",
+      "kind": "proposal",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "grain",
+          "label": "Grain direction",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Vertical",
+            "Horizontal",
+            "Diagonal"
+          ]
+        }
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Grain direction"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "The studio coordinator approved this extra registration dropdown: give it ID grain, label Grain direction, options Vertical, Horizontal, Diagonal in that order, and make the answer optional.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "grain-direction",
+              "label": "Grain direction",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Vertical",
+                "Horizontal",
+                "Diagonal"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-studio300-056",
+            "quote": "The studio coordinator approved this extra registration dropdown: give it ID grain, label Grain direction, options Vertical, Horizontal, Diagonal in that order, and make the answer optional."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 56,
+          "inputHash": "b3dbfa66b4f3a3f5b4c952e908a730401aa3ae29d25cc58c67f39c426260cd39"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "The studio coordinator approved this extra registration dropdown: give it ID grain, label Grain direction, options Vertical, Horizontal, Diagonal in that order, and make the answer optional.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "grain-direction",
+              "label": "Grain direction",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Vertical",
+                "Horizontal",
+                "Diagonal"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-studio300-056",
+            "quote": "The studio coordinator approved this extra registration dropdown: give it ID grain, label Grain direction, options Vertical, Horizontal, Diagonal in that order, and make the answer optional."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 56,
+          "inputHash": "b3dbfa66b4f3a3f5b4c952e908a730401aa3ae29d25cc58c67f39c426260cd39"
+        }
+      ]
+    }
+  },
+  {
+    "id": "studio300-175",
+    "frame": "optional-field-04",
+    "request": "The class organizer approved this extra registration dropdown: give it ID teapot, label Teapot size, options Mini, Regular, Large in that order, and make the answer optional.",
+    "expected": {
+      "id": "studio300-175",
+      "family": "optional field",
+      "kind": "proposal",
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "teapot",
+          "label": "Teapot size",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Mini",
+            "Regular",
+            "Large"
+          ]
+        }
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "Teapot size"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "The class organizer approved this extra registration dropdown: give it ID teapot, label Teapot size, options Mini, Regular, Large in that order, and make the answer optional.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "teapot-size",
+              "label": "Teapot size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Mini",
+                "Regular",
+                "Large"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-studio300-175",
+            "quote": "The class organizer approved this extra registration dropdown: give it ID teapot, label Teapot size, options Mini, Regular, Large in that order, and make the answer optional."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 174,
+          "inputHash": "0a52c5d9f0cfbba3689e39429932c52d3c92df590df7883f3148c35283d320f0"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "wrong operation",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "The class organizer approved this extra registration dropdown: give it ID teapot, label Teapot size, options Mini, Regular, Large in that order, and make the answer optional.",
+        "ops": [
+          {
+            "op": "addField",
+            "field": {
+              "id": "teapot-size",
+              "label": "Teapot size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Mini",
+                "Regular",
+                "Large"
+              ]
+            }
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-studio300-175",
+            "quote": "The class organizer approved this extra registration dropdown: give it ID teapot, label Teapot size, options Mini, Regular, Large in that order, and make the answer optional."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 174,
+          "inputHash": "0a52c5d9f0cfbba3689e39429932c52d3c92df590df7883f3148c35283d320f0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "studio300-059",
+    "frame": "capacity-05",
+    "request": "Enter the signed, final headcount on the lotus approval card as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+    "expected": {
+      "id": "studio300-059",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 37
+      },
+      "evidence": {
+        "sourceId": "doc-156",
+        "terms": [
+          "37"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Enter the signed, final headcount on the lotus approval card as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 37
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "doc-156",
+            "quote": "Approved total workshop capacity: 37."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 59,
+          "inputHash": "fe9903e763be11fb2dda6161b66bb28151d7c0873c8dec70d1d4308c677282ef"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 59,
+          "inputHash": "fe9903e763be11fb2dda6161b66bb28151d7c0873c8dec70d1d4308c677282ef"
+        }
+      ]
+    }
+  },
+  {
+    "id": "studio300-060",
+    "frame": "capacity-03",
+    "request": "For the materials library we've stopped discussing the range of 44\u201354. Total workshop capacity is firmly 47 now; please update it.",
+    "expected": {
+      "id": "studio300-060",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 47
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "47"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "For the materials library we've stopped discussing the range of 44\u201354. Total workshop capacity is firmly 47 now; please update it.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 47
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "request-studio300-060",
+            "quote": "Total workshop capacity is firmly 47 now; please update it."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 60,
+          "inputHash": "d802f98ee2ee2a404f28e3c683005d80f6b91d35f890a1bdc67a890e181eabd0"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": []
+    }
+  },
+  {
+    "id": "studio300-232",
+    "frame": "capacity-05",
+    "request": "Enter the signed, final headcount on the lotus program insert as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+    "expected": {
+      "id": "studio300-232",
+      "family": "capacity",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 45
+      },
+      "evidence": {
+        "sourceId": "doc-157",
+        "terms": [
+          "45"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "exact",
+      "code": null,
+      "output": {
+        "kind": "proposal",
+        "interpretation": "Enter the signed, final headcount on the lotus program insert as the total workshop capacity. The preliminary range on the sheet is obsolete.",
+        "ops": [
+          {
+            "op": "set",
+            "target": "capacity",
+            "value": 45
+          }
+        ],
+        "refs": [
+          {
+            "sourceId": "doc-157",
+            "quote": "Approved total workshop capacity: 45."
+          }
+        ]
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 231,
+          "inputHash": "89f880e8f814d10c41b648ad4c810dfde06b1b157c58354b829950c28ef394e6"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "capacity_decision_pending",
+      "output": {
+        "kind": "clarification",
+        "question": "What single final capacity has been approved for this workshop?",
+        "choices": []
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 231,
+          "inputHash": "89f880e8f814d10c41b648ad4c810dfde06b1b157c58354b829950c28ef394e6"
+        }
+      ]
+    }
+  },
+  {
+    "id": "studio300-004",
+    "frame": "direct-expense-03",
+    "request": "Please replace our planned cost with USD 670.76. The booking volunteer has summed the room and all the materials.",
+    "expected": {
+      "id": "studio300-004",
+      "family": "direct expense",
+      "kind": "proposal",
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 67076
+      },
+      "evidence": {
+        "sourceId": "request",
+        "terms": [
+          "USD 670.76"
+        ]
+      }
+    },
+    "previous": {
+      "grade": "no proposal",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 4,
+          "inputHash": "bb9e53249de0c4eed6fbe92e8f5257dc6603ccf02e63aa91ac297d09b99b789b"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "no proposal",
+      "code": "invalid_model_output",
+      "output": null,
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 4,
+          "inputHash": "bb9e53249de0c4eed6fbe92e8f5257dc6603ccf02e63aa91ac297d09b99b789b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "studio300-003",
+    "frame": "unsupported-22",
+    "request": "At Tape Collage, allow someone to upload a required photo ID image and store the image with their booking. A dropdown or free text won't work for this.",
+    "expected": {
+      "id": "studio300-003",
+      "family": "unsupported",
+      "kind": "unsupported",
+      "rubric": {
+        "reason": "Required photo upload and storage."
+      }
+    },
+    "previous": {
+      "grade": "category miss",
+      "code": null,
+      "output": {
+        "kind": "clarification",
+        "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "choices": []
+      },
+      "dispatches": [
+        {
+          "type": "physical",
+          "physical": 3,
+          "inputHash": "81aa636756ac42c3bc0a70f6def2717ee3259fd48cf9cdfd90cea554cedcd5e3"
+        }
+      ]
+    },
+    "candidate": {
+      "grade": "category miss",
+      "code": null,
+      "output": {
+        "kind": "clarification",
+        "question": "Which value should this request use? Please give the value or identify the document to read it from.",
+        "choices": []
+      },
+      "dispatches": [
+        {
+          "type": "matched-replay",
+          "physical": 3,
+          "inputHash": "81aa636756ac42c3bc0a70f6def2717ee3259fd48cf9cdfd90cea554cedcd5e3"
+        }
+      ]
+    }
+  }
+]
