@@ -35,10 +35,16 @@ assert(
 );
 const comparison = comparisons[cohort];
 const study = join(repo, "eval/source-intent-" + cohort);
+const paragraphs = process.argv.includes("--source-paragraphs");
+if (paragraphs) assert.equal(cohort, "300");
 const output = resolve(
   option(
     "--output",
-    join(repo, "eval/structured-recovery-" + cohort, "results.json"),
+    join(
+      repo,
+      "eval/structured-recovery-" + cohort,
+      paragraphs ? "after-paragraphs.json" : "results.json",
+    ),
   ),
 );
 const hash = (x) => createHash("sha256").update(x).digest("hex");
@@ -60,8 +66,29 @@ assert.equal(run.stopped, null);
 assert.equal(independent.completedObservations, comparison.slots);
 assert.equal(independent.freshGatePassed, score.freshEligible);
 assert.equal(lock.revisions.candidate, comparison.revision);
-const commit = lock.sourceCommits.candidate;
-assert.equal(commit, comparison.commit);
+assert.equal(lock.sourceCommits.candidate, comparison.commit);
+const commit = paragraphs
+  ? "d4597b784446bcb15604d47d2c34375e3261775a"
+  : comparison.commit;
+if (paragraphs) {
+  const changed = execFileSync(
+    "git",
+    [
+      "-C",
+      repo,
+      "diff",
+      "--name-only",
+      comparison.commit,
+      commit,
+      "--",
+      "server",
+      "worker",
+      "packages",
+    ],
+    { encoding: "utf8" },
+  ).trim();
+  assert.equal(changed, "server/commands.ts");
+}
 assert.equal(lock.manifestSha256, hashes["manifest.json"]);
 const inputs = read("inputs.json"),
   expectations = new Map(read("expected.json").map((row) => [row.id, row]));

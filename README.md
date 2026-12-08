@@ -12,6 +12,8 @@ IntentForge lets contributors propose changes to a working registration app. The
 
 Of 180 valid workshop requests, released interpreter 18.1 produced 11 exact, cited edits, research 23.1 produced 12 exact, cited edits, 23.2 produced 12 exact, cited edits. The new version produced 5 wrong drafts in 300 cases, including 5 drafts on the 120 requests that needed clarification or exceeded the workshop’s scope. Revision 23.2 missed the predeclared release conditions. The public workshop continues to use interpreter 18.1. [Casewise comparison](eval/source-intent-300/RESULTS.md) · [Offline reproduction](eval/source-intent-300/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-2.pdf)
 
+The structured editor saved the exact pending change and its source for all 168 valid misses when supplied with the contributor’s selection. An earlier run failed on 87 pasted notes because the source endpoint rejected line breaks. Both runs are available. [Structured review before and after the fix](eval/structured-recovery-300/README.md) · [Five incorrect automatic drafts](eval/source-intent-300/supplemental/README.md)
+
 ## Final workshop-language comparison
 
 On 144 supported edits in 240 new synthetic requests, interpreter 18.1 produced 5 exact, cited drafts, revision 23 produced 5, and revision 23.1 produced 5. Across 96 protected inputs, 23.1 proposed 2 edits. Its total number of incorrect proposals across all 240 inputs was 3. Revision 23.1 missed a release condition. The public workshop continues to use interpreter 18.1. [Casewise results](eval/source-intent-240/RESULTS.md) · [Offline reproduction](eval/source-intent-240/REPRODUCTION.md) · [Printable evaluation](docs/evidence/IntentForge-Workshop-Interpretation-23-1.pdf)
