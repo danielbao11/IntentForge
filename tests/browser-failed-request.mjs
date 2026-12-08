@@ -62,6 +62,8 @@ export async function recoverFailedRequest(page, base) {
     await page.getByLabel("Attendee name").waitFor();
     const button = (name) => page.getByRole("button", { name, exact: true });
     const modal = page.getByRole("dialog");
+    if (!(await button("Propose change").isVisible()))
+      await button("Requests").click();
     await button("Propose change").click();
     await button("Interpret request").click();
     await modal

@@ -856,6 +856,7 @@ export function Thread({
               : "Propose a revision"}
           </button>
           {((p.mode === "live" &&
+            relevantPrice &&
             ["clarification", "unsupported", "error", "stale"].includes(
               p.status,
             )) ||
