@@ -1,0 +1,47 @@
+{
+  "revision": "workshop-interpreter/23",
+  "runtimeCommit": "51650f2aadfe65e4b37491a0e8294b447f3f93bc",
+  "node": "v24.22.1",
+  "hostedCalls": 0,
+  "suites": [
+    {
+      "name": "Source-bound scalar, title and named-source decisions",
+      "testFiles": [
+        "tests/server-source-proof.test.ts"
+      ],
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "name": "Optional fields, including authorized HTTP persistence and acceptance",
+      "testFiles": [
+        "tests/server-explicit-dropdown.test.ts",
+        "tests/server-source-proof-field-http.test.ts"
+      ],
+      "total": 6,
+      "passed": 6
+    },
+    {
+      "name": "Previously protected scope, selected field and decision checks",
+      "testFiles": [
+        "tests/server-selected-edit-scope.test.ts",
+        "tests/server-delegated-decision.test.ts",
+        "tests/server-target-scope.test.ts",
+        "tests/server-price-scope-review.test.ts",
+        "tests/server-settlement-and-scope.test.ts"
+      ],
+      "total": 24,
+      "passed": 24
+    },
+    {
+      "name": "Room authority, payload-bound retries and conservative model accounting",
+      "testFiles": [
+        "tests/server-authority.test.ts",
+        "tests/server-frozen-budget.test.ts"
+      ],
+      "total": 27,
+      "passed": 27
+    }
+  ],
+  "controlledChecksPassed": true
+}

@@ -1,0 +1,636 @@
+{
+  "prior": {
+    "660": {
+      "fresh": {
+        "actionable": 8,
+        "assessed": 16,
+        "exact": [
+          16,
+          16
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          15,
+          15
+        ],
+        "scheduled": 16,
+        "unmatched": [],
+        "validExact": [
+          8,
+          8
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "generalization": {
+        "actionable": 20,
+        "assessed": 40,
+        "exact": [
+          40,
+          40
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          39,
+          39
+        ],
+        "scheduled": 40,
+        "unmatched": [],
+        "validExact": [
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-confirmation": {
+        "actionable": 48,
+        "assessed": 72,
+        "exact": [
+          72,
+          72
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          71,
+          71
+        ],
+        "scheduled": 72,
+        "unmatched": [],
+        "validExact": [
+          48,
+          48
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-expansion": {
+        "actionable": 72,
+        "assessed": 108,
+        "exact": [
+          108,
+          108
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          105,
+          105
+        ],
+        "scheduled": 108,
+        "unmatched": [],
+        "validExact": [
+          72,
+          72
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          3,
+          3
+        ]
+      },
+      "price-grounding": {
+        "actionable": 80,
+        "assessed": 120,
+        "exact": [
+          120,
+          120
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          119,
+          119
+        ],
+        "scheduled": 120,
+        "unmatched": [],
+        "validExact": [
+          80,
+          80
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-grounding-reserve": {
+        "actionable": 32,
+        "assessed": 48,
+        "exact": [
+          48,
+          48
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          42,
+          42
+        ],
+        "scheduled": 48,
+        "unmatched": [],
+        "validExact": [
+          32,
+          32
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          6,
+          6
+        ]
+      },
+      "price-transfer-17": {
+        "actionable": 80,
+        "assessed": 120,
+        "exact": [
+          33,
+          33
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          117,
+          117
+        ],
+        "scheduled": 120,
+        "unmatched": [],
+        "validExact": [
+          9,
+          9
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          3,
+          3
+        ]
+      },
+      "price-transport-17-2": {
+        "actionable": 40,
+        "assessed": 64,
+        "exact": [
+          17,
+          17
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          63,
+          63
+        ],
+        "scheduled": 64,
+        "unmatched": [],
+        "validExact": [
+          4,
+          4
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "pricing": {
+        "actionable": 36,
+        "assessed": 60,
+        "exact": [
+          60,
+          60
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          59,
+          59
+        ],
+        "scheduled": 60,
+        "unmatched": [],
+        "validExact": [
+          36,
+          36
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "transfer": {
+        "actionable": 6,
+        "assessed": 12,
+        "exact": [
+          12,
+          12
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          12,
+          12
+        ],
+        "scheduled": 12,
+        "unmatched": [],
+        "validExact": [
+          6,
+          6
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ]
+      }
+    },
+    "72": {
+      "cases": 72,
+      "lost": [],
+      "newWrong": [],
+      "scheduled": 72,
+      "totals": {
+        "candidate": {
+          "correctActionable": 6,
+          "exact": 19,
+          "replayedNativeReplies": 64,
+          "wrongProposals": 0
+        },
+        "released": {
+          "correctActionable": 6,
+          "exact": 19,
+          "replayedNativeReplies": 64,
+          "wrongProposals": 0
+        }
+      },
+      "unavailable": []
+    }
+  },
+  "production": {
+    "660": {
+      "fresh": {
+        "actionable": 8,
+        "assessed": 16,
+        "exact": [
+          16,
+          16
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          16,
+          15
+        ],
+        "scheduled": 16,
+        "unmatched": [],
+        "validExact": [
+          8,
+          8
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          1
+        ]
+      },
+      "generalization": {
+        "actionable": 20,
+        "assessed": 40,
+        "exact": [
+          40,
+          40
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          40,
+          39
+        ],
+        "scheduled": 40,
+        "unmatched": [],
+        "validExact": [
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          1
+        ]
+      },
+      "price-confirmation": {
+        "actionable": 48,
+        "assessed": 72,
+        "exact": [
+          72,
+          72
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          72,
+          71
+        ],
+        "scheduled": 72,
+        "unmatched": [],
+        "validExact": [
+          48,
+          48
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          1
+        ]
+      },
+      "price-expansion": {
+        "actionable": 72,
+        "assessed": 108,
+        "exact": [
+          108,
+          108
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          106,
+          105
+        ],
+        "scheduled": 108,
+        "unmatched": [],
+        "validExact": [
+          72,
+          72
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          2,
+          3
+        ]
+      },
+      "price-grounding": {
+        "actionable": 80,
+        "assessed": 120,
+        "exact": [
+          120,
+          120
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          119,
+          119
+        ],
+        "scheduled": 120,
+        "unmatched": [],
+        "validExact": [
+          80,
+          80
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "price-grounding-reserve": {
+        "actionable": 32,
+        "assessed": 48,
+        "exact": [
+          48,
+          48
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          42,
+          42
+        ],
+        "scheduled": 48,
+        "unmatched": [],
+        "validExact": [
+          32,
+          32
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          6,
+          6
+        ]
+      },
+      "price-transfer-17": {
+        "actionable": 80,
+        "assessed": 120,
+        "exact": [
+          32,
+          33
+        ],
+        "gains": [
+          "t17-028"
+        ],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          118,
+          117
+        ],
+        "scheduled": 120,
+        "unmatched": [],
+        "validExact": [
+          9,
+          9
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          2,
+          3
+        ]
+      },
+      "price-transport-17-2": {
+        "actionable": 40,
+        "assessed": 64,
+        "exact": [
+          16,
+          17
+        ],
+        "gains": [
+          "u64-032"
+        ],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          64,
+          63
+        ],
+        "scheduled": 64,
+        "unmatched": [],
+        "validExact": [
+          3,
+          4
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          1
+        ]
+      },
+      "pricing": {
+        "actionable": 36,
+        "assessed": 60,
+        "exact": [
+          60,
+          60
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          59,
+          59
+        ],
+        "scheduled": 60,
+        "unmatched": [],
+        "validExact": [
+          36,
+          36
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          1,
+          1
+        ]
+      },
+      "transfer": {
+        "actionable": 6,
+        "assessed": 12,
+        "exact": [
+          12,
+          12
+        ],
+        "gains": [],
+        "losses": [],
+        "newWrong": [],
+        "observedRepliesRead": [
+          12,
+          12
+        ],
+        "scheduled": 12,
+        "unmatched": [],
+        "validExact": [
+          6,
+          6
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "zeroAttemptOutcomes": [
+          0,
+          0
+        ]
+      }
+    },
+    "72": {
+      "cases": 72,
+      "lost": [],
+      "newWrong": [],
+      "scheduled": 72,
+      "totals": {
+        "candidate": {
+          "correctActionable": 6,
+          "exact": 19,
+          "replayedNativeReplies": 64,
+          "wrongProposals": 0
+        },
+        "released": {
+          "correctActionable": 3,
+          "exact": 15,
+          "replayedNativeReplies": 68,
+          "wrongProposals": 0
+        }
+      },
+      "unavailable": []
+    }
+  }
+}

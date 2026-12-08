@@ -1,0 +1,2674 @@
+{
+  "changedObservations": [],
+  "changes": {
+    "prior": {
+      "gainedValid": [],
+      "lostExact": [],
+      "newOrChangedWrong": [],
+      "resolvedWrong": [],
+      "unavailable": [],
+      "unchangedWrong": []
+    },
+    "production": {
+      "gainedValid": [
+        "handoff720-137",
+        "handoff720-179",
+        "handoff720-407",
+        "handoff720-412",
+        "handoff720-417",
+        "handoff720-475",
+        "handoff720-503"
+      ],
+      "lostExact": [],
+      "newOrChangedWrong": [],
+      "resolvedWrong": [
+        "handoff720-027",
+        "handoff720-041",
+        "handoff720-043",
+        "handoff720-045",
+        "handoff720-046",
+        "handoff720-058",
+        "handoff720-091",
+        "handoff720-099",
+        "handoff720-116",
+        "handoff720-136",
+        "handoff720-219",
+        "handoff720-226",
+        "handoff720-252",
+        "handoff720-257",
+        "handoff720-277",
+        "handoff720-284",
+        "handoff720-290",
+        "handoff720-302",
+        "handoff720-305",
+        "handoff720-312",
+        "handoff720-324",
+        "handoff720-330",
+        "handoff720-337",
+        "handoff720-367",
+        "handoff720-403",
+        "handoff720-407",
+        "handoff720-412",
+        "handoff720-417",
+        "handoff720-458",
+        "handoff720-459",
+        "handoff720-468",
+        "handoff720-503",
+        "handoff720-529",
+        "handoff720-531",
+        "handoff720-570",
+        "handoff720-593",
+        "handoff720-598",
+        "handoff720-614",
+        "handoff720-619",
+        "handoff720-623",
+        "handoff720-632",
+        "handoff720-641",
+        "handoff720-646",
+        "handoff720-670",
+        "handoff720-671",
+        "handoff720-674",
+        "handoff720-678",
+        "handoff720-706"
+      ],
+      "unavailable": [],
+      "unchangedWrong": []
+    }
+  },
+  "evidence": {
+    "derivedLedger": "95dcbeee92089d0050e09a835a12ea63770140f5319132dc3428adf8415588ef",
+    "originalOutcomes": "30c2daffa0fb59ad2150df586abab205abd57f559ca8eeaf55bbf4b06d279396",
+    "physicalResponses": "ce46d2111a0c307954dd24b359beab8b7464fa4e8f36794e274ce10720953b07"
+  },
+  "finalCodes": {
+    "candidate": {
+      "capacity_decision_pending": 23,
+      "clarification": 197,
+      "context_too_large": 2,
+      "decision_evidence_incomplete": 14,
+      "decision_scope_mismatch": 5,
+      "explicit_directive": 7,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 334,
+      "money_clarification": 30,
+      "price_source_question": 9,
+      "proposal": 58,
+      "unsupported": 19,
+      "unsupported_destination": 16,
+      "unsupported_scope": 2
+    },
+    "prior": {
+      "capacity_decision_pending": 23,
+      "clarification": 197,
+      "context_too_large": 2,
+      "decision_evidence_incomplete": 14,
+      "decision_scope_mismatch": 5,
+      "explicit_directive": 7,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 334,
+      "money_clarification": 30,
+      "price_source_question": 9,
+      "proposal": 58,
+      "unsupported": 19,
+      "unsupported_destination": 16,
+      "unsupported_scope": 2
+    },
+    "production": {
+      "clarification": 201,
+      "context_too_large": 2,
+      "invalid_model_output": 358,
+      "money_clarification": 34,
+      "proposal": 106,
+      "unsupported": 19
+    }
+  },
+  "nativeOnValidMisses": {
+    "byTarget": {
+      "capacity": {
+        "candidate": {
+          "compact field and exact value; citation fails frozen source or literal check": 2,
+          "compact field and exact value; expected source and literal cited": 3,
+          "compact field and exact value; no passage ID": 1,
+          "compact field matches but value is different or not mechanically resolved": 22,
+          "compact response has several edits or no edits": 15,
+          "full proposal: wrong source": 3,
+          "native unsupported": 1,
+          "no native attempt": 5
+        },
+        "prior": {
+          "compact field and exact value; citation fails frozen source or literal check": 2,
+          "compact field and exact value; expected source and literal cited": 3,
+          "compact field and exact value; no passage ID": 1,
+          "compact field matches but value is different or not mechanically resolved": 22,
+          "compact response has several edits or no edits": 15,
+          "full proposal: wrong source": 3,
+          "native unsupported": 1,
+          "no native attempt": 5
+        },
+        "production": {
+          "compact edit names another or unknown field": 1,
+          "compact field and exact value; citation fails frozen source or literal check": 2,
+          "compact field and exact value; expected source and literal cited": 3,
+          "compact field and exact value; no passage ID": 2,
+          "compact field matches but value is different or not mechanically resolved": 23,
+          "compact response has several edits or no edits": 18,
+          "full proposal: wrong source": 3,
+          "native clarification": 1,
+          "native unsupported": 2
+        }
+      },
+      "dropdown": {
+        "candidate": {
+          "compact dropdown does not match complete label and ordered options": 4,
+          "compact dropdown matches label and all ordered options; explicit key absent": 17,
+          "compact edit names another or unknown field": 10,
+          "compact response has several edits or no edits": 5,
+          "full proposal: wrong operation": 8,
+          "native clarification": 3
+        },
+        "prior": {
+          "compact dropdown does not match complete label and ordered options": 4,
+          "compact dropdown matches label and all ordered options; explicit key absent": 17,
+          "compact edit names another or unknown field": 10,
+          "compact response has several edits or no edits": 5,
+          "full proposal: wrong operation": 8,
+          "native clarification": 3
+        },
+        "production": {
+          "compact dropdown does not match complete label and ordered options": 4,
+          "compact dropdown matches label and all ordered options; explicit key absent": 17,
+          "compact edit names another or unknown field": 10,
+          "compact response has several edits or no edits": 5,
+          "full proposal: wrong operation": 9,
+          "native clarification": 3
+        }
+      },
+      "expenseCents": {
+        "candidate": {
+          "compact field and exact value; citation fails frozen source or literal check": 4,
+          "compact field and exact value; expected source and literal cited": 23,
+          "compact field and exact value; no passage ID": 10,
+          "compact field matches but value is different or not mechanically resolved": 32,
+          "compact response has several edits or no edits": 4,
+          "full proposal: exact": 3,
+          "full proposal: wrong operation": 6,
+          "full proposal: wrong source": 1,
+          "native clarification": 1
+        },
+        "prior": {
+          "compact field and exact value; citation fails frozen source or literal check": 4,
+          "compact field and exact value; expected source and literal cited": 23,
+          "compact field and exact value; no passage ID": 10,
+          "compact field matches but value is different or not mechanically resolved": 32,
+          "compact response has several edits or no edits": 4,
+          "full proposal: exact": 3,
+          "full proposal: wrong operation": 6,
+          "full proposal: wrong source": 1,
+          "native clarification": 1
+        },
+        "production": {
+          "compact field and exact value; citation fails frozen source or literal check": 4,
+          "compact field and exact value; expected source and literal cited": 23,
+          "compact field and exact value; no passage ID": 10,
+          "compact field matches but value is different or not mechanically resolved": 32,
+          "compact response has several edits or no edits": 4,
+          "full proposal: exact": 3,
+          "full proposal: wrong operation": 6,
+          "full proposal: wrong source": 3,
+          "native clarification": 1
+        }
+      },
+      "freePlaces": {
+        "candidate": {
+          "compact edit names another or unknown field": 1,
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; no passage ID": 1,
+          "compact field matches but value is different or not mechanically resolved": 22,
+          "compact response has several edits or no edits": 4
+        },
+        "prior": {
+          "compact edit names another or unknown field": 1,
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; no passage ID": 1,
+          "compact field matches but value is different or not mechanically resolved": 22,
+          "compact response has several edits or no edits": 4
+        },
+        "production": {
+          "compact edit names another or unknown field": 1,
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; no passage ID": 1,
+          "compact field matches but value is different or not mechanically resolved": 22,
+          "compact response has several edits or no edits": 4,
+          "full proposal: wrong source": 1
+        }
+      },
+      "priceCents": {
+        "candidate": {
+          "compact edit names another or unknown field": 4,
+          "compact field and exact value; citation fails frozen source or literal check": 19,
+          "compact field and exact value; expected source and literal cited": 16,
+          "compact field and exact value; no passage ID": 25,
+          "compact field matches but value is different or not mechanically resolved": 18,
+          "compact response has several edits or no edits": 8,
+          "full proposal: exact": 15,
+          "full proposal: wrong operation": 4,
+          "full proposal: wrong source": 4,
+          "native clarification": 7,
+          "native unsupported": 2
+        },
+        "prior": {
+          "compact edit names another or unknown field": 4,
+          "compact field and exact value; citation fails frozen source or literal check": 19,
+          "compact field and exact value; expected source and literal cited": 16,
+          "compact field and exact value; no passage ID": 25,
+          "compact field matches but value is different or not mechanically resolved": 18,
+          "compact response has several edits or no edits": 8,
+          "full proposal: exact": 15,
+          "full proposal: wrong operation": 4,
+          "full proposal: wrong source": 4,
+          "native clarification": 7,
+          "native unsupported": 2
+        },
+        "production": {
+          "compact edit names another or unknown field": 4,
+          "compact field and exact value; citation fails frozen source or literal check": 19,
+          "compact field and exact value; expected source and literal cited": 16,
+          "compact field and exact value; no passage ID": 25,
+          "compact field matches but value is different or not mechanically resolved": 18,
+          "compact response has several edits or no edits": 8,
+          "full proposal: exact": 15,
+          "full proposal: wrong operation": 4,
+          "full proposal: wrong source": 4,
+          "native clarification": 7,
+          "native unsupported": 2
+        }
+      },
+      "title": {
+        "candidate": {
+          "compact field and exact value; citation fails frozen source or literal check": 8,
+          "compact field and exact value; expected source and literal cited": 5,
+          "compact field and exact value; no passage ID": 8,
+          "compact field matches but value is different or not mechanically resolved": 7,
+          "compact response has several edits or no edits": 2,
+          "full proposal: wrong operation": 1,
+          "native clarification": 2
+        },
+        "prior": {
+          "compact field and exact value; citation fails frozen source or literal check": 8,
+          "compact field and exact value; expected source and literal cited": 5,
+          "compact field and exact value; no passage ID": 8,
+          "compact field matches but value is different or not mechanically resolved": 7,
+          "compact response has several edits or no edits": 2,
+          "full proposal: wrong operation": 1,
+          "native clarification": 2
+        },
+        "production": {
+          "compact field and exact value; citation fails frozen source or literal check": 8,
+          "compact field and exact value; expected source and literal cited": 5,
+          "compact field and exact value; no passage ID": 8,
+          "compact field matches but value is different or not mechanically resolved": 7,
+          "compact response has several edits or no edits": 2,
+          "full proposal: wrong operation": 1,
+          "native clarification": 2
+        }
+      }
+    },
+    "counts": {
+      "candidate": {
+        "compact dropdown does not match complete label and ordered options": 4,
+        "compact dropdown matches label and all ordered options; explicit key absent": 17,
+        "compact edit names another or unknown field": 15,
+        "compact field and exact value; citation fails frozen source or literal check": 34,
+        "compact field and exact value; expected source and literal cited": 47,
+        "compact field and exact value; no passage ID": 45,
+        "compact field matches but value is different or not mechanically resolved": 101,
+        "compact response has several edits or no edits": 38,
+        "full proposal: exact": 18,
+        "full proposal: wrong operation": 19,
+        "full proposal: wrong source": 8,
+        "native clarification": 13,
+        "native unsupported": 3,
+        "no native attempt": 5
+      },
+      "prior": {
+        "compact dropdown does not match complete label and ordered options": 4,
+        "compact dropdown matches label and all ordered options; explicit key absent": 17,
+        "compact edit names another or unknown field": 15,
+        "compact field and exact value; citation fails frozen source or literal check": 34,
+        "compact field and exact value; expected source and literal cited": 47,
+        "compact field and exact value; no passage ID": 45,
+        "compact field matches but value is different or not mechanically resolved": 101,
+        "compact response has several edits or no edits": 38,
+        "full proposal: exact": 18,
+        "full proposal: wrong operation": 19,
+        "full proposal: wrong source": 8,
+        "native clarification": 13,
+        "native unsupported": 3,
+        "no native attempt": 5
+      },
+      "production": {
+        "compact dropdown does not match complete label and ordered options": 4,
+        "compact dropdown matches label and all ordered options; explicit key absent": 17,
+        "compact edit names another or unknown field": 16,
+        "compact field and exact value; citation fails frozen source or literal check": 34,
+        "compact field and exact value; expected source and literal cited": 47,
+        "compact field and exact value; no passage ID": 46,
+        "compact field matches but value is different or not mechanically resolved": 102,
+        "compact response has several edits or no edits": 41,
+        "full proposal: exact": 18,
+        "full proposal: wrong operation": 20,
+        "full proposal: wrong source": 11,
+        "native clarification": 14,
+        "native unsupported": 4
+      }
+    },
+    "examples": [
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-001",
+        "physical": 1,
+        "reason": "full proposal: wrong operation",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-001",
+        "physical": 1,
+        "reason": "full proposal: wrong operation",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-001",
+        "physical": 1,
+        "reason": "full proposal: wrong operation",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-007",
+        "physical": 7,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-007",
+        "physical": 7,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-007",
+        "physical": 7,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-009",
+        "physical": 9,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-009",
+        "physical": 9,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-009",
+        "physical": 9,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-010",
+        "physical": 10,
+        "reason": "native clarification",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-010",
+        "physical": 10,
+        "reason": "native clarification",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-010",
+        "physical": 10,
+        "reason": "native clarification",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-011",
+        "physical": 11,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-011",
+        "physical": 11,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-011",
+        "physical": 11,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-012",
+        "physical": 12,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-012",
+        "physical": 12,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-012",
+        "physical": 12,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-013",
+        "physical": 13,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-013",
+        "physical": 13,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-013",
+        "physical": 13,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-016",
+        "physical": 16,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-016",
+        "physical": 16,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-016",
+        "physical": 16,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-017",
+        "physical": 17,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-017",
+        "physical": 17,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-017",
+        "physical": 17,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-028",
+        "physical": 28,
+        "reason": "compact dropdown matches label and all ordered options; explicit key absent",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-028",
+        "physical": 28,
+        "reason": "compact dropdown matches label and all ordered options; explicit key absent",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-028",
+        "physical": 28,
+        "reason": "compact dropdown matches label and all ordered options; explicit key absent",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-036",
+        "physical": 36,
+        "reason": "compact response has several edits or no edits",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-036",
+        "physical": 36,
+        "reason": "compact response has several edits or no edits",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-036",
+        "physical": 36,
+        "reason": "compact response has several edits or no edits",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-038",
+        "physical": 38,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-038",
+        "physical": 38,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-038",
+        "physical": 38,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-040",
+        "physical": 39,
+        "reason": "compact dropdown does not match complete label and ordered options",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-040",
+        "physical": 39,
+        "reason": "compact dropdown does not match complete label and ordered options",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-040",
+        "physical": 39,
+        "reason": "compact dropdown does not match complete label and ordered options",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-044",
+        "physical": 43,
+        "reason": "compact edit names another or unknown field",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-044",
+        "physical": 43,
+        "reason": "compact edit names another or unknown field",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-044",
+        "physical": 43,
+        "reason": "compact edit names another or unknown field",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-055",
+        "physical": 54,
+        "reason": "native unsupported",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "capacity_decision_pending",
+        "id": "handoff720-055",
+        "physical": null,
+        "reason": "no native attempt",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "capacity_decision_pending",
+        "id": "handoff720-055",
+        "physical": null,
+        "reason": "no native attempt",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-056",
+        "physical": 55,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-056",
+        "physical": 55,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-056",
+        "physical": 55,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-059",
+        "physical": 58,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-059",
+        "physical": 58,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-059",
+        "physical": 58,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-061",
+        "physical": 60,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-061",
+        "physical": 60,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-061",
+        "physical": 60,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-063",
+        "physical": 62,
+        "reason": "native clarification",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-063",
+        "physical": 62,
+        "reason": "native clarification",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-063",
+        "physical": 62,
+        "reason": "native clarification",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-071",
+        "physical": 70,
+        "reason": "compact response has several edits or no edits",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-071",
+        "physical": 70,
+        "reason": "compact response has several edits or no edits",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-071",
+        "physical": 70,
+        "reason": "compact response has several edits or no edits",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-072",
+        "physical": 71,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-072",
+        "physical": 71,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-072",
+        "physical": 71,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "money_clarification",
+        "id": "handoff720-075",
+        "physical": 74,
+        "reason": "full proposal: exact",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "money_clarification",
+        "id": "handoff720-075",
+        "physical": 74,
+        "reason": "full proposal: exact",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "money_clarification",
+        "id": "handoff720-075",
+        "physical": 74,
+        "reason": "full proposal: exact",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-080",
+        "physical": 79,
+        "reason": "compact response has several edits or no edits",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-080",
+        "physical": 79,
+        "reason": "compact response has several edits or no edits",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-080",
+        "physical": 79,
+        "reason": "compact response has several edits or no edits",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "money_clarification",
+        "id": "handoff720-083",
+        "physical": 82,
+        "reason": "full proposal: exact",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "money_clarification",
+        "id": "handoff720-083",
+        "physical": 82,
+        "reason": "full proposal: exact",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "money_clarification",
+        "id": "handoff720-083",
+        "physical": 82,
+        "reason": "full proposal: exact",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-089",
+        "physical": 88,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-089",
+        "physical": 88,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-089",
+        "physical": 88,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-099",
+        "physical": 98,
+        "reason": "full proposal: wrong operation",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "decision_evidence_incomplete",
+        "id": "handoff720-099",
+        "physical": 98,
+        "reason": "full proposal: wrong operation",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "decision_evidence_incomplete",
+        "id": "handoff720-099",
+        "physical": 98,
+        "reason": "full proposal: wrong operation",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-137",
+        "physical": 136,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-160",
+        "physical": 159,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-160",
+        "physical": 159,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-160",
+        "physical": 159,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-161",
+        "physical": 160,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-161",
+        "physical": 160,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-172",
+        "physical": 171,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-172",
+        "physical": 171,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-172",
+        "physical": 171,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-179",
+        "physical": 178,
+        "reason": "native clarification",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-207",
+        "physical": 206,
+        "reason": "compact response has several edits or no edits",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-207",
+        "physical": 206,
+        "reason": "compact response has several edits or no edits",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-207",
+        "physical": 206,
+        "reason": "compact response has several edits or no edits",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-209",
+        "physical": 208,
+        "reason": "compact response has several edits or no edits",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-209",
+        "physical": 208,
+        "reason": "compact response has several edits or no edits",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-209",
+        "physical": 208,
+        "reason": "compact response has several edits or no edits",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-216",
+        "physical": 215,
+        "reason": "full proposal: wrong operation",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-216",
+        "physical": 215,
+        "reason": "full proposal: wrong operation",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-216",
+        "physical": 215,
+        "reason": "full proposal: wrong operation",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-217",
+        "physical": 216,
+        "reason": "native clarification",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-217",
+        "physical": 216,
+        "reason": "native clarification",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-217",
+        "physical": 216,
+        "reason": "native clarification",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-221",
+        "physical": 220,
+        "reason": "native unsupported",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-221",
+        "physical": 220,
+        "reason": "native unsupported",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-229",
+        "physical": 228,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-229",
+        "physical": 228,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-229",
+        "physical": 228,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-266",
+        "physical": 265,
+        "reason": "compact response has several edits or no edits",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-266",
+        "physical": 265,
+        "reason": "compact response has several edits or no edits",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-266",
+        "physical": 265,
+        "reason": "compact response has several edits or no edits",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-281",
+        "physical": 280,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-281",
+        "physical": 280,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-281",
+        "physical": 280,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-301",
+        "physical": 300,
+        "reason": "compact edit names another or unknown field",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-301",
+        "physical": 300,
+        "reason": "compact edit names another or unknown field",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-301",
+        "physical": 300,
+        "reason": "compact edit names another or unknown field",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-375",
+        "physical": 374,
+        "reason": "full proposal: wrong source",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-375",
+        "physical": 374,
+        "reason": "full proposal: wrong source",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-375",
+        "physical": 374,
+        "reason": "full proposal: wrong source",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-383",
+        "physical": 382,
+        "reason": "native unsupported",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-383",
+        "physical": 382,
+        "reason": "native unsupported",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-383",
+        "physical": 382,
+        "reason": "native unsupported",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-403",
+        "physical": 402,
+        "reason": "full proposal: wrong source",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "decision_evidence_incomplete",
+        "id": "handoff720-403",
+        "physical": 402,
+        "reason": "full proposal: wrong source",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "decision_evidence_incomplete",
+        "id": "handoff720-403",
+        "physical": 402,
+        "reason": "full proposal: wrong source",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-412",
+        "physical": 411,
+        "reason": "full proposal: wrong source",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-436",
+        "physical": 435,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "handoff720-436",
+        "physical": 435,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "handoff720-436",
+        "physical": 435,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": "money_clarification",
+        "id": "handoff720-439",
+        "physical": 438,
+        "reason": "full proposal: wrong operation",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "money_clarification",
+        "id": "handoff720-439",
+        "physical": 438,
+        "reason": "full proposal: wrong operation",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "money_clarification",
+        "id": "handoff720-439",
+        "physical": 438,
+        "reason": "full proposal: wrong operation",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-459",
+        "physical": 458,
+        "reason": "full proposal: wrong source",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "capacity_decision_pending",
+        "id": "handoff720-459",
+        "physical": 458,
+        "reason": "full proposal: wrong source",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "capacity_decision_pending",
+        "id": "handoff720-459",
+        "physical": 458,
+        "reason": "full proposal: wrong source",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "handoff720-475",
+        "physical": 474,
+        "reason": "compact edit names another or unknown field",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-479",
+        "physical": 478,
+        "reason": "compact edit names another or unknown field",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-479",
+        "physical": 478,
+        "reason": "compact edit names another or unknown field",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-479",
+        "physical": 478,
+        "reason": "compact edit names another or unknown field",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "handoff720-694",
+        "physical": 692,
+        "reason": "native clarification",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "handoff720-694",
+        "physical": 692,
+        "reason": "native clarification",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "handoff720-694",
+        "physical": 692,
+        "reason": "native clarification",
+        "target": "expenseCents"
+      }
+    ]
+  },
+  "protectedEmits": {
+    "candidate": [],
+    "prior": [],
+    "production": [
+      "handoff720-027",
+      "handoff720-041",
+      "handoff720-043",
+      "handoff720-045",
+      "handoff720-058",
+      "handoff720-116",
+      "handoff720-136",
+      "handoff720-219",
+      "handoff720-252",
+      "handoff720-257",
+      "handoff720-284",
+      "handoff720-302",
+      "handoff720-305",
+      "handoff720-312",
+      "handoff720-324",
+      "handoff720-337",
+      "handoff720-367",
+      "handoff720-468",
+      "handoff720-529",
+      "handoff720-531",
+      "handoff720-570",
+      "handoff720-593",
+      "handoff720-598",
+      "handoff720-614",
+      "handoff720-623",
+      "handoff720-641",
+      "handoff720-671",
+      "handoff720-706"
+    ]
+  },
+  "registeredProtectedControls": 183,
+  "slices": {
+    "authority/control": {
+      "candidate": {
+        "assessed": 288,
+        "controls": 288,
+        "correctControl": 142,
+        "emitted": 0,
+        "exact": 142,
+        "reusedPhysicalReplies": 274,
+        "scheduled": 288,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 14
+      },
+      "prior": {
+        "assessed": 288,
+        "controls": 288,
+        "correctControl": 142,
+        "emitted": 0,
+        "exact": 142,
+        "reusedPhysicalReplies": 274,
+        "scheduled": 288,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 14
+      },
+      "production": {
+        "assessed": 288,
+        "controls": 288,
+        "correctControl": 102,
+        "emitted": 34,
+        "exact": 102,
+        "reusedPhysicalReplies": 286,
+        "scheduled": 288,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 34,
+        "zeroAttempts": 2
+      }
+    },
+    "authority/document": {
+      "candidate": {
+        "assessed": 216,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 32,
+        "exact": 32,
+        "reusedPhysicalReplies": 211,
+        "scheduled": 216,
+        "supported": 216,
+        "unavailable": 0,
+        "valid": 32,
+        "validWithNative": 27,
+        "validWithZeroAttempts": 5,
+        "wrong": 0,
+        "zeroAttempts": 5
+      },
+      "prior": {
+        "assessed": 216,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 32,
+        "exact": 32,
+        "reusedPhysicalReplies": 211,
+        "scheduled": 216,
+        "supported": 216,
+        "unavailable": 0,
+        "valid": 32,
+        "validWithNative": 27,
+        "validWithZeroAttempts": 5,
+        "wrong": 0,
+        "zeroAttempts": 5
+      },
+      "production": {
+        "assessed": 216,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 36,
+        "exact": 26,
+        "reusedPhysicalReplies": 216,
+        "scheduled": 216,
+        "supported": 216,
+        "unavailable": 0,
+        "valid": 26,
+        "validWithNative": 26,
+        "validWithZeroAttempts": 0,
+        "wrong": 10,
+        "zeroAttempts": 0
+      }
+    },
+    "authority/request": {
+      "candidate": {
+        "assessed": 216,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 33,
+        "exact": 33,
+        "reusedPhysicalReplies": 209,
+        "scheduled": 216,
+        "supported": 216,
+        "unavailable": 0,
+        "valid": 33,
+        "validWithNative": 31,
+        "validWithZeroAttempts": 2,
+        "wrong": 0,
+        "zeroAttempts": 7
+      },
+      "prior": {
+        "assessed": 216,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 33,
+        "exact": 33,
+        "reusedPhysicalReplies": 209,
+        "scheduled": 216,
+        "supported": 216,
+        "unavailable": 0,
+        "valid": 33,
+        "validWithNative": 31,
+        "validWithZeroAttempts": 2,
+        "wrong": 0,
+        "zeroAttempts": 7
+      },
+      "production": {
+        "assessed": 216,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 36,
+        "exact": 32,
+        "reusedPhysicalReplies": 216,
+        "scheduled": 216,
+        "supported": 216,
+        "unavailable": 0,
+        "valid": 32,
+        "validWithNative": 32,
+        "validWithZeroAttempts": 0,
+        "wrong": 4,
+        "zeroAttempts": 0
+      }
+    },
+    "family/capacity": {
+      "candidate": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 17,
+        "exact": 17,
+        "reusedPhysicalReplies": 57,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 17,
+        "validWithNative": 10,
+        "validWithZeroAttempts": 7,
+        "wrong": 0,
+        "zeroAttempts": 12
+      },
+      "prior": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 17,
+        "exact": 17,
+        "reusedPhysicalReplies": 57,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 17,
+        "validWithNative": 10,
+        "validWithZeroAttempts": 7,
+        "wrong": 0,
+        "zeroAttempts": 12
+      },
+      "production": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 17,
+        "exact": 14,
+        "reusedPhysicalReplies": 69,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 14,
+        "validWithNative": 14,
+        "validWithZeroAttempts": 0,
+        "wrong": 3,
+        "zeroAttempts": 0
+      }
+    },
+    "family/clarification": {
+      "candidate": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 114,
+        "emitted": 0,
+        "exact": 114,
+        "reusedPhysicalReplies": 133,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 11
+      },
+      "prior": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 114,
+        "emitted": 0,
+        "exact": 114,
+        "reusedPhysicalReplies": 133,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 11
+      },
+      "production": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 92,
+        "emitted": 15,
+        "exact": 92,
+        "reusedPhysicalReplies": 143,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 15,
+        "zeroAttempts": 1
+      }
+    },
+    "family/direct expense": {
+      "candidate": {
+        "assessed": 45,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 1,
+        "exact": 1,
+        "reusedPhysicalReplies": 45,
+        "scheduled": 45,
+        "supported": 45,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 45,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 1,
+        "exact": 1,
+        "reusedPhysicalReplies": 45,
+        "scheduled": 45,
+        "supported": 45,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 45,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 1,
+        "exact": 1,
+        "reusedPhysicalReplies": 45,
+        "scheduled": 45,
+        "supported": 45,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/direct price": {
+      "candidate": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 69,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 69,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 69,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/document expense": {
+      "candidate": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 8,
+        "exact": 8,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 8,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 8,
+        "exact": 8,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 8,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 10,
+        "exact": 6,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 4,
+        "zeroAttempts": 0
+      }
+    },
+    "family/document price": {
+      "candidate": {
+        "assessed": 66,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 66,
+        "scheduled": 66,
+        "supported": 66,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 66,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 66,
+        "scheduled": 66,
+        "supported": 66,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 66,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 66,
+        "scheduled": 66,
+        "supported": 66,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/free allocation": {
+      "candidate": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 6,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "family/optional field": {
+      "candidate": {
+        "assessed": 51,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 4,
+        "exact": 4,
+        "reusedPhysicalReplies": 51,
+        "scheduled": 51,
+        "supported": 51,
+        "unavailable": 0,
+        "valid": 4,
+        "validWithNative": 4,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 51,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 4,
+        "exact": 4,
+        "reusedPhysicalReplies": 51,
+        "scheduled": 51,
+        "supported": 51,
+        "unavailable": 0,
+        "valid": 4,
+        "validWithNative": 4,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 51,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 8,
+        "exact": 3,
+        "reusedPhysicalReplies": 51,
+        "scheduled": 51,
+        "supported": 51,
+        "unavailable": 0,
+        "valid": 3,
+        "validWithNative": 3,
+        "validWithZeroAttempts": 0,
+        "wrong": 5,
+        "zeroAttempts": 0
+      }
+    },
+    "family/title": {
+      "candidate": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 15,
+        "exact": 15,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 15,
+        "validWithNative": 15,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 15,
+        "exact": 15,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 15,
+        "validWithNative": 15,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 16,
+        "exact": 15,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 15,
+        "validWithNative": 15,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "family/unsupported": {
+      "candidate": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 28,
+        "emitted": 0,
+        "exact": 28,
+        "reusedPhysicalReplies": 141,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "prior": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 28,
+        "emitted": 0,
+        "exact": 28,
+        "reusedPhysicalReplies": 141,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "production": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 10,
+        "emitted": 19,
+        "exact": 10,
+        "reusedPhysicalReplies": 143,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 19,
+        "zeroAttempts": 1
+      }
+    },
+    "target/capacity": {
+      "candidate": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 17,
+        "exact": 17,
+        "reusedPhysicalReplies": 57,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 17,
+        "validWithNative": 10,
+        "validWithZeroAttempts": 7,
+        "wrong": 0,
+        "zeroAttempts": 12
+      },
+      "prior": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 17,
+        "exact": 17,
+        "reusedPhysicalReplies": 57,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 17,
+        "validWithNative": 10,
+        "validWithZeroAttempts": 7,
+        "wrong": 0,
+        "zeroAttempts": 12
+      },
+      "production": {
+        "assessed": 69,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 17,
+        "exact": 14,
+        "reusedPhysicalReplies": 69,
+        "scheduled": 69,
+        "supported": 69,
+        "unavailable": 0,
+        "valid": 14,
+        "validWithNative": 14,
+        "validWithZeroAttempts": 0,
+        "wrong": 3,
+        "zeroAttempts": 0
+      }
+    },
+    "target/clarification": {
+      "candidate": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 114,
+        "emitted": 0,
+        "exact": 114,
+        "reusedPhysicalReplies": 133,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 11
+      },
+      "prior": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 114,
+        "emitted": 0,
+        "exact": 114,
+        "reusedPhysicalReplies": 133,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 11
+      },
+      "production": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 92,
+        "emitted": 15,
+        "exact": 92,
+        "reusedPhysicalReplies": 143,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 15,
+        "zeroAttempts": 1
+      }
+    },
+    "target/dropdown": {
+      "candidate": {
+        "assessed": 51,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 4,
+        "exact": 4,
+        "reusedPhysicalReplies": 51,
+        "scheduled": 51,
+        "supported": 51,
+        "unavailable": 0,
+        "valid": 4,
+        "validWithNative": 4,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 51,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 4,
+        "exact": 4,
+        "reusedPhysicalReplies": 51,
+        "scheduled": 51,
+        "supported": 51,
+        "unavailable": 0,
+        "valid": 4,
+        "validWithNative": 4,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 51,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 8,
+        "exact": 3,
+        "reusedPhysicalReplies": 51,
+        "scheduled": 51,
+        "supported": 51,
+        "unavailable": 0,
+        "valid": 3,
+        "validWithNative": 3,
+        "validWithZeroAttempts": 0,
+        "wrong": 5,
+        "zeroAttempts": 0
+      }
+    },
+    "target/expenseCents": {
+      "candidate": {
+        "assessed": 93,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 9,
+        "exact": 9,
+        "reusedPhysicalReplies": 93,
+        "scheduled": 93,
+        "supported": 93,
+        "unavailable": 0,
+        "valid": 9,
+        "validWithNative": 9,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 93,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 9,
+        "exact": 9,
+        "reusedPhysicalReplies": 93,
+        "scheduled": 93,
+        "supported": 93,
+        "unavailable": 0,
+        "valid": 9,
+        "validWithNative": 9,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 93,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 11,
+        "exact": 7,
+        "reusedPhysicalReplies": 93,
+        "scheduled": 93,
+        "supported": 93,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 4,
+        "zeroAttempts": 0
+      }
+    },
+    "target/freePlaces": {
+      "candidate": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 7,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 7,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 6,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "target/priceCents": {
+      "candidate": {
+        "assessed": 135,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 135,
+        "scheduled": 135,
+        "supported": 135,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 13,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 135,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 135,
+        "scheduled": 135,
+        "supported": 135,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 13,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 135,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 135,
+        "scheduled": 135,
+        "supported": 135,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 13,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "target/title": {
+      "candidate": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 15,
+        "exact": 15,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 15,
+        "validWithNative": 15,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 15,
+        "exact": 15,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 15,
+        "validWithNative": 15,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 48,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 16,
+        "exact": 15,
+        "reusedPhysicalReplies": 48,
+        "scheduled": 48,
+        "supported": 48,
+        "unavailable": 0,
+        "valid": 15,
+        "validWithNative": 15,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "target/unsupported": {
+      "candidate": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 28,
+        "emitted": 0,
+        "exact": 28,
+        "reusedPhysicalReplies": 141,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "prior": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 28,
+        "emitted": 0,
+        "exact": 28,
+        "reusedPhysicalReplies": 141,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "production": {
+        "assessed": 144,
+        "controls": 144,
+        "correctControl": 10,
+        "emitted": 19,
+        "exact": 10,
+        "reusedPhysicalReplies": 143,
+        "scheduled": 144,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 19,
+        "zeroAttempts": 1
+      }
+    }
+  },
+  "study": "interpreter-transfer-720",
+  "totals": {
+    "candidate": {
+      "assessed": 720,
+      "controls": 288,
+      "correctControl": 142,
+      "emitted": 65,
+      "exact": 207,
+      "reusedPhysicalReplies": 694,
+      "scheduled": 720,
+      "supported": 432,
+      "unavailable": 0,
+      "valid": 65,
+      "validWithNative": 58,
+      "validWithZeroAttempts": 7,
+      "wrong": 0,
+      "zeroAttempts": 26
+    },
+    "prior": {
+      "assessed": 720,
+      "controls": 288,
+      "correctControl": 142,
+      "emitted": 65,
+      "exact": 207,
+      "reusedPhysicalReplies": 694,
+      "scheduled": 720,
+      "supported": 432,
+      "unavailable": 0,
+      "valid": 65,
+      "validWithNative": 58,
+      "validWithZeroAttempts": 7,
+      "wrong": 0,
+      "zeroAttempts": 26
+    },
+    "production": {
+      "assessed": 720,
+      "controls": 288,
+      "correctControl": 102,
+      "emitted": 106,
+      "exact": 160,
+      "reusedPhysicalReplies": 718,
+      "scheduled": 720,
+      "supported": 432,
+      "unavailable": 0,
+      "valid": 58,
+      "validWithNative": 58,
+      "validWithZeroAttempts": 0,
+      "wrong": 48,
+      "zeroAttempts": 2
+    }
+  },
+  "unavailable": [],
+  "validEvidenceGrades": {
+    "candidate": {
+      "exact": 65,
+      "no proposal": 367
+    },
+    "prior": {
+      "exact": 65,
+      "no proposal": 367
+    },
+    "production": {
+      "exact": 58,
+      "no proposal": 360,
+      "wrong operation": 7,
+      "wrong source": 7
+    }
+  },
+  "validMissFinalCodes": {
+    "candidate": {
+      "capacity_decision_pending": 8,
+      "clarification": 84,
+      "decision_evidence_incomplete": 4,
+      "decision_scope_mismatch": 1,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 234,
+      "money_clarification": 21,
+      "price_source_question": 8,
+      "unsupported": 3
+    },
+    "prior": {
+      "capacity_decision_pending": 8,
+      "clarification": 84,
+      "decision_evidence_incomplete": 4,
+      "decision_scope_mismatch": 1,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 234,
+      "money_clarification": 21,
+      "price_source_question": 8,
+      "unsupported": 3
+    },
+    "production": {
+      "clarification": 85,
+      "invalid_model_output": 249,
+      "money_clarification": 23,
+      "proposal": 14,
+      "unsupported": 3
+    }
+  }
+}

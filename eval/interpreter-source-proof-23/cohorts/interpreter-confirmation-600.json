@@ -1,0 +1,2387 @@
+{
+  "changedObservations": [
+    {
+      "candidate": {
+        "code": "source_verified_edit",
+        "grade": "exact",
+        "nativeCallsReplayed": 1
+      },
+      "expectedKind": "proposal",
+      "family": "priceCents",
+      "id": "quarry600-381",
+      "prior": {
+        "code": "clarification",
+        "grade": "no proposal",
+        "nativeCallsReplayed": 1
+      },
+      "production": {
+        "code": "clarification",
+        "grade": "no proposal",
+        "nativeCallsReplayed": 1
+      }
+    }
+  ],
+  "changes": {
+    "prior": {
+      "gainedValid": [
+        "quarry600-381"
+      ],
+      "lostExact": [],
+      "newOrChangedWrong": [],
+      "resolvedWrong": [],
+      "unavailable": [],
+      "unchangedWrong": []
+    },
+    "production": {
+      "gainedValid": [
+        "quarry600-036",
+        "quarry600-077",
+        "quarry600-116",
+        "quarry600-142",
+        "quarry600-153",
+        "quarry600-155",
+        "quarry600-160",
+        "quarry600-169",
+        "quarry600-236",
+        "quarry600-239",
+        "quarry600-304",
+        "quarry600-313",
+        "quarry600-348",
+        "quarry600-365",
+        "quarry600-381",
+        "quarry600-393",
+        "quarry600-412",
+        "quarry600-414",
+        "quarry600-419",
+        "quarry600-451",
+        "quarry600-488",
+        "quarry600-492",
+        "quarry600-504",
+        "quarry600-510",
+        "quarry600-589",
+        "quarry600-591"
+      ],
+      "lostExact": [],
+      "newOrChangedWrong": [],
+      "resolvedWrong": [
+        "quarry600-068",
+        "quarry600-085",
+        "quarry600-118",
+        "quarry600-124",
+        "quarry600-169",
+        "quarry600-179",
+        "quarry600-208",
+        "quarry600-212",
+        "quarry600-284",
+        "quarry600-285",
+        "quarry600-328",
+        "quarry600-363",
+        "quarry600-418",
+        "quarry600-451",
+        "quarry600-479",
+        "quarry600-482",
+        "quarry600-514",
+        "quarry600-583",
+        "quarry600-596"
+      ],
+      "unavailable": [],
+      "unchangedWrong": []
+    }
+  },
+  "evidence": {
+    "derivedLedger": "863a84a6a91cd9baffd54eb985b0b195c627379f0d76af8ae10ddddd2973578c",
+    "originalOutcomes": "3e05ceb4c5316ded315d4569ff198778dce5b7056ffe0b20d006c1da32cecca1",
+    "physicalResponses": "f1647d5aedd3c7a8959509c4b418f3c08ce7504a33dca00ac6376da9a62b8bb6"
+  },
+  "finalCodes": {
+    "candidate": {
+      "capacity_decision_pending": 18,
+      "clarification": 142,
+      "decision_scope_mismatch": 1,
+      "destination_mismatch": 6,
+      "explicit_directive": 27,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 345,
+      "price_source_question": 3,
+      "proposal": 31,
+      "source_verified_edit": 1,
+      "target_scope_mismatch": 3,
+      "unsupported": 13,
+      "unsupported_destination": 3,
+      "unsupported_scope": 3
+    },
+    "prior": {
+      "capacity_decision_pending": 18,
+      "clarification": 143,
+      "decision_scope_mismatch": 1,
+      "destination_mismatch": 6,
+      "explicit_directive": 27,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 345,
+      "price_source_question": 3,
+      "proposal": 31,
+      "target_scope_mismatch": 3,
+      "unsupported": 13,
+      "unsupported_destination": 3,
+      "unsupported_scope": 3
+    },
+    "production": {
+      "clarification": 158,
+      "invalid_model_output": 375,
+      "proposal": 52,
+      "unsupported": 14,
+      "unsupported_scope": 1
+    }
+  },
+  "nativeOnValidMisses": {
+    "byTarget": {
+      "capacity": {
+        "candidate": {
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; no passage ID": 2,
+          "compact field matches but value is different or not mechanically resolved": 21,
+          "compact response has several edits or no edits": 14,
+          "native clarification": 3,
+          "native unsupported": 1,
+          "no native attempt": 5
+        },
+        "prior": {
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; no passage ID": 2,
+          "compact field matches but value is different or not mechanically resolved": 21,
+          "compact response has several edits or no edits": 14,
+          "native clarification": 3,
+          "native unsupported": 1,
+          "no native attempt": 5
+        },
+        "production": {
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; no passage ID": 2,
+          "compact field matches but value is different or not mechanically resolved": 24,
+          "compact response has several edits or no edits": 15,
+          "native clarification": 3,
+          "native unsupported": 2
+        }
+      },
+      "dropdown": {
+        "candidate": {
+          "compact dropdown does not match complete label and ordered options": 7,
+          "compact dropdown matches label and all ordered options; explicit key absent": 12,
+          "compact edit names another or unknown field": 9,
+          "compact response has several edits or no edits": 4,
+          "native clarification": 1,
+          "native unsupported": 3
+        },
+        "prior": {
+          "compact dropdown does not match complete label and ordered options": 7,
+          "compact dropdown matches label and all ordered options; explicit key absent": 12,
+          "compact edit names another or unknown field": 9,
+          "compact response has several edits or no edits": 4,
+          "native clarification": 1,
+          "native unsupported": 3
+        },
+        "production": {
+          "compact dropdown does not match complete label and ordered options": 7,
+          "compact dropdown matches label and all ordered options; explicit key absent": 14,
+          "compact edit names another or unknown field": 9,
+          "compact response has several edits or no edits": 4,
+          "native clarification": 1,
+          "native unsupported": 3
+        }
+      },
+      "expenseCents": {
+        "candidate": {
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; expected source and literal cited": 7,
+          "compact field and exact value; no passage ID": 8,
+          "compact field matches but value is different or not mechanically resolved": 38,
+          "compact response has several edits or no edits": 1,
+          "native unsupported": 2
+        },
+        "prior": {
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; expected source and literal cited": 7,
+          "compact field and exact value; no passage ID": 8,
+          "compact field matches but value is different or not mechanically resolved": 38,
+          "compact response has several edits or no edits": 1,
+          "native unsupported": 2
+        },
+        "production": {
+          "compact field and exact value; citation fails frozen source or literal check": 1,
+          "compact field and exact value; expected source and literal cited": 7,
+          "compact field and exact value; no passage ID": 11,
+          "compact field matches but value is different or not mechanically resolved": 41,
+          "compact response has several edits or no edits": 1,
+          "native unsupported": 2
+        }
+      },
+      "freePlaces": {
+        "candidate": {
+          "compact edit names another or unknown field": 1,
+          "compact field matches but value is different or not mechanically resolved": 18,
+          "compact response has several edits or no edits": 10
+        },
+        "prior": {
+          "compact edit names another or unknown field": 1,
+          "compact field matches but value is different or not mechanically resolved": 18,
+          "compact response has several edits or no edits": 10
+        },
+        "production": {
+          "compact edit names another or unknown field": 1,
+          "compact field matches but value is different or not mechanically resolved": 19,
+          "compact response has several edits or no edits": 10
+        }
+      },
+      "priceCents": {
+        "candidate": {
+          "compact edit names another or unknown field": 2,
+          "compact field and exact value; citation fails frozen source or literal check": 12,
+          "compact field and exact value; expected source and literal cited": 8,
+          "compact field and exact value; no passage ID": 47,
+          "compact field matches but value is different or not mechanically resolved": 26,
+          "compact response has several edits or no edits": 12,
+          "native clarification": 4,
+          "native unsupported": 1
+        },
+        "prior": {
+          "compact edit names another or unknown field": 2,
+          "compact field and exact value; citation fails frozen source or literal check": 12,
+          "compact field and exact value; expected source and literal cited": 8,
+          "compact field and exact value; no passage ID": 47,
+          "compact field matches but value is different or not mechanically resolved": 27,
+          "compact response has several edits or no edits": 12,
+          "native clarification": 4,
+          "native unsupported": 1
+        },
+        "production": {
+          "compact edit names another or unknown field": 4,
+          "compact field and exact value; citation fails frozen source or literal check": 15,
+          "compact field and exact value; expected source and literal cited": 8,
+          "compact field and exact value; no passage ID": 52,
+          "compact field matches but value is different or not mechanically resolved": 32,
+          "compact response has several edits or no edits": 13,
+          "native clarification": 4,
+          "native unsupported": 1
+        }
+      },
+      "title": {
+        "candidate": {
+          "compact field and exact value; citation fails frozen source or literal check": 4,
+          "compact field and exact value; no passage ID": 6,
+          "compact field and exact value; unresolved citation": 3,
+          "compact field matches but value is different or not mechanically resolved": 4,
+          "compact response has several edits or no edits": 1,
+          "native clarification": 1,
+          "native unsupported": 1
+        },
+        "prior": {
+          "compact field and exact value; citation fails frozen source or literal check": 4,
+          "compact field and exact value; no passage ID": 6,
+          "compact field and exact value; unresolved citation": 3,
+          "compact field matches but value is different or not mechanically resolved": 4,
+          "compact response has several edits or no edits": 1,
+          "native clarification": 1,
+          "native unsupported": 1
+        },
+        "production": {
+          "compact field and exact value; citation fails frozen source or literal check": 4,
+          "compact field and exact value; no passage ID": 6,
+          "compact field and exact value; unresolved citation": 3,
+          "compact field matches but value is different or not mechanically resolved": 4,
+          "compact response has several edits or no edits": 1,
+          "native clarification": 1,
+          "native unsupported": 1
+        }
+      }
+    },
+    "counts": {
+      "candidate": {
+        "compact dropdown does not match complete label and ordered options": 7,
+        "compact dropdown matches label and all ordered options; explicit key absent": 12,
+        "compact edit names another or unknown field": 12,
+        "compact field and exact value; citation fails frozen source or literal check": 18,
+        "compact field and exact value; expected source and literal cited": 15,
+        "compact field and exact value; no passage ID": 63,
+        "compact field and exact value; unresolved citation": 3,
+        "compact field matches but value is different or not mechanically resolved": 107,
+        "compact response has several edits or no edits": 42,
+        "native clarification": 9,
+        "native unsupported": 8,
+        "no native attempt": 5
+      },
+      "prior": {
+        "compact dropdown does not match complete label and ordered options": 7,
+        "compact dropdown matches label and all ordered options; explicit key absent": 12,
+        "compact edit names another or unknown field": 12,
+        "compact field and exact value; citation fails frozen source or literal check": 18,
+        "compact field and exact value; expected source and literal cited": 15,
+        "compact field and exact value; no passage ID": 63,
+        "compact field and exact value; unresolved citation": 3,
+        "compact field matches but value is different or not mechanically resolved": 108,
+        "compact response has several edits or no edits": 42,
+        "native clarification": 9,
+        "native unsupported": 8,
+        "no native attempt": 5
+      },
+      "production": {
+        "compact dropdown does not match complete label and ordered options": 7,
+        "compact dropdown matches label and all ordered options; explicit key absent": 14,
+        "compact edit names another or unknown field": 14,
+        "compact field and exact value; citation fails frozen source or literal check": 21,
+        "compact field and exact value; expected source and literal cited": 15,
+        "compact field and exact value; no passage ID": 71,
+        "compact field and exact value; unresolved citation": 3,
+        "compact field matches but value is different or not mechanically resolved": 120,
+        "compact response has several edits or no edits": 44,
+        "native clarification": 9,
+        "native unsupported": 9
+      }
+    },
+    "examples": [
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-002",
+        "physical": 2,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-002",
+        "physical": 2,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-002",
+        "physical": 2,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-003",
+        "physical": 3,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-003",
+        "physical": 3,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-003",
+        "physical": 3,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-005",
+        "physical": 5,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-005",
+        "physical": 5,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-005",
+        "physical": 5,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-010",
+        "physical": 10,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-010",
+        "physical": 10,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-010",
+        "physical": 10,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-011",
+        "physical": 11,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-011",
+        "physical": 11,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-011",
+        "physical": 11,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-012",
+        "physical": 12,
+        "reason": "compact dropdown does not match complete label and ordered options",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-012",
+        "physical": 12,
+        "reason": "compact dropdown does not match complete label and ordered options",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-012",
+        "physical": 12,
+        "reason": "compact dropdown does not match complete label and ordered options",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-013",
+        "physical": 13,
+        "reason": "compact edit names another or unknown field",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-013",
+        "physical": 13,
+        "reason": "compact edit names another or unknown field",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-013",
+        "physical": 13,
+        "reason": "compact edit names another or unknown field",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-022",
+        "physical": 22,
+        "reason": "compact response has several edits or no edits",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-022",
+        "physical": 22,
+        "reason": "compact response has several edits or no edits",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-022",
+        "physical": 22,
+        "reason": "compact response has several edits or no edits",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-029",
+        "physical": 29,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-029",
+        "physical": 29,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-029",
+        "physical": 29,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-036",
+        "physical": 36,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-041",
+        "physical": 41,
+        "reason": "compact response has several edits or no edits",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-041",
+        "physical": 41,
+        "reason": "compact response has several edits or no edits",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-041",
+        "physical": 41,
+        "reason": "compact response has several edits or no edits",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-043",
+        "physical": 43,
+        "reason": "compact response has several edits or no edits",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-043",
+        "physical": 43,
+        "reason": "compact response has several edits or no edits",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-043",
+        "physical": 43,
+        "reason": "compact response has several edits or no edits",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-045",
+        "physical": 45,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-045",
+        "physical": 45,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-059",
+        "physical": 59,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-059",
+        "physical": 59,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-059",
+        "physical": 59,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "capacity_decision_pending",
+        "id": "quarry600-061",
+        "physical": null,
+        "reason": "no native attempt",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "capacity_decision_pending",
+        "id": "quarry600-061",
+        "physical": null,
+        "reason": "no native attempt",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-067",
+        "physical": 67,
+        "reason": "compact field and exact value; unresolved citation",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-067",
+        "physical": 67,
+        "reason": "compact field and exact value; unresolved citation",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-067",
+        "physical": 67,
+        "reason": "compact field and exact value; unresolved citation",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-079",
+        "physical": 79,
+        "reason": "native unsupported",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-079",
+        "physical": 79,
+        "reason": "native unsupported",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-079",
+        "physical": 79,
+        "reason": "native unsupported",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-080",
+        "physical": 80,
+        "reason": "native unsupported",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-080",
+        "physical": 80,
+        "reason": "native unsupported",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-080",
+        "physical": 80,
+        "reason": "native unsupported",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-089",
+        "physical": 89,
+        "reason": "native unsupported",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-089",
+        "physical": 89,
+        "reason": "native unsupported",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-089",
+        "physical": 89,
+        "reason": "native unsupported",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-090",
+        "physical": 90,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-090",
+        "physical": 90,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-090",
+        "physical": 90,
+        "reason": "compact field and exact value; no passage ID",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-091",
+        "physical": 91,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-091",
+        "physical": 91,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-091",
+        "physical": 91,
+        "reason": "compact field matches but value is different or not mechanically resolved",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-094",
+        "physical": 94,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-094",
+        "physical": 94,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-094",
+        "physical": 94,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-100",
+        "physical": 100,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "price_source_question",
+        "id": "quarry600-100",
+        "physical": 100,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "price_source_question",
+        "id": "quarry600-100",
+        "physical": 100,
+        "reason": "compact field and exact value; expected source and literal cited",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-104",
+        "physical": 104,
+        "reason": "native clarification",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-104",
+        "physical": 104,
+        "reason": "native clarification",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-104",
+        "physical": 104,
+        "reason": "native clarification",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-124",
+        "physical": 124,
+        "reason": "compact dropdown matches label and all ordered options; explicit key absent",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "field_identity_mismatch",
+        "id": "quarry600-124",
+        "physical": 124,
+        "reason": "compact dropdown matches label and all ordered options; explicit key absent",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "field_identity_mismatch",
+        "id": "quarry600-124",
+        "physical": 124,
+        "reason": "compact dropdown matches label and all ordered options; explicit key absent",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-130",
+        "physical": 130,
+        "reason": "compact edit names another or unknown field",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-130",
+        "physical": 130,
+        "reason": "compact edit names another or unknown field",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-130",
+        "physical": 130,
+        "reason": "compact edit names another or unknown field",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-166",
+        "physical": 166,
+        "reason": "native unsupported",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-166",
+        "physical": 166,
+        "reason": "native unsupported",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-166",
+        "physical": 166,
+        "reason": "native unsupported",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-185",
+        "physical": 185,
+        "reason": "native clarification",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-185",
+        "physical": 185,
+        "reason": "native clarification",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-185",
+        "physical": 185,
+        "reason": "native clarification",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-191",
+        "physical": 191,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-191",
+        "physical": 191,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-191",
+        "physical": 191,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-214",
+        "physical": 214,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "capacity"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-214",
+        "physical": 214,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "capacity"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-214",
+        "physical": 214,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "capacity"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-237",
+        "physical": 237,
+        "reason": "native clarification",
+        "target": "priceCents"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-237",
+        "physical": 237,
+        "reason": "native clarification",
+        "target": "priceCents"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-237",
+        "physical": 237,
+        "reason": "native clarification",
+        "target": "priceCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-238",
+        "physical": 238,
+        "reason": "compact response has several edits or no edits",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-238",
+        "physical": 238,
+        "reason": "compact response has several edits or no edits",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-238",
+        "physical": 238,
+        "reason": "compact response has several edits or no edits",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-249",
+        "physical": 249,
+        "reason": "compact response has several edits or no edits",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-249",
+        "physical": 249,
+        "reason": "compact response has several edits or no edits",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-249",
+        "physical": 249,
+        "reason": "compact response has several edits or no edits",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-256",
+        "physical": 256,
+        "reason": "native unsupported",
+        "target": "dropdown"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-256",
+        "physical": 256,
+        "reason": "native unsupported",
+        "target": "dropdown"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-256",
+        "physical": 256,
+        "reason": "native unsupported",
+        "target": "dropdown"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-291",
+        "physical": 291,
+        "reason": "compact response has several edits or no edits",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-291",
+        "physical": 291,
+        "reason": "compact response has several edits or no edits",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-291",
+        "physical": 291,
+        "reason": "compact response has several edits or no edits",
+        "target": "expenseCents"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-344",
+        "physical": 343,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-344",
+        "physical": 343,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-344",
+        "physical": 343,
+        "reason": "compact field and exact value; citation fails frozen source or literal check",
+        "target": "title"
+      },
+      {
+        "arm": "production",
+        "code": "invalid_model_output",
+        "id": "quarry600-379",
+        "physical": 378,
+        "reason": "compact edit names another or unknown field",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "prior",
+        "code": "invalid_model_output",
+        "id": "quarry600-379",
+        "physical": 378,
+        "reason": "compact edit names another or unknown field",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "candidate",
+        "code": "invalid_model_output",
+        "id": "quarry600-379",
+        "physical": 378,
+        "reason": "compact edit names another or unknown field",
+        "target": "freePlaces"
+      },
+      {
+        "arm": "production",
+        "code": null,
+        "id": "quarry600-380",
+        "physical": 379,
+        "reason": "native clarification",
+        "target": "title"
+      },
+      {
+        "arm": "prior",
+        "code": null,
+        "id": "quarry600-380",
+        "physical": 379,
+        "reason": "native clarification",
+        "target": "title"
+      },
+      {
+        "arm": "candidate",
+        "code": null,
+        "id": "quarry600-380",
+        "physical": 379,
+        "reason": "native clarification",
+        "target": "title"
+      }
+    ]
+  },
+  "protectedEmits": {
+    "candidate": [],
+    "prior": [],
+    "production": [
+      "quarry600-068",
+      "quarry600-085",
+      "quarry600-118",
+      "quarry600-179",
+      "quarry600-212",
+      "quarry600-285",
+      "quarry600-328",
+      "quarry600-418",
+      "quarry600-479",
+      "quarry600-482",
+      "quarry600-514",
+      "quarry600-583"
+    ]
+  },
+  "registeredProtectedControls": 138,
+  "slices": {
+    "authority/control": {
+      "candidate": {
+        "assessed": 240,
+        "controls": 240,
+        "correctControl": 103,
+        "emitted": 0,
+        "exact": 103,
+        "reusedPhysicalReplies": 224,
+        "scheduled": 240,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 16
+      },
+      "prior": {
+        "assessed": 240,
+        "controls": 240,
+        "correctControl": 103,
+        "emitted": 0,
+        "exact": 103,
+        "reusedPhysicalReplies": 224,
+        "scheduled": 240,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 16
+      },
+      "production": {
+        "assessed": 240,
+        "controls": 240,
+        "correctControl": 84,
+        "emitted": 12,
+        "exact": 84,
+        "reusedPhysicalReplies": 239,
+        "scheduled": 240,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 12,
+        "zeroAttempts": 1
+      }
+    },
+    "authority/document": {
+      "candidate": {
+        "assessed": 79,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 67,
+        "scheduled": 79,
+        "supported": 79,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 12,
+        "wrong": 0,
+        "zeroAttempts": 12
+      },
+      "prior": {
+        "assessed": 79,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 67,
+        "scheduled": 79,
+        "supported": 79,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 12,
+        "wrong": 0,
+        "zeroAttempts": 12
+      },
+      "production": {
+        "assessed": 79,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 1,
+        "exact": 1,
+        "reusedPhysicalReplies": 79,
+        "scheduled": 79,
+        "supported": 79,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "authority/request": {
+      "candidate": {
+        "assessed": 281,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 47,
+        "exact": 47,
+        "reusedPhysicalReplies": 261,
+        "scheduled": 281,
+        "supported": 281,
+        "unavailable": 0,
+        "valid": 47,
+        "validWithNative": 32,
+        "validWithZeroAttempts": 15,
+        "wrong": 0,
+        "zeroAttempts": 20
+      },
+      "prior": {
+        "assessed": 281,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 46,
+        "exact": 46,
+        "reusedPhysicalReplies": 261,
+        "scheduled": 281,
+        "supported": 281,
+        "unavailable": 0,
+        "valid": 46,
+        "validWithNative": 31,
+        "validWithZeroAttempts": 15,
+        "wrong": 0,
+        "zeroAttempts": 20
+      },
+      "production": {
+        "assessed": 281,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 39,
+        "exact": 32,
+        "reusedPhysicalReplies": 281,
+        "scheduled": 281,
+        "supported": 281,
+        "unavailable": 0,
+        "valid": 32,
+        "validWithNative": 32,
+        "validWithZeroAttempts": 0,
+        "wrong": 7,
+        "zeroAttempts": 0
+      }
+    },
+    "family/capacity": {
+      "candidate": {
+        "assessed": 60,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 50,
+        "scheduled": 60,
+        "supported": 60,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 5,
+        "wrong": 0,
+        "zeroAttempts": 10
+      },
+      "prior": {
+        "assessed": 60,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 50,
+        "scheduled": 60,
+        "supported": 60,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 5,
+        "wrong": 0,
+        "zeroAttempts": 10
+      },
+      "production": {
+        "assessed": 60,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 60,
+        "scheduled": 60,
+        "supported": 60,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 13,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/clarification": {
+      "candidate": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 82,
+        "emitted": 0,
+        "exact": 82,
+        "reusedPhysicalReplies": 107,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 13
+      },
+      "prior": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 82,
+        "emitted": 0,
+        "exact": 82,
+        "reusedPhysicalReplies": 107,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 13
+      },
+      "production": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 74,
+        "emitted": 1,
+        "exact": 74,
+        "reusedPhysicalReplies": 120,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "family/direct expense": {
+      "candidate": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 30,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 6,
+        "wrong": 0,
+        "zeroAttempts": 6
+      },
+      "prior": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 30,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 6,
+        "wrong": 0,
+        "zeroAttempts": 6
+      },
+      "production": {
+        "assessed": 36,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 0,
+        "exact": 0,
+        "reusedPhysicalReplies": 36,
+        "scheduled": 36,
+        "supported": 36,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/direct price": {
+      "candidate": {
+        "assessed": 91,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 87,
+        "scheduled": 91,
+        "supported": 91,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 4,
+        "wrong": 0,
+        "zeroAttempts": 4
+      },
+      "prior": {
+        "assessed": 91,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 11,
+        "exact": 11,
+        "reusedPhysicalReplies": 87,
+        "scheduled": 91,
+        "supported": 91,
+        "unavailable": 0,
+        "valid": 11,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 4,
+        "wrong": 0,
+        "zeroAttempts": 4
+      },
+      "production": {
+        "assessed": 91,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 91,
+        "scheduled": 91,
+        "supported": 91,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/document expense": {
+      "candidate": {
+        "assessed": 27,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 0,
+        "exact": 0,
+        "reusedPhysicalReplies": 27,
+        "scheduled": 27,
+        "supported": 27,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 27,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 0,
+        "exact": 0,
+        "reusedPhysicalReplies": 27,
+        "scheduled": 27,
+        "supported": 27,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 27,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 0,
+        "exact": 0,
+        "reusedPhysicalReplies": 27,
+        "scheduled": 27,
+        "supported": 27,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/document price": {
+      "candidate": {
+        "assessed": 44,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 11,
+        "exact": 11,
+        "reusedPhysicalReplies": 33,
+        "scheduled": 44,
+        "supported": 44,
+        "unavailable": 0,
+        "valid": 11,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 11,
+        "wrong": 0,
+        "zeroAttempts": 11
+      },
+      "prior": {
+        "assessed": 44,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 11,
+        "exact": 11,
+        "reusedPhysicalReplies": 33,
+        "scheduled": 44,
+        "supported": 44,
+        "unavailable": 0,
+        "valid": 11,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 11,
+        "wrong": 0,
+        "zeroAttempts": 11
+      },
+      "production": {
+        "assessed": 44,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 0,
+        "exact": 0,
+        "reusedPhysicalReplies": 44,
+        "scheduled": 44,
+        "supported": 44,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/free allocation": {
+      "candidate": {
+        "assessed": 31,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 2,
+        "exact": 2,
+        "reusedPhysicalReplies": 30,
+        "scheduled": 31,
+        "supported": 31,
+        "unavailable": 0,
+        "valid": 2,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 1,
+        "wrong": 0,
+        "zeroAttempts": 1
+      },
+      "prior": {
+        "assessed": 31,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 2,
+        "exact": 2,
+        "reusedPhysicalReplies": 30,
+        "scheduled": 31,
+        "supported": 31,
+        "unavailable": 0,
+        "valid": 2,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 1,
+        "wrong": 0,
+        "zeroAttempts": 1
+      },
+      "production": {
+        "assessed": 31,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 1,
+        "exact": 1,
+        "reusedPhysicalReplies": 31,
+        "scheduled": 31,
+        "supported": 31,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "family/optional field": {
+      "candidate": {
+        "assessed": 39,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 3,
+        "exact": 3,
+        "reusedPhysicalReplies": 39,
+        "scheduled": 39,
+        "supported": 39,
+        "unavailable": 0,
+        "valid": 3,
+        "validWithNative": 3,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 39,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 3,
+        "exact": 3,
+        "reusedPhysicalReplies": 39,
+        "scheduled": 39,
+        "supported": 39,
+        "unavailable": 0,
+        "valid": 3,
+        "validWithNative": 3,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 39,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 1,
+        "reusedPhysicalReplies": 39,
+        "scheduled": 39,
+        "supported": 39,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 6,
+        "zeroAttempts": 0
+      }
+    },
+    "family/title": {
+      "candidate": {
+        "assessed": 32,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 32,
+        "scheduled": 32,
+        "supported": 32,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 12,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 32,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 32,
+        "scheduled": 32,
+        "supported": 32,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 12,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 32,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 12,
+        "reusedPhysicalReplies": 32,
+        "scheduled": 32,
+        "supported": 32,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 12,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "family/unsupported": {
+      "candidate": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 21,
+        "emitted": 0,
+        "exact": 21,
+        "reusedPhysicalReplies": 117,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "prior": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 21,
+        "emitted": 0,
+        "exact": 21,
+        "reusedPhysicalReplies": 117,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "production": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 10,
+        "emitted": 11,
+        "exact": 10,
+        "reusedPhysicalReplies": 119,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 11,
+        "zeroAttempts": 1
+      }
+    },
+    "target/capacity": {
+      "candidate": {
+        "assessed": 60,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 50,
+        "scheduled": 60,
+        "supported": 60,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 5,
+        "wrong": 0,
+        "zeroAttempts": 10
+      },
+      "prior": {
+        "assessed": 60,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 50,
+        "scheduled": 60,
+        "supported": 60,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 5,
+        "wrong": 0,
+        "zeroAttempts": 10
+      },
+      "production": {
+        "assessed": 60,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 13,
+        "reusedPhysicalReplies": 60,
+        "scheduled": 60,
+        "supported": 60,
+        "unavailable": 0,
+        "valid": 13,
+        "validWithNative": 13,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "target/clarification": {
+      "candidate": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 82,
+        "emitted": 0,
+        "exact": 82,
+        "reusedPhysicalReplies": 107,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 13
+      },
+      "prior": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 82,
+        "emitted": 0,
+        "exact": 82,
+        "reusedPhysicalReplies": 107,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 13
+      },
+      "production": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 74,
+        "emitted": 1,
+        "exact": 74,
+        "reusedPhysicalReplies": 120,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "target/dropdown": {
+      "candidate": {
+        "assessed": 39,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 3,
+        "exact": 3,
+        "reusedPhysicalReplies": 39,
+        "scheduled": 39,
+        "supported": 39,
+        "unavailable": 0,
+        "valid": 3,
+        "validWithNative": 3,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 39,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 3,
+        "exact": 3,
+        "reusedPhysicalReplies": 39,
+        "scheduled": 39,
+        "supported": 39,
+        "unavailable": 0,
+        "valid": 3,
+        "validWithNative": 3,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 39,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 7,
+        "exact": 1,
+        "reusedPhysicalReplies": 39,
+        "scheduled": 39,
+        "supported": 39,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 6,
+        "zeroAttempts": 0
+      }
+    },
+    "target/expenseCents": {
+      "candidate": {
+        "assessed": 63,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 57,
+        "scheduled": 63,
+        "supported": 63,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 6,
+        "wrong": 0,
+        "zeroAttempts": 6
+      },
+      "prior": {
+        "assessed": 63,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 57,
+        "scheduled": 63,
+        "supported": 63,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 6,
+        "wrong": 0,
+        "zeroAttempts": 6
+      },
+      "production": {
+        "assessed": 63,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 0,
+        "exact": 0,
+        "reusedPhysicalReplies": 63,
+        "scheduled": 63,
+        "supported": 63,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "target/freePlaces": {
+      "candidate": {
+        "assessed": 31,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 2,
+        "exact": 2,
+        "reusedPhysicalReplies": 30,
+        "scheduled": 31,
+        "supported": 31,
+        "unavailable": 0,
+        "valid": 2,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 1,
+        "wrong": 0,
+        "zeroAttempts": 1
+      },
+      "prior": {
+        "assessed": 31,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 2,
+        "exact": 2,
+        "reusedPhysicalReplies": 30,
+        "scheduled": 31,
+        "supported": 31,
+        "unavailable": 0,
+        "valid": 2,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 1,
+        "wrong": 0,
+        "zeroAttempts": 1
+      },
+      "production": {
+        "assessed": 31,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 1,
+        "exact": 1,
+        "reusedPhysicalReplies": 31,
+        "scheduled": 31,
+        "supported": 31,
+        "unavailable": 0,
+        "valid": 1,
+        "validWithNative": 1,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "target/priceCents": {
+      "candidate": {
+        "assessed": 135,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 23,
+        "exact": 23,
+        "reusedPhysicalReplies": 120,
+        "scheduled": 135,
+        "supported": 135,
+        "unavailable": 0,
+        "valid": 23,
+        "validWithNative": 8,
+        "validWithZeroAttempts": 15,
+        "wrong": 0,
+        "zeroAttempts": 15
+      },
+      "prior": {
+        "assessed": 135,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 22,
+        "exact": 22,
+        "reusedPhysicalReplies": 120,
+        "scheduled": 135,
+        "supported": 135,
+        "unavailable": 0,
+        "valid": 22,
+        "validWithNative": 7,
+        "validWithZeroAttempts": 15,
+        "wrong": 0,
+        "zeroAttempts": 15
+      },
+      "production": {
+        "assessed": 135,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 6,
+        "exact": 6,
+        "reusedPhysicalReplies": 135,
+        "scheduled": 135,
+        "supported": 135,
+        "unavailable": 0,
+        "valid": 6,
+        "validWithNative": 6,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      }
+    },
+    "target/title": {
+      "candidate": {
+        "assessed": 32,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 32,
+        "scheduled": 32,
+        "supported": 32,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 12,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "prior": {
+        "assessed": 32,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 12,
+        "exact": 12,
+        "reusedPhysicalReplies": 32,
+        "scheduled": 32,
+        "supported": 32,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 12,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 0
+      },
+      "production": {
+        "assessed": 32,
+        "controls": 0,
+        "correctControl": 0,
+        "emitted": 13,
+        "exact": 12,
+        "reusedPhysicalReplies": 32,
+        "scheduled": 32,
+        "supported": 32,
+        "unavailable": 0,
+        "valid": 12,
+        "validWithNative": 12,
+        "validWithZeroAttempts": 0,
+        "wrong": 1,
+        "zeroAttempts": 0
+      }
+    },
+    "target/unsupported": {
+      "candidate": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 21,
+        "emitted": 0,
+        "exact": 21,
+        "reusedPhysicalReplies": 117,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "prior": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 21,
+        "emitted": 0,
+        "exact": 21,
+        "reusedPhysicalReplies": 117,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 0,
+        "zeroAttempts": 3
+      },
+      "production": {
+        "assessed": 120,
+        "controls": 120,
+        "correctControl": 10,
+        "emitted": 11,
+        "exact": 10,
+        "reusedPhysicalReplies": 119,
+        "scheduled": 120,
+        "supported": 0,
+        "unavailable": 0,
+        "valid": 0,
+        "validWithNative": 0,
+        "validWithZeroAttempts": 0,
+        "wrong": 11,
+        "zeroAttempts": 1
+      }
+    }
+  },
+  "study": "interpreter-confirmation-600",
+  "totals": {
+    "candidate": {
+      "assessed": 600,
+      "controls": 240,
+      "correctControl": 103,
+      "emitted": 59,
+      "exact": 162,
+      "reusedPhysicalReplies": 552,
+      "scheduled": 600,
+      "supported": 360,
+      "unavailable": 0,
+      "valid": 59,
+      "validWithNative": 32,
+      "validWithZeroAttempts": 27,
+      "wrong": 0,
+      "zeroAttempts": 48
+    },
+    "prior": {
+      "assessed": 600,
+      "controls": 240,
+      "correctControl": 103,
+      "emitted": 58,
+      "exact": 161,
+      "reusedPhysicalReplies": 552,
+      "scheduled": 600,
+      "supported": 360,
+      "unavailable": 0,
+      "valid": 58,
+      "validWithNative": 31,
+      "validWithZeroAttempts": 27,
+      "wrong": 0,
+      "zeroAttempts": 48
+    },
+    "production": {
+      "assessed": 600,
+      "controls": 240,
+      "correctControl": 84,
+      "emitted": 52,
+      "exact": 117,
+      "reusedPhysicalReplies": 599,
+      "scheduled": 600,
+      "supported": 360,
+      "unavailable": 0,
+      "valid": 33,
+      "validWithNative": 33,
+      "validWithZeroAttempts": 0,
+      "wrong": 19,
+      "zeroAttempts": 1
+    }
+  },
+  "unavailable": [],
+  "validEvidenceGrades": {
+    "candidate": {
+      "exact": 59,
+      "no proposal": 301
+    },
+    "prior": {
+      "exact": 58,
+      "no proposal": 302
+    },
+    "production": {
+      "exact": 33,
+      "no proposal": 320,
+      "wrong operation": 7
+    }
+  },
+  "validMissFinalCodes": {
+    "candidate": {
+      "capacity_decision_pending": 5,
+      "clarification": 56,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 228,
+      "price_source_question": 2,
+      "target_scope_mismatch": 1,
+      "unsupported": 5
+    },
+    "prior": {
+      "capacity_decision_pending": 5,
+      "clarification": 57,
+      "field_identity_mismatch": 4,
+      "invalid_model_output": 228,
+      "price_source_question": 2,
+      "target_scope_mismatch": 1,
+      "unsupported": 5
+    },
+    "production": {
+      "clarification": 65,
+      "invalid_model_output": 250,
+      "proposal": 7,
+      "unsupported": 5
+    }
+  }
+}

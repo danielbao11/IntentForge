@@ -1,0 +1,163 @@
+{
+  "candidateSourceGraphSha256": "9705fc48e0f473b020e3b555d02ec13576703ba30584f9d7794f94dd61ca2f6e",
+  "controlled": {
+    "sha256": "b76e7e58c357d339dd499d8ceb58ea7ff0d6b2d440b598299d42c356e5e004bf",
+    "suites": [
+      {
+        "name": "Source-bound scalar, title and named-source decisions",
+        "passed": 3,
+        "testFiles": [
+          "tests/server-source-proof.test.ts"
+        ],
+        "total": 3
+      },
+      {
+        "name": "Optional fields, including authorized HTTP persistence and acceptance",
+        "passed": 6,
+        "testFiles": [
+          "tests/server-explicit-dropdown.test.ts",
+          "tests/server-source-proof-field-http.test.ts"
+        ],
+        "total": 6
+      },
+      {
+        "name": "Previously protected scope, selected field and decision checks",
+        "passed": 24,
+        "testFiles": [
+          "tests/server-selected-edit-scope.test.ts",
+          "tests/server-delegated-decision.test.ts",
+          "tests/server-target-scope.test.ts",
+          "tests/server-price-scope-review.test.ts",
+          "tests/server-settlement-and-scope.test.ts"
+        ],
+        "total": 24
+      },
+      {
+        "name": "Room authority, payload-bound retries and conservative model accounting",
+        "passed": 27,
+        "testFiles": [
+          "tests/server-authority.test.ts",
+          "tests/server-frozen-budget.test.ts"
+        ],
+        "total": 27
+      }
+    ]
+  },
+  "controlledPreservationPassed": true,
+  "design": "Development-set preservation checks. The candidate implementation was informed by some or all of the earlier published cases. No new native inference occurred.",
+  "gates": {
+    "bothBaselineCountsReproduced": true,
+    "bothLegacy732Complete": true,
+    "controlledChecksPassed": true,
+    "full4320": true,
+    "legacyZeroLossOrNewWrongVsBoth": true,
+    "zeroCandidateProtected": true,
+    "zeroLostExactVs18_1": true,
+    "zeroLostExactVs22_3": true,
+    "zeroNewWrongVs18_1": true,
+    "zeroNewWrongVs22_3": true
+  },
+  "historicalPreservationPassed": true,
+  "legacy": {
+    "cases": 732,
+    "comparisons": {
+      "prior": {
+        "assessed": 732,
+        "lostExact": 0,
+        "newOrChangedWrong": 0,
+        "scheduled": 732,
+        "unavailable": 0
+      },
+      "production": {
+        "assessed": 732,
+        "lostExact": 0,
+        "newOrChangedWrong": 0,
+        "scheduled": 732,
+        "unavailable": 0
+      }
+    }
+  },
+  "legacySha256": "a2ac724df94e14edd55bfc144e17bb2e0a2f120cb662bc8eb46d5842fd1a5d9e",
+  "newNativeCalls": 0,
+  "primary": {
+    "cases": 4320,
+    "casewise": {
+      "prior": {
+        "gainedValid": 22,
+        "lostExact": 0,
+        "newOrChangedWrong": 0,
+        "resolvedWrong": 0,
+        "unavailable": 0,
+        "unchangedWrong": 0
+      },
+      "production": {
+        "gainedValid": 190,
+        "lostExact": 0,
+        "newOrChangedWrong": 0,
+        "resolvedWrong": 103,
+        "unavailable": 0,
+        "unchangedWrong": 0
+      }
+    },
+    "protected": {
+      "candidate": 0,
+      "prior": 0,
+      "production": 54
+    },
+    "supported": 2596,
+    "totals": {
+      "candidate": {
+        "assessed": 4320,
+        "controls": 1724,
+        "correctControl": 793,
+        "emitted": 441,
+        "exact": 1234,
+        "reusedPhysicalReplies": 3954,
+        "scheduled": 4320,
+        "supported": 2596,
+        "unavailable": 0,
+        "valid": 441,
+        "validWithNative": 246,
+        "validWithZeroAttempts": 195,
+        "wrong": 0,
+        "zeroAttempts": 366
+      },
+      "prior": {
+        "assessed": 4320,
+        "controls": 1724,
+        "correctControl": 793,
+        "emitted": 419,
+        "exact": 1212,
+        "reusedPhysicalReplies": 3954,
+        "scheduled": 4320,
+        "supported": 2596,
+        "unavailable": 0,
+        "valid": 419,
+        "validWithNative": 224,
+        "validWithZeroAttempts": 195,
+        "wrong": 0,
+        "zeroAttempts": 366
+      },
+      "production": {
+        "assessed": 4320,
+        "controls": 1724,
+        "correctControl": 670,
+        "emitted": 354,
+        "exact": 921,
+        "reusedPhysicalReplies": 4286,
+        "scheduled": 4320,
+        "supported": 2596,
+        "unavailable": 0,
+        "valid": 251,
+        "validWithNative": 232,
+        "validWithZeroAttempts": 19,
+        "wrong": 103,
+        "zeroAttempts": 34
+      }
+    }
+  },
+  "revision": "workshop-interpreter/23",
+  "runtimeCommit": "51650f2aadfe65e4b37491a0e8294b447f3f93bc",
+  "sourceIdentitySha256": "2580b73c9b1a9618a4090fb7e3853cdec3fcb76c4dc47e279613152c6c19622c",
+  "summarySha256": "b79c4deff0b2faa2576352ee0a7b65ad721679ba1215891e13b3b919b0d2fac9"
+}
