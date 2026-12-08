@@ -55,3 +55,14 @@ The rehearsal used interpreter commit `51650f2aadfe65e4b37491a0e8294b447f3f93bc`
 | Ask for 13 free places so neighbors could attend | Local Qwen’s reply lacked a complete edit tuple. Validation recorded an error draft with no operations. The accepted allocation stayed at 8. | 1 |
 
 The second request used 574 input and 13 output tokens over 2,537 ms on the rehearsal machine. The room acknowledged the recorded error with HTTP 200 and the CLI exited with status 1. Both attempts are included. These two observations show how to inspect an outcome and its consequences. They do not estimate general accuracy. [Exact requests and resulting receipts](evidence/reviewer-request-23.json)
+
+## Recheck the 13-place request
+
+On the research checkout, select `--revision 23.1` to recheck the second request above. Its bounded allocation reader recognizes the contributor’s requested room-wide total, records the exact request clause, and returns a pending change from 8 to 13. The modeled workshop surplus becomes $25 in preview. The accepted workshop still has eight free places. This specific wording can be checked without a model.
+
+```sh
+npm run review:request -- --revision 23.1 \
+  'Several of our neighbors want to attend but cannot afford a ticket. Could the workshop have 13 free places in total so they can join us?'
+```
+
+The narrowly phrased regression and numerical substitutions passed. A separately frozen no-model check showed zero gains on seven additional requests that needed a change. [Supplemental 20-request check](../eval/allocation-requests-20/README.md)

@@ -69,15 +69,7 @@ export function conditionalCapacityQuestion(
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const imperative =
   /^(?:please )?(?:set|establish|enter|use|put|record|replace|fix|cap|limit|adopt|give|stop|change|retitle|rename|call)\b/i;
-const domain = {
-  capacity:
-    /\b(?:admit|intake|enrollment|attendance|capacity|maximum|booking limit|registrations? limit|enrolled attendees)\b/i,
-  expenseCents: /\b(?:budget|costs?|expenses?|spending|expenditure|outlay)\b/i,
-  priceCents:
-    /\b(?:admission|ticket|entry charge|price|fare|fee|paid place|paid seat)\b/i,
-  title: /\b(?:call|title|heading|name|rename|naming)\b/i,
-};
-type Target = keyof typeof domain;
+type Target = "capacity" | "priceCents" | "expenseCents" | "title";
 const stripped = (s: string) =>
   s
     .trim()
@@ -343,33 +335,37 @@ function numericOrTitle(
     return;
   return { target, value };
 }
-const fieldDelegation =
-  /^(?:please )?(?:use|follow|apply|add|set up|implement|adopt) (?:the |our |this )?[^?.;]+ (?:field instructions|question|dropdown|optional field|registration field|form setting) (?:in|from|of) @\d+@$/i;
-const fieldDestination = /\b(?:question|field|dropdown|form|registration)\b/i;
-// Field labels must name the destination of the requested change. Do not treat
-// a request to inspect or reproduce a report as a request to edit registration.
-const delegatingVerbs =
-  /^(?:(?:please|could you|can you|would you) )?(?:apply|use|set|update|take|match|work from|follow|adopt) /i;
-function canDelegate(text: string, target: Target) {
-  const normalized = text.replace(
-    /^(could you|can you|would you) /i,
-    "please ",
-  );
-  if (
-    !delegatingVerbs.test(normalized) ||
-    !domain[target].test(normalized) ||
-    /[.;:?!]|\b(?:if|unless|for one|just for|only|instead|as an? |when|translate|send|outside|external|account|portal|report|discuss|summari[sz]e|explain|invoice|payment|sample|example|draft|estimate whether|except|change to|transfer|possible|hypothetical|also|and|advert\w*|publish|copy|website|poster|after|before|maybe|provisional|consider|unsettled|test|print|submit|closed|ignore)\b/i.test(
-      normalized,
-    )
-  )
-    return false;
-  const matches = Object.entries(domain).filter(([, re]) =>
-    re.test(normalized),
-  );
-  if (matches.length !== 1) return false;
-  return / (?:in|from|under|according to) (?:the )?@\d+@$|^.*? @\d+@ (?:for|about) (?:the |our |this )?(?:workshop |registration )?(?:cost|expense|budget|price|admission|ticket price|capacity|enrollment limit|title|name)$/.test(
-    normalized,
-  );
+// Once the requested source is known, read the field *destination* independently
+// of its contents. Unknown event names, people, outside work and multiple targets
+// cannot fill this slot even if the attachment contains a perfectly formed edit.
+const selectors = {
+  capacity:
+    /^(?:capacity|(?:attendance|enrollment|registration|booking|intake|admission) (?:capacity|figure|limit|maximum|cap))$/,
+  priceCents:
+    /^(?:(?:ticket|entry|registration|admission) (?:price|rate|fee|charge)|price per (?:attendee|ticket)|fare)$/,
+  expenseCents:
+    /^(?:(?:planned |estimated |forecast )?(?:costs?|expenses?|budget|spending|expenditure)|expense (?:estimate|figure))$/,
+  title: /^(?:(?:display |registration )?(?:title|name|heading))$/,
+  field:
+    /^(?:(?:optional |registration |form )*(?:field(?: instructions)?|question|selector|dropdown))$/,
+};
+function canDelegate(text: string, target: keyof typeof selectors) {
+  const match =
+    /^(?:(?:please|could you|can you|would you) )?(?:apply|use|set(?: up)?|update|take|match|follow|implement|adopt|add) (.+)$/i.exec(
+      text,
+    );
+  if (!match) return false;
+  const phrase =
+    /^(.*?) (?:in|from|under|according to) @\d+@$/.exec(match[1])?.[1] ??
+    /^@\d+@ (?:for|about) (.+)$/.exec(match[1])?.[1];
+  if (!phrase) return false;
+  const label = phrase
+    .replace(/^(?:the |our |this )/, "")
+    .replace(
+      /^(?:(?:approved|new|current|final|confirmed|agreed|adopted|official|complete|overall|standing|whole|total|workshop(?:'s)?|room(?:'s)?) )+/,
+      "",
+    );
+  return selectors[target].test(label);
 }
 export function settledSourceEdit(
   request: string,
@@ -380,11 +376,7 @@ export function settledSourceEdit(
   const scope = governing(request, sources, titles);
   if (!scope || !scope.parts.length || scope.parts.length > 5) return;
   const { source, parts } = scope;
-  if (
-    scope.direct ||
-    (fieldDelegation.test(scope.instructions) &&
-      fieldDestination.test(scope.instructions))
-  ) {
+  if (scope.direct || canDelegate(scope.instructions, "field")) {
     const field = continuedDropdown(source, parts, spec);
     if (field) return field;
   }
