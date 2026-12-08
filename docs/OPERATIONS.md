@@ -18,6 +18,10 @@ Public documentation checked December 7, 2026. Workers Free has a limited reques
 
 The selected account's Workers plans view showed **Free** as the **Current plan** at **$0** on December 7, 2026. Check the intended account immediately before deployment. Confirm available account-wide usage and model eligibility. Skip activation if the provider requests a card, credits, an upgrade, or a paid model. [Provider JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/) · [Model terms and rates](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/)
 
+## Size of the reviewed Worker
+
+Wrangler 4.171.1 measured 292.69 KiB uncompressed and 80.38 KiB gzipped for the shipped v1.1.4 Worker. The combined 21.2 research runtime measured 420.25 KiB and 116.31 KiB respectively, an increase of 35.93 KiB gzipped. Reproduce either measurement from its Git checkout with `npm ci`, `npm run build` and `npm run worker:check`. That last command performs a local dry run. These bundle sizes exclude the separately served static assets and do not measure a hosted request's CPU time. [Frozen research runtime](https://github.com/danielbao11/IntentForge/commit/147ea69defffa7fcd4edef3c3c9d9bf0a32164ac) · [Shipped runtime](https://github.com/danielbao11/IntentForge/tree/v1.1.4)
+
 ## Reproduce a hosted deployment
 
 Use Node 24, authenticate Wrangler to the intended Free account, then install the lockfile and build the assets with `npm ci` and `npm run build`. The repository lockfile pins Wrangler 4.171.1. The commands below use that installed executable for both local verification and deployment. For an existing verified service, rebuild the assets and deploy the same verified binding mode. The storage-first sequence applies when bringing up a new service.
