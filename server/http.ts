@@ -52,6 +52,7 @@ import {
   requestPreflight,
   readExplicitDecision,
   TARGET_SCOPE_REVISION,
+  CORRECTIVE_SCOPE_REVISION,
   PROMPT_REVISION,
   DECISION_APPLICABILITY_REVISION,
   STANDING_RATE_REVISION,
@@ -68,6 +69,7 @@ export interface Options {
   interpreterRevision?:
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
+    | typeof CORRECTIVE_SCOPE_REVISION
     | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION

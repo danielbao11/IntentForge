@@ -37,11 +37,14 @@ if (earlier)
     ].includes(earlier),
   );
 const revisions = earlier
-  ? [engine.TARGET_SCOPE_REVISION, engine.PROMPT_REVISION]
+  ? [
+      engine.TARGET_SCOPE_REVISION,
+      engine.CORRECTIVE_SCOPE_REVISION ?? engine.PROMPT_REVISION,
+    ]
   : [
       engine.DIRECTIVE_REVISION,
       engine.TARGET_SCOPE_REVISION,
-      engine.PROMPT_REVISION,
+      engine.CORRECTIVE_SCOPE_REVISION ?? engine.PROMPT_REVISION,
     ];
 if (!earlier)
   assert.deepEqual(revisions, [

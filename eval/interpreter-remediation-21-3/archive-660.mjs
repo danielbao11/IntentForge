@@ -9,11 +9,13 @@ const [sourcePath, dataPath] = process.argv.slice(2);
 assert(sourcePath && dataPath);
 const root = resolve(dataPath);
 const file = (path) => pathToFileURL(resolve(sourcePath, path));
-const { TARGET_SCOPE_REVISION, PROMPT_REVISION } = await import(
-  file("server/ai.ts")
-);
+const { TARGET_SCOPE_REVISION, CORRECTIVE_SCOPE_REVISION, PROMPT_REVISION } =
+  await import(file("server/ai.ts"));
 const { replayRecorded } = await import(file("eval/recorded-proposal.mjs"));
-const arms = [TARGET_SCOPE_REVISION, PROMPT_REVISION].map((revision) => ({
+const arms = [
+  TARGET_SCOPE_REVISION,
+  CORRECTIVE_SCOPE_REVISION ?? PROMPT_REVISION,
+].map((revision) => ({
   revision,
   replayRecorded,
 }));

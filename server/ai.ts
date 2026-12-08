@@ -1,3 +1,4 @@
+import { corroboratedReplacement, reviewedSetting } from "./setting-proof.ts";
 import { reviewProposalDestination } from "./proposal-destination.ts";
 import { approvedFieldIdentity, titleBoundary } from "./requested-identity.ts";
 import {
@@ -110,9 +111,12 @@ export const DECISION_APPLICABILITY_REVISION = "workshop-interpreter/20.1";
 export const STANDING_RATE_REVISION = "workshop-interpreter/21";
 export const DESTINATION_REVISION = "workshop-interpreter/21.1";
 export const TARGET_SCOPE_REVISION = "workshop-interpreter/21.2";
-export const PROMPT_REVISION = "workshop-interpreter/21.3";
+export const CORRECTIVE_SCOPE_REVISION = "workshop-interpreter/21.3";
+export const PROMPT_REVISION = "workshop-interpreter/22";
+const usesIssuedDecision = (revision: string) =>
+  revision === CORRECTIVE_SCOPE_REVISION || revision === PROMPT_REVISION;
 const usesTargetScope = (revision: string) =>
-  revision === TARGET_SCOPE_REVISION || revision === PROMPT_REVISION;
+  revision === TARGET_SCOPE_REVISION || usesIssuedDecision(revision);
 const usesDestination = (revision: string) =>
   revision === DESTINATION_REVISION || usesTargetScope(revision);
 const usesStandingRate = (revision: string) =>
@@ -210,20 +214,19 @@ export function requestPreflight(
       },
       code: "title_choice_pending",
     };
-  const capacityStatus =
-    revision === PROMPT_REVISION
-      ? issuedCapacityDecision(request)
-      : usesDestination(revision)
-        ? permittedCapacityDecision(request)
-        : usesStandingRate(revision)
-          ? settledCapacityDecision(request)
-          : usesDecisionApplicability(revision)
-            ? effectiveCapacityDecision(request)
-            : usesVerifiedSelection(revision)
-              ? currentCapacityDecision(request)
-              : revision === RATE_DIRECTIVE_REVISION
-                ? capacityDecision(request)
-                : undefined;
+  const capacityStatus = usesIssuedDecision(revision)
+    ? issuedCapacityDecision(request)
+    : usesDestination(revision)
+      ? permittedCapacityDecision(request)
+      : usesStandingRate(revision)
+        ? settledCapacityDecision(request)
+        : usesDecisionApplicability(revision)
+          ? effectiveCapacityDecision(request)
+          : usesVerifiedSelection(revision)
+            ? currentCapacityDecision(request)
+            : revision === RATE_DIRECTIVE_REVISION
+              ? capacityDecision(request)
+              : undefined;
   if (
     capacityStatus &&
     capacityStatus.final === undefined &&
@@ -612,10 +615,9 @@ export function readExplicitDirective(
     ? readFieldSpecification(context.request, context.sources)
     : undefined;
   const fieldOp = originalField?.ops[0];
-  const issued =
-    revision === PROMPT_REVISION
-      ? issuedCapacityDirective(context.request, context.sources, sourceTitles)
-      : undefined;
+  const issued = usesIssuedDecision(revision)
+    ? issuedCapacityDirective(context.request, context.sources, sourceTitles)
+    : undefined;
   const proposal =
     issued ??
     (fieldOp?.op === "addField" &&
@@ -663,6 +665,14 @@ export function readExplicitDirective(
       : undefined) ??
     (usesStandingRate(revision)
       ? groundedWorkshopRate(
+          context.request,
+          context.sources,
+          context.spec,
+          sourceTitles,
+        )
+      : undefined) ??
+    (revision === PROMPT_REVISION
+      ? reviewedSetting(
           context.request,
           context.sources,
           context.spec,
@@ -725,7 +735,7 @@ export function readExplicitDecision(
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
   const proposal = readExplicitDirective(context, revision, sourceTitles);
-  return proposal && revision === PROMPT_REVISION
+  return proposal && usesIssuedDecision(revision)
     ? reviewProposalDestination(context.request, proposal)
     : proposal;
 }
@@ -738,6 +748,7 @@ export async function interpret(
   revision:
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
+    | typeof CORRECTIVE_SCOPE_REVISION
     | typeof DESTINATION_REVISION
     | typeof STANDING_RATE_REVISION
     | typeof DECISION_APPLICABILITY_REVISION
@@ -1211,23 +1222,63 @@ export async function interpret(
         }
         return validateFull(checked);
       };
+      let verifiedReplacementExpense: number | undefined;
+      const validateReplacement = () => {
+        if (
+          revision !== PROMPT_REVISION ||
+          repair ||
+          !passages ||
+          context.previousRequest ||
+          context.thread.length
+        )
+          return;
+        const result = corroboratedReplacement(
+          parsed,
+          context.request,
+          context.sources,
+          context.spec,
+        );
+        if (!result) return;
+        const op = result.proposal.ops[0];
+        if (op.op === "set" && op.target === "priceCents") {
+          if (
+            pricingBoundary(context.request) ||
+            priceScopeClarification(
+              context.request,
+              op.value,
+              result.proposal.refs,
+              context.sources,
+            )
+          )
+            return;
+          priceReading = { evidence: result.evidence };
+        }
+        const checked = validateFull(result.proposal);
+        if (
+          checked.kind === "proposal" &&
+          op.op === "set" &&
+          op.target === "expenseCents"
+        )
+          verifiedReplacementExpense = op.value;
+        return checked;
+      };
       let output: Output;
       try {
         output = validate(parsed);
       } catch (error) {
         const recovered =
           error instanceof Problem && error.code === "invalid_model_output"
-            ? validatePriceSelection()
+            ? (validatePriceSelection() ?? validateReplacement())
             : undefined;
         if (!recovered) throw error;
         output = recovered;
       }
       if (output === priceSelectionMismatch)
-        output = validatePriceSelection() ?? output;
+        output = validatePriceSelection() ?? validateReplacement() ?? output;
       if (usesTargetScope(revision) && output.kind === "proposal") {
         const titleOp = output.ops.length === 1 ? output.ops[0] : undefined;
         const uncertainTitle =
-          revision === PROMPT_REVISION &&
+          usesIssuedDecision(revision) &&
           titleOp?.op === "set" &&
           titleOp.target === "title"
             ? titleBoundary(
@@ -1270,15 +1321,14 @@ export async function interpret(
           !context.previousRequest &&
           !context.thread.length
         ) {
-          const identity =
-            revision === PROMPT_REVISION
-              ? approvedFieldIdentity(
-                  context.request,
-                  op.field,
-                  output.refs,
-                  context.sources,
-                )
-              : undefined;
+          const identity = usesIssuedDecision(revision)
+            ? approvedFieldIdentity(
+                context.request,
+                op.field,
+                output.refs,
+                context.sources,
+              )
+            : undefined;
           if (identity?.question) {
             const question = identity.question;
             attempts.push({
@@ -1380,7 +1430,7 @@ export async function interpret(
           output.refs,
           context.sources,
           sourceTitles,
-          revision === PROMPT_REVISION
+          usesIssuedDecision(revision)
             ? issuedCapacityDecision
             : usesDestination(revision)
               ? permittedCapacityDecision
@@ -1484,14 +1534,19 @@ export async function interpret(
           return { output: fallback, attempts, code: "money_clarification" };
         }
         const matchedExpense =
-          priceGrounding &&
-          Boolean(passages) &&
-          confirmedExpense(
-            context.request,
-            output,
-            context.sources,
-            sourceTitles,
-          );
+          (verifiedReplacementExpense !== undefined &&
+            output.ops.length === 1 &&
+            op.op === "set" &&
+            op.target === "expenseCents" &&
+            op.value === verifiedReplacementExpense) ||
+          (priceGrounding &&
+            Boolean(passages) &&
+            confirmedExpense(
+              context.request,
+              output,
+              context.sources,
+              sourceTitles,
+            ));
         const numeric =
           matchedPrice || matchedExpense
             ? undefined
@@ -1577,7 +1632,7 @@ export async function interpret(
           };
         }
       }
-      if (revision === PROMPT_REVISION && output.kind === "proposal") {
+      if (usesIssuedDecision(revision) && output.kind === "proposal") {
         const evaluated = reviewProposalDestination(context.request, output);
         if (evaluated.kind !== "proposal") {
           attempts.push({

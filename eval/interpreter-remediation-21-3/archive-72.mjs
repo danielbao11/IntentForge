@@ -22,7 +22,7 @@ const { bindingInput, checkBindingInput } = await imp(
 const engine = await imp(sourcePath, "server/ai.ts");
 const arms = {
   released: engine.TARGET_SCOPE_REVISION,
-  candidate: engine.PROMPT_REVISION,
+  candidate: engine.CORRECTIVE_SCOPE_REVISION ?? engine.PROMPT_REVISION,
 };
 assert.deepEqual(Object.values(arms), [
   "workshop-interpreter/21.2",
