@@ -1,5 +1,9 @@
 # Implementation status
 
+## The 720-request transfer study
+
+On 720 new synthetic requests, interpreter 18.1 produced 58/432 valid changes with the right operation and source. Candidate 22.1 produced 54/432. It gained 0 valid results, lost 4 previously exact responses, and introduced 0 new or changed wrong drafts. It drafted an edit on 20/183 protected controls. It missed the prespecified conditions for promotion. The public workshop continues to use 18.1. [720-case comparison and decision](https://github.com/danielbao11/IntentForge/blob/e588d1bbea0821e47df643d4a2c53eea1747c6a2/eval/interpreter-transfer-720/RESULTS.md) · [Case-level trace diagnosis](https://github.com/danielbao11/IntentForge/blob/e588d1bbea0821e47df643d4a2c53eea1747c6a2/eval/interpreter-transfer-720/DIAGNOSIS.md) · [Independent research PDF](https://github.com/danielbao11/IntentForge/blob/e588d1bbea0821e47df643d4a2c53eea1747c6a2/docs/evidence/IntentForge-Research-22-1-720.pdf) · [Contributor-selected citation audit](https://github.com/danielbao11/IntentForge/blob/e588d1bbea0821e47df643d4a2c53eea1747c6a2/eval/structured-recovery-378/README.md)
+
 ## Interpreter 21.2 release decision
 
 On 600 new synthetic workshop requests with a local model, released interpreter 18.1 completed 33/360 valid changes with the expected operation and source. Candidate 21.2 completed 39/360. Wrong drafts across all cases went from 19 to 13. The candidate introduced 0 new or changed wrong drafts and lost 5 earlier exact outcomes. It missed the registered release conditions. The public app stays on v1.1.4. [600-case results](https://github.com/danielbao11/IntentForge/blob/c389d7aec9bc81b0ada10a6722ac88578f679e75/eval/interpreter-confirmation-600/RESULTS.md)
