@@ -35,9 +35,10 @@ export function citedPriceQuestion(
   const { sourceId, quote } = passages[pointer];
   const source = sources.find((s) => s.id === sourceId);
   if (!source || source.truncated || source.id === "brief") return;
-  const matches = humanPriceChoices(source.text).filter(
-    (choice) => choice.quote === quote,
-  );
+  // Stored interpreter 22.2 responses must retain their original quotation wording.
+  const matches = humanPriceChoices(source.text, {
+    policy: "interpreter-22.2",
+  }).filter((choice) => choice.quote === quote);
   if (matches.length !== 1 || matches[0].cents !== cents) return;
   const title = titles?.get(source.id);
   const label = source.id.startsWith("request-")

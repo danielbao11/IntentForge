@@ -1,5 +1,9 @@
 import { caps } from "./validation.ts";
-import { exactEvenSuffix, spelledDollarTokens } from "./human-spelled-price.ts";
+import {
+  amountLabels,
+  type AmountLabelPolicy,
+  spelledDollarTokens,
+} from "./human-spelled-price.ts";
 import { citedTicketUnit } from "./ticket-unit.ts";
 
 // Match the whole printed number first. Invalid grouping and excess precision
@@ -11,7 +15,6 @@ const amount = new RegExp(
   String.raw`(?<![\p{L}\p{N}_$.,])(?:USD[ \t]+(${numeral})${centUnit}|(${numeral})[ \t]+USD[ \t]+cents?\b|(?:(?:US[ \t]*)?\$[ \t]*|USD[ \t]+)(${numeral})(?:[ \t]+(?:US[ \t]+)?dollars?\b)?|(${numeral})[ \t]+(?:(?:US[ \t]+)?dollars?|USD)\b|(${numeral})${centUnit})(?:${compoundJoin}(${numeral})${centUnit})?(?![\p{L}\p{N}_]|[.,]\d)`,
   "giu",
 );
-const explicitEven = new RegExp("^" + exactEvenSuffix, "i");
 const whole = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
 const foreign =
   /[€£¥]|\b(?:CAD|AUD|NZD|EUR|GBP|JPY|SGD|HKD|MXN|CHF|CNY|RMB|INR|euros?|pounds?|yen|pesos?|rupees?|Canadian|Australian)\b|\b(?:CA|AU|NZ|HK|S)\$/i;
@@ -53,7 +56,11 @@ function hasUnsafeBoundary(before: string, after: string) {
   );
 }
 
-function tokens(text: string, allowOlderLabels = false) {
+function tokens(
+  text: string,
+  allowOlderLabels = false,
+  policy: AmountLabelPolicy = "contributor",
+) {
   const numeric = [...text.matchAll(amount)].flatMap((match) => {
     const [, currencyCents, suffixCents, prefix, suffix, bareCents, extra] =
       match;
@@ -95,7 +102,7 @@ function tokens(text: string, allowOlderLabels = false) {
       !centsOnly &&
       fraction === undefined &&
       !extra &&
-      explicitEven.exec(after);
+      amountLabels[policy].numericEven.exec(after);
     if (!even) return [token];
     const extended = {
       ...token,
@@ -106,7 +113,7 @@ function tokens(text: string, allowOlderLabels = false) {
     // The server still recognizes a shorter label shown by a previously opened client.
     return allowOlderLabels ? [extended, token] : [extended];
   });
-  const spelled = spelledDollarTokens(text).filter(
+  const spelled = spelledDollarTokens(text, allowOlderLabels, policy).filter(
     (token) =>
       !hasUnsafeBoundary(text.slice(0, token.start), text.slice(token.end)),
   );
@@ -115,9 +122,9 @@ function tokens(text: string, allowOlderLabels = false) {
 
 export function humanPriceChoices(
   text: string,
-  options?: { allowOlderLabels: true },
+  options?: { allowOlderLabels?: true; policy?: AmountLabelPolicy },
 ) {
-  const all = tokens(text, options?.allowOlderLabels);
+  const all = tokens(text, options?.allowOlderLabels, options?.policy);
   const passages = new Set(
     text
       .split(/(?<=[.!?])\s+|[;\r\n]+/)

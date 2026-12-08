@@ -103,7 +103,11 @@ const parts = (s: string) =>
     .map((x) => x.trim())
     .filter(Boolean);
 
-function hasWindow(line: string, target: NumericTarget) {
+function hasWindow(
+  line: string,
+  target: NumericTarget,
+  distinguishMedia: boolean,
+) {
   if (
     recurrence.test(line) ||
     datedInterval.test(line) ||
@@ -113,6 +117,16 @@ function hasWindow(line: string, target: NumericTarget) {
   for (const m of line.matchAll(temporal)) {
     const rest = line.slice(m.index + m[0].length);
     const before = line.slice(0, m.index);
+    // The date can identify the board containing a quote. A following qualifier
+    // on the setting itself (e.g. “only in June”) is still checked separately.
+    if (
+      distinguishMedia &&
+      /^(?:on|in) /i.test(m[0]) &&
+      /^[’']s (?:[\p{L}-]+ ){0,2}(?:board|poster|flyer|sign|leaflet|brochure)\b/iu.test(
+        rest,
+      )
+    )
+      continue;
     // The room already distinguishes new registrations from records quoted
     // earlier. A standing price from now on has no separate expiry or schedule.
     if (/^(?:from|as of|starting|effective) today$/i.test(m[0])) continue;
@@ -160,10 +174,29 @@ function datedSetting(
   quotes: readonly string[],
   isRequest: boolean,
   value: number,
+  distinguishMedia: boolean,
 ) {
   const lines = parts(text);
   return lines.some((line, i) => {
-    if (!hasWindow(line, target)) return false;
+    const retiredPriceDisplay =
+      distinguishMedia &&
+      target === "priceCents" &&
+      /\b(?:was|were|has been|have been) (?:wiped off|erased|removed|taken down|retired|discarded|superseded)\b/i.test(
+        line,
+      ) &&
+      !operative.test(line) &&
+      !activeWindow.test(line) &&
+      lines
+        .slice(i + 1)
+        .some(
+          (next) =>
+            /\b(?:from now on|going forward|all future|standing|permanent)\b/i.test(
+              next,
+            ) &&
+            units.priceCents.test(next) &&
+            currencyFacts(next).some((f) => f.cents === value),
+        );
+    if (!hasWindow(line, target, retiredPriceDisplay)) return false;
     const original = units[target].test(line);
     const cited = quotes.some((q) => q.includes(line) || line.includes(q));
     const anaphor =
@@ -242,13 +275,14 @@ export function reviewSettingApplicability(
   request: string,
   output: Output,
   sources: readonly Source[],
+  distinguishMedia = false,
 ): Output {
   if (output.kind !== "proposal") return output;
   for (const op of output.ops) {
     if (op.op !== "set" || op.target === "title") continue;
     const cited = output.refs;
     const scoped =
-      datedSetting(request, op.target, [], true, op.value) ||
+      datedSetting(request, op.target, [], true, op.value, distinguishMedia) ||
       sources.some((s) => {
         if (s.text === request) return false;
         const refs = cited
@@ -256,7 +290,14 @@ export function reviewSettingApplicability(
           .map((r) => r.quote);
         return (
           !!refs.length &&
-          datedSetting(s.text, op.target, refs, false, op.value)
+          datedSetting(
+            s.text,
+            op.target,
+            refs,
+            false,
+            op.value,
+            distinguishMedia,
+          )
         );
       });
     if (scoped)

@@ -1,3 +1,4 @@
+import { selectedEditScope } from "./selected-edit-scope.ts";
 import { citedPriceQuestion } from "./cited-price-question.ts";
 import {
   controllingSource,
@@ -124,8 +125,11 @@ export const CORRECTIVE_SCOPE_REVISION = "workshop-interpreter/21.3";
 export const SETTING_PROOF_REVISION = "workshop-interpreter/22";
 export const CALENDAR_SCOPE_REVISION = "workshop-interpreter/22.1";
 export const PROMPT_REVISION = "workshop-interpreter/22.2";
+export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
+const usesDelegatedDecision = (revision: string) =>
+  revision === PROMPT_REVISION || revision === SELECTED_EDIT_REVISION;
 const usesCalendarScope = (revision: string) =>
-  revision === CALENDAR_SCOPE_REVISION || revision === PROMPT_REVISION;
+  revision === CALENDAR_SCOPE_REVISION || usesDelegatedDecision(revision);
 const usesSettingProof = (revision: string) =>
   revision === SETTING_PROOF_REVISION || usesCalendarScope(revision);
 const usesIssuedDecision = (revision: string) =>
@@ -245,7 +249,7 @@ export function requestPreflight(
   if (
     capacityStatus &&
     capacityStatus.final === undefined &&
-    !(revision === PROMPT_REVISION && signedCount(request)) &&
+    !(usesDelegatedDecision(revision) && signedCount(request)) &&
     !/\b(?:tickets?|price|expenses?|dropdown|registration field|workshop title)\b/i.test(
       request,
     )
@@ -632,7 +636,7 @@ export function readExplicitDirective(
     : undefined;
   const fieldOp = originalField?.ops[0];
   const issued =
-    (revision === PROMPT_REVISION
+    (usesDelegatedDecision(revision)
       ? licensedCapacity(context.request, context.sources, sourceTitles)
       : undefined) ??
     (usesIssuedDecision(revision)
@@ -755,10 +759,33 @@ function reviewProposal(
   revision: string,
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
-  const selected =
-    revision === PROMPT_REVISION
-      ? controllingSource(context.request, context.sources, sourceTitles)
-      : undefined;
+  const selected = usesDelegatedDecision(revision)
+    ? controllingSource(context.request, context.sources, sourceTitles)
+    : undefined;
+  // Even when the contributor mentions competing document titles, an edit
+  // resting wholly on one cited source is bounded by what that source says.
+  // Unselected evidence may veto a proposal, never repair or authorize one.
+  if (
+    !selected &&
+    revision === SELECTED_EDIT_REVISION &&
+    output.kind === "proposal"
+  ) {
+    const ids = new Set(output.refs.map((ref) => ref.sourceId));
+    const cited =
+      ids.size === 1
+        ? context.sources.find((doc) => ids.has(doc.id) && !doc.truncated)
+        : undefined;
+    if (cited) {
+      const scoped = selectedEditScope(
+        output,
+        context.request,
+        cited,
+        sourceTitles?.get(cited.id),
+      );
+      if (scoped.kind !== "proposal")
+        return { output: scoped, code: "selected_edit_scope" };
+    }
+  }
   if (selected && output.kind === "proposal") {
     const outside = externalDestination(context.request, selected.text);
     if (outside)
@@ -766,7 +793,18 @@ function reviewProposal(
         output: { kind: "unsupported" as const, reason: outside },
         code: "unsupported_destination",
       };
-    const updated = reviewDelegated(context.request, output, selected);
+    const scoped =
+      revision === SELECTED_EDIT_REVISION
+        ? selectedEditScope(
+            output,
+            context.request,
+            selected,
+            sourceTitles?.get(selected.id),
+          )
+        : output;
+    if (scoped.kind !== "proposal")
+      return { output: scoped, code: "selected_edit_scope" };
+    const updated = reviewDelegated(context.request, scoped, selected);
     if (updated !== output && updated.kind !== "proposal")
       return { output: updated, code: "decision_evidence_incomplete" };
     if (updated !== output) {
@@ -794,7 +832,12 @@ function reviewProposal(
   if (destination !== output)
     return { output: destination, code: "destination_mismatch" };
   const applicable = usesCalendarScope(revision)
-    ? reviewSettingApplicability(context.request, output, context.sources)
+    ? reviewSettingApplicability(
+        context.request,
+        output,
+        context.sources,
+        revision === SELECTED_EDIT_REVISION,
+      )
     : output;
   return {
     output: applicable,
@@ -831,6 +874,7 @@ export async function interpret(
   actor: string,
   context: ReturnType<typeof freezeContext>,
   revision:
+    | typeof SELECTED_EDIT_REVISION
     | typeof CALENDAR_SCOPE_REVISION
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
@@ -1246,7 +1290,7 @@ export async function interpret(
     try {
       const parsed: unknown = JSON.parse(reply.text);
       if (
-        revision === PROMPT_REVISION &&
+        usesDelegatedDecision(revision) &&
         !repair &&
         passages &&
         !context.previousRequest &&
