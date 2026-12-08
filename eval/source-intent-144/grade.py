@@ -19,7 +19,16 @@ def compute():
     groups={row["id"]:row for row in load("groups.json")}
     rows=[json.loads(s) for s in (HERE/"outcomes.ndjson").read_bytes().splitlines() if s]
     table={(row["id"],row["arm"]):row for row in rows}
-    assert len(cases)==len(gold)==len(groups)==144
+    ids=[row["id"] for row in cases]
+    assert len(ids)==len(set(ids))==144 and set(ids)==set(gold)==set(groups)
+    assert len(set(row["scenario"] for row in groups.values()))==24
+    assert set(Counter(row["scenario"] for row in groups.values()).values())=={6}
+    assert len(set(row["frame"] for row in groups.values()))==72
+    assert set(Counter(row["frame"] for row in groups.values()).values())=={2}
+    run=load("run.json")
+    assert run["planned"]==run["completed"]==432 and run["stopped"] is None and run["unresolved"]==0, "An incomplete or stopped run cannot be scored for promotion."
+    schedule=[(case_id,ARMS[(i+j)%3]) for i,case_id in enumerate(ids) for j in range(3)]
+    assert [(r["id"],r["arm"]) for r in rows]==schedule, "Missing or reordered original arm"
     assert Counter(v["kind"] for v in gold.values())=={"proposal":96,"clarification":24,"unsupported":24}
     assert len(rows)==len(table)==432
     counts={a:Counter() for a in ARMS}
