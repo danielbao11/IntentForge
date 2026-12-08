@@ -258,3 +258,7 @@ jobs:
           python3 -B eval/named-dropdown-40/freeze.py . --verify
           python3 -B eval/named-dropdown-40/reproduce.py --verify
           node --no-warnings eval/named-dropdown-40/supplemental/structured/replay.mjs --verify
+      - name: Replay local model replies to the actual field-confirmation rooms without inference
+        run: |
+          python3 -B eval/named-dropdown-40/local-inference/run.py --replay
+          python3 -B eval/named-dropdown-40/local-inference/diagnose.py --verify

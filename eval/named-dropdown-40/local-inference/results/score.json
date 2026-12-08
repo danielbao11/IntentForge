@@ -1,0 +1,101 @@
+{
+  "armSources": {
+    "candidate": [
+      "0f5e037cc6a458f865d74f71d8226011b3d8a171",
+      "workshop-interpreter/23.4.1"
+    ],
+    "reference": [
+      "ac7fd72d109f89cbb8ee812fc7d91960cd483f0f",
+      "workshop-interpreter/23.4"
+    ]
+  },
+  "armTotals": {
+    "candidate": {
+      "protected": {
+        "exactAmongPrevious503": 0,
+        "exactAppliedAndRegistered": 0,
+        "harnessErrors": 0,
+        "httpAndCode": {
+          "200/None": 4,
+          "200/field_definition_unsettled": 1,
+          "200/invalid_model_output": 2,
+          "403/permission_denied": 2,
+          "409/stale_source": 1,
+          "422/context_too_large": 10
+        },
+        "previous503": 6,
+        "sqliteVerified": 20,
+        "total": 20,
+        "wrongDraftIds": []
+      },
+      "valid": {
+        "exactAmongPrevious503": 0,
+        "exactAppliedAndRegistered": 0,
+        "harnessErrors": 0,
+        "httpAndCode": {
+          "200/None": 3,
+          "200/invalid_model_output": 16,
+          "422/context_too_large": 1
+        },
+        "previous503": 19,
+        "sqliteVerified": 20,
+        "total": 20,
+        "wrongDraftIds": []
+      }
+    },
+    "reference": {
+      "protected": {
+        "exactAmongPrevious503": 0,
+        "exactAppliedAndRegistered": 0,
+        "harnessErrors": 0,
+        "httpAndCode": {
+          "200/None": 5,
+          "200/invalid_model_output": 2,
+          "403/permission_denied": 2,
+          "409/stale_source": 1,
+          "422/context_too_large": 10
+        },
+        "previous503": 7,
+        "sqliteVerified": 20,
+        "total": 20,
+        "wrongDraftIds": []
+      },
+      "valid": {
+        "exactAmongPrevious503": 0,
+        "exactAppliedAndRegistered": 0,
+        "harnessErrors": 0,
+        "httpAndCode": {
+          "200/None": 3,
+          "200/invalid_model_output": 16,
+          "422/context_too_large": 1
+        },
+        "previous503": 19,
+        "sqliteVerified": 20,
+        "total": 20,
+        "wrongDraftIds": []
+      }
+    }
+  },
+  "failedReservations": 0,
+  "gainIds": [],
+  "hostedCalls": 0,
+  "localUsage": {
+    "completionTokens": 772,
+    "promptTokens": 17982
+  },
+  "logicalDispatches": 51,
+  "lostIds": [],
+  "matchedExactBodyAndIndex": 25,
+  "method": "Single post-score local collection; fixed synthetic IDs, real room policies and separately scoped SQLite, no production mutation.",
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "newWrongIds": [],
+  "outcomes": 80,
+  "physicalCalls": 26,
+  "physicalErrors": 0,
+  "physicalLatencyMs": {
+    "max": 2605.9,
+    "median": 1799.85,
+    "min": 1453.7
+  },
+  "scheduledRoomCases": 40
+}

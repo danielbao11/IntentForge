@@ -30,6 +30,8 @@ If the agreed field is called “Pen repair level” and the source assigns the 
 
 On 40 new synthetic requests with the model disabled, neither 23.4 nor 23.4.1 automatically saved an exact field on the 20 valid requests. Both produced zero incorrect drafts on 20 controls. When given the contributor’s field and selected source, the structured editor saved all 20 valid changes on both versions. The organizer approved each change, a new attendee submitted an answer, and earlier quotes and answers survived reopening. These runs used synthetic contributor selections. [Independent comparison](eval/named-dropdown-40/README.md) · [Contributor-selected fields](eval/named-dropdown-40/supplemental/structured/README.md) · [Complete workshop review](docs/evidence/IntentForge-Workshop-Final-Review.pdf)
 
+Enabling the local Qwen model on those same 40 requests yielded zero exact proposals on the 19 previously provider-dependent valid cases. Each model reply was valid JSON. Four included the correct key, label and ordered options, but none supplied the complete operation with the required citation. The run used 26 physical local calls. [Actual model replies and recorded replay](eval/named-dropdown-40/local-inference/README.md)
+
 The structured editor saved the exact pending change and its source for all 168 valid misses when supplied with the contributor’s selection. An earlier run failed on 87 pasted notes because the source endpoint rejected line breaks. Both runs are available. [Structured review before and after the fix](eval/structured-recovery-300/README.md) · [Five incorrect automatic drafts](eval/source-intent-300/supplemental/README.md)
 
 <details>

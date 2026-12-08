@@ -26,3 +26,5 @@ python3 -B eval/named-dropdown-40/reproduce.py --verify
 ```
 
 The reproduction extracts each exact source tree in a temporary directory, creates fresh SQLite rooms, checks the preregistered hashes, and compares both regenerated ledgers and the aggregate byte-for-byte. All data and identities are fictional apart from the public source commits.
+
+A separate experiment enabled a local Qwen model on these same requests, then replayed its exact responses in fresh rooms. [Provider-enabled results](local-inference/README.md)
