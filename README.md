@@ -24,6 +24,12 @@ On 180 valid requests, the released interpreter returned 11 exact drafts with th
 
 After that experiment, revision 23.3.1 stopped all five incorrect drafts when replayed against the original model replies. Across 5,736 disclosed cases it retained every previously exact result from 23.2. In a separate 64-case room diagnostic it kept all 13 previously exact valid drafts and stopped seven incorrect ones. These repairs use disclosed cases. The original fresh score still determines the release decision. [Historical replay](eval/interpreter-followup-23-3/README.md) · [Room diagnostic](eval/workshop-scope-probe/retrospective-23-3-1/README.md) · [Interpretation and recovery report](docs/evidence/IntentForge-Interpretation-and-Recovery.pdf)
 
+### Using the exact storage key on a registration question
+
+If the agreed field is called “Pen repair level” and the source assigns the key `pen-repair`, deriving `pen-repair-level` from the label changes its identity. The opt-in reader can now preserve the literal key, label, ordered choices and source version. It saved all 10 previously missed valid definitions in one disclosed study and held all 10 protected requests. [Run a source-defined example](docs/reviewer-request.md#try-a-signed-off-registration-question) · [Reproduce the original and repaired rooms](eval/named-dropdown-20/retrospective-23-4-1/README.md)
+
+On 40 new synthetic requests with the model disabled, neither 23.4 nor 23.4.1 automatically saved an exact field on the 20 valid requests. Both produced zero incorrect drafts on 20 controls. When given the contributor’s field and selected source, the structured editor saved all 20 valid changes on both versions. The organizer approved each change, a new attendee submitted an answer, and earlier quotes and answers survived reopening. These runs used synthetic contributor selections. [Independent comparison](eval/named-dropdown-40/README.md) · [Contributor-selected fields](eval/named-dropdown-40/supplemental/structured/README.md) · [Complete workshop review](docs/evidence/IntentForge-Workshop-Final-Review.pdf)
+
 The structured editor saved the exact pending change and its source for all 168 valid misses when supplied with the contributor’s selection. An earlier run failed on 87 pasted notes because the source endpoint rejected line breaks. Both runs are available. [Structured review before and after the fix](eval/structured-recovery-300/README.md) · [Five incorrect automatic drafts](eval/source-intent-300/supplemental/README.md)
 
 <details>

@@ -257,3 +257,4 @@ jobs:
           python3 -B eval/named-dropdown-20/retrospective-23-4-1/replay.py --verify
           python3 -B eval/named-dropdown-40/freeze.py . --verify
           python3 -B eval/named-dropdown-40/reproduce.py --verify
+          node --no-warnings eval/named-dropdown-40/supplemental/structured/replay.mjs --verify

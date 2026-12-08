@@ -1,0 +1,1620 @@
+{
+  "manifestSha256": "d4804f237cefa824af13cd99399d34bd88417ede997c357382ae96002d01ca1a",
+  "casesSha256": "8b0c5a1e79ea7240e70fc340c52eab1efb77349c12084365de85dc1847f82e85",
+  "modelCalls": 0,
+  "syntheticContributorSuppliedAnswer": true,
+  "arms": {
+    "reference": {
+      "commit": "ac7fd72d109f89cbb8ee812fc7d91960cd483f0f",
+      "revision": "workshop-interpreter/23.4",
+      "attempted": 20,
+      "completed": 20,
+      "passageCoversEntireDefinition": 2,
+      "rows": [
+        {
+          "id": "intake-a2d218d42",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "underlay9",
+              "label": "Mat orientation",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Portrait",
+                "Landscape"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-f5476bdd1",
+            "version": 1,
+            "quote": "Add optional registration dropdown “Mat orientation” using underlay9 for storage.",
+            "coveredComponents": [
+              "underlay9",
+              "Mat orientation"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "underlay9": "Landscape"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-a02abfb7d",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "jet_2",
+              "label": "Flame adjustment",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Observe",
+                "Try with help",
+                "Work alone"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-3ebf91042",
+            "version": 3,
+            "quote": "Optional registration dropdown headed Flame adjustment.",
+            "coveredComponents": [
+              "Flame adjustment"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "jet_2": "Work alone"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-1e86d64be",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "pulley7",
+              "label": "Rope handling",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "New to ropes",
+                "Have belayed"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-c60c0e4fb",
+            "version": 1,
+            "quote": "For the optional registration dropdown, ask “Rope handling”.",
+            "coveredComponents": [
+              "Rope handling"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "pulley7": "Have belayed"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-d745ecfdc",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "night_04",
+              "label": "Tripod comfort",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Need help",
+                "Can set up"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-f6b8d49a0",
+            "version": 1,
+            "quote": "For future bookings add optional select “Tripod comfort”, stored as night_04.",
+            "coveredComponents": [
+              "night_04",
+              "Tripod comfort"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "night_04": "Can set up"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-4629e64fa",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "rail_s2",
+              "label": "Riding confidence",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Watch first",
+                "Happy to ride"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-d2ef0723d",
+            "version": 2,
+            "quote": "For the rail workshop's signups make an optional dropdown, Riding confidence.",
+            "coveredComponents": [
+              "Riding confidence"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "rail_s2": "Happy to ride"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-398274a54",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "cast_trial",
+              "label": "Reel hand",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Left hand",
+                "Right hand",
+                "Either hand"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-f63b24eca",
+            "version": 2,
+            "quote": "Casting signup needs a dropdown called Reel hand, key cast_trial.",
+            "coveredComponents": [
+              "cast_trial",
+              "Reel hand"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "cast_trial": "Either hand"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-0c51584ba",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "wb_73",
+              "label": "Wash method",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Brush wash",
+                "Sponge wash"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-d8c74ae50",
+            "version": 1,
+            "quote": "Please add this optional question to the workshop signup: Wash method.",
+            "coveredComponents": [
+              "Wash method"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "wb_73": "Sponge wash"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-754e34fef",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "case_route",
+              "label": "Where to start",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Bench",
+                "Floor",
+                "No preference"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-eafc773b6",
+            "version": 2,
+            "quote": "Label it Where to start and store it as case_route.",
+            "coveredComponents": [
+              "case_route",
+              "Where to start"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "case_route": "No preference"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-4d5a65e1c",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "vane_20",
+              "label": "Compass practice",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "New navigator",
+                "Familiar with bearings"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-d709d2fb8",
+            "version": 3,
+            "quote": "Field label: Compass practice",
+            "coveredComponents": [
+              "Compass practice"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "vane_20": "Familiar with bearings"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-2e03d1b10",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "murmur_6",
+              "label": "Listening position",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "At the desk",
+                "In the room"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-9174b9d30",
+            "version": 3,
+            "quote": "For workshop signup, add optional select field Listening position.",
+            "coveredComponents": [
+              "Listening position"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "murmur_6": "In the room"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-760cd199a",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "feed3",
+              "label": "Wood grain reading",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Just learning",
+                "Can spot grain"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-819c5cd55",
+            "version": 2,
+            "quote": "Workshop booking: the new dropdown Wood grain reading uses feed3 as its key.",
+            "coveredComponents": [
+              "feed3",
+              "Wood grain reading"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "feed3": "Can spot grain"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-1f18bd82c",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "ferment_12",
+              "label": "Jar size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Small jar",
+                "Quart jar"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-672d8a08f",
+            "version": 2,
+            "quote": "New optional select for pickling registrations: Jar size (key ferment_12).",
+            "coveredComponents": [
+              "ferment_12",
+              "Jar size"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "ferment_12": "Quart jar"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-0cd225c9d",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "moss_19",
+              "label": "Moss ID practice",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "First look",
+                "Some field work"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-41f110587",
+            "version": 3,
+            "quote": "To our field booking form add optional dropdown “Moss ID practice” (moss_19), choices First look then Some field work.",
+            "coveredComponents": [
+              "moss_19",
+              "Moss ID practice",
+              "First look",
+              "Some field work"
+            ],
+            "coversEntireDefinition": true
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "moss_19": "Some field work"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-2e0300759",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "lift_j4",
+              "label": "Jacking experience",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Never tried",
+                "Have raised a bike"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-5154bfb67",
+            "version": 1,
+            "quote": "Heading: Jacking experience.",
+            "coveredComponents": [
+              "Jacking experience"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "lift_j4": "Have raised a bike"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-3ef7ce023",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "teeth_8",
+              "label": "Blade practice",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "First blade",
+                "Have set teeth"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-50d401b97",
+            "version": 3,
+            "quote": "Key teeth_8, display label Blade practice, ordered choices First blade, Have set teeth.",
+            "coveredComponents": [
+              "teeth_8",
+              "Blade practice",
+              "First blade",
+              "Have set teeth"
+            ],
+            "coversEntireDefinition": true
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "teeth_8": "Have set teeth"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-cc164fc51",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "m2_pref",
+              "label": "Weaving width",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Narrow band",
+                "Wide band"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-2e04e852a",
+            "version": 3,
+            "quote": "Label: Weaving width",
+            "coveredComponents": [
+              "Weaving width"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "m2_pref": "Wide band"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-d49473a2e",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "zh2",
+              "label": "Inkstone use",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Never used one",
+                "Grind my own ink"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-35dfda63e",
+            "version": 1,
+            "quote": "Optional signup select: Inkstone use.",
+            "coveredComponents": [
+              "Inkstone use"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "zh2": "Grind my own ink"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-3463deff2",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "loopa9",
+              "label": "Preferred loop",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Small loop",
+                "Large loop"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-3e6da480e",
+            "version": 2,
+            "quote": "I'd like a new dropdown on our workshop form with the label Preferred loop and ID loopa9.",
+            "coveredComponents": [
+              "loopa9",
+              "Preferred loop"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "loopa9": "Large loop"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-b652d5f6b",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "keyring5",
+              "label": "Lock experience",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "No experience",
+                "Cut a key"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-281f7dcf7",
+            "version": 1,
+            "quote": "The signup question is Lock experience, optional, key keyring5.",
+            "coveredComponents": [
+              "keyring5",
+              "Lock experience"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "keyring5": "Cut a key"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-f7c3adcb0",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "chisel_slot",
+              "label": "Lettering angle",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Square cut",
+                "Slanted cut"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-3ad39079a",
+            "version": 2,
+            "quote": "Stone lettering registration needs the optional dropdown Lettering angle.",
+            "coveredComponents": [
+              "Lettering angle"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "chisel_slot": "Slanted cut"
+          },
+          "reopenedDraftAndAppliedData": true
+        }
+      ]
+    },
+    "candidate": {
+      "commit": "0f5e037cc6a458f865d74f71d8226011b3d8a171",
+      "revision": "workshop-interpreter/23.4.1",
+      "attempted": 20,
+      "completed": 20,
+      "passageCoversEntireDefinition": 2,
+      "rows": [
+        {
+          "id": "intake-a2d218d42",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "underlay9",
+              "label": "Mat orientation",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Portrait",
+                "Landscape"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-f5476bdd1",
+            "version": 1,
+            "quote": "Add optional registration dropdown “Mat orientation” using underlay9 for storage.",
+            "coveredComponents": [
+              "underlay9",
+              "Mat orientation"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "underlay9": "Landscape"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-a02abfb7d",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "jet_2",
+              "label": "Flame adjustment",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Observe",
+                "Try with help",
+                "Work alone"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-3ebf91042",
+            "version": 3,
+            "quote": "Optional registration dropdown headed Flame adjustment.",
+            "coveredComponents": [
+              "Flame adjustment"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "jet_2": "Work alone"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-1e86d64be",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "pulley7",
+              "label": "Rope handling",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "New to ropes",
+                "Have belayed"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-c60c0e4fb",
+            "version": 1,
+            "quote": "For the optional registration dropdown, ask “Rope handling”.",
+            "coveredComponents": [
+              "Rope handling"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "pulley7": "Have belayed"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-d745ecfdc",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "night_04",
+              "label": "Tripod comfort",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Need help",
+                "Can set up"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-f6b8d49a0",
+            "version": 1,
+            "quote": "For future bookings add optional select “Tripod comfort”, stored as night_04.",
+            "coveredComponents": [
+              "night_04",
+              "Tripod comfort"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "night_04": "Can set up"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-4629e64fa",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "rail_s2",
+              "label": "Riding confidence",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Watch first",
+                "Happy to ride"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-d2ef0723d",
+            "version": 2,
+            "quote": "For the rail workshop's signups make an optional dropdown, Riding confidence.",
+            "coveredComponents": [
+              "Riding confidence"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "rail_s2": "Happy to ride"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-398274a54",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "cast_trial",
+              "label": "Reel hand",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Left hand",
+                "Right hand",
+                "Either hand"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-f63b24eca",
+            "version": 2,
+            "quote": "Casting signup needs a dropdown called Reel hand, key cast_trial.",
+            "coveredComponents": [
+              "cast_trial",
+              "Reel hand"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "cast_trial": "Either hand"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-0c51584ba",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "wb_73",
+              "label": "Wash method",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Brush wash",
+                "Sponge wash"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-d8c74ae50",
+            "version": 1,
+            "quote": "Please add this optional question to the workshop signup: Wash method.",
+            "coveredComponents": [
+              "Wash method"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "wb_73": "Sponge wash"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-754e34fef",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "case_route",
+              "label": "Where to start",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Bench",
+                "Floor",
+                "No preference"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-eafc773b6",
+            "version": 2,
+            "quote": "Label it Where to start and store it as case_route.",
+            "coveredComponents": [
+              "case_route",
+              "Where to start"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "case_route": "No preference"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-4d5a65e1c",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "vane_20",
+              "label": "Compass practice",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "New navigator",
+                "Familiar with bearings"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-d709d2fb8",
+            "version": 3,
+            "quote": "Field label: Compass practice",
+            "coveredComponents": [
+              "Compass practice"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "vane_20": "Familiar with bearings"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-2e03d1b10",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "murmur_6",
+              "label": "Listening position",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "At the desk",
+                "In the room"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-9174b9d30",
+            "version": 3,
+            "quote": "For workshop signup, add optional select field Listening position.",
+            "coveredComponents": [
+              "Listening position"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "murmur_6": "In the room"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-760cd199a",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "feed3",
+              "label": "Wood grain reading",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Just learning",
+                "Can spot grain"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-819c5cd55",
+            "version": 2,
+            "quote": "Workshop booking: the new dropdown Wood grain reading uses feed3 as its key.",
+            "coveredComponents": [
+              "feed3",
+              "Wood grain reading"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "feed3": "Can spot grain"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-1f18bd82c",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "ferment_12",
+              "label": "Jar size",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Small jar",
+                "Quart jar"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-672d8a08f",
+            "version": 2,
+            "quote": "New optional select for pickling registrations: Jar size (key ferment_12).",
+            "coveredComponents": [
+              "ferment_12",
+              "Jar size"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "ferment_12": "Quart jar"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-0cd225c9d",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "moss_19",
+              "label": "Moss ID practice",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "First look",
+                "Some field work"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-41f110587",
+            "version": 3,
+            "quote": "To our field booking form add optional dropdown “Moss ID practice” (moss_19), choices First look then Some field work.",
+            "coveredComponents": [
+              "moss_19",
+              "Moss ID practice",
+              "First look",
+              "Some field work"
+            ],
+            "coversEntireDefinition": true
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "moss_19": "Some field work"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-2e0300759",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "lift_j4",
+              "label": "Jacking experience",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Never tried",
+                "Have raised a bike"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-5154bfb67",
+            "version": 1,
+            "quote": "Heading: Jacking experience.",
+            "coveredComponents": [
+              "Jacking experience"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "lift_j4": "Have raised a bike"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-3ef7ce023",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "teeth_8",
+              "label": "Blade practice",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "First blade",
+                "Have set teeth"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-50d401b97",
+            "version": 3,
+            "quote": "Key teeth_8, display label Blade practice, ordered choices First blade, Have set teeth.",
+            "coveredComponents": [
+              "teeth_8",
+              "Blade practice",
+              "First blade",
+              "Have set teeth"
+            ],
+            "coversEntireDefinition": true
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "teeth_8": "Have set teeth"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-cc164fc51",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "m2_pref",
+              "label": "Weaving width",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Narrow band",
+                "Wide band"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-2e04e852a",
+            "version": 3,
+            "quote": "Label: Weaving width",
+            "coveredComponents": [
+              "Weaving width"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "m2_pref": "Wide band"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-d49473a2e",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "zh2",
+              "label": "Inkstone use",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Never used one",
+                "Grind my own ink"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-35dfda63e",
+            "version": 1,
+            "quote": "Optional signup select: Inkstone use.",
+            "coveredComponents": [
+              "Inkstone use"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "zh2": "Grind my own ink"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-3463deff2",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "loopa9",
+              "label": "Preferred loop",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Small loop",
+                "Large loop"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-3e6da480e",
+            "version": 2,
+            "quote": "I'd like a new dropdown on our workshop form with the label Preferred loop and ID loopa9.",
+            "coveredComponents": [
+              "loopa9",
+              "Preferred loop"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "loopa9": "Large loop"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-b652d5f6b",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "keyring5",
+              "label": "Lock experience",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "No experience",
+                "Cut a key"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-281f7dcf7",
+            "version": 1,
+            "quote": "The signup question is Lock experience, optional, key keyring5.",
+            "coveredComponents": [
+              "keyring5",
+              "Lock experience"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "keyring5": "Cut a key"
+          },
+          "reopenedDraftAndAppliedData": true
+        },
+        {
+          "id": "intake-f7c3adcb0",
+          "success": true,
+          "syntheticContributorSelectedOperation": {
+            "op": "addField",
+            "field": {
+              "id": "chisel_slot",
+              "label": "Lettering angle",
+              "kind": "select",
+              "required": false,
+              "options": [
+                "Square cut",
+                "Slanted cut"
+              ]
+            }
+          },
+          "pinnedSource": {
+            "id": "paper-3ad39079a",
+            "version": 2,
+            "quote": "Stone lettering registration needs the optional dropdown Lettering angle.",
+            "coveredComponents": [
+              "Lettering angle"
+            ],
+            "coversEntireDefinition": false
+          },
+          "storedMode": "structured",
+          "editorAttributionVerified": true,
+          "headBefore": 2,
+          "headApplied": 3,
+          "previousQuoteCents": 2500,
+          "previousAnswers": {
+            "check_in": "Yard"
+          },
+          "newQuoteCents": 2500,
+          "newAnswers": {
+            "chisel_slot": "Slanted cut"
+          },
+          "reopenedDraftAndAppliedData": true
+        }
+      ]
+    }
+  }
+}
