@@ -1,5 +1,11 @@
 # Requirement-to-test traceability
 
+| Research-branch contract | Evidence |
+| --- | --- |
+| A selected price quotes a whole USD amount, retains its source and leaves the working ticket alone until approval | [SQLite checks](../tests/server-human-money.test.ts) · [124-case paired audit](../eval/price-choice-recovery) · [Desktop and phone workflow](visual-qa/price-confirmation) |
+| A pending edit belongs to the intended workshop object and an explicit dropdown key survives interpretation | [Original independent test](../eval/interpreter-scope-24) · [Replay after scope and field corrections](../eval/interpreter-remediation-21-2) |
+| Fresh interpretation is evaluated independently from development repairs | [480-case prospectively frozen comparison](../eval/interpreter-resolution-480/RESULTS.md) · [Post-study replay](../eval/interpreter-remediation-21-1) |
+
 Revision 15 binds the proposed price to one future place, its source version and its exact quoted token. The explicit human path retains the original request and actor, requires fresh evidence, uses an idempotent command and follows ordinary organizer approval. [Interpreter regressions](../tests/server-price-grounding.test.ts) · [SQLite command tests](../tests/server-human-price.test.ts) · [Browser recovery](../tests/browser-price-confirmation.mjs) · [Independent measurements](../eval/price-grounding-metamorphic/REPORT.md)
 
 Sections 23–24 of the final specification are traced to the four-viewport comparison, source-linked witness, selection and focus tests, and the measured failure-state review. [Visual QA log](design/review/README.md) · [Capture and accessibility check](../scripts/review-design.mjs) · [Phone and individual-preview regressions](../tests/browser-design.mjs)
