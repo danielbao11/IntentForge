@@ -53,6 +53,7 @@ import {
   readExplicitOutcome,
   TARGET_SCOPE_REVISION,
   CORRECTIVE_SCOPE_REVISION,
+  CALENDAR_SCOPE_REVISION,
   SETTING_PROOF_REVISION,
   PROMPT_REVISION,
   DECISION_APPLICABILITY_REVISION,
@@ -68,6 +69,7 @@ import {
 export interface Options {
   /** Server-selected protocol for reproducing a previous release. */
   interpreterRevision?:
+    | typeof CALENDAR_SCOPE_REVISION
     | typeof PROMPT_REVISION
     | typeof TARGET_SCOPE_REVISION
     | typeof CORRECTIVE_SCOPE_REVISION
