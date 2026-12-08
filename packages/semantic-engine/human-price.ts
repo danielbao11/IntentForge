@@ -1,4 +1,5 @@
 import { caps } from "./validation.ts";
+import { exactEvenSuffix, spelledDollarTokens } from "./human-spelled-price.ts";
 import { citedTicketUnit } from "./ticket-unit.ts";
 
 // Match the whole printed number first. Invalid grouping and excess precision
@@ -10,6 +11,7 @@ const amount = new RegExp(
   String.raw`(?<![\p{L}\p{N}_$.,])(?:USD[ \t]+(${numeral})${centUnit}|(${numeral})[ \t]+USD[ \t]+cents?\b|(?:(?:US[ \t]*)?\$[ \t]*|USD[ \t]+)(${numeral})(?:[ \t]+(?:US[ \t]+)?dollars?\b)?|(${numeral})[ \t]+(?:(?:US[ \t]+)?dollars?|USD)\b|(${numeral})${centUnit})(?:${compoundJoin}(${numeral})${centUnit})?(?![\p{L}\p{N}_]|[.,]\d)`,
   "giu",
 );
+const explicitEven = new RegExp("^" + exactEvenSuffix, "i");
 const whole = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
 const foreign =
   /[€£¥]|\b(?:CAD|AUD|NZD|EUR|GBP|JPY|SGD|HKD|MXN|CHF|CNY|RMB|INR|euros?|pounds?|yen|pesos?|rupees?|Canadian|Australian)\b|\b(?:CA|AU|NZ|HK|S)\$/i;
@@ -28,8 +30,8 @@ const nonUsdCodes = new Set(
   ),
 );
 function nonUsdLabel(before: string, after: string) {
-  const left = /\b([A-Z]{3})[\p{Zs}\t]+$/u.exec(before);
-  const right = /^[\p{Zs}\t]+([A-Z]{3})(?=$|[\s,;.!?])/u.exec(after);
+  const left = /\b([A-Z]{3})[\p{Zs}\t:=(]*$/u.exec(before);
+  const right = /^[\p{Zs}\t(]+([A-Z]{3})(?=$|[\s,)\];.!?])/u.exec(after);
   return (
     (left && nonUsdCodes.has(left[1])) ||
     (right && nonUsdCodes.has(right[1])) ||
@@ -37,32 +39,28 @@ function nonUsdLabel(before: string, after: string) {
   );
 }
 
-function tokens(text: string) {
-  return [...text.matchAll(amount)].flatMap((match) => {
-    const [
-      literal,
-      currencyCents,
-      suffixCents,
-      prefix,
-      suffix,
-      bareCents,
-      extra,
-    ] = match;
+function hasUnsafeBoundary(before: string, after: string) {
+  return (
+    negative.test(before) ||
+    partialNumberBefore.test(before) ||
+    partialNumberAfter.test(after) ||
+    nonUsdLabel(before, after) ||
+    /^(?:\.?[-−]|[ \t]+CR)(?=$|[\s,;.!?])/.test(after) ||
+    scaleOrFraction.test(after) ||
+    /^[ \t]+(?:(?:US|USD)[ \t]+)?(?:cents?|pennies)\b/i.test(after) ||
+    extraFraction.test(after) ||
+    (/^\s*\)/.test(after) && /\(\s*$/.test(before))
+  );
+}
+
+function tokens(text: string, allowOlderLabels = false) {
+  const numeric = [...text.matchAll(amount)].flatMap((match) => {
+    const [, currencyCents, suffixCents, prefix, suffix, bareCents, extra] =
+      match;
     const centsOnly = currencyCents ?? suffixCents ?? bareCents;
     const before = text.slice(0, match.index);
-    const after = text.slice(match.index + literal.length);
-    if (
-      negative.test(before) ||
-      partialNumberBefore.test(before) ||
-      partialNumberAfter.test(after) ||
-      nonUsdLabel(before, after) ||
-      /^(?:\.?[-−]|[ \t]+CR)(?=$|[\s,;.!?])/.test(after) ||
-      scaleOrFraction.test(after) ||
-      /^[ \t]+(?:(?:US|USD)[ \t]+)?(?:cents?|pennies)\b/i.test(after) ||
-      extraFraction.test(after) ||
-      (/^\s*\)/.test(after) && /\(\s*$/.test(before))
-    )
-      return [];
+    const after = text.slice(match.index + match[0].length);
+    if (hasUnsafeBoundary(before, after)) return [];
     // A malformed compound cannot yield its detached cents as a second choice.
     if (
       centsOnly &&
@@ -85,21 +83,41 @@ function tokens(text: string) {
     const cents = centsOnly
       ? integer
       : integer * 100n + BigInt(extra ?? (fraction ?? "0").padEnd(2, "0"));
-    return cents <= BigInt(caps.priceCents)
-      ? [
-          {
-            literal,
-            cents: Number(cents),
-            start: match.index,
-            end: match.index + literal.length,
-          },
-        ]
-      : [];
+    if (cents > BigInt(caps.priceCents)) return [];
+    const literal = match[0];
+    const token = {
+      literal,
+      cents: Number(cents),
+      start: match.index,
+      end: match.index + literal.length,
+    };
+    const even =
+      !centsOnly &&
+      fraction === undefined &&
+      !extra &&
+      explicitEven.exec(after);
+    if (!even) return [token];
+    const extended = {
+      ...token,
+      literal: literal + even[0],
+      end: token.end + even[0].length,
+    };
+    if (hasUnsafeBoundary(before, text.slice(extended.end))) return [];
+    // The server still recognizes a shorter label shown by a previously opened client.
+    return allowOlderLabels ? [extended, token] : [extended];
   });
+  const spelled = spelledDollarTokens(text).filter(
+    (token) =>
+      !hasUnsafeBoundary(text.slice(0, token.start), text.slice(token.end)),
+  );
+  return [...numeric, ...spelled].sort((a, b) => a.start - b.start);
 }
 
-export function humanPriceChoices(text: string) {
-  const all = tokens(text);
+export function humanPriceChoices(
+  text: string,
+  options?: { allowOlderLabels: true },
+) {
+  const all = tokens(text, options?.allowOlderLabels);
   const passages = new Set(
     text
       .split(/(?<=[.!?])\s+|[;\r\n]+/)
@@ -153,7 +171,12 @@ export function humanTicketUnit(text: string, quote: string, cents: number) {
         String(token.cents % 100).padStart(2, "0");
       last = token.end;
     }
-    return normalized + value.slice(last);
+    // A fare labelled “pair admission is …” describes the same entitlement
+    // as a group ticket. Keep the original label and citation in the draft.
+    return (normalized + value.slice(last)).replace(
+      /\b(?:pair|couple|household|family) admission(?= (?:is|costs|at|will cost)\b)/gi,
+      "group ticket",
+    );
   }
   return citedTicketUnit(decimalSpelling(text), decimalSpelling(quote), cents);
 }

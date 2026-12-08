@@ -376,7 +376,7 @@ export function command(
             );
       const selected =
         evidence &&
-        humanPriceChoices(evidence.text).find(
+        humanPriceChoices(evidence.text, { allowOlderLabels: true }).find(
           (option) => option.quote === b.quote && option.literal === b.literal,
         );
       demand(
