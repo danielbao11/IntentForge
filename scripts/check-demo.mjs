@@ -6,6 +6,9 @@ import { basename, extname, join } from "node:path";
 import { chromium } from "playwright";
 
 // Run from the repository root after npm run build. Use Chrome's H.264 decoder.
+const { version } = JSON.parse(await readFile("package.json", "utf8"));
+const tag = `v${version}`;
+const repository = "https://github.com/danielbao11/IntentForge";
 const policy = (await readFile("dist/_headers", "utf8")).match(
   /Content-Security-Policy: (.+)/,
 )[1];
@@ -119,7 +122,7 @@ try {
     );
     assert.equal(
       await experiment.getAttribute("href"),
-      "https://github.com/danielbao11/IntentForge/blob/v1.1.4/eval/RELEASE.md",
+      `${repository}/blob/${tag}/eval/RELEASE.md`,
     );
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Enter");
@@ -135,9 +138,9 @@ try {
     .getByRole("status")
     .filter({ hasText: "could not play" })
     .waitFor();
-  assert.match(
+  assert.equal(
     await page.getByRole("link", { name: "Download MP4" }).getAttribute("href"),
-    /^https:\/\/github\.com\/danielbao11\/IntentForge\/releases\/download\/v1\.1\.3\/IntentForge-workshop-v1\.1\.3\.mp4$/,
+    `${repository}/releases/download/${tag}/IntentForge-workshop-${tag}.mp4`,
   );
   console.log(
     "Full-response playback, four seeks and matching captions passed at 1440px and 390px. The release download remained available after a 503.",

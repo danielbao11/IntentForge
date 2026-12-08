@@ -64,3 +64,5 @@ jobs:
           WRANGLER_SEND_METRICS: "false"
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Play the captioned recording and check the release download fallback
+        run: npm run test:demo
