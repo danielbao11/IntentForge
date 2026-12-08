@@ -14,7 +14,7 @@ On 504 supported edits in 840 fresh synthetic requests, the shipped interpreter 
 
 On the earlier 720 disclosed requests, the same repair recovered four lost capacity decisions and removed the 34 incorrect drafts made by revision 22.1. It produced 65/432 exact valid edits there. Those cases informed the repair. [Original 720-case report](eval/interpreter-transfer-720/RESULTS.md) · [Replaying the correction](eval/interpreter-remediation-22-2)
 
-When a contributor already knows the intended field and value, the research editor lets them choose the exact source passage for a pending edit. On all 468 valid requests missed in the 840-case study, it saved the pending typed edit and the full selected source sentence when supplied by the contributor. The dedicated price chooser offered 152/153 complete price quotations, up from 77/153 in production. [Reopened SQLite rooms and the missing quote](eval/structured-recovery-840) · [Earlier price-selection measurements](eval/price-chooser-words) · [Research workflow recording](docs/visual-qa/recording-22-1)
+When a contributor already knows the intended field and value, the research editor lets them choose the exact source passage for a pending edit. On all 468 valid requests missed in the 840-case study, it saved the pending typed edit and the full selected source sentence when supplied by the contributor. The dedicated price chooser offered 152/153 complete price quotations, up from 77/153 in production. [Reopened SQLite rooms and the missing quote](eval/structured-recovery-840) · [Earlier price-selection measurements](eval/price-chooser-words) · [Research workflow recording](docs/visual-qa/recording-22-1) · [Desktop and phone proof](docs/visual-qa/replication-workshop)
 
 ## Try the decision
 

@@ -1,0 +1,7 @@
+# Reading the same funding gap on desktop and phone
+
+On the desktop, Maya’s and Leo’s requests remain visible beside the workshop form and the combined calculation. On a phone, Compare opens the calculation in the Review tab. The rule, both individual surpluses and the price alternative remain reachable by scrolling. The linked images are captures of the actual rendered local application using fictional data. [Desktop proof](witness-1440x900.png) · [Phone proof](witness-390x844.png) · [All 14 captured views](all-states.jpg)
+
+The review opened the workshop at 1440 × 900, 1280 × 800, 768 × 1024 and 390 × 844. It followed the shortfall to its source, approved a replacement price, added the optional experience field and checked the stored answer. All 14 screenshots fit the viewport width. Automated axe checks reported zero rule violations. Axe left contrast undetermined for 11 rendered elements across five views. A second rendering resolved their foreground and background colors on opaque, unfiltered surfaces. The lowest measured ratio was 6.38:1 against a 4.5:1 threshold. These checks cover the captured states and emulated viewports. [Per-view results and computed colors](observations.json) · [Original application review](../../design/review/README.md)
+
+The combined witness painted 16–29 ms after the comparison click across these four local observations. Each size was measured once. This describes the test machine and does not estimate end-user latency. [Local review script](../../../scripts/review-design.mjs)

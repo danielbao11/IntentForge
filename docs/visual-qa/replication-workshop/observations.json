@@ -1,0 +1,468 @@
+{
+  "interpreter": "22.2",
+  "mode": "Built client served by a disposable local SQLite authority with fictional records",
+  "chromium": "151.0.7922.34",
+  "checks": [
+    {
+      "filename": "workshop-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "witness-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "source-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "blockquote"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "decision-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(4) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "accepted-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "field-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "record-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "workshop-1280x800.png",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scrollWidth": 1280,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "witness-1280x800.png",
+      "viewport": [
+        1280,
+        800
+      ],
+      "scrollWidth": 1280,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ledger-link:nth-child(2) > span:nth-child(2)"
+            ],
+            [
+              ".ledger-link:nth-child(3) > span:nth-child(2)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "workshop-768x1024.png",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scrollWidth": 768,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "witness-768x1024.png",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scrollWidth": 768,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > .proof-allocation > dt"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > div:nth-child(2) > dt"
+            ],
+            [
+              ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-contributors > .proof-row:nth-child(2) > .proof-attribution > strong"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "workshop-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "requests-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "filename": "witness-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "axeVersion": "4.11.4",
+      "reportedRuleViolations": 0,
+      "incompleteRules": []
+    }
+  ],
+  "singleComparisonPaintObservations": [
+    {
+      "width": 1440,
+      "height": 900,
+      "ms": 29
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "ms": 23
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ms": 16
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ms": 24
+    }
+  ],
+  "contrastFollowUp": [
+    {
+      "view": "witness-1440x900.png",
+      "selector": [
+        ".ledger-link:nth-child(2) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "witness-1440x900.png",
+      "selector": [
+        ".ledger-link:nth-child(3) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "source-1440x900.png",
+      "selector": [
+        "blockquote"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "decision-1440x900.png",
+      "selector": [
+        ".ledger-link:nth-child(2) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "decision-1440x900.png",
+      "selector": [
+        ".ledger-link:nth-child(3) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "decision-1440x900.png",
+      "selector": [
+        ".ledger-link:nth-child(4) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "witness-1280x800.png",
+      "selector": [
+        ".ledger-link:nth-child(2) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "witness-1280x800.png",
+      "selector": [
+        ".ledger-link:nth-child(3) > span:nth-child(2)"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "witness-768x1024.png",
+      "selector": [
+        ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > .proof-allocation > dt"
+      ],
+      "foreground": [
+        82,
+        97,
+        109
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 6.384005813086146,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "witness-768x1024.png",
+      "selector": [
+        ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-equation > div:nth-child(2) > dt"
+      ],
+      "foreground": [
+        82,
+        97,
+        109
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 6.384005813086146,
+      "uncomplicated": true,
+      "painted": true
+    },
+    {
+      "view": "witness-768x1024.png",
+      "selector": [
+        ".dialog-body > .proof.proof-sheet[aria-label=\"Planning proof\"] > .proof-inner > .proof-contributors > .proof-row:nth-child(2) > .proof-attribution > strong"
+      ],
+      "foreground": [
+        24,
+        36,
+        46
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "minimum": 4.5,
+      "ratio": 15.781880557148861,
+      "uncomplicated": true,
+      "painted": true
+    }
+  ]
+}
