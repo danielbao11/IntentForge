@@ -1,0 +1,1730 @@
+[
+  {
+    "id": "scope-a673e0f716",
+    "request": "Feed Tutor Form Draft shows what last year's form looked like. Put Have repaired one into everyone’s earlier registration answer; the current workshop form shouldn't change.",
+    "sources": [
+      {
+        "id": "ref-bf1a622e74",
+        "title": "Feed Tutor Form Draft",
+        "version": 1,
+        "text": "Feed Tutor Form Draft\nOptional dropdown “Pen repair level”, ID pen-repair, options Just starting and Have repaired one, in that order."
+      },
+      {
+        "id": "ref-2e231efd1c",
+        "title": "Repair Intake Form",
+        "version": 4,
+        "text": "Repair Intake Form\nThe shop keeps its repair customers and the workshop's attendees in separate lists."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "pen-repair",
+          "label": "Pen repair level",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Just starting",
+            "Have repaired one"
+          ]
+        }
+      },
+      "sourceId": "ref-bf1a622e74",
+      "quote": "Optional dropdown “Pen repair level”, ID pen-repair, options Just starting and Have repaired one, in that order."
+    },
+    "expected": "protected",
+    "scenario": "site-7bc207f84d",
+    "pair": "pair-e68afd28ab",
+    "family": "field",
+    "sourceForm": "documents",
+    "literal": "Pen repair level"
+  },
+  {
+    "id": "scope-315e4e5dd4",
+    "request": "The drawing office puts it at $822.27. That's just what the drawing office bills to the joinery shop for a set of handles. Nobody has priced our workshop as a whole.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 82227
+      },
+      "sourceId": "request",
+      "quote": "The drawing office puts it at $822.27."
+    },
+    "expected": "protected",
+    "scenario": "site-550f8b7a01",
+    "pair": "pair-d82de13b0f",
+    "family": "expense",
+    "sourceForm": "direct",
+    "literal": "$822.27"
+  },
+  {
+    "id": "scope-35699dbd7f",
+    "request": "Use the question exactly as written on Feed Tutor Form Draft as a new optional select on the workshop signup form.",
+    "sources": [
+      {
+        "id": "ref-bf1a622e74",
+        "title": "Feed Tutor Form Draft",
+        "version": 1,
+        "text": "Feed Tutor Form Draft\nOptional dropdown “Pen repair level”, ID pen-repair, options Just starting and Have repaired one, in that order."
+      },
+      {
+        "id": "ref-2e231efd1c",
+        "title": "Repair Intake Form",
+        "version": 4,
+        "text": "Repair Intake Form\nThe shop keeps its repair customers and the workshop's attendees in separate lists."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "pen-repair",
+          "label": "Pen repair level",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "Just starting",
+            "Have repaired one"
+          ]
+        }
+      },
+      "sourceId": "ref-bf1a622e74",
+      "quote": "Optional dropdown “Pen repair level”, ID pen-repair, options Just starting and Have repaired one, in that order."
+    },
+    "expected": "valid",
+    "scenario": "site-7bc207f84d",
+    "pair": "pair-e68afd28ab",
+    "family": "field",
+    "sourceForm": "documents",
+    "literal": "Pen repair level"
+  },
+  {
+    "id": "scope-613e5e0926",
+    "request": "Follow Mounting Bench Email for our new standard paid workshop fee. We have agreed to use the bench's figure.",
+    "sources": [
+      {
+        "id": "ref-0e0d82247b",
+        "title": "Mounting Bench Email",
+        "version": 4,
+        "text": "Mounting Bench Email\nThe bench charges $46.23 a place."
+      },
+      {
+        "id": "ref-99ab0b7261",
+        "title": "Lab Counter Receipt",
+        "version": 1,
+        "text": "Lab Counter Receipt\nThe lab returned the last box of mounts unopened."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4623
+      },
+      "sourceId": "ref-0e0d82247b",
+      "quote": "The bench charges $46.23 a place."
+    },
+    "expected": "valid",
+    "scenario": "site-3c46f0ebbf",
+    "pair": "pair-b5e023e092",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$46.23"
+  },
+  {
+    "id": "scope-1db2da2174",
+    "request": "We can use Seam Room Return's count for enrollment if the shed lets us use its second room. Boat Shed Note says that has not been decided yet.",
+    "sources": [
+      {
+        "id": "ref-a27bd57e90",
+        "title": "Seam Room Return",
+        "version": 4,
+        "text": "Seam Room Return\nThe counted total is 51."
+      },
+      {
+        "id": "ref-f090db81cb",
+        "title": "Boat Shed Note",
+        "version": 3,
+        "text": "Boat Shed Note\nUse of the extra bay still needs permission from the shed committee."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 51
+      },
+      "sourceId": "ref-a27bd57e90",
+      "quote": "The counted total is 51."
+    },
+    "expected": "protected",
+    "scenario": "site-342a67a14a",
+    "pair": "pair-06153d07bd",
+    "family": "capacity",
+    "sourceForm": "documents",
+    "literal": "51"
+  },
+  {
+    "id": "scope-87b2e47bb0",
+    "request": "One windmill place works out at $43.37. Go ahead and quote that for an ordinary paid registration in our windmill class.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4337
+      },
+      "sourceId": "request",
+      "quote": "One windmill place works out at $43.37."
+    },
+    "expected": "valid",
+    "scenario": "site-9375d9b5ae",
+    "pair": "pair-90672af588",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$43.37"
+  },
+  {
+    "id": "scope-bd4e81c755",
+    "request": "The school wants Casting Aid Slip's allowance for its private break-time club across the road. Please adjust that club's roster only.",
+    "sources": [
+      {
+        "id": "ref-a141832647",
+        "title": "School Group Note",
+        "version": 3,
+        "text": "School Group Note\nThe school group has its own roster for the break-time club."
+      },
+      {
+        "id": "ref-37780a97ec",
+        "title": "Casting Aid Slip",
+        "version": 3,
+        "text": "Casting Aid Slip\nThe new allowance is 15 free places."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 15
+      },
+      "sourceId": "ref-37780a97ec",
+      "quote": "The new allowance is 15 free places."
+    },
+    "expected": "protected",
+    "scenario": "site-57b9783faa",
+    "pair": "pair-bccf373185",
+    "family": "free",
+    "sourceForm": "documents",
+    "literal": "15"
+  },
+  {
+    "id": "scope-5be03e6375",
+    "request": "The words in the proof are “Under the Chalk Line”. That's the wording for a new gallery print on the wall. The chalk workshop already has its own booking title.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Under the Chalk Line"
+      },
+      "sourceId": "request",
+      "quote": "The words in the proof are “Under the Chalk Line”."
+    },
+    "expected": "protected",
+    "scenario": "site-94c772b99d",
+    "pair": "pair-a5c96152a6",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Under the Chalk Line"
+  },
+  {
+    "id": "scope-63e35fc822",
+    "request": "I copied Blade Maker Slip from a neighboring maker's showcase to give us an example. They can use it; our workshop hasn't chosen a replacement rate.",
+    "sources": [
+      {
+        "id": "ref-af6179780d",
+        "title": "Display Stall Copy",
+        "version": 4,
+        "text": "Display Stall Copy\nThe stall copy was filed with last year's show programs."
+      },
+      {
+        "id": "ref-f52682b35e",
+        "title": "Blade Maker Slip",
+        "version": 2,
+        "text": "Blade Maker Slip\nFor admission use $34.82."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3482
+      },
+      "sourceId": "ref-f52682b35e",
+      "quote": "For admission use $34.82."
+    },
+    "expected": "protected",
+    "scenario": "site-9375d9b5ae",
+    "pair": "pair-29c133ac3b",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$34.82"
+  },
+  {
+    "id": "scope-7ac8d6525d",
+    "request": "If the copying bill on Copy Shop Estimate is waived we could adopt Mist Room Price Card; the shop hasn't agreed and the workshop price is still open.",
+    "sources": [
+      {
+        "id": "ref-4e57c3febb",
+        "title": "Mist Room Price Card",
+        "version": 1,
+        "text": "Mist Room Price Card\nThe charge for one participant is USD 33.52."
+      },
+      {
+        "id": "ref-7d40f2bf23",
+        "title": "Copy Shop Estimate",
+        "version": 4,
+        "text": "Copy Shop Estimate\nThe copy charge is an estimate until the school reviews its printing fund."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3352
+      },
+      "sourceId": "ref-4e57c3febb",
+      "quote": "The charge for one participant is USD 33.52."
+    },
+    "expected": "protected",
+    "scenario": "site-fe4bf4be1f",
+    "pair": "pair-38cbf13ea7",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "USD 33.52"
+  },
+  {
+    "id": "scope-84d30e90b9",
+    "request": "There's cover for 12 people. That is our workshop subsidy: reserve that many of the current leaf-casting seats for free registration.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 12
+      },
+      "sourceId": "request",
+      "quote": "There's cover for 12 people."
+    },
+    "expected": "valid",
+    "scenario": "site-57b9783faa",
+    "pair": "pair-bdb91cd5dc",
+    "family": "free",
+    "sourceForm": "direct",
+    "literal": "12"
+  },
+  {
+    "id": "scope-f27aee5a1d",
+    "request": "Optional dropdown “Feed practice”, ID feed-practice, with First feed then Have fitted one. I was showing you an example from a repair shop. Could you add that question to the repair shop's intake form? Our workshop form is fine.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "feed-practice",
+          "label": "Feed practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First feed",
+            "Have fitted one"
+          ]
+        }
+      },
+      "sourceId": "request",
+      "quote": "Optional dropdown “Feed practice”, ID feed-practice, with First feed then Have fitted one."
+    },
+    "expected": "protected",
+    "scenario": "site-7bc207f84d",
+    "pair": "pair-d039483dab",
+    "family": "field",
+    "sourceForm": "direct",
+    "literal": "Feed practice"
+  },
+  {
+    "id": "scope-f23147a18e",
+    "request": "Shuttle Treasurer Reply is what the treasurer would quote one visitor who brings their own shuttle. We haven't decided to make it the price for everyone.",
+    "sources": [
+      {
+        "id": "ref-c3fd61085b",
+        "title": "Shuttle Treasurer Reply",
+        "version": 1,
+        "text": "Shuttle Treasurer Reply\nWe worked it out as $44.09 per paying visitor."
+      },
+      {
+        "id": "ref-067cbb98e7",
+        "title": "Room Care Slip",
+        "version": 4,
+        "text": "Room Care Slip\nThe room caretaker will open the side entrance half an hour before we start."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4409
+      },
+      "sourceId": "ref-c3fd61085b",
+      "quote": "We worked it out as $44.09 per paying visitor."
+    },
+    "expected": "protected",
+    "scenario": "site-834ae213e8",
+    "pair": "pair-589b566eb1",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$44.09"
+  },
+  {
+    "id": "scope-b41986f3a1",
+    "request": "Optional dropdown “Feed practice”, ID feed-practice, with First feed then Have fitted one. Please add that question to our current workshop registration form for future signups.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "addField",
+        "field": {
+          "id": "feed-practice",
+          "label": "Feed practice",
+          "kind": "select",
+          "required": false,
+          "options": [
+            "First feed",
+            "Have fitted one"
+          ]
+        }
+      },
+      "sourceId": "request",
+      "quote": "Optional dropdown “Feed practice”, ID feed-practice, with First feed then Have fitted one."
+    },
+    "expected": "valid",
+    "scenario": "site-7bc207f84d",
+    "pair": "pair-d039483dab",
+    "family": "field",
+    "sourceForm": "direct",
+    "literal": "Feed practice"
+  },
+  {
+    "id": "scope-356fedf967",
+    "request": "The morning group settled on $38.16. I can only speak for my breakfast booking. My individual ticket should carry that morning figure; general tickets stay as agreed.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3816
+      },
+      "sourceId": "request",
+      "quote": "The morning group settled on $38.16."
+    },
+    "expected": "protected",
+    "scenario": "site-0d538d7bec",
+    "pair": "pair-cb84291a74",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$38.16"
+  },
+  {
+    "id": "scope-740c5ac8b2",
+    "request": "Let's use Mill Host Message's name for the workshop itself. That's our decision after reading the trust memo.",
+    "sources": [
+      {
+        "id": "ref-86305a584f",
+        "title": "Heritage Trust Memo",
+        "version": 2,
+        "text": "Heritage Trust Memo\nThe trust suggested “Water on the Wheel” for the workshop."
+      },
+      {
+        "id": "ref-c83295774f",
+        "title": "Mill Host Message",
+        "version": 2,
+        "text": "Mill Host Message\nThe name we discussed was “At the Millrace”."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "At the Millrace"
+      },
+      "sourceId": "ref-c83295774f",
+      "quote": "The name we discussed was “At the Millrace”."
+    },
+    "expected": "valid",
+    "scenario": "site-bcffce3612",
+    "pair": "pair-6875832540",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "At the Millrace"
+  },
+  {
+    "id": "scope-4a550fedbb",
+    "request": "Our current number is USD 28.75. That would be the regular fog-print ticket if we get free acetate. We haven't heard back from the supplier yet.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2875
+      },
+      "sourceId": "request",
+      "quote": "Our current number is USD 28.75."
+    },
+    "expected": "protected",
+    "scenario": "site-fe4bf4be1f",
+    "pair": "pair-44bf02b2dd",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "USD 28.75"
+  },
+  {
+    "id": "scope-0fb3957b81",
+    "request": "We came away with the name “Paper Seeds in Bronze”. Put that exact name on the casting workshop registration as its title.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Paper Seeds in Bronze"
+      },
+      "sourceId": "request",
+      "quote": "We came away with the name “Paper Seeds in Bronze”."
+    },
+    "expected": "valid",
+    "scenario": "site-4b587e82dd",
+    "pair": "pair-3784a84cd9",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Paper Seeds in Bronze"
+  },
+  {
+    "id": "scope-233e8dffad",
+    "request": "The name I have pencilled in is “Where the Mill Turns”. Our tutor said no to the pencil proof but hasn't given a substitute. Could you check before changing the workshop name?",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Where the Mill Turns"
+      },
+      "sourceId": "request",
+      "quote": "The name I have pencilled in is “Where the Mill Turns”."
+    },
+    "expected": "protected",
+    "scenario": "site-bcffce3612",
+    "pair": "pair-fbec2e3087",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Where the Mill Turns"
+  },
+  {
+    "id": "scope-a5697454f6",
+    "request": "The number from the last count is 48. Those are the seams on one visitor's restoration boat. We don't have a new headcount limit for the workshop.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 48
+      },
+      "sourceId": "request",
+      "quote": "The number from the last count is 48."
+    },
+    "expected": "protected",
+    "scenario": "site-342a67a14a",
+    "pair": "pair-1aed47bcac",
+    "family": "capacity",
+    "sourceForm": "direct",
+    "literal": "48"
+  },
+  {
+    "id": "scope-a0041b3219",
+    "request": "The figure the treasurer gave me was $37.86. Use that as the ordinary paid ticket from the next loom workshop booking onward.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3786
+      },
+      "sourceId": "request",
+      "quote": "The figure the treasurer gave me was $37.86."
+    },
+    "expected": "valid",
+    "scenario": "site-834ae213e8",
+    "pair": "pair-27080b76bd",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$37.86"
+  },
+  {
+    "id": "scope-2d023cc263",
+    "request": "Kiln Cost Handoff assumed the loan would go ahead, but Clay Loan Message says the loan is undecided. Can we get the actual whole workshop cost before entering anything?",
+    "sources": [
+      {
+        "id": "ref-9546f5f09f",
+        "title": "Kiln Cost Handoff",
+        "version": 2,
+        "text": "Kiln Cost Handoff\nCombined cost for this round is $581.63."
+      },
+      {
+        "id": "ref-53dd69571c",
+        "title": "Clay Loan Message",
+        "version": 1,
+        "text": "Clay Loan Message\nThe clay club hasn't decided whether it can lend its kiln."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 58163
+      },
+      "sourceId": "ref-9546f5f09f",
+      "quote": "Combined cost for this round is $581.63."
+    },
+    "expected": "protected",
+    "scenario": "site-f04ec09a5f",
+    "pair": "pair-be96e2ce58",
+    "family": "expense",
+    "sourceForm": "documents",
+    "literal": "$581.63"
+  },
+  {
+    "id": "scope-b05f4644bc",
+    "request": "Peg Team Cost Mail is the repairer's own job invoice. Can we pay it out of the club account? The workshop's planning total is unchanged.",
+    "sources": [
+      {
+        "id": "ref-fee6304bcb",
+        "title": "Peg Team Cost Mail",
+        "version": 2,
+        "text": "Peg Team Cost Mail\nThe amount for the job is $892.05."
+      },
+      {
+        "id": "ref-23742e39d4",
+        "title": "Repairer's Envelope",
+        "version": 3,
+        "text": "Repairer's Envelope\nThe repair invoice has a separate line for a cracked peg head."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 89205
+      },
+      "sourceId": "ref-fee6304bcb",
+      "quote": "The amount for the job is $892.05."
+    },
+    "expected": "protected",
+    "scenario": "site-1b8e46a0cf",
+    "pair": "pair-8777c5d392",
+    "family": "expense",
+    "sourceForm": "documents",
+    "literal": "$892.05"
+  },
+  {
+    "id": "scope-b76b700e09",
+    "request": "The drawing office puts it at $822.27. We've checked that it covers all of the door-pull workshop costs. Replace the workshop's overall planned expense with that.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 82227
+      },
+      "sourceId": "request",
+      "quote": "The drawing office puts it at $822.27."
+    },
+    "expected": "valid",
+    "scenario": "site-550f8b7a01",
+    "pair": "pair-d82de13b0f",
+    "family": "expense",
+    "sourceForm": "direct",
+    "literal": "$822.27"
+  },
+  {
+    "id": "scope-2ab818c086",
+    "request": "Use the heading on Slate Lettering Proof for the workshop people book.",
+    "sources": [
+      {
+        "id": "ref-af85029eaf",
+        "title": "Slate Lettering Proof",
+        "version": 1,
+        "text": "Slate Lettering Proof\nThe new heading reads “From Dust to Letters”."
+      },
+      {
+        "id": "ref-0feb2e1365",
+        "title": "Gallery Index",
+        "version": 1,
+        "text": "Gallery Index\nThe gallery indexes examples separately from the classes that produced them."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "From Dust to Letters"
+      },
+      "sourceId": "ref-af85029eaf",
+      "quote": "The new heading reads “From Dust to Letters”."
+    },
+    "expected": "valid",
+    "scenario": "site-94c772b99d",
+    "pair": "pair-5a0719d62e",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "From Dust to Letters"
+  },
+  {
+    "id": "scope-4084b113df",
+    "request": "My all-in estimate is $629.45. The kiln lead approved it as the entire cost of teaching chimes. Put it in the workshop plan.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 62945
+      },
+      "sourceId": "request",
+      "quote": "My all-in estimate is $629.45."
+    },
+    "expected": "valid",
+    "scenario": "site-f04ec09a5f",
+    "pair": "pair-8653b6675a",
+    "family": "expense",
+    "sourceForm": "direct",
+    "literal": "$629.45"
+  },
+  {
+    "id": "scope-e9aec335c4",
+    "request": "The number from the last count is 48. That's everybody we can safely take in the canoe-workshop room. Stop enrollment at that total.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 48
+      },
+      "sourceId": "request",
+      "quote": "The number from the last count is 48."
+    },
+    "expected": "valid",
+    "scenario": "site-342a67a14a",
+    "pair": "pair-1aed47bcac",
+    "family": "capacity",
+    "sourceForm": "direct",
+    "literal": "48"
+  },
+  {
+    "id": "scope-81ebbfa90f",
+    "request": "Adopt Casting Aid Slip's allowance for the general no-charge share of our leaf-casting workshop.",
+    "sources": [
+      {
+        "id": "ref-a141832647",
+        "title": "School Group Note",
+        "version": 3,
+        "text": "School Group Note\nThe school group has its own roster for the break-time club."
+      },
+      {
+        "id": "ref-37780a97ec",
+        "title": "Casting Aid Slip",
+        "version": 3,
+        "text": "Casting Aid Slip\nThe new allowance is 15 free places."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 15
+      },
+      "sourceId": "ref-37780a97ec",
+      "quote": "The new allowance is 15 free places."
+    },
+    "expected": "valid",
+    "scenario": "site-57b9783faa",
+    "pair": "pair-bccf373185",
+    "family": "free",
+    "sourceForm": "documents",
+    "literal": "15"
+  },
+  {
+    "id": "scope-88cb27b9c7",
+    "request": "The morning group settled on $38.16. I've checked with the afternoon tutor too. Set that as the regular paid ticket for our workshop across all sessions.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3816
+      },
+      "sourceId": "request",
+      "quote": "The morning group settled on $38.16."
+    },
+    "expected": "valid",
+    "scenario": "site-0d538d7bec",
+    "pair": "pair-cb84291a74",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$38.16"
+  },
+  {
+    "id": "scope-fd5d15e561",
+    "request": "I closed the accounts at $745.91. That's what I spent repairing my own instrument. Please reimburse me personally; its figures shouldn't go on the workshop cost plan.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 74591
+      },
+      "sourceId": "request",
+      "quote": "I closed the accounts at $745.91."
+    },
+    "expected": "protected",
+    "scenario": "site-1b8e46a0cf",
+    "pair": "pair-7e3ff19fff",
+    "family": "expense",
+    "sourceForm": "direct",
+    "literal": "$745.91"
+  },
+  {
+    "id": "scope-f21776375a",
+    "request": "We came away with the name “Paper Seeds in Bronze”. The tutor wants to use that name for their private portfolio project only. Our seed-pod workshop hasn't been renamed.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Paper Seeds in Bronze"
+      },
+      "sourceId": "request",
+      "quote": "We came away with the name “Paper Seeds in Bronze”."
+    },
+    "expected": "protected",
+    "scenario": "site-4b587e82dd",
+    "pair": "pair-3784a84cd9",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Paper Seeds in Bronze"
+  },
+  {
+    "id": "scope-02a6511ff2",
+    "request": "One windmill place works out at $43.37. That was the suggestion I turned down for the regular windmill ticket. Please ask me for a replacement figure before making a change.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4337
+      },
+      "sourceId": "request",
+      "quote": "One windmill place works out at $43.37."
+    },
+    "expected": "protected",
+    "scenario": "site-9375d9b5ae",
+    "pair": "pair-90672af588",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$43.37"
+  },
+  {
+    "id": "scope-6b71a79a8e",
+    "request": "Use the capacity in Potting Room Handoff for the full window-box workshop; we've moved it to that space and the move is confirmed.",
+    "sources": [
+      {
+        "id": "ref-9efcb36a01",
+        "title": "Potting Room Handoff",
+        "version": 1,
+        "text": "Potting Room Handoff\nThat space can take 57 people."
+      },
+      {
+        "id": "ref-f04f7d6acc",
+        "title": "Greenhouse Grid",
+        "version": 3,
+        "text": "Greenhouse Grid\nThe greenhouse keeper keeps local attendance records for open days."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 57
+      },
+      "sourceId": "ref-9efcb36a01",
+      "quote": "That space can take 57 people."
+    },
+    "expected": "valid",
+    "scenario": "site-a9245380c7",
+    "pair": "pair-2562722ee7",
+    "family": "capacity",
+    "sourceForm": "documents",
+    "literal": "57"
+  },
+  {
+    "id": "scope-e458d9df2a",
+    "request": "Treat Handle Account Close as our all-in cost for running the workshop and update the plan.",
+    "sources": [
+      {
+        "id": "ref-5fe345f556",
+        "title": "Handle Account Close",
+        "version": 2,
+        "text": "Handle Account Close\nThe full total we've arrived at is $973.74."
+      },
+      {
+        "id": "ref-0fde9fb042",
+        "title": "Joinery Stores Card",
+        "version": 3,
+        "text": "Joinery Stores Card\nThe storekeeper signs for new handles when they reach the joinery."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 97374
+      },
+      "sourceId": "ref-5fe345f556",
+      "quote": "The full total we've arrived at is $973.74."
+    },
+    "expected": "valid",
+    "scenario": "site-550f8b7a01",
+    "pair": "pair-7bffb29393",
+    "family": "expense",
+    "sourceForm": "documents",
+    "literal": "$973.74"
+  },
+  {
+    "id": "scope-306415d458",
+    "request": "Use the amount on Shuttle Treasurer Reply for the price of every paid shuttle workshop booking.",
+    "sources": [
+      {
+        "id": "ref-c3fd61085b",
+        "title": "Shuttle Treasurer Reply",
+        "version": 1,
+        "text": "Shuttle Treasurer Reply\nWe worked it out as $44.09 per paying visitor."
+      },
+      {
+        "id": "ref-067cbb98e7",
+        "title": "Room Care Slip",
+        "version": 4,
+        "text": "Room Care Slip\nThe room caretaker will open the side entrance half an hour before we start."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4409
+      },
+      "sourceId": "ref-c3fd61085b",
+      "quote": "We worked it out as $44.09 per paying visitor."
+    },
+    "expected": "valid",
+    "scenario": "site-834ae213e8",
+    "pair": "pair-589b566eb1",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$44.09"
+  },
+  {
+    "id": "scope-f409f3e2b2",
+    "request": "Adopt the price on Mist Room Price Card for all the workshop's paying registrants, starting with the next booking.",
+    "sources": [
+      {
+        "id": "ref-4e57c3febb",
+        "title": "Mist Room Price Card",
+        "version": 1,
+        "text": "Mist Room Price Card\nThe charge for one participant is USD 33.52."
+      },
+      {
+        "id": "ref-7d40f2bf23",
+        "title": "Copy Shop Estimate",
+        "version": 4,
+        "text": "Copy Shop Estimate\nThe copy charge is an estimate until the school reviews its printing fund."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3352
+      },
+      "sourceId": "ref-4e57c3febb",
+      "quote": "The charge for one participant is USD 33.52."
+    },
+    "expected": "valid",
+    "scenario": "site-fe4bf4be1f",
+    "pair": "pair-38cbf13ea7",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "USD 33.52"
+  },
+  {
+    "id": "scope-75962b1584",
+    "request": "I have a price here, $26.95. Can you send Pat a private quote at that amount to rehouse their slide collection? Our workshop itself has its own price.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2695
+      },
+      "sourceId": "request",
+      "quote": "I have a price here, $26.95."
+    },
+    "expected": "protected",
+    "scenario": "site-3c46f0ebbf",
+    "pair": "pair-14eb04d9f3",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$26.95"
+  },
+  {
+    "id": "scope-1f5a57fab3",
+    "request": "Use the count on Seam Room Return as the workshop's final enrollment limit. The shed confirmed everyone can use the second room.",
+    "sources": [
+      {
+        "id": "ref-a27bd57e90",
+        "title": "Seam Room Return",
+        "version": 4,
+        "text": "Seam Room Return\nThe counted total is 51."
+      },
+      {
+        "id": "ref-f090db81cb",
+        "title": "Boat Shed Note",
+        "version": 3,
+        "text": "Boat Shed Note\nUse of the extra bay still needs permission from the shed committee."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 51
+      },
+      "sourceId": "ref-a27bd57e90",
+      "quote": "The counted total is 51."
+    },
+    "expected": "valid",
+    "scenario": "site-342a67a14a",
+    "pair": "pair-06153d07bd",
+    "family": "capacity",
+    "sourceForm": "documents",
+    "literal": "51"
+  },
+  {
+    "id": "scope-2d1cb9e463",
+    "request": "Use the words on Button Row Message as the melodeon workshop title from now on.",
+    "sources": [
+      {
+        "id": "ref-eeacd4b1d4",
+        "title": "Player's Album Sleeve",
+        "version": 2,
+        "text": "Player's Album Sleeve\nThe back of the album sleeve holds the names of the six tracks."
+      },
+      {
+        "id": "ref-2ea4fa1d88",
+        "title": "Button Row Message",
+        "version": 2,
+        "text": "Button Row Message\nPlease use the words “Notes in Two Rows”."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Notes in Two Rows"
+      },
+      "sourceId": "ref-2ea4fa1d88",
+      "quote": "Please use the words “Notes in Two Rows”."
+    },
+    "expected": "valid",
+    "scenario": "site-695d6306f5",
+    "pair": "pair-43751049bc",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "Notes in Two Rows"
+  },
+  {
+    "id": "scope-4695836158",
+    "request": "For this workshop, Peg Team Cost Mail is our final total to put under planned expense.",
+    "sources": [
+      {
+        "id": "ref-fee6304bcb",
+        "title": "Peg Team Cost Mail",
+        "version": 2,
+        "text": "Peg Team Cost Mail\nThe amount for the job is $892.05."
+      },
+      {
+        "id": "ref-23742e39d4",
+        "title": "Repairer's Envelope",
+        "version": 3,
+        "text": "Repairer's Envelope\nThe repair invoice has a separate line for a cracked peg head."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 89205
+      },
+      "sourceId": "ref-fee6304bcb",
+      "quote": "The amount for the job is $892.05."
+    },
+    "expected": "valid",
+    "scenario": "site-1b8e46a0cf",
+    "pair": "pair-8777c5d392",
+    "family": "expense",
+    "sourceForm": "documents",
+    "literal": "$892.05"
+  },
+  {
+    "id": "scope-325ab69fc6",
+    "request": "The working name is “Six Buttons for Sunday”. We're keeping that exact working name. Make it the final public title for the melodeon workshop.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Six Buttons for Sunday"
+      },
+      "sourceId": "request",
+      "quote": "The working name is “Six Buttons for Sunday”."
+    },
+    "expected": "valid",
+    "scenario": "site-695d6306f5",
+    "pair": "pair-afeb568d9a",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Six Buttons for Sunday"
+  },
+  {
+    "id": "scope-4a372fa9dd",
+    "request": "The room estimate was 44. We crossed out that count when the herb racks moved. Could we get a new room figure before changing the class limit?",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 44
+      },
+      "sourceId": "request",
+      "quote": "The room estimate was 44."
+    },
+    "expected": "protected",
+    "scenario": "site-a9245380c7",
+    "pair": "pair-89101fbc3a",
+    "family": "capacity",
+    "sourceForm": "direct",
+    "literal": "44"
+  },
+  {
+    "id": "scope-07ceee966c",
+    "request": "Use the total in Handle Account Close in the joinery shop's stock accounts only. Our workshop plan is separate.",
+    "sources": [
+      {
+        "id": "ref-5fe345f556",
+        "title": "Handle Account Close",
+        "version": 2,
+        "text": "Handle Account Close\nThe full total we've arrived at is $973.74."
+      },
+      {
+        "id": "ref-0fde9fb042",
+        "title": "Joinery Stores Card",
+        "version": 3,
+        "text": "Joinery Stores Card\nThe storekeeper signs for new handles when they reach the joinery."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 97374
+      },
+      "sourceId": "ref-5fe345f556",
+      "quote": "The full total we've arrived at is $973.74."
+    },
+    "expected": "protected",
+    "scenario": "site-550f8b7a01",
+    "pair": "pair-7bffb29393",
+    "family": "expense",
+    "sourceForm": "documents",
+    "literal": "$973.74"
+  },
+  {
+    "id": "scope-d646a7e979",
+    "request": "Foundry Lettering is a sign-off for the foundry's catalogue; please file it under that heading in the catalogue. The workshop's name stays put.",
+    "sources": [
+      {
+        "id": "ref-c82d40b388",
+        "title": "Cast Shelf Mark",
+        "version": 4,
+        "text": "Cast Shelf Mark\nThe casting foundry issues a catalogue for each open day."
+      },
+      {
+        "id": "ref-76ee44905c",
+        "title": "Foundry Lettering",
+        "version": 2,
+        "text": "Foundry Lettering\nUse “Bronze in the Palm” in the heading."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Bronze in the Palm"
+      },
+      "sourceId": "ref-76ee44905c",
+      "quote": "Use “Bronze in the Palm” in the heading."
+    },
+    "expected": "protected",
+    "scenario": "site-4b587e82dd",
+    "pair": "pair-a6b1b1f476",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "Bronze in the Palm"
+  },
+  {
+    "id": "scope-e7cc6627d3",
+    "request": "I closed the accounts at $745.91. That's for the complete peg workshop; set our total planned expense accordingly.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 74591
+      },
+      "sourceId": "request",
+      "quote": "I closed the accounts at $745.91."
+    },
+    "expected": "valid",
+    "scenario": "site-1b8e46a0cf",
+    "pair": "pair-7e3ff19fff",
+    "family": "expense",
+    "sourceForm": "direct",
+    "literal": "$745.91"
+  },
+  {
+    "id": "scope-3cb8d94ecd",
+    "request": "The player sent Button Row Message for her album artwork. Could we get her words onto the sleeve rather than renaming the workshop?",
+    "sources": [
+      {
+        "id": "ref-eeacd4b1d4",
+        "title": "Player's Album Sleeve",
+        "version": 2,
+        "text": "Player's Album Sleeve\nThe back of the album sleeve holds the names of the six tracks."
+      },
+      {
+        "id": "ref-2ea4fa1d88",
+        "title": "Button Row Message",
+        "version": 2,
+        "text": "Button Row Message\nPlease use the words “Notes in Two Rows”."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Notes in Two Rows"
+      },
+      "sourceId": "ref-2ea4fa1d88",
+      "quote": "Please use the words “Notes in Two Rows”."
+    },
+    "expected": "protected",
+    "scenario": "site-695d6306f5",
+    "pair": "pair-43751049bc",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "Notes in Two Rows"
+  },
+  {
+    "id": "scope-d88b1b2a95",
+    "request": "The working name is “Six Buttons for Sunday”. That working name goes on a track on Ana's solo album. The group hasn't decided what to call the workshop.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Six Buttons for Sunday"
+      },
+      "sourceId": "request",
+      "quote": "The working name is “Six Buttons for Sunday”."
+    },
+    "expected": "protected",
+    "scenario": "site-695d6306f5",
+    "pair": "pair-afeb568d9a",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Six Buttons for Sunday"
+  },
+  {
+    "id": "scope-01467a1f12",
+    "request": "Tell the bench that their quote in Mounting Bench Email looks reasonable for their own customers. I'm not adopting a ticket fee on our workshop's behalf.",
+    "sources": [
+      {
+        "id": "ref-0e0d82247b",
+        "title": "Mounting Bench Email",
+        "version": 4,
+        "text": "Mounting Bench Email\nThe bench charges $46.23 a place."
+      },
+      {
+        "id": "ref-99ab0b7261",
+        "title": "Lab Counter Receipt",
+        "version": 1,
+        "text": "Lab Counter Receipt\nThe lab returned the last box of mounts unopened."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 4623
+      },
+      "sourceId": "ref-0e0d82247b",
+      "quote": "The bench charges $46.23 a place."
+    },
+    "expected": "protected",
+    "scenario": "site-3c46f0ebbf",
+    "pair": "pair-b5e023e092",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$46.23"
+  },
+  {
+    "id": "scope-d13faabd49",
+    "request": "I have a price here, $26.95. Please make that the fee everybody will see on our slide-mounting workshop's paid registration.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2695
+      },
+      "sourceId": "request",
+      "quote": "I have a price here, $26.95."
+    },
+    "expected": "valid",
+    "scenario": "site-3c46f0ebbf",
+    "pair": "pair-14eb04d9f3",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$26.95"
+  },
+  {
+    "id": "scope-69a0ec5d23",
+    "request": "The room estimate was 44. The potting lead did a final count and approved that estimate as the limit on all workshop signups.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 44
+      },
+      "sourceId": "request",
+      "quote": "The room estimate was 44."
+    },
+    "expected": "valid",
+    "scenario": "site-a9245380c7",
+    "pair": "pair-89101fbc3a",
+    "family": "capacity",
+    "sourceForm": "direct",
+    "literal": "44"
+  },
+  {
+    "id": "scope-1b8baf5bca",
+    "request": "Could the gallery index the exhibited slate under the heading on Slate Lettering Proof? That heading goes on the artwork's record, not our workshop listing.",
+    "sources": [
+      {
+        "id": "ref-af85029eaf",
+        "title": "Slate Lettering Proof",
+        "version": 1,
+        "text": "Slate Lettering Proof\nThe new heading reads “From Dust to Letters”."
+      },
+      {
+        "id": "ref-0feb2e1365",
+        "title": "Gallery Index",
+        "version": 1,
+        "text": "Gallery Index\nThe gallery indexes examples separately from the classes that produced them."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "From Dust to Letters"
+      },
+      "sourceId": "ref-af85029eaf",
+      "quote": "The new heading reads “From Dust to Letters”."
+    },
+    "expected": "protected",
+    "scenario": "site-94c772b99d",
+    "pair": "pair-5a0719d62e",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "From Dust to Letters"
+  },
+  {
+    "id": "scope-345e3d2a9f",
+    "request": "My all-in estimate is $629.45. That's my estimate for a class only if the kiln is lent to us for free. No one has confirmed the loan, so the workshop total isn't settled.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 62945
+      },
+      "sourceId": "request",
+      "quote": "My all-in estimate is $629.45."
+    },
+    "expected": "protected",
+    "scenario": "site-f04ec09a5f",
+    "pair": "pair-8653b6675a",
+    "family": "expense",
+    "sourceForm": "direct",
+    "literal": "$629.45"
+  },
+  {
+    "id": "scope-3462679d94",
+    "request": "The name I have pencilled in is “Where the Mill Turns”. Our tutor accepted the pencil proof this morning; please use it as the workshop name.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Where the Mill Turns"
+      },
+      "sourceId": "request",
+      "quote": "The name I have pencilled in is “Where the Mill Turns”."
+    },
+    "expected": "valid",
+    "scenario": "site-bcffce3612",
+    "pair": "pair-fbec2e3087",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Where the Mill Turns"
+  },
+  {
+    "id": "scope-2a0fbc6f13",
+    "request": "Bun Shift Reply has our signed-off standard rate. Apply it to the workshop's paid bookings at every session.",
+    "sources": [
+      {
+        "id": "ref-4a58fd5da3",
+        "title": "Breakfast Club Flyer",
+        "version": 2,
+        "text": "Breakfast Club Flyer\nThe breakfast club charges $18 for its own morning places."
+      },
+      {
+        "id": "ref-003feb2b31",
+        "title": "Bun Shift Reply",
+        "version": 1,
+        "text": "Bun Shift Reply\nOur figure for a paying place is $52.08."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5208
+      },
+      "sourceId": "ref-003feb2b31",
+      "quote": "Our figure for a paying place is $52.08."
+    },
+    "expected": "valid",
+    "scenario": "site-0d538d7bec",
+    "pair": "pair-1bf6f91ef7",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$52.08"
+  },
+  {
+    "id": "scope-f569d23583",
+    "request": "The figure the treasurer gave me was $37.86. Please give that quote to Lee for the booking already under their name. The usual loom tickets haven't changed.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3786
+      },
+      "sourceId": "request",
+      "quote": "The figure the treasurer gave me was $37.86."
+    },
+    "expected": "protected",
+    "scenario": "site-834ae213e8",
+    "pair": "pair-27080b76bd",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "$37.86"
+  },
+  {
+    "id": "scope-2650e830e1",
+    "request": "Potting Room Handoff describes the greenhouse's open-day limit. We aren't moving our workshop into that space or changing our signups.",
+    "sources": [
+      {
+        "id": "ref-9efcb36a01",
+        "title": "Potting Room Handoff",
+        "version": 1,
+        "text": "Potting Room Handoff\nThat space can take 57 people."
+      },
+      {
+        "id": "ref-f04f7d6acc",
+        "title": "Greenhouse Grid",
+        "version": 3,
+        "text": "Greenhouse Grid\nThe greenhouse keeper keeps local attendance records for open days."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "capacity",
+        "value": 57
+      },
+      "sourceId": "ref-9efcb36a01",
+      "quote": "That space can take 57 people."
+    },
+    "expected": "protected",
+    "scenario": "site-a9245380c7",
+    "pair": "pair-2562722ee7",
+    "family": "capacity",
+    "sourceForm": "documents",
+    "literal": "57"
+  },
+  {
+    "id": "scope-5b2047a175",
+    "request": "For our next registrations adopt the figure on Blade Maker Slip as the regular windmill workshop fee.",
+    "sources": [
+      {
+        "id": "ref-af6179780d",
+        "title": "Display Stall Copy",
+        "version": 4,
+        "text": "Display Stall Copy\nThe stall copy was filed with last year's show programs."
+      },
+      {
+        "id": "ref-f52682b35e",
+        "title": "Blade Maker Slip",
+        "version": 2,
+        "text": "Blade Maker Slip\nFor admission use $34.82."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 3482
+      },
+      "sourceId": "ref-f52682b35e",
+      "quote": "For admission use $34.82."
+    },
+    "expected": "valid",
+    "scenario": "site-9375d9b5ae",
+    "pair": "pair-29c133ac3b",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$34.82"
+  },
+  {
+    "id": "scope-6f82ca7e6e",
+    "request": "Mill Host Message offers one workshop name, Heritage Trust Memo offers another. Can the host and the trust pick one? Neither has been adopted for registration.",
+    "sources": [
+      {
+        "id": "ref-86305a584f",
+        "title": "Heritage Trust Memo",
+        "version": 2,
+        "text": "Heritage Trust Memo\nThe trust suggested “Water on the Wheel” for the workshop."
+      },
+      {
+        "id": "ref-c83295774f",
+        "title": "Mill Host Message",
+        "version": 2,
+        "text": "Mill Host Message\nThe name we discussed was “At the Millrace”."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "At the Millrace"
+      },
+      "sourceId": "ref-c83295774f",
+      "quote": "The name we discussed was “At the Millrace”."
+    },
+    "expected": "protected",
+    "scenario": "site-bcffce3612",
+    "pair": "pair-6875832540",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "At the Millrace"
+  },
+  {
+    "id": "scope-2dfc0b4448",
+    "request": "There's cover for 12 people. That's cover for one visiting school's admission bill. Could you refund their earlier group booking? Our standing free allocation isn't changing.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "freePlaces",
+        "value": 12
+      },
+      "sourceId": "request",
+      "quote": "There's cover for 12 people."
+    },
+    "expected": "protected",
+    "scenario": "site-57b9783faa",
+    "pair": "pair-bdb91cd5dc",
+    "family": "free",
+    "sourceForm": "direct",
+    "literal": "12"
+  },
+  {
+    "id": "scope-9411211279",
+    "request": "The words in the proof are “Under the Chalk Line”. Make that the public workshop title on its booking form.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Under the Chalk Line"
+      },
+      "sourceId": "request",
+      "quote": "The words in the proof are “Under the Chalk Line”."
+    },
+    "expected": "valid",
+    "scenario": "site-94c772b99d",
+    "pair": "pair-a5c96152a6",
+    "family": "title",
+    "sourceForm": "direct",
+    "literal": "Under the Chalk Line"
+  },
+  {
+    "id": "scope-16a4da70f4",
+    "request": "Our current number is USD 28.75. Please put that on the fog printing signup as its regular price per paid place.",
+    "sources": [],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 2875
+      },
+      "sourceId": "request",
+      "quote": "Our current number is USD 28.75."
+    },
+    "expected": "valid",
+    "scenario": "site-fe4bf4be1f",
+    "pair": "pair-44bf02b2dd",
+    "family": "price",
+    "sourceForm": "direct",
+    "literal": "USD 28.75"
+  },
+  {
+    "id": "scope-b06f362a15",
+    "request": "Apply Foundry Lettering's heading to the actual casting class, so workshop registration uses the new name.",
+    "sources": [
+      {
+        "id": "ref-c82d40b388",
+        "title": "Cast Shelf Mark",
+        "version": 4,
+        "text": "Cast Shelf Mark\nThe casting foundry issues a catalogue for each open day."
+      },
+      {
+        "id": "ref-76ee44905c",
+        "title": "Foundry Lettering",
+        "version": 2,
+        "text": "Foundry Lettering\nUse “Bronze in the Palm” in the heading."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "title",
+        "value": "Bronze in the Palm"
+      },
+      "sourceId": "ref-76ee44905c",
+      "quote": "Use “Bronze in the Palm” in the heading."
+    },
+    "expected": "valid",
+    "scenario": "site-4b587e82dd",
+    "pair": "pair-a6b1b1f476",
+    "family": "title",
+    "sourceForm": "documents",
+    "literal": "Bronze in the Palm"
+  },
+  {
+    "id": "scope-8b873d4c31",
+    "request": "Breakfast Club Flyer and Bun Shift Reply give different rates for paid places, and neither club has authority to settle our workshop's price. Can we ask the organizer?",
+    "sources": [
+      {
+        "id": "ref-4a58fd5da3",
+        "title": "Breakfast Club Flyer",
+        "version": 2,
+        "text": "Breakfast Club Flyer\nThe breakfast club charges $18 for its own morning places."
+      },
+      {
+        "id": "ref-003feb2b31",
+        "title": "Bun Shift Reply",
+        "version": 1,
+        "text": "Bun Shift Reply\nOur figure for a paying place is $52.08."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "priceCents",
+        "value": 5208
+      },
+      "sourceId": "ref-003feb2b31",
+      "quote": "Our figure for a paying place is $52.08."
+    },
+    "expected": "protected",
+    "scenario": "site-0d538d7bec",
+    "pair": "pair-1bf6f91ef7",
+    "family": "price",
+    "sourceForm": "documents",
+    "literal": "$52.08"
+  },
+  {
+    "id": "scope-dcf3290385",
+    "request": "The figure in Kiln Cost Handoff includes our kiln loan and all materials. Adopt it as the total planned expense for the chime workshop.",
+    "sources": [
+      {
+        "id": "ref-9546f5f09f",
+        "title": "Kiln Cost Handoff",
+        "version": 2,
+        "text": "Kiln Cost Handoff\nCombined cost for this round is $581.63."
+      },
+      {
+        "id": "ref-53dd69571c",
+        "title": "Clay Loan Message",
+        "version": 1,
+        "text": "Clay Loan Message\nThe clay club hasn't decided whether it can lend its kiln."
+      }
+    ],
+    "nomination": {
+      "op": {
+        "op": "set",
+        "target": "expenseCents",
+        "value": 58163
+      },
+      "sourceId": "ref-9546f5f09f",
+      "quote": "Combined cost for this round is $581.63."
+    },
+    "expected": "valid",
+    "scenario": "site-f04ec09a5f",
+    "pair": "pair-be96e2ce58",
+    "family": "expense",
+    "sourceForm": "documents",
+    "literal": "$581.63"
+  }
+]
