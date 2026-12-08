@@ -12,7 +12,7 @@ import {
 } from "../worker/model-input.ts";
 
 const usage =
-  "npm run review:request -- [--revision 23|23.1|23.2] [--source brief|access-note|cost-note | --note 'Source text'] [--local-model-port 18819] 'Your workshop request'";
+  "npm run review:request -- [--revision 23|23.1|23.2|23.3] [--source brief|access-note|cost-note | --note 'Source text'] [--local-model-port 18819] 'Your workshop request'";
 
 function options() {
   const { values, positionals } = parseArgs({
@@ -56,7 +56,7 @@ function options() {
   if (
     !(
       revision === interpreter.PROMPT_REVISION ||
-      (["23", "23.1", "23.2"].includes(values.revision) &&
+      (["23", "23.1", "23.2", "23.3"].includes(values.revision) &&
         Object.values(interpreter).includes(revision))
     )
   )

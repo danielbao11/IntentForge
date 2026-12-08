@@ -1,3 +1,4 @@
+import { workshopAuthority } from "./workshop-authority.ts";
 import { proposedSettingScope } from "./proposed-setting-scope.ts";
 import { workshopAssignment } from "./workshop-assignment.ts";
 import {
@@ -141,6 +142,7 @@ export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
 export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
 export const SOURCE_AUTHORITY_REVISION = "workshop-interpreter/23.1";
+export const WORKSHOP_AUTHORITY_REVISION = "workshop-interpreter/23.3";
 export const WORKSHOP_ASSIGNMENT_REVISION = "workshop-interpreter/23.2";
 const usesDelegatedDecision = (revision: string) =>
   revision === PROMPT_REVISION || revision === SELECTED_EDIT_REVISION;
@@ -226,6 +228,7 @@ export function requestPreflight(
   revision: string = PROMPT_REVISION,
 ) {
   if (
+    revision === WORKSHOP_AUTHORITY_REVISION ||
     revision === WORKSHOP_ASSIGNMENT_REVISION ||
     revision === SOURCE_AUTHORITY_REVISION ||
     revision === SOURCE_PROOF_REVISION
@@ -927,6 +930,18 @@ export function readExplicitOutcome(
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ): { output: Output; code: string } | undefined {
+  if (revision === WORKSHOP_AUTHORITY_REVISION) {
+    const earlier = readExplicitOutcome(
+      context,
+      WORKSHOP_ASSIGNMENT_REVISION,
+      sourceTitles,
+    );
+    if (earlier?.output.kind !== "proposal") return earlier;
+    const veto = workshopAuthority(context, earlier.output, sourceTitles);
+    return veto
+      ? { output: veto, code: "unverified_workshop_authority" }
+      : earlier;
+  }
   if (revision === WORKSHOP_ASSIGNMENT_REVISION) {
     const earlier = readExplicitOutcome(
       context,
@@ -1946,9 +1961,29 @@ export async function interpret(
     | Parameters<typeof interpretWithRevision>[4]
     | typeof SOURCE_PROOF_REVISION
     | typeof SOURCE_AUTHORITY_REVISION
-    | typeof WORKSHOP_ASSIGNMENT_REVISION = PROMPT_REVISION,
+    | typeof WORKSHOP_ASSIGNMENT_REVISION
+    | typeof WORKSHOP_AUTHORITY_REVISION = PROMPT_REVISION,
   sourceTitles?: ReadonlyMap<string, string>,
 ): Promise<Awaited<ReturnType<typeof interpretWithRevision>>> {
+  if (revision === WORKSHOP_AUTHORITY_REVISION) {
+    const earlier = await interpret(
+      provider,
+      room,
+      actor,
+      context,
+      WORKSHOP_ASSIGNMENT_REVISION,
+      sourceTitles,
+    );
+    if (earlier.output?.kind !== "proposal") return earlier;
+    const veto = workshopAuthority(context, earlier.output, sourceTitles);
+    return veto
+      ? {
+          output: veto,
+          attempts: earlier.attempts,
+          code: "unverified_workshop_authority",
+        }
+      : earlier;
+  }
   if (revision === WORKSHOP_ASSIGNMENT_REVISION) {
     const preflight = requestPreflight(
       context.request,
