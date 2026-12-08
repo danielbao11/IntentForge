@@ -8,7 +8,7 @@ npm run review:request -- 'Set the planned workshop expense to $681.25.'
 
 The original workshop has 40 places, including eight free places, and $25 paid tickets. For this example the pending expense is 68,125 cents, the modeled surplus is 11,875 cents and the accepted expense is still 65,000 cents. The receipt distinguishes a deterministic reading from a model attempt. To try an existing source, pass `--source access-note` or `--source cost-note`. To add your own fictional source, pass `--note 'Text of the source.'`.
 
-The command identifies its interpreter revision in every result. On a checkout that includes the research candidate, use `--revision 23` to select it explicitly. This option is rejected on older checkouts. The revision applies only to this invocation.
+The command identifies its interpreter revision in every result. On a checkout that includes the research candidate, use `--revision 23` or `--revision 23.1` to select it explicitly. This option is rejected on older checkouts. The revision applies only to this invocation.
 
 ## Six requests you can change
 

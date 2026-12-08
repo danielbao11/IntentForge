@@ -1,3 +1,8 @@
+import {
+  conditionalCapacityQuestion,
+  settledSourceEdit,
+} from "./source-authority-followup.ts";
+import { politeAllocation } from "./polite-allocation.ts";
 import { selectedEditScope } from "./selected-edit-scope.ts";
 import { explicitDropdownProof } from "./explicit-dropdown-proof.ts";
 import { proofSource } from "./proof-source.ts";
@@ -133,6 +138,7 @@ export const CALENDAR_SCOPE_REVISION = "workshop-interpreter/22.1";
 export const PROMPT_REVISION = "workshop-interpreter/22.2";
 export const SELECTED_EDIT_REVISION = "workshop-interpreter/22.3";
 export const SOURCE_PROOF_REVISION = "workshop-interpreter/23";
+export const SOURCE_AUTHORITY_REVISION = "workshop-interpreter/23.1";
 const usesDelegatedDecision = (revision: string) =>
   revision === PROMPT_REVISION || revision === SELECTED_EDIT_REVISION;
 const usesCalendarScope = (revision: string) =>
@@ -216,7 +222,11 @@ export function requestPreflight(
   spec: State["spec"] | undefined,
   revision: string = PROMPT_REVISION,
 ) {
-  if (revision === SOURCE_PROOF_REVISION) revision = SELECTED_EDIT_REVISION;
+  if (
+    revision === SOURCE_AUTHORITY_REVISION ||
+    revision === SOURCE_PROOF_REVISION
+  )
+    revision = SELECTED_EDIT_REVISION;
   const scope = requestScopeRefusal(request, revision);
   if (scope)
     return {
@@ -856,17 +866,60 @@ function reviewProposal(
   };
 }
 
+function reviewedAllocation(
+  context: ReturnType<typeof freezeContext>,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  const output = politeAllocation(context);
+  if (!output) return;
+  const checked = validateOutput(output, context.sources);
+  return checked.kind === "proposal"
+    ? reviewProposal(context, checked, SELECTED_EDIT_REVISION, sourceTitles)
+    : { output: checked, code: "free_allocation_question" };
+}
+
+function checkCapacityAuthority<T extends { output: Output | null }>(
+  reading: T,
+  context: ReturnType<typeof freezeContext>,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
+  if (
+    reading.output?.kind !== "proposal" ||
+    context.previousRequest ||
+    context.thread.length
+  )
+    return reading;
+  const question = conditionalCapacityQuestion(
+    context.request,
+    reading.output,
+    context.sources,
+    sourceTitles,
+  );
+  return question
+    ? { ...reading, output: question, code: "capacity_authority_unclear" }
+    : reading;
+}
+
 export function readExplicitOutcome(
   context: ReturnType<typeof freezeContext>,
   revision = PROMPT_REVISION as string,
   sourceTitles?: ReadonlyMap<string, string>,
 ) {
-  if (revision === SOURCE_PROOF_REVISION) revision = SELECTED_EDIT_REVISION;
+  const followup = revision === SOURCE_AUTHORITY_REVISION;
+  if (followup) {
+    const result = reviewedAllocation(context, sourceTitles);
+    if (result) return result;
+  }
+  if (followup || revision === SOURCE_PROOF_REVISION)
+    revision = SELECTED_EDIT_REVISION;
   const proposal = readExplicitDirective(context, revision, sourceTitles);
   if (!proposal) return;
-  return usesIssuedDecision(revision)
+  const result = usesIssuedDecision(revision)
     ? reviewProposal(context, proposal, revision, sourceTitles)
     : { output: proposal, code: "explicit_directive" };
+  return followup
+    ? checkCapacityAuthority(result, context, sourceTitles)
+    : result;
 }
 
 export function readExplicitDecision(
@@ -1851,9 +1904,23 @@ export async function interpret(
   context: ReturnType<typeof freezeContext>,
   revision:
     | Parameters<typeof interpretWithRevision>[4]
-    | typeof SOURCE_PROOF_REVISION = PROMPT_REVISION,
+    | typeof SOURCE_PROOF_REVISION
+    | typeof SOURCE_AUTHORITY_REVISION = PROMPT_REVISION,
   sourceTitles?: ReadonlyMap<string, string>,
-) {
+): Promise<Awaited<ReturnType<typeof interpretWithRevision>>> {
+  const followup = revision === SOURCE_AUTHORITY_REVISION;
+  if (revision === SOURCE_AUTHORITY_REVISION) {
+    const preflight = requestPreflight(
+      context.request,
+      context.previousRequest || context.thread.length
+        ? undefined
+        : context.spec,
+      revision,
+    );
+    const result = preflight ?? reviewedAllocation(context, sourceTitles);
+    if (result) return { ...result, attempts: [] };
+    revision = SOURCE_PROOF_REVISION;
+  }
   const previous = await interpretWithRevision(
     provider,
     room,
@@ -1862,6 +1929,8 @@ export async function interpret(
     revision === SOURCE_PROOF_REVISION ? SELECTED_EDIT_REVISION : revision,
     sourceTitles,
   );
+  if (followup && previous.output?.kind === "proposal")
+    return checkCapacityAuthority(previous, context, sourceTitles);
   if (
     revision !== SOURCE_PROOF_REVISION ||
     previous.output?.kind === "proposal" ||
@@ -1876,15 +1945,45 @@ export async function interpret(
   )
     return previous;
   const selected = proofSource(context.request, context.sources, sourceTitles);
-  if (!selected) return previous;
-  const proposal =
-    sourceBoundScalar(selected, context.spec) ??
-    explicitDropdownProof(
-      context.request,
-      selected.source,
-      selected.title,
-      context.spec,
-    );
+  const original = selected
+    ? (sourceBoundScalar(selected, context.spec) ??
+      explicitDropdownProof(
+        context.request,
+        selected.source,
+        selected.title,
+        context.spec,
+      ))
+    : undefined;
+  const output =
+    checkedSourceEdit(context, original, sourceTitles) ??
+    (followup
+      ? checkedSourceEdit(
+          context,
+          settledSourceEdit(
+            context.request,
+            context.sources,
+            context.spec,
+            sourceTitles,
+          ),
+          sourceTitles,
+        )
+      : undefined);
+  if (!output) return previous;
+  const result = {
+    output,
+    attempts: previous.attempts,
+    code: "source_verified_edit",
+  };
+  return followup
+    ? checkCapacityAuthority(result, context, sourceTitles)
+    : result;
+}
+
+function checkedSourceEdit(
+  context: ReturnType<typeof freezeContext>,
+  proposal: Extract<Output, { kind: "proposal" }> | undefined,
+  sourceTitles?: ReadonlyMap<string, string>,
+) {
   if (
     !proposal ||
     scopeOfProposal(
@@ -1902,7 +2001,7 @@ export async function interpret(
       true,
     )
   )
-    return previous;
+    return;
   const [op] = proposal.ops;
   if (
     op.op === "set" &&
@@ -1914,7 +2013,7 @@ export async function interpret(
       context.sources,
     )
   )
-    return previous;
+    return;
   try {
     const checked = validateOutput(proposal, context.sources);
     const reviewed = reviewProposal(
@@ -1933,18 +2032,14 @@ export async function interpret(
         ),
       )
     )
-      return previous;
-    return {
-      output,
-      attempts: previous.attempts,
-      code: "source_verified_edit",
-    };
+      return;
+    return output;
   } catch (e) {
     if (
       !(e instanceof InvalidCandidate) &&
       (!(e instanceof Problem) || e.code !== "invalid_model_output")
     )
       throw e;
-    return previous;
+    return;
   }
 }
