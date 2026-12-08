@@ -163,3 +163,35 @@ jobs:
           node eval/price-chooser-words/boundaries.mjs --verify
       - name: Play the captioned recording and check the release download fallback
         run: npm run test:demo
+  replication_840:
+    name: Verify the 840-request replication
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Match preregistration, runtime, arm lock and rubric
+        run: |
+          study=eval/interpreter-transfer-840
+          python3 -B "$study/verify-lock.py"
+          python3 -B "$study/freeze.py" . --verify
+          python3 -B "$study/test_grade.py"
+      - name: Replay retrospective and SQLite controls against the locked runtime
+        run: python3 -B eval/interpreter-remediation-22-2/verify-frozen.py
+      - name: Replay all recorded trials, compare the independent grade and verify failure analysis
+        if: hashFiles('eval/interpreter-transfer-840/result-hashes.json', 'eval/interpreter-transfer-840/outcomes.ndjson', 'eval/interpreter-transfer-840/REPORT.md') != ''
+        run: |
+          study=eval/interpreter-transfer-840
+          node "$study/replay.mjs"
+          python3 -B "$study/grade.py" --verify
+          python3 -B "$study/independent.py" "$study" "$study/outcomes.ndjson" --output "$RUNNER_TEMP/independent-840.json" > /dev/null
+          diff -u "$study/independent-840.json" "$RUNNER_TEMP/independent-840.json"
+          python3 -B "$study/report.py" --verify
+          python3 -B eval/interpreter-transfer-720/inspect-misses.py --study "$study" --verify
