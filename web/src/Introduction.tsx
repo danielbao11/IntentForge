@@ -30,14 +30,16 @@ export function RoomStatus({
   tour,
   issue,
   children,
+  workspaceHref,
 }: {
   tour: boolean;
   issue?: boolean;
   children?: ReactNode;
+  workspaceHref?: string;
 }) {
   return (
     <div className="first-use">
-      <FirstUseHeader />
+      <FirstUseHeader workspaceHref={workspaceHref} />
       <main
         className="room-status"
         aria-busy={!issue}

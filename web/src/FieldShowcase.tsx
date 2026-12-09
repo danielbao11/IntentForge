@@ -385,7 +385,11 @@ export default function FieldShowcase() {
     !!state.issue && [401, 403, 410].includes(state.issue.status);
   if (!state.room)
     return (
-      <RoomStatus tour={false} issue={!!state.issue}>
+      <RoomStatus
+        tour={false}
+        issue={!!state.issue}
+        workspaceHref="/workspace?from=form-evolution"
+      >
         {state.issue && (
           <>
             <p>{state.issue.message}</p>

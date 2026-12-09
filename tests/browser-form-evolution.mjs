@@ -170,6 +170,49 @@ export async function formEvolution({ page, base, ok }) {
     assert.equal(writes.filter((x) => x === "propose").length, 1);
     assert.equal(writes.filter((x) => x === "restore").length, 1);
     assert.equal(writes.filter((x) => x === "interpret").length, 0);
+    const interrupted = await page();
+    try {
+      let originalId;
+      await interrupted.route(
+        "**/api/rooms",
+        async (route) => {
+          const accepted = await route.fetch();
+          assert.equal(accepted.ok(), true);
+          originalId = (await accepted.json()).roomId;
+          await route.abort("connectionreset");
+        },
+        { times: 1 },
+      );
+      await interrupted.goto(base + "/form-evolution");
+      await interrupted
+        .getByRole("heading", { name: "Workshop unavailable" })
+        .waitFor();
+      const toggle = interrupted.getByRole("button", { name: /Menu/ });
+      if (await toggle.isVisible()) await toggle.click();
+      await interrupted.getByRole("link", { name: "Full workspace" }).click();
+      await interrupted
+        .getByRole("heading", { name: "Workshop planning" })
+        .waitFor();
+      assert.equal(
+        await interrupted.evaluate(
+          () =>
+            JSON.parse(
+              sessionStorage.getItem(
+                "intentforge.form-evolution.active-room.v1",
+              ),
+            ).roomId,
+        ),
+        originalId,
+      );
+      assert.equal(
+        await interrupted.evaluate(() =>
+          sessionStorage.getItem("intentforge.active-room.v1"),
+        ),
+        null,
+      );
+    } finally {
+      await interrupted.context().close();
+    }
     assert.equal(
       await tab.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

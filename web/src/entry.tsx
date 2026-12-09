@@ -5,7 +5,7 @@ import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import { Introduction, RoomStatus } from "./Introduction";
-import { workspaceScope } from "./workspaceScope";
+import { workspaceScope, workspaceUrl } from "./workspaceScope";
 
 const RoomApp = lazy(() => import("./main"));
 const UnderTheHood = lazy(() => import("./UnderTheHood"));
@@ -48,7 +48,9 @@ if (exhibit) document.title = exhibit.title + " · IntentForge";
 
 createRoot(document.getElementById("root")!).render(
   tour || workspace ? (
-    <Suspense fallback={<RoomStatus tour={tour} />}>
+    <Suspense
+      fallback={<RoomStatus tour={tour} workspaceHref={workspaceUrl(scope)} />}
+    >
       <RoomApp tour={tour} scope={scope} />
     </Suspense>
   ) : exhibit ? (

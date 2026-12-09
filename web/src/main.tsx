@@ -25,7 +25,7 @@ import {
   term,
 } from "./types";
 import { RoomError, useRoom } from "./room";
-import type { RoomScope } from "./workspaceScope";
+import { workspaceUrl, type RoomScope } from "./workspaceScope";
 import "./workspace.css";
 type Sheet = {
   kind:
@@ -999,7 +999,11 @@ export default function RoomApp({
       room={state.room}
     />
   ) : (
-    <RoomStatus tour={tour} issue={!!state.issue}>
+    <RoomStatus
+      tour={tour}
+      issue={!!state.issue}
+      workspaceHref={workspaceUrl(scope)}
+    >
       {state.issue && (
         <>
           <Notice bad>{state.issue.message}</Notice>
