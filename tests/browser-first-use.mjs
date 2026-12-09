@@ -73,6 +73,29 @@ export async function firstUse({ page, base, ok }) {
         );
       if (index <= 1) {
         const combined = tab.locator(".tour-combined");
+        const scales = await tab
+          .locator(".tour-balance-scale")
+          .evaluateAll((tracks) =>
+            tracks.map((track) => {
+              const { left, width } = track.getBoundingClientRect();
+              const bar = track.firstElementChild.getBoundingClientRect();
+              return {
+                zero: left + width / 2,
+                start: bar.left,
+                end: bar.right,
+                length: bar.width,
+              };
+            }),
+          );
+        const [original, maya, leo, both] = scales;
+        assert.equal(scales.length, 4);
+        for (const value of scales)
+          assert.ok(Math.abs(value.zero - original.zero) < 1);
+        for (const value of [original, maya, leo])
+          assert.ok(Math.abs(value.start - value.zero) < 1);
+        assert.ok(Math.abs(both.end - both.zero) < 1);
+        for (const value of [maya, leo, both])
+          assert.ok(Math.abs(value.length * 3 - original.length) < 1);
         assert.equal(await tab.locator(".tour-source-row:visible").count(), 0);
         assert.match(
           await combined.innerText(),

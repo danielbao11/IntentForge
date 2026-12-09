@@ -7,8 +7,8 @@ IntentForge is an independent prototype for teams changing an AI-assisted app to
 In the workshop example, the team agreed that ticket sales should cover costs if every place fills. Maya asks for four more free places. Leo adds $100 to the expected cost. **Each request leaves $50 to spare. Together they leave the workshop $50 short.** Play the organizer, choose a tradeoff, and try the updated registration form.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/design/review/decision-sheet/guide/readme-comparison-mobile.png">
-  <img src="docs/design/review/decision-sheet/guide/readme-comparison.png" alt="Workshop forecast at full capacity. The original plan has $150 to spare. Either request leaves $50. Together, $700 in ticket sales against $750 in costs leaves a $50 shortfall.">
+  <source media="(max-width: 600px)" srcset="docs/design/review/visual-identity/combined-phone.jpg">
+  <img src="docs/design/review/visual-identity/combined.jpg" alt="Workshop forecast at full capacity. The original plan has $150 to spare. Either request leaves $50. Together, $700 in ticket sales against $750 in costs leaves a $50 shortfall.">
 </picture>
 
 Maya’s and Leo’s requests are prepared examples. The app calculates the forecasts and saves your approved choice. Start at any example without creating an account. [Follow Maya’s clarification](https://intentforge.danielb292749.workers.dev/tour?view=requests#clarification) · [Compare both requests](https://intentforge.danielb292749.workers.dev/tour?view=comparison) · [Add a field, save an answer and restore the form](https://intentforge.danielb292749.workers.dev/form-evolution)
@@ -39,7 +39,7 @@ The prototype supports one workshop app with bounded edits to places, prices, co
 
 - [Local setup and test commands](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Architecture and design decisions](docs/ENGINEERING_NOTES.md#how-a-request-becomes-a-revision)
 - [Guided browser tests](tests/browser-first-use.mjs) · [Two sessions and an obsolete approval](tests/browser-collaboration-showcase.mjs) · [Form change and restoration](tests/browser-form-evolution.mjs) · [Room permissions, retries and concurrency tests](tests/server-authority.test.ts) · [Worker replay and recovery tests](tests/worker-runtime.mjs)
-- [Evaluation report](https://intentforge.danielb292749.workers.dev/evaluation.pdf) · [Research results and release decisions](eval/RELEASE.md) · [Operating limits and prior work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Visual review and screenshots](docs/design/review/decision-sheet/README.md)
+- [Evaluation report](https://intentforge.danielb292749.workers.dev/evaluation.pdf) · [Research results and release decisions](eval/RELEASE.md) · [Operating limits and prior work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Visual review and screenshots](docs/design/review/visual-identity/README.md)
 
 ## Contributions and license
 

@@ -262,7 +262,11 @@ function ExerciseRoom({
   return (
     <>
       <div className="concurrent-desks">
-        <section className="concurrent-pane" aria-labelledby="review-desk">
+        <section
+          className="concurrent-pane"
+          data-turn={!exercise.approvalId || allBooked ? "active" : undefined}
+          aria-labelledby="review-desk"
+        >
           <p className="concurrent-role">{room.actor.name} · Your session</p>
           <h2 id="review-desk">Review the future price</h2>
           {original ? (
@@ -316,7 +320,11 @@ function ExerciseRoom({
             </button>
           )}
         </section>
-        <section className="concurrent-pane" aria-labelledby="booking-desk">
+        <section
+          className="concurrent-pane"
+          data-turn={exercise.approvalId && !allBooked ? "active" : undefined}
+          aria-labelledby="booking-desk"
+        >
           <p className="concurrent-role">
             {exercise.deskName || "Booking desk"} · Automated editor
           </p>
@@ -379,27 +387,33 @@ function ExerciseRoom({
             </p>
             <h2 id="concurrent-result" tabIndex={-1}>
               {current
-                ? "Same change. Different result."
+                ? "The bookings changed the forecast."
                 : exercise.blocked
                   ? "The server refused the old approval."
                   : "Will the approval still work?"}
             </h2>
             <p>
               {current
-                ? "Four people booked while the new ticket price was under review. They keep the price they were quoted."
+                ? `The proposed ticket is still ${money(current.witness.priceCents)}. The booking desk promised the earlier price to ${current.witness.paidConfirmed} people. Only the remaining ${current.witness.remainingPaid} paid places can sell at the new price.`
                 : exercise.blocked
                   ? "The room kept its current price. Review the exact same proposal using the saved bookings."
                   : "The organizer still has the original approval. Ask the room to apply it against the latest bookings."}
             </p>
           </div>
           {current ? (
-            <div className="concurrent-result" data-covered={current.ok}>
-              <p>
-                {original &&
-                  `The plan had ${projectedBalance(original.witness.balanceCents)}.`}{" "}
-                After four bookings it is
-              </p>
-              <strong>{projectedBalance(current.witness.balanceCents)}</strong>
+            <div className="concurrent-result">
+              <dl className="concurrent-balances">
+                {original && (
+                  <div data-covered={original.witness.balanceCents >= 0}>
+                    <dt>At approval</dt>
+                    <dd>{projectedBalance(original.witness.balanceCents)}</dd>
+                  </div>
+                )}
+                <div data-covered={current.witness.balanceCents >= 0}>
+                  <dt>After {current.witness.paidConfirmed} bookings</dt>
+                  <dd>{projectedBalance(current.witness.balanceCents)}</dd>
+                </div>
+              </dl>
               <p>
                 {money(current.witness.paidQuotedCents)} already quoted +{" "}
                 {current.witness.remainingPaid} ×{" "}

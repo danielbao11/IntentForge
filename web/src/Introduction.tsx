@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ProjectNav } from "./ProjectNav";
 import { check, type Input } from "../../packages/semantic-engine/index.ts";
 import flagship from "../../eval/counterexamples/flagship.json";
@@ -7,7 +7,8 @@ import { Brand, Icon } from "./ui";
 import "./first-use.css";
 import "./introduction.css";
 
-const example = check(flagship.input as Input);
+const exampleInput = flagship.input as Input;
+const example = check(exampleInput);
 
 export function FirstUseHeader({
   workspaceHref = "/workspace",
@@ -58,105 +59,140 @@ export function RoomStatus({
   );
 }
 
+const workshopRequests = [
+  {
+    id: flagship.input.proposals[0].id,
+    author: "Maya",
+    setting: "Free places",
+    before: example.base.freePlaces,
+    after: example.individual[0].freePlaces,
+    individual: example.individual[0],
+  },
+  {
+    id: flagship.input.proposals[1].id,
+    author: "Leo",
+    setting: "Planned costs",
+    before: money(example.base.expenseCents),
+    after: money(example.individual[1].expenseCents),
+    individual: example.individual[1],
+  },
+];
+
 function WorkshopExample() {
-  const [access, budget] = example.individual;
-  const requests = [
-    {
-      author: "Maya",
-      change: "More free places",
-      before: example.base.freePlaces,
-      after: access.freePlaces,
-      result: access,
-    },
-    {
-      author: "Leo",
-      change: "A larger budget",
-      before: money(example.base.expenseCents),
-      after: money(budget.expenseCents),
-      result: budget,
-    },
-  ];
+  const [included, setIncluded] = useState(workshopRequests.map((p) => p.id));
+  const chosen = workshopRequests.filter((r) => included.includes(r.id));
+  const witness = check({
+    ...exampleInput,
+    proposals: exampleInput.proposals.filter((p) => included.includes(p.id)),
+  }).witness;
+  const label =
+    chosen.length === 2
+      ? "Both requests together"
+      : chosen.length
+        ? chosen[0].author + "’s request alone"
+        : "Original plan";
   return (
     <figure className="opening-sheet" aria-labelledby="agreement-title">
       <figcaption className="sheet-agreement">
-        <p className="sheet-label">An example from a shared workshop app</p>
+        <p className="sheet-label">The workshop team’s agreement</p>
         <h2 id="agreement-title">Ticket sales must cover costs.</h2>
         <p className="sheet-baseline">
           If every place fills, the original plan has{" "}
           <strong>{projectedBalance(example.base.balanceCents)}.</strong>
         </p>
       </figcaption>
-      <div className="sheet-requests">
-        {requests.map(({ author, change, before, after, result }) => (
-          <div className="sheet-request" key={author}>
-            <div className="sheet-request-title">
-              <b>{author}</b>
-              <span>{change}</span>
-            </div>
-            <p className="sheet-edit">
-              <s>{before}</s>
-              <span aria-hidden="true"> → </span>
-              <span className="sheet-sr"> to </span>
-              {after}
-            </p>
-            <p className="sheet-alone">
-              {projectedBalance(result.balanceCents)} on its own
-            </p>
-          </div>
+      <fieldset className="sheet-requests">
+        <legend>Include in the forecast</legend>
+        {workshopRequests.map((request) => (
+          <label className="sheet-request" key={request.id}>
+            <input
+              type="checkbox"
+              checked={included.includes(request.id)}
+              aria-label={"Include " + request.author + "’s request"}
+              aria-describedby={
+                request.id + "-setting " + request.id + "-forecast"
+              }
+              onChange={(event) => {
+                const checked = event.target.checked;
+                setIncluded((previous) =>
+                  checked
+                    ? [...previous, request.id]
+                    : previous.filter((id) => id !== request.id),
+                );
+              }}
+            />
+            <span className="sheet-person">
+              <b>{request.author}</b>
+              <span id={request.id + "-setting"}>{request.setting}</span>
+            </span>
+            <span className="sheet-numbers" id={request.id + "-forecast"}>
+              <span className="sheet-edit">
+                <s>{request.before}</s>
+                <span aria-hidden="true"> → </span>
+                <span className="sheet-sr"> to </span>
+                {request.after}
+              </span>
+              <span className="sheet-alone">
+                {projectedBalance(request.individual.balanceCents)} on its own
+              </span>
+            </span>
+          </label>
         ))}
-      </div>
-      <div className="sheet-join" aria-hidden="true">
-        <span />
-      </div>
-      <div className="sheet-finding">
+      </fieldset>
+      <div
+        className="sheet-finding"
+        data-short={witness.balanceCents < 0}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <div>
-          <span className="sheet-label">Both requests together</span>
-          <strong>{projectedBalance(example.witness.balanceCents)}</strong>
+          <span className="sheet-label">{label}</span>
+          <strong>{projectedBalance(witness.balanceCents)}</strong>
         </div>
         <p>
-          More free places leave {money(example.witness.revenueCents)} in ticket
-          sales to cover {money(example.witness.expenseCents)} in planned costs.
+          {money(witness.revenueCents)} in ticket sales
+          <br /> against {money(witness.expenseCents)} in costs
         </p>
       </div>
     </figure>
   );
 }
-
 const capabilities = [
   {
     title: "Follow Maya’s clarification",
     detail:
-      "“More accessible” becomes a request for 12 free places. The revised proposal keeps Maya’s original words, the organizer’s question and her source.",
+      "See how a question turns “more accessible” into 12 free places, with Maya’s words and source attached.",
     href: "/tour?view=requests#clarification",
   },
   {
     title: "Combine two changes",
     detail:
-      "Free places and expenses affect different settings. Checking both against the team’s agreement exposes a shortfall that checking either alone misses.",
+      "Check each teammate’s edit alone, then see which agreement the combined app would break.",
     href: "/tour?view=comparison",
   },
   {
     title: "Choose a way forward",
     detail:
-      "Keep access, price or budget fixed. Preview each tradeoff. The organizer’s approval binds the chosen edits to the figures they reviewed.",
+      "Compare three tradeoffs. Only the organizer can approve the chosen edits and their forecast.",
     href: "/tour?view=options",
   },
   {
     title: "Change the registration form",
     detail:
-      "Approve an experience-level question, then submit an answer on the updated form. Each booking keeps the answers it was given.",
+      "Add an optional question, save an answer and restore the old form. The answer stays with its booking.",
     href: "/form-evolution",
   },
   {
     title: "Book while a decision is under review",
     detail:
-      "Two sessions use one room. Four bookings keep their old price, changing the forecast. Try the earlier approval and see the server recheck it.",
+      "Book four tickets from a second session. Try applying the approval after the figures change.",
     href: "/collaboration",
   },
   {
     title: "Trace the ticket price to a decision",
     detail:
-      "Open the price to see who decided it and why. Saved revisions connect the figure on the form to its agreement and the requests behind it.",
+      "Follow the accepted price back to its requests, source and the person who approved it.",
     href: "/workspace?from=tour&inspect=price",
   },
 ];
@@ -171,11 +207,14 @@ export function Introduction() {
       <main className="opening" id="introduction">
         <div className="opening-lead">
           <div className="opening-invitation">
-            <h1>Two good edits can break a team’s agreement.</h1>
+            <h1>
+              Two good edits.
+              <br /> One broken agreement.
+            </h1>
             <p>
-              IntentForge checks what happens when teammates combine AI-assisted
-              edits to the same app. It shows which earlier decision is at risk.
-              The team chooses a fix before anything goes live.
+              IntentForge checks how people’s AI-assisted edits affect one
+              shared app. See where the changes conflict with the team’s
+              decisions, then choose what goes live.
             </p>
             <div className="opening-actions">
               <a

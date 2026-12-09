@@ -21,6 +21,7 @@ type Props = {
   review: Review | null;
   inspected?: Proposal;
   busy: boolean;
+  disconnected?: boolean;
   showAccepted: () => void;
   lineage?: (target: string) => void;
   register: (
@@ -211,45 +212,53 @@ function Records({
           )}
         </div>
       ) : (
-        <ul className="record-list">
-          {shown.toReversed().map((r) => (
-            <li key={r.id} id={"booking-" + r.id} tabIndex={-1}>
-              <div className="registration-entry">
-                <div>
-                  <strong className="attendee-name">{r.name}</strong>
-                  <span className="record-detail">
-                    {r.ticketTier === "free" ? "Free" : "Paid"} place
-                    {lineage && " · Revision " + r.creationRevision}
-                  </span>
+        <>
+          <div className="record-headings" aria-hidden="true">
+            <span>Attendee</span>
+            <span>Price at registration</span>
+          </div>
+          <ul className="record-list">
+            {shown.toReversed().map((r) => (
+              <li key={r.id} id={"booking-" + r.id} tabIndex={-1}>
+                <div className="registration-entry">
+                  <div>
+                    <strong className="attendee-name">{r.name}</strong>
+                    <div className="record-detail">
+                      <span>
+                        {r.ticketTier === "free" ? "Free" : "Paid"} place
+                        {lineage && " · Revision " + r.creationRevision}
+                      </span>
+                      <Status tone={r.status === "confirmed" ? "good" : "warn"}>
+                        {r.status === "confirmed" ? "Confirmed" : "Waitlisted"}
+                      </Status>
+                    </div>
+                  </div>
+                  <div className="record-quote">
+                    <strong>{money(r.quotedPriceCents)}</strong>
+                    <span className="sr-only"> price at registration</span>
+                  </div>
                 </div>
-                <Status tone={r.status === "confirmed" ? "good" : "warn"}>
-                  {r.status === "confirmed" ? "Confirmed" : "Waitlisted"}
-                </Status>
-                <div className="record-quote">
-                  <strong>{money(r.quotedPriceCents)}</strong>
-                  <span className="record-detail">Price at registration</span>
-                </div>
-              </div>
-              {visibleFields(r).map((f) => (
-                <div key={f.id} className="answer">
-                  {lineage ? (
-                    <button
-                      className="link"
-                      onClick={() => lineage("field." + f.id)}
-                    >
-                      {f.label}
-                      <span className="sr-only"> history</span>
-                      <Icon name="history" size={13} />
-                    </button>
-                  ) : (
-                    <span>{f.label}</span>
-                  )}
-                  <span>{r.answers?.[f.id] || "Not provided"}</span>
-                </div>
-              ))}
-            </li>
-          ))}
-        </ul>
+                {visibleFields(r).map((f) => (
+                  <div key={f.id} className="answer">
+                    {lineage ? (
+                      <button
+                        className="link"
+                        onClick={() => lineage("field." + f.id)}
+                      >
+                        {f.label}
+                        <span className="sr-only"> history</span>
+                        <Icon name="history" size={13} />
+                      </button>
+                    ) : (
+                      <span>{f.label}</span>
+                    )}
+                    <span>{r.answers?.[f.id] || "Not provided"}</span>
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   );
@@ -263,6 +272,7 @@ export function Workshop({
   review,
   inspected,
   busy,
+  disconnected = false,
   showAccepted,
   lineage,
   register,
@@ -394,8 +404,12 @@ export function Workshop({
           Workshop app
         </span>
         <div>
-          <Status tone={review ? "warn" : "good"}>
-            {review ? "Preview only" : "Current app"}
+          <Status tone={review || disconnected ? "warn" : "good"}>
+            {review
+              ? "Preview only"
+              : disconnected
+                ? "Last synced app"
+                : "Current app"}
           </Status>
           {toggleFull && (
             <button

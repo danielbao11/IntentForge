@@ -1,5 +1,10 @@
 # Release checklist
 
+## Reviewer-facing visual checks
+
+- [x] Recompute all four homepage forecasts with a keyboard and exercise the full guided decision.
+- [x] Inspect desktop, tablet, phone, enlarged text, stale approvals, saved records, and disconnected or unavailable services. [Findings, screenshots and reproduction](design/review/visual-identity/)
+
 ## Repository presentation
 
 - [x] Recompute both workshop examples and check the structural and accepted-rule counts against the independent oracle. [Reproduction](../README.md#reproduce-the-result)

@@ -17,12 +17,15 @@ const browser = await chromium.launch();
 const rows = [];
 try {
   for (const [width, height] of [
+    [1440, 900],
     [1280, 800],
+    [768, 1024],
     [390, 844],
   ]) {
     const context = await browser.newContext({
       viewport: { width, height },
-      hasTouch: width === 390,
+      hasTouch: width <= 768,
+      isMobile: width <= 768,
       reducedMotion: "reduce",
     });
     const tab = await context.newPage();
@@ -71,10 +74,17 @@ try {
       await buttons("Compare 2 changes").click();
       const proof = tab.locator(".proof-sheet:visible");
       await proof.getByText("Decision required").waitFor();
+      const separate = proof.getByRole("heading", {
+        name: "If applied separately",
+      });
+      const verdict = proof.locator(".proof-total");
+      assert.ok(
+        (await separate.boundingBox()).y < (await verdict.boundingBox()).y,
+      );
       await capture("conflict");
       await buttons(/Set ticket to \$27/).click();
       await tab
-        .getByLabel("Reason for the decision")
+        .getByRole("textbox", { name: "Reason for the decision" })
         .fill("Keep the free places and cover the updated cost.");
       await buttons("Review updated terms").click();
       await buttons("Approve these terms").waitFor();
@@ -93,7 +103,10 @@ try {
               "Idempotency-Key": crypto.randomUUID(),
             },
             body: JSON.stringify({
-              name: "Morning booking " + i,
+              name:
+                i === 1
+                  ? "River " + "Alexanderson".repeat(5)
+                  : "Morning booking " + i,
               ticketTier: "paid",
               head: 1,
               quotedPriceCents: 2500,
@@ -104,7 +117,19 @@ try {
         }
       });
       await proof.getByText("Review out of date").waitFor();
+      const earlierDetails = proof.getByText(
+        "Inspect the earlier calculation",
+        { exact: true },
+      );
+      const recovery = buttons("Check again");
+      assert.ok(
+        (await recovery.boundingBox()).y < (await verdict.boundingBox()).y,
+      );
+      assert.ok(!(await proof.locator(".proof-equation").isVisible()));
       await capture("stale");
+      await earlierDetails.click();
+      await proof.locator(".proof-equation").waitFor();
+      await earlierDetails.click();
       await buttons("Check again").click();
       await proof.getByText("Decision required").waitFor();
       assert.match(
@@ -113,7 +138,9 @@ try {
       );
       await buttons(/Set ticket to \$28/).click();
       await proof.getByText("Ready for review").waitFor();
-      const reason = tab.getByLabel("Reason for the decision");
+      const reason = tab.getByRole("textbox", {
+        name: "Reason for the decision",
+      });
       if (await reason.isVisible()) {
         await reason.fill(
           "Cover the cost and preserve the four earlier quotes.",
@@ -124,8 +151,16 @@ try {
       await buttons("Apply these changes").click();
       await tab.getByText(/Revision 2 accepted/).waitFor();
       await capture("accepted");
-
+      if (width === 390) await buttons("App").click();
+      await buttons(/^Records 4/).click();
+      await tab.getByText(/^River (Alexanderson){5}$/).waitFor();
+      await capture("records");
       await edit();
+      await buttons("Write a request").click();
+      await dialog()
+        .getByText(/unavailable in this room/)
+        .waitFor();
+      await capture("unavailable-inference");
       await buttons("Prepared examples").click();
       await buttons("Open clarification").click();
       await buttons("Answer clarification").waitFor();
@@ -175,10 +210,13 @@ try {
         route.abort("internetdisconnected"),
       );
       await buttons("Reconnect").waitFor();
+      if (width === 390) await buttons("App").click();
+      await tab.getByText("Last synced app").waitFor();
       await capture("disconnected");
       await tab.unroute("**/events?**");
       await buttons("Reconnect").click();
       await buttons("Reconnect").waitFor({ state: "hidden" });
+      await tab.getByText("Current app", { exact: true }).waitFor();
       await tab.evaluate(
         () => (document.documentElement.style.fontSize = "175%"),
       );
@@ -189,6 +227,29 @@ try {
         "28px",
       );
       if (width === 390) await buttons("App").click();
+      const shareTextLines = await buttons("Share room").evaluate((control) => {
+        const label = document.createRange();
+        label.selectNodeContents(control.querySelector("span").firstChild);
+        return label.getClientRects().length;
+      });
+      assert.equal(
+        shareTextLines,
+        1,
+        "Share wraps inside a word at double text size",
+      );
+      const countFits = await tab
+        .locator(".app-tabs .counter")
+        .evaluate((el) => {
+          const text = document.createRange();
+          text.selectNodeContents(el);
+          const label = text.getBoundingClientRect();
+          const box = el.getBoundingClientRect();
+          return label.top >= box.top - 1 && label.bottom <= box.bottom + 1;
+        });
+      assert.ok(
+        countFits,
+        "The enlarged registration count fits its background",
+      );
       await capture("double-text");
     } finally {
       await context.close();

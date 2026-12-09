@@ -142,7 +142,6 @@ const stages = [
 
 function RequestTrace() {
   const [selected, setSelected] = useState(2);
-  const active = stages[selected];
   return (
     <section
       id="architecture"
@@ -168,27 +167,36 @@ function RequestTrace() {
               <span className="trace-label">{step.label}</span>
               <strong>{step.artifact}</strong>
             </button>
+            {selected === index && (
+              <div
+                className="trace-detail"
+                id="trace-detail"
+                role="region"
+                aria-labelledby="trace-step-heading"
+              >
+                <div className="trace-explanation">
+                  <h3 id="trace-step-heading">{step.heading}</h3>
+                  <p>{step.detail}</p>
+                </div>
+                <div className="trace-links">
+                  <a href={step.path}>{step.action}</a>
+                  {step.label === "Structured proposal" && (
+                    <a href="#language-study">See a recorded model response</a>
+                  )}
+                  <a href={source + step.file}>{step.sourceLabel} ↗</a>
+                </div>
+              </div>
+            )}
           </li>
         ))}
       </ol>
-      <div className="trace-detail" id="trace-detail" aria-live="polite">
-        <div className="trace-explanation">
-          <h3>{active.heading}</h3>
-          <p>{active.detail}</p>
-        </div>
-        <div className="trace-links">
-          <a href={active.path}>{active.action}</a>
-          {active.label === "Structured proposal" && (
-            <a href="#language-study">See a recorded model response</a>
-          )}
-          <a href={source + active.file}>{active.sourceLabel} ↗</a>
-        </div>
-      </div>
     </section>
   );
 }
 
 function Evidence() {
+  const blocked = "Violations blocked";
+  const accepted = "Valid pairs accepted";
   return (
     <section
       id="evidence"
@@ -215,20 +223,20 @@ function Evidence() {
           <thead>
             <tr>
               <th scope="col">Checks applied</th>
-              <th scope="col">Violations blocked</th>
-              <th scope="col">Valid pairs accepted</th>
+              <th scope="col">{blocked}</th>
+              <th scope="col">{accepted}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Structural safeguards</th>
-              <td>0 / 65</td>
-              <td>73 / 73</td>
+              <td data-measure={blocked}>0 / 65</td>
+              <td data-measure={accepted}>73 / 73</td>
             </tr>
             <tr>
               <th scope="row">Plus the team’s rule</th>
-              <td>65 / 65</td>
-              <td>73 / 73</td>
+              <td data-measure={blocked}>65 / 65</td>
+              <td data-measure={accepted}>73 / 73</td>
             </tr>
           </tbody>
         </table>

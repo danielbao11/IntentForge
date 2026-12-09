@@ -64,6 +64,26 @@ export async function overview({ page, base, ok }) {
     assert.match(await proof.innerText(), /\$150 to spare/);
     assert.equal(await proof.getByText(/\$50 to spare on its own/).count(), 2);
     assert.match(await proof.innerText(), /\$50 short/);
+    const maya = proof.getByRole("checkbox", {
+      name: "Include Maya’s request",
+    });
+    const leo = proof.getByRole("checkbox", { name: "Include Leo’s request" });
+    const forecast = proof.getByRole("status");
+    await maya.focus();
+    await tab.keyboard.press("Space");
+    assert.match(await forecast.innerText(), /Leo’s request alone/);
+    assert.match(await forecast.innerText(), /\$800 in ticket sales/);
+    assert.match(await forecast.innerText(), /\$50 to spare/);
+    await leo.uncheck();
+    assert.match(await forecast.innerText(), /Original plan/);
+    assert.match(await forecast.innerText(), /\$150 to spare/);
+    await maya.check();
+    assert.match(await forecast.innerText(), /Maya’s request alone/);
+    assert.match(await forecast.innerText(), /\$700 in ticket sales/);
+    assert.match(await forecast.innerText(), /\$50 to spare/);
+    await leo.check();
+    assert.match(await forecast.innerText(), /Both requests together/);
+    assert.match(await forecast.innerText(), /\$50 short/);
     const targets = await main
       .getByRole("list")
       .getByRole("link")
@@ -96,6 +116,14 @@ export async function overview({ page, base, ok }) {
     );
     const bounds = await watch.boundingBox();
     assert.ok(bounds && bounds.y + bounds.height <= 844);
+    await tab.addStyleTag({ content: "html { font-size: 200% !important }" });
+    await maya.uncheck();
+    await forecast.getByText("Leo’s request alone").waitFor();
+    assert.equal(
+      await tab.evaluate(() => document.documentElement.scrollWidth <= 390),
+      true,
+      "The forecast must fit a 390px phone with enlarged text.",
+    );
     assert.deepEqual(apiRequests, []);
     ok(
       "The overview shows the individual and combined forecasts, links all six capabilities and the film, and supports a keyboard-operated mobile menu without creating a room.",

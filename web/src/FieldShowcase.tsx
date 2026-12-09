@@ -102,11 +102,11 @@ function FormRoom({ room, post, refresh, issue }: RoomActions) {
     (room.head !== current.result.baseHead ||
       room.dataVersion !== current.result.evidence.data.dataVersion ||
       sourcesChanged(current.result.evidence.sourceVersions, room));
+  const displayedReview = showPreview && !stale ? current : null;
   const previewedField = current?.result.spec.fields.find(
     (f) => f.id === "experience",
   );
   const blocked = busy || !!issue || room.actor.role !== "owner";
-  const options = previewedField?.options || field?.options;
   async function run(task: () => Promise<void>) {
     if (pending.current) return;
     pending.current = true;
@@ -240,12 +240,17 @@ function FormRoom({ room, post, refresh, issue }: RoomActions) {
                       ? "Restoring the original configuration removes Experience level from future registrations. The existing bookings stay in the room."
                       : "People can choose one answer or leave this question blank."}
                   </p>
-                  {!field && (
-                    <ul className="field-options">
-                      {options?.map((value) => (
-                        <li key={value}>{value}</li>
-                      ))}
-                    </ul>
+                  {previewedField && !field && (
+                    <dl className="field-preview-spec">
+                      <div>
+                        <dt>Question</dt>
+                        <dd>{previewedField.label}</dd>
+                      </div>
+                      <div>
+                        <dt>Choices</dt>
+                        <dd>{previewedField.options.join(" · ")}</dd>
+                      </div>
+                    </dl>
                   )}
                   <button
                     type="button"
@@ -355,11 +360,13 @@ function FormRoom({ room, post, refresh, issue }: RoomActions) {
             tabIndex={-1}
             aria-label="Workshop registration application"
             className="field-application"
+            data-experience-in-use={(!!field && !displayedReview) || undefined}
           >
             <Workshop
               room={room}
-              review={showPreview && !stale ? current : null}
+              review={displayedReview}
               busy={busy || !!issue}
+              disconnected={!!issue}
               showAccepted={() => setShowPreview(false)}
               view={view}
               onViewChange={setView}

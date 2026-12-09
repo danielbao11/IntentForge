@@ -371,10 +371,11 @@ hr {
   color: #455662;
   border-radius: 4px;
   font-size: 0.85714rem;
-  min-width: 20px;
-  height: 20px;
+  min-width: 1.65em;
+  min-height: 1.65em;
+  line-height: 1.25;
   font-weight: 500;
-  padding: 0 5px;
+  padding: 0 0.35em;
 }
 .request-body,
 .proof-inner {
@@ -602,8 +603,8 @@ del {
   color: var(--primary);
 }
 .app-tabs .counter {
-  height: 17px;
-  min-width: 17px;
+  min-height: 1.55em;
+  min-width: 1.55em;
   font-size: 0.78571rem;
 }
 .form-body {

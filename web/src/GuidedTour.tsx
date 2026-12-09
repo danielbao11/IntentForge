@@ -208,12 +208,16 @@ function ForecastRow({
   name,
   forecast,
   original,
+  limit,
+  setting,
   highlight,
   className,
 }: {
   name: ReactNode;
   forecast: Forecast;
   original?: Forecast;
+  limit: number;
+  setting?: ReactNode;
   highlight?: ReadonlySet<keyof Forecast>;
   className?: string;
 }) {
@@ -222,7 +226,9 @@ function ForecastRow({
       <th scope="row">
         {name}
         <small>
-          {forecast.paidConfirmed + forecast.remainingPaid} paid places
+          {setting ?? (
+            <>{forecast.paidConfirmed + forecast.remainingPaid} paid places</>
+          )}
         </small>
       </th>
       {(["revenueCents", "expenseCents"] as const).map((key) => {
@@ -253,6 +259,13 @@ function ForecastRow({
         data-short={forecast.balanceCents < 0 || undefined}
       >
         <strong>{projectedBalance(forecast.balanceCents)}</strong>
+        <span className="tour-balance-scale" aria-hidden="true">
+          <span
+            style={{
+              width: (50 * Math.abs(forecast.balanceCents)) / limit + "%",
+            }}
+          />
+        </span>
       </td>
     </tr>
   );
@@ -278,9 +291,20 @@ function ForecastSheet({
     ),
   );
   const delta = witness.balanceCents - base.balanceCents;
+  // All rows share a symmetric scale so the same financial change has the same length.
+  const limit = Math.max(
+    1,
+    ...[base, ...preview.individual, witness].map((r) =>
+      Math.abs(r.balanceCents),
+    ),
+  );
   return (
     <div className="tour-proof-sheet">
       <table aria-label="Workshop forecasts if every place fills">
+        <caption>
+          <span>Forecast at full capacity</span>
+          <span className="tour-axis-key">Center line marks break-even</span>
+        </caption>
         <thead>
           <tr>
             <th scope="col">Plan</th>
@@ -294,6 +318,7 @@ function ForecastSheet({
             className="tour-original"
             name="Original plan"
             forecast={base}
+            limit={limit}
           />
           {proposals.map((proposal) => {
             const item = preview.individual.find(
@@ -319,6 +344,13 @@ function ForecastSheet({
                     </button>
                   }
                   forecast={item}
+                  setting={
+                    <RequestedField
+                      proposal={proposal}
+                      base={preview.candidate.baseSpec}
+                    />
+                  }
+                  limit={limit}
                   original={base}
                   highlight={open ? highlighted : undefined}
                 />
@@ -356,6 +388,7 @@ function ForecastSheet({
           <ForecastRow
             name="Both requests together"
             forecast={witness}
+            limit={limit}
             highlight={highlighted}
           />
           <tr className="tour-proof-calculation">
@@ -695,7 +728,7 @@ export function GuidedTour({
               </button>
             </div>
           )}
-          {error && current !== 4 && (
+          {error && (!stale || needsRecovery) && current !== 4 && (
             <p role="alert" className="tour-error">
               {error}
             </p>
@@ -723,6 +756,7 @@ export function GuidedTour({
                     aria-label="Current registration application"
                   >
                     <Workshop
+                      disconnected={!!issue}
                       room={room}
                       review={null}
                       collapsibleBooking
@@ -767,7 +801,13 @@ export function GuidedTour({
                         const currentEvidence =
                           individual && !changed(individual, room);
                         return (
-                          <article className="tour-request" key={p.id}>
+                          <article
+                            className="tour-request"
+                            key={p.id}
+                            data-inspected={
+                              (active && currentEvidence) || undefined
+                            }
+                          >
                             <div className="tour-person">
                               <strong>{p.author.name}</strong>
                               <span>
@@ -877,8 +917,8 @@ export function GuidedTour({
                 <div className="tour-error" role="status">
                   <strong>The workshop changed during your review.</strong>
                   <p>
-                    Check the requests against the latest bookings before
-                    choosing a resolution.
+                    {error ||
+                      "Check both requests against the latest bookings and team decisions."}
                   </p>
                   <button
                     className="tour-secondary"
@@ -928,7 +968,7 @@ export function GuidedTour({
                 </>
               )}
               {current === 3 && combined && (
-                <>
+                <div className="tour-decision">
                   <div
                     className="tour-options tour-choices"
                     role="group"
@@ -969,8 +1009,8 @@ export function GuidedTour({
                     tabIndex={-1}
                     ref={reviewedTerms}
                     className="tour-resolution"
-                    hidden={!choice && !working}
                     data-preview={choice ? "ready" : undefined}
+                    data-stale={!!stale || undefined}
                   >
                     {choice ? (
                       <>
@@ -1006,9 +1046,15 @@ export function GuidedTour({
                             );
                           })}
                         </dl>
+                        <p className="tour-option-balance">
+                          <b>
+                            {projectedBalance(
+                              choice.result.witness.balanceCents,
+                            )}
+                          </b>{" "}
+                          at full capacity.
+                        </p>
                         <p>
-                          {projectedBalance(choice.result.witness.balanceCents)}{" "}
-                          at full capacity.{" "}
                           {stale
                             ? "Recheck against the latest bookings and decisions."
                             : choice.result.ok
@@ -1016,11 +1062,22 @@ export function GuidedTour({
                               : "These terms need another decision."}
                         </p>
                       </>
-                    ) : (
+                    ) : working ? (
                       <p>Checking your selection…</p>
+                    ) : (
+                      <>
+                        <strong>Both requests before a resolution</strong>
+                        <p className="tour-option-balance">
+                          <b>
+                            {projectedBalance(combined.witness.balanceCents)}
+                          </b>{" "}
+                          at full capacity.
+                        </p>
+                        <p>
+                          Choose a tradeoff to review the revised figures here.
+                        </p>
+                      </>
                     )}
-                  </div>
-                  <footer className="tour-actions">
                     <button
                       className="tour-primary"
                       hidden={!choice}
@@ -1032,6 +1089,8 @@ export function GuidedTour({
                         : "Approve and update the app"}{" "}
                       <Icon name="arrow" />
                     </button>
+                  </div>
+                  <footer className="tour-actions">
                     <button
                       className="tour-secondary tour-back"
                       onClick={() => next(2)}
@@ -1040,7 +1099,7 @@ export function GuidedTour({
                       Back to comparison
                     </button>
                   </footer>
-                </>
+                </div>
               )}
               {current === 4 && accepted && (
                 <div className="tour-result">
@@ -1141,6 +1200,7 @@ export function GuidedTour({
                     }
                   >
                     <Workshop
+                      disconnected={!!issue}
                       room={room}
                       review={null}
                       recordsKey={jump?.sequence}

@@ -84,25 +84,28 @@
   max-width: 48ch;
   margin-bottom: 14px;
 }
-.field-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 17px;
-  padding: 0;
-  margin: 4px 0 16px;
-  list-style: none;
+.field-preview-spec {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.7rem 0 1rem;
+  border-inline-start: 2px solid #a46c24;
+  padding: 0.4rem 0 0.4rem 0.85rem;
 }
-.field-options li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.field-preview-spec > div {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) 1fr;
+  gap: 0.5rem;
 }
-.field-options li::before {
-  content: "";
-  width: 0.65em;
-  height: 0.65em;
-  border-radius: 50%;
-  border: 1px solid #667982;
+.field-preview-spec dt {
+  color: var(--first-quiet);
+}
+.field-preview-spec dd {
+  margin: 0;
+}
+.field-application[data-experience-in-use] .field:has(#question-experience) {
+  border-inline-start: 3px solid var(--first-green);
+  background: #edf3ee;
+  padding: 0.6rem 0.75rem;
 }
 .field-link {
   color: #244f79;

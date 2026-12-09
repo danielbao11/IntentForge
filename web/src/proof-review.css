@@ -246,8 +246,27 @@
   background: #faf4e9;
   border-color: var(--warm);
 }
-.proof-sheet[data-review="stale"] .proof-total {
+.proof-sheet[data-review="stale"] .proof-outcome {
   color: var(--muted);
+  border-top: 1px solid #d6bd94;
+  padding-block-start: 0.65rem;
+}
+.proof-sheet[data-review="stale"] .proof-total {
+  font-size: 1.25rem;
+  color: inherit;
+}
+.proof-sheet[data-review="stale"] .proof-total span {
+  font-size: 1em;
+}
+.proof-inner > .proof-contributors:first-child {
+  margin: 0 0 0.7rem;
+}
+.proof-inner > .proof-contributors:first-child .proof-row {
+  padding-inline: 0;
+}
+.proof-equation .proof-revenue {
+  border-top: 1px solid var(--line);
+  padding-block-start: 0.4rem;
 }
 .proof-rule {
   background: transparent;
@@ -260,8 +279,7 @@
 .proof-verdict .proof-stale {
   background: transparent;
   border: 0;
-  border-top: 1px solid #d6bd94;
   border-radius: 0;
-  padding: 10px 0 0;
-  margin-top: 10px;
+  padding: 0;
+  margin-top: 0.5rem;
 }

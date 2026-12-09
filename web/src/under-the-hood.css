@@ -69,7 +69,9 @@
   padding: 0 0 0.32rem;
 }
 .engineering-chooser > div {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 14.25rem);
   position: relative;
   border: 1px solid #8d9eab;
 }
@@ -89,7 +91,7 @@
   margin: 0;
 }
 .engineering-chooser span {
-  min-width: 2.85rem;
+  width: 100%;
   min-height: 2.75rem;
   display: grid;
   place-items: center;
@@ -220,80 +222,85 @@
   list-style: none;
 }
 .trace-stages li {
-  min-width: 0;
+  display: contents;
 }
 .trace-stages button {
-  width: 100%;
-  height: 100%;
-  min-height: 4.9rem;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
-  gap: 0.22rem;
+  grid-row: 1;
+  min-width: 0;
   position: relative;
-  padding: 0.6rem 1.1rem;
-  text-align: left;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  text-align: start;
+  padding: 1.65rem 0.8rem 0.75rem 0.3rem;
   color: var(--first-ink);
-  background: #f4f5f4;
   border: 0;
-  border-top: 2px solid #b8c3cb;
-  border-right: 2px solid white;
-  font-family: inherit;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font: inherit;
   cursor: pointer;
 }
-.trace-stages li:last-child button {
-  border-right: 0;
+.trace-stages button::before,
+.trace-stages button::after {
+  content: "";
+  position: absolute;
+}
+.trace-stages button::before {
+  inset: 0.53rem -0.4rem auto 0.5rem;
+  border-top: 1px solid #899ba6;
+}
+.trace-stages li:last-child button::before {
+  display: none;
+}
+.trace-stages button::after {
+  left: 0.25rem;
+  top: 0.25rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1.5px solid #627b8b;
+  background: var(--first-paper);
+}
+.trace-stages button[aria-pressed="true"] {
+  border-bottom-color: var(--first-primary);
+}
+.trace-stages button[aria-pressed="true"]::after {
+  background: var(--first-primary);
+  border-color: var(--first-primary);
+  outline: 2px solid var(--first-paper);
+}
+.trace-stages button:hover .trace-label,
+.trace-stages button[aria-pressed="true"] .trace-label {
+  color: var(--first-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .trace-label {
-  font-size: 0.85rem;
+  font-size: 0.89rem;
   line-height: 1.35;
   font-weight: 500;
   color: var(--first-quiet);
 }
 .trace-stages strong {
   font-weight: 600;
-  font-size: clamp(0.99rem, 1.24vw, 1.15rem);
+  font-size: clamp(1rem, 1.29vw, 1.18rem);
   line-height: 1.3;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.trace-stages button:hover {
-  background: #e7edf0;
-}
-.trace-stages button[aria-pressed="true"] {
-  color: #fff;
-  background: #1e3c51;
-  border-top-color: #1e3c51;
-}
-.trace-stages button[aria-pressed="true"] .trace-label {
-  color: #e1e9f0;
-}
-.trace-stages li:not(:last-child) button::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  right: -5px;
-  top: 50%;
-  height: 7px;
-  width: 7px;
-  transform: translateY(-50%) rotate(45deg);
-  border-right: 1.5px solid #647987;
-  border-top: 1.5px solid #647987;
-  background: white;
-}
 .trace-stages button:focus-visible {
-  z-index: 2;
+  z-index: 1;
 }
 .trace-detail {
+  grid-row: 2;
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(10rem, 25%);
   gap: 1.7rem;
   align-items: center;
-  min-height: 9.6rem;
-  padding: 1.25rem 1.25rem 1.3rem;
-  border: 1px solid #c6d1d8;
-  border-top: 0;
+  min-height: 8.1rem;
+  padding: 1.1rem 1.25rem;
+  background: #f2f5f6;
 }
 .trace-detail h3 {
   font-size: 1.2rem;
@@ -426,43 +433,57 @@
 }
 @media (max-width: 800px) {
   .trace-stages button {
-    padding: 0.5rem 0.65rem;
+    padding-inline-end: 0.45rem;
   }
   .engineering-evidence {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 620px) {
+@media (max-width: 42em) {
   .request-trace {
     margin: 1.6rem 0 2rem;
   }
   .trace-stages {
-    display: flex;
-    flex-direction: column;
-    margin-top: 0.85rem;
+    display: block;
+  }
+  .trace-stages li {
+    display: block;
+    position: relative;
+    padding-inline-start: 1.1rem;
+  }
+  .trace-stages li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset: 1.45rem auto -1.45rem 0.3rem;
+    border-inline-start: 1px solid #899ba6;
   }
   .trace-stages button {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 0.55rem;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem;
     align-items: center;
-    min-height: 2.9rem;
+    align-content: center;
+    min-height: max(44px, 2.9rem);
     border: 0;
-    border-bottom: 1px solid #cdd5db;
-    border-inline-start: 2px solid #b8c3cb;
-    padding: 0.55rem 0.8rem;
+    padding: 0.5rem 0.2rem;
+  }
+  .trace-stages button::before {
+    display: none;
+  }
+  .trace-stages button::after {
+    top: calc(50% - 0.3rem);
+    left: -1.1rem;
   }
   .trace-stages button[aria-pressed="true"] {
-    border-inline-start-color: #1e3c51;
-  }
-  .trace-stages li:not(:last-child) button::after {
-    display: none;
+    color: var(--first-primary);
   }
   .trace-detail {
     grid-template-columns: 1fr;
     gap: 0.6rem;
     min-height: 0;
-    padding: 1rem;
+    padding: 0.85rem;
+    margin-bottom: 0.4rem;
+    border-inline-start: 2px solid var(--first-primary);
   }
   .trace-links {
     display: flex;
@@ -493,6 +514,39 @@
   }
   .engineering-language {
     padding: 0.9rem;
+  }
+}
+@media (max-width: 20em) {
+  .engineering-evidence table,
+  .engineering-evidence tbody,
+  .engineering-evidence tr {
+    display: block;
+  }
+  .engineering-evidence thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .engineering-evidence tbody th {
+    display: block;
+    padding: 0.45rem 0;
+  }
+  .engineering-evidence td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding-inline: 0;
+    font-size: 0.85rem;
+  }
+  .engineering-evidence td::before {
+    content: attr(data-measure) / "";
+    color: var(--first-quiet);
+    font: 400 0.86rem/1.3 var(--first-display);
+    text-align: start;
+    white-space: normal;
   }
 }
 @media (forced-colors: active) {

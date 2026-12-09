@@ -283,9 +283,26 @@
 .workshop .record-detail {
   color: var(--muted);
 }
+.workshop .record-headings {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-block-start: 1rem;
+  padding-block-end: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85714rem;
+  border-bottom: 1px solid var(--line);
+}
+.workshop .record-headings span:last-child {
+  text-align: end;
+}
+.workshop .record-headings + .record-list {
+  margin-top: 0;
+}
 .workshop .registration-entry {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 5px 12px;
 }
@@ -294,7 +311,10 @@
   font-variant-numeric: tabular-nums;
 }
 .workshop .record-detail {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.85rem;
   font-size: 0.85714rem;
   margin-top: 3px;
   line-height: 1.42;
@@ -303,27 +323,20 @@
   gap: 5px 12px;
   flex-wrap: wrap;
 }
-@container workshop (max-width: 23rem) {
-  .workshop .registration-entry {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .workshop .registration-entry .status {
-    grid-row: 2;
-  }
-  .workshop .record-quote {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-}
-@container workshop (max-width: 18rem) {
+@container workshop (max-width: 22rem) {
   .workshop .allocation-values {
     grid-template-columns: 1fr;
+    gap: 0.3rem;
   }
-  .workshop .registration-entry > :first-child {
-    grid-column: 1 / -1;
+  .workshop .allocation-values > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, auto);
+    align-items: baseline;
+    column-gap: 0.7rem;
   }
-  .workshop .record-quote {
-    grid-row: 2;
+  .workshop .allocation-values dd {
+    justify-content: end;
+    text-align: end;
   }
 }
 

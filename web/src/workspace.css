@@ -75,6 +75,22 @@
     min-width: 44px;
   }
 }
+@media (min-width: 721px) {
+  .top {
+    flex-wrap: wrap;
+  }
+  .top .brand-row {
+    flex-wrap: wrap;
+  }
+  .top .top-actions {
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+  .top .share,
+  .top .history-shortcut {
+    white-space: nowrap;
+  }
+}
 @media (min-width: 721px) and (max-width: 1099px) {
   .workspace {
     padding-top: 16px;

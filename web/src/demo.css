@@ -137,13 +137,15 @@ video {
 }
 .film-cover > span {
   position: absolute;
-  left: 4.2%;
-  top: 4%;
+  inset-inline-start: 4%;
+  inset-block-end: 0;
+  height: 15.5%;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  padding: 0.28em 0.72em;
-  background: #244f79;
+  padding: 0 0.5rem;
+  background: #182833;
   font-size: clamp(0.8rem, 1.5vw, 1rem);
   font-weight: 600;
 }
@@ -152,7 +154,8 @@ video {
 }
 .film-cover:hover > span,
 .film-cover:focus-visible > span {
-  background: #173b5f;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 .film-notes,
 nav {

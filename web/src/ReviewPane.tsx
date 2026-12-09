@@ -91,6 +91,8 @@ export function ReviewPane({
   const needsPriceDecision = check?.witness.checks.some(
     (c) => c.id === priorPrice.id && !c.ok,
   );
+  const compareContributors =
+    contributors.length > 1 && !alternative && !restoring && !stale;
   const sourceRows = contributors.length > 0 && (
     <section className="proof-contributors">
       <h3>
@@ -152,6 +154,12 @@ export function ReviewPane({
           </dt>
           <dd>{money(numbers.revenueCents - numbers.paidQuotedCents)}</dd>
         </div>
+        {numbers.paidConfirmed > 0 && (
+          <div className="proof-revenue">
+            <dt>Total ticket revenue</dt>
+            <dd>{money(numbers.revenueCents)}</dd>
+          </div>
+        )}
         <div>
           <dt>Planned cost</dt>
           <dd>−{money(numbers.expenseCents)}</dd>
@@ -201,6 +209,7 @@ export function ReviewPane({
         )}
       </div>
       <div className="proof-inner">
+        {compareContributors && sourceRows}
         <div className="proof-verdict">
           <Status tone={tone}>
             {stale
@@ -213,45 +222,6 @@ export function ReviewPane({
                     ? "Approved · waiting to be applied"
                     : "Ready for review"}
           </Status>
-          <div className={"proof-outcome" + (formOnly ? " form-outcome" : "")}>
-            {formOnly && (
-              <>
-                <p className="proof-caption">Proposed registration question</p>
-                <h3 className="proof-field-title">{formOnly.label}</h3>
-                <p className="proof-question-meta">
-                  Optional dropdown · {formOnly.options.length} choices
-                </p>
-                <ul className="proof-field-options" aria-label="Answer choices">
-                  {formOnly.options.map((option) => (
-                    <li key={option}>{option}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-            <p className="proof-caption">
-              {stale
-                ? "Earlier estimate if every place fills"
-                : review && branch.length > 1
-                  ? alternative
-                    ? "With your choice, if every place fills"
-                    : "With these requests, if every place fills"
-                  : "Estimate if every place fills"}
-            </p>
-            <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
-              {bal === 0 ? (
-                "Break even"
-              ) : (
-                <>
-                  {amount} <span>{bal < 0 ? "short" : "to spare"}</span>
-                </>
-              )}
-            </h3>
-          </div>
-          {check && !formOnly && (
-            <p className="fine">
-              Before these changes: {projectedBalance(check.base.balanceCents)}.
-            </p>
-          )}
           {stale && review && (
             <div className="warn-box proof-stale">
               <b>The workshop changed during review</b>
@@ -277,8 +247,53 @@ export function ReviewPane({
               )}
             </div>
           )}
+          <div className={"proof-outcome" + (formOnly ? " form-outcome" : "")}>
+            {formOnly && (
+              <>
+                <p className="proof-caption">Proposed registration question</p>
+                <h3 className="proof-field-title">{formOnly.label}</h3>
+                <p className="proof-question-meta">
+                  Optional dropdown · {formOnly.options.length} choices
+                </p>
+                <ul className="proof-field-options" aria-label="Answer choices">
+                  {formOnly.options.map((option) => (
+                    <li key={option}>{option}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="proof-caption">
+              {stale
+                ? "Earlier full-capacity estimate"
+                : review && branch.length > 1
+                  ? alternative
+                    ? "With your choice, if every place fills"
+                    : "Together, if every place fills"
+                  : "Estimate if every place fills"}
+            </p>
+            <h3 className={"proof-total " + (bal < 0 ? "negative" : "")}>
+              {bal === 0 ? (
+                "Break even"
+              ) : (
+                <>
+                  {amount} <span>{bal < 0 ? "short" : "to spare"}</span>
+                </>
+              )}
+            </h3>
+          </div>
+          {check && !formOnly && !stale && (
+            <p className="fine">
+              Original plan · {projectedBalance(check.base.balanceCents)}
+            </p>
+          )}
         </div>
-        {formOnly && check?.ok && !stale ? (
+        {stale ? (
+          <details className="proof-finance">
+            <summary>Inspect the earlier calculation</summary>
+            {financialProof}
+            {sourceRows}
+          </details>
+        ) : formOnly && check?.ok ? (
           <details className="proof-finance">
             <summary>Inspect budget calculation</summary>
             {financialProof}
@@ -286,7 +301,7 @@ export function ReviewPane({
         ) : (
           financialProof
         )}
-        {!check?.ok && sourceRows}
+        {!stale && !compareContributors && !check?.ok && sourceRows}
         {graded && !check?.ok && (
           <section className="proof-options">
             <div className="proof-choice-title">
@@ -432,7 +447,7 @@ export function ReviewPane({
             )}
           </section>
         )}
-        {check?.ok && sourceRows}
+        {!stale && !compareContributors && check?.ok && sourceRows}
         <footer className="proof-foot">
           {graded && alternative && !review.approvalId && (
             <button

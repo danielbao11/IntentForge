@@ -673,6 +673,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               setSurface("app");
             }}
             busy={busy || !!issue}
+            disconnected={!!issue}
             showAccepted={clear}
             lineage={(id) => open({ kind: "lineage", id })}
             register={(p) => post("register", p)}

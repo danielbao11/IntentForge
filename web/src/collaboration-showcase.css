@@ -31,11 +31,23 @@
 .concurrent-desks {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-block: 1px solid var(--first-line);
+  border-block-end: 1px solid var(--first-line);
 }
 .concurrent-pane {
-  padding: 1.5rem 2rem 1.6rem 0;
+  min-width: 0;
+  padding: 1.15rem 2rem 1.6rem 0;
+  border-block-start: 3px solid var(--first-line);
 }
+.concurrent-pane[data-turn="active"] {
+  border-block-start-color: var(--first-primary);
+}
+.concurrent-pane[data-turn="active"] .concurrent-role {
+  color: var(--first-primary);
+}
+.concurrent-terms > div {
+  min-width: 0;
+}
+
 .concurrent-pane + .concurrent-pane {
   padding-inline: 2rem 0;
   border-inline-start: 1px solid var(--first-line);
@@ -51,7 +63,8 @@
   line-height: 1.45;
 }
 .concurrent-terms {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr));
   gap: clamp(1.4rem, 4vw, 3.5rem);
   align-items: start;
   border-block-start: 1px solid var(--first-line);
@@ -93,7 +106,7 @@
 }
 .concurrent-recheck {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 1rem 2rem;
   border-block-end: 1px solid var(--first-line);
@@ -105,15 +118,35 @@
 .concurrent-recheck p {
   margin: 0.4rem 0;
 }
-.concurrent-result {
-  padding: 0.6rem 1.25rem;
-  border-inline-start: 3px solid #ae553c;
-  background: #fbf2ed;
+.concurrent-balances {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr));
+  margin: 0;
 }
-.concurrent-result strong {
-  font: 600 clamp(1.75rem, 3.5vw, 2.5rem) / 1.1 var(--first-display);
-  letter-spacing: -0.045em;
-  color: #8c3d2f;
+.concurrent-balances > div {
+  padding: 0.7rem 0.8rem;
+  background: var(--first-blush);
+  border-top: 2px solid var(--first-rust);
+  color: var(--first-rust);
+}
+.concurrent-balances > div[data-covered="true"] {
+  background: #edf3ee;
+  border-color: var(--first-green);
+  color: var(--first-green);
+}
+.concurrent-balances dt {
+  font-size: 0.9rem;
+}
+.concurrent-balances dd {
+  margin: 0.2rem 0 0;
+  font: 600 clamp(1.35rem, 2.1vw, 2rem) / 1.13 var(--first-display);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.concurrent-result > p {
+  margin: 0.65rem 0 0;
+  color: var(--first-quiet);
+  font-size: 0.94rem;
 }
 .concurrent-receipt {
   grid-column: 1/-1;
@@ -138,7 +171,7 @@
   opacity: 0.63;
   cursor: wait;
 }
-@media (max-width: 700px) {
+@media (max-width: 45em) {
   .concurrent-desks,
   .concurrent-recheck {
     grid-template-columns: 1fr;
@@ -147,9 +180,6 @@
   .concurrent-pane + .concurrent-pane {
     padding: 1.2rem 0;
     border-inline-start: 0;
-  }
-  .concurrent-pane + .concurrent-pane {
-    border-block-start: 1px solid var(--first-line);
   }
   .concurrent-terms {
     margin: 0.85rem 0;

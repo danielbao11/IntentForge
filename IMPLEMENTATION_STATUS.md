@@ -2,6 +2,8 @@
 
 The [README](README.md) opens with the working example. The [engineering notes](docs/ENGINEERING_NOTES.md) lead from the offline replay to the room transaction and browser tests. The [evaluation](eval/RELEASE.md) presents the deterministic comparison and stale approvals before the language studies.
 
+The overview lets readers include either request in the forecast before opening a room. The guided comparison, changing approval evidence, working form and scoped workspace were inspected at four viewport sizes. [Visual decisions and regression evidence](docs/design/review/visual-identity/)
+
 ## Demonstration film
 
 The current [overview](https://intentforge.danielb292749.workers.dev/) leads to the film, an organizer-led tour and six directly accessible capabilities. The [engineering view](https://intentforge.danielb292749.workers.dev/under-the-hood) traces one request from its original wording through a committed decision. The [two-session room](https://intentforge.danielb292749.workers.dev/collaboration) lets a second actor register four attendees during an approval. The [form example](https://intentforge.danielb292749.workers.dev/form-evolution) saves an experience-level answer and carries it across a configuration restore. [Browser checks and current screenshots](docs/design/review/reviewer-experience/)
