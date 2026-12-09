@@ -170,7 +170,16 @@ export async function formEvolution({ page, base, ok }) {
     assert.equal(writes.filter((x) => x === "propose").length, 1);
     assert.equal(writes.filter((x) => x === "restore").length, 1);
     assert.equal(writes.filter((x) => x === "interpret").length, 0);
-    const interrupted = await page();
+    const phone = await tab
+      .context()
+      .browser()
+      .newContext({
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+        deviceScaleFactor: 2,
+      });
+    const interrupted = await phone.newPage();
     try {
       let originalId;
       await interrupted.route(
@@ -188,10 +197,32 @@ export async function formEvolution({ page, base, ok }) {
         .getByRole("heading", { name: "Workshop unavailable" })
         .waitFor();
       const toggle = interrupted.getByRole("button", { name: /Menu/ });
-      if (await toggle.isVisible()) await toggle.click();
-      await interrupted.getByRole("link", { name: "Full workspace" }).click();
+      await toggle.tap();
+      await interrupted.getByRole("link", { name: "Full workspace" }).tap();
       await interrupted
         .getByRole("heading", { name: "Workshop planning" })
+        .waitFor();
+      await toggle.tap();
+      const nav = interrupted.getByRole("navigation", { name: "Project" });
+      assert.equal(
+        await nav.getByRole("link").evaluateAll((links) =>
+          links.every((link) => {
+            const r = link.getBoundingClientRect();
+            return r.left >= 0 && r.right <= window.visualViewport.width;
+          }),
+        ),
+        true,
+        "Every menu link must fit the visual viewport on a touch phone.",
+      );
+      await nav.getByRole("link", { name: "Under the hood" }).tap();
+      assert.equal(new URL(interrupted.url()).search, "?from=form-evolution");
+      await toggle.tap();
+      await nav.getByRole("link", { name: "Full workspace" }).tap();
+      await interrupted.getByRole("button", { name: "Records 1" }).waitFor();
+      await toggle.tap();
+      await nav.getByRole("link", { name: "Return to form example" }).tap();
+      await interrupted
+        .getByRole("button", { name: "Submit and preview question" })
         .waitFor();
       assert.equal(
         await interrupted.evaluate(

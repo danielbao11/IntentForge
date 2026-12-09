@@ -12,7 +12,7 @@ The engineering view asks how a price decision changes if people book while it i
 - [The booking desk](https://intentforge.danielb292749.workers.dev/collaboration) uses a second authorized session. A visitor approves future $27 tickets and the desk saves four $25 bookings. The server rejects the old approval and rechecking shows a $2 shortfall. [Two-session result](booking-desk.jpg)
 - [The form change](https://intentforge.danielb292749.workers.dev/form-evolution) adds an optional question through a structured proposal. Restore the earlier form and the attendee’s answer and ticket price remain readable beside the earlier booking. [Restored form and saved answer](restored-form.jpg)
 
-First-visit inspection uncovered a broken link into the clarification thread. Only invitation fragments are now cleared when the room opens. The booking-desk view moves keyboard focus to the next action when control passes between roles. On the phone, the form example shows the saved answer next to the restoration decision. The regression also follows each example into its full workspace and back to the same room.
+First-visit inspection uncovered a broken link into the clarification thread. Only invitation fragments are now cleared when the room opens. The booking-desk view moves keyboard focus to the next action when control passes between roles. On the phone, the form example shows the saved answer next to the restoration decision. A signed-out touch check then caught a workspace menu extending beyond the phone viewport. Its mobile positioning now anchors the menu to the right edge of the trigger. The regression follows the return link back to the same example room.
 
 ## Checks
 
