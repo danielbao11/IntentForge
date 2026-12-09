@@ -1,8 +1,10 @@
 # Implementation status
 
-The [README](README.md) opens with the working example. The [engineering notes](docs/ENGINEERING_NOTES.md) lead from the offline replay to the room transaction and browser tests. The [evaluation](eval/RELEASE.md) presents the deterministic comparison and stale approvals before the language studies.
+The [README](README.md) introduces the shared-decision problem, links the film and interactive example, and shows the four computed forecasts. The [engineering notes](docs/ENGINEERING_NOTES.md) lead from the offline replay to the room transaction and browser tests. The [evaluation](eval/RELEASE.md) presents the deterministic comparison and stale approvals before the language studies.
 
 The overview lets readers include either request in the forecast before opening a room. The guided comparison, changing approval evidence, working form and scoped workspace were inspected at four viewport sizes. [Visual decisions and regression evidence](docs/design/review/visual-identity/)
+
+The signed-out reviewer pass corrected the links from the saved decision, concurrent booking desk and form exercise to the corresponding architecture steps. The landing page names the workshop as the working example and the organizer as the decision maker. [Release checks](docs/RELEASE.md#reviewer-paths-before-recording)
 
 ## Demonstration film
 

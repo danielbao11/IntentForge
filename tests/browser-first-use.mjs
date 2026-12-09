@@ -201,6 +201,24 @@ export async function firstUse({ page, base, ok }) {
       assert.deepEqual(after.registrations, before.registrations);
       assert.ok(after.revisions.at(-1).proposalIds.includes("maya-access"));
       assert.ok(after.revisions.at(-1).proposalIds.includes("leo-cost"));
+      if (index === 1) {
+        const approvalLink = tab.getByRole("link", {
+          name: "How the server checks an approval",
+        });
+        await approvalLink.click();
+        const selected = tab.getByRole("button", {
+          name: /Exact approval/,
+          pressed: true,
+        });
+        await selected.waitFor();
+        await tab
+          .getByText(/This worked example follows Maya’s prepared request/)
+          .waitFor();
+        await tab
+          .getByRole("link", { name: "Approval and stale-evidence checks" })
+          .waitFor();
+        assert.equal((await roomState(tab)).spec.priceCents, scenario.price);
+      }
       if (index === 0) {
         const openForm = tab.getByRole("button", {
           name: "Try the updated form",

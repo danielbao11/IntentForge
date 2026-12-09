@@ -69,7 +69,9 @@ npm run test:demo
 
 To propose your own number, select **Propose change**, then **Choose a field** and **Planned cost**. In a new workshop, enter $683.42 and a reason. The estimate leaves $116.58 to spare if every place fills. The organizer can review the draft while the accepted cost stays at $650.
 
-To try independent sessions, use **Share room** and open an editor invitation in a second browser profile. To try a compatible change, propose an optional experience-level dropdown, accept it, and submit an answer. Older registrations keep their original quotes and answers. The narrated film shows the current guide and the new booking beside its predecessor. The earlier v1.1.2 recording shows the workspace discussion in more detail. [Watch the 63-second film](https://intentforge.danielb292749.workers.dev/demo.html) · [English captions](demo/intentforge-review.en.vtt) · [Earlier workspace film](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Current walkthrough screenshots](design/review/decision-sheet/README.md)
+Watch the room recheck an approval while a second session books four places, or add a question to the registration form and restore its earlier configuration after saving an answer. Both exercises use a disposable room. In the full workspace, **Share room** lets another browser profile join with its own role. [Two-session review](https://intentforge.danielb292749.workers.dev/collaboration) · [Change and restore the form](https://intentforge.danielb292749.workers.dev/form-evolution)
+
+The 63-second narrated film shows an approval and a new booking in the earlier guided interface. The 93-second recording shows the older workspace discussion. [Watch with captions](https://intentforge.danielb292749.workers.dev/demo.html) · [Earlier workspace recording](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Current interface screenshots](design/review/visual-identity/)
 
 ## Operating limits and prior work
 

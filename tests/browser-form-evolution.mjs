@@ -146,6 +146,27 @@ export async function formEvolution({ page, base, ok }) {
       .getByRole("heading", { name: "Original form restored" })
       .waitFor();
     assert.equal((await state()).roomId, before.roomId);
+    await tab
+      .getByRole("link", { name: /See how an approved change is saved/ })
+      .click();
+    await tab
+      .locator("#trace-detail")
+      .getByRole("link", {
+        name: /Room transaction and retry handling/,
+      })
+      .waitFor();
+    assert.equal(
+      await tab
+        .getByRole("button", { name: /Application update/ })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await tab.waitForFunction(() => {
+      const detail = document.getElementById("trace-detail");
+      if (!detail || document.activeElement !== detail) return false;
+      const top = detail.getBoundingClientRect().top;
+      return top >= -1 && top < innerHeight / 2;
+    });
     // A direct link from the capability index must seed the appropriate
     // guided workshop even when its walkthrough has never been opened.
     const guidedCreation = tab.waitForRequest(

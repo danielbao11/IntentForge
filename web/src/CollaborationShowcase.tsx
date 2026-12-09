@@ -272,9 +272,9 @@ function ExerciseRoom({
           {original ? (
             <>
               <p>
-                The price option keeps Maya’s extra free places and covers Leo’s{" "}
-                {money(original.witness.expenseCents)} budget if every place
-                fills.
+                Maya asked for more free places. Leo expects{" "}
+                {money(original.witness.expenseCents)} in costs. The team agreed
+                ticket sales should cover those costs if the workshop fills.
               </p>
               <dl className="concurrent-terms">
                 <div>
@@ -480,7 +480,7 @@ function ExerciseRoom({
         </div>
       )}
       <footer className="concurrent-footer">
-        <a href="/under-the-hood?from=collaboration#architecture">
+        <a href="/under-the-hood?from=collaboration&step=approval#trace-detail">
           How an approval is checked
         </a>
         {(current || error) && (

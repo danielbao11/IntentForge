@@ -105,7 +105,7 @@ export async function overview({ page, base, ok }) {
     const source = nav.getByRole("link", { name: "GitHub" });
     assert.equal(
       await source.getAttribute("href"),
-      "https://github.com/danielbao11/IntentForge",
+      "https://github.com/danielbao11/IntentForge#readme",
     );
     await source.focus();
     await tab.keyboard.press("Escape");

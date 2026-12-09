@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import flagship from "../../eval/counterexamples/flagship.json";
 import olderQuotes from "../../eval/counterexamples/four-older-quotes.json";
 import { check, type Input } from "../../packages/semantic-engine/index.ts";
@@ -141,7 +141,18 @@ const stages = [
 ];
 
 function RequestTrace() {
-  const [selected, setSelected] = useState(2);
+  const detail = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState(() => {
+    const step = new URLSearchParams(location.search).get("step");
+    if (step === "approval") return "Exact approval";
+    if (step === "update") return "Application update";
+    return "Consistency check";
+  });
+  useEffect(() => {
+    if (location.hash !== "#trace-detail") return;
+    detail.current?.focus({ preventScroll: true });
+    detail.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, []);
   return (
     <section
       id="architecture"
@@ -151,26 +162,29 @@ function RequestTrace() {
       <header>
         <h2 id="path-title">Follow Maya’s request</h2>
         <p>
-          One prepared request, from the first question to a working change.
+          This worked example follows Maya’s prepared request through the option
+          that raises new tickets to {money(resolvedPlan.spec.priceCents)}.
           Choose a step to inspect it.
         </p>
       </header>
       <ol className="trace-stages" aria-label="Request through the system">
-        {stages.map((step, index) => (
+        {stages.map((step) => (
           <li key={step.label}>
             <button
               type="button"
-              aria-pressed={selected === index}
+              aria-pressed={selected === step.label}
               aria-controls="trace-detail"
-              onClick={() => setSelected(index)}
+              onClick={() => setSelected(step.label)}
             >
               <span className="trace-label">{step.label}</span>
               <strong>{step.artifact}</strong>
             </button>
-            {selected === index && (
+            {selected === step.label && (
               <div
                 className="trace-detail"
                 id="trace-detail"
+                ref={detail}
+                tabIndex={-1}
                 role="region"
                 aria-labelledby="trace-step-heading"
               >

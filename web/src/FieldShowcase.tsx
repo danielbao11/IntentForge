@@ -377,7 +377,7 @@ function FormRoom({ room, post, refresh, issue }: RoomActions) {
         </div>
         <SavedAnswers room={room} />
         <footer className="field-footer">
-          <a href="/under-the-hood?from=form-evolution">
+          <a href="/under-the-hood?from=form-evolution&step=update#trace-detail">
             See how an approved change is saved →
           </a>
         </footer>

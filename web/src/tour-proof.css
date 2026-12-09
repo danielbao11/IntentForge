@@ -538,6 +538,16 @@
   max-width: 72ch;
   font-size: 16px;
 }
+.tour-approval-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-height: 44px;
+  color: var(--proof-action);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
 .tour-actions {
   display: flex;
   flex-wrap: wrap;

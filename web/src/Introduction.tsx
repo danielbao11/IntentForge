@@ -94,7 +94,7 @@ function WorkshopExample() {
   return (
     <figure className="opening-sheet" aria-labelledby="agreement-title">
       <figcaption className="sheet-agreement">
-        <p className="sheet-label">The workshop team’s agreement</p>
+        <p className="sheet-label">Example agreement · Workshop registration</p>
         <h2 id="agreement-title">Ticket sales must cover costs.</h2>
         <p className="sheet-baseline">
           If every place fills, the original plan has{" "}
@@ -102,7 +102,7 @@ function WorkshopExample() {
         </p>
       </figcaption>
       <fieldset className="sheet-requests">
-        <legend>Include in the forecast</legend>
+        <legend>Choose which requests to include</legend>
         {workshopRequests.map((request) => (
           <label className="sheet-request" key={request.id}>
             <input
@@ -160,7 +160,7 @@ function WorkshopExample() {
 }
 const capabilities = [
   {
-    title: "Follow Maya’s clarification",
+    title: "Clarify Maya’s request",
     detail:
       "See how a question turns “more accessible” into 12 free places, with Maya’s words and source attached.",
     href: "/tour?view=requests#clarification",
@@ -172,7 +172,7 @@ const capabilities = [
     href: "/tour?view=comparison",
   },
   {
-    title: "Choose a way forward",
+    title: "Choose a tradeoff to approve",
     detail:
       "Compare three tradeoffs. Only the organizer can approve the chosen edits and their forecast.",
     href: "/tour?view=options",
@@ -212,9 +212,9 @@ export function Introduction() {
               <br /> One broken agreement.
             </h1>
             <p>
-              IntentForge checks how people’s AI-assisted edits affect one
-              shared app. See where the changes conflict with the team’s
-              decisions, then choose what goes live.
+              IntentForge checks AI-assisted edits to a shared app. Two
+              teammates’ changes can work separately and still conflict when
+              combined. The team decides which fix to apply.
             </p>
             <div className="opening-actions">
               <a
@@ -234,7 +234,7 @@ export function Introduction() {
         </div>
         <section className="capabilities" aria-labelledby="explore-title">
           <div className="capabilities-intro">
-            <h2 id="explore-title">Explore the working app</h2>
+            <h2 id="explore-title">Try a collaboration example</h2>
             <a className="opening-secondary" href="/under-the-hood">
               How the checks work <Icon name="arrow" size={17} />
             </a>

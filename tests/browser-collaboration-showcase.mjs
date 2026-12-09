@@ -119,6 +119,27 @@ export async function concurrencyShowcase({ page, base, ok }) {
     await organizer
       .getByText(/Candidate identity unchanged · Evidence identity changed/)
       .waitFor();
+    await organizer
+      .getByRole("link", { name: "How an approval is checked" })
+      .click();
+    await organizer
+      .locator("#trace-detail")
+      .getByRole("link", {
+        name: /Approval and stale-evidence checks/,
+      })
+      .waitFor();
+    assert.equal(
+      await organizer
+        .getByRole("button", { name: /Exact approval/ })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await organizer.waitForFunction(() => {
+      const detail = document.getElementById("trace-detail");
+      if (!detail || document.activeElement !== detail) return false;
+      const top = detail.getBoundingClientRect().top;
+      return top >= -1 && top < innerHeight / 2;
+    });
     const workspaceState = organizer.waitForResponse(
       (response) => response.url() === stateUrl && response.ok(),
     );

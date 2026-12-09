@@ -1187,6 +1187,12 @@ export function GuidedTour({
                     part of what they want. Here, IntentForge checked both
                     requests against their earlier agreement. You chose the
                     tradeoff and approved the change.
+                    <a
+                      className="tour-approval-link"
+                      href="/under-the-hood?from=tour&step=approval"
+                    >
+                      How the server checks an approval <Icon name="arrow" />
+                    </a>
                   </p>
                   <div
                     className="tour-live-app"
@@ -1213,12 +1219,6 @@ export function GuidedTour({
                     />
                   </div>
                   <footer className="tour-actions">
-                    <a
-                      className="tour-secondary"
-                      href="/under-the-hood?from=tour"
-                    >
-                      How this approval worked <Icon name="arrow" />
-                    </a>
                     <a className="tour-secondary" href={workspaceHref}>
                       Open the full workspace <Icon name="arrow" />
                     </a>

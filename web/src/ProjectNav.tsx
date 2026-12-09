@@ -30,7 +30,7 @@ export function ProjectNav({
         : "/under-the-hood?from=" + scope,
     ],
     ["Full workspace", workspaceHref],
-    ["GitHub", "https://github.com/danielbao11/IntentForge"],
+    ["GitHub", "https://github.com/danielbao11/IntentForge#readme"],
   ];
   return (
     <nav
