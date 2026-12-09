@@ -13,7 +13,8 @@ export function ProjectNav({
   const toggle = useRef<HTMLButtonElement>(null);
   const current = location.pathname.replace(/\/$/, "") || "/";
   const continuingTour =
-    new URL(workspaceHref, location.origin).searchParams.get("from") === "tour";
+    new URL(workspaceHref, document.baseURI).searchParams.get("from") ===
+    "tour";
   const destinations = [
     ["Overview", "/"],
     ["Interactive experience", "/tour"],

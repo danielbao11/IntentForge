@@ -5,7 +5,7 @@ import { createServer } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { tourRecovery } from "./browser-tour-recovery.mjs";
-import { overview } from "./browser-overview.mjs";
+import { offlineOverview, overview } from "./browser-overview.mjs";
 import { firstUse } from "./browser-first-use.mjs";
 import { chromium } from "playwright";
 import {
@@ -136,6 +136,7 @@ try {
     await tab.getByText(new RegExp("Registered · " + name)).waitFor();
   }
   await overview({ page, base, ok });
+  await offlineOverview({ page, base, ok });
   await reviewerEntry({ page, base, joined, ok });
   await firstUse({ page, base, ok });
   await tourRecovery(await page(), base, ok);

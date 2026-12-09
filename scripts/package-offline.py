@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as temp_directory:
         "README.txt": (
             "Open IntentForge-Proof-Sheet.html to compare the requests, change the inputs, "
             "or export a witness. It runs offline and requires no account. When you have a "
-            "connection, choose Open shared workshop to use the live registration app at "
+            "connection, choose Full workspace in the navigation to use the live registration app at "
             + HOSTED_WORKSHOP
             + ".\n"
         ).encode("utf-8"),
