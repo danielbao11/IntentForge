@@ -184,6 +184,20 @@ nav {
   border-top: 1px solid #cbd2d8;
   padding: 0.35rem 0;
 }
+.after-film {
+  border-top: 2px solid #233643;
+  padding: 1.2rem 0 0.7rem;
+  margin-top: 1rem;
+}
+.after-film h2 {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  margin: 0;
+}
+.after-film p {
+  max-width: 70ch;
+  margin: 0.65rem 0 0.2rem;
+}
 .format,
 .duration {
   margin-left: 0.45rem;

@@ -20,7 +20,7 @@
 - [x] Run the revised signed-out path, include all four forecasts, verify read-only comparison and check direct access to old and new bookings. [Comprehension audit](design/review/comprehension/)
 - [ ] Measure time to comprehension with unfamiliar human readers. The ten-second target remains unmeasured.
 
-The 63-second narrated film follows the current guide through an actual approval and a saved $27 booking. The player includes English captions and a transcript. The earlier walkthrough remains available for a closer look at the clarification thread. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Earlier workspace recording](https://intentforge.danielb292749.workers.dev/demo.html#recording)
+The 63-second narrated film shows the previous interface, an actual approval and a saved $27 booking. The player includes English captions and a transcript. The current guide also opens the original working application and individual previews before the comparison. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Current walkthrough and screenshots](design/review/reviewer-experience/) · [Earlier workspace recording](https://intentforge.danielb292749.workers.dev/demo.html#recording)
 
 ## Interpreter 21.2 release decision
 

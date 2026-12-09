@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RoomStatus } from "./Introduction";
 import { GuidedTour } from "./GuidedTour";
+import { ProjectNav } from "./ProjectNav";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
@@ -42,6 +43,31 @@ type Sheet = {
   priceRecovery?: boolean;
 } | null;
 type Surface = "app" | "requests" | "review";
+
+function workspaceEntry(room: Room): { sheet: Sheet; info?: string } {
+  const target = new URLSearchParams(location.search).get("inspect");
+  if (target === "share" || target === "history")
+    return { sheet: { kind: target } };
+  if (target !== "field") return { sheet: null };
+  if (room.spec.fields.some((field) => field.id === "experience"))
+    return {
+      sheet: null,
+      info: "Experience level is already on the registration form.",
+    };
+  const proposed = room.proposals.find(
+    (p) =>
+      canPreview(p, room) &&
+      p.ops.some((op) => op.op === "addField" && op.field.id === "experience"),
+  );
+  if (proposed) return { sheet: { kind: "thread", id: proposed.id } };
+  if (room.actor.role === "viewer")
+    return {
+      sheet: null,
+      info: "You have viewing access. An editor or organizer can propose a new registration question.",
+    };
+  return { sheet: { kind: "new" } };
+}
+
 type Props = {
   room: Room;
   post: Send;
@@ -50,6 +76,7 @@ type Props = {
   refresh: () => Promise<unknown>;
 };
 function Workspace({ room, post, issue, boot, refresh }: Props) {
+  const [entry] = useState(() => workspaceEntry(room));
   const [selected, setSelected] = useState<string[]>(() =>
     room.proposals
       .filter((p) => canPreview(p, room))
@@ -59,9 +86,9 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
   const [review, setReview] = useState<Review | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
-    [info, setInfo] = useState("");
+    [info, setInfo] = useState(entry.info ?? "");
   const [inspected, setInspected] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<Sheet>(null),
+  const [sheet, setSheet] = useState<Sheet>(entry.sheet),
     [surface, setSurface] = useState<Surface>("app"),
     [full, setFull] = useState(false),
     [tabletReview, setTabletReview] = useState(false);
@@ -73,6 +100,13 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
     >({});
   const reviewFocus = useRef<HTMLDivElement>(null),
     pending = useRef(false);
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.has("inspect")) {
+      url.searchParams.delete("inspect");
+      history.replaceState(history.state, "", url);
+    }
+  }, []);
   const open = (s: Sheet) => {
     setSheet(s);
     setError("");
@@ -307,9 +341,19 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
       </a>
       <header className="top">
         <div className="brand-row">
-          <a className="workspace-home" href="/" aria-label="IntentForge home">
-            <Brand />
-          </a>
+          <div className="workspace-project">
+            <a
+              className="workspace-home"
+              href="/"
+              aria-label="IntentForge home"
+            >
+              <Brand />
+            </a>
+            <ProjectNav
+              compact
+              workspaceHref={location.pathname + location.search}
+            />
+          </div>
           <h1>Workshop planning</h1>
         </div>
         <div className="top-actions">

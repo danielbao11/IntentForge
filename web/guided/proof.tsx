@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { ProjectNav } from "../src/ProjectNav";
 import {
   check,
   caps,
@@ -137,12 +138,13 @@ function Proof() {
   return (
     <>
       <header>
-        <strong>IntentForge</strong>
+        <a className="calculator-brand" href="/">
+          IntentForge
+        </a>
         <span>Budget calculator</span>
-        <a href="/workspace">Open full workspace</a>
+        <ProjectNav />
       </header>
       <main>
-        <p className="overline">Fictional workshop</p>
         <h1>Will the changes still cover costs?</h1>
         <p className="intro">
           Maya wants more free places. Leo has a higher bill. Change their

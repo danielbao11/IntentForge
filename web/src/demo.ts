@@ -1,3 +1,9 @@
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { ProjectNav } from "./ProjectNav";
+
+const nav = document.getElementById("film-navigation");
+if (nav) createRoot(nav).render(createElement(ProjectNav));
 const film = document.querySelector<HTMLVideoElement>("#product-film")!;
 const playButton = document.querySelector<HTMLButtonElement>("#film-play")!;
 const frame = document.querySelector<HTMLElement>(".film-frame")!;

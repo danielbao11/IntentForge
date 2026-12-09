@@ -1,0 +1,15 @@
+# From two requests to one decision
+
+The overview introduces the problem of combining AI-assisted edits and links directly to the existing 63-second film. The proof sheet shows the agreement at risk, each contributor’s edit and the combined result. Reading the overview and interacting with the engineering calculation allocate no room and use no model quota. [Overview](https://intentforge.danielb292749.workers.dev/) · [Desktop screenshot](overview.jpg)
+
+The guided room opens with the visitor as organizer of a community learning workshop. Its original registration app accepts bookings at $25. Each individual check sends just that contributor’s proposal to the authority. The visitor can compare both, review a tradeoff and approve it. Between steps, a new booking or a revised source can invalidate the figures. [Organizer view](organizer.jpg) · [Compare the edits](https://intentforge.danielb292749.workers.dev/tour?view=comparison)
+
+The engineering view asks how a price decision changes if people book while it is being reviewed. Select four earlier bookings to see four tickets at $25 and 24 at $27 yield $748 against $750 in costs. It links directly to the transactional approval and the experiment. [Try the calculation](https://intentforge.danielb292749.workers.dev/under-the-hood) · [Phone screenshot](bookings.jpg)
+
+## Checks
+
+- Ran the original-to-updated workflow at 1440 × 900, 1280 × 800, 768 × 1024 and 390 × 844. At each size an organizer approved the $27 option, booked a new attendee at $27 and reopened the existing booking. The workspace and engineering navigation preserved the guided room.
+- An earlier phone layout put the registration control ahead of the request comparison. A keyboard-accessible shortcut now moves straight to the agreement and requests. A separate tablet pass corrected wrapping in the workspace navigation.
+- Browser regressions cover all three resolutions, an original $25 booking surviving approval, changed sources and revisions, direct entry without applying a change, and the viewer’s restricted workspace controls. Run `npm run build && npm run test:browser` with the local prerequisites in the [engineering notes](../../../ENGINEERING_NOTES.md). [Overview checks](../../../../tests/browser-overview.mjs) · [Tour checks](../../../../tests/browser-tour-orientation.mjs) · [Engineering and workspace entry checks](../../../../tests/browser-reviewer-entry.mjs)
+
+These are scripted and heuristic observations. Time to understanding and completion by unfamiliar people has not been measured.

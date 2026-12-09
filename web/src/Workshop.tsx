@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import type {
   Proposal,
   Registration,
@@ -16,6 +16,7 @@ type Props = {
   view?: WorkshopView;
   onViewChange?: (view: WorkshopView) => void;
   recordsKey?: number;
+  collapsibleBooking?: boolean;
   room: Room;
   review: Review | null;
   inspected?: Proposal;
@@ -257,6 +258,7 @@ export function Workshop({
   view,
   onViewChange,
   recordsKey,
+  collapsibleBooking = false,
   room,
   review,
   inspected,
@@ -295,6 +297,9 @@ export function Workshop({
       : undefined;
   };
   const original = pendingRegistration(room.roomId)?.payload;
+  const bookingId = useId();
+  const [bookingOpen, setBookingOpen] = useState(!!original);
+  const hideBooking = collapsibleBooking && !bookingOpen;
   const [localTab, setLocalTab] = useState<WorkshopView>("form"),
     [name, setName] = useState(original?.name ?? ""),
     [tier, setTier] = useState<"paid" | "free">(original?.ticketTier ?? "paid"),
@@ -413,7 +418,27 @@ export function Workshop({
         credit={credit}
         lineage={lineage}
       />
-      <div className="app-tabs" role="group" aria-label="Application views">
+      {collapsibleBooking && (
+        <button
+          type="button"
+          className="tour-booking-toggle"
+          aria-expanded={bookingOpen}
+          aria-controls={bookingId + "-tabs " + bookingId + "-form"}
+          onClick={() => setBookingOpen(!bookingOpen)}
+        >
+          <span>
+            {bookingOpen ? "Close" : "Open"} registration and bookings
+          </span>
+          <Icon name="chev" size={16} />
+        </button>
+      )}
+      <div
+        id={bookingId + "-tabs"}
+        hidden={hideBooking}
+        className="app-tabs"
+        role="group"
+        aria-label="Application views"
+      >
         <button
           className={tab === "form" ? "active" : ""}
           aria-pressed={tab === "form"}
@@ -431,7 +456,7 @@ export function Workshop({
           Records <span className="counter">{room.registrations.length}</span>
         </button>
       </div>
-      <div className="form-body">
+      <div className="form-body" id={bookingId + "-form"} hidden={hideBooking}>
         {review && (
           <div className="preview-note">
             <span>
@@ -465,7 +490,7 @@ export function Workshop({
           <>
             <h2>Reserve a place</h2>
             <p className="sub">
-              One ticket per fictional attendee. No payment is collected.
+              Reserve one place per attendee. No payment is collected.
             </p>
             <form onSubmit={submit}>
               <fieldset disabled={sending || !!original}>

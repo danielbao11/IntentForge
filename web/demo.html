@@ -14,16 +14,13 @@
   <body>
     <header class="masthead">
       <a class="brand" href="/">IntentForge</a>
-      <a class="tour" href="/tour"
-        >Try the interactive demo <span aria-hidden="true">→</span></a
-      >
+      <div id="film-navigation"><a href="/">Overview</a></div>
     </header>
     <main>
       <h1>Two requests, one shared decision</h1>
       <p class="intro">
-        Two teammates ask AI to change the same app. Each edit works alone. See
-        what breaks when they’re combined, and how a person decides what goes
-        live.
+        Watch two individually sound edits break a team agreement. Then see the
+        organizer choose a tradeoff and book a place in the updated app.
       </p>
       <div class="film-frame">
         <video
@@ -61,7 +58,8 @@
       </div>
       <div class="film-notes">
         <p id="film-credit">
-          Synthetic narration in English
+          1 min 03 sec · Recorded in the earlier interface · Synthetic narration
+          in English
           <span aria-hidden="true">·</span> Closed captions
         </p>
         <a
@@ -73,6 +71,17 @@
       </div>
       <p class="player-status" id="film-status" role="status"></p>
       <noscript><p>Use Download captioned MP4 to play the film.</p></noscript>
+      <section class="after-film" aria-labelledby="after-film-title">
+        <h2 id="after-film-title">What if someone books during review?</h2>
+        <p>
+          Four bookings at the old price turn the organizer’s $6 cushion into a
+          $2 shortfall. The server checks again before saving an approval.
+          <a href="/under-the-hood">Change the booking count and see why.</a>
+        </p>
+        <a class="tour" href="/tour"
+          >Try the interactive demo <span aria-hidden="true">→</span></a
+        >
+      </section>
       <nav class="next" aria-label="Explore the project">
         <a href="/workspace">Open the full workspace</a>
         <a href="https://github.com/danielbao11/IntentForge#how-it-works"

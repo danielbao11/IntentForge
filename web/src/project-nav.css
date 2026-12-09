@@ -1,0 +1,86 @@
+.project-nav {
+  position: relative;
+  color: #18242e;
+  font:
+    500 0.94rem/1.25 "IBM Plex Sans",
+    Arial,
+    sans-serif;
+}
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+}
+.project-nav .project-links a {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.project-nav .project-links a:hover,
+.project-nav .project-links a[aria-current="page"] {
+  color: #244f79;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.project-nav :is(a, button):focus-visible {
+  outline: 3px solid #2f77b1;
+  outline-offset: 2px;
+}
+.project-nav .project-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 7px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.project-nav.compact .project-menu {
+  display: flex;
+}
+.project-nav.compact .project-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 8;
+  min-width: 185px;
+  padding: 4px 14px;
+  border: 1px solid #c4cbd0;
+  background: white;
+}
+.project-nav.compact .project-links[data-expanded="true"] {
+  display: grid;
+  gap: 0;
+}
+@media (max-width: 790px) {
+  .project-nav .project-menu {
+    display: flex;
+  }
+  .project-nav .project-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 8;
+    min-width: 185px;
+    padding: 4px 14px;
+    border: 1px solid #c4cbd0;
+    background: white;
+  }
+  .project-nav.compact .project-links {
+    right: auto;
+  }
+  .project-nav .project-links[data-expanded="true"] {
+    display: grid;
+    gap: 0;
+  }
+}

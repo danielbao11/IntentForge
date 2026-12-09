@@ -2,7 +2,7 @@
 
 IntentForge is an independent prototype for teams changing an AI-assisted app together. Two people can ask for edits to different fields, and each edit can work on its own. IntentForge shows when the combination breaks an earlier team decision, explains why, and lets a person choose what goes live.
 
-**[Watch the 63-second film](https://intentforge.danielb292749.workers.dev/demo.html)** · [Try the interactive demo](https://intentforge.danielb292749.workers.dev/tour) · No account needed
+**[Watch the 63-second walkthrough](https://intentforge.danielb292749.workers.dev/demo.html)** · [Try it as the organizer](https://intentforge.danielb292749.workers.dev/tour) · [Explore the engineering](https://intentforge.danielb292749.workers.dev/under-the-hood)
 
 In the workshop example, the team agreed that ticket sales should cover costs if every place fills. Maya asks for four more free places. Leo adds $100 to the expected cost. **Each request leaves $50 to spare. Together they leave the workshop $50 short.** Play the organizer, choose a tradeoff, and try the updated registration form.
 
@@ -11,7 +11,7 @@ In the workshop example, the team agreed that ticket sales should cover costs if
   <img src="docs/design/review/decision-sheet/guide/readme-comparison.png" alt="Workshop forecast at full capacity. The original plan has $150 to spare. Either request leaves $50. Together, $700 in ticket sales against $750 in costs leaves a $50 shortfall.">
 </picture>
 
-Maya’s and Leo’s requests are prepared examples. The app calculates the forecasts and saves your approved choice. [Open the full workspace](https://intentforge.danielb292749.workers.dev/workspace)
+Maya’s and Leo’s requests are prepared examples. The app calculates the forecasts and saves your approved choice. You can enter at the comparison, add a question to the real form, or invite another contributor. No account is required. [Compare both requests](https://intentforge.danielb292749.workers.dev/tour?view=comparison) · [Change the form](https://intentforge.danielb292749.workers.dev/workspace?inspect=field) · [Open sharing](https://intentforge.danielb292749.workers.dev/workspace?inspect=share)
 
 ## How it works
 

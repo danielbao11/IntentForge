@@ -97,6 +97,14 @@ function changed(preview: Preview, room: Room) {
   );
 }
 function readStep(key: string): 1 | 2 | 3 {
+  switch (new URLSearchParams(location.search).get("view")) {
+    case "requests":
+      return 1;
+    case "comparison":
+      return 2;
+    case "options":
+      return 3;
+  }
   const saved = sessionStorage.getItem(key);
   return saved === "3" ? 3 : saved === "2" ? 2 : 1;
 }
@@ -327,6 +335,7 @@ export function GuidedTour({
   const stepKey = "intentforge.tour.step." + room.roomId;
   const [step, setStep] = useState(() => readStep(stepKey));
   const [combined, setCombined] = useState<Preview | null>(null);
+  const [individual, setIndividual] = useState<Preview | null>(null);
   const [choice, setChoice] = useState<Review | null>(null);
   const [rechecked, setRechecked] = useState("");
   const [error, setError] = useState("");
@@ -382,10 +391,26 @@ export function GuidedTour({
   const stale =
     combined &&
     (changed(combined, room) || (choice && changed(choice.result, room)));
+  useEffect(() => {
+    sessionStorage.setItem(stepKey, String(step));
+  }, [stepKey, step]);
   const next = (s: 1 | 2 | 3) => {
-    sessionStorage.setItem(stepKey, String(s));
+    const url = new URL(location.href);
+    if (url.searchParams.has("view")) {
+      url.searchParams.set(
+        "view",
+        ["requests", "comparison", "options"][s - 1],
+      );
+      history.replaceState(null, "", url);
+    }
     setStep(s);
   };
+  async function restart() {
+    const url = new URL(location.href);
+    url.searchParams.delete("view");
+    history.replaceState(null, "", url);
+    await boot(true);
+  }
   const previousStep = useRef(current);
   useEffect(() => {
     if (previousStep.current === current) return;
@@ -434,6 +459,11 @@ export function GuidedTour({
     setChoice(null);
     setCombined(await post<Preview>("preview", { proposalIds: demoIds }));
     next(2);
+  }
+  async function inspectRequest(proposal: Proposal) {
+    setIndividual(
+      await post<Preview>("preview", { proposalIds: [proposal.id] }),
+    );
   }
   async function recheck() {
     const [updated, prior] = await Promise.all([
@@ -503,6 +533,7 @@ export function GuidedTour({
     current === 1 && origin && usable
       ? plan(origin.spec, room.registrations)
       : null;
+  const inspected = individual?.candidate.proposals[0]?.id;
   // Existing bookings at approval keep their original quotes. Later registrations
   // belong to a newer form and must not change this historical comparison.
   const approvedEstimate =
@@ -512,18 +543,22 @@ export function GuidedTour({
       room.registrations.filter((r) => r.creationRevision < accepted.head),
     );
   const titles = [
-    "Meet Maya and Leo",
+    "You’re the workshop organizer.",
     "Why the two requests conflict",
     "How will you cover the shortfall?",
     "The registration app is updated.",
   ];
   const descriptions = [
-    "Maya wants more people to attend for free. Leo tracks the workshop’s costs. Both requests are prepared examples.",
-    "The team agreed ticket sales must cover costs. These forecasts use expected sales if every place fills.",
+    "A community learning organization uses this app to take workshop bookings. Two teammates want to change it. You’ll check their requests together and decide what goes into the shared app.",
+    "The team agreed that a full workshop should cover its costs. Maya’s extra free places mean fewer tickets to sell, just as Leo’s costs go up.",
     combined
-      ? "The two requests leave the workshop " +
+      ? "Maya’s " +
+        combined.spec.freePlaces +
+        " free places and Leo’s " +
+        money(combined.spec.expenseCents) +
+        " budget leave the workshop " +
         projectedBalance(combined.witness.balanceCents) +
-        ". As organizer, choose a way to cover costs. You can preview each option before approving one."
+        " at full capacity. As organizer, preview the tradeoff you prefer, then decide whether to approve it."
       : "Choose an option to preview what the team would change.",
     accepted && room.head !== accepted.head
       ? "The team has made further changes since this decision. The form below uses the latest settings."
@@ -570,6 +605,11 @@ export function GuidedTour({
                 ? "Someone updated this room outside the guide. Open it to inspect the changes, or start a fresh example to follow the original requests."
                 : descriptions[current - 1]}
             </p>
+            {current === 1 && !needsRecovery && (
+              <a className="tour-jump-requests" href="#tour-request-review">
+                Review the two requests <Icon name="arrow" size={15} />
+              </a>
+            )}
           </div>
           {issue && (
             <div role="alert" className="tour-error">
@@ -596,7 +636,7 @@ export function GuidedTour({
             <footer className="tour-actions">
               <button
                 className="tour-primary"
-                onClick={() => void run(() => boot(true))}
+                onClick={() => void run(restart)}
                 disabled={working}
               >
                 Start a fresh example
@@ -608,55 +648,140 @@ export function GuidedTour({
           ) : (
             <>
               {current === 1 && origin && (
-                <>
-                  {original && (
-                    <div className="tour-start-plan">
-                      <strong>The team’s agreement</strong>
-                      <p>
-                        If all {origin.spec.capacity} places fill, ticket sales
-                        must cover the workshop’s costs.
+                <div className="tour-orientation">
+                  <div
+                    className="tour-existing"
+                    role="region"
+                    aria-label="Current registration application"
+                  >
+                    <Workshop
+                      room={room}
+                      review={null}
+                      collapsibleBooking
+                      inspected={proposals.find((p) => p.id === inspected)}
+                      busy={blocked}
+                      showAccepted={() => {}}
+                      register={(payload) => post("register", payload)}
+                      full={false}
+                    />
+                    {booking && (
+                      <p className="tour-context">
+                        {booking.name} already has a free place in this
+                        workshop.
                       </p>
-                      <p>
-                        <b>
-                          Original plan ·{" "}
-                          {projectedBalance(original.balanceCents)}.
-                        </b>{" "}
-                        {original.paidAllocation} paid places at{" "}
-                        {money(origin.spec.priceCents)} would bring in{" "}
-                        {money(original.revenueCents)} against{" "}
-                        {money(original.expenseCents)} in costs.
-                      </p>
-                    </div>
-                  )}
-                  <div className="tour-requests">
-                    {proposals.map((p) => (
-                      <article className="tour-request" key={p.id}>
-                        <div className="tour-person">
-                          <strong>{p.author.name}</strong>
-                        </div>
-                        <blockquote>“{p.request}”</blockquote>
-                        <RequestedField proposal={p} base={origin.spec} />
-                      </article>
-                    ))}
+                    )}
                   </div>
-                  {booking && (
-                    <p className="tour-context">
-                      {booking.name} already has a free place in this workshop.
-                    </p>
-                  )}
-                  <footer className="tour-actions">
-                    <button
-                      className="tour-primary"
-                      disabled={blocked}
-                      onClick={() => void run(compare)}
-                    >
-                      {working
-                        ? "Checking requests…"
-                        : "Compare their requests"}{" "}
-                      <Icon name="arrow" />
-                    </button>
-                  </footer>
-                </>
+                  <div
+                    className="tour-intentions"
+                    id="tour-request-review"
+                    tabIndex={-1}
+                    role="region"
+                    aria-label="Team agreement and requested changes"
+                  >
+                    {original && (
+                      <div className="tour-start-plan">
+                        <strong>The team’s agreement</strong>
+                        <p>
+                          Ticket sales must cover costs if all{" "}
+                          {origin.spec.capacity} places fill.
+                        </p>
+                        <small>
+                          Original plan at {money(origin.spec.priceCents)} a
+                          ticket ·{" "}
+                          <b>{projectedBalance(original.balanceCents)}</b>
+                        </small>
+                      </div>
+                    )}
+                    <div className="tour-requests">
+                      <h2>Two requests to review</h2>
+                      {proposals.map((p) => {
+                        const active = inspected === p.id;
+                        const currentEvidence =
+                          individual && !changed(individual, room);
+                        return (
+                          <article className="tour-request" key={p.id}>
+                            <div className="tour-person">
+                              <strong>{p.author.name}</strong>
+                              <span>
+                                {p.id === "maya-access"
+                                  ? "Community and accessibility lead"
+                                  : "Operations lead"}
+                              </span>
+                            </div>
+                            {p.parentId && (
+                              <p className="tour-original-intent">
+                                First request · “
+                                {
+                                  room.proposals.find(
+                                    (prior) => prior.id === p.parentId,
+                                  )?.request
+                                }
+                                ”
+                              </p>
+                            )}
+                            <blockquote>“{p.request}”</blockquote>
+                            <RequestedField proposal={p} base={origin.spec} />
+                            <button
+                              className="tour-single-action"
+                              disabled={blocked}
+                              aria-expanded={active}
+                              aria-controls={"alone-" + p.id}
+                              onClick={() => {
+                                if (active && currentEvidence)
+                                  setIndividual(null);
+                                else void run(() => inspectRequest(p));
+                              }}
+                            >
+                              {active && currentEvidence ? "Hide" : "Check"}{" "}
+                              {p.author.name}’s request alone{" "}
+                              <Icon name="chev" size={13} />
+                            </button>
+                            <div
+                              id={"alone-" + p.id}
+                              className="tour-single-result"
+                              role="status"
+                              hidden={!active}
+                            >
+                              {active &&
+                                individual &&
+                                (currentEvidence ? (
+                                  <>
+                                    <strong>
+                                      {projectedBalance(
+                                        individual.witness.balanceCents,
+                                      )}{" "}
+                                      at full capacity.
+                                    </strong>{" "}
+                                    {money(individual.witness.revenueCents)} in
+                                    tickets against{" "}
+                                    {money(individual.witness.expenseCents)} in
+                                    costs.
+                                  </>
+                                ) : (
+                                  "The workshop changed. Check this request again for its current result."
+                                ))}
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                    <footer className="tour-actions">
+                      <button
+                        className="tour-primary"
+                        disabled={blocked}
+                        onClick={() => void run(compare)}
+                      >
+                        {working
+                          ? "Checking requests…"
+                          : "Compare their requests"}{" "}
+                        <Icon name="arrow" />
+                      </button>
+                      <small>
+                        Prepared requests, checked against this workshop.
+                      </small>
+                    </footer>
+                  </div>
+                </div>
               )}
               {(current === 2 || current === 3) && !combined && (
                 <div className="tour-actions">
@@ -922,7 +1047,7 @@ export function GuidedTour({
                     <button
                       className="tour-secondary"
                       disabled={working}
-                      onClick={() => void run(() => boot(true))}
+                      onClick={() => void run(restart)}
                     >
                       Start a fresh example
                     </button>

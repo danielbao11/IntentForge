@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { tourRecovery } from "./browser-tour-recovery.mjs";
+import { overview } from "./browser-overview.mjs";
 import { firstUse } from "./browser-first-use.mjs";
 import { chromium } from "playwright";
 import {
@@ -21,6 +22,7 @@ import {
 } from "./browser-review-integrity.mjs";
 import { draftRaces } from "./browser-room-drafts.mjs";
 import { humanPriceUI } from "./browser-price-confirmation.mjs";
+import { reviewerEntry } from "./browser-reviewer-entry.mjs";
 import { interpretationUI } from "./browser-interpretation.mjs";
 import { reviewFromPhone, reviewFromRequest } from "./browser-design.mjs";
 
@@ -133,6 +135,8 @@ try {
     await click(tab, "Reserve place");
     await tab.getByText(new RegExp("Registered · " + name)).waitFor();
   }
+  await overview({ page, base, ok });
+  await reviewerEntry({ page, base, joined, ok });
   await firstUse({ page, base, ok });
   await tourRecovery(await page(), base, ok);
   await reviewFromRequest({ page, room, ok });

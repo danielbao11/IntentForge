@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { tourOrientation } from "./browser-tour-orientation.mjs";
 
 const tourSession = "intentforge.tour.active-room.v1";
 
@@ -14,6 +15,7 @@ async function roomState(tab) {
 }
 
 export async function firstUse({ page, base, ok }) {
+  await tourOrientation({ page, base, ok, roomState });
   const cases = [
     { select: "Raise the ticket to $27", price: 2700, free: 12, cost: 75000 },
     { select: "Offer 10 free places", price: 2500, free: 10, cost: 75000 },
