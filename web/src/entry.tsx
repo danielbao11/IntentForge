@@ -5,9 +5,12 @@ import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import { Introduction, RoomStatus } from "./Introduction";
+import { workspaceScope } from "./workspaceScope";
 
 const RoomApp = lazy(() => import("./main"));
 const UnderTheHood = lazy(() => import("./UnderTheHood"));
+const FieldShowcase = lazy(() => import("./FieldShowcase"));
+const CollaborationShowcase = lazy(() => import("./CollaborationShowcase"));
 const invitation = () =>
   new URLSearchParams(location.hash.slice(1)).has("join");
 
@@ -18,27 +21,41 @@ if (invitation()) history.replaceState(null, "", "/workspace" + location.hash);
 const path = location.pathname.replace(/\/$/, "");
 const tour = path === "/tour";
 const workspace = path === "/workspace";
-const engineering = path === "/under-the-hood";
-const continueTour =
-  workspace && new URLSearchParams(location.search).get("from") === "tour";
+const exhibits = {
+  "/under-the-hood": { title: "Under the hood", Page: UnderTheHood },
+  "/form-evolution": {
+    title: "Change the registration form",
+    Page: FieldShowcase,
+  },
+  "/collaboration": {
+    title: "Bookings during review",
+    Page: CollaborationShowcase,
+  },
+};
+const exhibit = Object.hasOwn(exhibits, path)
+  ? exhibits[path as keyof typeof exhibits]
+  : null;
+const scope = tour ? "tour" : workspaceScope(location.search);
 if (tour || workspace)
   document.title = tour
     ? "Interactive demo · IntentForge"
     : "Workshop planning · IntentForge";
-if (!workspace || continueTour)
+if (!workspace || scope !== "workspace")
   window.addEventListener("hashchange", () => {
     if (invitation()) location.replace("/workspace" + location.hash);
   });
-if (engineering) document.title = "Under the hood · IntentForge";
+if (exhibit) document.title = exhibit.title + " · IntentForge";
 
 createRoot(document.getElementById("root")!).render(
   tour || workspace ? (
     <Suspense fallback={<RoomStatus tour={tour} />}>
-      <RoomApp tour={tour} continueTour={continueTour} />
+      <RoomApp tour={tour} scope={scope} />
     </Suspense>
-  ) : engineering ? (
-    <Suspense fallback={<div role="status">Opening engineering overview…</div>}>
-      <UnderTheHood />
+  ) : exhibit ? (
+    <Suspense
+      fallback={<div role="status">Opening {exhibit.title.toLowerCase()}…</div>}
+    >
+      <exhibit.Page />
     </Suspense>
   ) : (
     <Introduction />

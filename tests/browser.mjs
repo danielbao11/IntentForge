@@ -6,6 +6,9 @@ import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { tourRecovery } from "./browser-tour-recovery.mjs";
 import { offlineOverview, overview } from "./browser-overview.mjs";
+import { decisionStory } from "./browser-decision-story.mjs";
+import { concurrencyShowcase } from "./browser-collaboration-showcase.mjs";
+import { formEvolution } from "./browser-form-evolution.mjs";
 import { firstUse } from "./browser-first-use.mjs";
 import { chromium } from "playwright";
 import {
@@ -136,6 +139,9 @@ try {
     await tab.getByText(new RegExp("Registered · " + name)).waitFor();
   }
   await overview({ page, base, ok });
+  await decisionStory({ page, base, ok });
+  await concurrencyShowcase({ page, base, ok });
+  await formEvolution({ page, base, ok });
   await offlineOverview({ page, base, ok });
   await reviewerEntry({ page, base, joined, ok });
   await firstUse({ page, base, ok });

@@ -11,6 +11,64 @@ export async function reviewerEntry({ page, base, joined, ok }) {
         api.push({ path, method: request.method() });
     });
     await tab.goto(base + "/under-the-hood");
+    const trace = tab.getByRole("list", { name: "Request through the system" });
+    const detail = tab.locator("#trace-detail");
+    for (const [label, destination, source] of [
+      ["Human request", "/tour?view=requests#clarification", "server/model.ts"],
+      ["Structured proposal", "/tour?view=requests", "server/ai.ts"],
+      [
+        "Consistency check",
+        "/tour?view=comparison",
+        "packages/semantic-engine/index.ts",
+      ],
+      ["Exact approval", "/tour?view=options", "server/commands.ts"],
+      ["Application update", "/collaboration", "server/http.ts"],
+    ]) {
+      const stage = trace.getByRole("button", { name: new RegExp(label) });
+      await stage.focus();
+      await tab.keyboard.press("Enter");
+      assert.equal(await stage.getAttribute("aria-pressed"), "true");
+      assert.equal(
+        await trace.locator('button[aria-pressed="true"]').count(),
+        1,
+      );
+      assert.equal(
+        await detail.locator("a").first().getAttribute("href"),
+        destination,
+      );
+      assert.ok(
+        (await detail.locator("a").last().getAttribute("href")).includes(
+          source,
+        ),
+      );
+    }
+    const evidence = tab.getByRole("table", {
+      name: "Outcome on 138 eligible synthetic change pairs",
+    });
+    assert.deepEqual(
+      await evidence
+        .getByRole("row", { name: /Structural safeguards/ })
+        .getByRole("cell")
+        .allTextContents(),
+      ["0 / 65", "73 / 73"],
+    );
+    assert.deepEqual(
+      await evidence
+        .getByRole("row", { name: /Plus the team/ })
+        .getByRole("cell")
+        .allTextContents(),
+      ["65 / 65", "73 / 73"],
+    );
+    await tab.getByText("8 of 8 obsolete approvals were rejected").waitFor();
+    await tab.getByText("11 of 180 valid requests").waitFor();
+    await tab.getByText("Inspect one experience-menu request").click();
+    assert.match(
+      await tab
+        .getByRole("link", { name: "Inspect both recorded replies" })
+        .getAttribute("href"),
+      /completion\.ndjson#L1-L2$/,
+    );
+    await tab.getByText(/the registration form stayed unchanged/).waitFor();
     const result = tab.locator(".engineering-calculation output");
     const before = await result.innerText();
     assert.match(before, /\$6 to spare/);

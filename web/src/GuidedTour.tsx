@@ -137,6 +137,73 @@ type Forecast = Pick<
   | "remainingPaid"
 >;
 
+function inspectInWorkspace(workspaceHref: string, view: string) {
+  const url = new URL(workspaceHref, document.baseURI);
+  url.searchParams.set("inspect", view);
+  return url.pathname + url.search;
+}
+
+function ClarificationTrail({
+  room,
+  proposal,
+  workspaceHref,
+}: {
+  room: Room;
+  proposal: Proposal;
+  workspaceHref: string;
+}) {
+  const region = useRef<HTMLDetailsElement>(null);
+  const linked = location.hash === "#clarification";
+  useEffect(() => {
+    if (linked) {
+      region.current?.querySelector("summary")?.focus({ preventScroll: true });
+      region.current?.scrollIntoView({ block: "start" });
+    }
+  }, [linked]);
+  const previous = room.proposals.find((p) => p.id === proposal.parentId);
+  if (!previous) return null;
+  const replies = room.comments.filter(
+    (c) =>
+      (c.proposalId === previous.id || c.proposalId === proposal.id) &&
+      !(c.author.id === previous.author.id && c.text === previous.request),
+  );
+  const notes = proposal.sourceIds.flatMap((id) =>
+    room.sourceHistory.filter(
+      (s) => s.id === id && s.version === proposal.sourceVersions[id],
+    ),
+  );
+  return (
+    <details
+      className="tour-clarification"
+      id="clarification"
+      ref={region}
+      open={linked}
+    >
+      <summary>How {previous.author.name} clarified the request</summary>
+      <dl>
+        {replies.map((c) => (
+          <div key={c.id}>
+            <dt>
+              {c.author.name} ·{" "}
+              {c.kind === "resolution" ? "clarification" : c.kind}
+            </dt>
+            <dd>“{c.text}”</dd>
+          </div>
+        ))}
+      </dl>
+      {notes.map((note) => (
+        <details key={note.id} className="tour-clarification-source">
+          <summary>Read the cited {note.title.toLowerCase()}</summary>
+          <p>{note.text}</p>
+        </details>
+      ))}
+      <a href={inspectInWorkspace(workspaceHref, "clarification")}>
+        Open the request and discussion <Icon name="chev" size={12} />
+      </a>
+    </details>
+  );
+}
+
 function ForecastRow({
   name,
   forecast,
@@ -397,6 +464,7 @@ export function GuidedTour({
   const next = (s: 1 | 2 | 3) => {
     const url = new URL(location.href);
     if (url.searchParams.has("view")) {
+      if (s !== 1) url.hash = "";
       url.searchParams.set(
         "view",
         ["requests", "comparison", "options"][s - 1],
@@ -721,6 +789,13 @@ export function GuidedTour({
                             )}
                             <blockquote>“{p.request}”</blockquote>
                             <RequestedField proposal={p} base={origin.spec} />
+                            {p.parentId && (
+                              <ClarificationTrail
+                                room={room}
+                                proposal={p}
+                                workspaceHref={workspaceHref}
+                              />
+                            )}
                             <button
                               className="tour-single-action"
                               disabled={blocked}
@@ -900,20 +975,45 @@ export function GuidedTour({
                     {choice ? (
                       <>
                         <strong>
-                          Preview only · the app still uses its original
-                          settings
+                          {stale
+                            ? "Earlier preview · the workshop changed"
+                            : "Preview only · the app still uses its original settings"}
                         </strong>
-                        <p>
-                          {choice.result.spec.freePlaces} free places ·{" "}
-                          {money(choice.result.spec.priceCents)} paid tickets ·{" "}
-                          {money(choice.result.spec.expenseCents)} costs
-                        </p>
+                        <dl className="tour-term-preview">
+                          {(
+                            [
+                              "freePlaces",
+                              "priceCents",
+                              "expenseCents",
+                            ] as const
+                          ).map((key) => {
+                            const was = choice.result.candidate.baseSpec[key],
+                              nextValue = choice.result.spec[key];
+                            return (
+                              <div key={key}>
+                                <dt>{label[key]}</dt>
+                                <dd>
+                                  {was !== nextValue && (
+                                    <>
+                                      <s>{term(key, was)}</s>
+                                      <span aria-hidden="true"> → </span>
+                                      <span className="sheet-sr"> to </span>
+                                    </>
+                                  )}
+                                  <b>{term(key, nextValue)}</b>
+                                </dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
                         <p>
                           {projectedBalance(choice.result.witness.balanceCents)}{" "}
                           at full capacity.{" "}
-                          {choice.result.ok
-                            ? "These terms cover the costs."
-                            : "These terms need another decision."}
+                          {stale
+                            ? "Recheck against the latest bookings and decisions."
+                            : choice.result.ok
+                              ? "These terms cover the costs."
+                              : "These terms need another decision."}
                         </p>
                       </>
                     ) : (
@@ -982,7 +1082,19 @@ export function GuidedTour({
                             <div key={label}>
                               <dt>{label}</dt>
                               <dd>
-                                {was === now ? (
+                                {label === "Paid ticket" ? (
+                                  <a
+                                    className="tour-ticket-decision"
+                                    href={inspectInWorkspace(
+                                      workspaceHref,
+                                      "price",
+                                    )}
+                                    aria-label={"Why the paid ticket is " + now}
+                                  >
+                                    {was === now ? now : was + " to " + now}{" "}
+                                    <Icon name="history" size={13} />
+                                  </a>
+                                ) : was === now ? (
                                   <>{now} (unchanged)</>
                                 ) : (
                                   <>
@@ -1041,6 +1153,12 @@ export function GuidedTour({
                     />
                   </div>
                   <footer className="tour-actions">
+                    <a
+                      className="tour-secondary"
+                      href="/under-the-hood?from=tour"
+                    >
+                      How this approval worked <Icon name="arrow" />
+                    </a>
                     <a className="tour-secondary" href={workspaceHref}>
                       Open the full workspace <Icon name="arrow" />
                     </a>

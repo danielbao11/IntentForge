@@ -857,3 +857,67 @@
 .tour-proof-sheet tr[hidden] {
   display: none;
 }
+.tour-page .tour-clarification {
+  grid-column: 1 / -1;
+  color: var(--proof-ink);
+  font-size: 0.93rem;
+}
+.tour-clarification summary,
+.price-agreement summary {
+  cursor: pointer;
+  color: #244f79;
+  padding-block: 0.65rem;
+  font-weight: 500;
+}
+.tour-clarification[open] {
+  border-inline-start: 2px solid #b9c8d0;
+  padding-inline-start: 1rem;
+}
+.tour-clarification dl {
+  margin: 0.25rem 0 1rem;
+}
+.tour-clarification dl > div + div {
+  margin-top: 0.7rem;
+}
+.tour-clarification dt {
+  color: var(--proof-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.tour-clarification dd {
+  margin: 0.15rem 0 0;
+}
+.tour-clarification a,
+.tour-ticket-decision {
+  color: var(--proof-action);
+  text-underline-offset: 3px;
+}
+.tour-clarification a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+}
+.tour-ticket-decision {
+  font-weight: 600;
+}
+.tour-ticket-decision svg {
+  vertical-align: middle;
+}
+.tour-term-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.6rem;
+  margin: 0.65rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.tour-term-preview dt {
+  color: var(--proof-muted);
+  font-size: 0.85rem;
+}
+.tour-term-preview dd {
+  margin: 0;
+}
+.tour-term-preview s {
+  color: var(--proof-muted);
+}

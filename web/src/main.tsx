@@ -25,6 +25,7 @@ import {
   term,
 } from "./types";
 import { RoomError, useRoom } from "./room";
+import type { RoomScope } from "./workspaceScope";
 import "./workspace.css";
 type Sheet = {
   kind:
@@ -41,6 +42,7 @@ type Sheet = {
   version?: number;
   reply?: string;
   priceRecovery?: boolean;
+  interpret?: boolean;
 } | null;
 type Surface = "app" | "requests" | "review";
 
@@ -48,6 +50,21 @@ function workspaceEntry(room: Room): { sheet: Sheet; info?: string } {
   const target = new URLSearchParams(location.search).get("inspect");
   if (target === "share" || target === "history")
     return { sheet: { kind: target } };
+  if (target === "price")
+    return { sheet: { kind: "lineage", id: "priceCents" } };
+  if (
+    target === "clarification" &&
+    room.proposals.some((p) => p.id === "maya-access")
+  )
+    return { sheet: { kind: "thread", id: "maya-access" } };
+  if (target === "language") {
+    if (room.actor.role === "viewer")
+      return {
+        sheet: null,
+        info: "An editor or organizer can submit a request for interpretation.",
+      };
+    return { sheet: { kind: "new", interpret: true } };
+  }
   if (target !== "field") return { sheet: null };
   if (room.spec.fields.some((field) => field.id === "experience"))
     return {
@@ -743,6 +760,7 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
               parent={chosen}
               reply={sheet.reply}
               priceRecovery={sheet.priceRecovery}
+              interpret={sheet.interpret}
             />
           )}
           {sheet.kind === "thread" && chosen && (
@@ -959,12 +977,12 @@ function Workspace({ room, post, issue, boot, refresh }: Props) {
 }
 export default function RoomApp({
   tour,
-  continueTour,
+  scope,
 }: {
   tour: boolean;
-  continueTour: boolean;
+  scope: RoomScope;
 }) {
-  const state = useRoom(tour || continueTour ? "tour" : undefined, tour);
+  const state = useRoom(scope, scope === "tour" || scope === "form-evolution");
   if (state.room && tour)
     return (
       <GuidedTour

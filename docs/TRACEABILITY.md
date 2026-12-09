@@ -4,6 +4,8 @@ Revision 15 binds the proposed price to one future place, its source version and
 
 Sections 23–24 of the final specification are traced to the four-viewport comparison, source-linked witness, selection and focus tests, and the measured failure-state review. [Visual QA log](design/review/README.md) · [Capture and accessibility check](../scripts/review-design.mjs) · [Phone and individual-preview regressions](../tests/browser-design.mjs)
 
+The public examples exercise the same room authority as the workspace. [Clarification to accepted price and source](../tests/browser-decision-story.mjs) · [Four older quotes from a second session](../tests/browser-collaboration-showcase.mjs) · [Optional form question, saved answer and restore](../tests/browser-form-evolution.mjs)
+
 Run `npm test` for deterministic engine and room tests. Run `npm run eval` for the synthetic benchmark. After building the client, run `npm run test:browser` for the browser workflows. These commands use no provider inference. The linked hosted observations identify the model protocol and deployment that produced each measurement.
 
 | Contract | What the check exercises | Evidence |

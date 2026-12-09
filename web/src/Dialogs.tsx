@@ -2,6 +2,7 @@ import { useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Op, Proposal, Room, Source, Spec, Target } from "./types";
 import {
+  acceptedRuleSource,
   label,
   money,
   questionChanges,
@@ -73,6 +74,7 @@ export function Propose({
   parent,
   reply,
   priceRecovery,
+  interpret,
 }: {
   room: Room;
   send: Send;
@@ -80,6 +82,7 @@ export function Propose({
   parent?: Proposal;
   reply?: string;
   priceRecovery?: boolean;
+  interpret?: boolean;
 }) {
   const [priceSource, setPriceSource] = useState<"choose" | "request" | null>(
     priceRecovery ? "choose" : null,
@@ -100,7 +103,8 @@ export function Propose({
     parent?.sourceIds.filter((id) => !id.startsWith("request-")) || [];
   const [guided, setGuided] = useState("clarify");
   const [mode, setMode] = useState(
-      (parent?.mode === "live" && room.ai.available) ||
+      interpret ||
+        (parent?.mode === "live" && room.ai.available) ||
         parent?.mode === "explicit directive"
         ? "live"
         : "structured",
@@ -1076,6 +1080,17 @@ export function Knowledge({
     </div>
   );
 }
+function AgreementAtDecision({ room, head }: { room: Room; head: number }) {
+  const source = acceptedRuleSource(room, "budget", head);
+  if (!source) return null;
+  return (
+    <details className="price-agreement">
+      <summary>Funding agreement in the {source.title.toLowerCase()}</summary>
+      <blockquote>{source.text}</blockquote>
+    </details>
+  );
+}
+
 export function History({
   room,
   send,
@@ -1112,7 +1127,7 @@ export function History({
       parent.spec[target as Target] === revision.spec[target as Target]
     )
       return [];
-    return [{ revision, change }];
+    return [{ revision, change, parent }];
   });
   const fieldName =
     previewSpec?.fields.find((f) => f.id === fieldId)?.label ??
@@ -1124,10 +1139,18 @@ export function History({
           Change history for {fieldName || label[target as Target] || target}
         </p>
       )}
+      {target === "priceCents" && history.length === 1 && (
+        <p className="fine">
+          This room still uses its opening price.{" "}
+          <a href="/tour?view=options">
+            Explore a proposed price change in the organizer example.
+          </a>
+        </p>
+      )}
       {fieldId && !history.length && (
         <p className="fine">This question has not been added to the app yet.</p>
       )}
-      {history.map(({ revision: r, change }) => (
+      {history.map(({ revision: r, change, parent }) => (
         <article key={r.head} className="revision">
           <div className="spread">
             <b>Revision {r.head}</b>
@@ -1135,8 +1158,25 @@ export function History({
               <Status tone="good">Current version</Status>
             )}
           </div>
-          <h3>{change?.action ?? (r.summary || "Workshop configuration")}</h3>
-          <p>{r.rationale}</p>
+          <h3>
+            {target === "priceCents"
+              ? parent
+                ? "Paid ticket changed from " +
+                  money(parent.spec.priceCents) +
+                  " to " +
+                  money(r.spec.priceCents)
+                : "Workshop opened with " +
+                  money(r.spec.priceCents) +
+                  " tickets"
+              : (change?.action ?? (r.summary || "Workshop configuration"))}
+          </h3>
+          {target === "priceCents" && r.actor && (
+            <p className="decision-author">
+              {parent ? "Approved by " : "Opened by "}
+              {r.actor.name}
+            </p>
+          )}
+          {(parent || target !== "priceCents") && <p>{r.rationale}</p>}
           {change ? (
             change.current && (
               <p className="meta">{change.current.options.join(" · ")}</p>
@@ -1149,9 +1189,18 @@ export function History({
             </div>
           )}
           {target === "priceCents" && (
-            <button className="link" onClick={() => showPriceSource(r.head)}>
-              Read ticket decision source <Icon name="chev" size={12} />
-            </button>
+            <>
+              {parent && (
+                <p className="fine">
+                  The new price applies to future paid bookings. Existing
+                  tickets keep their quoted price.
+                </p>
+              )}
+              <button className="link" onClick={() => showPriceSource(r.head)}>
+                Read ticket decision source <Icon name="chev" size={12} />
+              </button>
+              <AgreementAtDecision room={room} head={r.head} />
+            </>
           )}
           {r.proposalIds?.map((id) => {
             const p = room.proposals.find((x) => x.id === id);
@@ -1167,6 +1216,14 @@ export function History({
                     <Icon name="chev" size={12} />
                   </button>
                 )
+              ) : target === "priceCents" ? (
+                <button
+                  key={id}
+                  className="link price-request-link"
+                  onClick={() => thread(id)}
+                >
+                  {p.author.name} · “{p.request}” <Icon name="chev" size={12} />
+                </button>
               ) : (
                 <p key={id} className="fine">
                   {p.author.name} requested {shortTitle(p).toLowerCase()}.

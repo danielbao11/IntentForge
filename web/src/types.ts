@@ -121,13 +121,14 @@ export type Room = {
   registrations: Registration[];
   revisions: {
     head: number;
-    parentHead: number;
+    parentHead: number | null;
     spec: Spec;
     rules: Rules;
     sourceVersions: Record<string, number>;
     summary: string;
     rationale: string;
     proposalIds: string[];
+    actor?: Actor;
     createdAt: string;
   }[];
   ai: { available: boolean; reason: string };

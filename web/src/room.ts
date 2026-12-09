@@ -16,6 +16,20 @@ const tourKeys = {
   bootstrap: "intentforge.tour.bootstrap.v1",
   pending: "intentforge.tour.pending.v1.",
 };
+function exampleKeys(name: string) {
+  const prefix = "intentforge." + name + ".";
+  return {
+    session: prefix + "active-room.v1",
+    bootstrap: prefix + "bootstrap.v1",
+    pending: prefix + "pending.v1.",
+  };
+}
+const scopeKeys = {
+  workspace: workspaceKeys,
+  tour: tourKeys,
+  "form-evolution": exampleKeys("form-evolution"),
+  collaboration: exampleKeys("collaboration"),
+};
 type Bootstrap = {
   code: string;
   key: string;
@@ -29,7 +43,7 @@ function readBootstrap(key: string): Bootstrap | null {
     return null;
   }
 }
-function newBootstrap(code: string, guided: boolean): Bootstrap {
+export function newBootstrap(code: string, guided: boolean): Bootstrap {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   const key = btoa(String.fromCharCode(...bytes))
     .replaceAll("+", "-")
@@ -55,11 +69,13 @@ export function pendingRegistration(
   prefix?: string,
 ): RegistrationAttempt | null {
   // The embedded and full registration forms address the same room-specific receipt.
-  if (!prefix)
-    return (
-      pendingRegistration(roomId, workspaceKeys.pending) ??
-      pendingRegistration(roomId, tourKeys.pending)
-    );
+  if (!prefix) {
+    for (const keys of Object.values(scopeKeys)) {
+      const attempt = pendingRegistration(roomId, keys.pending);
+      if (attempt) return attempt;
+    }
+    return null;
+  }
   const slot = registrationSlot(roomId, prefix);
   try {
     const attempt: RegistrationAttempt | null = JSON.parse(
@@ -156,7 +172,7 @@ export class RoomError extends Error {
     this.proposalId = proposalId;
   }
 }
-async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
+export async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
   let response: Response;
   try {
     response = await fetch(path, { cache: "no-store", ...opts });
@@ -242,10 +258,10 @@ async function prepareEarlierTour(
   return !booking;
 }
 export function useRoom(
-  scope: "workspace" | "tour" = "workspace",
+  scope: keyof typeof scopeKeys = "workspace",
   guided = false,
 ) {
-  const keys = scope === "tour" ? tourKeys : workspaceKeys;
+  const keys = scopeKeys[scope];
   const [room, setRoom] = useState<Room | null>(null),
     [issue, setIssue] = useState<RoomError | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -343,7 +359,7 @@ export function useRoom(
           // Save before the first byte leaves this tab. Neither the secret nor the
           // invite is put in a query string, a server receipt or a public snapshot.
           sessionStorage.setItem(keys.bootstrap, JSON.stringify(attempt));
-          if (url.hash) {
+          if (fragment.has("join")) {
             url.hash = "";
             history.replaceState(null, "", url);
           }
@@ -367,17 +383,17 @@ export function useRoom(
         sessionRef.current = next;
         seq.current = -1;
         setSession(next);
-        await read(next, guided);
+        await read(next, guided && scope === "tour");
       } catch (e) {
         if (g === generation.current) setIssue(e as RoomError);
       }
     },
-    [read, keys, guided],
+    [read, keys, guided, scope],
   );
   useEffect(() => {
     void boot();
     // The entry point forwards invitations into the ordinary workspace scope.
-    if (scope === "tour") return;
+    if (scope !== "workspace") return;
     const joinFromFragment = () => {
       if (new URLSearchParams(location.hash.slice(1)).has("join")) void boot();
     };
@@ -553,7 +569,11 @@ export function useRoom(
     return () => clearInterval(timer);
   }, [awaitsProvider]);
   const post = useCallback(
-    async <T>(route: string, payload: object): Promise<T> => {
+    async <T>(
+      route: string,
+      payload: object,
+      actionKey?: string,
+    ): Promise<T> => {
       const current = sessionRef.current;
       if (!current) throw new Error("Open a room first.");
       const path = "/api/rooms/" + current.roomId + "/" + route;
@@ -587,6 +607,7 @@ export function useRoom(
       const idempotencyKey =
         uncertain?.key ||
         (slot && sessionStorage.getItem(slot)) ||
+        actionKey ||
         crypto.randomUUID();
       // Only an unresolved fictional registration needs its exact form and quote
       // retained in this tab: the current revision can move before recovery.

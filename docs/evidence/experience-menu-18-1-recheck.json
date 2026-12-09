@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-09T05:21:36.856Z",
+  "observedAt": "2026-12-09T05:21:38.097Z",
+  "condition": "One opt-in public-room request",
+  "case": "hold-07 wording with registered source",
+  "request": "Please add the optional experience menu from the brief to the form.",
+  "source": "The optional Experience level menu offers Beginner, Some experience, and Advanced.",
+  "revision": "workshop-interpreter/18.1",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "mode": "live",
+  "status": "error",
+  "operations": [],
+  "citedOriginalWording": false,
+  "citedRegisteredBrief": false,
+  "interpretation": "An edit needs a target, copied value and passage ID.",
+  "code": "invalid_model_output",
+  "attempts": [
+    {
+      "latencyMs": 1030,
+      "outcome": "invalid",
+      "promptTokens": 522,
+      "outputTokens": 28,
+      "reason": "An edit needs a target, copied value and passage ID."
+    }
+  ],
+  "acceptedHeadBefore": 1,
+  "acceptedHeadAfter": 1,
+  "formFieldCountBefore": 0,
+  "formFieldCountAfter": 0
+}

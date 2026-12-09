@@ -69,12 +69,12 @@ export async function overview({ page, base, ok }) {
       .getByRole("link")
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     assert.deepEqual(targets, [
-      "/tour?view=requests",
+      "/tour?view=requests#clarification",
       "/tour?view=comparison",
       "/tour?view=options",
-      "/workspace?inspect=field",
-      "/workspace?inspect=share",
-      "/workspace?inspect=history",
+      "/form-evolution",
+      "/collaboration",
+      "/workspace?from=tour&inspect=price",
     ]);
     await tab.setViewportSize({ width: 390, height: 844 });
     const nav = tab.getByRole("navigation", { name: "Project" });

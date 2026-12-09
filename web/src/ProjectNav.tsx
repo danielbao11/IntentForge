@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { workspaceScope } from "./workspaceScope";
 import "./project-nav.css";
 
 export function ProjectNav({
@@ -12,15 +13,21 @@ export function ProjectNav({
   const id = useId();
   const toggle = useRef<HTMLButtonElement>(null);
   const current = location.pathname.replace(/\/$/, "") || "/";
-  const continuingTour =
-    new URL(workspaceHref, document.baseURI).searchParams.get("from") ===
-    "tour";
+  const scope = workspaceScope(new URL(workspaceHref, document.baseURI).search);
   const destinations = [
     ["Overview", "/"],
     ["Interactive experience", "/tour"],
+    ...(current === "/workspace" && scope === "form-evolution"
+      ? [["Return to form example", "/form-evolution"]]
+      : []),
+    ...(current === "/workspace" && scope === "collaboration"
+      ? [["Return to collaboration example", "/collaboration"]]
+      : []),
     [
       "Under the hood",
-      continuingTour ? "/under-the-hood?from=tour" : "/under-the-hood",
+      scope === "workspace"
+        ? "/under-the-hood"
+        : "/under-the-hood?from=" + scope,
     ],
     ["Full workspace", workspaceHref],
     ["GitHub", "https://github.com/danielbao11/IntentForge"],

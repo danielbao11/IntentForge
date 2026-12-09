@@ -6,6 +6,14 @@ The guided room opens with the visitor as organizer of a community learning work
 
 The engineering view asks how a price decision changes if people book while it is being reviewed. Select four earlier bookings to see four tickets at $25 and 24 at $27 yield $748 against $750 in costs. It links directly to the transactional approval and the experiment. [Try the calculation](https://intentforge.danielb292749.workers.dev/under-the-hood) · [Phone screenshot](bookings.jpg)
 
+## Three paths a reviewer can enter directly
+
+- [Maya’s clarification](https://intentforge.danielb292749.workers.dev/tour?view=requests#clarification) opens the original discussion. After approving a tradeoff, the ticket-price history links back to the same contributors and agreement.
+- [The booking desk](https://intentforge.danielb292749.workers.dev/collaboration) uses a second authorized session. A visitor approves future $27 tickets and the desk saves four $25 bookings. The server rejects the old approval and rechecking shows a $2 shortfall. [Two-session result](booking-desk.jpg)
+- [The form change](https://intentforge.danielb292749.workers.dev/form-evolution) adds an optional question through a structured proposal. Restore the earlier form and the attendee’s answer and ticket price remain readable beside the earlier booking. [Restored form and saved answer](restored-form.jpg)
+
+First-visit inspection uncovered a broken link into the clarification thread. Only invitation fragments are now cleared when the room opens. The booking-desk view moves keyboard focus to the next action when control passes between roles. On the phone, the form example shows the saved answer next to the restoration decision. The regression also follows each example into its full workspace and back to the same room.
+
 ## Checks
 
 - Ran the original-to-updated workflow at 1440 × 900, 1280 × 800, 768 × 1024 and 390 × 844. At each size an organizer approved the $27 option, booked a new attendee at $27 and reopened the existing booking. The workspace and engineering navigation preserved the guided room.

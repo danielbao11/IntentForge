@@ -1,5 +1,11 @@
 # Engineering log
 
+## December 8 · Open a request at its clarification
+
+On a first visit, following Maya’s clarification opened the right room but hid the answer. Room setup erased every URL fragment when consuming an invitation. It now removes the invitation fragment only. The browser regression starts with empty storage, reads the question and answer, adds a comment, approves the price change and follows the resulting application field back to that same discussion. [Decision-history regression](../tests/browser-decision-story.mjs)
+
+The [booking-desk test](../tests/browser-collaboration-showcase.mjs) uses independent server sessions and drops a response after a registration was saved. Retrying finishes with exactly four paid bookings. The [form test](../tests/browser-form-evolution.mjs) changes the evidence after preview, saves an attendee’s answer and confirms that restoring the earlier configuration preserves records and quotes.
+
 ## December 8 · Film the decision and its effect
 
 The earlier walkthrough opened on the registration form and reached the combined shortfall at 32 seconds. The new film starts with the team's problem and reveals the shortfall at 22.8 seconds. The organizer then approves the $27 ticket in the working room. A phone-size review led to a tighter final shot so viewers can read the new and earlier quotes side by side. During uninterrupted public playback, Chrome kept an expired caption when the next booking appeared. The player now selects the caption for the current media time. A regression crosses that transition at normal speed and checks the caption toggle. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Player regression](../scripts/check-demo.mjs)

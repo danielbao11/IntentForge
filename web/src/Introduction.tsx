@@ -122,40 +122,40 @@ function WorkshopExample() {
 
 const capabilities = [
   {
-    title: "Read the original requests",
+    title: "Follow Maya’s clarification",
     detail:
-      "See who asked for each edit, why they asked and which setting it changes.",
-    href: "/tour?view=requests",
+      "“More accessible” becomes a request for 12 free places. The revised proposal keeps Maya’s original words, the organizer’s question and her source.",
+    href: "/tour?view=requests#clarification",
   },
   {
     title: "Combine two changes",
     detail:
-      "Compare what works alone with what happens when both requests go into the app.",
+      "Free places and expenses affect different settings. Checking both against the team’s agreement exposes a shortfall that checking either alone misses.",
     href: "/tour?view=comparison",
   },
   {
     title: "Choose a way forward",
     detail:
-      "Weigh a higher ticket price, fewer free places or a smaller budget.",
+      "Keep access, price or budget fixed. Preview each tradeoff. The organizer’s approval binds the chosen edits to the figures they reviewed.",
     href: "/tour?view=options",
   },
   {
     title: "Change the registration form",
     detail:
-      "Propose an experience-level question and see it on the form after approval.",
-    href: "/workspace?inspect=field",
+      "Approve an experience-level question, then submit an answer on the updated form. Each booking keeps the answers it was given.",
+    href: "/form-evolution",
   },
   {
-    title: "Work with a second contributor",
+    title: "Book while a decision is under review",
     detail:
-      "Invite someone into the same workshop. New bookings can change a plan under review.",
-    href: "/workspace?inspect=share",
+      "Two sessions use one room. Four bookings keep their old price, changing the forecast. Try the earlier approval and see the server recheck it.",
+    href: "/collaboration",
   },
   {
-    title: "Trace a decision",
+    title: "Trace the ticket price to a decision",
     detail:
-      "Follow an accepted change back to its sources. Earlier bookings keep their quoted prices.",
-    href: "/workspace?inspect=history",
+      "Open the price to see who decided it and why. Saved revisions connect the figure on the form to its agreement and the requests behind it.",
+    href: "/workspace?from=tour&inspect=price",
   },
 ];
 

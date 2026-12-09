@@ -11,7 +11,7 @@ In the workshop example, the team agreed that ticket sales should cover costs if
   <img src="docs/design/review/decision-sheet/guide/readme-comparison.png" alt="Workshop forecast at full capacity. The original plan has $150 to spare. Either request leaves $50. Together, $700 in ticket sales against $750 in costs leaves a $50 shortfall.">
 </picture>
 
-Maya’s and Leo’s requests are prepared examples. The app calculates the forecasts and saves your approved choice. You can enter at the comparison, add a question to the real form, or invite another contributor. No account is required. [Compare both requests](https://intentforge.danielb292749.workers.dev/tour?view=comparison) · [Change the form](https://intentforge.danielb292749.workers.dev/workspace?inspect=field) · [Open sharing](https://intentforge.danielb292749.workers.dev/workspace?inspect=share)
+Maya’s and Leo’s requests are prepared examples. The app calculates the forecasts and saves your approved choice. Start at any example without creating an account. [Follow Maya’s clarification](https://intentforge.danielb292749.workers.dev/tour?view=requests#clarification) · [Compare both requests](https://intentforge.danielb292749.workers.dev/tour?view=comparison) · [Add a field, save an answer and restore the form](https://intentforge.danielb292749.workers.dev/form-evolution)
 
 ## How it works
 
@@ -19,7 +19,7 @@ Maya’s and Leo’s requests are prepared examples. The app calculates the fore
 2. **Check the combination.** The TypeScript checker previews each edit alone and both together against the team’s accepted rules. The explanation shows the changed fields, governing decision and calculation. [Consistency engine](packages/semantic-engine/index.ts) · [Portable example](eval/counterexamples/flagship.json)
 3. **Apply the reviewed decision.** The organizer approves the exact edits and evidence. The server checks permissions and current records again, then writes the application and decision together in one SQLite transaction. Earlier quotes and answers stay with their registrations. [Room commands](server/commands.ts) · [Approval design](docs/adr/002-exact-review.md)
 
-**What if someone books during review?** Keeping both requests and raising future tickets from $25 to $27 would leave $6 to spare. If four people book at $25 first, their quotes stand. Projected sales fall to $748 against $750 in costs, and the room refuses the old approval. [Try the numbers](https://intentforge.danielb292749.workers.dev/guided.html) · [Four-booking fixture](eval/counterexamples/four-older-quotes.json)
+**What if someone books during review?** Keeping both requests and raising future tickets from $25 to $27 would leave $6 to spare. If four people book at $25 first, their quotes stand. Projected sales fall to $748 against $750 in costs, and the room refuses the old approval. [Run the organizer and automated booking desk side by side](https://intentforge.danielb292749.workers.dev/collaboration) · [Four-booking fixture](eval/counterexamples/four-older-quotes.json)
 
 ## Reproduce the result
 
@@ -38,7 +38,7 @@ The prototype supports one workshop app with bounded edits to places, prices, co
 ## Run and inspect the app
 
 - [Local setup and test commands](docs/ENGINEERING_NOTES.md#run-the-full-application) · [Architecture and design decisions](docs/ENGINEERING_NOTES.md#how-a-request-becomes-a-revision)
-- [Guided browser tests](tests/browser-first-use.mjs) · [Room permissions, retries and concurrency tests](tests/server-authority.test.ts) · [Worker replay and recovery tests](tests/worker-runtime.mjs)
+- [Guided browser tests](tests/browser-first-use.mjs) · [Two sessions and an obsolete approval](tests/browser-collaboration-showcase.mjs) · [Form change and restoration](tests/browser-form-evolution.mjs) · [Room permissions, retries and concurrency tests](tests/server-authority.test.ts) · [Worker replay and recovery tests](tests/worker-runtime.mjs)
 - [Evaluation report](https://intentforge.danielb292749.workers.dev/evaluation.pdf) · [Research results and release decisions](eval/RELEASE.md) · [Operating limits and prior work](docs/ENGINEERING_NOTES.md#operating-limits-and-prior-work) · [Visual review and screenshots](docs/design/review/decision-sheet/README.md)
 
 ## Contributions and license
