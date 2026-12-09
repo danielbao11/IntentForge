@@ -4,7 +4,7 @@
 
 Three scripted fresh-browser checks covered the overview, the organizer’s decision and the independent booking desk. Desktop and phone runs reached the film from the overview, submitted a booking in the approved app and followed its approval into the architecture. The advanced path restored a form after saving an answer and reproduced a stale approval across two sessions. These are repeatable interaction checks. Timing and comprehension for unfamiliar people remain unmeasured. [Overview test](../tests/browser-overview.mjs) · [Guided decision](../tests/browser-first-use.mjs) · [Independent sessions](../tests/browser-collaboration-showcase.mjs) · [Saved answers and restore](../tests/browser-form-evolution.mjs)
 
-The public player hosts the earlier 63-second film until the next recording. The interactive guide and the forecast screenshots at the top of the README show the current experience.
+The primary film was recorded in disposable rooms using the [frozen application](https://github.com/danielbao11/IntentForge/tree/1f39e3dde93de13d2d308a1a3ecda704fdc19a47). English captions follow its locally generated synthetic narration. The checkout includes the downloadable captioned MP4, browser source and caption file. [Watch the film and read the transcript](https://intentforge.danielb292749.workers.dev/demo.html) · [Film assets](demo/)
 
 ## Reviewer-facing visual checks
 
@@ -31,7 +31,7 @@ The public player hosts the earlier 63-second film until the next recording. The
 - [x] Run the revised signed-out path, include all four forecasts, verify read-only comparison and check direct access to old and new bookings. [Comprehension audit](design/review/comprehension/)
 - [ ] Measure time to comprehension with unfamiliar human readers. The ten-second target remains unmeasured.
 
-The 63-second narrated film shows the previous interface, an actual approval and a saved $27 booking. The player includes English captions and a transcript. The current guide also opens the original working application and individual previews before the comparison. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Current walkthrough and screenshots](design/review/visual-identity/) · [Earlier workspace recording](https://intentforge.danielb292749.workers.dev/demo.html#recording)
+The earlier films show the initial guided approval, a saved $27 booking and the workspace discussion. [Earlier recordings](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Guided workflow and screenshots](design/review/visual-identity/)
 
 ## Interpreter 21.2 release decision
 

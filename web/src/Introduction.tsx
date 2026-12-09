@@ -220,10 +220,10 @@ export function Introduction() {
               <a
                 className="tour-primary"
                 href="/demo.html"
-                aria-label="Watch the 63-second walkthrough"
+                aria-label="Watch the two-minute walkthrough"
               >
                 <span className="film-play" aria-hidden="true" />
-                Watch the walkthrough <span className="film-length">1:03</span>
+                Watch the walkthrough <span className="film-length">2:00</span>
               </a>
               <a className="opening-secondary" href="/tour">
                 Try the interactive demo <Icon name="arrow" size={17} />

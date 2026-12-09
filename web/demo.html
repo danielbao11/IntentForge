@@ -19,8 +19,9 @@
     <main>
       <h1>Two requests, one shared decision</h1>
       <p class="intro">
-        Two teammates want to change the same AI-assisted app. Watch their edits
-        break an earlier agreement, then see the organizer resolve it and use the updated app.
+        Two teammates ask AI to change the same app. See how the team catches a
+        conflict, chooses a fix, and keeps earlier commitments when new bookings
+        arrive during review.
       </p>
       <div class="film-frame">
         <video
@@ -28,9 +29,9 @@
           controls
           playsinline
           preload="metadata"
-          width="1280"
-          height="720"
-          poster="../docs/demo/intentforge-review-poster.jpg"
+          width="1600"
+          height="900"
+          poster="../docs/demo/intentforge-film-poster.jpg"
           aria-label="IntentForge product demonstration with English narration and captions"
           aria-describedby="film-credit"
         >
@@ -40,7 +41,7 @@
             srclang="en"
             label="English"
             default
-            src="../docs/demo/intentforge-review.en.vtt?no-inline"
+            src="../docs/demo/intentforge-film.en.vtt?no-inline"
           />
           Use the captioned MP4 link below to watch the film.
         </video>
@@ -58,13 +59,12 @@
       </div>
       <div class="film-notes">
         <p id="film-credit">
-          1 min 03 sec · Recorded in the earlier interface · Synthetic narration
-          in English
+          2 minutes · Synthetic English narration
           <span aria-hidden="true">·</span> Closed captions
         </p>
         <a
           id="film-download"
-          href="https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-review.mp4"
+          href="https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-film.mp4"
           download="IntentForge.mp4"
           >Download captioned MP4</a
         >
@@ -72,11 +72,13 @@
       <p class="player-status" id="film-status" role="status"></p>
       <noscript><p>Use Download captioned MP4 to play the film.</p></noscript>
       <section class="after-film" aria-labelledby="after-film-title">
-        <h2 id="after-film-title">What if someone books during review?</h2>
+        <h2 id="after-film-title">Make the decision yourself</h2>
         <p>
-          Four bookings at the old price turn the organizer’s $6 cushion into a
-          $2 shortfall. The server checks the evidence again before updating
-          the app. <a href="/collaboration">Try it in two connected sessions.</a>
+          Choose which workshop requests to keep, then use the updated form. You
+          can also
+          <a href="/collaboration"
+            >try the four bookings in two connected sessions</a
+          >.
         </p>
         <a class="tour" href="/tour"
           >Try the interactive demo <span aria-hidden="true">→</span></a
@@ -96,22 +98,91 @@
       <details id="transcript">
         <summary>Read the film transcript</summary>
         <div class="details-body">
-          <div id="transcript-text"></div>
+          <div id="transcript-text">
+            <p>
+              Two teammates ask AI to change the same app. Each edit makes sense
+              on its own. Together, they can break an agreement.
+            </p>
+            <p>
+              IntentForge brings their requests together. It shows what would
+              change, checks the result against earlier decisions, and lets the
+              team choose what goes live.
+            </p>
+            <p>
+              A community learning team uses this booking app. In these prepared
+              requests, Maya wants more free places, and Leo needs a bigger
+              venue budget. Ticket sales should cover costs if every place
+              fills.
+            </p>
+            <p>
+              Either request alone leaves $50 to spare. Combine them. Maya’s
+              change leaves fewer tickets to sell just as Leo’s costs rise. The
+              workshop is $50 short.
+            </p>
+            <p>
+              The organizer could limit costs, offer fewer free places, or raise
+              the ticket price. The $27 ticket keeps both requests. After
+              approval, the working app offers new tickets at that price.
+            </p>
+            <p>
+              The team can change the form, too. Approve this optional
+              experience question, and an attendee can choose an answer. The
+              saved answer appears alongside the earlier booking.
+            </p>
+            <p>
+              In a separate room, the proposal leaves $6 to spare. A second
+              session books four places at the old price. Those quotes stand.
+              Now it’s $2 short, and the server requires a fresh review.
+            </p>
+            <p>
+              Back in the approved app, open the ticket price. You can trace it
+              to both requests, the workshop brief, and the organizer’s
+              decision.
+            </p>
+            <p>
+              AI suggests an edit. Code checks the team’s rules. A person
+              approves the exact change and evidence. The server saves the app
+              and decision together. The checker caught all 65 joint violations
+              in this study.
+            </p>
+            <p>
+              Teams can change shared software and remember what they agreed on.
+            </p>
+          </div>
+          <h3>Figures shown in the film</h3>
+          <p>
+            At full capacity, the original plan has $150 to spare. Either
+            request leaves $50, but together they leave a $50 shortfall. A $27
+            ticket would leave $6 to spare. Four existing $25 bookings turn that
+            into a $2 shortfall.
+          </p>
+          <p>
+            In the controlled study of 138 eligible synthetic pairs, the checker
+            blocked 65 of 65 combined violations and accepted 73 of 73 valid
+            combinations. A separate changed-booking test rejected 8 of 8 stale
+            approvals.
+            <a href="/under-the-hood#evidence">Inspect the comparison</a>.
+          </p>
           <a
-            href="https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-review.en.vtt"
+            href="https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-film.en.vtt"
             >English caption file (WebVTT)</a
           >
         </div>
       </details>
       <details id="recording">
-        <summary>
-          Earlier workspace walkthrough
-          <span class="duration">1 min 33 sec</span>
-        </summary>
+        <summary>Earlier recordings</summary>
         <div class="details-body">
           <p>
-            The earlier v1.1.2 interface shows the clarification thread, the
-            organizer’s change to the ticket price, and the saved booking.
+            <a
+              href="https://raw.githubusercontent.com/danielbao11/IntentForge/1f39e3dde93de13d2d308a1a3ecda704fdc19a47/docs/demo/intentforge-review.mp4"
+              >Quick overview (1:03, captioned MP4)</a
+            >
+            follows the original pricing decision in an earlier interface.
+          </p>
+          <p>
+            The workspace recording (1:33) from v1.1.2 shows the clarification
+            thread, the organizer’s change to the ticket price, and the saved
+            booking.
           </p>
           <video
             id="archive-film"

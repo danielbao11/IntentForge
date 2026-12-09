@@ -71,7 +71,7 @@ To propose your own number, select **Propose change**, then **Choose a field** a
 
 Watch the room recheck an approval while a second session books four places, or add a question to the registration form and restore its earlier configuration after saving an answer. Both exercises use a disposable room. In the full workspace, **Share room** lets another browser profile join with its own role. [Two-session review](https://intentforge.danielb292749.workers.dev/collaboration) · [Change and restore the form](https://intentforge.danielb292749.workers.dev/form-evolution)
 
-The 63-second narrated film shows an approval and a new booking in the earlier guided interface. The 93-second recording shows the older workspace discussion. [Watch with captions](https://intentforge.danielb292749.workers.dev/demo.html) · [Earlier workspace recording](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Current interface screenshots](design/review/visual-identity/)
+The two-minute film follows the live workshop from prepared requests to the approved app, then shows a form answer and four concurrent bookings. The final diagram traces review and approval into the room transaction. The player offers English captions, a transcript and a captioned download. [Watch the film](https://intentforge.danielb292749.workers.dev/demo.html) · [Earlier recordings](https://intentforge.danielb292749.workers.dev/demo.html#recording) · [Interface screenshots](design/review/visual-identity/)
 
 ## Operating limits and prior work
 

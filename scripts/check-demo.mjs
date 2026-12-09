@@ -8,12 +8,12 @@ import { chromium } from "playwright";
 
 const repo = "https://github.com/danielbao11/IntentForge";
 const fallback =
-  "https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-review.mp4";
+  "https://raw.githubusercontent.com/danielbao11/IntentForge/main/docs/demo/intentforge-film.mp4";
 const policy = (await readFile("dist/_headers", "utf8")).match(
   /Content-Security-Policy: (.+)/,
 )[1];
-const standalone = await readFile("docs/demo/intentforge-review.mp4");
-const captions = await readFile("docs/demo/intentforge-review.en.vtt", "utf8");
+const standalone = await readFile("docs/demo/intentforge-film.mp4");
+const captions = await readFile("docs/demo/intentforge-film.en.vtt", "utf8");
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const mime = {
   ".html": "text/html",
@@ -113,9 +113,8 @@ try {
     await page.waitForFunction(() => {
       const el = document.querySelector("#product-film");
       return (
-        el.duration >= 60 &&
-        el.duration <= 75 &&
-        el.textTracks[0].cues?.length >= 8
+        Math.abs(el.duration - 120) < 0.3 &&
+        el.textTracks[0].cues?.length === 36
       );
     });
     const mediaSource = await film.evaluate((el) => el.currentSrc);
@@ -175,13 +174,25 @@ try {
         cues.at(-1).end > duration - 12,
       "Narration captions span the film",
     );
-    for (const index of [
-      0,
-      Math.floor(cues.length / 3),
-      Math.floor((2 * cues.length) / 3),
-      cues.length - 1,
-    ]) {
-      const cue = cues[index];
+    const cueAtScenes = [
+      /two teammates/i,
+      /Maya/i,
+      /workshop is \$50 short/i,
+      /\$27 ticket keeps both requests/i,
+      /answer/i,
+      /second session/i,
+      /workshop brief/i,
+      /exact change/i,
+      /65 joint violations/i,
+      /shared software/i,
+    ].map((phrase) => {
+      const cue = cues.find((item) =>
+        phrase.test(item.text.replace(/\s+/g, " ")),
+      );
+      assert.ok(cue, "Caption the scene described by " + phrase);
+      return cue;
+    });
+    for (const cue of cueAtScenes) {
       const seconds = (cue.start + cue.end) / 2;
       await film.evaluate((el, t) => {
         el.currentTime = t;
@@ -200,6 +211,19 @@ try {
         },
         { seconds, text: cue.text },
       );
+      const fits = await page.locator("#inline-caption").evaluate((area) => {
+        const text = document.createRange();
+        text.selectNodeContents(area);
+        const words = text.getBoundingClientRect();
+        const rail = area.getBoundingClientRect();
+        return (
+          words.left >= rail.left - 1 &&
+          words.right <= rail.right + 1 &&
+          words.top >= rail.top - 1 &&
+          words.bottom <= rail.bottom + 1
+        );
+      });
+      assert.ok(fits, "Caption fits its reserved space at " + seconds + "s");
     }
     const pictureBounds = await film.boundingBox();
     const captionBounds = await page.locator("#inline-caption").boundingBox();
@@ -207,12 +231,24 @@ try {
       captionBounds.y >= pictureBounds.y + pictureBounds.height - 1,
       "Inline captions stay out of the recorded application and its controls",
     );
-    const previous = cues.find((cue) => cue.text.includes("new booking"));
-    const jo = cues.find((cue) => cue.text.includes("earlier booking"));
-    assert.ok(
-      previous.end < jo.start,
-      "A gap separates adjacent native captions",
+    for (const [i, cue] of cues.entries()) {
+      assert.ok(cue.end > cue.start, "Every caption has time on screen");
+      if (i) assert.ok(cue.start >= cues[i - 1].end, "Captions do not overlap");
+    }
+    const handoff = cues.findIndex(
+      (cue, i) =>
+        i > 0 &&
+        cue.start > cues[i - 1].end &&
+        cue.start - cues[i - 1].end < 2 &&
+        cue.end - cue.start > 1 &&
+        cues[i - 1].end - cues[i - 1].start > 1,
     );
+    assert.ok(
+      handoff > 0,
+      "Find a short natural pause between adjacent captions",
+    );
+    const previous = cues[handoff - 1];
+    const current = cues[handoff];
     // Cross the handoff at 1× without seeking over it, as a first-time viewer does.
     await film.evaluate((el, t) => {
       el.currentTime = t;
@@ -225,30 +261,28 @@ try {
     await film.evaluate((el) => el.play());
     await page.waitForFunction(
       (t) => document.querySelector("#product-film").currentTime >= t,
-      jo.start + 0.5,
+      current.start + 0.5,
     );
     await film.evaluate((el) => el.pause());
-    assert.equal(await rail.textContent(), jo.text);
+    assert.equal(await rail.textContent(), current.text);
     assert.deepEqual(
       await film.evaluate((el) =>
         Array.from(el.textTracks[0].activeCues, (cue) => cue.text),
       ),
-      [jo.text],
+      [current.text],
     );
-    // Reproduce an engine returning both expired and current entries at 52.1s.
-    await film.evaluate((el) => {
+    // Reproduce an engine returning both expired and current entries at a cue boundary.
+    await film.evaluate((el, index) => {
       const track = el.textTracks[0];
       Object.defineProperty(track, "activeCues", {
         configurable: true,
-        value: Array.from(track.cues).filter((cue) =>
-          cue.text.includes("booking"),
-        ),
+        value: [track.cues[index - 1], track.cues[index]],
       });
       track.dispatchEvent(new Event("cuechange"));
-    });
+    }, handoff);
     assert.equal(
       await rail.textContent(),
-      jo.text,
+      current.text,
       "Expired browser cues never repeat",
     );
     await film.evaluate((el) => {
@@ -263,7 +297,7 @@ try {
     });
     await page.waitForFunction(
       (text) => document.querySelector("#inline-caption").textContent === text,
-      jo.text,
+      current.text,
     );
     await film.evaluate((el) => {
       el.textTracks[0].mode = "disabled";
@@ -292,6 +326,14 @@ try {
       await film.evaluate((el) => el.textTracks[0].mode),
       "showing",
       "Reading the transcript respects the viewer's closed-caption preference",
+    );
+    const earlier = await page
+      .locator("#recording a")
+      .first()
+      .getAttribute("href");
+    assert.equal(
+      earlier,
+      "https://raw.githubusercontent.com/danielbao11/IntentForge/1f39e3dde93de13d2d308a1a3ecda704fdc19a47/docs/demo/intentforge-review.mp4",
     );
     const signedDownload = await page
       .locator("#film-download")
@@ -373,6 +415,20 @@ try {
     assert.equal(await page.locator(".verdict strong").innerText(), "$2 short");
     await context.close();
   }
+  // A blocked script or failed media request should still leave a readable transcript.
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const htmlPage = await plain.newPage();
+  await htmlPage.goto(url);
+  await htmlPage.locator("#transcript > summary").click();
+  assert.match(
+    await htmlPage.locator("#transcript-text").innerText(),
+    /two teammates/i,
+  );
+  assert.equal(
+    await htmlPage.locator("#film-download").getAttribute("href"),
+    fallback,
+  );
+  await plain.close();
   failVideo = true;
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(url + "#earlier-workspace");
@@ -395,7 +451,7 @@ try {
     repo + "/releases/download/v1.1.4/IntentForge-workshop-v1.1.4.mp4",
   );
   console.log(
-    "Primary speech, caption toggle and full transcript, four synchronized seeks, standalone download, archived playback and source links passed at 1440px and 390px. Both download fallbacks remained available after a 503.",
+    "Decoded speech, ten captioned scene seeks, caption toggles, the script-free transcript, the standalone download, archived playback and source links passed at 1440px and 390px. Both download fallbacks remained available after a 503.",
   );
 } finally {
   await browser?.close();

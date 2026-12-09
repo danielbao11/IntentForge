@@ -14,7 +14,7 @@ const filmStatus = document.getElementById("film-status")!;
 const download = document.querySelector<HTMLAnchorElement>("#film-download")!;
 const downloadFallback = download.href;
 download.href = new URL(
-  "../../docs/demo/intentforge-review.mp4",
+  "../../docs/demo/intentforge-film.mp4",
   import.meta.url,
 ).href;
 
@@ -29,7 +29,7 @@ function localMedia(blob: Blob) {
 async function loadFilm() {
   filmStatus.textContent = "Loading the film…";
   const asset = new URL(
-    "../../docs/demo/intentforge-review-player.mp4",
+    "../../docs/demo/intentforge-film-player.mp4",
     import.meta.url,
   );
   // A few static hosts ignore Range. Keep that response for seekable local playback.
@@ -75,7 +75,6 @@ film.addEventListener("playing", () => {
 void loadFilm().catch(showFilmError);
 
 const transcript = document.querySelector<HTMLDetailsElement>("#transcript")!;
-const transcriptText = document.getElementById("transcript-text")!;
 const narration = document.querySelector<HTMLTrackElement>("#narration")!;
 
 // Inline browser captions often float above their reserved strip to avoid native
@@ -111,32 +110,6 @@ film.addEventListener("webkitbeginfullscreen", () => useInlineLayout(false));
 film.addEventListener("webkitendfullscreen", () => useInlineLayout(true));
 film.addEventListener("enterpictureinpicture", () => useInlineLayout(false));
 film.addEventListener("leavepictureinpicture", () => useInlineLayout(true));
-
-function readTranscript() {
-  if (!transcript.open || transcriptText.hasChildNodes()) return;
-  // Request the native cue list without turning captions back on for the viewer.
-  if (narration.track.mode === "disabled") narration.track.mode = "hidden";
-  const cues = narration.track.cues;
-  if (!cues?.length) return;
-  let paragraph = "";
-  for (const cue of Array.from(cues) as VTTCue[]) {
-    const words = cue.getCueAsHTML().textContent?.trim().replace(/\s+/g, " ");
-    if (!words) continue;
-    paragraph += (paragraph ? " " : "") + words;
-    if (paragraph.length >= 150 && /[.!?][”"']?$/.test(paragraph)) {
-      appendParagraph(paragraph);
-      paragraph = "";
-    }
-  }
-  if (paragraph) appendParagraph(paragraph);
-}
-function appendParagraph(words: string) {
-  const p = document.createElement("p");
-  p.textContent = words;
-  transcriptText.appendChild(p);
-}
-transcript.addEventListener("toggle", readTranscript);
-narration.addEventListener("load", readTranscript);
 
 const archive = document.querySelector<HTMLDetailsElement>("#recording")!;
 const archiveFilm = document.querySelector<HTMLVideoElement>("#archive-film")!;

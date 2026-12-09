@@ -2,7 +2,7 @@
 
 IntentForge is an independent prototype for changing an AI-assisted app together. Two edits can each work alone and still break a team agreement. See what breaks, trace it to the original requests, and choose what the app will do.
 
-**[Watch the 63-second walkthrough](https://intentforge.danielb292749.workers.dev/demo.html)** · [Try the interactive example](https://intentforge.danielb292749.workers.dev/tour) · [Explore the engineering](https://intentforge.danielb292749.workers.dev/under-the-hood)
+**[Watch the two-minute film](https://intentforge.danielb292749.workers.dev/demo.html)** · [Try the interactive example](https://intentforge.danielb292749.workers.dev/tour) · [Explore the engineering](https://intentforge.danielb292749.workers.dev/under-the-hood)
 
 The workshop team agreed to cover costs if every place fills. Maya wants more free places. Leo needs a larger venue budget. **Either edit leaves $50 to spare. Together they leave the workshop $50 short.**
 
@@ -11,7 +11,7 @@ The workshop team agreed to cover costs if every place fills. Maya wants more fr
   <img src="docs/design/review/visual-identity/readme-forecast.png" alt="Forecast at full capacity. The original plan has $150 to spare. Either request leaves $50. Together, $700 in ticket sales against $750 in costs leaves a $50 shortfall.">
 </picture>
 
-Try any example without an account. The two requests are prepared. The app calculates their consequences and saves the organizer’s approved choice. The film shows an earlier interface. [Follow Maya’s clarification](https://intentforge.danielb292749.workers.dev/tour?view=requests#clarification) · [Compare both requests](https://intentforge.danielb292749.workers.dev/tour?view=comparison) · [Add a form field, save an answer and restore the form](https://intentforge.danielb292749.workers.dev/form-evolution)
+Try any example without an account. The two requests are prepared. The app calculates their consequences and saves the organizer’s approved choice. The film also follows an answered form question and a second booking session that changes the evidence under review. [Follow Maya’s clarification](https://intentforge.danielb292749.workers.dev/tour?view=requests#clarification) · [Compare both requests](https://intentforge.danielb292749.workers.dev/tour?view=comparison) · [Add a form field, save an answer and restore the form](https://intentforge.danielb292749.workers.dev/form-evolution)
 
 ## How it works
 

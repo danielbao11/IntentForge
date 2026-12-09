@@ -1,6 +1,6 @@
 # From two requests to one decision
 
-The overview introduces the problem of combining AI-assisted edits and links directly to the existing 63-second film. The proof sheet shows the agreement at risk, each contributor’s edit and the combined result. Reading the overview and interacting with the engineering calculation allocate no room and use no model quota. [Overview](https://intentforge.danielb292749.workers.dev/) · [Desktop screenshot](overview.jpg)
+At the time of this review, the overview introduced the problem of combining AI-assisted edits and linked to the earlier 63-second film. The proof sheet shows the agreement at risk, each contributor’s edit and the combined result. Reading the overview and interacting with the engineering calculation allocate no room and use no model quota. [Overview](https://intentforge.danielb292749.workers.dev/) · [Desktop screenshot](overview.jpg)
 
 The guided room opens with the visitor as organizer of a community learning workshop. Its original registration app accepts bookings at $25. Each individual check sends just that contributor’s proposal to the authority. The visitor can compare both, review a tradeoff and approve it. Between steps, a new booking or a revised source can invalidate the figures. [Organizer view](organizer.jpg) · [Compare the edits](https://intentforge.danielb292749.workers.dev/tour?view=comparison)
 
